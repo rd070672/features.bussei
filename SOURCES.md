@@ -450,3 +450,15 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [Paschalidouほか (2026)](https://www.mdpi.com/2071-1050/18/12/6273) の工程モデルと感度分析を参照。対象銅量10万tは比較用。殿物発生率201.58/41,140とし、品位0.5、1.9、4%と回収率15、45、75%を独自に組み合わせた。参考値1.9%・45%で約4.19 t。原報の環境負荷の配分計算や世界生産量を再現したものではない。
 - [Chenほか (2026) 要旨](https://doi.org/10.1016/j.seppur.2025.135249)の浸出率88.16%、沈殿効率99.20%から直列で87.45472%。製品純度96.50%は別。アブラミ式の記号は[Metals (2026) 式8](https://www.mdpi.com/2075-4701/16/10/1071)の表記に合わせた。反応機構は著者の解釈。
 - [米国DOE (2025) pp.14–15](https://www.energy.gov/sites/default/files/2025-01/DOE%20SETO%20CdTe%20Photovoltaics%20Perspective%20Paper.pdf#page=14)、[密度の表1](https://www.mdpi.com/1996-1944/17/5/1147)、[CIAAW](https://ciaaw.org/abridged-atomic-weights.htm)を参照。均一膜の質量と同じ面積の出力から独自に試算。5,850 kg/m³ × 3×10⁻⁶ m × 127.60/240.01 を200 W/m²で割り、t/GWへ換算した。[減衰式の形](https://www.mdpi.com/2226-4310/12/12/1072)のみ参照し、X線の係数は転用していない。[薄膜の解析例](https://www.nature.com/articles/s41598-025-12006-6.pdf#page=4)とは別に、無次元の光学的厚さで計算した。
+
+<a name="source-metal-reserve-life"></a>
+
+### 1-4　[金属資源はあと何年使えるのか？](https://features.bussei.jp/metal-reserve-life/)
+
+2026年12月30日確認。[日英本文と図の計算](metal-reserve-life.mjs)、[検算](tests/ore.test.mjs)。原表や論文の図は再配布せず、引用元の該当箇所から数値を抽出して独自に計算・作図した。
+
+- [Geoscience Australia, AIMR 2026 速報](https://www.ga.gov.au/scientific-topics/minerals/aimr/2026-preliminary-tables) 表1・2・6の銅。2025年末の操業鉱山と国内全体の埋蔵量を年産0.73 Mt Cuで割り、26年と34年を照合。操業鉱山のMeasured + Indicatedは埋蔵量を含む。表2は四捨五入後の内訳を合算せず公表合計25.03を採用。
+- USGS Mineral Commodity Summaries [2024 p.65](https://pubs.usgs.gov/periodicals/mcs2024/mcs2024.pdf#page=69)、[2025 p.65](https://pubs.usgs.gov/periodicals/mcs2025/mcs2025.pdf#page=69)、[2026 p.73](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page=77) の世界計。各年版の前年推計を採用し、後年の改訂値とは区別。歴史比較は[2026年版付録C pp.217–218](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page=221)の概数。USGSの数値から独自に作図。年産の伸び0%、1%、2%は試算用。初年23 Mt、在庫980 Mtで等比数列の和と年ごとの積算による到達年を照合。
+- [Capstone Copper 2024年末評価](https://capstonecopper.com/wp-content/uploads/2025/03/2024-Annual-Information-Form.pdf#page=42) Mantos Blancosの注4〜13。全銅と可溶性銅の基準を区別。[Centerra報告書](https://s205.q4cdn.com/276554285/files/doc_downloads/operations/thompsonCreekMine/Technical-Report-on-the-Thompson-Creek-Molybdenum-Mine.pdf#page=116) `15.2.2–3と表16-10の米ショートトン基準で、7.73 ÷ {0.8514 × (31245.97 − 1460.31)} × 100 = 0.03048% Mo。80%、75%は独自の仮定。[Metals 14 (2024), 708](https://www.mdpi.com/2075-4701/14/6/708) 式1、図4–5。固定速度定数とした未反応核モデルの左辺に回収率0.8と0.4を代入して比を算出。カラム試験の実測値とは区別。
+- [Northeyほか、Mineral Economics 39 (2026)](https://link.springer.com/article/10.1007/s13563-025-00558-y)、[著者公開稿](https://www.stephennorthey.net/wp-content/uploads/2026/01/Northey-et-al-2025-Estimating-an-upper-limit-for-primary-copper-supply.pdf#page=22)式1、表2・3。2015年試料の金属量、Reserves列を採用。2倍・4倍は群別に倍率を指数bでべき乗。モンテカルロは論文にある5・95百分位を引用。抄録と公開稿表3で埋蔵銅量の合計値に相違があり、その値は採用せず、母集団と推定範囲の一致を確認。
+- [IEA, Copper (2025)](https://www.iea.org/reports/copper-2) STEPSシナリオ。CC BY 4.0。原表から2年・3指標を抜き出し、日本語版はktを万tに換算。資料名、該当箇所とリンクを本文・図に併記。企業資料・論文の図版やPDFは収録せず、出典を付した数値の引用と独自計算に限る。

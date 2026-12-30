@@ -3,6 +3,12 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
+ 'metal-reserve-life':`<g stroke-width="1.6"><path d="M27 71 78 43 121 52 173 36 218 53 287 31 359 63 425 52V204H27Z" fill="#133e52"/>
+  ${repeat(6,i=>`<path d="M28 ${91+i*19}Q97 ${56+i*17} 166 ${72+i*19}T310 ${66+i*21}T424 ${82+i*19}" opacity=".62"/>`)}
+  <path d="M73 132Q137 83 226 106T369 111Q308 145 268 178T165 151 73 132Z" fill="#935239" stroke="#eca56b"/>
+  <path d="M111 123Q173 102 231 125T312 128Q257 194 209 156T111 123Z" fill="#d4884f" stroke="#ffcf82"/>
+  ${repeat(5,i=>`<path d="M${109+i*62} 19l-18 ${143+i%3*23}" stroke="${gold}" stroke-dasharray="6 4"/><circle cx="${109+i*62}" cy="19" r="4" fill="${gold}" stroke="none"/>`)}
+  ${node(225,138,'Cu')}</g>`,
  'tellurium-supply':`<g stroke-width="1.6"><path d="M56 52v143h338V52M57 93h336" fill="#155466"/>
  ${repeat(4,i=>`<path d="M${86+i*82} 28v103l21 26V49Z" fill="#e2935a" stroke="#ffd496"/><path d="M${127+i*82} 43v106l14 9V52Z" fill="#5ac2bd"/>`)}
  ${repeat(57,i=>`<circle cx="${73+i*5.47}" cy="${189-i%4*4-Math.sin(i*.3)*2}" r="2.2" stroke="none" fill="#ffd27b"/>`)}

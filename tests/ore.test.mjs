@@ -66,3 +66,25 @@ test('テルルの回収上限と原単位、粒子から薄膜までの基準�
   assert.equal(Math.round(1000*recovered(1e5,1.9,45)/absorber(3,20)),90)
   assert.equal(Math.round(100*(1-Math.exp(-3))),95)
 })
+
+import {aus,editions,cutOff,diffusionTime,fits,cumulative,horizon} from '../metal-reserve-life.mjs'
+test('豪州の集計範囲と銅の版別の可採年数、内部限界品位、拡散律速、年産比、固定在庫モデル',()=>{
+  const {mines,all,measuredIndicated,inferred,output}=aus
+  assert.deepEqual([mines,measuredIndicated,measuredIndicated+inferred,all].map(v=>Math.round(v/output)),[26,113,149,34])
+  const versions=editions(data.Cu.rows.WLD),[,p,r]=versions[2]
+  assert.deepEqual(versions.map(([,p,r])=>(r/p).toFixed(1)),['45.5','42.6','42.6'])
+  close(cutOff(.8514),.03048166)
+  assert.deepEqual([.8514,.8,.75].map(e=>cutOff(e).toFixed(4)),['0.0305','0.0324','0.0346'])
+  close(diffusionTime(.8)/diffusionTime(.4),5.67858517)
+  assert.deepEqual(fits.map(([,b])=>(2**b).toFixed(2)),['1.70','1.49','1.84'])
+  assert.equal((2**(1-fits[0][1])).toFixed(2),'1.18')
+  assert.deepEqual([0,.01,.02].map(g=>horizon(p,r,g).toFixed(1)),['42.6','35.7','31.1'])
+  for(const g of [0,1e-10,.01,.02]){
+    const n=horizon(p,r,g)
+    close(cumulative(p,g,n),r)
+    let total=0,years=0
+    while(total<r)total+=p*(1+g)**years++
+    assert.equal(years,Math.ceil(n))
+    close(cumulative(p,g,years),total)
+  }
+})

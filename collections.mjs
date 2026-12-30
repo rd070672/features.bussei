@@ -17,7 +17,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
   const available=topics.filter(r=>r.article)
   for(const {article} of available)if(!bySlug.has(article))throw Error('Missing article '+article)
   const publishedCount=1+minerals.reduce((n,row)=>n+(row.articles?.length||0),0)
-  const progress=choose('序章と第1章の'+(publishedCount-1)+'本を公開中',publishedCount+' articles available')
+  const progress=choose('序章を含めて'+publishedCount+'本公開中',publishedCount+' articles available')
   const summary=[
     choose(`全${minerals.length}章・${publishedCount}本公開中`,`${minerals.length} chapters · ${publishedCount} articles available`),
     choose(`全${chapters.length}章・${topics.length}テーマ`,`${chapters.length} chapters · ${topics.length} topics`)
