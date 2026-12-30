@@ -23,6 +23,7 @@ const read=f=>fs.readFileSync(f,'utf8')
       const title=slug?html.match(/<h1>(.*?)<\/h1>/)[1]:(en?'Materials science in data and diagrams':'データと図解で読む<br>物質と社会')
       if(!title||!n)throw Error('Missing title or label for '+url.pathname)
       const graphic=(!slug||slug==='materials'||slug==='nobel-materials')?'<img style="width:530px;height:345px;opacity:.56;filter:saturate(.55);object-fit:cover;object-position:'+(slug==='nobel-materials'?'center 4%':'center')+';mask-image:linear-gradient(90deg,transparent,#000 36%)" src="data:image/webp;base64,'+fs.readFileSync(slug==='nobel-materials'?'nobel-cover.webp':'chuquicamata.webp').toString('base64')+'">':
+        slug==='future'?read('future-cover.svg'):
         slug==='atlas'?read('cover.svg'):
         illustration(slug)
       const locale=en?'en':'ja'

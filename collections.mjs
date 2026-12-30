@@ -1,3 +1,4 @@
+import {future,futureChapters,futureContents} from './future.mjs'
 import {mineralContents} from './mineral-index.mjs'
 import {illustration} from './art.mjs'
 
@@ -6,21 +7,24 @@ export const collections=[
   {id:'materials',title:'金属資源の科学',art:'chuquicamata.webp',
     description:'鉱山から先端材料、そして資源循環へ。金属の供給を左右する技術と経済を、実験と統計から読み解きます。'},
   {id:'nobel-materials',title:'物質の常識を変えた発見',art:'nobel-cover.webp',
-    description:'ノーベル物理学賞・化学賞に輝いた研究は、物質の見方をどう変えたのか。原著論文の図と実験からたどります。'}
+    description:'ノーベル物理学賞・化学賞に輝いた研究は、物質の見方をどう変えたのか。原著論文の図と実験からたどります。'},
+  future
 ]
 const arrow='<span aria-hidden="true"> →</span>'
 export function collectionPages({plan,minerals,archive,chapters,live,href,home,t,choose,headline,number}){
   const [first,second]=collections
-  const groups=[minerals,chapters]
+  const groups=[minerals,chapters,futureChapters]
   const bySlug=new Map(live.map(([title,,slug],i)=>[slug,{title,index:number(i)}]))
   const topics=chapters.flatMap(c=>c.topics)
   const available=topics.filter(r=>r.article)
   for(const {article} of available)if(!bySlug.has(article))throw Error('Missing article '+article)
   const publishedCount=1+minerals.reduce((n,row)=>n+(row.articles?.length||0),0)
   const progress=choose('序章を含めて'+publishedCount+'本公開中',publishedCount+' articles available')
+  const count=futureChapters.flatMap(c=>c.topics).length
   const summary=[
     choose(`全${minerals.length}章・${publishedCount}本公開中`,`${minerals.length} chapters · ${publishedCount} articles available`),
-    choose(`全${chapters.length}章・${topics.length}テーマ`,`${chapters.length} chapters · ${topics.length} topics`)
+    choose(`全${chapters.length}章・${topics.length}テーマ`,`${chapters.length} chapters · ${topics.length} topics`),
+    choose(`特集 第3回　序章＋全${futureChapters.length}章・${count}テーマ`,`Feature 3 · Prologue and ${count} topics`)
   ]
   const chapter=i=>choose(`第${i+1}章`,`Chapter ${i+1}`)
   const archiveTitle=choose('材料データ記事一覧','Materials archive')
@@ -34,7 +38,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     const open=index?` href="${href(section.id)}"`:''
     const featured=i===0?live[0][2]:available[0]?.article
     const action=index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:
-      i===0?'':featured?`<a class="open-series" href="${href(featured)}">${leadTitle(featured)}${arrow}</a>`:''
+      i===2?`<a class="open-series" href="#overview">${choose('序章を読む','Read the prologue')}${arrow}</a>`:i===0?'':featured?`<a class="open-series" href="${href(featured)}">${leadTitle(featured)}${arrow}</a>`:''
     return `<${tag} class="series-cover ${section.id}"${open}>
       <div class="series-title">
         <div class="series-mark"><strong>${summary[i]}</strong></div>
@@ -42,7 +46,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
         <p>${wrap(t(section.description))}</p>
         ${action}
       </div>
-      <img src="/${section.art}" width="${i?800:1920}" height="${i?1075:754}" alt="${i?choose('アルフレッド・ノーベルの肖像写真','Portrait of Alfred Nobel'):choose('チリのチュキカマタ銅鉱山、Berg2 撮影、CC BY-SA 4.0','Chuquicamata mine in Chile, photo by Berg2, CC BY-SA 4.0')}">
+      <img src="/${section.art}" width="${i===2?680:i?800:1920}" height="${i===2?440:i?1075:754}" alt="${i===2?"":i?choose('アルフレッド・ノーベルの肖像写真','Portrait of Alfred Nobel'):choose('チリのチュキカマタ銅鉱山、Berg2 撮影、CC BY-SA 4.0','Chuquicamata mine in Chile, photo by Berg2, CC BY-SA 4.0')}">
     </${tag}>`
   }
   const sources=`<aside><h2>${t('データと出典について')}</h2><p>${t('各記事では、図表と本文に原著論文や公的統計などの出典を示します。実測値、推計値、予測値を区別し、対象年、単位、比較条件、集計方法を明記します。')}</p><p><a href="https://commons.wikimedia.org/wiki/File:Chuquicamata_Mine_Panorama.jpg">${choose('表紙写真　チリのチュキカマタ銅鉱山（2015年）','Cover photograph of the Chuquicamata mine in Chile (2015)')}</a> · Berg2 / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> ${choose('（トリミング・色調調整）','(cropped and toned)')}</p></aside>`
@@ -51,7 +55,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
       return `<a href="${href(section.id)}#${group.id}"><span class="chapter-label">${chapter(j)}</span><strong>${t(group.heading??group.name)}</strong>${arrow}</a>`
     }).join('')
     const archive=plan.map(g=>`<a hidden id="${g.id}" data-subject href="${href(section.id)}#${g.id}">${t(g.name)}</a>`).join('')
-    const cross=i===1&&available.length?`<div class="preview"><p>${status}</p><a href="${href(available[0].article)}">${t(bySlug.get(available[0].article).title)}${arrow}</a></div>`:`<div class="preview"><p>${progress}</p><a href="${href('atlas')}">${t(bySlug.get('atlas').title)}${arrow}</a></div>${archive}`
+    const cross=i===2?`<div class="preview"><p>${choose("序章公開中・各論準備中","Prologue available · Articles in preparation")}</p><a href="${href(section.id)}#overview">${t("実験の記録をどう読むか")}${arrow}</a></div>`:i===1&&available.length?`<div class="preview"><p>${status}</p><a href="${href(available[0].article)}">${t(bySlug.get(available[0].article).title)}${arrow}</a></div>`:`<div class="preview"><p>${progress}</p><a href="${href('atlas')}">${t(bySlug.get('atlas').title)}${arrow}</a></div>${archive}`
     return `<section class="shortcuts ${section.id}">
       <h2><span>${t(section.title)}</span>${t('章から探す')}</h2>
       <nav aria-label="${t(section.title)}${choose('の目次',' contents')}">${links}</nav>${cross}
@@ -63,7 +67,8 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     <div class="series-grid indices">${collections.map(shortcuts).join('')}</div>
   </main>`
   function collection(section,i,body){
-    const sibling=collections[1-i]
+    const sibling=i===2?collections[1]:collections[1-i]
+    const next=collections[(i+1)%collections.length]
     return `<main class="bussei-frame features collection ${section.id}">
       <nav class="collection-nav" aria-label="${t('特集一覧')}">
         <a href="${home}">← ${t('特集一覧')}</a>
@@ -72,10 +77,10 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
       ${banner(section,i,false)}
       ${i===0?mineralContents(minerals,t,choose,href):''}
       ${i===0?'':`<nav class="jump-links" aria-label="${t('章から探す')}">
-        ${groups[i].map(g=>`<a href="#${g.id}">${t(g.name)}</a>`).join('')}
+        ${i===2?`<a href="#topics">${choose('テーマ一覧','All topics')}</a>`:''}${groups[i].map(g=>`<a href="#${g.id}">${t(g.name)}</a>`).join('')}
       </nav>`}
       ${body}
-      <nav class="collection-nav lower" aria-label="${t('特集の目次')}"><a href="${home}">← ${t('特集一覧')}</a><a href="${href(sibling.id)}">${t(sibling.title)}${arrow}</a></nav>
+      <nav class="collection-nav lower" aria-label="${t('特集の目次')}"><a href="${home}">← ${t('特集一覧')}</a><a href="${href(next.id)}">${t(next.title)}${arrow}</a></nav>
     </main>`
   }
   function library(group){
@@ -110,6 +115,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
   const prizeSources=`<aside><h2>${t('データと出典について')}</h2><p>${t('章の構成とテーマの選定はBussei.jpによるものです。共同受賞の場合は、テーマに関連する功績に焦点を当てています。')}</p><p><a href="https://commons.wikimedia.org/wiki/File:AlfredNobel_adjusted.jpg">${choose('表紙写真　アルフレッド・ノーベルの肖像（1896年以前）','Cover photograph of Alfred Nobel, before 1896')}</a> · Gösta Florman / The Royal Library · Wikimedia Commons (public domain)</p></aside>`
   return {
     hub,
+    future:collection(future,2,futureContents(t,choose,href)),
     materials:collection(first,0,
       `<details class="cu-library" id="library"><summary>${archiveTitle} <small>${choose('既刊を分野別に見る','Browse previously published articles')}</small></summary>
       <nav class="jump-links" aria-label="${archiveTitle}">${plan.map(g=>`<a href="#${g.id}">${t(g.name)}</a>`).join('')}</nav>`+

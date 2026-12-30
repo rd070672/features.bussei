@@ -1,0 +1,155 @@
+[
+  {
+    "id": "generate",
+    "name": "エネルギーをつくる",
+    "topics": [
+      {
+        "id": "fusion",
+        "title": "核融合炉の壁は、何回の加熱に耐えられるか",
+        "focus": "タングステンと冷却管の接合部に注目し、熱流束と繰り返し回数を比べます。",
+        "tags": [
+          "heat",
+          "wear"
+        ],
+        "source": "QST · ITER Japan",
+        "url": "https://www.fusion.qst.go.jp/ITER/iter/ITER_Japan_News_116.html"
+      },
+      {
+        "id": "tandem",
+        "title": "太陽電池の一部が影に入ると、どこが傷むか",
+        "focus": "ペロブスカイトとシリコンを重ねたセルで、逆電圧がかかるときの界面の電場を追います。",
+        "tags": [
+          "interface",
+          "wear"
+        ],
+        "source": "Nature Energy",
+        "url": "https://www.nature.com/articles/s41560-026-02067-w"
+      },
+      {
+        "id": "electrolysis",
+        "title": "水素をつくる触媒は、どこまで減らせるか",
+        "focus": "固体高分子型水電解で、電極面積あたりのイリジウム量と運転中の電圧上昇を比べます。",
+        "tags": [
+          "wear",
+          "loss"
+        ],
+        "source": "Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-75113-6"
+      }
+    ]
+  },
+  {
+    "id": "delivery",
+    "name": "エネルギーを蓄え、運ぶ",
+    "topics": [
+      {
+        "id": "solid-cell",
+        "title": "全固体電池は、強く押さえなくても動くか",
+        "focus": "電極と固体電解質を押し付ける圧力を下げたとき、充放電で容量がどう変わるかを調べます。",
+        "tags": [
+          "interface",
+          "wear"
+        ],
+        "source": "Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-026-73012-4"
+      },
+      {
+        "id": "pipeline",
+        "title": "天然ガスの配管で水素を運べるか",
+        "focus": "配管用鋼を高圧水素中で試験し、荷重を繰り返すときのき裂の伸び方を調べます。",
+        "tags": [
+          "wear"
+        ],
+        "source": "NIST",
+        "url": "https://www.nist.gov/publications/evaluating-natural-gas-pipeline-steel-blended-hydrogen-service"
+      },
+      {
+        "id": "cable",
+        "title": "超電導送電は、冷却を含めても省エネか",
+        "focus": "工場での実証から、ケーブルの損失と液体窒素で冷やすためのエネルギーを分けて考えます。",
+        "tags": [
+          "heat",
+          "loss"
+        ],
+        "source": "NEDO",
+        "url": "https://www.nedo.go.jp/news/press/AA5_101496.html"
+      }
+    ]
+  },
+  {
+    "id": "computing",
+    "name": "計算を支える",
+    "topics": [
+      {
+        "id": "cooling",
+        "title": "チップに水路を刻むと、どれだけ冷えるか",
+        "focus": "シリコンの裏面に刻んだ流路で、熱の逃げやすさと水を押し流すのに必要な圧力を比べます。",
+        "tags": [
+          "heat",
+          "loss"
+        ],
+        "source": "Nature Electronics",
+        "url": "https://www.nature.com/articles/s41928-025-01449-4"
+      },
+      {
+        "id": "quantum",
+        "title": "量子ビットの情報は、どこへ逃げるのか",
+        "focus": "超伝導回路に使うタンタル薄膜の作り方と、マイクロ波の損失の関係を追います。",
+        "tags": [
+          "interface",
+          "loss"
+        ],
+        "source": "Nature Materials",
+        "url": "https://www.nature.com/articles/s41563-026-02718-z"
+      },
+      {
+        "id": "photonics",
+        "title": "光でチップをつなぐと、電力はどれだけ減るか",
+        "focus": "シリコン光変調器の通信速度と、信号を1ビット変調するエネルギーを読み解きます。",
+        "tags": [
+          "loss"
+        ],
+        "source": "Nature Communications",
+        "url": "https://www.nature.com/articles/s41467-025-67826-x"
+      }
+    ]
+  },
+  {
+    "id": "extremes",
+    "name": "極限環境で使う",
+    "topics": [
+      {
+        "id": "orion",
+        "title": "宇宙船の耐熱材は、なぜ予想外に剥がれたか",
+        "focus": "アルテミスIの再突入で、加熱の履歴と内部のガスの抜けやすさがどう関係したかをたどります。",
+        "tags": [
+          "heat",
+          "wear"
+        ],
+        "source": "NASA",
+        "url": "https://www.nasa.gov/missions/artemis/nasa-identifies-cause-of-artemis-i-orion-heat-shield-char-loss/"
+      },
+      {
+        "id": "moon",
+        "title": "月の砂は、宇宙服をどれだけすり減らすか",
+        "focus": "月の砂を模した粒子の大きさと、宇宙服の候補生地の摩耗を比べます。",
+        "tags": [
+          "wear"
+        ],
+        "source": "NASA NTRS",
+        "url": "https://ntrs.nasa.gov/citations/20230000758"
+      },
+      {
+        "id": "venus",
+        "title": "金星の地表で、電子回路は何日動くか",
+        "focus": "高温・高圧の大気を再現した試験から、炭化ケイ素の回路で確かめられた動作時間を読みます。",
+        "tags": [
+          "heat",
+          "wear"
+        ],
+        "source": "NASA Glenn",
+        "url": "https://science.nasa.gov/science-research/science-enabling-technology/technology-highlights/electronics-demonstrate-operability-in-simulated-venus-conditions/"
+      }
+    ]
+  }
+]
