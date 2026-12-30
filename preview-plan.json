@@ -3,7 +3,15 @@
     "id": "products",
     "title": "身の回りの製品を材料科学で分解する",
     "description": "ボールペンの先から水筒の内側まで。いつもの使い心地を、部品の形と材料の性質から解き明かします。",
-    "art": "products-cover.svg",
+    "art": "products-cover.webp",
+    "photo": {
+      "width": 1500, "height": 1000,
+      "ja": "ボールペンのペン先",
+      "en": "Ballpoint pen tip",
+      "author": "Przemek P", "year": 2013,
+      "source": "https://commons.wikimedia.org/wiki/File:Ballpoint_pen_macro.jpg",
+      "license": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
     "intro": "一つの製品に、なぜ何種類もの材料を使うのか",
     "chapters": [
       {
@@ -52,7 +60,15 @@
     "id": "ai-discovery",
     "title": "AIは新材料を発見できるのか",
     "description": "AIが提案した結晶を、いつ「発見」と呼べるのか。既知物質との照合から合成、構造解析、物性測定までを追います。",
-    "art": "discovery-cover.svg",
+    "art": "discovery-cover.webp",
+    "photo": {
+      "width": 514, "height": 832,
+      "ja": "A-Labの試料回収・評価用ロボットアーム（図c）",
+      "en": "A-Lab robotic arm for sample retrieval and characterisation (panel c)",
+      "author": "N. J. Szymanski et al.", "year": 2023,
+      "source": "https://commons.wikimedia.org/wiki/File:Robotic_installations_for_sample_transfer_in_the_A-Lab_%28inorganic_chemistry_autonomous_laboratory%29.webp",
+      "license": "CC BY 4.0", "terms": "https://creativecommons.org/licenses/by/4.0/"
+    },
     "intro": "新しい結晶構造と、新しい材料は同じか",
     "chapters": [
       {
@@ -101,7 +117,15 @@
     "id": "industry",
     "title": "日本の産業を支える材料技術",
     "description": "鋼板、シリコンウエハー、炭素繊維。日本のものづくりを支える技術を、工場の工程と製品の品質を結びつけて読み解きます。",
-    "art": "industry-cover.svg",
+    "art": "industry-cover.webp",
+    "photo": {
+      "width": 1440, "height": 1080,
+      "ja": "川崎市扇島のJFEスチール製鉄所",
+      "en": "JFE steelworks on Ogishima, Kawasaki, Japan",
+      "author": "Kaz Ish", "year": 2011,
+      "source": "https://commons.wikimedia.org/wiki/File:JFE_Keihin_Steel_works_%2C_Ohgishima_%2C_Kawasaki_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
     "intro": "試作で得た性能を、量産でどうそろえるのか",
     "chapters": [
       {

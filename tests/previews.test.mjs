@@ -8,10 +8,12 @@ for(const prefix of ['','en/'])test('第4〜6回は目次と章へのリンク�
   const hub=read(prefix+'index.html')
   const paths=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
   assert.deepEqual(previews.map(p=>p.id),['products','ai-discovery','industry'])
-  for(const [i,{id,art,chapters}] of previews.entries()){
+  for(const [i,{id,art,photo,chapters}] of previews.entries()){
     const url='/'+prefix+id+'/'
     assert.deepEqual(paths.filter(p=>p.startsWith(url)),[url])
     const main=read(prefix+id+'/index.html').split('<main ')[1].split('</main>')[0]
+    assert.equal(readFileSync('dist/'+art).toString('ascii',8,12),'WEBP')
+    for(const value of [photo.source,photo.terms,photo.author,photo.license])assert.ok(main.includes(value))
     const label=prefix?'Preview · Feature '+(4+i):'予告 · 特集 第'+(4+i)+'回'
     for(const html of [hub,main]){
       assert.ok(html.includes(label)&&html.includes('src="/'+art+'"'))

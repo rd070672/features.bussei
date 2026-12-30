@@ -28,11 +28,13 @@ const read=f=>fs.readFileSync(f,'utf8')
       const preview=previews.find(s=>s.id===slug)
       const heading=preview?title.replace('<wbr>','<br>'):title
       const energy=futureStories.find(t=>t.article===slug)
-      const graphic=energy?energyArt(energy.id):(!slug||slug==='materials'||slug==='nobel-materials')?'<img style="width:530px;height:345px;opacity:.56;filter:saturate(.55);object-fit:cover;object-position:'+(slug==='nobel-materials'?'center 4%':'center')+';mask-image:linear-gradient(90deg,transparent,#000 36%)" src="data:image/webp;base64,'+fs.readFileSync(slug==='nobel-materials'?'nobel-cover.webp':'chuquicamata.webp').toString('base64')+'">':
-        west?'<img style="width:530px;height:345px;opacity:.8;filter:saturate(.55);object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 46%)" src="data:image/jpeg;base64,'+fs.readFileSync('west-cover.jpg').toString('base64')+'">':
-        preview?read(preview.art):
-        slug==='atlas'?read('cover.svg'):
-        illustration(slug)
+      const photo=preview?.art||(west?'west-cover.jpg':slug==='nobel-materials'?'nobel-cover.webp':!slug||slug==='materials'?'chuquicamata.webp':null)
+      const focus={'nobel-materials':'50% 4%',products:'36% 40%','ai-discovery':'46% 95%',industry:'58% 60%'}[slug]||'center'
+      const graphic=photo?`<img style="width:530px;height:345px;opacity:.9;filter:saturate(.88);object-fit:cover;object-position:${focus};mask-image:linear-gradient(90deg,transparent,#000 40%)" src="data:image/${west?'jpeg':'webp'};base64,${fs.readFileSync(photo).toString('base64')}">`:
+        energy?energyArt(energy.id):slug==='atlas'?read('cover.svg'):illustration(slug)
+      const credit=preview?`${preview.photo.author} · Wikimedia Commons · ${preview.photo.license} · cropped and toned`:
+        west?'WEST · Christophe Roux / IRFM · Wikimedia Commons · CC BY 4.0 · cropped and toned':
+        !slug||slug==='materials'?'Chuquicamata · Berg2 / Wikimedia Commons · CC BY-SA 4.0 · cropped and toned':''
       const locale=en?'en':'ja'
       const filename='cards/'+(slug||'index')+'-'+locale+'.png'
       await p.setContent(`<!doctype html><html lang="${locale}"><meta charset=utf-8><style>
@@ -43,11 +45,12 @@ const read=f=>fs.readFileSync(f,'utf8')
        main{display:flex;align-items:center;height:386px;padding-left:65px;gap:15px}
        h1{margin:0;font-weight:700;width:590px;font-size:${en?58:65}px;line-height:1.35;letter-spacing:${en?'-1px':'0'};text-wrap:balance;word-break:keep-all}
        svg{width:515px;overflow:visible}
-       ${preview?'svg{height:auto}header b{font-size:22px;text-align:right;text-wrap:balance}body{background:'+({products:'#073342','ai-discovery':'#1e1a48',industry:'#321d28'})[slug]+'}':''}
+       ${photo?'body{background:#0b2138}':''}
+       ${preview?'header b{font-size:22px;text-align:right;text-wrap:balance}':''}
        footer{margin:0 65px;display:flex;align-items:center;gap:20px;font-size:25px;letter-spacing:1.4px;color:#a9dbdf}
        footer:before{content:"";width:48px;height:4px;background:#ffda92}
       </style><header>Bussei.jp <span>Features</span><b>${n}</b></header><main><h1>${heading}</h1>${graphic}</main>
-      <footer>features.bussei.jp${url.pathname}</footer>${west?'<small style="position:absolute;right:65px;bottom:24px;color:#c7d4df;font-size:16px">WEST · Christophe Roux / IRFM · Wikimedia Commons · CC BY 4.0 · cropped and toned</small>':''}${!slug||slug==='materials'?'<small style="position:absolute;right:65px;bottom:24px;color:#c7d4df;font-size:16px">Chuquicamata · Berg2 / Wikimedia Commons · CC BY-SA 4.0 · cropped and toned</small>':''}</html>`)
+      <footer>features.bussei.jp${url.pathname}</footer>${credit?'<small style="position:absolute;right:65px;bottom:24px;color:#c7d4df;font-size:16px">'+credit+'</small>':''}</html>`)
       await p.evaluate(()=>{
         const h=document.querySelector('h1')
         for(let font=parseInt(getComputedStyle(h).fontSize);h.scrollHeight>336 || h.scrollWidth>592;){

@@ -38,6 +38,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     const h=index?'h2':'h1', tag=index?'a':'div'
     const open=index?` href="${href(section.id)}"`:''
     if(section.chapters){
+      const {photo}=section
       const label=choose('予告','Preview')
       return `<${tag} class="series-cover upcoming ${section.id}"${open}>
         <div class="series-title">
@@ -46,7 +47,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
           <p>${t(section.description)}</p>
           ${index?`<span class="open-series">${choose('予告を見る','View preview')}${arrow}</span>`:''}
         </div>
-        <img src="/${section.art}" width="600" height="400" alt="">
+        <img src="/${section.art}" width="${photo.width}" height="${photo.height}" alt="${choose(photo.ja,photo.en)} · ${photo.author} · ${photo.license}">
       </${tag}>`
     }
     const action=index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:
@@ -97,6 +98,10 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     </main>`
   }
   function previewContents(section){
+    const {photo}=section
+    const credit=`<aside class="photo-credit"><h2>${choose('表紙写真','Cover photograph')}</h2>
+      <p><a href="${photo.source}">${choose(photo.ja,photo.en)}</a> · ${photo.author} (${photo.year}) · Wikimedia Commons · <a href="${photo.terms}">${photo.license}</a>
+      ${choose('（写真の一部を切り出し、紺色を重ねて表示）','(cropped and displayed with a navy overlay)')}</p></aside>`
     const intro=`<div class="prize-intro"><small>${choose('序章','Introduction')}</small><strong>${t(section.intro)}</strong>
       <span>${choose('序章と各章の記事は準備中です。','The introduction and articles are in preparation.')}</span></div>`
     return intro+'<div class="chapters planned">'+section.chapters.map((group,i)=>
@@ -104,7 +109,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
         <h2><span>${chapter(i)}</span>${t(group.name)}</h2>
         <p>${t(group.focus)}</p>
         <ol>${group.topics.map((title,j)=>`<li><small>${i+1}-${j+1}</small><h3>${t(title)}</h3></li>`).join('')}</ol>
-      </section>`).join('')+'</div>'
+      </section>`).join('')+'</div>'+credit
   }
   function library(group){
     const bounds=[group.topics[0],group.topics.at(-1)].map(r=>bySlug.get(r[2]).index).join('–')
