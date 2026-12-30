@@ -10,11 +10,11 @@
 .atlas-entry small,.atlas-entry strong{color:#a4e8de;font-size:15px;font-weight:630;letter-spacing:.05em}
 .atlas-entry p{font-size:15px;line-height:1.8;color:#ebf5f9}
 .atlas-entry img{width:100%;height:auto;max-height:167px}
-.atlas-entry:hover strong{text-decoration:underline;text-underline-offset:4px}
+.atlas-entry:is(:hover,:focus-visible) strong{color:#a6f2de}
 .metal-chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px clamp(25px,4vw,64px)}
 .metal-chapters p{color:var(--link);font-size:15px;font-weight:650;letter-spacing:.045em}
 .metal-chapters p span{padding-right:12px;margin-right:8px;border-right:1px solid var(--edge)}
-.metal-chapters h2{font-size:clamp(19px,2vw,24px);line-height:1.5;margin:4px 0 0;padding-bottom:12px;border-bottom:2px solid var(--link);text-wrap:balance}
+.metal-chapters h2{font-size:clamp(19px,2vw,24px);line-height:1.5;margin:4px 0 0;padding-bottom:4px;text-wrap:balance}
 .metal-chapters ol{padding:0;margin:0}
 .metal-chapters li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px}
 .metal-chapters li span{font-size:14px;color:var(--link);font-variant-numeric:tabular-nums}
@@ -138,8 +138,7 @@
  .shift-head span{text-align:center;line-height:1.45}
 }
 
-.metal-chapters li h3 a{color:var(--link);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.metal-chapters li h3 a:hover{color:var(--bronze)}
+.metal-chapters li h3 a{font-weight:650}
 .prologue .trail{display:grid}
 .prologue .trail .back-index{white-space:normal}
 .chapter-story .feature-cover .copy h1{word-break:normal;text-wrap:balance}

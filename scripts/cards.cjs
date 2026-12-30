@@ -22,8 +22,9 @@ const read=f=>fs.readFileSync(f,'utf8')
       const n=slug?(html.match(/data-number="\d+"><span>([^<]+)/)?.[1]||html.match(/class="series-mark"><strong>([^<]+)/)?.[1]):(en?'All features':'特集一覧')
       const title=slug?html.match(/<h1>(.*?)<\/h1>/)[1]:(en?'Materials science in data and diagrams':'データと図解で読む<br>物質と社会')
       if(!title||!n)throw Error('Missing title or label for '+url.pathname)
+      const west=slug==='future'||slug==='future-introduction'
       const graphic=(!slug||slug==='materials'||slug==='nobel-materials')?'<img style="width:530px;height:345px;opacity:.56;filter:saturate(.55);object-fit:cover;object-position:'+(slug==='nobel-materials'?'center 4%':'center')+';mask-image:linear-gradient(90deg,transparent,#000 36%)" src="data:image/webp;base64,'+fs.readFileSync(slug==='nobel-materials'?'nobel-cover.webp':'chuquicamata.webp').toString('base64')+'">':
-        (slug==='future'||slug==='future-introduction')?read('future-cover.svg'):
+        west?'<img style="width:530px;height:345px;opacity:.8;filter:saturate(.55);object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 46%)" src="data:image/jpeg;base64,'+fs.readFileSync('west-cover.jpg').toString('base64')+'">':
         slug==='atlas'?read('cover.svg'):
         illustration(slug)
       const locale=en?'en':'ja'
@@ -32,14 +33,14 @@ const read=f=>fs.readFileSync(f,'utf8')
        *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 91% 45%,#194e59 0,#102e46 39%,#0c2039 76%);font-family:Arial,"Yu Gothic UI",sans-serif;color:#f8fdff}
        header{display:flex;align-items:center;gap:28px;height:134px;margin:0 65px;border-bottom:1px solid #77c5c969;font-size:34px;font-weight:700}
        header span{color:#95e6da;letter-spacing:4px;font-size:28px;text-transform:uppercase}
-       header b{margin-left:auto;color:#ffda92;font-size:34px}
+       header b{margin-left:auto;color:#ffda92;font-size:${en&&n.length>40?26:34}px}
        main{display:flex;align-items:center;height:386px;padding-left:65px;gap:15px}
        h1{margin:0;font-weight:700;width:590px;font-size:${en?58:65}px;line-height:1.35;letter-spacing:${en?'-1px':'0'};text-wrap:balance;word-break:keep-all}
        svg{width:515px;overflow:visible}
        footer{margin:0 65px;display:flex;align-items:center;gap:20px;font-size:25px;letter-spacing:1.4px;color:#a9dbdf}
        footer:before{content:"";width:48px;height:4px;background:#ffda92}
       </style><header>Bussei.jp <span>Features</span><b>${n}</b></header><main><h1>${title}</h1>${graphic}</main>
-      <footer>features.bussei.jp${url.pathname}</footer>${!slug||slug==='materials'?'<small style="position:absolute;right:65px;bottom:24px;color:#c7d4df;font-size:16px">Chuquicamata · Berg2 / Wikimedia Commons · CC BY-SA 4.0 · cropped and toned</small>':''}</html>`)
+      <footer>features.bussei.jp${url.pathname}</footer>${west?'<small style="position:absolute;right:65px;bottom:24px;color:#c7d4df;font-size:16px">WEST · Christophe Roux / IRFM · Wikimedia Commons · CC BY 4.0 · cropped and toned</small>':''}${!slug||slug==='materials'?'<small style="position:absolute;right:65px;bottom:24px;color:#c7d4df;font-size:16px">Chuquicamata · Berg2 / Wikimedia Commons · CC BY-SA 4.0 · cropped and toned</small>':''}</html>`)
       await p.evaluate(()=>{
         const h=document.querySelector('h1')
         for(let font=parseInt(getComputedStyle(h).fontSize);h.scrollHeight>336 || h.scrollWidth>592;){

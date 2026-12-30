@@ -4,6 +4,18 @@ import {readFileSync} from 'node:fs'
 import {future,futureChapters} from '../future.mjs'
 const read=file=>readFileSync('dist/'+file,'utf8')
 const topics=futureChapters.flatMap(c=>c.topics)
+for(const prefix of ['','en/'])test('3特集の回次と序章を除くテーマ数 /'+prefix,()=>{
+  const hub=read(prefix+'index.html')
+  for(const [i,slug] of ['metals','nobel','future'].entries()){
+    const count=[16,12,12][i]
+    const label=prefix?`Feature ${i+1} · Introduction + 4 chapters · ${count} topics`:`特集 第${i+1}回　序章＋全4章・${count}テーマ`
+    assert.ok(hub.includes(label)&&read(prefix+slug+'/index.html').includes(label))
+  }
+  for(const path of ['future/','future/introduction/']){
+    const html=read(prefix+path+'index.html')
+    assert.ok(html.includes('src="/west-cover.jpg"')&&html.includes('Christophe Roux')&&html.includes('creativecommons.org/licenses/by/4.0/'))
+  }
+})
 test('第3特集の調査項目と比較条件',()=>{
   assert.deepEqual(futureChapters.map(c=>c.topics.length),[3,3,3,3])
   assert.equal(new Set(topics.map(x=>x.id)).size,12)

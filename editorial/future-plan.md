@@ -2,7 +2,7 @@
 
 [日本語](https://features.bussei.jp/future/) ／ [English](https://features.bussei.jp/en/future/)
 
-第1特集は供給と循環、第2特集は発見を支えた実験を扱った。今回は、発電・蓄電と輸送・計算・宇宙探査の各分野で、実験室から実機に移すと何が変わるかを追う。表紙はトカマクの一部を切り開いたオリジナルの模式図。実機の縮尺や発光色は再現していない。
+第1特集は供給と循環、第2特集は発見を支えた実験を扱った。今回は、発電・蓄電と輸送・計算・宇宙探査の各分野で、実験室から実機に移すと何が変わるかを追う。表紙は[核融合実験装置WESTの内部](https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_Tokamak_WEST.jpg)（2018年、Christophe Roux / IRFM、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）。2026年12月31日にWikimedia Commonsの1280 px版を取得。表示時にトリミングと色調調整を行う。序章で扱うITERとは異なる装置。
 
 ## 公開範囲
 

@@ -33,7 +33,7 @@ for(const en of [false,true]){
       assert.ok(collection.includes('<title>'+titles[i]+' | Bussei Features</title>'))
       assert.ok(collection.includes('<h1>'+titles[i]+'</h1>'))
       assert.ok(collection.includes('>'+titles[1-i]+'<span'))
-      assert.doesNotMatch(hub+collection,/特集[１２12]|Series [12]\b|Feature [12]\b/)
+      assert.ok(collection.includes(en?'Feature '+(i+1)+' · Introduction':'特集 第'+(i+1)+'回　序章＋全4章'))
     }
     for(const group of plan)for(const [,,slug] of group.topics){
       const story=html(slug)

@@ -21,12 +21,11 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
   for(const {article} of available)if(!bySlug.has(article))throw Error('Missing article '+article)
   const publishedCount=1+minerals.reduce((n,row)=>n+(row.articles?.length||0),0)
   const progress=choose('序章を含めて'+publishedCount+'本公開中',publishedCount+' articles available')
-  const count=futureChapters.flatMap(c=>c.topics).length
-  const summary=[
-    choose(`全${minerals.length}章・${publishedCount}本公開中`,`${minerals.length} chapters · ${publishedCount} articles available`),
-    choose(`序章＋全${chapters.length}章・${topics.length}テーマ`,`Introduction and ${chapters.length} chapters · ${topics.length} topics`),
-    choose(`特集 第3回　序章＋全${futureChapters.length}章・${count}テーマ`,`Feature 3 · Prologue and ${count} topics`)
-  ]
+  const summary=groups.map((group,i)=>{
+    const total=group.flatMap(c=>c.topics).length
+    return choose(`特集 第${i+1}回　序章＋全${group.length}章・${total}テーマ`,
+      `Feature ${i+1} · Introduction + ${group.length} chapters · ${total} topics`)
+  })
   const chapter=i=>choose(`第${i+1}章`,`Chapter ${i+1}`)
   const archiveTitle=choose('材料データ記事一覧','Materials archive')
   const status=choose(`序章を含めて${available.length+1}本公開中・${topics.length-available.length}本準備中`,
@@ -44,7 +43,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
         <p>${wrap(t(section.description))}</p>
         ${action}
       </div>
-      <img src="/${section.art}" width="${i===2?680:i?800:1920}" height="${i===2?440:i?1075:754}" alt="${i===2?"":i?choose('アルフレッド・ノーベルの肖像写真','Portrait of Alfred Nobel'):choose('チリのチュキカマタ銅鉱山、Berg2 撮影、CC BY-SA 4.0','Chuquicamata mine in Chile, photo by Berg2, CC BY-SA 4.0')}">
+      <img src="/${section.art}" width="${i===2?1280:i?800:1920}" height="${i===2?853:i?1075:754}" alt="${i===2?choose("核融合実験装置WESTの内部、Christophe Roux / IRFM 撮影、CC BY 4.0","Interior of WEST, Christophe Roux / IRFM, CC BY 4.0"):i?choose('アルフレッド・ノーベルの肖像写真','Portrait of Alfred Nobel'):choose('チリのチュキカマタ銅鉱山、Berg2 撮影、CC BY-SA 4.0','Chuquicamata mine in Chile, photo by Berg2, CC BY-SA 4.0')}">
     </${tag}>`
   }
   const sources=`<aside><h2>${t('データと出典について')}</h2><p>${t('各記事では、図表と本文に原著論文や公的統計などの出典を示します。実測値、推計値、予測値を区別し、対象年、単位、比較条件、集計方法を明記します。')}</p><p><a href="https://commons.wikimedia.org/wiki/File:Chuquicamata_Mine_Panorama.jpg">${choose('表紙写真　チリのチュキカマタ銅鉱山（2015年）','Cover photograph of the Chuquicamata mine in Chile (2015)')}</a> · Berg2 / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> ${choose('（トリミング・色調調整）','(cropped and toned)')}</p></aside>`

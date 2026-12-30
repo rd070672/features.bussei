@@ -1,4 +1,4 @@
-import {future,futureChapters} from './future.mjs'
+import {future,futureChapters,westCredit} from './future.mjs'
 import {introduction} from './future-text.mjs'
 import {figures} from './future-figures.mjs'
 import {futureIntro, futureTitle} from './routes.mjs'
@@ -58,7 +58,7 @@ export function futureArticle({t,choose:L,href,home}){
     <div class="story-path"><nav class="breadcrumbs" aria-label="${L('現在位置','Breadcrumb')}"><a href="${home}">Features</a><a href="${index}">${series}</a></nav></div>
     <article>
      <div class="feature-cover"><div class="copy"><div class="kicker" data-number="00"><span>${series} / ${intro}</span><b>2026.12.31</b></div><h1>${title}</h1><p>${description}</p></div>
-      <img src="/future-cover.svg" alt="" width="680" height="440"></div>
+      <img src="/${future.art}" alt="" width="1280" height="853"></div>
      <div class="column intro">${lead}</div>
      <div class="column">
       <nav class="probe-nav" aria-label="${L('問いから読む','Explore a question')}">${[
@@ -72,6 +72,7 @@ export function futureArticle({t,choose:L,href,home}){
        <div class="related-links"><a href="${index}#topics">${L('4章・12テーマの目次','All twelve topics')}</a><a href="${href('nobel')}">${L('量子トンネル効果','Quantum tunnelling')}</a><a href="${href('solar')}">${L('太陽電池の変換効率','Solar cell efficiency')}</a></div>
        <h2 id="sources">${methods}</h2>
        <p>${L('本文と図に原著・技術報告を示しました。試験条件と報告値、設計上の試算、読者が設定した仮定を分けています。異なる装置の値は性能順位を示しません。','The papers and reports are linked beside the text and figures. Reported observations, engineering projections and adjustable examples have different meanings. Values from different devices do not rank performance.')}</p>
+       <div class="refs">${westCredit(L)}</div>
        <div class="refs">${L('資料確認日','Accessed')} 2026-12-31 · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${futureIntro}">${L('資料の範囲・利用条件・再計算','Sources, terms and calculations (Japanese)')} ↗</a></div>
       </aside>
       <nav class="trail"><a class="back-index" href="${index}#overview">${L('特集の目次へ','Back to the collection')}</a></nav>
