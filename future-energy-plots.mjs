@@ -1,3 +1,4 @@
+import {extremesPlots} from './future-extremes-plots.mjs'
 import {computingPlots} from './future-computing-plots.mjs'
 import {deliveryPlots} from './future-delivery-plots.mjs'
 const mono=(x)=>`<mi mathvariant="normal">${x}</mi>`
@@ -6,6 +7,12 @@ const ratio=(n,d)=>`<mfrac><mrow>${n}</mrow><mrow>${d}</mrow></mfrac>`
 const op=x=>`<mo>${x}</mo>`
 const plus=op('+'),eq=op('=')
 const formulas={
+ exposure:'<mi>H</mi>'+eq+op('∫')+'<mi>q</mi>'+op('(')+'<mi>t</mi>'+op(')')+'<mspace width="0.2em"/>'+mono('d')+'<mi>t</mi>',
+ permeability:'<mi>Δ</mi><mi>p</mi>'+eq+ratio('<mi>μ</mi><mi>L</mi><mi>u</mi>','<mi>k</mi>'),
+ particles:'<mi>N</mi>'+eq+ratio('<mn>6</mn><mi>M</mi>','<mi>π</mi><mi>ρ</mi><msup><mi>d</mi><mn>3</mn></msup>'),
+ retained:'<mi>R</mi>'+op('(')+op('%')+op(')')+eq+'<mn>100</mn>'+op('×')+ratio(sub('S','8'),sub('S','0')),
+ ring:'<mi>f</mi>'+op('≈')+ratio('<mn>1</mn>','<mn>2</mn><mi>N</mi><mi>τ</mi>'),
+ success:sub('P','all')+eq+'<msup><mi>p</mi><mi>n</mi></msup>',
  resistance:sub('R','max')+eq+ratio(sub('T','max')+op('−')+sub('T','in'),'<mi>q</mi>'),
  hydraulic:sub('P','hyd')+eq+'<mi>Δ</mi><mi>p</mi><mover><mi>V</mi><mo>˙</mo></mover>',
  decay:sub('P','1')+op('(')+'<mi>t</mi>'+op(')')+eq+'<msup><mi>e</mi><mrow>'+op('−')+ratio('<mi>t</mi>',sub('T','1'))+'</mrow></msup>',
@@ -45,6 +52,8 @@ export function plots(id,L,ref){
     return `<div class="energy-bars"><small>${unit}</small>${rows.map(([label,value,fmt,highlight])=>`<div><span>${label}</span><i>${value==null?'':`<b class="${highlight?'hot':'cool'}" style="width:${100*value/max}%"></b>`}</i><strong>${fmt}</strong></div>`).join('')}</div>`
   }
   const calc=(name,min,max,step,x,unit,output,y,result)=>`<div class="energy-calc" data-balance="${id}" hidden><label>${name} <b data-x>${x}</b> ${unit}<input type="range" min="${min}" max="${max}" step="${step}" value="${x}"></label><div>${output} <output><b data-y>${y}</b> ${result}</output></div></div>`
+  const extremes=extremesPlots(L,figure,bars,calc)
+  if(extremes[id])return {...extremes,path:extremes[id]}
   const computing=computingPlots(L,figure,bars,calc)
   if(computing[id])return {...computing,path:computing[id]}
   const delivery=deliveryPlots(L,figure,bars,calc)

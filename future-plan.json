@@ -136,7 +136,8 @@
           "wear"
         ],
         "source": "NASA",
-        "url": "https://www.nasa.gov/missions/artemis/nasa-identifies-cause-of-artemis-i-orion-heat-shield-char-loss/"
+        "url": "https://www.nasa.gov/missions/artemis/nasa-identifies-cause-of-artemis-i-orion-heat-shield-char-loss/",
+        "article": "future-orion"
       },
       {
         "id": "moon",
@@ -146,7 +147,8 @@
           "wear"
         ],
         "source": "NASA NTRS",
-        "url": "https://ntrs.nasa.gov/citations/20230000758"
+        "url": "https://ntrs.nasa.gov/citations/20230000758",
+        "article": "future-moon"
       },
       {
         "id": "venus",
@@ -157,7 +159,8 @@
           "wear"
         ],
         "source": "NASA Glenn",
-        "url": "https://science.nasa.gov/science-research/science-enabling-technology/technology-highlights/electronics-demonstrate-operability-in-simulated-venus-conditions/"
+        "url": "https://science.nasa.gov/science-research/science-enabling-technology/technology-highlights/electronics-demonstrate-operability-in-simulated-venus-conditions/",
+        "article": "future-venus"
       }
     ]
   }

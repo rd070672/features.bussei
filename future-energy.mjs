@@ -4,10 +4,28 @@ import {futureIntro,futureTitle} from './routes.mjs'
 import {energyArt} from './future-energy-art.mjs'
 import {equation,plots} from './future-energy-plots.mjs'
 
-const chapters=['one','two','three'].map(key=>JSON.parse(readFileSync(new URL('./future-chapter-'+key+'.json',import.meta.url),'utf8')))
+const chapters=['one','two','three','four'].map(key=>JSON.parse(readFileSync(new URL('./future-chapter-'+key+'.json',import.meta.url),'utf8')))
 const stories=futureChapters.flatMap(c=>c.topics.filter(t=>t.article))
 const links=[{article:futureIntro,title:futureTitle},...stories]
 const sources={
+ ori:['NASA · Artemis I (2024), Investigation Process','https://www.nasa.gov/missions/artemis/nasa-identifies-cause-of-artemis-i-orion-heat-shield-char-loss/'],
+ under:['J. C. Ferguson et al. · Under Pressure (2026), abstract','https://ntrs.nasa.gov/citations/20260006849'],
+ post:['NASA · Artemis II (2026-10-15), post-flight assessment','https://www.nasa.gov/missions/artemis/artemis-2/rigorous-analysis-confirms-nasas-artemis-ii-heat-shield-performance/'],
+ darcy:['A. B. Oliver · NASA NTRS 20170004352 (2017), p. 5','https://ntrs.nasa.gov/api/citations/20170004352/downloads/20170004352.pdf#page=5'],
+ black:['J. Black &amp; A. Fritz · IEEE Aerospace (2023), Figs. 11–12, 19, Tables 8–12','https://ntrs.nasa.gov/citations/20230000758'],
+ cal:['R. J. Jones et al. · ICES-2026-264, Tables 2–3','https://ntrs.nasa.gov/citations/20260002935'],
+ roll:['S. McFarland et al. · ICES (2026), Ortho Fabric Tumbler Dust Results','https://ntrs.nasa.gov/citations/20260005416'],
+ optical:['R. J. Jones et al. · ICES-2026-164, Table 3, Fig. 4','https://ntrs.nasa.gov/citations/20260002937'],
+ venera:['NASA Astrobiology · Venus’ Role in Understanding Habitable Worlds','https://astrobiology.nasa.gov/news/venus-role-in-understanding-habitable-worlds/'],
+ osc:['P. G. Neudeck et al. · AIP Advances (2016), Figs. 1–4','https://doi.org/10.1063/1.4973429'],
+ glenn:['NASA Glenn · GEER, April 2016 test','https://science.nasa.gov/science-research/science-enabling-technology/technology-highlights/electronics-demonstrate-operability-in-simulated-venus-conditions/'],
+ sic:['P. G. Neudeck et al. · IEEE JEDS (2018 online), Fig. 3','https://doi.org/10.1109/JEDS.2018.2882693'],
+ clock:['NASA Glenn · Venus Overview (2023), slide 21','https://ntrs.nasa.gov/api/citations/20230009203/downloads/VSE%20311%20Venus%20Overview%20Hunter%20fin%201.pdf#page=21'],
+ guide4:['NASA Glenn · JFET IC Technical Guide','https://www.nasa.gov/glenn/research/silicon-carbide-electronics-sensors/junction-field-effect-transistor-integrated-circuit-technical-guide/'],
+ gap:['NASA · Wide Band-Gap Devices (2023), slide 18','https://ntrs.nasa.gov/api/citations/20230010437/downloads/20230010437-Osheroff-2023-SC-Presentation_v2.pdf#page=18'],
+ gaa:['A. Masurkar et al. · APL Electronic Devices (2026), abstract','https://doi.org/10.1063/5.0350448'],
+ sensor:['NASA · Sensor System Development for Long-Lived Venus (2025), chemical microsensors','https://ntrs.nasa.gov/citations/20250007557'],
+ tech:['NASA Glenn · 175-transistor clock ICs, 2018 tests','https://science.nasa.gov/science-research/science-enabling-technology/technology-highlights/integrated-circuits-to-enable-exploration-of-the-harshest-environments-in-solar-system/'],
  wu:['Z. Wu et al. · Nature Electronics (2025), Figs. 1–4, Methods','https://doi.org/10.1038/s41928-025-01449-4'],
  erp:['R. van Erp et al. · Nature (2020), abstract','https://doi.org/10.1038/s41586-020-2666-1'],
  xiao:['W. Xiao et al. · Nature Electronics (2026), abstract','https://doi.org/10.1038/s41928-026-01724-y'],
@@ -43,6 +61,9 @@ const sources={
  mn:['D. Wang et al. · Nature Communications (2024), Supplementary Fig. 60','https://doi.org/10.1038/s41467-024-54646-8']
 }
 const reading={
+ orion:[['future-fusion','核融合炉の壁が受ける熱','Heat flux in fusion'],['future-pipeline','き裂の成長を測る','Measuring crack growth'],['future-cooling','熱流束と最高温度','Heat flux and peak temperature']],
+ moon:[['future-orion','耐熱材とガスの通り道','Permeability of a heat shield'],['future-solid-cell','圧力で変わる接触面','Contact under pressure'],['future-tandem','太陽光の吸収と発電','Solar absorption and conversion']],
+ venus:[['future-cooling','チップを冷やす水路','Cooling microchannels'],['future-quantum','回路の寿命を測る','Measuring lifetime'],['https://review.bussei.jp/topic/2604/2026-04_TBC-Ga2O3-SiC','炭化ケイ素と酸化物の界面','Silicon carbide and oxide interfaces (Japanese)']],
  cooling:[['future-fusion','核融合炉の冷却','Cooling a fusion reactor'],['thermal','銅の熱伝導率','Thermal conductivity of copper'],['future-photonics','光変調器と発熱','Modulation and heat']],
  quantum:[['superconductivity','超伝導の臨界温度','Superconducting transitions'],['nobel','量子トンネル効果','Quantum tunnelling'],['future-cable','超電導ケーブルの損失','Superconducting cable losses']],
  photonics:[['future-cooling','チップの冷却','Cooling chips'],['future-quantum','共振器の損失','Resonator losses'],['wire','銅線とアルミ線','Copper and aluminium wires']],
@@ -60,11 +81,11 @@ export function energyArticle({t,choose:L,href,home},index){
  const chapterName=L('第'+(chapterIndex+1)+'章','Chapter '+(chapterIndex+1))
  const number=String(index+1).padStart(2,'0')
  const series=t(future.title), title=t(item.title), description=t(item.focus)
- const headline=title.replace(/(全固体電池は、|強く|押さえなくても|天然ガスの配管で|超電導送電は、|冷却を含めても|チップに|水路を刻むと、|量子ビットの|情報は、|どこへ|光で|チップをつなぐと、|電力は)/g,'$1<wbr>')
+ const headline=title.replace(/(全固体電池は、|強く|押さえなくても|天然ガスの配管で|超電導送電は、|冷却を含めても|チップに|水路を刻むと、|量子ビットの|情報は、|どこへ|光で|チップをつなぐと、|電力は|宇宙船の耐熱材は、|なぜ予想外に|月の砂は、|宇宙服を|どれだけ|金星の地表で、|電子回路は)/g,'$1<wbr>')
  const group=href(future.id)+'#'+chapter.id
  const label=chapterName+' · '+number
  const nav=links.map((x,i)=>{
-   const name=`<small>${i?'0'+i:L('序章','Intro')}</small>${t(x.title)}`
+   const name=`<small>${i?String(i).padStart(2,'0'):L('序章','Intro')}</small>${t(x.title)}`
    return x===item?`<strong aria-current="page">${name}</strong>`:`<a href="${href(x.article)}">${name}</a>`
  }).join('')
  const ref=keys=>keys.split(',').map(k=>{

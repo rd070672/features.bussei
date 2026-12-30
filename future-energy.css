@@ -36,7 +36,20 @@
 .energy-story .energy-bars>div>span{overflow-wrap:anywhere}
 .energy-calc input:focus-visible{outline-offset:1px}
 
-.energy-story:is([data-chapter="delivery"],[data-chapter="computing"]) .feature-cover .copy h1:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
+.energy-story:is([data-chapter="extremes"],[data-chapter="delivery"],[data-chapter="computing"]) .feature-cover .copy h1:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
 .delivery-pairs strong:nth-child(2){color:var(--blue)}
 .delivery-pairs strong:last-child{color:var(--copper)}
 .energy-story[data-chapter="computing"] :is(h2,h3){text-wrap:balance}
+.energy-story[data-chapter="extremes"] :is(h2,h3){text-wrap:balance}
+.extreme-grid,.extreme-ranges{font-size:clamp(12px,2.3cqi,16px);font-variant-numeric:tabular-nums}
+.extreme-grid{display:grid;grid-template-columns:auto repeat(var(--steps),minmax(0,1fr));align-items:center;gap:5px;text-align:center}
+.extreme-grid strong{text-align:start}
+.extreme-grid .phase{display:grid;align-items:center;height:100%;min-height:3.1em;overflow-wrap:anywhere}
+.extreme-grid .hot{background:#ffc396;color:#42200b}
+.extreme-grid .on{background:#8be4d4;color:#0b3532}
+.extreme-grid .off{background:var(--vp-c-bg-soft);outline:1px dashed var(--line);outline-offset:-1px}
+.extreme-ranges>div{display:grid;grid-template-columns:4.8em 1fr 5.1em;align-items:center;margin-top:10px;gap:8px}
+.extreme-ranges i{background:var(--vp-c-bg-soft)}
+.extreme-ranges b{display:block;height:16px;background:var(--blue)}
+.extreme-ranges strong{text-align:end}
+.extreme-ranges div small{display:flex;justify-content:space-between}

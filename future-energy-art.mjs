@@ -5,6 +5,33 @@ const arrow=(x,y,h,c)=>`<path d="M${x} ${y}v${h}m-7 -8l7 8 7 -8" fill="none" str
 const circle=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
 const gold='#ffcd79',blue='#60c7ed',teal='#79ebd5',coral='#ff9670',navy='#102943'
 const art={
+orion:()=>`
+    ${range(6).map(i=>arrow(45+i*54,8,42,coral)).join('')}
+    ${tile(18,146,328,67,'#c4e4db')+tile(18,214,328,17,'url(#steel)')+tile(18,122,328,35,coral)}
+    <path d="M18 67H202L232 93 301 96 324 67H346V125H18Z" fill="#526378"/>
+    <path d="M205 49L219 20 274 32 299 65 253 68Z" fill="#8699a0"/>
+    <path d="M226 84L247 108 239 125M298 86L272 117 287 126" stroke="${navy}" fill="none" stroke-width="5"/>
+    ${range(3).map(i=>`<g transform="translate(${49+i*53} 0)"><path d="M0 140q15-24 0-40t0-42" stroke="${navy}" fill="none" stroke-width="13"/>${range(4).map(j=>circle([0,6,-4,-4][j],133-j*22,3.7,gold)).join('')}</g>`).join('')}
+    ${range(8).map(i=>circle(194+i*18,138+(i%3)*4,5,gold)).join('')}
+    ${[81,109,140].map((y,i)=>circle(261,y,4+i,gold)).join('')}`,
+  moon:()=>`
+    <g transform="translate(26 17) rotate(-7 156 110)">
+    ${range(10).map(i=>tile(3+i*31,0,24,220,'url(#steel)')).join('')}
+    ${range(7).map(j=>tile(0,4+j*31,309,23,j%2?'#77c0c2':'#b5e1d7')+
+      range(5).map(i=>tile(3+(2*i+j%2)*31,0+j*31,24,31,'url(#steel)')).join('')).join('')}
+    ${[[21,72,13],[85,122,17],[134,66,11],[203,176,18],[252,42,14],[221,110,9],[154,111,6],[270,158,10],[49,164,7],[87,191,11],[159,39,6],[118,134,7]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${x}) scale(${r/10})"><path d="M-10 -3L-2 -12 8 -6 10 3 0 12 -8 5Z" fill="#243346"/><path d="M-10 -3L-2 -12 8 -6 0 1Z" fill="#6c7f8b"/><path d="M8 -6L0 1 0 12 10 3Z" fill="#48596b"/></g>`).join('')}
+    <path d="M98 76q20 10 31 1m-22 10q27 2 34 15m-30-23q12-20 10-26" fill="none" stroke="#fff1bc" stroke-width="3"/>
+    </g>`,
+  venus:()=>`
+    <rect x="19" y="22" rx="36" width="220" height="210" fill="#b35f36" stroke="url(#steel)" stroke-width="13"/>
+    ${range(5).map(i=>`<path d="M${47+i*37} 70q-11-8 0-16t0-14M${47+i*37} 214q-11-8 0-16t0-14" stroke="${gold}" stroke-width="3" fill="none"/>`).join('')}
+    ${tile(47,84,133,88,'url(#steel)')+tile(68,96,89,64,navy)}
+    ${range(6).map(i=>tile(77+i*13,101,5,10,gold)+tile(77+i*13,145,5,10,gold)).join('')}
+    ${tile(83,117,60,21,teal)+tile(221,93,36,69,'url(#steel)')}
+    ${[111,146].map(y=>tile(158,y,133,5,gold)).join('')}
+    ${tile(274,84,84,91,navy)}
+    <path d="M280 145h9v-35h14v35h16v-35h14v35h16" stroke="${teal}" stroke-width="4" fill="none"/>`,
+
 cooling:()=>`
     ${tile(24,38,316,161,'url(#steel)')+tile(24,201,316,14,coral)}
     ${range(4).map(i=>`<g transform="translate(${35+i*76} 0)">

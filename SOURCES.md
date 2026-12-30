@@ -722,6 +722,34 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [Daudlin et al., Three-dimensional photonic integration for ultra-low-energy, high-bandwidth interchip data links, Nature Photonics 19, 502–509 (2025)](https://doi.org/10.1038/s41566-025-01633-0) 要旨、図1。記事図4は10 Gbit/sでの送受信回路50＋70＝120 fJ/bit。80チャネル同時動作の換算は120 × 10 × 80 / 1000 ＝ 96 mW。
 - [Chen et al., Energy Efficient and High Bandwidth Quantum Dot Comb Laser Based Silicon Microring Transmitter for Optical Interconnects, IEEE JSTQE (2024年オンライン公開)](https://doi.org/10.1109/JSTQE.2024.3432313) 要旨、光源を含む送信側。[Intel, Intel Demonstrates First Fully Integrated Optical I/O Chiplet (2024)](https://www.intel.com/content/www/us/en/newsroom/news/intel-unveils-first-integrated-optical-io-chiplet.html) 発表本文、同一パッケージの光I/Oと着脱式光モジュールに関するメーカー比較。電気配線との比較や別装置の数値の加算には用いない。
 
+## 特集 第3回　第4章　極限環境で使う
+
+2026年12月31日確認。日英共通。NASA公開報告書、学会発表と原著論文に基づく。図、表紙の模式図、数式、操作図は編集部作成。原文・写真・図版・配布データの転載はせず、公表事実と必要な数値を出典とともに示した。各原資料の利用条件はリンク先の権利表示に従う。試験条件の仮定と末尾の検証案は実測結果と区別した。未報告の誤差や故障時刻を補っていない。
+
+<a name="source-future-orion"></a>
+### 10　[宇宙船の耐熱材は、なぜ予想外に剥がれたか](https://features.bussei.jp/future/orion/)
+
+- [NASA, NASA Identifies Cause of Artemis I Orion Heat Shield Char Loss (2024)](https://www.nasa.gov/missions/artemis/nasa-identifies-cause-of-artemis-i-orion-heat-shield-char-loss/) 調査過程、飛行前後のアークジェット試験、比較試験片の説明。図1はガスの経路を図式化。約200試料、加熱試験8シリーズ計121件。船内温度は華氏70度台半ばを約24 ℃に換算。
+- [Oliver, Decoupled Method for Reconstruction of Surface Conditions From Internal Temperatures On Ablative Materials With Uncertain Recession Model (2017)](https://ntrs.nasa.gov/citations/20170004352) 要旨、p. 5。表面後退と温度記録からの逆推定、熱分解ガス流れのモデル。図2の外部熱入力は説明用に設定。10秒ごとに（100, 100, 0, 0）または（100, 0, 0, 100）W/cm²を与え、いずれも総量は2,000 J/cm²。実機の加熱率を復元した図ではない。図3は定常・密度変化無視で Δp ＝ μLu/k、浸透率を基準の x ％とすると圧力差は100/x倍。温度依存性、圧縮性、熱分解による生成項を省いた。
+- [Ferguson et al., Under Pressure: The Artemis I Heatshield Char Loss Investigation and Artemis II’s Successful Entry (2026)](https://ntrs.nasa.gov/citations/20260006849) 要旨、軌道変更と後続機の製造対策。[NASA, Rigorous Analysis Confirms NASA’s Artemis II Heat Shield Performance (2026年10月15日)](https://www.nasa.gov/missions/artemis/artemis-2/rigorous-analysis-confirms-nasas-artemis-ii-heat-shield-performance/) 飛行後評価、回収直後の写真説明。図4は皿状部の脱落箇所数、100 × (1 − 9/103) ≈ 91.3％減。186個はアルテミスIIのブロック数。脱落質量、面積、損傷ブロック率や危険度に換算しない。
+
+<a name="source-future-moon"></a>
+### 11　[月の砂は、宇宙服をどれだけすり減らすか](https://features.bussei.jp/future/moon/)
+
+- [Black & Fritz, Investigating Abrasion Effects of Lunar Simulant Grain Sizes on Candidate Spacesuit Fabric, IEEE Aerospace (2023)](https://ntrs.nasa.gov/citations/20230000758) 図11〜12、19〜21、表8〜12、Discussion。記事図1は粒の移動の模式図。図2はLHS-1Dの報告範囲、OB-1Aのふるい区分。13 rpm × 60 × 8 ＝ 6,240回転。固定試料と袋の試験法が異なり、表10の条件別引張試験には反復がない。粒子数の式は単一粒径の球を仮定し、1個の質量 πρd³/6 から導出した。仮に400 g、3 g/cm³、直径0.01 cmなら約2.55億個、0.005 cmなら約20.4億個。
+- [Jones et al., Artemis Suit Material Effects of Calendaring Woven Fabrics on Dust Resistance, ICES-2026-264](https://ntrs.nasa.gov/citations/20260002935) 表2、3、図5。CSM-LHT-1、セラミックス媒体各1 lb、8時間。図3はASTM D5035による引張強さの平均値（lbf/in）。未加工の保持率100 × 297/395 ≈ 75.2％、加工は100 × 260/403 ≈ 64.5％。試験後の加工の有無で比較すると100 × (260/297 − 1) ≈ −12.5％。表注にある前年との相違を考慮し、別報の値と合算していない。0.024、0.017 inは25.4倍してmm表示。
+- **原報内の数値の相違**　表3と[McFarlandらの発表資料 (2026年7月14日)、Ortho Fabric Tumbler Dust Results](https://ntrs.nasa.gov/citations/20260005416) は通過量109 → 2 g/m²（約98％減）、付着量341 → 277 g/m²（約19％減）で一致。表3に対応する本文中の未加工値は順に165、284 g/m²と異なる。原因は未確認。記事では比較に用いた表を明示し、表7の別条件の値も混ぜていない。
+- [Jones et al., Artemis Suit Material Optical Property Testing of Dust Exposed Fabrics, ICES-2026-164](https://ntrs.nasa.gov/citations/20260002937) 表3、図4。図4は黒い裏当てで測ったOrthoの吸収率。NU-LHT-4M、ブラシ後0.452、吸引後0.362、試験前0.200。試験前の多層断熱材使用時は0.119。面積をcm²で入力し、増加分 (0.362 − 0.200) × 1,000 × 面積 / 10,000 W。月面での温度予測には使わない。
+
+<a name="source-future-venus"></a>
+### 12　[金星の地表で、電子回路は何日動くか](https://features.bussei.jp/future/venus/)
+
+- [NASA Astrobiology, Venus’ Role in Understanding Habitable Worlds](https://astrobiology.nasa.gov/news/venus-role-in-understanding-habitable-worlds/) ベネラ13号の127分。[NASA Glenn, Electronics Demonstrate Operability in Simulated Venus Conditions](https://science.nasa.gov/science-research/science-enabling-technology/technology-highlights/electronics-demonstrate-operability-in-simulated-venus-conditions/) 2016年4月、460 ℃、93 atm ≈ 9.42 MPa、12トランジスタ、設備都合で終了。
+- [Neudeck et al., Prolonged silicon carbide integrated circuit operation in Venus surface atmospheric conditions, AIP Advances 6, 125119 (2016)](https://doi.org/10.1063/1.4973429) 図1〜4。記事図1は測定経路、図2は段数 N、周波数 f（kHz）から 10⁶/(2Nf) ns で換算。代表値は3段1,260 kHz、11段245 kHz。図3の109 hは信号が安定していた時間、161 hは信号消失時点。試験後の25 ℃の再測定と高温時の動作確認を区別。
+- [NASA Glenn, JFET Integrated Circuit Technical Guide](https://www.nasa.gov/glenn/research/silicon-carbide-electronics-sensors/junction-field-effect-transistor-integrated-circuit-technical-guide/)、[NASA, Wide Band-Gap Devices (2023), p. 18](https://ntrs.nasa.gov/api/citations/20230010437/downloads/20230010437-Osheroff-2023-SC-Presentation_v2.pdf#page=18) SiとSiCのバンドギャップの目安。[Masurkar et al., Gate-all-around SiC JFETs operating from 25 to 600 °C in air over multiple thermal cycles, APL Electronic Devices 2, 046105 (2026)](https://doi.org/10.1063/5.0350448) 要旨、空気中3サイクル、計約50時間、600 ℃での電流比。
+- [Neudeck et al., Operational Testing of 4H-SiC JFET ICs for 60 Days Directly Exposed to Venus Surface Atmospheric Conditions, IEEE JEDS](https://doi.org/10.1109/JEDS.2018.2882693) 図3、[NASA書誌・要旨](https://ntrs.nasa.gov/citations/20205004603)、[2023年の報告スライド21](https://ntrs.nasa.gov/api/citations/20230009203/downloads/VSE%20311%20Venus%20Overview%20Hunter%20fin%201.pdf#page=21) 周波数はグラフから読んだ概数。[NASA Glennの報告](https://science.nasa.gov/science-research/science-enabling-technology/technology-highlights/integrated-circuits-to-enable-exploration-of-the-harshest-environments-in-solar-system/) 試験終了理由。図4は521/24 ≈ 21.7日、1,440/24 ＝ 60日。共に地上での右打ち切り。独立試行の例は p ＝ 0.5、n ＝ 2、10 の仮定であり、実機の信頼度推定ではない。
+- [NASA, Sensor System Development for Long-Lived Venus (2025)](https://ntrs.nasa.gov/citations/20250007557) Chemical Microsensors、SO₂測定とガスクロマトグラフとの比較。60日間の試験実績を探査機全体の稼働時間に外挿しない。
+
 ## 特集 第2回　第1章　光る、蓄える、読み出す
 
 <a name="source-blue-led"></a>
