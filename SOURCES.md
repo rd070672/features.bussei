@@ -598,3 +598,31 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [OCP MGX 2024 表8-3](https://www.opencompute.org/documents/mgx-accelerated-computing-rack-and-trays-specification-101024-pdf/#page=36) の抵抗は片道、インダクタンスは往復。いずれも計算値。20 RUの給電と電流波形は独自例。[軟質銅の密度](https://www.kemper-group.com/de-de/content/04-produkte/walzprodukte/datenblaetter/datenblatt-cu-etp-03-2024.pdf#page=2) と[抵抗率の近似式](https://doi.org/10.3390/electronics15194423) による均一導体換算。実機の設計図や実測重量ではない。
 - [Latifら](https://arxiv.org/abs/2507.16781) はプレプリント。GPU Burnの計算機平均値と構成差を照合。[Wadehraらの要旨](https://experts.mcmaster.ca/scholarly-works/3626002) は別用途。
 - [NVIDIA 2025](https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/) のラック母線と列への給電、[OCP Mt. Diablo 2026](https://www.opencompute.org/documents/mt-diablo-disaggregated-power-rack-specification-v1-0-0/) の8.1.2–3、[IEA 2025 Box 2.1](https://www.iea.org/files/ef5e9b70-3374-4caa-ba9d-19c72253bfc4/GlobalCriticalMineralsOutlook2025.pdf#page=111) の従来型を含む2030年の年需要を区別。
+
+<a name="source-nobel-introduction"></a>
+
+## 物質の常識を変えた発見　[序章「ノーベル賞を12の実験で読む」](https://features.bussei.jp/nobel/introduction/)
+
+2026年12月31日確認。[本文・図と計算](nobel-intro.mjs) ／ [検算](tests/nobel-intro.test.mjs) ／ [企画](NOBEL_PLAN.md)。論文や講演の文章・図版を転載せず、実験条件と数値に基づき解説と作図を行った。表紙は十回対称をモチーフにした装飾。実測した回折像ではない。
+
+図1と図2　[公式API](https://api.nobelprize.org/2.1/nobelPrizes?limit=1500&sort=asc) の部門、受賞年、受賞理由と[編集台帳](editorial/nobel-1901-2026.csv)を参照。[目次](nobel-plan.json)の企画IDごとに対応させた物理学賞11件と化学賞8件。共同受賞は部門・年ごとに1件とし、テーマに対応する功績を選んだ。材料関連の受賞全件の集計ではない。図1は以下の原著1報と関連する賞1件を各テーマから選び、1940〜2030年の共通軸に置いた。発表年は雑誌の掲載年を使い、Crossrefの書誌情報と照合した。図2は19件全ての公式記録へのリンクを持つ。
+
+| 企画 | 選んだ原著 | 図1の対応先 |
+| --- | --- | --- |
+| N01 | [Nakamura, Mukai &amp; Senoh · Appl. Phys. Lett. 64, 1687 (1994)](https://doi.org/10.1063/1.111832) | [物理学賞2014年](https://www.nobelprize.org/prizes/physics/2014/summary/) |
+| N02 | [Mizushima et al. · Mater. Res. Bull. 15, 783 (1980)](https://doi.org/10.1016/0025-5408(80)90012-4) | [化学賞2019年](https://www.nobelprize.org/prizes/chemistry/2019/summary/) |
+| N03 | [Baibich et al. · Phys. Rev. Lett. 61, 2472 (1988)](https://doi.org/10.1103/PhysRevLett.61.2472) | [物理学賞2007年](https://www.nobelprize.org/prizes/physics/2007/summary/) |
+| N04 | [Bardeen &amp; Brattain · Phys. Rev. 74, 230 (1948)](https://doi.org/10.1103/PhysRev.74.230) | [物理学賞1956年](https://www.nobelprize.org/prizes/physics/1956/summary/) |
+| N05 | [Devoret, Martinis &amp; Clarke · Phys. Rev. Lett. 55, 1908 (1985)](https://doi.org/10.1103/PhysRevLett.55.1908) | [物理学賞2025年](https://www.nobelprize.org/prizes/physics/2025/summary/) |
+| N06 | [Bednorz &amp; Müller · Z. Phys. B 64, 189 (1986)](https://doi.org/10.1007/BF01303701) | [物理学賞1987年](https://www.nobelprize.org/prizes/physics/1987/summary/) |
+| N07 | [Kroto et al. · Nature 318, 162 (1985)](https://doi.org/10.1038/318162a0) | [化学賞1996年](https://www.nobelprize.org/prizes/chemistry/1996/summary/) |
+| N08 | [Shirakawa et al. · J. Chem. Soc., Chem. Commun., 578 (1977)](https://doi.org/10.1039/C39770000578) | [化学賞2000年](https://www.nobelprize.org/prizes/chemistry/2000/summary/) |
+| N09 | [Li et al. · Nature 402, 276 (1999)](https://doi.org/10.1038/46248) | [化学賞2025年](https://www.nobelprize.org/prizes/chemistry/2025/summary/) |
+| N10 | [Shechtman et al. · Phys. Rev. Lett. 53, 1951 (1984)](https://doi.org/10.1103/PhysRevLett.53.1951) | [化学賞2011年](https://www.nobelprize.org/prizes/chemistry/2011/summary/) |
+| N11 | [De Rosier &amp; Klug · Nature 217, 130 (1968)](https://doi.org/10.1038/217130a0) | [化学賞1982年](https://www.nobelprize.org/prizes/chemistry/1982/summary/) |
+| N12 | [Murray, Norris &amp; Bawendi · J. Am. Chem. Soc. 115, 8706 (1993)](https://doi.org/10.1021/ja00072a025) | [化学賞2023年](https://www.nobelprize.org/prizes/chemistry/2023/summary/) |
+
+- 図3は[NISTの物理定数](https://physics.nist.gov/cuu/pdf/wallet_2022.pdf)と[Fanら (2023) p. 4](https://doi.org/10.1149/2162-8777/acf39d) に基づく。450 nmの単色近似で、外部量子効率は (1.5 mW / 20 mA) ÷ (2.7552 eV / e) ≈ 2.72%。530、630 nmは光出力と電流を固定した仮想例。図4は[2007年の解説](https://www.nobelprize.org/uploads/2018/06/popular-physicsprize2007.pdf#page=4)とN03による二つのスピンの模式図。
+- 図5はN05・N06、[Martinisら (1985) 図2](https://doi.org/10.1103/PhysRevLett.55.1543)、[Bednorzら (1987)](https://doi.org/10.1209/0295-5075/3/3/021) の測定対象を整理した。温度・試料を共通とみなさない。
+- 図6は [Songら (2023)](https://doi.org/10.1038/s44221-023-00103-7) の野外採水量（MOF-303の質量基準）と[Chenら (2026) 図5d〜g](https://doi.org/10.1038/s41467-026-76774-z) の密閉試験の総量。後者は脱着60分、吸着30分の16サイクル。両装置の運転条件、単位、分母を分けた。
+- 図7は[ブラッグの講演](https://www.nobelprize.org/uploads/2018/06/wl-bragg-lecture.pdf#page=3) の一次反射を仮定し、面間隔と波長をnmに統一。2θ = 2 arcsin(λ / 2d) を度に変換。図8はN01とN12の発光・吸収の違いを整理。粒径は[2023年の解説](https://www.nobelprize.org/uploads/2023/10/advanced-chemistryprize2023-2.pdf)でCdSeの約12〜115 Åを確認し、nmに換算した。

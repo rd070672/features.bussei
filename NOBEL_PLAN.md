@@ -4,11 +4,11 @@
 
 「青色LEDで、なぜ青だけが難しかったのか」。身近な製品から一つの問いを選び、原著のグラフを読み、物質を変えると測定値がどう動くかを試す。最後に、受賞理由が実験のどの部分に対応するかを公式記録で確かめる。
 
-全4章・12の問いを収録する。[第2章 2-2・量子トンネル](https://features.bussei.jp/nobel/quantum-tunneling/)を日英で公開し、ほか11本は準備中。企画IDと掲載番号を区別する。
+[序章「ノーベル賞を12の実験で読む」](https://features.bussei.jp/nobel/introduction/)と全4章・12の問いで構成する。序章には1テーマ1報の年表、実験と授賞理由の対応表、計算例を置く。全体の案内は12本の各論から独立させる。[第2章 2-2・量子トンネル](https://features.bussei.jp/nobel/quantum-tunneling/)を日英で公開し、ほか11本は準備中。企画IDと掲載番号を区別する。
 
 ## 入口は一つ、探し方は三つ
 
-[総合トップ](https://features.bussei.jp/)に[金属資源の科学](https://features.bussei.jp/metals/)と[物質の常識を変えた発見](https://features.bussei.jp/nobel/)を並べ、[物質の常識を変えた発見の英語版](https://features.bussei.jp/en/nobel/)にも同じ目次を置く。既刊の量子トンネル記事は両特集から同じURLへ案内する。現在は章別の目次と公式受賞記録へのリンクを掲載している。以下は記事の公開に合わせて拡張する案。
+[総合トップ](https://features.bussei.jp/)に[金属資源の科学](https://features.bussei.jp/metals/)と[物質の常識を変えた発見](https://features.bussei.jp/nobel/)を並べ、[物質の常識を変えた発見の英語版](https://features.bussei.jp/en/nobel/)にも同じ目次を置く。既刊の量子トンネル記事は両特集から同じURLへ案内する。序章と各論の対応は[年表と出典](nobel-intro.mjs)と[検算](tests/nobel-intro.test.mjs)で管理する。以下は記事の公開に合わせて拡張する案。
 
 1. **製品・現象から探す**　スマートフォンの光、電池、磁気記録から最初の3本へ。何が測れれば疑問に答えられるかを各カードの1行目に置く。
 2. **年から探す**　物理と化学を2段に並べる。受賞年、原著発表年、実証年を異なる記号で示す。共同受賞は授賞理由の部分ごとに開き、他の功績を消さない。モバイルは年代を選ぶ縦の一覧にする。

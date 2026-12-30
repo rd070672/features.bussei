@@ -1,0 +1,53 @@
+/* The date axis has a single scale in all three orders. */
+.discover-clock{font-variant-numeric:tabular-nums;line-height:1.42;font-size:15px;--warm:#aa4d0c}
+.dark .discover-clock{--warm:#ffb877}
+.discover-clock :is(.clock-row,.clock-key){display:grid;grid-template-columns:27% 3.1em minmax(0,1fr) 3.1em;align-items:center;column-gap:8px;border-bottom:1px solid var(--line);text-decoration:none;margin:0}
+.clock-key{font-size:1em;padding:12px 0;color:var(--muted,var(--vp-c-text-2))}
+.clock-key div{display:grid;grid-template-columns:repeat(3,1fr) 0;color:var(--vp-c-text-2);line-height:1}
+.clock-key div span{width:3em;text-align:center;margin-left:-1.5em;font-size:12px}
+.clock-key>span,.discover-clock .clock-key>b{font-size:.87em}
+.clock-key div span:first-child{margin-left:0;text-align:left}
+.clock-key div span:last-child{margin-left:-3em;text-align:right}
+.discover-clock .clock-row{font-weight:560;color:var(--vp-c-text-1);min-height:40px}
+.clock-row:is(:hover,:focus-visible){background:var(--rail-bg)}
+.clock-row:is(:hover,:focus-visible)>span{text-decoration:underline;text-underline-offset:.22em}
+.clock-row>span{display:flex;align-items:baseline;gap:8px;padding-block:6px;color:var(--sea)}
+.clock-row small{font-size:.83em;color:var(--vp-c-text-2);white-space:nowrap}
+.discover-clock b{text-align:center;font-size:.94em;color:var(--sea);font-weight:630}
+.discover-clock b:last-child{color:var(--warm)}
+.clock-row i{display:block;position:relative;height:100%;border-right:1px solid var(--edge);background:linear-gradient(90deg,var(--edge) 1px,transparent 1px) 0 0 / calc(100% / 3) 100%}
+.clock-row em{position:absolute;top:50%;height:2px;transform:translateY(-50%);background:currentColor;color:var(--vp-c-text-2)}
+.clock-row em:before,.clock-row em:after{content:"";position:absolute;top:50%;width:9px;height:9px}
+.clock-row em:before{left:0;background:var(--sea);transform:translate(-50%,-50%);border-radius:50%}
+.clock-row em:after{right:0;background:var(--warm);transform:translate(50%,-50%)}
+.clock-row[data-soon=true] em{height:12px;background:linear-gradient(to top right,transparent 40%,currentColor 40% 60%,transparent 60%)}
+.clock-row[data-soon=true] em:before{top:0}
+.clock-row[data-soon=true] em:after{top:100%}
+.prize-matrix>div{display:grid;align-items:center;grid-template-columns:1fr 1.8fr 1fr;gap:12px;border-bottom:1px solid var(--line);padding:12px 0;line-height:1.6}
+.prize-matrix strong{font-weight:650}
+.prize-matrix a{display:block;font-size:.94em;padding:3px 0}
+.spin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3cqi,28px)}
+.spin-case{display:flex;flex-direction:column;gap:10px;line-height:1.6}
+.spin-stack{display:flex;align-items:stretch;text-align:center}
+.spin-stack>*{padding:10px 4px;flex:1;color:var(--vp-c-text-1);font-weight:650;background:var(--rail-bg);white-space:nowrap}
+.spin-stack span{background:var(--line);color:var(--vp-c-text-1)}
+.spin-stack b{color:white;background:#17625f}
+.spin-case>b{margin-top:auto;color:var(--sea)}
+.prologue .column .spin-case p{font-size:1em;line-height:1.65;margin:0;text-align:left}
+@container(max-width:610px){
+ .discover-clock{font-size:13px}
+ .discover-clock :is(.clock-row,.clock-key){grid-template-columns:30% 2.65em minmax(0,1fr) 2.65em;column-gap:6px}
+ .clock-key div span{font-size:10px}
+ .clock-key div span:nth-child(2),.clock-key div span:nth-child(3){visibility:hidden}
+ .clock-row>span{display:block;font-size:12px;overflow-wrap:anywhere}
+ .clock-row small{display:block;line-height:1.2}
+ .clock-row em:before,.clock-row em:after{width:7px;height:7px}
+ .prize-matrix>div{grid-template-columns:1fr auto;gap:3px 6px;font-size:13px}
+ .prize-matrix span:last-child{grid-column:2;grid-row:1/3;text-align:right}
+ .prize-matrix a{padding:7px 0}
+ .spin-case{font-size:13px}
+ .spin-stack>*{padding:9px 1px}
+ .ore-table table{table-layout:fixed;overflow-wrap:anywhere}
+ .ore-table :is(td,th):lang(ja){text-wrap:balance}
+ .ore-table :is(td,th){padding:9px 4px}
+}

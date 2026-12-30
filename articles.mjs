@@ -22,7 +22,8 @@ import {evidence} from './evidence-articles.mjs'
 import {studies} from './studies.mjs'
 import {more} from './more.mjs'
 import {mcs,sourceName,chartData,ratioKeys} from './models.mjs'
-import {pagePath} from './routes.mjs'
+import {pagePath,introId} from './routes.mjs'
+import {introduction} from './nobel-intro.mjs'
 export const checked='2026-12-30'
 const link=(url,label)=>{
   // Legacy article modules refer to internal pages by their data keys.
@@ -52,6 +53,7 @@ export function articles(en,data){
   const tables=keys=>keys.map(k=>page(data[k].page,k)).join(' · ')
   const copper=copperArticles(en,t,notes)
   return {
+    [introId]:introduction({t,en,link}),
     ...more(en,t,link,notes,app),
     ...studies(en,t,link,notes,app),
     ...evidence(en,t,link,notes,app),

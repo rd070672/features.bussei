@@ -1,3 +1,4 @@
+import {introId,introTitle} from './routes.mjs'
 import {future,futureChapters,futureContents} from './future.mjs'
 import {mineralContents} from './mineral-index.mjs'
 import {illustration} from './art.mjs'
@@ -23,22 +24,19 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
   const count=futureChapters.flatMap(c=>c.topics).length
   const summary=[
     choose(`全${minerals.length}章・${publishedCount}本公開中`,`${minerals.length} chapters · ${publishedCount} articles available`),
-    choose(`全${chapters.length}章・${topics.length}テーマ`,`${chapters.length} chapters · ${topics.length} topics`),
+    choose(`序章＋全${chapters.length}章・${topics.length}テーマ`,`Introduction and ${chapters.length} chapters · ${topics.length} topics`),
     choose(`特集 第3回　序章＋全${futureChapters.length}章・${count}テーマ`,`Feature 3 · Prologue and ${count} topics`)
   ]
   const chapter=i=>choose(`第${i+1}章`,`Chapter ${i+1}`)
   const archiveTitle=choose('材料データ記事一覧','Materials archive')
-  const status=choose(`${available.length}本公開中・${topics.length-available.length}本準備中`,
-    `${available.length} ${available.length===1?'article':'articles'} available · ${topics.length-available.length} in preparation`)
+  const status=choose(`序章を含めて${available.length+1}本公開中・${topics.length-available.length}本準備中`,
+    `${available.length+1} articles including the introduction · ${topics.length-available.length} in preparation`)
   const wrap=s=>choose(s.replace(/(鉱山から|先端材料、|そして|資源循環へ。|金属の供給を|左右する|技術と経済を、|実験と統計から|ノーベル物理学賞・|化学賞に|輝いた研究は、|物質の見方を|どう変えたのか。|原著論文の|図と実験から|つながりを、|元素の産地や|材料の性能、|研究の動向を|物理学賞と|化学賞の|受賞研究を、|原著論文から)/g,'$1<wbr>'),s)
-  const leadTitle=slug=>slug==='atlas'?t('元素資源の世界地図を読む'):
-    slug==='nobel'?t('量子トンネル効果を読む'):t(bySlug.get(slug).title)
   function banner(section,i,index){
     const h=index?'h2':'h1', tag=index?'a':'div'
     const open=index?` href="${href(section.id)}"`:''
-    const featured=i===0?live[0][2]:available[0]?.article
     const action=index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:
-      i===2?`<a class="open-series" href="#overview">${choose('序章を読む','Read the prologue')}${arrow}</a>`:i===0?'':featured?`<a class="open-series" href="${href(featured)}">${leadTitle(featured)}${arrow}</a>`:''
+      i===2?`<a class="open-series" href="#overview">${choose('序章を読む','Read the prologue')}${arrow}</a>`:i===0?'':`<a class="open-series" href="${href(introId)}">${choose("序章を読む","Read the introduction")}${arrow}</a>`
     return `<${tag} class="series-cover ${section.id}"${open}>
       <div class="series-title">
         <div class="series-mark"><strong>${summary[i]}</strong></div>
@@ -55,7 +53,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
       return `<a href="${href(section.id)}#${group.id}"><span class="chapter-label">${chapter(j)}</span><strong>${t(group.heading??group.name)}</strong>${arrow}</a>`
     }).join('')
     const archive=plan.map(g=>`<a hidden id="${g.id}" data-subject href="${href(section.id)}#${g.id}">${t(g.name)}</a>`).join('')
-    const cross=i===2?`<div class="preview"><p>${choose("序章公開中・各論準備中","Prologue available · Articles in preparation")}</p><a href="${href(section.id)}#overview">${t("実験の記録をどう読むか")}${arrow}</a></div>`:i===1&&available.length?`<div class="preview"><p>${status}</p><a href="${href(available[0].article)}">${t(bySlug.get(available[0].article).title)}${arrow}</a></div>`:`<div class="preview"><p>${progress}</p><a href="${href('atlas')}">${t(bySlug.get('atlas').title)}${arrow}</a></div>${archive}`
+    const cross=i===2?`<div class="preview"><p>${choose("序章公開中・各論準備中","Prologue available · Articles in preparation")}</p><a href="${href(section.id)}#overview">${t("実験の記録をどう読むか")}${arrow}</a></div>`:i===1?`<div class="preview"><p>${status}</p><a href="${href(introId)}"><small>${choose("序章","Intro")}</small> ${t(introTitle)}${arrow}</a>${available.slice(0,1).map(({article})=>`<a href="${href(article)}">${t(bySlug.get(article).title)}${arrow}</a>`).join("")}</div>`:`<div class="preview"><p>${progress}</p><a href="${href('atlas')}">${t(bySlug.get('atlas').title)}${arrow}</a></div>${archive}`
     return `<section class="shortcuts ${section.id}">
       <h2><span>${t(section.title)}</span>${t('章から探す')}</h2>
       <nav aria-label="${t(section.title)}${choose('の目次',' contents')}">${links}</nav>${cross}
@@ -111,6 +109,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     }).join('\n')
     return `<section class="chapter" id="${group.id}"><h2><span>${chapter(i)}</span>${t(group.name)}</h2><ul>${rows}</ul></section>`
   }
+  const introduction=`<a class="prize-intro" id="introduction" href="${href(introId)}"><small>${choose('序章','Introduction')}</small><strong>${t(introTitle)}${arrow}</strong><span>${choose('原著の発表年と受賞年から4章を見渡します。','Compare publication and award years across all four chapters.')}</span></a>`
   const prizeNotice=`<div class="prize-note"><strong>${status}</strong><p>${t('受賞年のリンクから、ノーベル賞公式サイトの授賞理由を確認できます。')}</p></div>`
   const prizeSources=`<aside><h2>${t('データと出典について')}</h2><p>${t('章の構成とテーマの選定はBussei.jpによるものです。共同受賞の場合は、テーマに関連する功績に焦点を当てています。')}</p><p><a href="https://commons.wikimedia.org/wiki/File:AlfredNobel_adjusted.jpg">${choose('表紙写真　アルフレッド・ノーベルの肖像（1896年以前）','Cover photograph of Alfred Nobel, before 1896')}</a> · Gösta Florman / The Royal Library · Wikimedia Commons (public domain)</p></aside>`
   return {
@@ -120,12 +119,14 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
       `<details class="cu-library" id="library"><summary>${archiveTitle} <small>${choose('既刊を分野別に見る','Browse previously published articles')}</small></summary>
       <nav class="jump-links" aria-label="${archiveTitle}">${plan.map(g=>`<a href="#${g.id}">${t(g.name)}</a>`).join('')}</nav>`+
       plan.map(library).join('')+`<section class="subject" id="copper-archive"><h2>${choose('銅の計算例（旧版）','Copper calculations (archive)')}</h2><ul>${archive.map(r=>`<li><a class="story-link" href="${href(r.slug)}"><div class="thumb">${illustration(r.slug)}</div><div class="story-label"><h3>${t(r.title)}${arrow}</h3></div></a></li>`).join('')}</ul></section></details>`+sources),
-    'nobel-materials':collection(second,1,prizeNotice+'<div class="chapters">'+chapters.map(chapterList).join('')+'</div>'+prizeSources)
+    'nobel-materials':collection(second,1,introduction+prizeNotice+'<div class="chapters">'+chapters.map(chapterList).join('')+'</div>'+prizeSources)
   }
 }
 
 export function prizeRail(chapters,t,choose,href,current){
-  return `<div class="atlas-rail">${chapters.map(({id,name,topics},i)=>
+  const label='<small>'+choose('序章','Introduction')+'</small>'+t(introTitle)
+  const intro=current===introId?'<strong aria-current="page">'+label+'</strong>':'<a href="'+href(introId)+'">'+label+'</a>'
+  return `<div class="atlas-rail">${intro}${chapters.map(({id,name,topics},i)=>
     `<a href="${href('nobel-materials')}#${id}"><small>${choose('第'+(i+1)+'章','Chapter '+(i+1))}</small>${t(name)}</a>`+
     topics.map(({article,title},j)=>{
       if(!article)return ''

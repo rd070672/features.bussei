@@ -267,3 +267,11 @@
 .future-topics .topic{grid-template-columns:minmax(0,1fr) auto}
 @media(max-width:370px){.future .jump-links:lang(en){grid-template-columns:1fr}.future-topics .topic:lang(en){grid-template-columns:1fr}.future .chapter h2:lang(en){display:block}.future .chapter h2:lang(en) span{display:block}}
 .future-intro header small{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.55}
+
+/* The introduction precedes the four chapters and has its own address. */
+.nobel-materials .preview a{display:block;width:fit-content;line-height:1.6;margin:6px 0}
+.nobel-materials .preview small,.prize-intro small{font-size:.88em;font-weight:650;color:var(--bronze)}
+.prize-intro{display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap;padding:18px 0;color:var(--link);border-top:2px solid var(--bronze);margin-top:20px}
+.prize-intro span:not([aria-hidden]){color:var(--muted);font-size:14px}
+.prize-intro:hover strong{text-decoration:underline;text-underline-offset:.24em}
+@media(max-width:600px){.prize-intro{column-gap:9px}.prize-intro strong{font-size:15px}}

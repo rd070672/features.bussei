@@ -4,6 +4,8 @@
 
 ## 物質の常識を変えた発見（2026年12月31日）
 
+[序章「ノーベル賞を12の実験で読む」](https://features.bussei.jp/nobel/introduction/) は日本語5,151字、英語9,998文字。本文14節、図表8点、独立した式4点。4章12テーマから選んだ原著12本と、関連する物理学賞11件・化学賞8件を区別した。[図表の根拠と検算](../SOURCES.md#source-nobel-introduction)。
+
 [第2章 2-2・量子トンネル効果](https://features.bussei.jp/nobel/quantum-tunneling/) は日本語5,567字、英語10,181文字。序章「元素資源の世界地図」と同じ方法で集計した。15節、図表8点、独立した式17点。[図表の根拠と再計算](../SOURCES.md#source-nobel)。
 
 ## 金属資源の科学（2026年12月30日）
