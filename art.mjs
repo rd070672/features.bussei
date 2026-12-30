@@ -1,3 +1,7 @@
+import {cage,honeycomb} from './carbon-cages-and-sheets.mjs'
+import {ribbons} from './conducting-polymers.mjs'
+import {lattice} from './mof-adsorption.mjs'
+
 // Decorative illustrations only. Quantitative charts live in views.mjs.
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
@@ -174,6 +178,9 @@ const illustrations={
  'giant-magnetoresistance':repeat(2,i=>`<g transform="translate(${i*217+10} 30)" stroke-width="2"><rect x="15" y="15" width="178" height="55" rx="4" fill="#235a64"/><rect x="15" y="76" width="178" height="28" rx="3" fill="#566b7c" stroke="#aac6d3"/><rect x="15" y="110" width="178" height="55" rx="4" fill="#235a64"/><path d="M57 42H151M134 28L151 42L134 56" stroke="#ffda92" stroke-width="5"/><path d="M57 137H151M134 123L151 137L134 151" stroke="#ffda92" transform="rotate(${180*i} 104 137)" stroke-width="5"/></g>`),
  'semiconductor-heterostructures':'<g stroke-width="2" stroke-linejoin="round">'+repeat(4,j=>`<path d="M45 ${81+36*j}L269 ${104+36*j}L416 ${65+36*j}V${76+36*j}L269 ${115+36*j}L45 ${92+36*j}Z" fill="${j%2?'#30567b':'#226066'}"/><path d="M45 ${81+36*j}L192 ${42+36*j}L416 ${65+36*j}L269 ${104+36*j}Z" fill="${j%2?'#243e60':'#194655'}"/>`)+repeat(3,j=>`<path d="M79 ${103+36*j}L257 ${121+36*j}l119 -32" stroke="#ffda92" stroke-width="3"/>${repeat(5,i=>`<circle cx="${94+37*i}" cy="${104.5+3.7*i+36*j}" r="4" stroke="#ffda92" fill="#ffda92"/>`)}`)+'</g>',
  'cuprate-superconductivity':'<g stroke-width="2">'+repeat(6,i=>`<path d="M${200-26*i} 10 C${200-26*i} 53 ${70-11*i} 61 ${70-11*i} 120 S${200-26*i} 187 ${200-26*i} 230" opacity=".85"/><path d="M${260+26*i} 10 C${260+26*i} 53 ${390+11*i} 61 ${390+11*i} 120 S${260+26*i} 187 ${260+26*i} 230" opacity=".85"/>`)+'<path d="M99 104v32a131 44 0 0 0 262 0v-32" fill="#214562"/><ellipse cx="230" cy="104" rx="131" ry="44" fill="#1c3450"/><g stroke="#ffda92" stroke-width="3" stroke-linejoin="round"><path d="M168 130a111 31 0 1 1 9 2l-11 -9m11 9-15 4"/><path d="M187 120a84 20 0 1 1 12 3l-11 -8m11 8-14 4"/></g></g>',
+ 'carbon-cages-and-sheets':`<g stroke-width="2"><g transform="translate(108 120)">${cage()}</g><g transform="translate(348 120) skewY(-13) scale(.93 .82)" stroke="${gold}">${honeycomb()}</g></g>`,
+ 'conducting-polymers':`<g color="#8ed8ce" stroke="none" transform="translate(0 26) skewY(-4) scale(1 .86)">${ribbons(3).replaceAll('#c47a24',gold)}${repeat(5,i=>`<path stroke-width="2" stroke-dasharray="3 6" d="M${72+i*78} 67v39m0 45v39"/>`)}</g>`,
+ 'mof-adsorption':`<g color="#8ed8ce" fill="none" transform="translate(8 5)"><g opacity=".38" transform="translate(18 -22)">${lattice()}</g>${lattice()}${repeat(6,i=>`<circle cx="${94+100*(i%3)+28*Math.floor(i/3)}" cy="${104-18*(i%3)+57*Math.floor(i/3)}" r="11" stroke="${gold}" fill="#173954" stroke-width="2"/>`)}</g>`,
  'nobel-introduction':'<g transform="translate(230 120)"><circle r="102" stroke-dasharray="2 6" opacity=".55"/><circle r="6" fill="#ffda92" stroke="none"/>'+
    repeat(10,i=>`<g transform="rotate(${i*36})"><path d="M0 -18V-111" opacity=".22"/><circle cy="-42" r="3" fill="#8ed8ce"/><circle cy="-68" r="5" stroke="none" fill="#ffda92"/><circle cy="-110" r="3" fill="#8ed8ce"/><circle cx="25" cy="-77" r="2.5" opacity=".65"/><circle cx="64" cy="-91" r="1.5" fill="#8ed8ce"/></g>`)+
    '<g opacity=".5" stroke-width="1.2"><path d="M-188 0H-126M126 0H188M-158 -24V24M158 -24V24"/><circle r="82" stroke-dasharray="2 9"/></g></g>',

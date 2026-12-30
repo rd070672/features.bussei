@@ -18,9 +18,9 @@
   {
     "id": "bonding", "name": "結合の仕方で機能が変わる",
     "topics": [
-      {"id": "N07", "title": "フラーレンとグラフェン、同じ炭素で何が違う？", "prizes": ["C1996", "P2010"]},
-      {"id": "N08", "title": "高分子に電流を流すには何を変えるか？", "prizes": ["C1963", "C2000"]},
-      {"id": "N09", "title": "金属有機構造体の吸着性能をどう測るか？", "prizes": ["C2025"]}
+      {"id": "N07", "title": "フラーレンとグラフェン、同じ炭素で何が違う？", "prizes": ["C1996", "P2010"], "article": "carbon-cages-and-sheets"},
+      {"id": "N08", "title": "高分子に電流を流すには何を変えるか？", "prizes": ["C1963", "C2000"], "article": "conducting-polymers"},
+      {"id": "N09", "title": "金属有機構造体の吸着性能をどう測るか？", "prizes": ["C2025"], "article": "mof-adsorption"}
     ]
   },
   {

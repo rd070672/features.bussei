@@ -780,3 +780,34 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - 図2・3は[1986年原著の電気伝導測定](https://doi.org/10.1007/BF01303701) と[Keithley 第7版](https://chem.uiowa.edu/sites/chem.uiowa.edu/files/2024-03/LowLevelHandbook_7Ed.pdf#page=203)。反転後の電圧成分の限界nVをmAで割りµΩに換算。図4は[1987年の薄膜論文の幅の定義](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=905474)を中点30 Kの仮想曲線で説明。s = ΔT/(2 ln 9)。図5の[磁化率報告](https://doi.org/10.1209/0295-5075/3/3/021)の最高温度を別の試料の抵抗と一対一に対応させない。
 - 図6は[反磁場係数](https://doi.org/10.1103/PhysRevApplied.10.014030)、図7は[平板の解、式34.42–43](https://physics.umd.edu/courses/Phys732/einstein/HomeworkSpring2010/P732HmwkSet1.pdf#page=2)。等方的な無限平板、弱い平行磁場、半厚d、侵入長λとし、x = d/λで平均遮蔽率1 − tanh(x)/x。図8は[第二種超伝導体の解説](https://www.nobelprize.org/uploads/2013/06/advanced-physicsprize2003.pdf#page=5) と[NISTの定数](https://physics.nist.gov/cuu/pdf/wallet_2022.pdf)から三角格子の面積を磁束量子と平均磁束密度で求めた。
 - 図9は[Liuら (2026) 抄録・本文](https://doi.org/10.1038/s43246-025-01054-0)。BaHfO₃添加前後の臨界電流密度と磁束クリープの変化を各系列内で比較。両系列では母材、成膜法、析出物の整合性が異なる。
+
+## 物質の常識を変えた発見　第3章　結合の仕方で機能が変わる
+
+2026年12月31日、日英の段落、図表と原著の該当箇所を照合。各記事の実装ファイルに書誌と参照箇所を収録し、主張と図の直後から同じ資料を参照する。抄録で確認した値に本文で未確認の条件を加えず、報告値・単位換算・仮想計算を区別する。既報の数値と科学的事実を参照し、図は幾何学的な作図、独自計算または少数の報告値の比較として作成。原図、原文、論文のデータセット、財団の図版の転載・再配布はしない。[第3章の検算](tests/chapter-three.test.mjs)。
+
+<a name="source-carbon-cages-and-sheets"></a>
+### 3-1　[フラーレンとグラフェン、同じ炭素で何が違う？](https://features.bussei.jp/nobel/carbon-cages-and-sheets/)
+
+2026年12月31日確認。計算と出典は [carbon-cages-and-sheets.mjs](carbon-cages-and-sheets.mjs)。
+
+- 図1・4は[Krotoら（1985）](https://doi.org/10.1038/318162a0)と[Curl講演 図1、5](https://www.nobelprize.org/uploads/2018/06/curl-lecture.pdf)から。正二十面体の有向辺を1対2に内分して頂点60個を作り、辺90本を投影。三価、球面、五角形と六角形のみの条件でオイラーの公式を適用。図2・3は[飛行時間の式](https://www.cif.iastate.edu/files/inline-files/QTOF%20Manual.pdf#page=6)と[CIAAW](https://www.ciaaw.org/carbon.htm)。時間比は公称質量の比と電荷数から、同位体は¹³Cの確率0.0107の二項分布から求めた。実測ピークの復元ではない。
+- 図5は[Taylorら（1990）図3](https://doi.org/10.1039/C39900001423)と[Hedbergら（1991）抄録](https://doi.org/10.1126/science.254.5030.410)。気体電子回折の熱平均距離を保持。[Zhouら（2026）](https://doi.org/10.1038/s41467-026-78886-y)の扁平なC₇₂と[Houら（2022）図3・4](https://doi.org/10.1038/s41586-022-04771-5)の擬六方晶単層C₆₀を区別。
+- 図6〜8は[2004年の薄片](https://doi.org/10.1126/science.1102896)、[2005年の単層](https://doi.org/10.1038/nature04233)、[独立の観測](https://doi.org/10.1038/nature04235)、[ランダウ準位の式](https://doi.org/10.1038/ncomms2767)と[NIST定数](https://physics.nist.gov/cuu/pdf/wallet_2022.pdf)。比誘電率3.9、速度10⁶ m/s、nは計算時にcm⁻²からm⁻²に変換。図8は縦抵抗ゼロ。[Mayorovら（2026）](https://doi.org/10.1038/s41467-026-68695-8)の二枚のグラフェンの試料に単層の系列を直接当てはめない。
+
+<a name="source-conducting-polymers"></a>
+### 3-2　[高分子に電流を流すには何を変えるか？](https://features.bussei.jp/nobel/conducting-polymers/)
+
+2026年12月31日確認。計算と出典は [conducting-polymers.mjs](conducting-polymers.mjs)。
+
+- 図1・7・8は[Rathiら（2026）作製法、図8・9の説明](https://doi.org/10.1038/s41598-025-22821-6)。P0は未処理、処理液20、40、60 mM、浸漬2分。各条件3試料。室温値のみで倍率と常用対数を求めた。図7は全厚12 µmと仮定し1/(σd)を計算。図8はS/cmを100倍、µV/Kを10⁻⁶倍してS²σを計算し、µW/(m K²)に変換。P40の本文値46.67、164.9から126.905、著者報告127.4。差の原因を推定せず、抄録の164と本文の164.9を区別した。
+- 図2〜5は[白川ら（1977）](https://doi.org/10.1039/C39770000578)、[白川講演 図1](https://www.nobelprize.org/uploads/2018/06/shirakawa-lecture.pdf)、[選考解説](https://www.nobelprize.org/uploads/2018/06/advanced-chemistryprize2000.pdf)、[SSH模型 第1章](https://arxiv.org/abs/1509.02295)。移動積分の平均を固定し、二原子単位胞で正負の二本のうち上側を描いた。図5は密度と移動度の仮定例。図6は[NIST 式3](https://www.nist.gov/pml/nanoscale-device-characterization-division/popular-links/hall-effect/hall-effect)を二分法で解いた独立の測定例。
+- 図9は[Zhangら（2025）図4、補足図32](https://doi.org/10.1038/s41586-024-08387-9)の面直方向。微小素子と導電性AFMの値を別掲。[Ghasemiら（2026）](https://doi.org/10.1038/s41467-026-68890-7)はLi-TFSI添加膜の低温電子顕微鏡像の湿度条件と散乱測定の条件を区別した。
+
+<a name="source-mof-adsorption"></a>
+### 3-3　[金属有機構造体の吸着性能をどう測るか？](https://features.bussei.jp/nobel/mof-adsorption/)
+
+2026年12月31日確認。計算と出典は [mof-adsorption.mjs](mof-adsorption.mjs)。
+
+- 図1・7は[Kongら（2026）図2・4・5と本文](https://doi.org/10.1038/s41563-026-02621-7)。図1は298 K、5〜65 bar、標準状態273.15 K、101.325 kPa、結晶体積当たり。図7は250 mLタンク、5サイクルの比較に記載された値を結晶・充填体積の別に表示。HKUST-1の文献値190とタンク試験の139を混同しない。図2は[1989年](https://doi.org/10.1021/ja00197a079)、[1997年](https://doi.org/10.1002/anie.199717251)、[1999年](https://doi.org/10.1038/46248)の原著と[2025年選考資料](https://www.nobelprize.org/uploads/2025/10/advanced-chemistryprize2025.pdf)。
+- 図3は[IUPAC（2015）](https://doi.org/10.1515/pac-2014-1117)のBET式からC＝40、単分子層容量1で計算した模擬例。[61研究室の比較](https://doi.org/10.1002/adma.202201502)と区別。図4は[測定ガイド](https://pmc.ncbi.nlm.nih.gov/articles/PMC13352271/)と[高圧の注意点](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=960338)に基づき、モル密度（mmol/cm³）と細孔容積（cm³/g）の積を求めた。
+- 図5・6は[Vashishthaらの式1〜3](https://doi.org/10.1021/cbe.4c00127)の独立サイト模型。下限圧5 bar、上限圧35、65、100 bar。親和性は圧力積の平方根の逆数で最適化。図8は[等量吸着熱の式2](https://pmc.ncbi.nlm.nih.gov/articles/PMC8433756/)を一定熱で積分し、303 Kに対する圧力比を計算。図9は[Hanikelら（2019）図1b](https://doi.org/10.1021/acscentsci.9b00745)の30 ℃の薄層試験。吸着、85 ℃での再生、室内とモハーベ砂漠の集水量を区別した。
