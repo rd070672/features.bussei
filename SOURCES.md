@@ -521,3 +521,16 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [Anglo American (2025) Q4 2024 Production Report p. 7](https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group-v9/PLC/media/press-release/releases/2025pr/q4-2024-production-report.pdf#page=7) のケジャベコの年間処理量と生産から鉱石/銅比を計算。ペルーでの実績にチリの電力係数を掛けていない。再粉砕の実収率と電力増は試験設計の仮定。
 - [JOGMEC 2025 銅 p. 3](https://journal.jogmec.go.jp/content/300805605.pdf#page=3)、[JX金属 佐賀関の工程解説](https://www.jx-nmm.com/company/industry/metal-recycling/index.html)、[三菱重工パワーインダストリー 2025年3月28日の取材記事](https://power-ids-solutions.com/energy/ind-thermalpgf/ind-thermalpgf-20/)。JXの事業紹介は日付表示のない設備の補足。転炉反応は硫化銅に限った総括収支。事業者の図版・写真は不使用。
 - [Cepeda-Katoほか、J. Ind. Ecol. 30 (2026)](https://link.springer.com/article/10.1007/s44498-026-00020-4) 本文と図1–3、6–7。本文記載の基準条件および再エネ等の複合条件のうち両端のみを独自作図。補足Excelの直接取得ができず、中間条件や工程別の未確認値は使用しなかった。モデルの結果を実測や汎用の限界品位とはしない。
+
+<a name="source-urban-mine-grades"></a>
+
+### 3-2　[都市鉱山は天然鉱山より豊かなのか？](https://features.bussei.jp/urban-mine-grades/)
+
+2026年12月30日確認。[本文と図表](urban-mine-grades.mjs)、[検算](tests/ore.test.mjs)。原報の図版・表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
+
+- [Agnico Eagle, Annual Information Form 2025（2026年3月19日）](https://www.sec.gov/Archives/edgar/data/2809/000110465926032153/aem-20251231xex99d1.htm)のDetour Lake、Production and Mineral Recoveries。2025年の処理鉱石27.9百万t、0.86 g Au/t、実収率89.9%から約21.6 tを概算。丸めた年平均の積であり、支払対象の生産量とは区別した。
+- [Morell et al. (2025)](https://doi.org/10.1016/j.wasman.2025.02.014)の2.1–2.6節、図1・3・5、表1–2、3.4.1–3.5.1節。850台を分解し、本体と電池は別途縮分・分析。全端末を一台ずつ分析した結果ではない。本体67.6%、電池24.1%と各報告平均から算出した寄与は一例で、カバーは金分析対象外。粒群の比率の和は99.8%で、再規格化していない。報告された平均147.51 mg/kgを本体の供給品位とし、125 µm未満への分配を0.032 × 435.40 / 147.51で推定。残りの品位は収支から逆算。実測の金回収率とは区別した。経済価値は原報の2024年評価で利益とは異なる。
+- [Jandric et al. (2026)](https://doi.org/10.1016/j.resconrec.2025.108741)のハイライト、図4周辺の記述。45台の基板調査の中央値は濃度と基板1枚当たりの金量を区別。[Lee & Park (2025)](https://doi.org/10.1016/j.wasman.2025.115080)の要旨の単体分離度は銅を対象にした結果。
+- [Iveson & Galvin (2024)](https://doi.org/10.1016/j.mineng.2024.108729)の要旨の二産物の実収率に関する近似。供給・精鉱・尾鉱の品位の相対不確かさを等しく置き、独立測定を仮定した設計上の例。逆算値に対する誤差評価には用いない。
+- [Diallo et al. (2024)](https://doi.org/10.1016/j.mineng.2024.108824)の2.1、3.1節、表4。実装基板粉末1,000 gの金610.2 mg、P5の金586.6 mgと銀46.02 mg、P5の全固体0.657 g。分母を変えて実収率と純度を検算。図7は直列の金量収支の仮想比較。96.1%のみ実験の値を例示に借り、別試料の粒度分布や国内の回収率と掛け合わせていない。
+- [電気通信事業者協会 2024年度（2025年公表）](https://www.tca.or.jp/mobile-recycle/news/2025/1217.html)の実績・数値目標と注2・3、[MRN 2025年度](https://www.tca.or.jp/mobile-recycle/result/)の本体の台数と重量。1台当たりの質量は各年度の総量の比。[環境省・経産省 令和6年度の小型家電（2026年3月10日）](https://www.env.go.jp/council/content/03recycle03/000383080.pdf#page=22)の印刷頁21–22。認定事業者の年間処理量84,761 t当たりの再資源化金量254 kgから2.997 g/t。鉱石の品位や実収率との混同を避け、入口4、6 g/tは説明のための仮定に限った。

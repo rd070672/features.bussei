@@ -3,6 +3,20 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
+ 'urban-mine-grades':`<g class="full-diagram" stroke-width="1.7" stroke-linejoin="round">
+    <g transform="rotate(-9 105 120)">
+     <rect x="56" y="25" width="98" height="190" rx="13" fill="#12394a"/>
+     <path d="M64 51h82v136H64zM93 39h24"/><circle cx="105" cy="201" r="5"/>
+     <rect x="76" y="67" width="31" height="37" rx="2"/><rect x="97" y="132" width="34" height="36" rx="2"/>
+     <path d="M107 79h20v33l-14 13v7M97 116H84v44H70M96 141h-6M115 65h22v56l-12 11"/>
+     ${repeat(5,i=>`<path d="M${79+6*i} 60v7m0 37v6M${101+6*i} 168v7" stroke="${gold}"/>`)}
+    </g>
+    <path d="M170 84h52l-11-9m11 9-11 9M204 139h218l-27 14H230zM231 153h164" />
+    ${repeat(13,i=>`<path d="M${231+14*i} 139l10 14" opacity=".62"/>`)}
+    <path d="M248 119l-11-12 16-10 14 9-4 14zM298 127l-12-13 10-9 17 16zM369 114l14-18 17 10-10 19zM350 110l-17-2 6-15z"/>
+    ${repeat(21,i=>`<circle cx="${244+i*7}" cy="${169+(i*19)%43}" r="${1.8+i%3*.6}" stroke="none" fill="${gold}"/>`)}
+    <path d="M323 76l-13 16" stroke="${gold}"/>${node(335,54,'Au')}
+  </g>`,
  'copper-emission-sources':`<g class="full-diagram" stroke-width="1.7" stroke-linejoin="round">
    <path d="M45 177H408M36 190H417M64 163v-46l66-32v32l62-32v78M213 175V99l82 30v46M247 109l6-59h26l4 74M320 175l5-94h24l7 94" fill="#174654"/>
    <path d="M253 62h27M325 93h24M66 132h124M72 149h81M299 152h21M355 143h35v32" />

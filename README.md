@@ -4,7 +4,7 @@
 
 総合トップから、日英それぞれの目次を選べます。原表の取得先、再計算手順、対象範囲は [SOURCES.md](SOURCES.md) を参照してください。
 
-- [金属資源の科学](https://features.bussei.jp/materials/) は独立した[序章「元素資源の世界地図」](https://features.bussei.jp/atlas/)と4章16本。序章と第1章全4本、第2章全4本、第3章の1本を公開（計10本）。残り7本は準備中。[章の原簿](mineral-plan.json)、[編集計画](editorial/mineral-resources-plan.md)、[図と式の出典](SOURCES.md#source-atlas)で管理する。旧版の銅の3記事は [copper-archive.json](copper-archive.json) に分離し公開URLを維持した。
+- [金属資源の科学](https://features.bussei.jp/materials/) は独立した[序章「元素資源の世界地図」](https://features.bussei.jp/atlas/)と4章16本。序章と第1章全4本、第2章全4本、第3章の2本を公開（計11本）。残り6本は準備中。[章の原簿](mineral-plan.json)、[編集計画](editorial/mineral-resources-plan.md)、[図と式の出典](SOURCES.md#source-atlas)で管理する。旧版の銅の3記事は [copper-archive.json](copper-archive.json) に分離し公開URLを維持した。
 - [材料データ記事一覧](https://features.bussei.jp/materials/#library) は6分野38本。[英語版](https://features.bussei.jp/en/materials/)ともに記事のURLを維持し、分野順に01〜38の通し番号を付けます。従来のサイト直下の分野別ハッシュは材料データ特集の同じ分野へ引き継ぎます。
 - [ノーベル賞特集](https://features.bussei.jp/nobel-materials/) は4章12テーマの目次です。[英語版](https://features.bussei.jp/en/nobel-materials/)も共通の [章とテーマの原簿](nobel-plan.json) を使います。N05は材料データ特集の第26回を参照し、他の11テーマは準備中です。題名のリンクは公開済みの本文だけに設け、受賞年からは公式の授賞理由に移動できます。
 - ノーベル賞特集の調査方針は [企画書](NOBEL_PLAN.md) にあります。受賞年の対応を変更したら、同書の手順で [調査台帳](editorial/nobel-1901-2026.csv) を再生成して照合してください。
