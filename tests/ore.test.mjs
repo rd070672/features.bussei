@@ -1,0 +1,48 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {articles} from '../articles.mjs'
+import {mill,copper,factors} from '../copper-mine-output.mjs'
+const read=f=>readFileSync(f,'utf8'),plan=JSON.parse(read('mineral-plan.json')),data=JSON.parse(read('minerals.json'))
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,`${a} ≠ ${b}`)
+test('マントス・ブランコスの年計と四半期、対数平均の寄与、粉砕と実収率の仮定',()=>{
+  for(const i of [0,1]){
+    const rows=mill.slice(2+i*4,6+i*4)
+    for(const k of [1,4])assert.equal(rows.reduce((s,r)=>s+r[k],0),mill[i][k])
+  }
+  close(copper(mill[1]),54734.6943)
+  assert.deepEqual(factors(mill[0],mill[1]).map(Math.round),[9940,6307,857])
+  assert.deepEqual(factors(mill[7],mill[8]).map(Math.round),[-2092,1736,68])
+  for(const a of mill)for(const b of mill)close(factors(a,b).reduce((s,v)=>s+v,0),copper(b)-copper(a))
+  assert.equal(((1/Math.sqrt(250)-1/Math.sqrt(11000))/(1/Math.sqrt(250)-1/Math.sqrt(4000))).toFixed(2),'1.13')
+  assert.equal((80.7*.93/.81).toFixed(1),'92.7')
+})
+for(const en of [false,true])test('公開済み順に序章と各論を結ぶ。本文とリンクの照合 '+(en?'en':'ja'),()=>{
+  const path=en?'/en/':'/',html=id=>read('dist'+path+id+'/index.html')
+  const index=html('materials').split('class="metal-chapters">')[1].split('id="library"')[0]
+  const rows=plan.flatMap(c=>c.articles||[]),all=['atlas',...rows],stories=articles(en,data)
+  assert.deepEqual([...index.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),rows.map(id=>path+id+'/'))
+  for(const [i,id] of all.entries()){
+    const content=html(id).split('<main ')[1].split('</main>')[0]
+    const refs=content.split('class="atlas-rail">')[1].split('</nav>')[0]
+    assert.equal(refs.match(/aria-current="page"/g).length,1)
+    for(const name of all)assert.equal(refs.includes('href="'+path+name+'/"'),name!==id)
+    for(const [k,r] of [[i-1,'prev'],[i+1,'next']]){
+      if(all[k])assert.ok(content.includes('rel="'+r+'" href="'+path+all[k]+'/"'))
+      else assert.ok(!content.includes('rel="'+r+'"'))
+    }
+    const a=stories[id],txt=[a.lead,...a.sections.flatMap(r=>[r[1],r[3]])].join('').replace(/<math.*?<\/math>/g,'').replace(/<[^>]+>|\s/g,'')
+    assert.ok(en?txt.length>=6200:txt.length>=4700&&txt.length<=5450,`${id} ${txt.length}`)
+    assert.ok(read('editorial/materials-review.md').includes(txt.length.toLocaleString('en-US')))
+    for(const row of a.sections)for(const k of [2,4])assert.match(row[k],/href="https:/)
+    assert.doesNotMatch(content,/type="range"|undefined|NaN|Infinity|準備中|In preparation/)
+    if(en)assert.doesNotMatch(content,/[ぁ-んァ-ヶ一-龥]/)
+    assert.ok((content.match(/<math display="block" aria-label=/g)||[]).length>=2)
+    assert.ok((content.match(/<figcaption>.*href="https:/g)||[]).length>=4)
+    for(const [,anchor] of content.matchAll(/href="#([^"]+)"/g))assert.equal(content.split(' id="'+anchor+'"').length,2)
+    for(const [,href] of content.matchAll(/href="(\/[^"]+)"/g)){
+      const u=new URL(href,'https://features.bussei.jp')
+      if(u.hash)assert.ok(read('dist'+u.pathname+'index.html').includes('id="'+u.hash.slice(1)+'"'),href)
+    }
+  }
+})

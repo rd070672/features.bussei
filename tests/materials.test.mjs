@@ -42,12 +42,13 @@ test('表示の言語、公開番号、記事内リンクと新図表',()=>{
       assert.ok(text.includes('href="'+base+'materials/#'+(id==='atlas'?'prologue':'article-'+id)+'"'))
       const pager=text.split('<nav class="trail"')[1].split('</nav>')[0]
       for(const [rel,j] of [['prev',i-1],['next',i+1]]){
-        if(id==='atlas')assert.ok(!pager.includes('rel="'+rel+'"'))
+        if(id==='atlas'&&rel==='next')assert.ok(pager.includes('href="'+base+'copper-mine-output/"'))
+        else if(id==='atlas')assert.ok(!pager.includes('rel="prev"'))
         else if(!ids[j])assert.ok(!pager.includes('rel="'+rel+'"'))
         else assert.ok(pager.includes('rel="'+rel+'" href="'+base+ids[j]+'/"><small>')&&pager.includes((en?'Article ':'第')+String(j+1).padStart(2,'0')+(en?'':'回')))
       }
       for(const link of text.matchAll(/href="(\/[^"]*)"/g))assert.ok(link[1]===base||ids.some(k=>link[1]===base+k+'/')||link[1]===base+'materials/#article-'+id||
-        (id==='atlas'&&link[1]===base+'materials/#prologue')||
+        (id==='atlas'&&[base+'materials/#prologue',base+'copper-mine-output/'].includes(link[1]))||
         (id==='nobel'&&link[1]===base+'nobel-materials/#N05'),link[1])
       if(id in extraDefaults){
         const body=panel(id,extraDefaults[id],en,(ja,eng)=>en?eng:ja)

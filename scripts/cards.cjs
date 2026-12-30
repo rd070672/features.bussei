@@ -14,6 +14,7 @@ const read=f=>fs.readFileSync(f,'utf8')
     for(const url of urls){
       const en=url.pathname.startsWith('/en/')
       const slug=url.pathname.replace(/^\/(en\/)?/,'').replace(/\/$/,'')
+      if(process.argv.length>2&&!process.argv.slice(2).includes(slug||'index'))continue
       const html=read('dist'+url.pathname+'index.html')
       const n=slug?(html.match(/data-number="\d+"><span>([^<]+)/)?.[1]||html.match(/class="series-mark"><strong>([^<]+)/)?.[1]):(en?'All features':'特集一覧')
       const title=slug?html.match(/<h1>(.*?)<\/h1>/)[1]:[...html.matchAll(/<div class="series-title">\s*<div class="series-mark">.*?<\/div>\s*<h2>(.*?)<\/h2>/g)].map(m=>m[1]).join('<br>')
@@ -44,6 +45,6 @@ const read=f=>fs.readFileSync(f,'utf8')
       })
       await p.screenshot({path:filename})
     }
-    console.log(urls.length,'cards')
+    console.log('Cards generated',process.argv.slice(2).join(' ')||'for all pages')
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

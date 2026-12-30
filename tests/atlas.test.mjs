@@ -55,15 +55,15 @@ for(const en of [false,true])test('金属資源の科学の序章・章目次と
   const body=page('atlas').split('<main ')[1].split('</main>')[0]
   assert.equal(plan.length,4)
   assert.ok(plan.every(row=>row.topics.length===4))
-  assert.equal(index.match(/<small>(準備中|In preparation)<\/small>/g).length,16)
+  assert.equal(index.match(/<small>(準備中|In preparation)<\/small>/g).length,16-plan.flatMap(c=>c.articles||[]).length)
   assert.ok(index.includes('id="prologue" href="'+url('atlas')+'"'))
-  assert.doesNotMatch(index.split('class="metal-chapters">')[1],/<a |type="range"/)
+  assert.doesNotMatch(index.split('class="metal-chapters">')[1],/type="range"/)
   for(const [i,row] of plan.entries()){
     assert.ok(body.includes('href="'+url('materials')+'#'+row.id+'"'))
     assert.ok(index.includes('id="'+row.id+'"'))
     for(let j=1;j<=4;j++)assert.ok(index.includes('<span>'+(i+1)+'-'+j+'</span>'))
   }
-  assert.doesNotMatch(body,/type="range"|data-cu=|rel="next"|rel="prev"/)
+  assert.doesNotMatch(body,/type="range"|data-cu=|rel="prev"/)
   assert.equal(body.match(/<math display="block" aria-label=/g).length,5)
   assert.equal(body.match(/<figure /g).length,7)
   assert.equal(body.match(/<figcaption>.*href="https:/g).length,7)

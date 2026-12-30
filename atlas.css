@@ -137,3 +137,48 @@
  .atlas-scale:not(.shift-head){--labels:6.3em}
  .shift-head span{text-align:center;line-height:1.45}
 }
+
+.metal-chapters li h3 a{color:var(--link);font-weight:650;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.metal-chapters li h3 a:hover{color:var(--bronze)}
+.prologue .trail{display:grid}
+.prologue .trail .back-index{white-space:normal}
+.chapter-story .feature-cover .copy h1{word-break:normal;text-wrap:balance}
+.chapter-story .feature-cover svg{width:40%;right:1%}
+.chapter-story .atlas-rail :is(a,strong){padding:9px 0}
+.atlas-rail a[href*="#"]{font-size:.9em}
+.atlas-rail a:not([href*="#"]){color:var(--sea)}
+.prologue .ore-plot{max-width:720px;margin-inline:auto}
+.prologue .ore-plot h2{margin-bottom:14px;text-wrap:pretty;word-break:normal}
+.prologue .ore-plot h2:before{display:none}
+.ore-modes{display:flex;flex-wrap:wrap;position:relative;gap:6px}
+.ore-modes input{position:absolute;opacity:0;width:1px;height:1px;inset:0}
+.ore-modes label{padding:9px 13px;border:1px solid var(--edge);cursor:pointer;border-radius:4px;font-size:14px;line-height:1.55;font-weight:550}
+.ore-modes input:checked+label{color:var(--paper);background:var(--sea);border-color:var(--sea)}
+.ore-modes input:focus-visible+label{outline:2px solid var(--pulse);outline-offset:2px}
+.ore-layer{display:none;order:2;flex:1 1 100%;min-width:0;padding-top:10px}
+.ore-modes input:checked+label+.ore-layer{display:block}
+.ore-table table{border-collapse:collapse;width:100%;font-size:.97em;line-height:1.45}
+.ore-table :is(th,td){text-align:right;padding:9px 6px;border-bottom:1px solid var(--line);font-weight:500}
+.ore-table th:first-child{text-align:left}
+.ore-table thead{background:var(--rail-bg)}
+.ore-table tbody td:last-child{color:var(--sea);font-weight:680}
+.ore-bars .strip{grid-template-columns:minmax(5.5em,25%) 1fr minmax(5.1em,auto);gap:8px}
+.ore-plot .ore-bars strong{white-space:nowrap}
+.ore-layer>strong{display:block;margin:0 0 8px;color:var(--sea)}
+.ore-plot .ore-bars+.ore-table{margin-top:18px}
+.ore-plot .shift{--labels:6.5em;--nums:5.4em}
+.ore-sketch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:4px}
+.ore-sketch div{padding:12px 10px;background:var(--rail-bg);font-size:.94em}
+.ore-sketch b{display:block;font-size:1.3em;color:var(--sea)}
+.ore-sketch div:last-child{background:#112f46;color:white}
+.ore-sketch div:last-child b{color:#ffcf91}
+@container (max-width:610px){
+ .chapter-story .feature-cover svg{width:58%;right:-19%;top:62%}
+ .chapter-story .feature-cover .copy h1{width:72%;font-size:clamp(17px,5.6cqi,25px)}
+ .ore-table :is(th,td){padding:8px 2px;font-size:12px}
+ .ore-modes label{padding:10px 8px;font-size:13px}
+ .ore-bars .strip{grid-template-columns:5.1em minmax(0,1fr) 5.4em;gap:6px}
+ .ore-plot .shift{--labels:5.1em;--nums:4.4em}
+ .ore-plot math,.chapter-story math{font-size:1em}
+ .ore-bars .strip strong{white-space:normal}
+}

@@ -16,8 +16,10 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
   const topics=chapters.flatMap(c=>c.topics)
   const available=topics.filter(r=>r.article)
   for(const {article} of available)if(!bySlug.has(article))throw Error('Missing article '+article)
+  const publishedCount=1+minerals.reduce((n,row)=>n+(row.articles?.length||0),0)
+  const progress=choose('序章と第1章の'+(publishedCount-1)+'本を公開中',publishedCount+' articles available')
   const summary=[
-    choose(`序章公開中・全${minerals.length}章`,`Introduction available · ${minerals.length} chapters`),
+    choose(`全${minerals.length}章・${publishedCount}本公開中`,`${minerals.length} chapters · ${publishedCount} articles available`),
     choose(`全${chapters.length}章・${topics.length}テーマ`,`${chapters.length} chapters · ${topics.length} topics`)
   ]
   const chapter=i=>choose(`第${i+1}章`,`Chapter ${i+1}`)
@@ -49,7 +51,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
       return `<a href="${href(section.id)}#${group.id}"><span class="chapter-label">${chapter(j)}</span><strong>${t(group.name)}</strong>${arrow}</a>`
     }).join('')
     const archive=plan.map(g=>`<a hidden id="${g.id}" data-subject href="${href(section.id)}#${g.id}">${t(g.name)}</a>`).join('')
-    const cross=i===1&&available.length?`<div class="preview"><p>${status}</p><a href="${href(available[0].article)}">${t(bySlug.get(available[0].article).title)}${arrow}</a></div>`:`<div class="preview"><p>${choose('序章公開中','Introduction available')}</p><a href="${href('atlas')}">${t(bySlug.get('atlas').title)}${arrow}</a></div>${archive}`
+    const cross=i===1&&available.length?`<div class="preview"><p>${status}</p><a href="${href(available[0].article)}">${t(bySlug.get(available[0].article).title)}${arrow}</a></div>`:`<div class="preview"><p>${progress}</p><a href="${href('atlas')}">${t(bySlug.get('atlas').title)}${arrow}</a></div>${archive}`
     return `<section class="shortcuts ${section.id}">
       <h2><span>${t(section.title)}</span>${t('章から探す')}</h2>
       <nav aria-label="${t(section.title)}${choose('の目次',' contents')}">${links}</nav>${cross}

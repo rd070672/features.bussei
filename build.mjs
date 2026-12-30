@@ -26,7 +26,9 @@ const land=JSON.parse(read('land.json'))
 const live=plan.flatMap(g=>g.topics).filter(row=>row[2])
 const archive=JSON.parse(read('copper-archive.json'))
 const copperRows=archive.map(c=>[c.title,'',c.slug])
-const published=[...live,...copperRows.filter(r=>!live.some(row=>row[2]===r[2]))]
+const features=minerals.flatMap((chapter,i)=>(chapter.articles||[]).map((slug,j)=>({slug,topic:chapter.topics[j],chapter,i,j})))
+const series=['atlas',...features.map(r=>r.slug)]
+const published=[...live,...copperRows,...features.map(r=>[r.topic,'',r.slug])]
 if(new Set(published.map(row=>row[2])).size!==published.length || new Set(minerals.map(r=>r.id)).size!==minerals.length)throw Error('Duplicate article path')
 mkdirSync(new URL('en/',dist),{recursive:true})
 mkdirSync(new URL('cards/',dist),{recursive:true})
@@ -61,14 +63,16 @@ for (const lang of ['ja','en']) {
     const category=plan.find(g=>g.topics.some(row=>row[2]===id))
     const shared=sharedTopics.get(id)
     const prologue=id==='atlas'
+    const feature=features.find(r=>r.slug===id)
+    const inSeries=prologue||!!feature
     const ci=archive.findIndex(c=>c.slug===id)
     const copper=ci>=0
-    const reader=copper||plan.slice(0,2).includes(category)
-    const seriesTitle=prologue?t(first.title):choose('材料データ','Materials data')
-    const contents=href(first.id)+(prologue?'':'#library')
+    const reader=inSeries||copper||plan.slice(0,2).includes(category)
+    const seriesTitle=inSeries?t(first.title):choose('材料データ','Materials data')
+    const contents=href(first.id)+(inSeries?'':'#library')
     const archiveLabel=n=>choose('旧版 · ','Archive · ')+t(archive[n].name)
     const group=copper?{id:'copper-archive'}:category
-    const label=prologue?choose('序章','Introduction'):copper?archiveLabel(ci):choose('第'+number(i)+'回','Article '+number(i))
+    const label=feature?choose('第'+(feature.i+1)+'章','Chapter '+(feature.i+1))+'　'+(feature.i+1)+'-'+(feature.j+1):prologue?choose('序章','Introduction'):copper?archiveLabel(ci):choose('第'+number(i)+'回','Article '+number(i))
     const storyTitle=copper?headline(t(topic)).replace('1 kg','1&nbsp;kg').replace(/(銅1&nbsp;kgの|製造に使う|エネルギーを|銅1&nbsp;kgを|つくると、|温室効果ガスは|国際価格から|電線の|元素資源の)/g,'$1<wbr>'):headline(t(topic))
     const articleLinks=subject=>subject.topics.filter(row=>row[2]).map(row=>{
       const pos=number(live.indexOf(row))
@@ -85,7 +89,7 @@ for (const lang of ['ja','en']) {
           <summary>${choose('記事一覧','Articles')}</summary>
           <nav aria-label="${seriesTitle}">
             <a class="rail-title" href="${contents}">${seriesTitle}</a>
-            ${prologue?atlasRail(minerals,t,choose,href):copper?copperRail(archive,id,t,choose,href):plan.map(subject=>`<details class="rail-group"${subject===category?' open':''}>
+            ${inSeries?atlasRail(minerals,t,choose,href,id):copper?copperRail(archive,id,t,choose,href):plan.map(subject=>`<details class="rail-group"${subject===category?' open':''}>
               <summary>${t(subject.name)}</summary>
               <div>${articleLinks(subject)}</div>
             </details>`).join('')}
@@ -104,18 +108,24 @@ for (const lang of ['ja','en']) {
       <nav aria-label="${t(category.name)}">${articleLinks(category)}</nav>
     </details>`
     const trail=`<nav class="breadcrumbs" aria-label="${choose('現在位置','Breadcrumb')}">
-      <a href="${home}">Features</a><a href="${contents}">${seriesTitle}</a>${prologue?'':`<a href="${href(first.id)}#${group.id}">${copper?archiveLabel(ci):t(group.name)}</a>`}
+      <a href="${home}">Features</a><a href="${contents}">${seriesTitle}</a>${inSeries?'':`<a href="${href(first.id)}#${group.id}">${copper?archiveLabel(ci):t(group.name)}</a>`}
     </nav>`
     const cross=shared?`<a class="also-in" href="${href(second.id)}#${shared}">${t(second.title)} →</a>`:''
     const neighbor=step=>{
-      if(prologue)return ''
+      if(inSeries){
+        const other=series[series.indexOf(id)+step]
+        if(!other)return ''
+        const target=features.find(f=>f.slug===other)
+        const no=target?(target.i+1)+'-'+(target.j+1):choose('序章','Introduction')
+        return `<a rel="${step<0?'prev':'next'}" href="${href(other)}"><small>${step<0?'← '+no:no+' →'}</small>${t(target?.topic||'元素資源の世界地図')}</a>`
+      }
       const row=copper?copperRows[ci+step]:live[i+step]
       if(!row)return ''
       const no=number(i+step),prev=step<0
       const label=copper?archiveLabel(ci+step):choose('第'+no+'回','Article '+no)
       return `<a rel="${prev?'prev':'next'}" href="${href(row[2])}"><small>${prev?'← '+label:label+' →'}</small>${headline(t(row[0]))}</a>`
     }
-    const story=`<main class="bussei-frame story${prologue?' prologue':''}${reader?' reader':''}">
+    const story=`<main class="bussei-frame story${inSeries?' prologue':''}${feature?' chapter-story':''}${reader?' reader':''}">
       ${rails}
       <div class="story-content">
       <div class="story-path">${trail}${cross}${sectionIndex}</div>
@@ -126,7 +136,7 @@ for (const lang of ['ja','en']) {
         </div>
         <div class="column intro"><p>${a.lead}</p><div class="refs">${a.refs}</div></div>
         ${copper?copperFigure(id,a,choose):''}
-        ${copper?'':`<figure data-story="${id}" id="figure" aria-labelledby="chart-title">
+        ${feature?a.primary:copper?'':`<figure data-story="${id}" id="figure" aria-labelledby="chart-title">
           <h2 id="chart-title">${prologue?'<span class="fig-no">FIG. 01</span>':''}${headline(a.figure)}</h2><p class="guide">${a.guide}</p>
           <div class="controls" hidden>${controls(id,defaults[id],en,data)}</div>
           <div class="announcement" role="status" aria-atomic="true"></div>
@@ -142,7 +152,7 @@ for (const lang of ['ja','en']) {
          <div class="refs">${a.sources}<br>${choose('資料確認日','Accessed')} ${checked} · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${id}">${choose('取得手順・利用条件・計算式','Methods and calculations (in Japanese)')} ↗</a></div></aside>
          ${cross}
          <nav class="trail" aria-label="${seriesTitle}${choose('の記事を移動',' navigation')}">
-          ${neighbor(-1)}<a class="back-index" href="${href(first.id)}#${prologue?'prologue':copper?group.id:'article-'+id}">${seriesTitle}${choose('の目次',' contents')}</a>${neighbor(1)}
+          ${neighbor(-1)}<a class="back-index" href="${href(first.id)}#${prologue?'prologue':feature?feature.chapter.id:copper?group.id:'article-'+id}">${seriesTitle}${choose('の目次',' contents')}</a>${neighbor(1)}
          </nav>
         </div>
       </article></div></main>`
@@ -199,8 +209,8 @@ for (const lang of ['ja','en']) {
 <link rel="stylesheet" href="/comparison.css">
 <link rel="stylesheet" href="/archive.css">
 <link rel="stylesheet" href="/collections.css">
-${['','atlas',first.id].includes(slug)?'<link rel="stylesheet" href="/atlas.css">':''}
-${isArticle&&!cuPage?'<script type="module" src="/interactive.mjs"></script>':''}
+${['',first.id,...series].includes(slug)?'<link rel="stylesheet" href="/atlas.css">':''}
+${isArticle&&!cuPage&&!features.some(f=>f.slug===slug)?'<script type="module" src="/interactive.mjs"></script>':''}
 ${cuPage?'<link rel="stylesheet" href="/copper.css"><script type="module" src="/copper-ui.mjs"></script>':''}
 <script defer src="/site.js"></script>
 </head>

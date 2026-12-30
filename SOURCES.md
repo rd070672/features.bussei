@@ -418,3 +418,14 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - 上記のファイルを配置し、Python 3.11以降の標準ライブラリで `python scripts/archive.py` を実行。第33〜37回の集計値を生成する。固定ファイルはSHA-256、OpenAlexはクエリ、集計グループ数と年別合計を検査する。OpenAlexの応答メタデータ仕様が変わったら条件を照合してから更新する。
 - 通常のビルドは外部への照会不要。`node build.mjs`、`node --test tests/*.test.mjs` で全記事を確認。追加の `tests/archive.test.mjs` は年代順、単位換算、収支、欠測、図の条件、出典、日英の表示を検査する。
 - UNESCO、Historic England、Seagateの発表、ScienceDirect、IUCrなどで自動取得が制限される場合がある。公開検索の該当箇所と別経路で取得できた資料を併用した。
+
+<a name="source-copper-mine-output"></a>
+
+### 1-1　[銅鉱山の生産量を決めるもの](https://features.bussei.jp/copper-mine-output/)
+
+2026年12月30日確認。[日英本文と図の計算](copper-mine-output.mjs)、[検算](tests/ore.test.mjs)。原表や論文の図は再配布せず、引用元の該当箇所から数値を抽出して独自に計算・作図した。
+
+- [Capstone Copper, 2025 Q4 report, MD&A 3.2](https://capstonecopper.com/wp-content/uploads/2026/03/2025-Q4-Report-to-Shareholders-1.pdf#page=17)。2024、2025年の年計と8四半期。鉱石量・選鉱処理量は千t、銅は純分t。処理量×品位×実収率を百分率と単位で補正すると年計37,631.56、54,734.69 t。脚注2、3の推定と精算を考慮し、発表値との差を測定誤差とみなさない。酸化鉱と支払対象量は分離。
+- [2024 Annual Information Form](https://capstonecopper.com/wp-content/uploads/2025/03/2024-Annual-Information-Form.pdf#page=38)のPDF pp.38、42–43、45で鉱物組成、埋蔵量のカットオフ、ミル、濃縮と設計処理量を確認。[2024年7月の停止と設備増設](https://capstonecopper.com/wp-content/uploads/2024/10/Capstone-Copper-Corp-Results-News-Release-2024-Q3-1.pdf#page=4)の寄与は因果推定していない。
+- [Minerals (2024) 式9](https://www.mdpi.com/2075-163x/14/12/1226)に粉砕系統の粒径を代入。同一仕事指数、出口250 µm、入口4,000と11,000 µmで比は1.13233。論文の鉱山は別で、数値は上記報告書から採用。
+- [Energies (2026) 式5、6](https://www.mdpi.com/1996-1073/19/20/4983)の加法的LMDIを独自に適用。両年のモデル値の対数平均に処理量、品位、実収率の各変化比の自然対数を掛ける。合計は年計のモデル値の差17,103.13 t。実収率の感度試算は同一処理量・同一銅量に限定。

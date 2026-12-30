@@ -3,6 +3,9 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
+ 'copper-mine-output':`<g transform="translate(230 110) rotate(-8)">${repeat(10,i=>`<ellipse cy="${i*7-43}" rx="${183-i*13}" ry="${66-i*4.4}" stroke="${i%3?'#6bb8ac':'#f4b477'}" stroke-width="1.6" fill="#14394d"/>`)}
+ <path d="M-165 -16 Q-116 34 -15 32 T128 -13 Q182 -55 68 -62" stroke="#efc987" stroke-width="3" stroke-dasharray="6 3"/>
+ ${node(124,-65,'Cu')}<g transform="translate(-94 -2)" fill="#e7a059" stroke="#ffda92"><path d="M-22 -16h51l-11 17h-33z"/><path d="M-36 7v-13l7-7h8l7 20zM-33 7h55" stroke-width="2"/><circle cx="-25" cy="7" r="7" fill="#17354a"/><circle cx="12" cy="7" r="7" fill="#17354a"/></g></g>`,
  'copper-price':`<g transform="translate(20 15) rotate(-9 210 110)">
   ${repeat(9,i=>`<ellipse cx="${103+i*19}" cy="106" rx="73" ry="78" stroke="#e2a171" stroke-width="11" fill="#143c4c"/><ellipse cx="${103+i*19}" cy="106" rx="73" ry="78" stroke="#ffdfae" stroke-width="2"/>`)}
   <path d="M254 181 Q362 206 380 122" stroke-width="10" stroke="#e2a171"/>
