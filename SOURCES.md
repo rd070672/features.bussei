@@ -39,3 +39,40 @@ Node.js 24 で `node build.mjs`、`node --test tests/*.test.mjs` を実行する
 ```sh
 node --input-type=module -e "import * as x from './materials.mjs'; console.log(JSON.stringify(x))" | python scripts/verify_tables.py
 ```
+
+## 第10〜14回　物性の比較と研究の読み方
+
+2026-12-30 確認。数値と計算は physics.mjs、図表は study-plots.mjs、日英の本文と参照先は studies.mjs に収録した。数値は比較のための丸め値で、最後の桁まで測定できたことを意味しない。比較用の図案と図表は独自に作成した。
+
+### 10　銅線とアルミ線
+
+- [IEC 60028:1925 の公開概要](https://webstore.iec.ch/en/publication/98)で標準軟銅に対する導電率の表示方法を確認した。規格本文は転載していない。数値の出所は以下の公開資料である。
+- 米国標準局 [Handbook 100 (1966), pp. 10–11](https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf#page=16) の20 ℃の標準軟銅は抵抗率 1/58 Ω·mm²/m、密度8.89 g/cm³。[Handbook 109 (1972), p. 5, Table 1](https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook109.pdf#page=13) のEC-H19は20 ℃で0.028264 Ω·mm²/m、2.703 g/cm³。表の61% IACSから逆算せず、抵抗率の欄を使用した。
+- 長さ L (m)、断面積 A (mm²)、抵抗率 ρ、密度 D とすると R = ρL/A (Ω)、質量 m = DAL/1000 (kg)、直径 d = 2√(A/π) (mm)。同じ長さで抵抗を合わせると断面積比は抵抗率比、質量を合わせると断面積比は密度比の逆数。材料費を等しくする単価の比は質量比の逆数。金属単価の実績値や電力設備の安全設計値は扱っていない。
+
+### 11　低温の熱伝導率
+
+- [6061-T6](https://trc.nist.gov/cryogenics/materials/6061%20Aluminum/6061_T6Aluminum_rev.htm)、[304](https://trc.nist.gov/cryogenics/materials/304Stainless/304Stainless_rev.htm)、[無酸素銅](https://trc.nist.gov/cryogenics/materials/OFHC%20Copper/OFHC_Copper_rev1.htm) の NIST Cryogenic Material Properties の Thermal Conductivity 欄。銅はRRR 50、300の列。全系列のデータ範囲が重なる4〜300 Kを使用し、表の近似誤差を図注に併記した。
+- T をK、k をW/(m·K)の数値とする。合金と鋼は x = log₁₀ T として log₁₀ k = a + bx + … + ix⁸。銅は x = √T として log₁₀ k = (a + cx + ex² + gx³ + ix⁴)/(1 + bx + dx² + fx³ + hx⁴)。対数目盛の描画点は等比間隔とし、数値表示は選択した温度で式を再評価した。
+- RRRの例は [NBS Technical Note 1053](https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1053.pdf#page=10) を参照。NISTの銅の各系列には原表が表示したRRRを使い、同一の測定プロトコルで独自に求め直した値とは扱っていない。低温の試料依存性は [NBS Monograph 131](https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph131.pdf#page=20)、定常伝熱は [CERN-2024-003, II.7](https://cds.cern.ch/record/2929323/files/document.pdf#page=8) と照合した。
+
+### 12　超伝導の臨界温度
+
+- [Wu ほか (1987)](https://doi.org/10.1103/PhysRevLett.58.908)、[Schilling ほか (1993)](https://doi.org/10.1038/363056a0)、[Nagamatsu ほか (2001)](https://doi.org/10.1038/35065039)、[Drozdov ほか (2015)](https://doi.org/10.1038/nature14964)、[同 (2019)](https://doi.org/10.1038/s41586-019-1201-8) の公表年と各論文の表題・抄録の転移温度。1987年は80〜93 Kの上端を点にし、幅を縦線で示す。1993年は最高値。複数相を含む試料を一つの化学式に帰属させない。
+- 1993年の常圧は [Nature Materials, refs. 76–77](https://www.nature.com/articles/nmat716)、MgB₂の常圧は [Nature Communications (2022)](https://www.nature.com/articles/s41467-022-35191-8)、H₃Sの155 GPaは [Errea ほか (2016)](https://www.nature.com/articles/nature17175) と照合。常圧の内部値nullは0 GPaや欠測を表さない。すべての超伝導体の最高値を網羅したものではない。
+
+### 13　ノーベル物理学賞
+
+- [ノーベル賞公式API](https://api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=1956&yearTo=2025&nobelPrizeCategory=phy&limit=100) の awardYear、category、laureates と、各年の公式概要を参照。1956、1973、1985、2000、2007、2014、2025年を選び、受賞者18名の表記を照合した。経路の分類は独自で、重複する1973年を2回数えていない。
+- 実験の記述は [Martinis ほか (1985)](https://doi.org/10.1103/PhysRevLett.55.1543)、[Devoret ほか (1985)](https://doi.org/10.1103/PhysRevLett.55.1908)、[王立科学アカデミーによる2025年の解説](https://www.nobelprize.org/uploads/2025/10/popular-physicsprize2025-3.pdf#page=4) を参照。論文公表年と受賞年を区別した。
+
+### 14　材料探索AI
+
+- [Szymanski ほか (2023), Fig. 2 と本文](https://www.nature.com/articles/s41586-023-06734-w) の訂正後の数値と [2026年1月19日の著者訂正](https://www.nature.com/articles/s41586-025-09992-y) を照合。17日間の353試行と、対象57物質は別の集計単位。再解析で確認36、XRDだけでは判定保留4、自動的には成功と判定されなかったもの17。36/57と36/40では答える問いが異なる。後続の手作業による追加実験を含めていない。
+- [Merchant ほか (2023), Fig. 1](https://www.nature.com/articles/s41586-023-06735-9)、[Google DeepMindの照合方法の説明](https://deepmind.google/blog/millions-of-new-materials-discovered-with-deep-learning/)、[Berkeley Lab の発表](https://newscenter.lbl.gov/2023/11/29/google-deepmind-new-compounds-materials-project/) を確認。計算安定性、文献との一致、合成を試した割合を混同しない。
+
+### 再計算と利用範囲
+
+第11回に示した順で3つのHTMLを .cache/thermal0.html、.cache/thermal1.html、.cache/thermal2.html に、第13回のAPI応答を .cache/awards.json に保存する。リポジトリ直下で `node scripts/verify_studies.mjs` を実行すると原表との照合と、4〜300 Kの全整数温度での式の再計算ができる。一般公開のビルドにはこれらの取得物を含めない。
+
+米国政府の刊行物については掲載元・版・欄を明記し、数値と式から独自に再計算した。第三者に権利がある資料の全文・図表や規格本文は配布しない。論文と受賞資料からは個別の事実・数値・氏名を使用し、解説・図・分類を独自に作成した。各資料はリンク先の利用条件に従う。

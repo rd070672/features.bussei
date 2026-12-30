@@ -11,6 +11,26 @@ const land=Object.fromEntries([...root.querySelectorAll('[data-code]')].map(el=>
 const output=root.querySelector('.result')
 const locale=document.querySelector('#locale')
 const controls=root.querySelector('.controls')
+const copy=root.querySelector('.copy-figure')
+const status=copy.querySelector('span')
+copy.querySelector('button').addEventListener('click',async()=>{
+  // Only chart choices belong in the shared URL.
+  const url=new URL(location.pathname,location.origin)
+  for(const k of Object.keys(initial))if(state[k]!==initial[k])url.searchParams.set(k,state[k])
+  url.hash='figure'
+  try{
+    await navigator.clipboard.writeText(url.href)
+    status.textContent=en?'Link copied':'コピーしました'
+  }catch{
+    const input=document.createElement('textarea')
+    input.rows=4
+    input.readOnly=true
+    input.value=url.href
+    input.setAttribute('aria-label',en?'Chart URL':'図のURL')
+    status.replaceChildren(input)
+    input.select()
+  }
+})
 
 // Restore only values offered by the controls. URL text never goes into HTML.
 function restore(){
@@ -82,6 +102,8 @@ function refresh(){
   }
   const summary={
     atlas:'.readout',
+    wire:'.readout,.wire-table,.lab-note',
+    discovery:'.readout,.lab-note',
     reserves:'.readout,.reading strong,.crossing',
     batteries:'.readout,.two>div:first-child',
     byproducts:'.host .minor,.reading strong',
@@ -90,6 +112,7 @@ function refresh(){
   root.querySelector('.announcement').textContent=[...output.querySelectorAll(summary)].map(e=>e.innerText).join(' · ')
 }
 function update(name,v){
+  status.textContent=''
   if(name==='place'){
     state.place=v
     output.querySelector('#place').value=v
@@ -120,6 +143,7 @@ function init(){
   refresh()
   save()
   controls.hidden=false
+  copy.hidden=false
 }
 init()
 window.addEventListener('pageshow',event=>{if(event.persisted)init()})

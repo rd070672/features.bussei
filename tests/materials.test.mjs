@@ -31,12 +31,12 @@ test('磁石全体の変化率と切片間の差を区別',()=>{
   assert.equal(slices.G-slices.D,295)
 })
 test('表示の言語、公開番号、記事内リンクと新図表',()=>{
-  const ids=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets']
+  const ids=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets','wire','thermal','superconductivity','nobel','discovery']
   for(const en of [true,false]){
     const base=en?'/en/':'/'
     for(const [i,id] of ids.entries()){
       const text=readFileSync('dist'+base+id+'/index.html','utf8').split('<article>')[1].split('</article>')[0]
-      assert.ok(text.includes('Features　0'+(i+1)))
+      assert.ok(text.includes('Features　'+String(i+1).padStart(2,'0')))
       assert.ok(text.includes('href="'+base+ids[(i+1)%ids.length]+'/"'))
       for(const link of text.matchAll(/href="(\/[^"]*)"/g))assert.ok(link[1]===base||ids.some(k=>link[1]===base+k+'/'))
       if(id in extraDefaults){

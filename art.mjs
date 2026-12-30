@@ -3,6 +3,17 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
+ wire:[['#c76e4c','#9b503a','#ffc98c'],['#85a9b6','#446477','#e0f4f2']].map(([face,side,top],j)=>`<g transform="translate(${j?223:65} ${j?155:150}) rotate(-27)">
+   <path d="M0 -47H135A28 47 0 0 1 135 47H0Z" fill="${side}" stroke="${top}"/><path d="M0 -24H155M0 -32H151" stroke="${top}" stroke-width="3" opacity=".65"/>
+   <ellipse rx="31" ry="47" fill="${face}" stroke="${top}" stroke-width="2"/>
+   ${repeat(2,k=>`<ellipse rx="${9+k*11}" ry="${14+k*16}" stroke="${top}" opacity=".75"/>`)}</g>`).join(''),
+ thermal:repeat(7,i=>`<path d="M32 ${162+i*8} C88 ${145+i*6} 99 ${22+i*5} 143 ${22+i*6} S206 ${178+i*7} 425 ${122+i*9}" stroke="${i===2?gold:'#7cdbd1'}" stroke-width="${i===2?3:1.1}" opacity="${1-i*.085}"/>`)+node(138,60,'Cu')+'<path d="M304 21V123M262 97l84-50M262 47l84 50M291 32l13 12 13-12M291 112l13-12 13 12" stroke="#c7fffb" stroke-width="3"/>',
+ superconductivity:repeat(6,i=>`<ellipse cx="230" cy="174" rx="${120+i*12}" ry="${22+i*5}" opacity="${1-i*.135}"/>`)+
+  '<path d="M130 86L184 57H334L280 86Z" fill="#57a49f"/><path d="M130 86H280V127H130Z" fill="#153347"/><path d="M280 86L334 57V98L280 127Z" fill="#246d77"/>'+repeat(4,i=>`<path d="M161 33V76m-9-12 9 12 9-12" stroke="${gold}" transform="translate(${i*40} ${i*-3})" stroke-width="2.4"/>`)+node(204,106,'Tc'),
+ nobel:'<g opacity=".85"><path d="M46 159H203V48H262V159H415" stroke-width="2"/><rect x="204" y="49" width="57" height="109" fill="#83c9cf" fill-opacity=".15"/>'+
+  repeat(4,i=>`<path d="M53 120q18 -75 37 0t37 0t37 0t39 0Q231 119 262 119q18 -24 37 0t37 0t37 0t37 0" transform="translate(0 ${i*6})" stroke="${i===2?gold:'#82dcd2'}" stroke-width="${i===2?3:1.2}"/>`)+'</g><g stroke="none" fill="#ffda92" font-size="22"><text x="86" y="211">1973</text><text x="303" y="211">2025</text></g><path d="M158 202H286l-9-6m9 6-9 6" stroke="#ffda92"/>',
+ discovery:repeat(4,i=>repeat(5,j=>`<g transform="translate(${77+j*52+i*11} ${45+i*47})"><path d="M0 0l52 0m-52 0 11 47" opacity=".45"/><circle r="${(i+j)%2?6:11}" fill="${(i+j)%2?'#408e93':'#193e51'}"/></g>`))+
+   '<g transform="translate(269 97)"><circle r="64" stroke-width="4" fill="#102c42" stroke="#ffda92"/><path d="M45 45l65 64" stroke-width="13" stroke="#ffda92"/><path d="M-52 20h13l6-34 7 34h13l7-58 7 58h20l5-26 5 26h20" stroke="#91e3db" stroke-width="3"/></g>',
  urban:'<path d="M43 184h374M56 194h348"/>'+
   [78,115,151,276,315,358].map((x,i)=>`<g transform="translate(${x} 184)"><rect x="-17" y="-${[84,126,61,108,74,133][i]}" width="34" height="${[84,126,61,108,74,133][i]}" fill="#1b5261"/>${repeat([4,6,3,5,3,6][i],j=>`<path d="M-10 -${13+j*19}h7m6 0h7" stroke-width="4"/>`)}</g>`).join('')+
   '<path d="M157 112H232V47M303 77l-70 35v92" stroke-dasharray="3 5"/>'+node(212,84,'Cu')+node(251,145,'Au'),

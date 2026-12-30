@@ -65,7 +65,7 @@ test('公開済みのみ日英の記事、出典、言語切替、サイトマ�
   const ids=plan.flatMap(g=>g.topics).map(a=>a[2]).filter(Boolean)
   assert.deepEqual(ids,Object.keys(defaults).sort((a,b)=>ids.indexOf(a)-ids.indexOf(b)))
   const sitemap=read('dist/sitemap.xml')
-  assert.equal(sitemap.match(/<loc>/g).length,20)
+  assert.equal(sitemap.match(/<loc>/g).length,2*(1+ids.length))
   for(const id of ids)for(const en of [true,false]){
     const url=(en?'/en/':'/')+id+'/'
     const html=read('dist'+url+'index.html')

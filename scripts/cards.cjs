@@ -1,0 +1,46 @@
+// Optional editorial step after building the HTML, with Playwright and Edge installed.
+// Regenerate after changing the cover title or artwork. No browser is needed in CI.
+const {chromium}=require('playwright')
+const fs=require('node:fs')
+const read=f=>fs.readFileSync(f,'utf8')
+;(async()=>{
+  const browser=await chromium.launch({channel:'msedge',headless:true})
+  const {illustration}=await import('../art.mjs')
+  try{
+    const p=await browser.newPage({viewport:{width:1200,height:630}})
+    await p.route('**/*',r=>r.abort())
+    fs.mkdirSync('cards',{recursive:true})
+    const urls=[...read('dist/sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]))
+    for(const url of urls){
+      const en=url.pathname.startsWith('/en/')
+      const slug=url.pathname.replace(/^\/(en\/)?/,'').replace(/\/$/,'')
+      const html=read('dist'+url.pathname+'index.html')
+      const n=html.match(/Features　(\d+)<\/span>/)?.[1]
+      const title=slug?html.match(/<h1>(.*?)<\/h1>/)[1]:(en?'Materials and society in data and graphics':'データと図解で読む<wbr>物質と社会')
+      const graphic=(!slug||slug==='atlas')?read('cover.svg'):illustration(slug)
+      const locale=en?'en':'ja'
+      const filename='cards/'+(slug||'index')+'-'+locale+'.png'
+      await p.setContent(`<!doctype html><html lang="${locale}"><meta charset=utf-8><style>
+       *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 91% 45%,#194e59 0,#102e46 39%,#0c2039 76%);font-family:Arial,"Yu Gothic UI",sans-serif;color:#f8fdff}
+       header{display:flex;align-items:center;gap:28px;height:134px;margin:0 65px;border-bottom:1px solid #77c5c969;font-size:34px;font-weight:700}
+       header span{color:#95e6da;letter-spacing:4px;font-size:28px;text-transform:uppercase}
+       header b{margin-left:auto;color:#ffda92;font-size:34px}
+       main{display:flex;align-items:center;height:386px;padding-left:65px;gap:15px}
+       h1{margin:0;font-weight:700;width:590px;font-size:${en?58:65}px;line-height:1.35;letter-spacing:${en?'-1px':'0'};text-wrap:balance;word-break:keep-all}
+       svg{width:515px;overflow:visible}
+       footer{margin:0 65px;display:flex;align-items:center;gap:20px;font-size:25px;letter-spacing:1.4px;color:#a9dbdf}
+       footer:before{content:"";width:48px;height:4px;background:#ffda92}
+      </style><header>Bussei.jp <span>Features</span><b>${n||'◆'}</b></header><main><h1>${title}</h1>${graphic}</main>
+      <footer>features.bussei.jp${url.pathname}</footer></html>`)
+      await p.evaluate(()=>{
+        const h=document.querySelector('h1')
+        for(let font=parseInt(getComputedStyle(h).fontSize);h.scrollHeight>336 || h.scrollWidth>592;){
+          if(font<34)throw Error(h.innerText)
+          h.style.fontSize=(--font)+'px'
+        }
+      })
+      await p.screenshot({path:filename})
+    }
+    console.log(urls.length,'cards')
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

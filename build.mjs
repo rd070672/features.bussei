@@ -18,11 +18,12 @@ const names=JSON.parse(read('countries.json'))
 const land=JSON.parse(read('land.json'))
 // Keep issue numbers stable when a topic in an earlier category is released.
 const published=plan.flatMap(g=>g.topics).filter(a=>a[2])
-const order=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets']
+const order=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets','wire','thermal','superconductivity','nobel','discovery']
 const live=order.map(id=>published.find(row=>row[2]===id))
 if(live.some(row=>!row)||new Set(live).size!==published.length)throw Error('Check publication order against plan.json')
 mkdirSync(new URL('en/',dist),{recursive:true})
-for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','style.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs']) {
+mkdirSync(new URL('cards/',dist),{recursive:true})
+for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','style.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css']) {
   copyFileSync(new URL(file,import.meta.url),new URL(file.split('/').at(-1),dist))
 }
 write('data.mjs','export const data='+JSON.stringify(data)+',names='+JSON.stringify(names)+'\n')
@@ -37,7 +38,7 @@ for (const lang of ['ja','en']) {
   const choose=(ja,eng)=>en?eng:ja
   const stories=articles(en,data)
   const href=id=>'/'+prefix+id+'/'
-  const headline=text=>en?text:text.replace(/(元素資源の|都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|本当に|副産物として|元素は|あと何年|電池材料の|性能と|地殻存在度と|2025年の|副産物はどこから、|埋蔵量と|正極の組成から|元素別の|15元素と|希土類の)/g,'$1<wbr>')
+  const headline=text=>en?text:text.replace(/(銅線と|アルミ線、|同じ抵抗なら|どちらが|銅の熱伝導率は|低温で|超伝導の|臨界温度、|常圧と高圧で|ノーベル|物理学賞で|たどる|量子トンネル|材料探索AIの|合成成功率は|抵抗・断面積・|質量の|温度を変えて|熱伝導率を|五つの報告を|温度と圧力で|受賞テーマを|三つの経路で|同じ36件を|元素資源の|都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|本当に|副産物として|元素は|あと何年|電池材料の|性能と|地殻存在度と|2025年の|副産物はどこから、|埋蔵量と|正極の組成から|元素別の|15元素と|希土類の)/g,'$1<wbr>')
   const issue=choose('元素と資源','Elements &amp; resources')
   const title = en ? 'Bussei Features' : '特集 | Bussei Features'
   const status = t('準備中')
@@ -64,8 +65,10 @@ for (const lang of ['ja','en']) {
   </div>
   <img src="/cover.svg" alt="">
 </a>
+<section class="edition"><h2>${choose('新着特集','Latest features')}</h2>
+<div class="shelf latest">${live.slice(9).map(([topic,,id],i)=>card(topic,id,i+9)).join('')}</div></section>
 <section class="edition"><h2>${choose('身近な製品から磁石まで','From everyday devices to magnets')}</h2>
-<div class="shelf">${live.slice(5).map(([topic,,id],i)=>card(topic,id,i+5)).join('')}</div></section>
+<div class="shelf">${live.slice(5,9).map(([topic,,id],i)=>card(topic,id,i+5)).join('')}</div></section>
 <section class="edition"><h2>${choose('元素の希少性と供給を考える','Understanding scarcity and supply')}</h2>
 <div class="shelf">${live.slice(1,5).map(([topic,,id],i)=>card(topic,id,i+1)).join('')}</div></section>
 <h2 class="directory">${choose('分野別の特集と今後の企画','All features and upcoming topics')}</h2>
@@ -78,9 +81,11 @@ for (const lang of ['ja','en']) {
   page('',title,t('元素資源、材料の性能、製品、科学史、環境、研究動向をデータと図解で読み解く特集の一覧です。'),content)
   live.forEach(([topic,,id],i)=>{
     const a=stories[id]
+    const category=plan.find(g=>g.topics.some(row=>row[2]===id))
+    const shortCategory=({performance:choose('材料の性能','Materials'),research:choose('材料研究','Research'),history:choose('科学史・技術史','History')})[category.id]||t(category.name)
     const next=live[(i+1)%live.length]
     const story=`<main class="bussei-frame story">
-      <nav class="trail"><a href="/${prefix}">← Features</a><span>${issue}　/　${number(i)}</span></nav>
+      <nav class="trail"><a href="/${prefix}">← Features</a><span>${i<9?issue:shortCategory}　/　${number(i)}</span></nav>
       <article>
         <div class="feature-cover">
          <div class="copy"><div class="kicker"><span>Features　${number(i)}</span><b>${checked.replaceAll('-','.')}</b></div><h1>${headline(t(topic))}</h1><p>${a.question}</p></div>
@@ -93,6 +98,7 @@ for (const lang of ['ja','en']) {
           <div class="announcement" role="status" aria-atomic="true"></div>
           <noscript>${choose('初期条件での図を表示しています。条件を変更するにはJavaScriptを有効にしてください。','The chart shows the default values. Enable JavaScript to change the settings.')}</noscript>
           <div class="result">${render(id,defaults[id],en,data,names,land)}</div>
+          <div class="copy-figure" hidden><button type="button">${choose('今の条件で図のリンクをコピー','Copy link with these settings')}</button><span role="status"></span></div>
           <figcaption>${a.caption}<div class="refs">${a.credit}</div></figcaption>
         </figure>
         <div class="column">
@@ -103,12 +109,20 @@ for (const lang of ['ja','en']) {
          <nav class="trail"><a href="/${prefix}">← Features</a><a href="${href(next[2])}">${t(next[0])} →</a></nav>
         </div>
       </article></main>`
-    page(id+'/',t(topic)+' | Bussei Features',a.question,story)
+    page(id+'/',t(topic)+' | Bussei Features',escape(a.description||a.question),story)
   })
   function page(path,title,description,content){
   const body = read('shared/'+lang+'.html').replace('<!-- content -->',()=>content)
     .replace(/id="locale" href="[^"]+"/,'id="locale" href="/'+(en?'':'en/')+path+'"')
   const file=prefix+path+'index.html'
+  const card='cards/'+(path.slice(0,-1)||'index')+'-'+lang+'.png'
+  if(!process.argv.includes('--prepare-cards'))copyFileSync(new URL(card,import.meta.url),new URL(card,dist))
+  const plain=s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"')
+  const schema={
+    '@context':'https://schema.org','@type':path?'Article':'CollectionPage',
+    headline:plain(title.split(' | ')[0]),description:plain(description),inLanguage:lang,
+    url:root+prefix+path,image:root+card,publisher:{'@type':'Organization',name:'Bussei.jp',url:'https://bussei.jp/'}
+  }
   pages.push(file)
   mkdirSync(new URL(prefix+path,dist),{recursive:true})
   write(file,`<!doctype html>
@@ -118,6 +132,18 @@ for (const lang of ['ja','en']) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
+<meta property="og:type" content="${path?'article':'website'}">
+<meta property="og:site_name" content="Bussei Features">
+<meta property="og:locale" content="${en?'en_GB':'ja_JP'}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${root+prefix+path}">
+<meta property="og:image" content="${root+card}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${title}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
 <link rel="canonical" href="${root+prefix+path}">
 <link rel="alternate" hreflang="ja" href="${root+path}">
 <link rel="alternate" hreflang="en" href="${root}en/${path}">
@@ -125,6 +151,7 @@ for (const lang of ['ja','en']) {
 <link rel="stylesheet" href="/brand.css">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/article.css">
+<link rel="stylesheet" href="/study.css">
 ${path?'<script type="module" src="/interactive.mjs"></script>':''}
 <script defer src="/site.js"></script>
 </head>

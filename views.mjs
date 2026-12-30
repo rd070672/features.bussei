@@ -1,9 +1,10 @@
+import {studyDefaults,studyControls,studyPlot} from './study-plots.mjs'
 import {extraDefaults,extraControls,panel} from './panels.mjs'
 import {metricAllowed,elements,metals,finite,amount,num,ratioKeys,ratio,cumulative,crossing,companionKg,composition,formulas,chartData,sources,mcs,sourceName} from './models.mjs'
 
 export const defaults={
   atlas:{key:'Cu',metric:0,place:''},rarity:{key:'Ta'},reserves:{key:'Cu',growth:2},
-  byproducts:{key:'Cu',ppm:10,recovery:60},batteries:{key:'NMC811',kg:100},...extraDefaults
+  byproducts:{key:'Cu',ppm:10,recovery:60},batteries:{key:'NMC811',kg:100},...extraDefaults,...studyDefaults
 }
 const txt=(en)=> (ja,english)=>en?english:ja
 const scale=(a,m)=>100*a/m
@@ -19,6 +20,7 @@ export function controls(id,state,en,data){
     const value=state[name]+(unit&&unit!=='年'?' ':'')+unit
     return `<div class="sliding"><label for="${name}">${label}</label><output for="${name}" aria-hidden="true">${value}</output><input id="${name}" name="${name}" type="range" value="${state[name]}" min="${min}" max="${max}" step="${step}" data-unit="${unit}" aria-valuetext="${value}"></div>`
   }
+  if(studyDefaults[id])return studyControls(id,state,t,slider)
   if(extraDefaults[id])return extraControls(id,state,en,t,slider)
   if(id==='atlas'){
     const grid=metals.map(k=>{
@@ -154,6 +156,7 @@ function batteries({key,kg},en){
   <div><h3>${t('同じ質量の活物質に含まれるCo（kg）','Cobalt in '+kg+' kg of each active material (kg)')}</h3>${keys.map(k=>{const v=composition(k,kg).parts.Co||0;return bar(k,v,kg*.22,num(v,2),key===k)}).join('')}<p class="minor">${t('棒の全幅は、元素別の図では活物質の全質量、Coの比較図ではその22%に相当する。','The full bar width represents 100% of the active material’s mass in the element chart and 22% in the cobalt chart.')}</p></div></div>`
 }
 export function render(id,state,en,data,names,land){
+  if(studyDefaults[id])return studyPlot(id,state,txt(en))
   if(extraDefaults[id])return panel(id,state,en,txt(en))
   if(id==='atlas')return atlas(data,names,land,state,en)
   if(id==='rarity')return rarity(data,state.key,en)
