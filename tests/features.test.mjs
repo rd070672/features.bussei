@@ -18,7 +18,7 @@ const inventory=readFileSync('editorial/nobel-1901-2026.csv','utf8').trim().spli
 const slugs=plan.flatMap(g=>g.topics.map(r=>r[2]))
 const main=html=>html.split('<main ')[1].split('</main>')[0]
 const read=path=>readFileSync('dist/'+path+'index.html','utf8')
-test('特集2の章と受賞年は公式記録の調査台帳と一致',()=>{
+test('ノーベル賞特集の章と受賞年は公式記録の調査台帳と一致',()=>{
   assert.equal(prizes.length,4)
   const topics=prizes.flatMap(c=>c.topics)
   assert.equal(topics.length,12)
@@ -42,7 +42,7 @@ for(const prefix of ['','en/'])test('特集一覧と二つの目次、既刊・�
     assert.ok(directory.includes('href="'+base+'"'))
   }
   const links=[...first.matchAll(/class="story-link" href="([^"]+)"/g)].map(m=>m[1])
-  assert.deepEqual(links.toSorted(),slugs.map(k=>base+k+'/').toSorted())
+  assert.deepEqual(links,slugs.map(k=>base+k+'/'))
   for(const g of plan){
     assert.ok(main(html).includes('id="'+g.id+'" data-subject href="'+base+'materials/#'+g.id+'"'))
     assert.ok(first.includes('href="#'+g.id+'"')&&first.includes('id="'+g.id+'"'))

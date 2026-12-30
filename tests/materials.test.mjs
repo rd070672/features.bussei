@@ -31,14 +31,19 @@ test('磁石全体の変化率と切片間の差を区別',()=>{
   assert.equal(slices.G-slices.D,295)
 })
 test('表示の言語、公開番号、記事内リンクと新図表',()=>{
-  const ids=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets','wire','thermal','superconductivity','nobel','discovery','hardness','carbon-fiber','element-history','high-k','solar','self-sufficiency','melting','ev-minerals','rack-power','energy-product','airframes','motor-core','materials-timeline','bit-density','chip-scaling','aluminium-energy','steel','electrolysis','scrap','research-map','title-trends','alloy-space','lattice','data-bias']
+  const ids=JSON.parse(readFileSync('plan.json','utf8')).flatMap(g=>g.topics.map(row=>row[2]))
+  assert.deepEqual([0,6,7,13,14,19,20,25,26,31,32,37].map(i=>ids[i]),['atlas','reserves','carbon-fiber','superconductivity','phone','motor-core','element-history','nobel','aluminium-energy','scrap','research-map','discovery'])
   for(const en of [true,false]){
     const base=en?'/en/':'/'
     for(const [i,id] of ids.entries()){
       const text=readFileSync('dist'+base+id+'/index.html','utf8').split('<article>')[1].split('</article>')[0]
       assert.ok(text.includes('data-number="'+String(i+1).padStart(2,'0')+'"'))
       assert.ok(text.includes('href="'+base+'materials/#article-'+id+'"'))
-      assert.ok(text.includes('href="'+base+ids[(i+1)%ids.length]+'/"'))
+      const pager=text.split('<nav class="trail"')[1].split('</nav>')[0]
+      for(const [rel,j] of [['prev',i-1],['next',i+1]]){
+        if(!ids[j])assert.ok(!pager.includes('rel="'+rel+'"'))
+        else assert.ok(pager.includes('rel="'+rel+'" href="'+base+ids[j]+'/"><small>')&&pager.includes((en?'Article ':'第')+String(j+1).padStart(2,'0')+(en?'':'回')))
+      }
       for(const link of text.matchAll(/href="(\/[^"]*)"/g))assert.ok(link[1]===base||ids.some(k=>link[1]===base+k+'/')||link[1]===base+'materials/#article-'+id||
         (id==='nobel'&&link[1]===base+'nobel-materials/#N05'),link[1])
       if(id in extraDefaults){

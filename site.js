@@ -1,4 +1,4 @@
-// Old links to /#resources etc. now point to the same subjects in Series 1.
+// Old links to /#resources etc. now point to the same subjects in the materials data collection.
 function followSubject(){
   const link=document.getElementById(location.hash.slice(1))
   if(!link?.matches('a[data-subject]'))return

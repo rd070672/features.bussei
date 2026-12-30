@@ -12,8 +12,9 @@ export function comparisons(en,t,link,notes,app){
   const fy7=dated('https://www.meti.go.jp/main/zeisei/zeisei_fy2025/zeisei_k/chihozei.pdf#page=31','経産省「令和7年度税制改正要望」地方税、PDF p. 31、政策目標の達成状況','METI · FY2025 local tax requests, PDF p. 31')
   const evaluation=dated('https://www.meti.go.jp/policy/policy_management/seisaku_hyoka/2025/tax/04-kaigaitoshi2.pdf#page=8','経産省「租税特別措置等に係る政策評価」2025年、海外投資、PDF p. 8','METI · Tax policy evaluation (2025), overseas investment, PDF p. 8')
   const discontinuity=dated('https://www.meti.go.jp/main/zeisei/zeisei_fy2025/zeisei_k/kokuzei.pdf#page=63','経産省「令和7年度税制改正要望」国税、PDF p. 63、注2','METI · FY2025 national tax requests, PDF p. 63, note 2')
-  const panel=dated('https://www.meti.go.jp/shingikai/sankoshin/seizo_sangyo/mining/pdf/001_03_00.pdf#page=19','経産省「ベースメタルの自給率目標の推移と評価」資料3、p. 19','METI · Base metal targets, committee paper 3, p. 19')
+  const panel=dated('https://www.meti.go.jp/shingikai/sankoshin/seizo_sangyo/mining/pdf/001_03_00.pdf#page=19','経産省「ベースメタルの自給率目標の推移と評価」2024年10月28日、鉱業小委員会資料3、p. 19','METI · Base metal targets, mining committee paper 3, 28 October 2024, p. 19')
   const white=dated('https://www.enecho.meti.go.jp/about/whitepaper/2025/pdf/2_1.pdf#page=3','資源エネルギー庁「エネルギー白書2025」第3部第1章第1節','ANRE · Energy White Paper 2025, Part 3, Ch. 1, §1')
+  const refining=link('https://internationalcopper.org/wp-content/uploads/2026/10/ICA-LCA-Global-Summary-2026.pdf#page=5','International Copper Association · Life Cycle Assessment Summary Report, Global 2026, p. 5')
   const heat=doi('10.1038/srep37962','Cedillos-Barraza et al. · Sci. Rep. 6 (2016) 37962, Table 1 &amp; Fig. 4a')
   const heatMethods=link('https://pmc.ncbi.nlm.nih.gov/articles/PMC5131352/','Cedillos-Barraza et al. (2016) · Methods &amp; Fig. 3')
   const oxidation=doi('10.1111/jace.18941','Scott et al. · J. Am. Ceram. Soc. 106 (2023) 3116–3126, abstract')
@@ -38,27 +39,38 @@ export function comparisons(en,t,link,notes,app){
   const fundamentals=dated('https://www.magnetics.jp/wp-content/uploads/PermanentMagnets_1.pdf#page=8','日本磁気学会「永久磁石と応用」第1回、図1-13','Magnetics Society of Japan · Permanent magnets, Part 1, Fig. 1-13')
   return {
     'self-sufficiency':{
-      description:t('日本のベースメタル自給率34.2%とは何を数えた値か。銅・鉛・亜鉛・スズの海外権益とリサイクル、資料による数値の違いを読み解きます。','What goes into Japan’s 34.2% base metal self-sufficiency rate? Compare two editions of the statistics on copper, lead, zinc and tin.'),
+      description:t('日本のベースメタル自給率に輸入した鉱石が入る理由を、銅精鉱の品位と鉱山権益から解説。4鉱種の公表値を資料の版ごとに比較する。','Why do imported ores count in Japan’s base metal self-sufficiency ratio? Follow a copper concentrate example and compare official figures across editions.'),
       question:t('海外の鉱山から輸入した鉱石も、自給率に含まれる？','How can imported ore count towards self-sufficiency?'),
-      lead:t('日本企業が権益を持つ海外鉱山からの輸入鉱石は、その権益に応じた分が自給率に入ります。国内のスクラップから回収した金属なども対象です。経済産業省の令和8年度税制改正要望では、銅・鉛・亜鉛・スズの4鉱種をまとめた自給率は2023年度に34.2%でした。','Imported ore from mines in which Japanese companies hold stakes can contribute to Japan’s self-sufficiency rate in proportion to those stakes. Metal recovered from domestic scrap also counts. In its FY2026 tax requests, Japan’s Ministry of Economy, Trade and Industry (METI) puts the combined rate for copper, lead, zinc and tin at 34.2% in FY2023.'),
+      lead:t('2023年度の日本のベースメタル自給率は34.2%。経済産業省の令和8年度税制改正要望に載る、銅・鉛・亜鉛・スズをまとめた値だ。国内スクラップから再生した地金のほか、日本企業が権益を持つ海外鉱山から輸入した鉱石に由来する地金も、権益に応じて分子に入る。','Japan’s base metal self-sufficiency ratio was 34.2% in fiscal 2023 according to the Ministry of Economy, Trade and Industry (METI) in its FY2026 tax requests. The figure covers copper, lead, zinc and tin. It counts metal from domestic scrap and a share of metal obtained from imported ore from mines in which Japanese firms own stakes.'),
       refs:refs(fy8,panel,evaluation),
       figure:t('資料の版を変えて年度別の自給率を見る','Compare fiscal years across two editions'),
-      guide:t('2022年度の値に注目して資料を切り替えてください。表の列は資料の版、行は集計対象の年度です。','Switch editions and look at FY2022. Each column identifies the request year, while each row gives the fiscal year measured.'),
-      caption:t('経産省の地方税制改正要望に収録された各5年分を別々に表示。破線は2030年までに80%以上という目標の下限です。グラフの線は同じ版の公表値を結んでいます。','Each request lists five years. The dashed line marks the lower bound of the target of at least 80% by 2030. The line through the data connects values within one edition.'),
+      guide:t('2022年度の値に注目して資料を切り替えよう。表の列は要望資料の版、行は集計対象の年度を表す。','Switch editions and compare the figures for FY2022. Columns identify the tax request and rows the fiscal year measured.'),
+      caption:t('経産省の地方税制改正要望に収録された各5年分を別々に表示。破線は資料に掲げた2030年までの目標（80%以上）の下限。グラフの線は同じ版の公表値を結ぶ。','Each request lists five fiscal years. The dashed line marks the lower bound of the stated target of at least 80% by 2030. Lines connect values within one edition only.'),
       credit:refs(fy8,fy7,white),
       sections:[
-        [t('34.2%の残りは輸入分なのか','Does the remaining 65.8% represent imports?'),
-        t('仮に海外から同じ量の鉱石を買い続けても、その鉱山の権益を新たに取得すれば、指標の対象になる量は変わり得ます。輸入と自給の両方に入る分があるので、100%から34.2%を引いても輸入依存度は求められません。','Suppose a firm keeps buying the same volume of imported ore but acquires an interest in the mine. The amount that qualifies for the indicator may change. Some supply counts both as imports and as self-supply, so subtracting 34.2% from 100% cannot give import dependence.'),refs(fy8,panel),
-        t('4鉱種をまとめるときも注意が必要です。経産省の審議会資料では、各鉱種の自給率を価格ベースで加重平均しています。銅だけの自給率や、4鉱種のトン数を足したときの比率とは区別する必要があります。','METI’s committee paper describes a price-weighted average of four metal-specific rates. It cannot tell us the rate for copper alone or the ratio we would get by pooling tonnes of the four metals.'),panel],
-        [t('同じ2022年度に37.7%と37.0%がある','Why two figures appear for FY2022'),
-        t('令和7年度の要望資料と「エネルギー白書2025」は37.7%、令和8年度の要望資料と2025年の政策評価は37.0%です。資料間の差は0.7ポイント。同じ年度の値なので、1年間に供給が減ったことを意味しません。','The FY2025 requests and the 2025 Energy White Paper give 37.7%. The FY2026 requests and a 2025 evaluation give 37.0%. These observations refer to the same year, so the 0.7 percentage point gap cannot measure an annual decline.'),refs(fy7,white,fy8,evaluation),
-        t('さらに、令和8年度の要望資料では分母を「金属需要」と説明し、審議会資料の算式には「国内の地金生産量」とあります。資料上の定義が違い、同じ入力値で両方を再計算できる内訳もありません。差の原因は特定せず、図では版をまたいで系列を接続していません。','The FY2026 requests describe the denominator as metal demand. The committee formula specifies domestic production of refined metal. The published breakdowns are insufficient to recalculate both using identical inputs. We cannot attribute the gap to the wording alone, so the chart keeps the editions separate.'),refs(fy8,panel)],
-        [t('低下のうち、調達の変化はどこまでか','How much of the decline reflects procurement?'),
-        t('令和8年度の要望資料では、2019年度の52.1%から2023年度の34.2%へ17.9ポイント低下しています。一方、経産省は算出に用いた統計が2020年度で終了し、一部を代替データに切り替えた影響にも言及しています。','The FY2026 edition shows a decline of 17.9 percentage points, from 52.1% in FY2019 to 34.2% in FY2023. METI also notes the effect of substituting data after one underlying statistical series ended in FY2020.'),refs(fy8,discontinuity),
-        t('供給の変化を確かめるには、鉱種ごとに権益相当分と国内再生分を分け、分母と価格の重みを固定して再集計する方法があります。さらに新旧の統計を同じ年に適用できれば、集計方法だけで生じる差も見積もれます。','One way to test the trend is to separate equity-linked supply and domestic recovery by metal, then recalculate with a common denominator and fixed price weights. Applying both statistical methods to an overlapping year would help quantify the effect of the change in measurement.'),refs(fy8,discontinuity)]
+        [t('残りの65.8%が輸入分なのか','Is the other 65.8% imported?'),
+         t('海外から同じ量の精鉱を買い続けても、その鉱山の権益を新たに取得すれば、自給率に算入できる量は変わり得る。輸入と自給には重なりがある。したがって100%から34.2%を引いても、輸入依存度は求められない。','A company can keep importing the same concentrate and acquire an interest in its source mine. This changes how much may qualify, even if shipments stay constant. Since imports and self-supply overlap, subtracting 34.2% from 100% cannot give import dependence.'),
+         refs(fy8,panel),
+         t('経産省の鉱業小委員会資料では、海外鉱山の権益分や国内の市中スクラップは算入する一方、海外から輸入したリサイクル原料は除いている。銅を何t回収できるかという技術的な問いに加えて、どこから、どの契約で原料を得たかが効く。','The mining committee paper includes equity-linked mine supply and domestic scrap, but excludes imported recycling feedstock under the formula it describes. Along with the tonnes of copper a process can recover, the source and ownership of the feed matter.'),
+         panel],
+        [t('銅精鉱1,000 tから得られる銅のうち権益分は何tか','How much copper does a stake represent?'),
+         t('乾燥した銅精鉱1,000 tを輸入し、銅品位を25%、製錬・精製を通した銅の回収率を96%と仮定する。精鉱中の銅は250 t、得られる電気銅に含まれる銅は240 tだ。権益比率を20%として単純に按分すると、そのうち48 tが権益に相当する。','Suppose a smelter imports 1,000 dry tonnes of concentrate grading 25% copper. The feed contains 250 tonnes of copper. At an assumed 96% recovery across smelting and refining, the cathodes contain 240 tonnes. Allocating 20% of this output to a hypothetical equity stake gives 48 tonnes of copper.'),
+         t('品位の範囲はICAを参照。量・品位・歩留まり・持分を仮定した試算','Illustrative mass, grade, yield and equity share. See ICA for typical grades')+' · '+refs(refining,panel),
+         t('精鉱の重量に20%を掛けた200 tとは単位の中身が違う。この例は銅だけの計算で、国の自給率の再現でもない。小委員会資料によると、4鉱種の自給率は価格ベースで加重平均するため、鉱種をまたいで地金の重量を単純に足す方法では一致しない。','Multiplying the shipment by 20% gives 200 tonnes of concentrate, a different quantity. The equity share is held fixed throughout this example, which covers copper alone. The committee combines the four ratios using price-based weights. Simply pooling the four metal tonnages cannot reproduce that procedure.'),
+         panel],
+        [t('同じ2022年度に37.7%と37.0%がある','Two different estimates for FY2022'),
+         t('令和7年度の要望資料と『エネルギー白書2025』は37.7%、令和8年度の要望資料と2025年の政策評価は37.0%を掲げる。差の0.7ポイントは同じ年度の値を比べたもので、1年間の減少幅ではない。','The FY2025 request and Energy White Paper 2025 report 37.7%. The FY2026 request and the 2025 policy evaluation give 37.0%. The 0.7 percentage point difference is between publications covering the same fiscal year.'),
+         refs(fy7,white,fy8,evaluation),
+         t('さらに令和8年度の要望資料では分母を「金属需要」、小委員会資料の算式では「国内の地金生産量」と記している。公表された内訳では同じ入力値で両方を再計算できず、分母の違いで0.7ポイントの差が生じたかは判断できない。図では版をまたいで数値を結んでいない。','The FY2026 request names metal demand as the denominator. The committee formula uses domestic production of refined metal. Without matching inputs we cannot recompute both ratios or attribute the discrepancy to the denominators. The chart therefore keeps the editions separate.'),
+         refs(fy8,panel)],
+        [t('調達の変化と統計の変更をどう分けるか','Separating supply changes from changes in measurement'),
+         t('令和8年度の要望資料では2019年度の52.1%から2023年度の34.2%へ17.9ポイント低下した。一方、経産省は算出に用いた統計が2020年度で終了し、一部を代替データに切り替えた影響にも言及している。','Within the FY2026 series the ratio fell 17.9 percentage points, from 52.1% in FY2019 to 34.2% in FY2023. METI also notes a change to substitute inputs after a statistical series ended in FY2020.'),
+         refs(fy8,discontinuity),
+         t('調達の実態を確かめるには、権益相当分と国内再生分を鉱種ごとに分け、分母の定義と価格の重みを固定して集計する。新旧の統計を同じ年度に適用できれば、データの切り替えによる差も見積もれる。','A useful check would separate equity and recycling inputs by metal, hold weights and definitions constant, and calculate both methods for an overlapping year. This would isolate the effect of substituting data sources.'),
+         t('再集計の提案。統計変更に関する注記','Proposed sensitivity check based on METI’s note')+' · '+discontinuity]
       ],
       see:[story('atlas','元素資源の世界地図','World map of mineral resources'),story('urban','都市鉱山の金属','Urban mining'),cu],
-      sources:refs(fy8,fy7,panel,evaluation,white,discontinuity)
+      sources:refs(fy8,fy7,panel,evaluation,white,discontinuity,refining)
     },
     melting:{
       description:t('炭化ハフニウムと炭化タンタルの融点をレーザー加熱実験の原表から比較。測定の不確かさと酸化試験から、耐熱温度との違いを解説します。','Compare laser melting data for hafnium and tantalum carbides. Explore uncertainty and see what an oxidation test reveals about service temperature.'),

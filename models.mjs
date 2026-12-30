@@ -30,6 +30,8 @@ export function composition(id,kg){
   const mass=masses.reduce((sum,[,v])=>sum+v,0)
   return {mass,parts:Object.fromEntries(masses.map(([s,v])=>[s,kg*v/mass]))}
 }
+// Stoichiometric CdTe, sufficient Cd, complete conversion. CIAAW 2024.
+export const cdteKg = teKg => teKg*(112.41+127.60)/127.60
 export const companionKg = (tonnes,ppm,recovery) => tonnes*ppm/1000*recovery/100
 export const sources = {
   Cu:[['Se',172],['Te',192],['Ag',177]],

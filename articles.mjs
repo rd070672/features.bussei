@@ -7,12 +7,17 @@ import {mcs,sourceName,chartData,ratioKeys} from './models.mjs'
 export const checked='2026-12-30'
 const link=(url,label)=>`<a href="${url}">${label} ↗</a>`
 const page=(n,label)=>link(mcs(n),label+' · p. '+(n-4))
-const crust=link('https://pubs.usgs.gov/pp/1802/a/pp1802a.pdf#page=13','USGS Professional Paper 1802–A (2017), Table A1, p. A7')
+const crust=link('https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-026-73294-8/MediaObjects/41467_2026_73294_MOESM1_ESM.pdf#page=8','Teixeira et al. · Nature Communications 17 (2026), 6696, Supplementary Table 2, pp. 8–9')
+const tantalum=link('https://doi.org/10.1016/j.mtcomm.2025.112980','Wang et al. · Materials Today Communications 47 (2025), 112980, abstract')
+const copperRoute=link('https://internationalcopper.org/wp-content/uploads/2026/10/ICA-LCA-Global-Summary-2026.pdf#page=5','International Copper Association · Life Cycle Assessment Summary Report, Global 2026, p. 5')
 const land=link('https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/','Natural Earth · Admin 0, 1:110m, v5.1.2')
 const outlook=link('https://www.iea.org/reports/global-ev-outlook-2025/electric-vehicle-batteries','IEA · Global EV Outlook 2025, Electric vehicle batteries')
 const atomic=link('https://ciaaw.org/abridged-atomic-weights.htm','CIAAW · Abridged Standard Atomic Weights 2024')
 const doe=link('https://www.energy.gov/sites/default/files/2022-02/Energy%20Storage%20Supply%20Chain%20Report%20-%20final_0.pdf#page=17','US DOE · Grid Energy Storage (2022), §1.1.1, p. 2')
-const review=link('https://pubmed.ncbi.nlm.nih.gov/26601159/','Nassar, Graedel &amp; Harper · Science Advances (2015), e1400180')
+const coproduct=link('https://doi.org/10.3390/resources15080104','Ibrahim et al. · Resources 15 (2026), 104, copper refining and tellurium')
+const solarTe=link('https://www.energy.gov/sites/default/files/2025-01/DOE%20SETO%20CdTe%20Photovoltaics%20Perspective%20Paper.pdf#page=14','US DOE · Cadmium Telluride Photovoltaics Perspective Paper (2025), §3.2.1, pp. 14–15')
+const leach=link('https://www.bhp.com/-/media/documents/media/reports-and-presentations/2024/241118_chilecoppersitetour_presentation.pdf#page=57','BHP · 2024 Chilean copper site tour, 18 November 2024, slide 57')
+const flotation=link('https://doi.org/10.3390/min15111124','Ramírez-Madrid et al. · Minerals 15 (2025), 1124, §§1–2')
 export function articles(en,data){
   const t=(ja,eng)=>en?eng:ja
   const notes=(num,label)=>{
@@ -21,6 +26,7 @@ export function articles(en,data){
   }
   const app=(site,path,label)=>link('https://'+site+'.bussei.jp/'+(en?'en/':'')+path,label)
   const annual=link('https://doi.org/10.3133/mcs2026',sourceName)
+  const rare=link('https://www.jogmec.go.jp/about/publish/jogmec-news-plus/plus_vol29.html',t('JOGMEC「クリティカルミネラル（重要鉱物）って何？」2025年5月15日、レアメタルの定義','JOGMEC · Critical minerals and rare metals in Japan, 15 May 2025 (in Japanese)'))
   const tables=keys=>keys.map(k=>page(data[k].page,k)).join(' · ')
   return {
     ...more(en,t,link,notes,app),
@@ -29,81 +35,109 @@ export function articles(en,data){
     ...archive(en,t,link,notes,app),
     ...comparisons(en,t,link,notes,app),
     atlas:{
-      question:t('銅の鉱山生産量と精製量で、世界一の国は同じだろうか。','Do the countries that mine the most copper also refine the most?'),
-      lead:t('2025年、世界で最も多く銅を採掘したのはチリで、世界の鉱山生産量の約23%を占めた。精製量の首位は中国だ。中国の世界シェアは鉱山生産では7.8%、精製では48.3%に達する。いずれも米国地質調査所（USGS）の推計値から計算した。','Chile mined more copper than any other country in 2025, accounting for about 23% of world output. China led in refining. It accounted for 7.8% of copper mined worldwide and 48.3% of copper refined, based on US Geological Survey (USGS) estimates.'),
+      question:t('銅を最も多く採掘する国と、最も多く精製する国は同じだろうか。','Does the country that mines the most copper also refine the most?'),
+      lead:t('2025年に世界で最も多く銅を採掘したのはチリ、最も多く精製したのは中国だった。中国の世界シェアは、鉱山生産で7.8%、精製で48.3%になる。米国地質調査所（USGS）の推計を使い、鉱石から電線用の高純度銅を得るまで、工程ごとに地図を切り替えてみよう。','Chile led the world in copper mining in 2025, while China led in refining. China accounted for 7.8% of mine output and 48.3% of refined production, according to estimates from the US Geological Survey (USGS). The map follows copper through two stages on its way from ore to wire.'),
       refs:page(77,'USGS 2026 · Copper'),
       figure:t('15元素と希土類の生産量・埋蔵量','Production and reserves for 15 elements and the rare earths as a group'),
       guide:t('銅（Cu）を選び、鉱山生産量と精製量を切り替えてみよう。地図か一覧で国・地域を選ぶと、同じ場所で二つの値を比較できる。精製量を掲載したのは銅のみ。','Choose copper (Cu) and select a country on the map or from the list. Switch between mining and refining to compare the two figures for that country. Refinery data are available for copper only.'),
       caption:t('世界シェアは各国・地域の値を原表の世界計で割った。公表値は丸められているため、合計が100%にならない場合がある。灰色は未掲載、非開示、下限値などで、白のゼロとは区別した。順位は数値を個別に確認できる国・地域に限る。地図は正距円筒図法で南極を省き、境界はNatural Earthに従った。','Shares use the world total in the source table. Rounding can cause them to sum to more or less than 100%. Grey covers missing, withheld or otherwise unquantified entries and lower bounds. White indicates zero. Rankings include only countries and territories with individual numeric values. The equirectangular map omits Antarctica and uses Natural Earth boundaries.'),
-      credit:land,
+      credit:annual+' · '+t('地図の輪郭','Map outlines')+' · '+land,
       sections:[
-        [t('採掘量と精製量の世界計が違う理由','Why does refined output exceed mine output?'),
-         t('鉱山生産量は、採掘した鉱石の重さではなく、そこから回収できる銅の量で表す。2025年の推計は世界で2,300万t、うちチリが530万t、中国が180万tだった。精製量は世界で2,900万t、うち中国が1,400万t。中国のシェアを計算するときは、分子と分母の両方を同じ工程にそろえる。','Mine output measures the copper recoverable from ore. In 2025, mines worldwide produced an estimated 23 million tonnes (t) of copper, including 5.3 million t in Chile and 1.8 million t in China. Refineries produced 29 million t worldwide, including 14 million t in China. Each share compares China’s output with the world total for the same stage.'),
-         page(76,'USGS 2026 · Copper')+' · '+page(77,'World production'),
-         t('精製にはスクラップも使われる。例えば米国の精製量85万tのうち、鉱石由来が79万t、スクラップ由来が6万tだった。世界の精製量と鉱山生産量の差を、そのまま再生銅の量とみなすことはできない。原料の在庫変動や工程間の時間差に加え、国別の流れを知るには輸出入の記録も必要になる。','Refineries also process scrap. Of the 850,000 t refined in the United States, 790,000 t came from ore and 60,000 t from scrap. The global gap between mining and refining alone cannot measure recycled output. A material balance would also need changes in inventories and the time between processing stages. Tracing copper between countries requires trade data.'),page(76,'USGS 2026 · US refinery production')],
-        [t('コンゴ民主共和国のコバルトは生産で約74%、埋蔵量で50%','DR Congo accounts for 74% of cobalt output and 50% of reserves'),
-         t('2025年のコンゴ民主共和国のコバルト鉱山生産量は23万t、世界計は31万t。表に掲載された値から計算すると世界シェアは74.2%となる。USGSの本文では約73%とされており、丸める前の値が分からないため、差の理由は特定できない。埋蔵量は同国が600万t、世界が1,200万tで、同国のシェアは50%だ。','In 2025 the Democratic Republic of the Congo mined an estimated 230,000 t of cobalt out of a world total of 310,000 t. The published figures give a share of 74.2%. The USGS text estimates 73%. The rounded figures do not establish why the two differ. The country held 6 million t of the world’s 12 million t of reserves, or 50%.'),
-         page(75,'Cobalt'),
-         t('鉱山生産量は1年間に採れた量、埋蔵量は評価時点の条件で経済的に採掘できると見積もった量だ。集計する元素の範囲にも注意が要る。例えば、USGSは白金とパラジウムの生産量を別々に掲載しているが、埋蔵量は白金族の合計しか示していない。','Mine output measures extraction over a year. Reserves estimate what can be mined economically under the conditions at the time of assessment. The reporting unit also matters. USGS lists platinum and palladium production separately but gives only a combined reserve figure for the platinum group.'),page(149,'Platinum-group metals')+' · '+page(221,'Appendix C')]
+        [t('銅精鉱1 tに、銅は何kg含まれるか','How much copper is in a tonne of concentrate?'),
+         t('硫化鉱を使う乾式製錬では、鉱石を細かく砕き、水中で銅鉱物を気泡に付着させて集める。これが浮遊選鉱だ。得られる銅精鉱の銅品位は通常20〜30%。炉で溶かして銅を濃縮し、粗銅を経て陽極板に鋳造する。電解精製を経て陰極に析出する電気銅の純度は約99.99%に達する。','In a typical smelting route, sulphide ore is ground and copper minerals are collected on bubbles by flotation. The concentrate typically contains 20–30% copper. Smelting and converting yield blister copper. After further refining and casting, the anodes enter an electrolytic cell. Copper deposits on the cathode at about 99.99% purity.'),
+         copperRoute+' · '+flotation,
+         t('例えば銅品位25%の乾燥精鉱1 tに含まれる銅は250 kgだ。精鉱を産出国から輸入し、別の国で精製すれば、同じ銅が二つの国の異なる統計に載る。精鉱1 tをそのまま銅1 tとして地図に足せば、含有量を4倍に見積もってしまう。','A dry tonne of concentrate grading 25% contains 250 kg of copper. One country may mine it and another refine it, so the same metal can appear in two national series. Counting the whole tonne as copper would overstate its copper content fourfold.'),
+         t('品位25%と仮定した質量換算','Mass balance assuming a 25% grade')+' · '+copperRoute],
+        [t('世界の精製量が鉱山生産量を上回る理由','Why is there more refined copper than mined copper?'),
+         t('鉱山生産量は鉱石に含まれる回収可能な銅の量で表す。2025年は世界で2,300万t、チリで530万t、中国で180万tだった。チリのシェアは530÷2,300で約23%。一方、中国の精製量は1,400万tで、こちらの分母には世界の精製量2,900万tを使う。','In 2025, mines produced 23 million tonnes of recoverable copper worldwide, including 5.3 million tonnes in Chile and 1.8 million in China. Chile’s share was 5.3 divided by 23, or about 23%. For China’s 14 million tonnes of refined copper, the denominator is the 29 million tonnes refined worldwide.'),
+         page(77,'USGS 2026 · Copper, World Mine and Refinery Production'),
+         t('精製にはスクラップも使う。米国では精製量85万tのうち、鉱石由来が79万t、スクラップ由来が6万tだった。ただし、世界の差の600万tをすべて再生銅とみなすには、原料在庫の増減や採掘から精製までの時間差を無視することになる。国別の収支には貿易量も必要だ。','Refineries also process scrap. Of 850,000 tonnes refined in the United States, 790,000 came from ores and 60,000 from scrap. Attributing the entire global gap of 6 million tonnes to recycling would ignore inventory changes and the time between mining and refining. National balances also require trade data.'),
+         page(76,'USGS 2026 · Copper, US refinery production')],
+        [t('コバルトの生産シェアと埋蔵量シェアを比べる','Why two cobalt maps look different'),
+         t('コンゴ民主共和国のコバルト鉱山生産量は23万t、世界計は31万t。表の値で割ると世界シェアは74.2%になる。USGSの本文には約73%とある。丸める前の値が公開されていないため、差の理由は断定できない。地図と順位表は公表された表の値にそろえた。','The Democratic Republic of the Congo mined an estimated 230,000 tonnes of cobalt out of 310,000 worldwide. Division gives 74.2%, while the USGS text says about 73%. The unrounded numbers are unavailable, so we cannot resolve the discrepancy. The map and ranking both use the published table.'),
+         page(75,'USGS 2026 · Cobalt, text and table'),
+         t('同国の埋蔵量は600万tで世界の1,200万tの50%だ。鉱山生産量は1年の実績や推計、埋蔵量はその時点で経済的に採掘できると見込む量である。元素の区分も確かめたい。白金とパラジウムは生産量が別々に載るが、埋蔵量の公表値は白金族全体の合計だ。','The country holds 6 million of the world’s 12 million tonnes of cobalt reserves, a 50% share. Production covers one year. Reserves describe what is economic to extract at the time of assessment. Check the element grouping too. USGS lists platinum and palladium output separately but reports only combined platinum-group reserves.'),
+         tables(['Co','Pt'])+' · '+page(221,'USGS 2026 · Appendix C')]
       ],
-      see:[notes('27-co','Co'),notes('29-cu','Cu'),app('ai','magnets','Data &amp; AI · '+t('磁石','Magnets'))],sources:annual
+      see:[notes('27-co','Co'),notes('29-cu','Cu'),app('ai','magnets','Data &amp; AI · '+t('磁石','Magnets'))],sources:annual+' · '+copperRoute+' · '+flotation
     },
     rarity:{
       question:t('地殻に同じくらい含まれている元素でも、鉱山での生産量に差がつくのはなぜか。','Why can two metals with similar abundances in the crust have such different mine outputs?'),
-      lead:t('スズ（Sn）とタンタル（Ta）の地殻中の平均濃度は、それぞれ2.3 ppmと2 ppm。ほぼ同じ濃度なのに、2025年の世界の鉱山生産量は、推計でスズがタンタルの約116倍だった。','Tin (Sn) and tantalum (Ta) have estimated average concentrations of 2.3 and 2 parts per million (ppm) in Earth’s crust. Yet mines produced about 116 times as much tin as tantalum worldwide in 2025.'),
+      lead:t('地殻中の平均濃度はスズ（Sn）が2.3 ppm、タンタル（Ta）が2 ppm。ところが、2025年の世界の鉱山生産量は推計でスズがタンタルの116倍だった。岩石中の濃度から電子部品の使い方まで、何が希少性を左右するのだろう。','The crust contains an estimated 2.3 parts per million of tin (Sn) and 2 ppm of tantalum (Ta). Yet mines produced 116 times as much tin as tantalum in 2025. How does abundance in rocks relate to what mines can extract and what components need?'),
       refs:crust+' · '+tables(['Sn','Ta']),
       figure:t('地殻存在度と2025年の鉱山生産量','Crustal abundance and estimated mine production in 2025'),
       guide:t('スズとタンタルの点を選んでみよう。横軸は地殻中の平均濃度、縦軸は世界の鉱山生産量。どちらも1目盛り増えると値が10倍になる。','Select tin and tantalum to compare their abundance in the crust (horizontal axis) and global mine output (vertical axis). A step of one grid interval represents a tenfold change on either axis.'),
-      caption:t('資源地図の15元素のうち、米国地質調査所（USGS）の表A1にも掲載されている9元素を比較した。質量で1 ppmは岩石1 t当たり1 gに相当する。リチウムの生産量は米国を除く。','Of the 15 individual elements in the atlas, nine also appear in Table A1 of the US Geological Survey (USGS) report. One ppm by mass equals one gram per tonne of rock. Lithium output excludes the United States.'),
+      caption:t('地殻存在度はTeixeiraらが2026年に既報値を集めた補足表2の質量濃度。1 ppmは岩石1 t当たり1 gに相当する。鉱山生産量はUSGSによる2025年推計。リチウムは米国分を除く。希土類は酸化物の合計で公表されるため、個別の15元素に限った。','Crustal abundance uses published estimates compiled by Teixeira et al. in 2026. By mass, 1 ppm is 1 g per tonne of rock. USGS mine output estimates are for 2025 and exclude US production for lithium. We compare 15 individual elements, excluding the combined rare-earth oxide series.'),
       credit:crust+' · '+annual+' · '+tables(chartData(data).map(([s])=>s)),
       sections:[
-        [t('平均濃度が近くても、生産量は二桁違う','Similar concentrations, a hundredfold difference in output'),
-         t('2025年のスズの推計生産量は29万t、タンタルは2,500 t。生産量の比は116倍だが、平均濃度の比は1.15倍にすぎない。リチウムとニオブも地殻中の平均濃度はともに20 ppmで、生産量はそれぞれ29万t（米国を除く）と11万2,000 tだった。','Global mine output was estimated at 290,000 t of tin and 2,500 t of tantalum in 2025. The ratio is 116 to 1 for output and just 1.15 to 1 for abundance. Lithium and niobium both occur at 20 ppm, yet their reported outputs were 290,000 t (excluding US lithium) and 112,000 t, respectively.'),
-         tables(['Sn','Ta','Li','Nb'])+' · '+crust,
-         t('鉱山で問題になるのは、鉱石中の目的元素の濃度、すなわち品位だ。仮に岩石1 tにタンタルが2 gしか含まれなければ、1 kgを得るには全量を回収しても500 tの岩石が要る。同じ回収率で品位が100倍なら、処理する岩石は5 tで済む。','A mine works with the concentration in its ore, called the grade. At 2 g of tantalum per tonne of rock, obtaining 1 kg would require processing 500 t even with complete recovery. At a grade 100 times higher, the same recovery would require just 5 t of rock.')],
-        [t('何をレアメタルと呼ぶのか','What counts as a rare metal in Japan?'),
-         t('日本の鉱業審議会の定義では、存在量が少ない金属に加え、技術やコストの面で取り出しにくい金属も候補になる。そのうち、産業での需要があり、安定供給を確保する必要性が高いものがレアメタルだ。環境省の資料ではタンタルは対象に含まれ、比較に使ったスズは含まれていない。','Japan’s Mining Council considered both natural scarcity and the technical or economic difficulty of extraction. Its definition also considers industrial demand and the importance of securing a stable supply. The classification shown by Japan’s Ministry of the Environment includes tantalum. Tin serves here as a comparison outside that group.'),
-         link('https://www.env.go.jp/council/former2013/03haiki/y030-48/mat02_3.pdf#page=3',t('環境省 資料2-3「レアメタルとは」p. 3','Japan · Ministry of the Environment, document 2-3, p. 3 (in Japanese)'))+' · '+link('https://www.jogmec.go.jp/activities/stockpiling/metal/rare-meta.html',t('JOGMEC「レアメタル備蓄とは」','JOGMEC · Rare metal stockpiling (in Japanese)')),
-         t('USGSによると、米国のタンタル資源は品位が低く、鉱物組成の複雑なものもある。生産量の差を調べるなら、鉱山ごとの鉱石処理量に品位と回収率を掛けて合計し、さらに需要や価格の推移と照合する必要がある。地殻の平均濃度だけでは、供給が途絶えやすいかどうかは分からない。','USGS reports low grades and complex mineralogy in some US tantalum deposits. To investigate the gap in production, calculate the amount recovered at each mine from ore throughput, grade and recovery, then compare total output with trends in demand and prices. Crustal abundance alone cannot tell us how vulnerable a supply chain is.'),page(190,'USGS 2026 · Tantalum')]
-      ],see:[notes('73-ta','Ta'),app('tools','tools/elements','Tools · '+t('元素','Elements'))],sources:annual+' · '+crust
+        [t('地殻の平均濃度と、鉱山で測る品位','From the crustal average to the ore grade'),
+         t('スズの推計生産量は29万t、タンタルは2,500 t。横軸でほぼ重なる二つの点は、縦軸で2目盛り以上離れる。反対に、スズとリチウムの公表値はどちらも29万tだが、地殻存在度はリチウムが20 ppmと約9倍だ。リチウムの生産量には非開示の米国分を含まない。','Tin output was 290,000 tonnes and tantalum output was 2,500 tonnes. Their points are close horizontally but more than two grid intervals apart vertically. Tin and lithium both have reported output of 290,000 tonnes, yet lithium is about nine times as abundant at 20 ppm. The lithium total omits withheld US output.'),
+         tables(['Sn','Ta','Li'])+' · '+crust,
+         t('採掘する鉱石中の濃度を品位と呼ぶ。仮にタンタルの品位が2 ppm、回収率が80%なら、岩石1 tから回収できるのは1.6 gだ。1 kgの回収に必要な岩石は625 t。品位が200 ppmなら、同じ回収率で6.25 tまで減る。','Grade measures the metal concentration in the ore being mined. At an assumed 2 ppm and 80% recovery, a tonne yields 1.6 g of tantalum. Recovering 1 kg requires 625 tonnes of rock. At 200 ppm and the same recovery, it takes 6.25 tonnes. Neither grade describes a particular mine.'),
+         t('仮定に基づく試算。必要量（t）＝1,000 g ÷［品位（g/t）× 回収率］','Illustration. Tonnes required = 1,000 g ÷ [grade in g/t × recovery fraction]')],
+        [t('何をレアメタルと呼ぶのか','What does Japan call a rare metal?'),
+         t('米国地質調査所（USGS）は、米国のタンタル資源は低品位で、一部は鉱物組成が複雑だと報告している。実際の生産量を説明するには、鉱山ごとに処理量と品位、回収率を調べる必要がある。地殻全体の平均から個々の鉱床の採算は分からない。','USGS describes US tantalum resources as low grade and some as mineralogically complex. Relating geology to production requires ore throughput, grade and recovery for each mine. A crustal average cannot tell us whether a deposit pays to mine.'),
+         page(190,'USGS 2026 · Tantalum'),
+         t('日本でレアメタルを区分する際は、存在量の少なさや抽出の難しさに加え、工業需要と供給が途絶えるリスクも考慮する。例えば同じ生産量でも、調達先が一つの国に集中する場合と複数の国に分かれる場合では、一国の供給停止が及ぼす影響は違う。','Japan’s criteria consider scarcity or difficulty of extraction alongside industrial demand and exposure to supply disruption. At a given output, the impact of losing one supplier depends on how much production is concentrated in that country.'),
+         rare],
+        [t('タンタル箔の表面を変えると、コンデンサーの容量はどうなるか','What does surface treatment do to a tantalum capacitor?'),
+         t('Wangらはタンタル箔にタンタル粉末を付着させ、電気化学的に表面を削って微細な孔をつくった。100 Vで陽極酸化した試料の面積当たりの静電容量は243.6 nF/mm²。未処理の市販箔の21.3 nF/mm²に対して約11.4倍だった。','Wang and colleagues coated tantalum foil with tantalum powder and etched pores electrochemically. With a formation voltage of 100 V, the treated foil reached 243.6 nF/mm², about 11.4 times the 21.3 nF/mm² for untreated commercial foil.'),
+         tantalum,
+         t('面積当たりで11.4倍でも、必要なタンタルの質量が同じ比率で減るとは限らない。省資源効果を確かめるには、付着させた粉末を含む質量を量り、同じ耐電圧と漏れ電流の条件で、1 g当たりの容量を比較したい。','The improvement is per unit area. Adding powder can change the mass needed to make that area. To test whether it saves metal, weigh the foil including the added powder, then compare capacitance per gram at matched breakdown voltage and leakage current.'),
+         t('面積基準の報告値を質量基準で検証するための提案','Proposed mass-based check of the reported areal capacitance')+' · '+tantalum]
+      ],see:[notes('73-ta','Ta'),app('tools','tools/elements','Tools · '+t('元素','Elements'))],sources:annual+' · '+crust+' · '+link('https://doi.org/10.1038/s41467-026-73294-8','Teixeira et al. (2026)')+' · '+rare+' · '+tantalum
     },
     byproducts:{
       question:t('テルルの供給を考えるとき、なぜ銅の精製工程が重要なのか。','Why does copper refining matter for the supply of tellurium?'),
-      lead:t('銅を電解精製すると、陽極の銅は溶け出し、一部の不純物は「陽極泥」と呼ばれる残渣に集まる。米国地質調査所（USGS）によると、これまでに生産されたテルルの90%超はこの陽極泥に由来する。','As copper dissolves from the anode during electrolytic refining, some impurities collect in a residue called anode slime. The US Geological Survey (USGS) reports that this residue has historically supplied more than 90% of the world’s tellurium.'),
+      lead:t('銅の製錬所の回収工程がテルルの供給を左右する。米国地質調査所（USGS）によると、これまでに生産されたテルルの90%超は、銅の電解精製で生じる残渣「陽極泥（ようきょくでい）」に由来する。','Tellurium supply depends on how copper refineries handle their residues. According to the US Geological Survey (USGS), more than 90% of tellurium produced to date has come from the anode slimes left by copper electrorefining.'),
       refs:page(193,'USGS 2026 · Tellurium'),
       figure:t('副産物はどこから、どれだけ回収できるか','Which metals can be recovered together, and how much can the feed yield?'),
-      guide:t('主産物を選ぶと、採掘や製錬の過程で回収できる副産物の例が表示される。副産物名から原典を開ける。回収量の試算では、原料中の濃度と回収率を変えてみよう。','Choose a host metal to see examples of by-products. Each by-product links to the source. In the separate calculation, vary the concentration in the feed and the fraction recovered.'),
-      caption:t('線は回収経路を示し、量の大小は表さない。回収量（kg）＝原料の質量（t）× 濃度（質量ppm）× 0.001 × 回収率（60%なら0.60）。','Lines show examples of recovery routes. Recovered mass (kg) = feed mass (t) × concentration (ppm by mass) × 0.001 × recovery fraction (0.60 for 60%).'),
-      credit:annual+' · '+review,
+      guide:t('主産物を選ぶと、回収できる副産物の例と出典が表示される。銅を選んでテルルの濃度と回収率を変え、テルル化カドミウム（CdTe）への換算量を比べよう。','Select a host to see examples and sources. For copper, vary the assumed tellurium concentration and recovery to compare theoretical yields of cadmium telluride (CdTe).'),
+      caption:t('線は回収経路の例。回収量（kg）＝原料の質量（t）× 濃度（質量ppm）× 0.001 × 回収率（60%なら0.60）。銅を選んだときだけ、回収したテルルに十分なカドミウムを加え、全量を原子数比1対1のCdTeにできた場合の質量を併記。','Lines show routes. Recovered kg = feed tonnes × ppm by mass × 0.001 × recovery fraction. For copper we also show the theoretical mass of CdTe assuming all recovered tellurium reacts with sufficient cadmium in a 1:1 atomic ratio.'),
+      credit:annual+' · '+coproduct+' · '+atomic,
       sections:[
-        [t('陽極泥から太陽電池へ','From anode slimes to solar cells'),
-         t('銅の陽極泥からは、テルルのほかにセレンも回収できる。テルルの主な用途は、テルル化カドミウム（CdTe）を使った薄膜太陽電池だ。USGSは、2025年に世界で消費されたテルルの70%が太陽電池向けだったと推計している。','Copper anode slimes yield selenium as well as tellurium. A major use of tellurium is in thin-film cadmium telluride (CdTe) solar cells. USGS estimates that solar cells accounted for 70% of global tellurium consumption in 2025.'),
-         page(192,'Tellurium')+' · '+page(172,'Selenium'),
-         t('冒頭の90%超は過去のテルル生産量に占める銅精製由来の割合、70%は2025年の消費量に占める太陽電池向けの割合だ。両者を掛けても、銅の精製で得たテルルのうち何割が太陽電池に使われたかは分からない。','The first percentage describes how tellurium was produced over time. The second describes where it was used in one year. Multiplying them cannot establish what fraction of the tellurium from copper refineries went into solar cells.')],
-        [t('原料1,000 tから目的の元素を8 kg取り出せるか','Can 1,000 tonnes of feed yield 8 kg?'),
-         t('仮に原料1,000 tに目的の元素が10 ppm含まれていると、元素の総量は10 kgになる。回収率を60%から80%に上げれば、回収量は6 kgから8 kgに増える。ところが濃度が5 ppmに下がれば、すべて回収しても5 kgにしかならない。','Suppose the target element is present at 10 ppm in 1,000 tonnes of feed. That makes 10 kg available. Raising recovery from 60% to 80% increases the yield from 6 to 8 kg. At 5 ppm, even perfect recovery yields only 5 kg.'),
-         t('原料量・濃度・回収率は計算例として設定した仮定値。','Feed mass, concentration and recovery are assumptions for this example.'),
-         t('実際の工程では、同じ期間に処理した原料、回収物、残渣のそれぞれに含まれる目的元素の質量を測り、工程内に残る量の変化も調べる。こうして収支をとると、原料中の含有量と回収工程の損失のどちらが増産を制約しているかを検討できる。','At a plant, measure the amount of the target element in feed, products and residues over the same period. Account for changes in material held within the plant. This mass balance helps distinguish a shortage of incoming metal from losses during recovery.')]
-      ],see:[notes('52-te','Te'),notes('29-cu','Cu')],sources:annual+' · '+review
+        [t('銅を増産すれば、テルルも増えるか','Does more copper mean more tellurium?'),
+         t('銅を電解精製すると、陽極の銅が溶け出し、陰極に高純度の銅が析出する。陽極から生じる泥状の残渣には、テルルやセレンが集まる。太陽電池の材料にするには、さらにテルルを分離する必要がある。','In electrorefining, copper dissolves from the anode and deposits on the cathode. Tellurium and selenium accumulate in the residue. Collecting slimes is only one step. Refineries also need a process to separate the tellurium before it can be used in solar cells.'),
+         copperRoute+' · '+coproduct+' · '+page(172,'USGS 2026 · Selenium'),
+         t('米国エネルギー省は、テルルを回収する設備がまだない銅精製施設や、途中の工程で失われるテルルに着目している。銅の生産量が一定でも、未処理の陽極泥を回収工程に回せば増産の余地がある。','The US Department of Energy identifies refineries without tellurium recovery equipment and losses at intermediate steps. Treating previously unprocessed residues could raise tellurium output even at fixed copper production.'),
+         solarTe],
+        [t('原料1,000 tから8 kgを取り出す条件','When can 1,000 tonnes of feed yield 8 kg?'),
+         t('図で原料中の濃度を10 ppmとすると、1,000 tに含まれるテルルは10 kg。回収率を60%から80%に上げると、回収量は6 kgから8 kgに増える。ところが濃度が5 ppmなら、全量回収できても5 kgだ。','At an assumed 10 ppm, 1,000 tonnes of feed contain 10 kg of tellurium. Raising recovery from 60% to 80% increases output from 6 to 8 kg. At 5 ppm even complete recovery yields only 5 kg.'),
+         t('濃度と回収率は計算用の仮定値。陽極泥の実測値ではない。','Illustrative concentrations and recoveries. No measured slime grades are implied.'),
+         t('設備ごとに期間をそろえ、原料、回収物、残渣に含まれるテルルと工程内の在庫変化を測る。この収支から、増産を制約するのが原料の不足か、分離工程での損失かを探れる。','A plant balance would assay tellurium in feed, products and residues over the same period and account for changes in process inventory. This helps distinguish a feed shortage from separation losses when deciding where to invest.'),
+         t('物質収支による検証の提案','Proposed mass balance')+' · '+solarTe],
+        [t('テルル8 kgはCdTe何kgに相当するか','How much CdTe corresponds to 8 kg of tellurium?'),
+         t('薄膜太陽電池に使うCdTeでは、カドミウムとテルルの原子数比は1対1だ。標準原子量の簡略値を使うと、テルルの質量分率は127.60÷（112.41＋127.60）で約53.2%。テルル8 kgは、カドミウムを加えたCdTe約15.05 kgに相当する。','Ideal CdTe has one cadmium atom per tellurium atom. Using abridged atomic weights gives a tellurium mass fraction of 127.60 ÷ (112.41 + 127.60), or 53.2%. Adding cadmium to 8 kg of tellurium gives a theoretical 15.05 kg of CdTe.'),
+         atomic+' · '+solarTe,
+         t('これは製膜時の損失を含まない理論量だ。USGSが推計した2025年の太陽電池向け比率70%の分母は、その年の世界のテルル消費量である。冒頭の90%超とは対象期間も分母も違い、両者を掛けても銅製錬所から太陽電池への供給量は求められない。','This upper bound excludes deposition losses. USGS puts solar cells at 70% of global tellurium use in 2025. That share and the historical 90%-plus figure cover different periods and denominators. Multiplying them cannot trace refinery output into modules.'),
+         page(192,'USGS 2026 · Tellurium, consumption')+' · '+page(193,'Production')]
+      ],see:[notes('52-te','Te'),notes('29-cu','Cu')],sources:annual+' · '+coproduct+' · '+solarTe+' · '+atomic
     },
     reserves:{
       question:t('銅の埋蔵量は「42.6年分」。この数字から何が分かるのか。','What does it mean to have 42.6 years of copper reserves?'),
-      lead:t('世界の銅の埋蔵量9億8,000万tを、2025年の鉱山生産量2,300万tで割ると約42.6年分になる。この比をR/Pと呼ぶ。現在の生産規模を物差しにした値で、銅が尽きる時期を示すものではない。','Dividing world copper reserves of 980 million tonnes by estimated 2025 mine output of 23 million tonnes gives 42.6 years. This reserve-to-production ratio (R/P) measures the size of reserves at a given rate of extraction. It cannot predict when copper will run out.'),
+      lead:t('世界の銅埋蔵量9億8,000万tを2025年の鉱山生産量の推計値2,300万tで割ると、約42.6年分になる。この埋蔵量と年間生産量の比（R/P）は、現在の生産規模で埋蔵量を表したものだ。銅が尽きる年を予測する値ではない。','World copper reserves of 980 million tonnes divided by estimated 2025 mine output of 23 million tonnes give 42.6 years. This reserve-to-production ratio (R/P) measures the stock at one rate of production. It cannot predict a depletion date. Both that rate and the amount that can be mined economically can change.'),
       refs:page(77,'USGS 2026 · Copper'),
       figure:t('埋蔵量と累積生産量の比較','How does cumulative production compare with reserves?'),
       guide:t('元素を選び、生産量の年増加率を変えてみよう。一定の生産量を前提とするR/Pは変わらず、累積生産量が初期埋蔵量に達する年が変わる。','Select a metal and change the annual growth rate. R/P stays fixed because it uses the first year’s output. The year when cumulative production reaches the initial reserves can change.'),
       caption:t('米国地質調査所（USGS）2026年版の世界埋蔵量Rと2025年の世界鉱山生産量の推計値Pを使用。対象は両方を同じ範囲で比較できる8元素。生産量に米国分を含まないリチウム、世界計が下限値または不明の元素、複数元素の合計は除いた。','R is the world reserve estimate in the 2026 US Geological Survey (USGS) report. P is estimated global mine output for 2025. Eight elements have comparable totals. We excluded lithium because its production total omits the US, along with grouped elements and totals that are unknown or given only as lower bounds.'),
       credit:annual+' · '+tables(ratioKeys(data)),
       sections:[
-        [t('生産量が毎年2%増えるとどうなるか','What if annual output grows by 2%?'),
-         t('初年の生産量をP、毎年の増加率をgとする。年2%増ならgは0.02だ。2年目の生産量はP(1+g)、3年目はP(1+g)²となる。これをn年分足した累積生産量は、gが正なら P × {(1+g)<sup>n</sup> − 1} / g、増加率がゼロなら nP になる。','Let P be first-year output and g the annual growth rate, expressed as a fraction (0.02 for 2%). Production is P(1+g) in year two and P(1+g)² in year three. The total over n years is P × {(1+g)<sup>n</sup> − 1} / g for positive growth and nP for zero growth.'),
-         t('銅の生産が毎年2%増えると仮定すると、累積量は31年目の末に初期埋蔵量の99.5%、32年目の末に103.8%に相当する。したがって、初期埋蔵量を使い切る計算になるのは32年目だ。生産量が一定なら43年目になる。100%を超えた分は、追加の埋蔵量が必要になる分を表す。','At 2% annual growth, planned cumulative copper output reaches 99.5% of the initial reserves at the end of year 31 and 103.8% at the end of year 32. The plan reaches the initial stock during year 32, compared with year 43 at constant output. The excess over 100% would require additional reserves.'),
-         t('USGSの公表値に基づく試算','Calculations based on USGS data')+' · '+page(77,'Copper')],
-        [t('1970年の埋蔵量を超えて採掘できた理由','How did copper production exceed the 1970 reserve estimate?'),
-         t('USGSの付録Cによると、1970年時点の世界の銅埋蔵量は約2億8,000万tだった。その後の累積生産量は約7億1,200万tに達し、2024年の埋蔵量は約9億8,000万tと推計された。探査が進み、価格や採掘技術が変われば、経済的に採掘できると評価される範囲も変わる。','USGS Appendix C reports about 280 million tonnes of world copper reserves in 1970. Subsequent production totalled about 712 million tonnes, yet reserves in 2024 were estimated at 980 million tonnes. Exploration, prices and mining technology all affect how much copper can be extracted economically.'),
-         page(221,'Appendix C')+' · '+link('https://pubs.usgs.gov/publication/70192155','Meinert et al. · Resources 5 (2016), 14'),
-         t('年末の埋蔵量から前年末の値を引き、その年の生産量を足すと、埋蔵量への追加と評価の見直しを合わせた純増減を概算できる。新鉱床の発見量を知るには、既存鉱床の再評価や集計範囲の変更を切り分ける必要がある。','Subtract the previous year’s closing reserves from this year’s and add annual output. The result approximates net additions and revisions. Estimating new discoveries separately requires accounting for revaluations of known deposits and changes in statistical coverage.')]
-      ],see:[notes('29-cu','Cu'),notes('27-co','Co')],sources:annual+' · '+page(221,'Appendix C')
+        [t('生産量が毎年2%増えると、何年目に届くか','What if output grows by 2% a year?'),
+         t('初年の生産量をP、年増加率をgと置く。年2%増ならg＝0.02だ。2年目はP(1＋g)、3年目はP(1＋g)²。各年の生産量を足すと、n年間の累積生産量はgが正なら P × {(1＋g)<sup>n</sup> − 1} ÷ g、増加率がゼロなら nP となる。','Let P be first-year output and g the annual growth rate as a fraction. For 2%, use g = 0.02. Years two and three yield P(1 + g) and P(1 + g)². Summing the series over n years gives P × {(1 + g)<sup>n</sup> − 1} / g for positive growth, or nP at zero growth.'),
+         t('毎年一定の率で生産が増えると仮定した等比数列の和','Geometric sum assuming a fixed annual growth rate'),
+         t('銅を選んで年2%にすると、累積量は31年目末に初期埋蔵量の99.5%、32年目末に103.8%となる。生産量が一定なら初めて100%に届くのは43年目だ。32年目の超過分3.8%は、同じ計画を年末まで続けるのに必要な追加量を表す。','Select copper and 2% growth. Cumulative output reaches 99.5% of initial reserves at the end of year 31 and 103.8% at the end of year 32. At constant output the first crossing is in year 43. The 3.8% excess is the extra stock needed to complete year 32 at the assumed rate.'),
+         t('USGSの推計値に基づく試算','Scenario calculated from USGS estimates')+' · '+page(77,'USGS 2026 · Copper')],
+        [t('1970年の埋蔵量を超えて採掘できた理由','How did production exceed the 1970 reserve estimate?'),
+         t('米国地質調査所（USGS）の付録Cによると、1970年の世界の銅埋蔵量は約2億8,000万t。その後、累計で約7億1,200万tが採掘されたにもかかわらず、2024年の埋蔵量は約9億8,000万tと推計された。','USGS Appendix C puts world copper reserves in 1970 at about 280 million tonnes. Subsequent mine production totalled some 712 million tonnes. Even after that extraction, estimated reserves stood at 980 million tonnes in 2024.'),
+         page(221,'USGS 2026 · Appendix C'),
+         t('期末の埋蔵量と累積生産量を足し、期首の埋蔵量を引くと、追加と再評価などを合わせた純増分は約14億tになる。価格や技術が変われば、既知の鉱床でも採算の取れる範囲が変わる。この差を新鉱床の発見量だけに帰すことはできない。','Add cumulative production to the change in reserves. The resulting 1,412 million tonnes approximate net additions and revisions together. Prices and technology can make more of a known deposit economic. This balance cannot distinguish those changes from discoveries.'),
+         t('概算。単位は百万t。980 − 280 ＋ 712','Approximate balance in million tonnes. 980 − 280 + 712')+' · '+page(221,'Appendix C')],
+        [t('低品位の硫化鉱を、どこまで使えるか','Can low-grade sulphide ore become economic?'),
+         t('チリのエスコンディーダ鉱山でBHPが試験したのは、硝酸塩を利用して硫化鉱から銅を溶液中に取り出す浸出法だ。2024年の報告には、高さ1〜10 mのカラムで規模を変えて試験し、実証設備を建設中とある。','At Escondida in Chile, BHP tested nitrate leaching to extract copper from sulphide ore into solution. Its 2024 presentation described trials in columns 1 to 10 metres tall and an industrial demonstration plant under construction.'),
+         leach,
+         t('低品位の鉱石から銅が溶け出しても、すぐに埋蔵量が増えるわけではない。回収率に加え、必要な日数と薬剤消費量を測り、回収した銅1 t当たりの費用を販売価格と比較する必要がある。図の計算には、この技術による増加分を見込んでいない。','Detecting dissolved copper is only the start. Recovery, cycle time and reagent consumption help determine cost per tonne of copper recovered. That cost must be assessed against price. The chart assumes no reserve additions from this technology.'),
+         t('報告時点の試験項目に基づく評価例','Proposed evaluation using the reported test variables')+' · '+leach]
+      ],see:[notes('29-cu','Cu'),notes('27-co','Co')],sources:annual+' · '+page(221,'Appendix C')+' · '+leach
     },
     batteries:{
       question:t('正極材料100 kgをNMC111からNMC811に替えると、ニッケルは何kg増えるのか。','How much more nickel is in 100 kg of NMC811 than in 100 kg of NMC111?'),

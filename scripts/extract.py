@@ -13,7 +13,7 @@ logging.getLogger("pypdf").setLevel(logging.ERROR)
 cache = Path(".cache")
 for name, digest in {
     "year.pdf": "5a97a6a0991941b9f583c0402c6ab6fae30b48a175cdaea6666ea43e504f93bc",
-    "ab": "e25b736b58698350f9aa2a5c82228d9c41914ce59677474019e38d5a85c8d02f",
+    "crust26.pdf": "6f29daa15565917fe3f4ba84ab2306b79600c7ceda91dde1a9512bfe524ebdaf",
     "world.geojson": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f",
 }.items():
     if sha256((cache/name).read_bytes()).hexdigest() != digest:
@@ -65,12 +65,16 @@ for symbol,(page,prod,res) in pages.items():
     print(symbol,len(rows),rows["WLD"])
     data[symbol]=dict(page=page,rows=rows)
 
-ab=PdfReader(cache/"ab").pages[12].extract_text(extraction_mode="layout")
-for line in ab.splitlines():
-    parts=line[:94].split()
-    if len(parts)==3 and parts[1] in data:
-        data[parts[1]]["ppm"]=float(parts[2])
-assert sum("ppm" in x for x in data.values()) == 9
+# Teixeira et al. (2026), Supplementary Table 2, PDF pp. 8–9. Use the
+# compiled abundance column only, never the EU trade or recycling indicators.
+supplement = PdfReader(cache/"crust26.pdf")
+for page in (8, 9):
+    for line in supplement.pages[page-1].extract_text().splitlines():
+        fields=line.split()
+        if len(fields)>=3 and fields[0].isdigit() and fields[1] in data:
+            assert "ppm" not in data[fields[1]]
+            data[fields[1]]["ppm"]=float(fields[2].replace(",", ""))
+assert {s for s,x in data.items() if "ppm" in x} == set(pages)-{"REO"}
 Path("minerals.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
 
 # Equirectangular map, 1000 units across, Antarctica outside the viewing window.

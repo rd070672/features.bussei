@@ -1,14 +1,14 @@
-# 特集2　ノーベル賞と材料科学
+# ノーベル賞特集
 
 **ノーベル物理学賞・化学賞から読む材料科学**　｜　Bussei Features 連載企画　｜　2026年12月30日
 
 「青色LEDで、なぜ青だけが難しかったのか」。身近な製品から一つの問いを選び、原著のグラフを読み、物質を変えると測定値がどう動くかを試す。最後に、受賞理由が実験のどの部分に対応するかを公式記録で確かめる。
 
-全4章・12の問いを収録する。新規11本と、既刊の[第13回・量子トンネル](https://features.bussei.jp/nobel/)への入口1本。企画IDは掲載番号と区別する。図や数値の公開は各原典と条件を確認してから。日英の目次を公開し、既刊1本を案内する。ほか11本は準備中。
+全4章・12の問いを収録する。新規11本と、既刊の[第26回・量子トンネル](https://features.bussei.jp/nobel/)への入口1本。企画IDは掲載番号と区別する。図や数値の公開は各原典と条件を確認してから。日英の目次を公開し、既刊1本を案内する。ほか11本は準備中。
 
 ## 入口は一つ、探し方は三つ
 
-[総合トップ](https://features.bussei.jp/)に[特集1](https://features.bussei.jp/materials/)と[特集2](https://features.bussei.jp/nobel-materials/)を並べ、[特集2の英語版](https://features.bussei.jp/en/nobel-materials/)にも同じ目次を置く。既刊の量子トンネル記事は両特集から同じURLへ案内する。現在は章別の目次と公式受賞記録へのリンクを掲載している。以下は記事の公開に合わせて拡張する案。
+[総合トップ](https://features.bussei.jp/)に[材料データ特集](https://features.bussei.jp/materials/)と[ノーベル賞特集](https://features.bussei.jp/nobel-materials/)を並べ、[ノーベル賞特集の英語版](https://features.bussei.jp/en/nobel-materials/)にも同じ目次を置く。既刊の量子トンネル記事は両特集から同じURLへ案内する。現在は章別の目次と公式受賞記録へのリンクを掲載している。以下は記事の公開に合わせて拡張する案。
 
 1. **製品・現象から探す**　スマートフォンの光、電池、磁気記録から最初の3本へ。何が測れれば疑問に答えられるかを各カードの1行目に置く。
 2. **年から探す**　物理と化学を2段に並べる。受賞年、原著発表年、実証年を異なる記号で示す。共同受賞は授賞理由の部分ごとに開き、他の功績を消さない。モバイルは年代を選ぶ縦の一覧にする。
@@ -28,7 +28,7 @@
 | N03 | 磁化の向きでなぜ抵抗が変わるのか | [物理2007](https://www.nobelprize.org/prizes/physics/2007/summary/) | 磁性層と非磁性層の断面、磁場対抵抗。抵抗変化率を二つの分母で比較し、温度・膜厚を固定する。[磁気記録](https://features.bussei.jp/bit-density/)から誘導。 |
 | **第2章** | **電子の通り道をつくる** | | |
 | N04 | 半導体の接合から、異なる材料を重ねる技術へ | [物理1956](https://www.nobelprize.org/prizes/physics/1956/summary/)・[物理2000](https://www.nobelprize.org/prizes/physics/2000/summary/) | バンド図と電流の制御。2000年はヘテロ構造と集積回路の二つの授賞理由を分ける。[微細化](https://features.bussei.jp/chip-scaling/)に接続。 |
-| N05 | 量子トンネルで障壁を越えるのは何か | [物理1973](https://www.nobelprize.org/prizes/physics/1973/summary/)・[物理2025](https://www.nobelprize.org/prizes/physics/2025/summary/) | [既刊第13回](https://features.bussei.jp/nobel/)をそのまま参照。電子と超伝導回路の比較から、同記事内の7回の受賞へ案内する。 |
+| N05 | 量子トンネルで障壁を越えるのは何か | [物理1973](https://www.nobelprize.org/prizes/physics/1973/summary/)・[物理2025](https://www.nobelprize.org/prizes/physics/2025/summary/) | [既刊第26回](https://features.bussei.jp/nobel/)をそのまま参照。電子と超伝導回路の比較から、同記事内の7回の受賞へ案内する。 |
 | N06 | 銅酸化物のどの観測から超伝導といえるか | [物理1987](https://www.nobelprize.org/prizes/physics/1987/summary/) | 抵抗と磁化の温度依存を比較。転移の始まり、ゼロ抵抗、遮蔽の判定を分け、[既刊の臨界温度](https://features.bussei.jp/superconductivity/)と役割を分ける。 |
 | **第3章** | **結合の仕方で機能が変わる** | | |
 | N07 | 同じ炭素で、球とシートは何が違うか | [化学1996](https://www.nobelprize.org/prizes/chemistry/1996/summary/)・[物理2010](https://www.nobelprize.org/prizes/physics/2010/summary/) | C₆₀の質量スペクトルとグラフェンの電気伝導から、各測定で構造や物性についていえる範囲を切り分ける。 |

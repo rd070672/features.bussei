@@ -3,7 +3,7 @@ import {comparisonDefaults,comparisonControls,comparisonPlot} from './comparison
 import {evidenceDefaults,evidenceControls,evidencePlot} from './evidence-views.mjs'
 import {studyDefaults,studyControls,studyPlot} from './study-plots.mjs'
 import {extraDefaults,extraControls,panel} from './panels.mjs'
-import {metricAllowed,elements,metals,finite,amount,num,ratioKeys,ratio,cumulative,crossing,companionKg,composition,formulas,chartData,sources,mcs,sourceName} from './models.mjs'
+import {metricAllowed,elements,metals,finite,amount,num,ratioKeys,ratio,cumulative,crossing,companionKg,cdteKg,composition,formulas,chartData,sources,mcs,sourceName} from './models.mjs'
 
 export const defaults={
   atlas:{key:'Cu',metric:0,place:''},rarity:{key:'Ta'},reserves:{key:'Cu',growth:2},
@@ -99,17 +99,19 @@ function rarity(data,key,en){
   const pointX=x=>42+Math.log10(x*1000)*46
   const pointY=y=>246-Math.log10(y/100)*37
   const grid=Array.from({length:7},(_,i)=>`<path d="M${42+i*46} 24V246 M42 ${246-i*37}H318"/><text x="${42+i*46}" y="263" text-anchor="middle">10<tspan dy="-4" font-size="8">${i-3}</tspan></text><text x="32" y="${250-i*37}" text-anchor="end">10<tspan dy="-4" font-size="8">${i+2}</tspan></text>`).join('')
-  const points=chartData(data).map(([s,{ppm,rows}])=>{
-    const dx={Li:-21,Nb:-20,Co:9,Sn:-19,Ta:7,V:7,Mn:-22,Pt:-17,Pd:7}[s]
-    const dy={Li:-5,Nb:13,Co:-9,Sn:-6,Ta:4,V:4,Mn:-6,Pt:-6,Pd:-4}[s]
-    return `<g data-choose="${s}" transform="translate(${pointX(ppm)} ${pointY(rows.WLD[0])})" class="${key===s?'chosen':''}"><circle r="${s===key?6:4}"/><text x="${dx}" y="${dy}">${s}</text></g>`
+  // Preserve the measured coordinates and offset labels for neighbouring points.
+  const offsets={Li:[-13,-9],Nb:[-22,12],Co:[8,-4],Sn:[-7,-8],Ta:[8,4],V:[7,5],Mn:[-25,-7],
+    Pt:[-19,0],Pd:[8,0],Au:[7,4],Ag:[8,4],Mo:[-27,8],Cu:[-25,-4],Zn:[9,-2],Ni:[9,7]}
+  const points=chartData(data).toSorted(([a],[b])=>(a===key)-(b===key)).map(([s,{ppm,rows}])=>{
+    const [dx,dy]=offsets[s]
+    return `<g data-choose="${s}" transform="translate(${pointX(ppm)} ${pointY(rows.WLD[0])})" class="${key===s?'chosen':''}"><circle r="${s===key?4:2.8}"/><text x="${dx}" y="${dy}">${s}</text></g>`
   }).join('')
   const m=data[key]
   return `<div class="scatter"><svg viewBox="0 0 350 290" role="img" aria-label="${t('地殻存在度と鉱山生産量の両対数図','Mine output versus crustal abundance on logarithmic axes')}"><text x="42" y="12">${t('鉱山生産量（t/年）','Mine output (t/year)')}</text><g class="grid">${grid}</g>${points}<text x="180" y="285" text-anchor="middle">${t('地殻存在度（質量ppm）','Crustal abundance (ppm by mass)')}</text></svg>
   <div class="reading"><strong>${key} · ${elements[key][+en]}</strong><p>${m.ppm} ppm</p><p>${amount(m.rows.WLD[0])} t ${key==='Li'?t('（米国除く）','(excl. US)'):''}</p>
   <a href="${mcs(m.page)}">USGS 2026 · p. ${m.page-4} ↗</a>
   <p>${t('縦軸も横軸も1目盛りで10倍。点を選ぶと数値が切り替わる。','Each grid interval spans a factor of ten. Select a point for values.')}</p></div></div>
-  <details><summary>${t('全9元素の数値を見る','View all nine elements')}</summary>
+  <details><summary>${t('全15元素の数値を見る','View all 15 elements')}</summary>
   <table><thead><tr><th>${t('元素','Element')}</th><th>ppm</th><th>2025 (t)</th></tr></thead>
   <tbody>${chartData(data).map(([s,d])=>`<tr><td>${s} · ${elements[s][+en]}</td><td>${d.ppm}</td><td>${amount(d.rows.WLD[0])}${s==='Li'?t('（米国除く）',' (excl. US)'):''}</td></tr>`).join('')}</tbody></table></details>`
 }
@@ -151,6 +153,7 @@ function companions({key,ppm,recovery},en){
   <p>${t('含有量','Contained')} ${total} kg × ${recovery}%</p>
   <div class="massline"><i style="width:${recovery}%"></i></div>
   <p>${t('未回収','Unrecovered')} ${num(total-kg,2)} kg</p>
+  ${key==='Cu'?`<p class="cdte">${t('回収したTeにCdを加えた場合','With enough Cd for all recovered Te')}<br><b>CdTe　${num(cdteKg(kg),2)} kg</b> ${t('（理論量）','(theoretical)')}</p>`:''}
   <p>${t('この試算はどの主産物でも同じ仮定を使う。特定の鉱山や製錬所の実績を示すものではない。','The calculation uses the same assumptions for every host metal. It does not use data from a particular mine or refinery.')}</p></div></div>`
 }
 function batteries({key,kg},en){

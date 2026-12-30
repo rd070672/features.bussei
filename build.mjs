@@ -19,11 +19,9 @@ const pages=[]
 const data=JSON.parse(read('minerals.json'))
 const names=JSON.parse(read('countries.json'))
 const land=JSON.parse(read('land.json'))
-// Keep issue numbers stable when a topic in an earlier category is released.
-const published=plan.flatMap(g=>g.topics).filter(a=>a[2])
-const order=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets','wire','thermal','superconductivity','nobel','discovery','hardness','carbon-fiber','element-history','high-k','solar','self-sufficiency','melting','ev-minerals','rack-power','energy-product','airframes','motor-core','materials-timeline','bit-density','chip-scaling','aluminium-energy','steel','electrolysis','scrap','research-map','title-trends','alloy-space','lattice','data-bias']
-const live=order.map(id=>published.find(row=>row[2]===id))
-if(live.some(row=>!row)||new Set(live).size!==published.length)throw Error('Check publication order against plan.json')
+// The bilingual catalogue, article numbers, link previews and pager share the same reading order.
+const live=plan.flatMap(g=>g.topics).filter(row=>row[2])
+if(new Set(live.map(row=>row[2])).size!==live.length)throw Error('Duplicate article path in plan.json')
 mkdirSync(new URL('en/',dist),{recursive:true})
 mkdirSync(new URL('cards/',dist),{recursive:true})
 for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','discoveries.svg','style.css','collections.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css','archive-views.mjs','archive-data.mjs','archive.css']) {
@@ -46,25 +44,41 @@ for (const lang of ['ja','en']) {
   const home='/'+prefix
   const [first,second]=collections
   const catalog=collectionPages({plan,chapters,live,href,home,t,choose,headline,number})
-  page('',choose('特集一覧 | Bussei Features','Bussei Features'),t('材料科学のデータと、ノーベル賞にまつわる発見を、図解と原著論文から読み解く二つの特集です。'),catalog.hub)
+  page('',collections.map(c=>t(c.title)).join(choose('・',' &amp; '))+' | Bussei Features',t('材料科学のデータと、ノーベル賞にまつわる発見を、図解と原著論文から読み解く二つの特集です。'),catalog.hub)
   for(const section of collections){
-    page(section.id+'/',t(section.label)+' — '+t(section.title)+' | Bussei Features',t(section.description),catalog[section.id])
+    page(section.id+'/',t(section.title)+' | Bussei Features',t(section.description),catalog[section.id])
   }
   const sharedTopics=new Map(chapters.flatMap(c=>c.topics).filter(x=>x.article).map(x=>[x.article,x.id]))
   live.forEach(([topic,,id],i)=>{
     const a=stories[id]
     const category=plan.find(g=>g.topics.some(row=>row[2]===id))
     const shared=sharedTopics.get(id)
+    const group=category.topics.filter(row=>row[2])
+    const indexLabel=choose('この分野の'+group.length+'本','In this subject')
+    const sectionIndex=`<details class="field-index">
+      <summary>${indexLabel}</summary>
+      <nav aria-label="${t(category.name)}">${group.map(row=>{
+        const pos=number(live.indexOf(row))
+        const label=`<small>${choose('第'+pos+'回','Article '+pos)}</small><span>${t(row[0])}</span>`
+        return row[2]===id?`<strong aria-current="page">${label}</strong>`:`<a href="${href(row[2])}">${label}</a>`
+      }).join('')}</nav>
+    </details>`
     const trail=`<nav class="breadcrumbs" aria-label="${choose('現在位置','Breadcrumb')}">
-      <a href="${home}">Features</a><a href="${href(first.id)}">${t(first.label)}</a><a href="${href(first.id)}#${category.id}">${t(category.name)}</a>
+      <a href="${home}">Features</a><a href="${href(first.id)}">${t(first.title)}</a><a href="${href(first.id)}#${category.id}">${t(category.name)}</a>
     </nav>`
-    const cross=shared?`<a class="also-in" href="${href(second.id)}#${shared}">${t(second.label)}　${t(second.title)} →</a>`:''
-    const next=live[(i+1)%live.length]
+    const cross=shared?`<a class="also-in" href="${href(second.id)}#${shared}">${t(second.title)} →</a>`:''
+    const neighbor=step=>{
+      const row=live[i+step]
+      if(!row)return ''
+      const no=number(i+step),prev=step<0
+      const label=choose('第'+no+'回','Article '+no)
+      return `<a rel="${prev?'prev':'next'}" href="${href(row[2])}"><small>${prev?'← '+label:label+' →'}</small>${headline(t(row[0]))}</a>`
+    }
     const story=`<main class="bussei-frame story">
-      <div class="story-path">${trail}${cross}</div>
+      <div class="story-path">${trail}${cross}${sectionIndex}</div>
       <article>
         <div class="feature-cover">
-         <div class="copy"><div class="kicker" data-number="${number(i)}"><span>${t(first.label)}　/　${choose('第'+number(i)+'回','Article '+number(i))}</span><b>${checked.replaceAll('-','.')}</b></div><h1>${headline(t(topic))}</h1><p>${a.question}</p></div>
+         <div class="copy"><div class="kicker" data-number="${number(i)}"><span>${t(first.title)} / ${choose('第'+number(i)+'回','Article '+number(i))}</span><b>${checked.replaceAll('-','.')}</b></div><h1>${headline(t(topic))}</h1><p>${a.question}</p></div>
          ${illustration(id)}
         </div>
         <div class="column intro"><p>${a.lead}</p><div class="refs">${a.refs}</div></div>
@@ -81,9 +95,11 @@ for (const lang of ['ja','en']) {
          ${a.sections.map(([title,p,c,q,d])=>`<section><h2>${title}</h2><p>${p}</p>${c?'<div class="refs">'+c+'</div>':''}<p>${q}</p>${d?'<div class="refs">'+d+'</div>':''}</section>`).join('')}
          <aside><h2>${choose('関連ページ','Related reading')}</h2><div class="related-links">${a.see.join('')}</div>
          <h2>${choose('出典と再計算','Sources and calculations')}</h2>
-         <div class="refs">${a.sources}<br>${choose('資料確認日','Accessed')} ${checked} · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md">${choose('取得手順・利用条件・計算式','Methods and calculations (in Japanese)')} ↗</a></div></aside>
+         <div class="refs">${a.sources}<br>${choose('資料確認日','Accessed')} ${checked} · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${id}">${choose('取得手順・利用条件・計算式','Methods and calculations (in Japanese)')} ↗</a></div></aside>
          ${cross}
-         <nav class="trail"><a href="${href(first.id)}#article-${id}">← ${t('特集1の目次')}</a><a href="${href(next[2])}">${t(next[0])} →</a></nav>
+         <nav class="trail" aria-label="${t(first.title)}${choose('の記事を移動',' navigation')}">
+          ${neighbor(-1)}<a class="back-index" href="${href(first.id)}#article-${id}">${t(first.title)}${choose('の目次',' contents')}</a>${neighbor(1)}
+         </nav>
         </div>
       </article></main>`
     page(id+'/',t(topic)+' | Bussei Features',escape(a.description||a.question),story)
@@ -97,7 +113,7 @@ for (const lang of ['ja','en']) {
   const plain=s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"')
   const slug=path.slice(0,-1)
   const isArticle=!!path&&!collections.some(c=>c.id===slug)
-  const sectionRef=c=>({'@type':'CollectionPage',name:plain(t(c.label)+' '+t(c.title)),url:root+prefix+c.id+'/'})
+  const sectionRef=c=>({'@type':'CollectionPage',name:plain(t(c.title)),url:root+prefix+c.id+'/'})
   const parent=isArticle?{isPartOf:(sharedTopics.has(slug)?collections:[first]).map(sectionRef)}:
     path?{isPartOf:{'@type':'CollectionPage',url:root+prefix}}:{hasPart:collections.map(sectionRef)}
   const schema={

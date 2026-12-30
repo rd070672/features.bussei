@@ -2,10 +2,14 @@ import {mcs,sourceName} from './models.mjs'
 export function more(en,t,link,notes,app){
   const survey=link('https://www.env.go.jp/council/content/03recycle03/000383080.pdf#page=23',t('環境省・経産省「小型家電リサイクル制度の施行状況について（令和6年度）」2026年3月10日、p.22','MOE &amp; METI Japan · FY2024 small appliance recycling, 10 March 2026, p. 22 (in Japanese)'))
   const process=link('https://www.env.go.jp/council/content/03recycle03/000383080.pdf#page=22',t('同資料 p.21、認定事業者の処理実績','MOE &amp; METI · Processing by certified operators, p. 21 (in Japanese)'))
+  const smelter=link('https://ir.mmc.co.jp/ja/sustainability/library/main/02/teaserItems1/0/linkList/0/link/Sustainability_Report_2024_japanese_compressed.pdf#page=67',t('三菱マテリアル「サステナビリティレポート2025」p. 66、スクラップのリサイクル・家電リサイクル','Mitsubishi Materials · Sustainability Report 2025, p. 66, Appliance recycling (in Japanese)'))
   const device=link('https://pubs.usgs.gov/gip/0167/gip167.pdf#page=1','USGS · A World of Minerals in Your Mobile Device (2016), GIP 167, p. 1')
   const assay=link('https://doi.org/10.1016/j.wasman.2015.06.002','Vats &amp; Singh · Waste Management 45 (2015), 280–288, abstract')
   const pgm=link(mcs(148),sourceName+' · Platinum-group metals, p. 144')
   const prices=link(mcs(149),'USGS 2026 · p. 145, Events, Trends, and Issues, note 6')
+  const rhStudy=link('https://doi.org/10.1016/j.nantod.2025.102707','Tang et al. · Nano Today 62 (2025), 102707')
+  const rhImages=link('https://www.nagoya-u.ac.jp/researchinfo/result/upload_images/20250318_imass.pdf#page=2',t('名古屋大学「排気ガスを吸着・分解する金属微粒子表面の動き」2025年3月18日、pp. 2–3、図2・3','Nagoya University · Rh nanoparticles, 18 March 2025, pp. 2–3, Figs. 2–3 (in Japanese)'))
+  const gram=link(mcs(95),'USGS 2026 · Gold, p. 91, note 1')
   const lu=link('https://www.mdpi.com/1996-1944/12/23/3881','Lu et al. · Materials 12 (2019), 3881, §§2–3, Table 1, Figs. 1–2, 6–7')
   const terms=link('https://www.magnetics.jp/wp-content/uploads/PermanentMagnets_1.pdf#page=8',t('日本磁気学会「永久磁石と応用」第1回「磁石の種類とその評価」§3.3','Magnetics Society of Japan · Permanent Magnets and Applications, Part 1, §3.3 (in Japanese)'))
   const related=(id,name)=>link((en?'/en/':'/')+id+'/',name)
@@ -19,17 +23,24 @@ export function more(en,t,link,notes,app){
       caption:t('割合は公表総量43,760 tと換算総額93.8億円を分母に計算した。掲載7区分の重量は合計43,714.377 tで、差の約45.6 tの内訳は示されていない。ステンレス・真鍮の金額の割合は、公表額から計算すると約2.0%（1.9億円÷93.8億円）、原表の記載は2.1%だ。','Shares use the reported totals of 43,760 t and ¥9.38 billion. The seven listed categories add up to 43,714.377 t. The source gives no breakdown for the remaining 45.6 t. For stainless steel and brass, the published amounts give about 2.0% (¥190 million divided by ¥9.38 billion). The table reports 2.1%.'),
       credit:survey,
       sections:[
-        [t('金254 kgの換算額は、鉄36,502 tの約3.2倍','254 kg of gold was worth over three times as much as 36,502 t of iron'),
-         t('鉄は36,502 t、金は254 kg。鉄の重量は金の約14万倍だ。ところが、価格を掛けて金額に換算すると、鉄は12.6億円、金は39.8億円となり、金が鉄の約3.2倍になる。','Operators recovered 36,502 t of iron and 254 kg of gold, about 140,000 times as much iron as gold by mass. At the prices used in the report, the iron was worth ¥1.26 billion and the gold ¥3.98 billion, about 3.2 times as much.'),
+        [t('金254 kgの換算額は鉄36,502 tの約3.2倍','Why did 254 kg of gold outweigh 36,502 tonnes of iron in value?'),
+         t('鉄は金の約14万倍の重さだが、2025年6月1日の評価単価は1 kg当たり鉄が35円、金が1,562万7,000円。金の単価は鉄の約45万倍で、重さの差を上回る。公表換算額は鉄が12.6億円、金が39.8億円だった。','In kilograms, the recovered iron weighed about 144,000 times as much as the gold. On 1 June 2025, the valuation used ¥35 per kg for iron and ¥15,627,000 per kg for gold. The price ratio of about 446,000 outweighed the mass ratio. Reported values were ¥1.26 billion for iron and ¥3.98 billion for gold.'),
          survey,
-         t('同じ量を2024年6月の価格で評価した場合、金属全体の換算額は89.0億円となり、2025年6月の価格で評価した場合より4.8億円低い。換算額は金属そのものの価値を見積もった数字だ。事業の採算を調べるには、実際の売却額と収集、選別、製錬などの費用が必要になる。','The same metals would have been worth ¥8.90 billion at June 2024 prices, ¥480 million less than at June 2025 prices. These figures estimate the value of the metal alone. To assess profitability, we would need actual sales revenue and the costs of collection, sorting, refining and other operations.'),survey],
-        [t('処理量の51.6%という値から、金の回収率は分かるか','What does the 51.6% figure tell us about gold recovery?'),
-         t('認定事業者が処理した小型家電84,761 tのうち、金属として再資源化されたのは43,760 tで、処理量の約51.6%に当たる。分母にはプラスチックなども含まれる。金の回収率を知るには、回収した金の質量を、処理前の機器に含まれていた金の質量で割る必要がある。','Certified operators recovered 43,760 t of metals from 84,761 t of appliances. That is 51.6% of the input mass, which includes plastics and other materials. To calculate the gold recovery rate, divide the mass of gold recovered by the mass of gold originally present in the same devices.'),
-         process,
-         t('例えば、基板を取り分けて製錬する工程なら、機器中の金のうち基板とともに製錬へ送られた割合と、製錬に送った金のうち回収できた割合を別々に測る。どの工程でどれだけの金が失われたかを追跡できる。','Consider a process that separates circuit boards for refining. First measure the fraction of the incoming gold that reaches the refinery with the boards. Then measure the fraction of that gold recovered by refining. The two measurements help locate losses.')]
+         t('ただし表の重量と単価を掛けると鉄が約12.78億円、金が約39.69億円になる。差の原因は資料からは分からず、図には公表額を使った。同じ回収量でも2024年6月の価格なら、総額は93.8億円から89.0億円に下がる。','Multiplying the printed figures gives ¥1.278 billion for iron and ¥3.969 billion for gold. The report does not explain the differences. The chart uses reported values. At June 2024 prices, the total falls from ¥9.38 to ¥8.90 billion for the same quantities.'),
+         survey],
+        [t('小型家電を1 t処理すると、金は何gか','How much gold was recovered per tonne of appliances?'),
+         t('2024年度に認定事業者が処理した小型家電は84,761 t。そのうち金属として再資源化されたのは43,760 tで、処理量の51.6%に当たる。分母には樹脂やガラスなども入る。金254 kgを同じ処理量で割ると、1 t当たり約3.00 gになる。','Certified operators processed 84,761 tonnes of appliances in fiscal 2024 and recovered 43,760 tonnes of metals, or 51.6% of input mass. The input includes plastics and glass. Dividing 254 kg of gold by the same input gives about 3.00 g per tonne.'),
+         process+' · '+survey,
+         t('3.00 gは多様な機器を合わせた平均だ。プリント基板だけの金品位を知るには、取り分けた基板を量り、その中の金を分析する。金の回収率なら、分母には処理前の機器に含まれた金の総量が要る。','This average covers the annual mix of equipment. To measure the gold grade of circuit boards, weigh and assay the separated boards. To estimate gold recovery, use the gold mass in all incoming devices as the denominator.'),
+         t('年間の公表値から計算。254,000 g ÷ 84,761 t','Annual totals. 254,000 g ÷ 84,761 t')+' · '+survey],
+        [t('金は選別と製錬のどちらで失われるか','Where can gold be lost?'),
+         t('三菱マテリアルの報告によると、同社グループは家電を手作業で解体し、破砕・選別した後、銅系の回収物やプリント基板を銅製錬工程に送り、銅と貴金属を回収している。これは全国集計とは別の事例だ。','In one industrial example, Mitsubishi Materials reports manual dismantling, crushing and sorting, followed by copper smelting of copper-rich fractions and circuit boards to recover copper and precious metals. The national figures above cover many operators.'),
+         smelter,
+         t('仮に機器中の金の80%を製錬に送り、その90%を回収すると、全体では72%だ。選別を85%に引き上げれば76.5%になる。改善の採算は、増えた金の売却額と追加の解体費や分析費を比べて判断できる。','If sorting sends 80% of the gold to the smelter and the plant recovers 90% of that, overall recovery is 72%. Raising the first yield to 85% gives 76.5%. Compare the extra gold revenue with added labour and assay costs.'),
+         t('両工程の歩留まりを仮定した計算例。公表された回収率ではない。','Illustrative yields for two consecutive stages. These are assumed values.')]
       ],
       see:[related('phone',t('スマホの中で元素は何をしているか','Elements in mobile phones')),notes('79-au','Au'),related('byproducts',t('副産物の回収','By-product recovery'))],
-      sources:survey+' · '+process
+      sources:survey+' · '+process+' · '+smelter
     },
     phone:{
       question:t('画面の透明電極と、基板のはんだに共通する元素は何だろう。','Which element can be found in both a transparent display electrode and the solder on a circuit board?'),
@@ -53,23 +64,30 @@ export function more(en,t,link,notes,app){
     },
     prices:{
       question:t('ロジウムとイリジウムの価格は、1年でどれだけ変わったか。','How much did the prices of rhodium and iridium change in a year?'),
-      lead:t('2024年は、イリジウムの年平均価格がロジウムより1トロイオンス当たり約150ドル高かった。2025年の推計では、逆にロジウムが1,400ドル高い。米国地質調査所（USGS）の年報から、白金族のうち価格が掲載された5金属の推移をたどる。','In 2024, iridium cost about US$150 more per troy ounce than rhodium on average. In 2025, rhodium was an estimated US$1,400 more expensive. We trace the prices of the five platinum-group metals for which the US Geological Survey (USGS) reports annual averages.'),
+      lead:t('2025年の推計で、ロジウムの年平均価格がイリジウムを上回った。自動車の排ガス浄化触媒では、この値動きが材料費にどの程度響くのか。米国地質調査所（USGS）が価格を掲載した5金属を比べ、使用量を仮定して試算する。','Rhodium overtook iridium in annual average price between 2024 and 2025. How much would that change add to the cost of a vehicle exhaust catalyst? We compare the five platinum-group metals priced by the US Geological Survey (USGS) and work through a hypothetical loading.'),
       refs:pgm,
       figure:t('白金族5金属の年平均価格','Annual average prices of five platinum-group metals'),
       guide:t('金属を選ぶと5年間の推移が、比較する年を選ぶとその年の価格順位が表示される。','Select a metal to see its five-year price history. Use the slider to rank all five metals in a given year.'),
       caption:t('2021〜2025年の未加工金属の年平均価格（名目米ドル）。2025年は推計。USGSが掲載したEngelhardの価格（原資料はS&amp;P Global Platts Metals Week）を使った。1トロイオンスは約31.1 g。','Annual average prices for unfabricated metals in nominal US dollars, 2021–2025. The final year is an estimate. USGS cites Engelhard quotations from S&amp;P Global Platts Metals Week. One troy ounce is about 31.1 g.'),
       credit:pgm+' · '+prices+' · '+link(mcs(95),'USGS 2026 · p. 91, note 1'),
       sections:[
-        [t('比較する年で結論が変わる','Why the year matters'),
-         t('2024年の年平均価格は1トロイオンス当たりイリジウムが4,810.40ドル、ロジウムが4,660.44ドルで、差は149.96ドルだった。2025年の推計では、イリジウムは前年比約9%安の4,400ドル、ロジウムは約24%高の5,800ドルとなった。','In 2024, iridium averaged $4,810.40 per troy ounce and rhodium $4,660.44, a gap of $149.96. USGS estimates that in 2025 the iridium price fell about 9% to $4,400 while the rhodium price rose about 24% to $5,800.'),
+        [t('ロジウムは値上がりしたのか','Did rhodium get more expensive?'),
+         t('2024年の年平均価格は1トロイオンス当たりイリジウムが4,810.40ドル、ロジウムが4,660.44ドル。差は149.96ドルだった。2025年の推計ではイリジウムが約9%下落して4,400ドル、ロジウムは約24%上昇して5,800ドルとなり、差は逆向きに1,400ドルに広がった。','In 2024 iridium averaged $4,810.40 per troy ounce and rhodium $4,660.44. Iridium led by $149.96. For 2025, USGS estimated a 9% drop to $4,400 for iridium and a 24% rise to $5,800 for rhodium. Rhodium now led by $1,400.'),
          pgm+' · '+prices,
-         t('一方、ロジウムの2021年の年平均価格は20,254.10ドルだった。2025年の推計値は前年より高いが、2021年と比べれば約71%低い。上昇か下落かを述べるときには、何年と比べたかが欠かせない。','Rhodium averaged $20,254.10 per troy ounce in 2021. Its estimated 2025 price was therefore about 71% below its 2021 level, despite the increase from 2024. The direction of the change depends on the starting year.'),pgm],
-        [t('材料を選ぶとき、単価の次に何を見るか','From price per gram to cost per component'),
-         t('2025年のロジウムの推計価格は、1 g当たり約186ドルに相当する。ただし、原表からは純度や取引量の条件が各金属で同一かどうかを確認できない。白金族のうちオスミウムの価格は掲載されていないため、図の順位は掲載5金属の中での比較に限られる。','The estimated 2025 rhodium price is equivalent to about $186 per gram. The table does not specify whether purity and order size are comparable across metals. It also lacks a price for osmium, so the rankings cover only the five metals shown.'),
-         pgm+' · '+link(mcs(95),'USGS 2026 · p. 91, note 1'),
-         t('例えば自動車の排ガス浄化触媒で、どの組成が低コストかを調べるとしよう。同じ浄化性能と耐久性を満たす触媒を選び、1個に使う各金属の質量に同じ時点の単価を掛けて合計する。金属1 gの価格が低くても、必要な量が多ければ、触媒1個当たりの材料費は高くなり得る。','Consider a catalytic converter, a major US application of platinum-group metals. Compare formulations that meet the same emissions and durability requirements. Multiply the mass of each metal in one converter by its price on a common date, then add the costs. A cheaper metal per gram can cost more per converter if the design requires more of it.'),pgm]
+         t('ロジウムの折れ線を2021年までさかのぼると、当時は20,254.10ドルだった。2025年はその約29%にとどまる。いつ仕入れた材料と比べるかで、価格の増減は逆になる。','Select rhodium and go back to 2021. At $20,254.10 then, it cost more than three times the 2025 estimate. Depending on the purchase date, using the one-year change to estimate the cost of replacing an old stock can even get the direction wrong.'),
+         pgm],
+        [t('触媒1個にロジウムを0.10 g使うとしたら','What would 0.10 g of rhodium cost?'),
+         t('1トロイオンスは約31.1035 g。仮に触媒1個にロジウムを0.10 g使うなら、2025年の金属代は5,800÷31.1035×0.10で約18.65ドル。2024年の約14.98ドルに比べて約3.66ドルの増加だ。差額は丸める前の単価から計算した。','One troy ounce is about 31.1035 g. For an assumed 0.10 g of rhodium, the 2025 cost is $5,800 ÷ 31.1035 × 0.10, or $18.65, up from $14.98 in 2024. Using unrounded prices gives an increase of $3.66.'),
+         pgm+' · '+gram,
+         t('0.10 gは計算例として仮定した使用量だ。担体や加工、他の金属の費用は含まない。原表では純度や取引量の条件がそろっているかは分からず、価格が載っていないオスミウムも順位から外れる。','This is a hypothetical loading, not a measurement of a commercial catalyst. The calculation excludes the support, processing and other metals. The table omits osmium and does not establish identical purity and purchase quantities across metals.'),
+         pgm+' · '+prices],
+        [t('使用量を減らすとき、何を測るか','What must a lower loading still achieve?'),
+         t('唐らはジルコニア（ZrO₂）に担持したロジウム微粒子に一酸化窒素（NO）を流し、電子顕微鏡と質量分析計で表面とガスを同時に調べた。約300℃からNOの消費と窒素の生成が観測され、500℃では表面に酸化物層が現れては消える様子が捉えられた。','Tang and colleagues exposed rhodium on zirconia to nitric oxide (NO). Microscopy and mass spectrometry showed NO consumption and nitrogen formation from about 300 °C. At 500 °C a surface oxide layer repeatedly formed and disappeared.'),
+         rhStudy+' · '+rhImages,
+         t('この温度はモデル触媒での観察値だ。少量化の効果を調べるなら、ガス組成と流量をそろえ、温度ごとのNO転化率を熱劣化の前後で比べる。同じ浄化性能を保てる条件で初めて、触媒1個当たりの節約額を比較できる。','These temperatures apply to the model catalyst. To test lower loadings, hold gas composition and flow fixed and compare NO conversion against temperature before and after thermal ageing. Compare costs at matched performance.'),
+         t('比較実験の提案。モデル触媒の条件は原著参照','Proposed comparison based on the model experiment')+' · '+rhStudy]
       ],
-      see:[notes('77-ir','Ir'),related('atlas',t('元素資源の世界地図','Mineral atlas'))],sources:pgm+' · '+prices
+      see:[notes('77-ir','Ir'),related('atlas',t('元素資源の世界地図','Mineral atlas'))],sources:pgm+' · '+prices+' · '+gram+' · '+rhStudy+' · '+rhImages
     },
     magnets:{
       question:t('磁化の向きが反転しにくい磁石ほど、最大エネルギー積も大きいのだろうか。','Does a magnet that resists magnetisation reversal also have a higher maximum energy product?'),

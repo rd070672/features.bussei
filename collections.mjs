@@ -1,11 +1,11 @@
 import {illustration} from './art.mjs'
 
-// Collection numbers, chapter positions and article numbers are separate identifiers.
+// Chapter positions and article numbers are independent of collection names.
 export const collections=[
-  {id:'materials',label:'特集1',title:'データで読む材料科学',art:'cover.svg',
+  {id:'materials',title:'材料データ特集',art:'cover.svg',
     description:'元素の産地や材料の性能、研究の動向を図で比べます。'},
-  {id:'nobel-materials',label:'特集2',title:'ノーベル賞と材料科学',art:'discoveries.svg',
-    description:'物理学賞と化学賞の受賞研究を、原著論文から読み解きます。'}
+  {id:'nobel-materials',title:'ノーベル賞特集',art:'discoveries.svg',
+    description:'材料科学に関わる物理学賞と化学賞を、原著論文から読み解きます。'}
 ]
 const arrow='<span aria-hidden="true"> →</span>'
 export function collectionPages({plan,chapters,live,href,home,t,choose,headline,number}){
@@ -23,7 +23,7 @@ export function collectionPages({plan,chapters,live,href,home,t,choose,headline,
   const count=group=>choose(group.topics.length+'本',group.topics.length+' articles')
   const status=choose(`${available.length}本公開中・${topics.length-available.length}本準備中`,
     `${available.length} ${available.length===1?'article':'articles'} available · ${topics.length-available.length} in preparation`)
-  const wrap=s=>choose(s.replace(/(データで読む|ノーベル賞と|つながりを、|元素の産地や|材料の性能、|研究の動向を|物理学賞と|化学賞の|受賞研究を、|原著論文から)/g,'$1<wbr>'),s)
+  const wrap=s=>choose(s.replace(/(材料科学に関わる|つながりを、|元素の産地や|材料の性能、|研究の動向を|物理学賞と|化学賞の|受賞研究を、|原著論文から)/g,'$1<wbr>'),s)
   const leadTitle=slug=>slug==='atlas'?t('元素資源の世界地図を読む'):
     slug==='nobel'?t('量子トンネル効果を読む'):t(bySlug.get(slug).title)
   function banner(section,i,index){
@@ -34,7 +34,7 @@ export function collectionPages({plan,chapters,live,href,home,t,choose,headline,
       featured?`<a class="open-series" href="${href(featured)}">${leadTitle(featured)}${arrow}</a>`:''
     return `<${tag} class="series-cover ${section.id}"${open}>
       <div class="series-title">
-        <div class="series-mark"><strong>${t(section.label)}</strong><span>${summary[i]}</span></div>
+        <div class="series-mark"><strong>${summary[i]}</strong></div>
         <${h}>${wrap(t(section.title))}</${h}>
         <p>${wrap(t(section.description))}</p>
         ${action}
@@ -51,8 +51,8 @@ export function collectionPages({plan,chapters,live,href,home,t,choose,headline,
     }).join('')
     const cross=i===1&&available.length?`<div class="preview"><p>${status}</p><a href="${href(available[0].article)}">${t(bySlug.get(available[0].article).title)}${arrow}</a></div>`:''
     return `<section class="shortcuts ${section.id}">
-      <h2><span>${t(section.label)}</span>${t(i?'章から探す':'分野から探す')}</h2>
-      <nav aria-label="${t(i?'特集2の目次':'特集1の目次')}">${links}</nav>${cross}
+      <h2><span>${t(section.title)}</span>${t(i?'章から探す':'分野から探す')}</h2>
+      <nav aria-label="${t(section.title)}${choose('の目次',' contents')}">${links}</nav>${cross}
     </section>`
   }
   const hub=`<main class="bussei-frame features hub">
@@ -65,19 +65,19 @@ export function collectionPages({plan,chapters,live,href,home,t,choose,headline,
     return `<main class="bussei-frame features collection ${section.id}">
       <nav class="collection-nav" aria-label="${t('特集一覧')}">
         <a href="${home}">← ${t('特集一覧')}</a>
-        <a href="${href(sibling.id)}">${t(sibling.label)}　${t(sibling.title)}${arrow}</a>
+        <a href="${href(sibling.id)}">${t(sibling.title)}${arrow}</a>
       </nav>
       ${banner(section,i,false)}
       <nav class="jump-links" aria-label="${t(i?'章から探す':'分野から探す')}">
         ${groups[i].map(g=>`<a href="#${g.id}">${t(g.name)}</a>`).join('')}
       </nav>
       ${body}
-      <nav class="collection-nav lower" aria-label="${t('特集の目次')}"><a href="${home}">← ${t('特集一覧')}</a><a href="${href(sibling.id)}">${t(sibling.label)}　${t(sibling.title)}${arrow}</a></nav>
+      <nav class="collection-nav lower" aria-label="${t('特集の目次')}"><a href="${home}">← ${t('特集一覧')}</a><a href="${href(sibling.id)}">${t(sibling.title)}${arrow}</a></nav>
     </main>`
   }
   function library(group){
-    const sorted=group.topics.toSorted((a,b)=>bySlug.get(a[2]).index-bySlug.get(b[2]).index)
-    const rows=sorted.map(([topic,graphic,slug])=>{
+    const bounds=[group.topics[0],group.topics.at(-1)].map(r=>bySlug.get(r[2]).index).join('–')
+    const rows=group.topics.map(([topic,graphic,slug])=>{
       const no=bySlug.get(slug).index
       return `<li id="article-${slug}"><a class="story-link" href="${href(slug)}">
        <div class="thumb">${illustration(slug)}</div>
@@ -85,7 +85,7 @@ export function collectionPages({plan,chapters,live,href,home,t,choose,headline,
         <h3>${headline(t(topic))}${arrow}</h3><p>${t(graphic)}</p></div>
       </a></li>`
     }).join('\n')
-    return `<section class="subject" id="${group.id}"><h2>${t(group.name)}<small>${count(group)}</small></h2><ul>${rows}</ul></section>`
+    return `<section class="subject" id="${group.id}"><h2>${t(group.name)}<small>${choose('第'+bounds+'回','Articles '+bounds)}</small></h2><ul>${rows}</ul></section>`
   }
   function prizeLink(key){
     if(!/^[PC]\d{4}$/.test(key))throw Error('Invalid prize '+key)
@@ -99,7 +99,7 @@ export function collectionPages({plan,chapters,live,href,home,t,choose,headline,
       const label=t(title)
       const heading=article?`<a href="${href(article)}">${label}${arrow}</a>`:label
       const state=article?`<strong>${t('公開中')}</strong>`:`<small>${t('準備中')}</small>`
-      const origin=article?`<p>${t('特集1')} · ${choose('第'+bySlug.get(article).index+'回','Article '+bySlug.get(article).index)}</p>`:''
+      const origin=article?`<p>${t(first.title)} · ${choose('第'+bySlug.get(article).index+'回','Article '+bySlug.get(article).index)}</p>`:''
       return `<li id="${id}" class="topic${article?' available':''}"><div><h3>${heading}</h3>${origin}</div>${state}<div class="awards">${prizes.map(prizeLink).join('')}</div></li>`
     }).join('\n')
     return `<section class="chapter" id="${group.id}"><h2><span>${chapter(i)}</span>${t(group.name)}</h2><ul>${rows}</ul></section>`

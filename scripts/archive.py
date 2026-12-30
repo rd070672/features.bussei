@@ -1,4 +1,4 @@
-"""Build aggregate data for features 34–38 from cached source files. See SOURCES.md."""
+"""Build aggregate data for articles 33–37 from cached source files. See SOURCES.md."""
 from collections import Counter
 from fractions import Fraction
 from pathlib import Path

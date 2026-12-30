@@ -15,8 +15,9 @@ const read=f=>fs.readFileSync(f,'utf8')
       const en=url.pathname.startsWith('/en/')
       const slug=url.pathname.replace(/^\/(en\/)?/,'').replace(/\/$/,'')
       const html=read('dist'+url.pathname+'index.html')
-      const n=html.match(/data-number="(\d+)"/)?.[1]||html.match(/class="series-mark"><strong>([^<]+)/)?.[1]
-      const title=slug?html.match(/<h1>(.*?)<\/h1>/)[1]:(en?'Materials science in data and Nobel discoveries':'材料科学のデータと<wbr>ノーベル賞の発見')
+      const n=slug?(html.match(/data-number="\d+"><span>([^<]+)/)?.[1]||html.match(/class="series-mark"><strong>([^<]+)/)?.[1]):(en?'All features':'特集一覧')
+      const title=slug?html.match(/<h1>(.*?)<\/h1>/)[1]:[...html.matchAll(/<div class="series-title">\s*<div class="series-mark">.*?<\/div>\s*<h2>(.*?)<\/h2>/g)].map(m=>m[1]).join('<br>')
+      if(!title||!n)throw Error('Missing title or label for '+url.pathname)
       const graphic=(!slug||slug==='atlas'||slug==='materials')?read('cover.svg'):
         slug==='nobel-materials'?read('discoveries.svg'):illustration(slug)
       const locale=en?'en':'ja'
@@ -31,7 +32,7 @@ const read=f=>fs.readFileSync(f,'utf8')
        svg{width:515px;overflow:visible}
        footer{margin:0 65px;display:flex;align-items:center;gap:20px;font-size:25px;letter-spacing:1.4px;color:#a9dbdf}
        footer:before{content:"";width:48px;height:4px;background:#ffda92}
-      </style><header>Bussei.jp <span>Features</span><b>${n||'◆'}</b></header><main><h1>${title}</h1>${graphic}</main>
+      </style><header>Bussei.jp <span>Features</span><b>${n}</b></header><main><h1>${title}</h1>${graphic}</main>
       <footer>features.bussei.jp${url.pathname}</footer></html>`)
       await p.evaluate(()=>{
         const h=document.querySelector('h1')

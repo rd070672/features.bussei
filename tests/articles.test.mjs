@@ -18,7 +18,9 @@ test('原表、脚注、換算、欠測の区別',()=>{
   assert.equal(data.REO.rows.WLD[1],'>85000000')
   assert.equal(data.Ta.rows.AUS[1],120000)
   assert.equal(data.Cu.rows.JPN[0],0)
-  assert.equal(chartData(data).length,9)
+  assert.equal(chartData(data).length,15)
+  assert.deepEqual(Object.fromEntries(chartData(data).map(([k,v])=>[k,v.ppm])),
+    {Li:20,V:120,Mn:950,Co:25,Ni:84,Cu:60,Zn:70,Nb:20,Mo:1.2,Pd:0.015,Ag:0.075,Sn:2.3,Ta:2,Pt:0.005,Au:0.004})
   assert.equal(data.Sn.ppm,2.3)
   assert.equal(data.Ta.ppm,2)
   assert.equal(data.Sn.rows.WLD[0]/data.Ta.rows.WLD[0],116)
