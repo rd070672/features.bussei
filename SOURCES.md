@@ -666,6 +666,33 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [Dawei Wang et al., Ir-O-Mn embedded in porous nanosheets enhances charge transfer in low-iridium PEM electrolyzers, Nature Communications (2024)](https://doi.org/10.1038/s41467-024-54646-8) 補足図60に関する本文。0.1 mg-Ir/cm²での加速試験。測定時2 A/cm²、1.275 mV/1,000サイクル。時間あたりに変換しない。
 - [米国DOE、Technical Targets for Proton Exchange Membrane Electrolysis](https://www.energy.gov/cmei/fuels/technical-targets-proton-exchange-membrane-electrolysis) 2026年5月29日更新、2026 Targets列、脚注d〜g。両極合計の白金族金属量、性能、平均劣化率、寿命の目標。実績値ではない。
 
+## 特集 第3回　第2章　エネルギーを蓄え、運ぶ
+
+2026年12月31日確認。実験条件と個別の数値を引用し、表紙、模式図、比較図を独自に作成した。原図、写真、論文本文やデータファイルは転載していない。参照先の資料は各機関・出版社の利用条件に従い、本サイトのライセンスに含めない。日本語と英語は同一の数値配列を使う。計算例は条件を変えたときの単位と規模を確かめるもので、製品の性能予測・設備の設計値・運転可否の判定には用いない。
+
+<a name="source-future-solid-cell"></a>
+### 04　[全固体電池は、強く押さえなくても動くか](https://features.bussei.jp/future/solid-cell/)
+
+- [Schubert et al., Pouch Versus Press Cells—How Cell Configuration Dictates Low-Pressure Performance in Sulfide Solid-State Batteries, J. Electrochem. Soc. 173, 170519 (2026)](https://doi.org/10.1149/1945-7111/aea0a2) 図2d–fと直後の記述、図3、7。図1は接触の模式図。図2は1 C初期の概数を抜き出した。プレス型はペレット正極のみ。図3は二電極パウチの100回時点の概数を比較した。25 MPaの記述は120 mAh/g超であり棒を作らない。0 MPaは追加の拘束圧。25 ℃、2 mAh/cm²。別途実施した低レート試験および金線を用いる三電極試験と混同しない。
+- [Sang et al., Bulk-to-interface fluorination for stable and low-pressure all-solid-state lithium metal batteries, Nature Communications (2026)](https://doi.org/10.1038/s41467-026-73012-4) 図5d・e、補足表1に関する本文。3 mAh/cm²で0.2 Cの初期3回、20 MPaの再加圧、2.5 MPaで1 C。5.4 mAh/cm²での409 Wh/kgと分けた。図4は一辺 x cm に対し 2.5 N/mm² × (10x mm)²。力の比較では標準重力加速度9.80665 m/s²を使用。
+- [Kravchyk et al., The energy-density cost of stack pressure in solid-state batteries, Communications Chemistry (2026)](https://doi.org/10.1038/s42004-026-02293-z) 図1のモジュール計算と変数。実測ではない。[Chen et al., Low-pressure operation of all-solid-state batteries enabled by an organic electrode, Nature Communications (2026)](https://doi.org/10.1038/s41467-026-79379-8) 要旨。1 MPa・0.5 C・100回の維持率と0.2 MPaの組織観察を分けた。
+
+<a name="source-future-pipeline"></a>
+### 05　[天然ガスの配管で水素を運べるか](https://features.bussei.jp/future/pipeline/)
+
+- [Ahmed et al., Experimental Investigation of Hydrogen-Assisted Fatigue Crack Growth in Vintage X52 and X70 Pipeline Steels Under Hydrogen–Natural Gas Blending, Metals 16, 828 (2026)](https://doi.org/10.3390/met16080828) 図1〜7・表3および破面観察。図1は荷重方向と計測の定義。室温、全圧6.9 MPa、8.8 Hz、R＝0.60 ± 0.1。各鋼種・ガス組成につきCT試験片1個。ΔKを変える条件。平均や信頼区間は推定しない。
+- 図2は同論文図6直後の本文にある長さ約10 mmまでの概数（千回）。水素0、10、25、75、100体積％の順でX52は281、264、228、207、202。0％は10.03 mm時点。X70は294、199、178、162、140。0％は199＋95から推定。50％は本文でX52の対応値がそろわず除外。10％での減少率は1−264/281と1−199/294。終了時の長さが異なるので最終回数の比をこの減少率に流用しない。
+- 図3の区間平均は (10.03−8.43) × 10⁶ / 281000 と (11.43−10.03) × 10⁶ / (312717−281000) nm/回。図7の局所勾配ではない。図4は10⁵ / (3600 f) 時間、周波数 f の単位はHz。一定周波数での試験所要時間のみ。
+- [Martin et al., Evaluating a Natural Gas Pipeline Steel for Blended Hydrogen Service, J. Nat. Gas Sci. Eng. (2022), NIST公開版](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=933855) [DOI](https://doi.org/10.1016/j.jngse.2022.104529)。図4〜8、特に図8直後、考察と結論。10 MPa純水素、疲労は1 Hz、R＝0.5。規格との照合は同論文の供試材と当時の評価に限定。現在の規格への適合を示すものではない。[Martin et al., Effect of strain rate on tensile test results in hydrogen and other concerns, Engineering Fracture Mechanics (2025)](https://doi.org/10.1016/j.engfracmech.2025.111461) 要旨、X52引張試験。水素中での延性と強度の変化を区別。
+
+<a name="source-future-cable"></a>
+### 06　[超電導送電は、冷却を含めても省エネか](https://features.bussei.jp/future/cable/)
+
+- [NEDO・昭和電線ケーブルシステム・BASFジャパン、戸塚工場の実証完了報告（2021年12月6日）](https://www.nedo.go.jp/news/press/AA5_101496.html) 図5〜8。実系統で2020年11月〜2021年9月に実施。図8の1,000 m・3,000 A・1年は比較条件。実際の約200 mの通電区間での削減実測値とは扱わない。
+- [足立ほか、6 kV 3000 A 三相同軸超電導ケーブル用中間接続部の開発および実証試験（その2）、昭和電線レビュー67（2021）](https://www.swcc.co.jp/jpn/tech/review/67/A1_67.pdf) 図1〜4、11、表1、式1〜10。図1は同軸構造の模式図。図2は図11の設計内訳 400＋600＋100＋300＝1,400 W。式3の 2,042 × 2.3 × 0.355 ≈ 1,667 W は測温・流量に基づく全体の熱収支。
+- 図4は同報告の30 MW・6.6 kV、力率1の試算。三相で 30 × 10⁶ / (√3 × 6600) ≈ 2,624 A、各相3条、875² × 0.0889 × 9 ≈ 612,577 W（本文は原報の612 kWを採用）。式6は 1667＋1.7 × 800＋27＋0.38 × 1000＋40 × 6＋1120＝4,794 W。COP 0.1なら47.9 kW。式8は√3 × 200 × 83 ≈ 28,752 VA、力率1として28.8 kW。窒素ガスを全量利用する想定で 100 × (1−28.8/612) ≈ 95.3％、583.2 × 8,760 ≈ 511万kWh。操作図は従来線の抵抗を固定し 612 × (電流比)² kW。冷却電力の定数近似で、実際の損益分岐を示さない。
+- [Noe et al., Superconducting high-power cables and lines—development status and technology roadmap, Supercond. Sci. Technol. 39, 023501 (2026)](https://doi.org/10.1088/1361-6668/ae15c2) 超電導ケーブルの損失と石狩2号線、図19〜21、図21直後。図3は冷却設備の電気入力 45.3＋23.6＋48.9＋0.33＝118.13 kW。平均冷却熱負荷との比 2.6 / 118.1 ≈ 0.022。[Watanabe et al., Heat leak and pressure drop measurements of the 1000 m class superconducting DC power transmission system in Ishikari, J. Phys.: Conf. Ser. 1054, 012076 (2018)](https://doi.org/10.1088/1742-6596/1054/1/012076) 要旨、2016年の第2回冷却試験。外管温度別の配管・終端熱侵入量に限定。
+
 ## 特集 第2回　第1章　光る、蓄える、読み出す
 
 <a name="source-blue-led"></a>

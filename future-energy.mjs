@@ -4,9 +4,21 @@ import {futureIntro,futureTitle} from './routes.mjs'
 import {energyArt} from './future-energy-art.mjs'
 import {equation,plots} from './future-energy-plots.mjs'
 
-const chapter=futureChapters[0]
-const body=JSON.parse(readFileSync(new URL('./future-chapter-one.json',import.meta.url),'utf8'))
+const chapters=['one','two'].map(key=>JSON.parse(readFileSync(new URL('./future-chapter-'+key+'.json',import.meta.url),'utf8')))
+const stories=futureChapters.flatMap(c=>c.topics.filter(t=>t.article))
+const links=[{article:futureIntro,title:futureTitle},...stories]
 const sources={
+ sch:['J. Schubert et al. · J. Electrochem. Soc. (2026), Figs. 2, 3, 7','https://doi.org/10.1149/1945-7111/aea0a2'],
+ sang:['Sang et al. · Nature Communications (2026), Fig. 5d–e, Table S1','https://doi.org/10.1038/s41467-026-73012-4'],
+ chen:['Chen et al. · Nature Communications (2026), abstract','https://doi.org/10.1038/s41467-026-79379-8'],
+ mass:['Kravchyk et al. · Communications Chemistry (2026), Fig. 1','https://doi.org/10.1038/s42004-026-02293-z'],
+ ahmed:['N. Ahmed et al. · Metals 16 (2026), §§3–4, Figs. 1–7','https://doi.org/10.3390/met16080828'],
+ nist:['M. Martin et al. · NIST (2022), Figs. 4–8, §§4–5','https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=933855'],
+ strain:['M. Martin et al. · Engineering Fracture Mechanics (2025), abstract','https://doi.org/10.1016/j.engfracmech.2025.111461'],
+ nedo:['NEDO / SWCC / BASF (2021), Figs. 5–8','https://www.nedo.go.jp/news/press/AA5_101496.html'],
+ adachi:['K. Adachi et al. · SWCC Review 67 (2021), Figs. 1–4, 11, Eqs. 1–9','https://www.swcc.co.jp/jpn/tech/review/67/A1_67.pdf'],
+ noe:['M. Noe et al. · Supercond. Sci. Technol. 39 (2026), Figs. 19–21','https://doi.org/10.1088/1361-6668/ae15c2'],
+ wata:['H. Watanabe et al. · J. Phys.: Conf. Ser. 1054 (2018), abstract','https://doi.org/10.1088/1742-6596/1054/1/012076'],
  q:['QST · ITER Japan News 116 (2023), Fig. 4–5','https://www.fusion.qst.go.jp/ITER/iter/ITER_Japan_News_116.html'],
  mhi:['MHI / QST · OVT (2025-10-02)','https://www.mhi.com/news/25100201.html'],
  fan:['F. Fan et al. · Nuclear Fusion (2026), Figs. 2–3, 8, 10–12, Table 5','https://doi.org/10.1088/1741-4326/ae97f5'],
@@ -19,16 +31,23 @@ const sources={
  mn:['D. Wang et al. · Nature Communications (2024), Supplementary Fig. 60','https://doi.org/10.1038/s41467-024-54646-8']
 }
 const reading={
+ 'solid-cell':[['lithium-ion-voltage','リチウムイオン電池の電圧','Lithium-ion cell voltage'],['https://tools.bussei.jp/tools/fem','有限要素法シミュレーション','Finite element tool (Japanese)']],
+ pipeline:[['future-electrolysis','水素をつくる触媒','Making hydrogen'],['https://review.bussei.jp/topic/2604/2026-04_H-diffusion-kMC-Ni','多結晶ニッケル中の水素拡散','Hydrogen diffusion in nickel (Japanese)'],['https://tools.bussei.jp/tools/fem','応力とき裂のシミュレーション','Stress and crack model (Japanese)']],
+ cable:[['future-fusion','核融合炉の熱収支','Heat transfer in fusion'],['wire','銅線とアルミ線','Copper and aluminium wires'],['superconductivity','超伝導の臨界温度','Superconducting transitions']],
  fusion:[['thermal','銅の熱伝導率','Thermal conductivity of copper'],['https://tools.bussei.jp/tools/fem','有限要素法シミュレーション','Finite element tool (Japanese)']],
  tandem:[['solar','研究セルの変換効率','Research cell efficiencies'],['nobel','量子トンネル効果','Quantum tunnelling'],['https://ai.bussei.jp/dielectric','結晶の誘電率','Permittivity of crystals (Japanese)']],
  electrolysis:[['electrolysis','水電解の白金族必要量','Platinum group metals in electrolysers'],['steel','水素還元製鉄','Hydrogen in steelmaking']]
 }
 export function energyArticle({t,choose:L,href,home},index){
- const item=chapter.topics[index], id=item.id
+ const item=stories[index], id=item.id
+ const chapterIndex=futureChapters.findIndex(c=>c.topics.includes(item))
+ const chapter=futureChapters[chapterIndex],body=chapters[chapterIndex]
+ const chapterName=L('第'+(chapterIndex+1)+'章','Chapter '+(chapterIndex+1))
+ const number=String(index+1).padStart(2,'0')
  const series=t(future.title), title=t(item.title), description=t(item.focus)
+ const headline=title.replace(/(全固体電池は、|強く|押さえなくても|天然ガスの配管で|超電導送電は、|冷却を含めても)/g,'$1<wbr>')
  const group=href(future.id)+'#'+chapter.id
- const label=L('第1章','Chapter 1')+' · 0'+(index+1)
- const links=[{article:futureIntro,title:futureTitle},...chapter.topics]
+ const label=chapterName+' · '+number
  const nav=links.map((x,i)=>{
    const name=`<small>${i?'0'+i:L('序章','Intro')}</small>${t(x.title)}`
    return x===item?`<strong aria-current="page">${name}</strong>`:`<a href="${href(x.article)}">${name}</a>`
@@ -47,9 +66,9 @@ export function energyArticle({t,choose:L,href,home},index){
  const toc=L('目次','On this page'),related=L('関連ページ','Related reading'),methods=L('出典と再計算','Sources and calculations')
  const outline=sections.map(({heading},i)=>['section-'+(i+1),t(heading)]).concat([['related',related],['sources',methods]])
  const adjacent=(r,rel,caption)=>r?`<a rel="${rel}" href="${href(r.article)}"><small>${caption}</small>${t(r.title)}</a>`:''
- const html=`<main class="bussei-frame story prologue chapter-story reader future-reader energy-story">
+ const html=`<main class="bussei-frame story prologue chapter-story reader future-reader energy-story" data-chapter="${chapter.id}">
    <div class="reader-tools">
-    <details class="series-index"><summary>${L('記事一覧','Articles')}</summary><nav aria-label="${series}"><a class="rail-title" href="${group}">${t(chapter.name)}</a>
+    <details class="series-index"><summary>${L('記事一覧','Articles')}</summary><nav aria-label="${series}"><a class="rail-title" href="${href(future.id)}">${series}</a>
       <div class="atlas-rail">${nav}</div></nav></details>
     <details class="outline"><summary>${toc}</summary><nav aria-label="${toc}"><div class="rail-title">${toc}</div>
       ${outline.map(([key,text])=>`<a href="#${key}">${text}</a>`).join('')}</nav></details>
@@ -57,7 +76,7 @@ export function energyArticle({t,choose:L,href,home},index){
    <div class="story-content">
     <div class="story-path"><nav class="breadcrumbs" aria-label="${L('現在位置','Breadcrumb')}"><a href="${home}">Features</a><a href="${href(future.id)}">${series}</a><a href="${group}">${t(chapter.name)}</a></nav></div>
     <article>
-     <div class="feature-cover"><div class="copy"><div class="kicker" data-number="0${index+1}"><span>${L('特集 第3回','Feature 3')} / ${label}</span><b>2026.12.31</b></div><h1>${title}</h1><p>${description}</p></div>${energyArt(id)}</div>
+     <div class="feature-cover"><div class="copy"><div class="kicker" data-number="${number}"><span>${L('特集 第3回','Feature 3')} / ${label}</span><b>2026.12.31</b></div><h1>${headline}</h1><p>${description}</p></div>${energyArt(id)}</div>
      <div class="column intro" id="section-1"><h2>${t(sections[0].heading)}</h2>${rows(sections[0].rows)}</div>
      <div class="column">
       ${sections.slice(1).map(({heading,rows:data},i)=>`<section id="section-${i+2}"><h2>${t(heading)}</h2>${rows(data)}</section>`).join('')}
@@ -67,7 +86,7 @@ export function energyArticle({t,choose:L,href,home},index){
        <p>${L('各段落と図のリンクから原資料を確認できます。表紙の断面は構造を説明する模式図です。','Links beside the text and figures lead to the original sources. The opening cross-section is schematic.')}</p>
        <div class="refs">${L('資料確認日','Accessed')} 2026-12-31 · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${item.article}">${L('出典・利用条件・計算方法','Sources, terms and calculations (Japanese)')} ↗</a></div>
       </aside>
-      <nav class="trail">${adjacent(links[index],'prev',L('← 前の記事','← Previous'))}<a class="back-index" href="${group}">${L('第1章の目次','Chapter 1')}</a>${adjacent(links[index+2],'next',L('次の記事 →','Next →'))}</nav>
+      <nav class="trail">${adjacent(links[index],'prev',L('← 前の記事','← Previous'))}<a class="back-index" href="${group}">${chapterName}${L('の目次','')}</a>${adjacent(links[index+2],'next',L('次の記事 →','Next →'))}</nav>
      </div>
     </article>
    </div>

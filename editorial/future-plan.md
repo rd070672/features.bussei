@@ -19,4 +19,6 @@
 
 各論の冒頭で機器のどこに材料があるかを図示する。次に原著の実験と実機の条件を、面積、温度、負荷、時間、測定対象、故障判定で比較する。実測値と設計目標を区別し、条件が合わないときは達成率を出さない。最後に、追加で測れば候補材料の優劣を判定できる量を挙げる。費用・量産・運転制御が主因の場合も明記する。
 
+第2章「エネルギーを蓄え、運ぶ」は[全固体電池](https://features.bussei.jp/future/solid-cell/)、[水素配管](https://features.bussei.jp/future/pipeline/)、[超電導送電](https://features.bussei.jp/future/cable/)の順に掲載。図表・計算例に用いた条件は [SOURCES.md](../SOURCES.md#source-future-solid-cell) に記録。
+
 第1章「エネルギーをつくる」は2026年12月31日に[核融合](https://features.bussei.jp/future/fusion/)、[タンデム太陽電池](https://features.bussei.jp/future/tandem/)、[水電解](https://features.bussei.jp/future/electrolysis/)の順に掲載。各論は /future/ 以下に置き、旧特集と同名の資料キーには future- を付けて区別する。

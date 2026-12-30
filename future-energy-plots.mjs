@@ -1,9 +1,16 @@
+import {deliveryPlots} from './future-delivery-plots.mjs'
 const mono=(x)=>`<mi mathvariant="normal">${x}</mi>`
 const sub=(v,s)=>`<msub><mi>${v}</mi>${mono(s)}</msub>`
 const ratio=(n,d)=>`<mfrac><mrow>${n}</mrow><mrow>${d}</mrow></mfrac>`
 const op=x=>`<mo>${x}</mo>`
 const plus=op('+'),eq=op('=')
 const formulas={
+ cellvoltage:sub('V','cell')+eq+sub('E','+')+op('−')+sub('E','−'),
+ force:'<mi>F</mi>'+eq+'<mi>p</mi><mi>A</mi>',
+ stress:'<mi>Δ</mi><mi>K</mi>'+eq+'<mi>Y</mi><mi>Δ</mi><mi>σ</mi><msqrt><mi>π</mi><mi>a</mi></msqrt>',
+ period:'<mi>t</mi>'+eq+ratio('<mi>N</mi>','<mi>f</mi>')+'<mspace width="1em"/><mi>N</mi>'+eq+'<mn>100000</mn>',
+ heat:'<mover><mi>Q</mi><mo>˙</mo></mover>'+eq+'<mover><mi>m</mi><mo>˙</mo></mover>'+sub('c','p')+'<mi>Δ</mi><mi>T</mi>',
+ cop:mono('COP')+eq+ratio('<msub><mover><mi>Q</mi><mo>˙</mo></mover><mi>cold</mi></msub>',sub('P','in')),
  water:`<mi>q</mi><mo>≈</mo>${ratio('<mover><mi>m</mi><mo>˙</mo></mover>'+sub('c','p')+'<mo>(</mo>'+sub('T','out')+op('−')+sub('T','in')+'<mo>)</mo>','<mi>A</mi>')}`,
  interface:`<mi>Δ</mi>${sub('T','int')}${eq}${ratio(sub('q','int'),'<mi>h</mi>')}`,
  voltage:sub('V','ext')+eq+sub('V','PVK')+plus+sub('V','Si'),
@@ -31,6 +38,8 @@ export function plots(id,L,ref){
     return `<div class="energy-bars"><small>${unit}</small>${rows.map(([label,value,fmt,highlight])=>`<div><span>${label}</span><i>${value==null?'':`<b class="${highlight?'hot':'cool'}" style="width:${100*value/max}%"></b>`}</i><strong>${fmt}</strong></div>`).join('')}</div>`
   }
   const calc=(name,min,max,step,x,unit,output,y,result)=>`<div class="energy-calc" data-balance="${id}" hidden><label>${name} <b data-x>${x}</b> ${unit}<input type="range" min="${min}" max="${max}" step="${step}" value="${x}"></label><div>${output} <output><b data-y>${y}</b> ${result}</output></div></div>`
+  const delivery=deliveryPlots(L,figure,bars,calc)
+  if(delivery[id])return {...delivery,path:delivery[id]}
   function path(){
     const [title,parts,note,src]={
       fusion:[L('熱が逃げる順序','How heat travels'),['W',L('無酸素銅','Cu'),'CuCrZr',L('冷却水','Water')],L('表紙の断面図では、上が加熱面。中央の青い水路の周囲に銅合金管と銅の中間層がある。矢印は熱の流れる順。寸法は模式的。','In the opening cross-section the heated face is at the top. A copper alloy tube and a copper interlayer surround the blue coolant channel. The sequence follows heat flow. Not to scale.'),'fan'],

@@ -25,3 +25,17 @@
  .energy-flow b{padding:12px 3px}
  .energy-story .column .energy-formula{font-size:14px}
 }
+
+/* Chapter 2. Both series use the same zero and scale. */
+.delivery-pairs{font-size:clamp(13px,2.5cqi,16px);font-variant-numeric:tabular-nums}
+.delivery-pairs>div{display:grid;grid-template-columns:19% 1fr 1fr;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.delivery-pairs span+span{display:grid;gap:4px;min-width:0}
+.delivery-pairs i{display:block;height:13px;background:var(--blue)}
+.delivery-pairs span:last-child i{background:var(--copper)}
+.delivery-pairs strong{font-size:.93em}
+.energy-story .energy-bars>div>span{overflow-wrap:anywhere}
+.energy-calc input:focus-visible{outline-offset:1px}
+
+.energy-story[data-chapter="delivery"] .feature-cover .copy h1:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
+.delivery-pairs strong:nth-child(2){color:var(--blue)}
+.delivery-pairs strong:last-child{color:var(--copper)}
