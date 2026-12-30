@@ -59,6 +59,10 @@
       "アルミニウムはなぜ「電気の缶詰」と呼ばれるのか？",
       "電池材料の進化は資源制約を解消できるか？",
       "AIデータセンターはなぜ大量の銅を必要とするのか？"
+    ],
+    "articles": [
+      "copper-electrowinning",
+      "aluminium-electricity"
     ]
   }
 ]

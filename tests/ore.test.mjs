@@ -233,3 +233,29 @@ test('水素還元の理論収支・水蒸気の時間比・電力と排出の�
  assert.deepEqual([2200,1100,220].map(x=>target34(x).toFixed(1)),['547.5','262.2','33.9'])
  for(const x of [220,1100,2200])close(grid34(target34(x)),x)
 })
+
+import {cuCharge,energy41,output41,pooled41,gradient41,plants41} from '../copper-electrowinning.mjs'
+test('ラ・カリダの直列電圧、銅の電気量と日産、電流効率の合算を検算',()=>{
+ close(94*2.13,200.22)
+ close(cuCharge,843.53007725)
+ assert.equal(output41(35000,.90).toFixed(2),'84.25')
+ assert.equal(Math.round(energy41(2,.9)),1875)
+ close(energy41(2,.9),energy41(1.90,.855))
+ assert.equal(Math.round(gradient41*1000),31)
+ close(64.26*1000/15/24,178.5)
+ close(plants41.reduce((s,p)=>s+p[1],0),87555)
+ close(pooled41,.643071534)
+ assert.equal((1855.1*.916/cuCharge).toFixed(2),'2.01')
+})
+
+import {alCharge,alDay,mass42,heat42,power42} from '../aluminium-electricity.mjs'
+test('アルミニウムの物質収支、電解量、電力原単位と原報の表3を照合',()=>{
+ close(mass42[0]+mass42[1],mass42[2]+mass42[3])
+ close(alCharge,2979.9289687)
+ close(alCharge/cuCharge,3.53268846)
+ assert.equal(Math.round(alDay(600000,.94)),4542)
+ assert.equal(Math.round(power42(3.88,.94)),12300)
+ assert.equal(Math.round(power42(.05,.94)),159)
+ assert.equal(heat42(256,128).toFixed(2),'4.13')
+ assert.equal(heat42(215,112).toFixed(2),'4.03')
+})

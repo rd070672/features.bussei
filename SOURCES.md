@@ -554,3 +554,22 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [HYBRIT 2024年8月27日](https://www.hybritdevelopment.se/en/hybrit-six-years-of-research-paves-the-way-for-fossil-free-iron-and-steel-production-on-an-industrial-scale/)の脚注と実証結果。鋼とDRIの分母、生物由来と化石由来、丸めを区別。[CIAAW 2024](https://ciaaw.org/abridged-atomic-weights.htm)から完全還元の物質収支を計算。
 - [Hessling et al. (2024)](https://doi.org/10.2355/isijinternational.ISIJINT-2023-443) Figs. 3–6、8–11。断面観察の還元率50%の保持時間。金属化率とは区別。
 - [Eckl et al. (2026)](https://doi.org/10.3390/en19153620) Figs. 3–10。鋼1 t当たり電力は図4記載の1,356.2、230.7、1,134.9 MJを合算。13%の電源別排出と全量DRIでの13.88 GJを混同しない。著者の系統ケース441.7 kg CO₂e、91.42 kg CO₂e/MWhから電源だけを変えて線形感度を計算。高炉2,200は比較値。600と時間帯別の例は仮定。
+
+<a name="source-copper-electrowinning"></a>
+
+### 4-1　[銅の電解採取に必要な電力は何で決まるのか？](https://features.bussei.jp/copper-electrowinning/)
+
+2026年12月30日確認。[本文・図表・出典](copper-electrowinning.mjs)、[検算](tests/ore.test.mjs)。原報の図表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
+
+- [WSP La Caridad (2025)](https://www.sec.gov/Archives/edgar/data/1001838/000155837025002017/scco-20241231xex96d7.pdf#page=285) `14.2.6、表14.9。区別したのは定格35 kA、通常1.8–2.0 V、公称64.26 t/d、設計84 t/d、2023年実績。90%は照合用の仮定。[WSP Buenavista (2025)](https://www.sec.gov/Archives/edgar/data/1001838/000155837025002017/scco-20241231xex96d6.pdf#page=214) 表14.13の空欄は欠測。65.5%の集計と仮定を置いた合算64.3%を区別。
+- [Naidoo & Sole (2025)](https://doi.org/10.3390/min15090957)、[Ye & Chen (2024)](https://doi.org/10.1016/j.surfin.2024.105297)要旨の模擬試験と[Morellら (2026)](https://doi.org/10.1016/j.cep.2026.110761)図3B1と25 L試験。陽極の製法、電流効率、純度を分けた。電極電位は[IUPAC 2025](https://doi.org/10.1351/goldbook.09068)により試算。[原子量](https://ciaaw.org/abridged-atomic-weights.htm)と[ファラデー定数](https://doi.org/10.1063/5.0279860)はelectrochemical-units.mjsを参照。
+
+<a name="source-aluminium-electricity"></a>
+
+### 4-2　[アルミニウムはなぜ「電気の缶詰」と呼ばれるのか？](https://features.bussei.jp/aluminium-electricity/)
+
+2026年12月30日確認。[本文・図表・出典](aluminium-electricity.mjs)、[検算](tests/ore.test.mjs)。原報の図表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
+
+- [Alba 2025](https://www.albasmelter.com/uploads/ESGReport2025_1.pdf#page=59) の全体と電解ラインを分離。[Cuiら](https://icsoba.org/assets/files/publications/2025/Papers/AL12%20-%20Application%20of%20RuC%20Technology%20in%20600%20kA%20Aluminium%20Reduction%20Cells.pdf) の600 kA級の範囲から試算。94%は仮定。
+- [Depreeらの原報](https://enpot.com/assets/Depree-2024-A-Method-of-Cell-Heat-Balance-Control.pdf#page=4) p.422の112 kAの例は式に従い4.03 Vと再計算し表3に照合。本文の4.13 Vと区別。表1の放熱内訳と合計には各2 kWの差がある。
+- [電解槽の反応と内張り](https://www.mdpi.com/2075-4701/15/3/278) の式1–5と[二次合金の回収想定](https://doi.org/10.1016/j.wasman.2024.04.023) を区別。
