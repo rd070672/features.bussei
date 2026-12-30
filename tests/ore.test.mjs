@@ -88,3 +88,24 @@ test('豪州の集計範囲と銅の版別の可採年数、内部限界品位�
     close(cumulative(p,g,years),total)
   }
 })
+
+import {mines,previous,netCu,equalReturn,baseGrade,baseRecovery,feedValue,prices} from '../copper-cost-price.mjs'
+test('第2章 鉱山別原価の再計算、製錬条件と二つの銅価での等価曲線',()=>{
+  assert.deepEqual(mines.map(([,q,c,a])=>[c/q,a/q].map(x=>x.toFixed(2))),[['2.16','4.05'],['2.35','3.22'],['3.72','5.22'],['1.32','1.93']])
+  assert.equal((previous[1]/previous[0]).toFixed(2),'3.01')
+  assert.equal((previous[1]/mines[0][1]).toFixed(2),'2.17')
+  close(mines.reduce((s,m)=>s+m[1],0),481.368)
+  assert.equal([10.5,19,10.2,9].reduce((x,y)=>x+y),48.7)
+  const pay=prices.map(p=>[feedValue(baseGrade,baseRecovery,p),feedValue(.25,.85,p)])
+  assert.deepEqual(pay.map(r=>r.map(x=>x.toFixed(2))),[['30.55','30.73'],['48.60','48.40']])
+  assert.deepEqual(pay.map(([x,y])=>(y-x).toFixed(2)),['0.17','-0.21'])
+  assert.deepEqual(prices.map(p=>(100*equalReturn(.25,p)).toFixed(2)),['84.52','85.36'])
+  for(const p of prices)for(let c=200;c<=300;c++){
+    const g=c/1000,r=equalReturn(g,p)
+    assert.ok(r>.82&&r<.89)
+    close(feedValue(g,r,p),feedValue(baseGrade,baseRecovery,p))
+    const mass=.0065*r/g
+    close((p-.10)*Math.min(.965*g,g-.01)*mass*1000/.45359237-100*mass-40*mass/.91,feedValue(g,r,p))
+  }
+  assert.throws(()=>netCu(.15,3),RangeError)
+})

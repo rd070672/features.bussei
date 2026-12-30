@@ -3,6 +3,13 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
+ 'copper-cost-price':`<g stroke-width="1.6">
+  <path d="M39 32v159h383M39 72h375M39 112h375M39 152h375" opacity=".4" stroke-dasharray="3 5"/>
+  <path d="M41 156 104 99 164 118 220 68 279 96 336 42 408 64" stroke="${gold}" stroke-width="3.5"/>
+  ${[[104,99],[164,118],[220,68],[279,96],[336,42]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#163649" stroke="${gold}"/>`).join('')}
+  ${repeat(6,i=>`<path d="M56 ${177-i*9}l96 -34 86 24 -96 34Z" fill="#8f472d" stroke="#f5c080"/><path d="M56 ${177-i*9}v6l86 24v-6zm86 24v6l96 -34v-6z" fill="#ca7445" stroke="#ffc788"/>`)}
+  ${repeat(4,i=>`<path d="M${274+i*37} 188v-${44+i*19}h22v${44+i*19}z" fill="#205668"/>`)}
+  ${node(131,154,'Cu')}</g>`,
  'metal-reserve-life':`<g stroke-width="1.6"><path d="M27 71 78 43 121 52 173 36 218 53 287 31 359 63 425 52V204H27Z" fill="#133e52"/>
   ${repeat(6,i=>`<path d="M28 ${91+i*19}Q97 ${56+i*17} 166 ${72+i*19}T310 ${66+i*21}T424 ${82+i*19}" opacity=".62"/>`)}
   <path d="M73 132Q137 83 226 106T369 111Q308 145 268 178T165 151 73 132Z" fill="#935239" stroke="#eca56b"/>

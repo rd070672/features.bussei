@@ -462,3 +462,14 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [Capstone Copper 2024年末評価](https://capstonecopper.com/wp-content/uploads/2025/03/2024-Annual-Information-Form.pdf#page=42) Mantos Blancosの注4〜13。全銅と可溶性銅の基準を区別。[Centerra報告書](https://s205.q4cdn.com/276554285/files/doc_downloads/operations/thompsonCreekMine/Technical-Report-on-the-Thompson-Creek-Molybdenum-Mine.pdf#page=116) `15.2.2–3と表16-10の米ショートトン基準で、7.73 ÷ {0.8514 × (31245.97 − 1460.31)} × 100 = 0.03048% Mo。80%、75%は独自の仮定。[Metals 14 (2024), 708](https://www.mdpi.com/2075-4701/14/6/708) 式1、図4–5。固定速度定数とした未反応核モデルの左辺に回収率0.8と0.4を代入して比を算出。カラム試験の実測値とは区別。
 - [Northeyほか、Mineral Economics 39 (2026)](https://link.springer.com/article/10.1007/s13563-025-00558-y)、[著者公開稿](https://www.stephennorthey.net/wp-content/uploads/2026/01/Northey-et-al-2025-Estimating-an-upper-limit-for-primary-copper-supply.pdf#page=22)式1、表2・3。2015年試料の金属量、Reserves列を採用。2倍・4倍は群別に倍率を指数bでべき乗。モンテカルロは論文にある5・95百分位を引用。抄録と公開稿表3で埋蔵銅量の合計値に相違があり、その値は採用せず、母集団と推定範囲の一致を確認。
 - [IEA, Copper (2025)](https://www.iea.org/reports/copper-2) STEPSシナリオ。CC BY 4.0。原表から2年・3指標を抜き出し、日本語版はktを万tに換算。資料名、該当箇所とリンクを本文・図に併記。企業資料・論文の図版やPDFは収録せず、出典を付した数値の引用と独自計算に限る。
+
+<a name="source-copper-cost-price"></a>
+
+### 2-1　[銅の生産コストと市場価格はなぜ違うのか？](https://features.bussei.jp/copper-cost-price/)
+
+2026年12月30日確認。[本文と図表](copper-cost-price.mjs)、[検算](tests/ore.test.mjs)。原報の図版・表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
+
+- [Capstone Copper FY 2025](https://capstonecopper.com/wp-content/uploads/2026/03/2025-Q4-Report-to-Shareholders-1.pdf#page=40) のPDF pp.8–9, 17–18, 27–28, 38, 40, 42。C1とAISCは自社定義。2025年の4鉱山の総額（百万米ドル）を各鉱山の支払対象生産量（千lbを百万lbに換算）で割った。Mantos Blancosの2024年は同報告書の比較欄を使用し、総額固定の試算は286.9÷132.4。精鉱中の銅、電気銅、支払対象生産量、販売量を区別した。
+- [Harmony, Wafi-Golpu 2024](https://www.sec.gov/Archives/edgar/data/1023514/000162828024044479/wafi-golpuxsxk1300trs2024.htm) 表12-3・12-4と16.4節。TC 100ドル/dmt、運賃40ドル/wmt、水分9%、RC 0.10ドル/支払対象lb、銅価3ドル/lbを抽出。支払率は同節の一般例で、契約実績ではない。品位20～30%で、96.5%と1品位ポイント控除後の低い方を使用。金銀・諸控除・追加選鉱費は含めない。1 lb = 0.45359237 kg。
+- [Gengほか (2024)](https://www.mdpi.com/2075-163x/14/10/1026) 表5の品位と回収率を使い、別案件の費用を仮定。含有銅1 t当たりの銅分の受取額を試算し、同じ原鉱量なら受取額が等しくなる回収率を計算した。品位25%・回収率85%は仮想案。[チリ銅委員会](https://www.cochilco.cl/web/download/1002/diciembre-2025/15254/rueda-31-12-2025.pdf) 2025年末の年初来平均451.095米セント/lbに置き換えた場合も照合。差額は丸め前の値から求めた。会社資料の実現価格（4.65／4.66ドル）やLME平均の相違は原因が確定できず、本文に明記した。
+- 取引の定義は[LME](https://www.lme.com/en/Market-data/Reports-and-data/LME-Official-Prices)、市況は[世界銀行 (2025)](https://blogs.worldbank.org/en/opendata/metal-prices-poised-to-strengthen-further) と[JOGMEC (2026)](https://journal.jogmec.go.jp/metal/current-topics/current-topics_01146.html)。データ配信の転載は行わず、比較に必要な年次値と出典を示した。
