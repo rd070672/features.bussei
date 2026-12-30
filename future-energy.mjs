@@ -74,7 +74,7 @@ const reading={
  tandem:[['solar','研究セルの変換効率','Research cell efficiencies'],['nobel','量子トンネル効果','Quantum tunnelling'],['https://ai.bussei.jp/dielectric','結晶の誘電率','Permittivity of crystals (Japanese)']],
  electrolysis:[['electrolysis','水電解の白金族必要量','Platinum group metals in electrolysers'],['steel','水素還元製鉄','Hydrogen in steelmaking']]
 }
-export function energyArticle({t,choose:L,href,home},index){
+export function energyArticle({t,choose:L,href,home,shareOnX},index){
  const item=stories[index], id=item.id
  const chapterIndex=futureChapters.findIndex(c=>c.topics.includes(item))
  const chapter=futureChapters[chapterIndex],body=chapters[chapterIndex]
@@ -112,7 +112,9 @@ export function energyArticle({t,choose:L,href,home},index){
    <div class="story-content">
     <div class="story-path"><nav class="breadcrumbs" aria-label="${L('現在位置','Breadcrumb')}"><a href="${home}">Features</a><a href="${href(future.id)}">${series}</a><a href="${group}">${t(chapter.name)}</a></nav></div>
     <article>
-     <div class="feature-cover"><div class="copy"><div class="kicker" data-number="${number}"><span>${L('特集 第3回','Feature 3')} / ${label}</span><b>2026.12.31</b></div><h1>${headline}</h1><p>${description}</p></div>${energyArt(id)}</div>
+     <div class="feature-cover"><div class="copy"><div class="kicker" data-number="${number}"><span>${L('特集 第3回','Feature 3')} / ${label}</span><b>2026.12.31</b></div><h1>${headline}</h1><p>${description}</p></div>
+      ${shareOnX(item.article,title)}
+      ${energyArt(id)}</div>
      <div class="column intro" id="section-1"><h2>${t(sections[0].heading)}</h2>${rows(sections[0].rows)}</div>
      <div class="column">
       ${sections.slice(1).map(({heading,rows:data},i)=>`<section id="section-${i+2}"><h2>${t(heading)}</h2>${rows(data)}</section>`).join('')}

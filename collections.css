@@ -166,12 +166,12 @@
  .reader-tools .outline{grid-column:3;padding-top:29px}
  .reader .story-content{grid-column:2;grid-row:1;container-type:inline-size}
  .reader .feature-cover{padding:clamp(24px,2.5vw,38px)}
- .reader .feature-cover h1{font-size:clamp(24px,4.45cqi,38px)}
+ .reader .feature-cover h1{font-size:clamp(24px,4.45cqi,32px)}
  .reader .feature-cover .copy{width:65%}
  .reader .feature-cover svg{right:1%;width:34%}
  .reader .feature-cover p{font-size:clamp(16px,2.15cqi,19px)}
  .reader .feature-cover .kicker{font-size:13px;gap:9px}
- .reader .column{max-width:720px}
+ .reader{--reading-width:720px}
  .reader .column h2,.reader figure h2{font-size:clamp(21px,3.3cqi,25px)}
 }
 @media(min-width:1100px) and (max-width:1279px){.reader-tools{font-size:13px}}

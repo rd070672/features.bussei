@@ -32,7 +32,7 @@ const references=keys=>keys.split(' ').map(key=>{
   return `<a href="${url}">${name} ↗</a>`
 }).join(' · ')
 
-export function futureArticle({t,choose:L,href,home}){
+export function futureArticle({t,choose:L,href,home,shareOnX}){
   const index=href(future.id),series=t(future.title),title=t(futureTitle)
   const intro=L('序章','Introduction'),toc=L('目次','On this page'),related=L('関連ページ','Related reading'),methods=L('出典と再計算','Sources and calculations')
   const entries=introduction.map(([id,h])=>[id,t(h)]).concat([['related',related],['sources',methods]])
@@ -58,6 +58,7 @@ export function futureArticle({t,choose:L,href,home}){
     <div class="story-path"><nav class="breadcrumbs" aria-label="${L('現在位置','Breadcrumb')}"><a href="${home}">Features</a><a href="${index}">${series}</a></nav></div>
     <article>
      <div class="feature-cover"><div class="copy"><div class="kicker" data-number="00"><span>${series} / ${intro}</span><b>2026.12.31</b></div><h1>${title}</h1><p>${description}</p></div>
+      ${shareOnX(futureIntro,title)}
       <img src="/${future.art}" alt="" width="1280" height="853"></div>
      <div class="column intro">${lead}</div>
      <div class="column">

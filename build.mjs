@@ -19,6 +19,7 @@ const write = (file,html) => writeFileSync(new URL(file,dist),html)
 const plan = JSON.parse(read('plan.json'))
 const english = JSON.parse(read('en.json'))
 const escape = str => str.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const plain=s=>s.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replaceAll('&amp;','&')
 const number = i => String(i+1).padStart(2,'0')
 const pages=[]
 const data=JSON.parse(read('minerals.json'))
@@ -52,6 +53,15 @@ for (const lang of ['ja','en']) {
   const choose=(ja,eng)=>en?eng:ja
   const stories=articles(en,data)
   const href=id=>'/'+prefix+pagePath(id)
+  const shareOnX=(id,heading)=>{
+    const intent=new URL('https://x.com/intent/tweet')
+    intent.searchParams.set('text',plain(heading))
+    intent.searchParams.set('url',new URL(href(id),root).href)
+    const label=choose('Xで共有','Share on X')
+    const hint=choose('Xの投稿画面を新しいタブで開く','Open the X post composer in a new tab')
+    const icon='<span aria-hidden="true">X</span>'
+    return `<a class="article-share-x" href="${escape(intent.href)}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${hint}">${en?'Share on '+icon:icon+'で共有'}</a>`
+  }
   const headline=text=>en?text:text.replace(/(結晶には必ず|繰り返しが|顕微鏡の|明るい点は|量子ドットは|なぜ粒径によって|色が変わるのか|フラーレンと|グラフェン、|同じ炭素で|高分子に|電流を流すには|金属有機構造体の|吸着性能を|半導体の接合から|銅酸化物の|超伝導を(?=どう)|なぜ青色LEDは|難しかったのか|リチウムイオン電池の|電圧を決めるのは|磁化の向きで|なぜ抵抗が|変わるのか|ノーベル賞を|12の実験で|ボーイング787の|複合材は|機体の|モーターの|鉄損は|回転数だけで|石器から|半導体まで、|材料の歴史を|ハードディスクの|1ビットは|トランジスタは|微細化で|アルミ1 kgの|再生で|エネルギーは|水素で|鉄をつくると|CO₂は|水電解に|白金族は|鉄スクラップに|銅が混じると|物性物理の|論文は|グラフェンと|MXene、|合金の|「未探索」は|第一原理計算で|格子定数は|材料データベースの|平均は|日本の|金属資源の|融点が|約4,000℃なら|何度まで|電気自動車に|必要な鉱物は|AIデータ|センターで|なぜ|直流800 Vを|ネオジム磁石は|どう強く|資料の版を|年度別の|炭化物の|融点を|数える品目を|1台分の|同じ電力を|銅の母線で|減磁曲線に|長方形を|ダイヤモンドの|硬さは|炭素繊維の|強度と|弾性率は|元素の(?=発見年)|発見年は|半導体に|ハフニウムを|ペロブスカイト|太陽電池の|変換効率は|どこまで|圧痕の|対角線を|密度と|引張特性を|発見年を|トランジスタの|絶縁膜を|研究セルの|測定面積で|銅線と|アルミ線、|同じ抵抗なら|どちらが|銅の熱伝導率は|低温で|超伝導の|臨界温度、|常圧と高圧で|ノーベル|物理学賞で|たどる|量子トンネル|材料探索AIの|合成成功率は|抵抗・断面積・|質量の|温度を変えて|熱伝導率を|五つの報告を|温度と圧力で|受賞テーマを|三つの経路で|同じ36件を|元素資源の|都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|本当に|副産物として|元素は|あと何年|電池材料の|性能と|地殻存在度と|2025年の|副産物はどこから、|埋蔵量と|正極の組成から|元素別の|15元素と|希土類の)/g,'$1<wbr>').replaceAll('800 V','800&nbsp;V')
   const home='/'+prefix
   const [first,second]=collections
@@ -146,6 +156,7 @@ for (const lang of ['ja','en']) {
       <article>
         <div class="feature-cover">
          <div class="copy"><div class="kicker" data-number="${number(copper?ci:i)}"><span>${seriesTitle} / ${label}</span><b>${reviewed.replaceAll('-','.')}</b></div><h1>${storyTitle}</h1><p>${a.question}</p></div>
+         ${shareOnX(id,t(topic))}
          ${illustration(id)}
         </div>
         <div class="column intro"><p>${a.lead}</p><div class="refs">${a.refs}</div></div>
@@ -172,10 +183,10 @@ for (const lang of ['ja','en']) {
       </article></div></main>`
     page(id,t(topic)+' | Bussei Features',escape(a.description||a.question),story)
   })
-  const guide=futureArticle({t,choose,href,home})
+  const guide=futureArticle({t,choose,href,home,shareOnX})
   page(futureIntro,guide.title+' | Bussei Features',escape(guide.description),guide.html)
   futureStories.forEach(({article},i)=>{
-    const report=energyArticle({t,choose,href,home},i)
+    const report=energyArticle({t,choose,href,home,shareOnX},i)
     page(article,report.title+' | Bussei Features',escape(report.description),report.html)
   })
   for(const id of moved){
@@ -191,7 +202,6 @@ for (const lang of ['ja','en']) {
   if(pages.includes(file))throw Error('Duplicate canonical URL: '+file)
   const card='cards/'+(slug||'index')+'-'+lang+'.png'
   if(!process.argv.includes('--prepare-cards'))copyFileSync(new URL(card,import.meta.url),new URL(card,dist))
-  const plain=s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"')
   const deepLink=slug===second.id?`<script>
 // Old shared diagrams and section bookmarks used the collection URL.
 function followOldArticle(){

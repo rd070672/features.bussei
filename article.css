@@ -18,7 +18,37 @@
  .trail .back-index{grid-area:2 / 1 / auto / -1;justify-self:center;padding:8px}
 }
 .story a{color:var(--sea);font-weight:550}
-.column{max-width:740px;margin:0 auto;line-height:2.05;font-size:17px;overflow-wrap:anywhere}
+.story{--reading-width:740px}
+.story :is(.story-path,.feature-cover,.column){max-width:var(--reading-width);margin-inline:auto}
+.column{line-height:2.05;font-size:17px;overflow-wrap:anywhere}
+.story .article-share-x{
+ position:absolute;top:16px;right:16px;display:inline-flex;align-items:center;gap:5px;
+ min-height:32px;padding:0 12px;border:1px solid #555961;border-radius:22px;
+ background:#101113;color:#fff;font-size:12px;font-weight:500;line-height:1;white-space:nowrap
+}
+.article-share-x span{
+ width:14px;height:14px;overflow:hidden;text-indent:100%;background:currentColor;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M1 2h6.6l5.5 7.4L19.5 2h2.4l-7.7 8.9L23 22h-6.6l-6-8L3.5 22H1l8.3-9.5ZM4.3 3.6 17.2 20.4h2.5L6.8 3.6Z'/%3E%3C/svg%3E") center/contain no-repeat
+}
+.story .article-share-x:hover{background:#323437;text-decoration:none}
+.story .article-share-x:focus-visible{outline:2px solid #95e3d9;outline-offset:3px}
+.story .feature-cover .copy .kicker span{white-space:normal;text-wrap:balance}
+.story .feature-cover .copy p:lang(ja){text-wrap:balance}
+@media(max-width:700px){
+ .story .article-share-x{top:12px;right:12px;padding-inline:10px}
+ .story .article-share-x::before{content:"";position:absolute;inset:-6px 0}
+ .story article .feature-cover>svg{max-height:calc(100% - 104px)}
+}
+@media(max-width:640px){
+ .story .feature-cover .copy .kicker{max-width:calc(100% - 94px)}
+}
+@container (max-width:610px){
+ .prologue .feature-cover .copy .kicker{max-width:calc(100% - 94px)}
+}
+@media(min-width:701px){
+ .story article .feature-cover>svg{top:calc(50% + 16px);max-height:calc(100% - 80px)}
+}
+@media print{.story .article-share-x{display:none}}
 .column p{margin-top:1em}
 .column h2,.story figure h2{font-size:clamp(21px,2vw,27px);line-height:1.5;letter-spacing:.01em;text-wrap:pretty}
 .column section{margin:44px 0 0}
