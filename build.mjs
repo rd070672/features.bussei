@@ -33,7 +33,7 @@ const published=[...live,...copperRows,...features.map(r=>[r.topic,'',r.slug])]
 if(new Set(published.map(row=>row[2])).size!==published.length || new Set(minerals.map(r=>r.id)).size!==minerals.length)throw Error('Duplicate article path')
 mkdirSync(new URL('en/',dist),{recursive:true})
 mkdirSync(new URL('cards/',dist),{recursive:true})
-for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','chuquicamata.webp','atlas.css','nobel-cover.webp','style.css','collections.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css','archive-views.mjs','archive-data.mjs','archive.css']) {
+for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','chuquicamata.webp','atlas.css','nobel-cover.webp','future-cover.svg','future-ui.mjs','style.css','collections.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css','archive-views.mjs','archive-data.mjs','archive.css']) {
   copyFileSync(new URL(file,import.meta.url),new URL(file.split('/').at(-1),dist))
 }
 write('solar-notice.txt',solarNotice+'\n')
@@ -54,7 +54,7 @@ for (const lang of ['ja','en']) {
   const home='/'+prefix
   const [first,second]=collections
   const catalog=collectionPages({plan,minerals,archive,chapters,live,href,home,t,choose,headline,number})
-  page('',collections.map(c=>t(c.title)).join(choose('・',' &amp; '))+' | Bussei Features',choose('「金属資源の科学」と「物質の常識を変えた発見」。金属の供給と資源循環、ノーベル物理学賞・化学賞の研究をデータと原著論文からたどります。','Explore The Science of Metal Resources and Discoveries That Changed How We See Matter through data and original Nobel Prize research.'),catalog.hub)
+  page('',choose('特集一覧 | Bussei Features','All features | Bussei Features'),choose('金属資源の科学、物質の常識を変えた発見、未来の技術を阻む材料の壁。物質と社会のつながりをデータと図解で読み解きます。','Explore metal resources, Nobel discoveries and the materials challenges behind future technologies through experiments and data.'),catalog.hub)
   for(const section of collections){
     page(section.id+'/',t(section.title)+' | Bussei Features',t(section.description),catalog[section.id])
   }
@@ -170,7 +170,7 @@ for (const lang of ['ja','en']) {
   const isArticle=!!path&&!collections.some(c=>c.id===slug)
   const cuPage=archive.some(c=>c.slug===slug)
   const sectionRef=c=>({'@type':'CollectionPage',name:plain(t(c.title)),url:root+prefix+c.id+'/'})
-  const parent=isArticle?{isPartOf:(sharedTopics.has(slug)?collections:[first]).map(sectionRef)}:
+  const parent=isArticle?{isPartOf:(sharedTopics.has(slug)?[first,second]:[first]).map(sectionRef)}:
     path?{isPartOf:{'@type':'CollectionPage',url:root+prefix}}:{hasPart:collections.map(sectionRef)}
   const schema={
     '@context':'https://schema.org','@type':isArticle?'Article':'CollectionPage',...parent,

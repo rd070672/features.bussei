@@ -71,7 +71,7 @@ test('全選択肢の日英表示、共有画像の寸法、公開URLと構造�
     const meta=JSON.parse(html.match(/<script type="application\/ld\+json">(.*)<\/script>/)[1])
     assert.equal(meta.url,url)
     assert.equal(meta.inLanguage,path.startsWith('/en/')?'en':'ja')
-    assert.equal(meta['@type'],['/','/materials/','/nobel-materials/'].includes(path.replace(/^\/en\//,'/'))?'CollectionPage':'Article')
+    assert.equal(meta['@type'],['/','/materials/','/nobel-materials/','/future/'].includes(path.replace(/^\/en\//,'/'))?'CollectionPage':'Article')
     assert.ok(html.includes('property="og:image" content="'+meta.image+'"'))
     images.add(meta.image)
     const img=readFileSync('dist'+new URL(meta.image).pathname)
