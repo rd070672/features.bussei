@@ -5,19 +5,14 @@ export function studies(en,t,link,notes,app){
   const thermal=related('thermal','低温の熱伝導率','Thermal conductivity at low temperatures')
   const superconductivity=related('superconductivity','超伝導と圧力','Superconductivity and pressure')
   const nobel=related('nobel','ノーベル賞とトンネル効果','Nobel Prizes and tunnelling')
-  const cu=link('https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf#page=16','NBS · Copper Wire Tables (1966), H100, pp. 10–11')
-  const al=link('https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook109.pdf#page=13','NBS · Aluminum Wire Tables (1972), H109, Table 1, p. 5')
-  const iec=link('https://webstore.iec.ch/en/publication/98','IEC 60028:1925 · '+t('銅の抵抗の国際標準（公開概要）','International standard of resistance for copper (public summary)'))
-  const nist=(s,label)=>link('https://trc.nist.gov/cryogenics/materials/'+s,'NIST · '+label+' · Thermal Conductivity')
-  const ofhc=nist('OFHC%20Copper/OFHC_Copper_rev1.htm','OFHC Copper')
-  const alloy=nist('6061%20Aluminum/6061_T6Aluminum_rev.htm','6061-T6')
-  const steel=nist('304Stainless/304Stainless_rev.htm','304')
-  const rrr=link('https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1053.pdf#page=10','Fickett · NBS Technical Note 1053 (1982), PDF p. 10')
-  const scatter=link('https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph131.pdf#page=20','NBS · Monograph 131 (1973), PDF p. 20')
+  const cu=link('https://www.mdpi.com/1996-1073/19/24/6019','Stamoulis et al. · Energies 19 (2026) 6019, Table 5')
+  const weld=link('https://www.mdpi.com/1996-1944/19/24/5465','Qiu et al. · Materials 19 (2026) 5465, Al/Cu USW, discussion of ref. 152')
+  const fits=link('https://pypi.org/project/cryoheatflow/1.1.0/','CryoHeatFlow 1.1.0 (2026) · conductivity.py, NIST fits')
+  const rrr=link('https://www.mdpi.com/2226-4310/11/3/177','Neumann &amp; Brchnelova · Aerospace 11 (2024) 177, cryopump model')
+  const scattering=link('https://doi.org/10.1002/cmt2.70061','Zhu et al. · cMat (2026), thermal transport in copper alloys')
+  const cryo=link('https://themacs-engineering.com/wp-content/uploads/2025/05/Mesure-de-la-conductivite-thermique-du-cuivre-en-condition-cryogeniques-en-GB.pdf','Monchau · THEMACS (2025), pp. 1–3')
   const papers=(...keys)=>keys.map(k=>link('https://doi.org/'+transitions[k][5],transitions[k][4])).join(' · ')
-  const tcRefs=papers(...Object.keys(transitions))
-  const pressure=link('https://www.nature.com/articles/nature17175','Errea et al. · Nature 532 (2016), abstract')
-  const scale=link('https://www.nist.gov/pml/owm/si-units-temperature','NIST · SI Units, Temperature')
+  const tcRefs=papers('mg','ybc','s3','la')
   const prize=(...years)=>years.map(y=>link(prizeURL(y),'Nobel Prize in Physics · '+y)).join(' · ')
   const academy=link('https://www.nobelprize.org/uploads/2025/10/press-physicsprize2025.pdf#page=1',t('スウェーデン王立科学アカデミー 2025年10月7日、p. 1','Royal Swedish Academy of Sciences · 7 October 2025, p. 1'))
   const circuit=link('https://doi.org/10.1103/PhysRevLett.55.1543','Martinis et al. · Phys. Rev. Lett. 55 (1985), 1543')+' · '+link('https://doi.org/10.1103/PhysRevLett.55.1908','Devoret et al. · Phys. Rev. Lett. 55 (1985), 1908')
@@ -27,64 +22,85 @@ export function studies(en,t,link,notes,app){
   const blog=link('https://deepmind.google/blog/millions-of-new-materials-discovered-with-deep-learning/','Google DeepMind · 29 Nov 2023')
   return {
     wire:{
-      description:t('20 ℃で銅線とアルミ線の抵抗をそろえると、必要な断面積は約1.64倍、質量は約半分。長さと断面積を変え、直径・抵抗・質量・材料費の関係を試算できます。','At equal length and resistance, aluminium wire needs 1.64 times the cross-section of copper and weighs about half as much. Compare diameter, mass and cost at 20 °C.'),
-      question:t('アルミは銅より電気を通しにくい。抵抗をそろえて太くしても、軽さは残るだろうか。','Aluminium wire needs a larger cross-section to match copper’s resistance. Does it still save weight?'),
-      lead:t('長さ100 m、断面積10 mm²の軟銅線は8.89 kg。同じ長さで直流抵抗をそろえると、電線用アルミニウムの質量は約4.43 kgで済む。必要な断面積は約1.64倍に増えるが、密度は銅の約3割だからだ。米国標準局（NBS）の20 ℃の値を使って計算した。','A 100 m length of annealed copper wire with a cross-section of 10 mm² weighs 8.89 kg. Aluminium wire of the same length and DC resistance weighs about 4.43 kg. It needs 1.64 times the cross-sectional area, but its density is only about 30% of copper’s. These calculations use US National Bureau of Standards (NBS) values at 20 °C.'),
-      refs:cu+' · '+al,
+      description:t('同じ直流抵抗ならアルミ線の質量は銅線の約51%。20℃での抵抗率と密度から断面積と直径、材料費の分岐点を求め、電池の接合部で生じる発熱を考える。','Match resistance, area or mass for copper and aluminium conductors at 20 °C, then compare geometry, metal costs and heating at battery joints.'),
+      question:t('抵抗をそろえるためにアルミ線を太くしても、銅線より軽いのか。','Does aluminium keep its weight advantage once it is thick enough to match copper’s resistance?'),
+      lead:t('長さ100 m、断面積10 mm²の銅線をアルミ線に置き換える。20℃で直流抵抗を0.168 Ωに保つには、アルミ線の断面積を約16.8 mm²まで増やす必要がある。それでも導体の質量は8.96 kgから約4.53 kgになる。軽量化と引き換えに必要になるのは、線を通すための空間だ。','A 100 m copper wire with a cross-section of 10 mm² has a resistance of 0.168 Ω at 20 °C. To match it, aluminium needs about 16.8 mm². Even with the extra metal the conductor mass falls from 8.96 to 4.53 kg. What does that saving cost in space along the cable route?'),
+      refs:cu,
       figure:t('抵抗・断面積・質量のどれをそろえる？','What changes when you hold resistance, area or mass constant?'),
       guide:t('銅線の断面積と両方の線に共通の長さを決め、比較条件を切り替える。二つの円の面積は、それぞれの導体の断面積に比例する。','Set the copper cross-section and the length of both wires. Choose which quantity to match. The areas of the two circles are proportional to the conductor cross-sections.'),
-      caption:t('均一な丸い単線を仮定。絶縁被覆、より線のねじれ、接続部、発熱による温度変化を除いた。数値は導体だけの計算例で、許容電流や電線の選定基準を示すものではない。','The model assumes uniform, round solid conductors. It excludes insulation, twisting of strands, terminations and temperature changes due to heating. These results describe bare conductors and cannot establish a cable’s current rating or suitability.'),
-      credit:cu+' · '+al,
+      caption:t('20℃の一様な丸線について、導体部分のみを計算。被覆、より線のねじれ、端子、通電による温度上昇を除いた。抵抗率と密度は表5の代表値を使った。','Uniform round conductors at 20 °C, using representative values in Table 5. The model excludes insulation, strand lay, terminations and temperature rise.'),
+      credit:cu,
       sections:[
-        [t('導電率61%は何を基準にした値か','What does 61% conductivity mean?'),
-         t('国際軟銅標準（IACS）では、20 ℃の標準軟銅の導電率58 MS/mを100%とする。MS/mはメガジーメンス毎メートル。NBSの表1で電線用アルミニウムのEC-H19を見ると、導電率は61% IACS、抵抗率は0.028264 Ω·mm²/mだ。抵抗率の逆数をとると約35.38 MS/mになる。','The International Annealed Copper Standard (IACS) assigns 100% to a conductivity of 58 megasiemens per metre (MS/m) at 20 °C. NBS Table 1 gives electrical conductor grade EC-H19 aluminium a conductivity of 61% IACS and a resistivity of 0.028264 Ω·mm²/m. Taking the reciprocal gives about 35.38 MS/m.'),
-         iec+' · '+cu+' · '+al,
-         t('抵抗率をρ、長さをL、断面積をAとすると抵抗は R = ρL/A。断面積を同じ10 mm²にすると、100 mの銅線が約0.172 Ω、アルミ線が約0.283 Ωになる。抵抗をそろえるには、この比だけアルミ線の断面積を増やす。直径は面積比の平方根なので、約1.28倍になる。','For resistivity ρ, length L and area A, resistance is R = ρL/A. With 100 m of each wire at 10 mm², the resistances are about 0.172 Ω for copper and 0.283 Ω for aluminium. To match resistance, multiply the aluminium cross-section by that ratio. The diameter grows by the square root of the area ratio, about 1.28 times.')],
-        [t('材料費が同じになる単価を求める','At what price would the metals cost the same?'),
-         t('密度は軟銅が8.89 g/cm³、EC-H19が2.703 g/cm³。抵抗をそろえたときの質量比は、断面積比と密度比の積で、1.639312 × 2.703 ÷ 8.89 ≈ 0.498。アルミの単価が銅の約2.01倍なら、導体の金属代がほぼ同じになる。これは質量から求めた分岐点で、相場を仮定する必要はない。','The densities are 8.89 g/cm³ for annealed copper and 2.703 g/cm³ for EC-H19. At equal resistance, the mass ratio is the area ratio multiplied by the density ratio, or 1.639312 × 2.703 ÷ 8.89 ≈ 0.498. The metals would cost the same if aluminium cost about 2.01 times as much per kilogram as copper. This break-even ratio requires no market price assumption.'),
-         cu+' · '+al,
-         t('実物で比較するなら、同じ温度で導体の長さと質量を測り、同じ長さ当たりの抵抗を比べる。さらに、配線を通す空間に直径の制約がある場合は「断面積をそろえる」に切り替える。軽量化と低抵抗化のどちらを優先するかで、比べるべき数値が変わる。','To test the comparison, measure each conductor’s length and mass and compare resistance per unit length at the same temperature. If the available space limits the diameter, choose equal cross-sections instead. A weight limit and a space limit lead to different electrical trade-offs.')]
-      ],see:[thermal,related('atlas','銅の採掘と精製','Copper mining and refining'),notes('29-cu','Cu'),notes('13-al','Al'),app('tools','tools/electromagnetics',t('Tools · 電磁界','Tools · Electromagnetics'))],sources:iec+' · '+cu+' · '+al
+        [t('断面積は68%増えても、直径は30%増','68% more area takes 30% more diameter'),
+         t('長さ L、断面積 A の線の抵抗は R = ρL/A で決まる。Stamoulisらの表5から、抵抗率 ρ は銅に0.0168、アルミに0.0282 Ω·mm²/mを使った。図で「断面積」をそろえると、100 m、10 mm²のアルミ線は0.282 Ωになる。同じ電流を流したときの発熱量も、単位時間あたり約1.68倍だ。','For a conductor of length L and area A the resistance is R = ρL/A. Table 5 gives resistivities of 0.0168 and 0.0282 Ω·mm²/m for copper and aluminium respectively, after unit conversion. Match area at 10 mm² and the 100 m aluminium wire measures 0.282 Ω in the model. At a given current, Joule heating rises in proportion to resistance.'),
+         cu,
+         t('「直流抵抗」をそろえると、必要な面積の比は抵抗率の比と等しくなる。円の面積は直径の二乗に比例するため、直径の比はその平方根で約1.30。丸線の直径は3.57 mmから4.62 mmに増える。仮に通せる裸線の直径が4 mmまでなら、この置き換えはできない。','At equal resistance the ratio of areas is the ratio of resistivities. For a round wire the diameter scales with the square root of area, giving a factor of 1.30. The diameters are 3.57 and 4.62 mm. A hypothetical opening 4 mm across would admit the bare copper conductor but would rule out this aluminium replacement.'),
+         cu],
+        [t('質量と材料費の分岐点を求める','From weight savings to a break-even price'),
+         t('1 mm²の線を1 m切り出すと、体積はちょうど1 cm³になる。密度は銅が8.96、アルミが約2.70 g/cm³。アルミ線の断面積が約1.68倍になっても、質量比は1.68×2.70/8.96で約0.51にとどまる。線の長さを変えても、この比は変わらない。','A one-metre length of wire with an area of 1 mm² occupies exactly 1 cm³. Copper has a density of 8.96 g/cm³ and aluminium about 2.70 g/cm³. Multiply the area ratio of 1.68 by 2.70/8.96 to obtain a mass ratio near 0.51. Changing both lengths by the same factor cancels out of this ratio.'),
+         cu,
+         t('材料費を質量と単価の積とすれば、両者の価格が釣り合うアルミの単価は、銅の約1.98倍だ。これは市場価格の予測ではない。例えば同じ金属価格でも、端子の変更や接合工程の追加にいくら掛かるかによって、配線全体での節約額は変わる。','Metal cost is mass times price per kilogram. The two conductors would cost the same if aluminium sold for about 1.98 times the price of copper per kilogram. This is a break-even condition. For an installed cable, changing the terminals or adding a joining step changes the saving even at fixed metal prices.'),
+         cu+' · '+weld],
+        [t('電池の接合部では、どこで電圧を測ったか','Where were the voltage probes?'),
+         t('電池のタブと電流をまとめる板（バスバー）をつなぐ部分では、局所的な発熱も問題になる。Qiuらが整理したアルミと銅の超音波接合の例では、引張荷重を加えたまま200 Aを5分間流した。荷重0 Nと750 Nで、試験終了時の抵抗はそれぞれ約119 µΩと100 µΩだった。','At a battery tab welded to a busbar, heat can be concentrated in a short length. Qiu and colleagues describe an ultrasonic aluminium–copper joint tested under tension at 200 A for five minutes. Final resistances were about 119 µΩ at zero tensile load and 100 µΩ at 750 N.'),
+         weld,
+         t('発熱の電力 I²R に換算すると約4.76 Wと4.00 Wになる。電圧端子の間隔は20 mmで、その区間の母材の抵抗も含む。接合界面だけの寄与を見積もるには、同じ温度で測った母材の電圧降下を差し引き、端子の位置も記録したい。','Using I²R gives 4.76 and 4.00 W for the measured span. The voltage probes were 20 mm apart, so the result includes base metal on either side of the interface. Estimating the interface contribution would require recording probe positions and subtracting the base metal voltage drop at the same temperature.'),
+         weld]
+      ],see:[thermal,related('atlas','銅の採掘と精製','Copper mining and refining'),notes('29-cu','Cu'),notes('13-al','Al'),app('tools','tools/electromagnetics',t('Tools · 電磁界','Tools · Electromagnetics'))],sources:cu+' · '+weld
     },
     thermal:{
-      description:t('無酸素銅の熱伝導率に10 Kで約5.6倍の差がつく理由を、残留抵抗比から解説。NISTのデータに基づき4〜300 Kでアルミ合金やステンレス鋼と比較できます。','Why can two copper samples differ by a factor of 5.6 in thermal conductivity at 10 K? Explore NIST fits for copper, aluminium alloy and steel from 4 to 300 K.'),
-      question:t('室温で熱の伝わり方が似ている二つの銅を、10 Kまで冷やすとどうなるか。','Two copper samples have nearly identical thermal conductivities at room temperature. What happens at 10 K?'),
-      lead:t('2種類の無酸素銅の熱伝導率は、300 Kでは約392 W/(m·K)と約398 W/(m·K)。ところが10 Kでは約778 W/(m·K)と約4,320 W/(m·K)になり、約5.6倍の差がつく。米国国立標準技術研究所（NIST）の近似式で、残留抵抗比（RRR）が50と300の銅を比較した結果だ。','At 300 K, two samples of oxygen-free high-conductivity (OFHC) copper have thermal conductivities of about 392 and 398 W/(m·K). At 10 K the values diverge to about 778 and 4,320 W/(m·K), a factor of 5.6. The estimates use US National Institute of Standards and Technology (NIST) fits for residual resistivity ratios (RRR) of 50 and 300.'),
-      refs:ofhc,
-      figure:t('温度を変えて熱伝導率を比べる','Compare thermal conductivity across temperatures'),
-      guide:t('温度を動かして、銅の2本の曲線が最も離れる領域を探してみよう。横軸も縦軸も対数目盛りで、縦方向の間隔が同じなら熱伝導率の比も同じになる。','Move the temperature slider to find where the copper curves are furthest apart. Both axes are logarithmic. Equal vertical distances represent equal ratios of thermal conductivity.'),
-      caption:t('実測データの範囲が共通する4〜300 Kに限定し、NISTの係数から再計算した。原資料が示すデータに対する近似誤差は、銅のRRR 300が1%、RRR 50が2%、6061-T6が0.5%、304が2%。個別試料の測定不確かさとは区別する。','All four fits use the shared data range of 4–300 K. NIST reports fit errors relative to the source data of 1% and 2% for copper at RRR 300 and 50, respectively, 0.5% for 6061-T6 and 2% for 304. Those errors describe the fits and do not quantify measurement uncertainty for a given specimen.'),
-      credit:ofhc+' · '+alloy+' · '+steel,
+      description:t('残留抵抗比が50と100の銅、6061-T6アルミ合金、ステンレス鋼の熱伝導率を4〜300 Kで比較。室温から低温部へ伝わる熱量を温度積分で計算する。','Compare copper at two residual resistivity ratios, aluminium and stainless steel at 4–300 K. Integrate thermal conductivity to estimate heat flow into a cold stage.'),
+      question:t('10 Kで熱伝導率が2倍の銅を使うと、室温から流れ込む熱も2倍になるのか。','If one copper conducts twice as well at 10 K, does it carry twice as much heat from room temperature?'),
+      lead:t('10 Kでの銅の熱伝導率は、残留抵抗比が100なら約1,540 W/(m·K)、50なら約778 W/(m·K)だ。同じ形の棒の両端を300 Kと10 Kに保つと、棒を伝わる熱の比は約1.19に縮まる。冷凍機にかかる熱負荷を知るには、棒の途中の温度にも目を向ける必要がある。','At 10 K two grades of copper have thermal conductivities of about 1,540 and 778 W/(m·K). Yet identical rods made from them carry heat in a ratio of just 1.19 when their ends are held at 300 and 10 K. Estimating the load on the refrigerator requires looking at temperatures along the rod.'),
+      refs:fits,
+      figure:t('4〜300 Kの熱伝導率と侵入熱','Thermal conductivity and heat leak from 4 to 300 K'),
+      guide:t('低温端を10 Kに合わせ、銅の残留抵抗比（RRR）を切り替えよう。両対数グラフは各温度での熱伝導率、図に添えた侵入熱は高温端を300 Kに固定した計算値だ。','Set the cold end to 10 K and switch between copper grades. The log–log plot gives local conductivity. Heat leak is calculated with the warm end at 300 K.'),
+      caption:t('CryoHeatFlow 1.1.0が収録する既存のNIST近似式を共通範囲で評価した。2026年はソフトウェアの公開年。侵入熱は断面積1 mm²、長さ100 mmの一様な棒の定常伝導を仮定し、0.25 K刻みの台形則で求めた。','Existing NIST fits as distributed in CryoHeatFlow 1.1.0, released in 2026. Steady conduction along a uniform 1 mm² rod 100 mm long is integrated by trapezoids at 0.25 K intervals.'),
+      credit:fits,
       sections:[
-        [t('同じ銅で差が広がる理由','Why the copper curves separate'),
-         t('RRRは、室温付近と極低温での電気抵抗率の比だ。NBSの技術資料では273 Kの抵抗率を4 Kの値で割っている。金属を冷やすと、格子の熱振動による電子の散乱が弱まり、不純物や欠陥の影響が見えやすくなる。低温で残る抵抗率が小さいほど、RRRは大きくなる。','RRR compares electrical resistivity near room temperature with that at very low temperature. One NBS convention divides the value at 273 K by that at 4 K. As a metal cools, thermal vibrations scatter electrons less and the effects of defects and impurities become more apparent. Lower residual resistivity gives a higher RRR for the same room-temperature value.'),
-         rrr+' · '+scatter,
-         t('電子は熱も運ぶ。10 Kでは二つの銅の差が大きいが、300 Kでは計算値の差は約1.4%で、近似誤差と同程度だ。室温で測った熱伝導率だけから、どちらが低温で熱をよく運ぶか判定するのは難しい。','Electrons also carry heat. The copper curves are far apart at 10 K, yet their values at 300 K differ by only about 1.4%, comparable to the fit errors. A room-temperature measurement alone would be a poor guide to which specimen conducts heat better at low temperature.'),ofhc],
-        [t('77 Kで熱を逃がすか、遮るか','Conducting heat or limiting heat flow at 77 K'),
-         t('77 Kでの熱伝導率は、アルミニウム合金6061-T6が約83.5 W/(m·K)、ステンレス鋼304が約7.92 W/(m·K)。同じ長さと断面積の棒に、77 K付近で同じ小さな温度差を与えると、前者は後者の約10.5倍の熱を単位時間に通す計算になる。','At 77 K, the fit gives about 83.5 W/(m·K) for 6061-T6 aluminium alloy and 7.92 W/(m·K) for 304 stainless steel. For bars of equal length and area with the same small temperature difference near 77 K, the aluminium alloy would conduct about 10.5 times as much heat per second.'),
-         alloy+' · '+steel,
-         t('一方の端が77 K、もう一方が300 Kなら、棒の中で熱伝導率kが変わる。側面から熱が出入りしない一様な棒の定常熱流は、断面積をA、長さをLとして、温度に沿ってkを積分した値にA/Lを掛けて求める。端の温度での値を一つ選ぶだけでは、途中の変化を取り込めない。','A bar spanning 77 to 300 K has a different conductivity at each position. For steady, one-dimensional conduction through a uniform bar with insulated sides, integrate k over the temperature interval and multiply by the cross-section divided by length. Using the conductivity at just one end misses the variation along the bar.'),link('https://cds.cern.ch/record/2929323/files/document.pdf#page=8','CERN Yellow Reports · CERN-2024-003, §II.7, Table II.7.1')+' · '+link('https://faculty.sites.iastate.edu/canfield/files/inline-files/cryo_SLB_F18.pdf#page=13','Iowa State University · Cryogenics, slide 13')]
-      ],see:[wire,superconductivity,app('tools','tools/mean-free-path',t('Tools · 平均自由行程','Tools · Mean free path'))],sources:ofhc+' · '+alloy+' · '+steel+' · '+rrr
+        [t('銅の曲線を分ける残留抵抗比','What distinguishes the two copper curves?'),
+         t('残留抵抗比（RRR）は、室温の電気抵抗率を極低温で残る抵抗率で割った値だ。室温の抵抗率が同じなら、RRRが100の銅の残留抵抗率は、50の銅の半分になる。低温で電子がどれだけ散乱されやすいかを、電気抵抗の比から見ている。','The residual resistivity ratio (RRR) divides room-temperature electrical resistivity by its residual value near zero kelvin. For specimens with the same room-temperature resistivity, RRR 100 implies half the residual resistivity of RRR 50. The latter reflects how readily electrons scatter in the cold metal.'),
+         rrr,
+         t('銅では電子が熱も運ぶ。温度が下がると格子振動による散乱が弱まり、不純物や格子欠陥による散乱の差が効いてくる。図の銅の2曲線は300 Kでは約396と392 W/(m·K)でほぼ重なる。10 Kで大きく開き、さらに冷やすと、どちらの熱伝導率も下がる。','Electrons carry heat in copper. As scattering by lattice vibrations weakens on cooling, impurities and defects become more important. At 300 K the two curves nearly coincide at 396 and 392 W/(m·K). They diverge strongly near 10 K. Cooling further towards 4 K lowers the conductivity of both grades.'),
+         scattering+' · '+fits],
+        [t('熱伝導率を温度で積分する理由','Why integrate over temperature?'),
+         t('断面積 A、長さ L の棒を考える。途中に発熱も放熱もなければ、定常状態では棒のどの断面を通る熱も単位時間あたり同じだ。熱伝導率 k が小さい場所ほど、同じ熱を通すために急な温度勾配が必要になる。棒に沿った温度は一般には直線にならない。','Consider a rod of area A and length L with no heat generated inside it and none exchanged through its sides. In steady state the same power crosses every section. A region of low conductivity k needs a steeper gradient to carry that power. The temperature profile along the rod will generally be curved.'),
+         fits,
+         t('フーリエの法則を棒の両端まで積分すると、熱流量は (A/L)×∫ k(T) dT になる。積分区間は低温端から300 Kまでだ。断面積1 mm²、長さ100 mm、低温端10 Kでは、銅のRRRが100なら1.88 W、50なら1.58 W。ステンレス鋼のモデルでは約30 mWまで下がる。','Integrating Fourier’s law along the rod gives a heat current of (A/L) × ∫ k(T) dT. Integrate from the cold end to 300 K. For 1 mm² over 100 mm and a 10 K cold end, the result is 1.88 W for RRR 100 and 1.58 W for RRR 50. The stainless steel model gives about 30 mW for the same geometry.'),
+         fits],
+        [t('冷却板と支持棒では選び方が変わる','A cold plate and its supports'),
+         t('冷凍機と試料台の温度差を小さくしたいなら、低温で熱をよく通す銅が候補になる。反対に、室温の容器から試料台を支える棒なら、侵入熱を小さくしたい。後者では必要な荷重に耐える断面積に直してから、材料ごとに熱流量を比べることになる。','Copper can limit the temperature drop between a cold head and a sample stage. A support from the warm enclosure has a different job. It must carry the stage while limiting incoming heat. Size each candidate support for the required mechanical load before comparing the resulting heat currents.'),
+         fits+' · '+rrr,
+         t('近似式と実物の差を調べるには、棒に既知の熱を加え、間隔を測った2点の温度差を記録する。Monchauの2025年の試験報告では、冷凍機の温度制御の問題から50 K未満の初期測定を使用できなかった。今回の10 Kの計算値も、この試験で精度を確かめた値ではない。','To check the fit, supply known heater power and measure the temperature difference over a known distance. In a 2025 report Monchau excluded initial readings below 50 K because the cold head temperature was poorly regulated. Those tests cannot establish the accuracy of the model at 10 K.'),
+         cryo]
+      ],see:[wire,superconductivity,app('tools','tools/mean-free-path',t('Tools · 平均自由行程','Tools · Mean free path'))],sources:fits+' · '+rrr+' · '+scattering+' · '+cryo
     },
     superconductivity:{
-      description:t('約250 Kでの超伝導に必要だった圧力は？ 銅酸化物、MgB₂、H₃S、LaH₁₀の5報を比較し、臨界温度の読み方と常圧・高圧の違いを解説します。','Explore five reports of superconductivity in cuprates, MgB₂, H₃S and LaH₁₀. Compare transition criteria and the pressures behind the temperatures.'),
-      question:t('250 Kで超伝導になるという報告は、どのくらいの圧力で得られたのか。','What pressure did researchers need to observe superconductivity at 250 K?'),
-      lead:t('ランタン水素化物LaH₁₀で約250 K（約−23 ℃）の超伝導が報告されたとき、試料には約170 GPaの圧力がかかっていた。一方、1993年に銅酸化物で報告された約133 Kは、常圧での値だ。温度と圧力を一組にして、超伝導への転移を報告した5本の論文を読み比べる。','Lanthanum hydride (LaH₁₀) showed superconductivity at about 250 K (−23 °C) under about 170 GPa. A 1993 report on a copper oxide gave a lower temperature of about 133 K at ambient pressure. We pair temperature with pressure in five reports of superconducting transitions.'),
-      refs:papers('la','hgc')+' · '+link('https://www.nature.com/articles/nmat716','Nature Materials · New materials from high-pressure experiments, refs. 76–77')+' · '+scale,
-      figure:t('五つの報告を温度と圧力で読む','Five reported transitions and their pressures'),
-      guide:t('材料を選ぶと、論文が報告した臨界温度（T<sub>c</sub>）と測定時の圧力が分かる。常圧の3件は丸、高圧の2件はひし形で示す。','Select a material to see its reported critical temperature (T<sub>c</sub>) and measurement pressure. The symbols distinguish the three ambient-pressure results from the two high-pressure ones.'),
-      caption:t('横軸は論文の公表年。1987年は転移域80〜93 Kの上端、1993年は論文中の最高値。ほかは各論文の代表値。試料や転移の判定方法が異なるため、点を結んで記録の推移と解釈することはできない。摂氏温度はKの値から273.15を引いて丸めた。','The horizontal axis shows publication year. The 1987 point is the upper end of an 80–93 K transition and the 1993 point is the maximum reported in that paper. The others are representative reported values. Samples and criteria vary across studies. The points are selected examples rather than a record series. Temperatures in °C are rounded after subtracting 273.15.'),
-      credit:tcRefs+' · '+pressure+' · '+scale,
+      description:t('常圧のMgB₂、YBCO薄膜、加圧したニッケル酸化物とLa–Sc–Hを比較。転移開始とゼロ抵抗、冷却と昇温、試料に加えた圧力を区別して臨界温度を読む。','Compare MgB₂, YBCO, a nickelate film and La–Sc–H by pressure, transition onset, zero resistance and direction of a temperature sweep.'),
+      question:t('同じ薄膜、同じ5 GPaで47.1 Kと5.3 K。どちらが臨界温度なのか。','The same film at 5 GPa gives 47.1 K and 5.3 K. Which temperature marks the transition?'),
+      lead:t('ニッケル酸化物の薄膜を5 GPaに加圧して冷やすと、約47.1 Kで抵抗率が下がり始めた。ところが、抵抗がゼロになったのは約5.3 Kだった。差は41.8 K。Liらの同じ試料で得られた二つの値から、超伝導の臨界温度を比較するときに、圧力とともに何を記録すべきかを考えよう。','A nickelate film cooled at 5 GPa showed a transition onset near 47.1 K. Its resistance reached zero only at about 5.3 K. A gap of 41.8 K on a single specimen in the study by Li and colleagues shows why a pressure and a temperature alone do not specify the result.'),
+      refs:papers('s3'),
+      figure:t('常圧から高圧まで、四つの材料系を比べる','Four material systems at ambient and high pressures'),
+      guide:t('LSP327の試料S3を常圧、5 GPa、7 GPaの順に選ぼう。棒は各行の判定基準による温度を示す。5 GPaの棒の中の縦線はゼロ抵抗の温度だ。','Compare sample S3 at ambient pressure, 5 GPa and 7 GPa. Bar lengths follow the stated criterion. The marker at 5 GPa shows the temperature of zero resistance.'),
+      caption:t('2024〜2026年の4報から6条件を抜粋。常圧は外部から加圧していない条件。La–Sc–Hの圧力は論文が示す実験範囲で、262 Kを得た一点の圧力ではない。判定基準の異なる値を含む。','Six entries from four studies (2024–2026). Ambient means no applied pressure. The La–Sc–H pressure range describes the study, not a pressure assigned to the 262 K point. Criteria vary by row.'),
+      credit:tcRefs,
       sections:[
-        [t('「93 K」が表すのは転移のどこか','What did 93 K describe?'),
-         t('1987年、Wuらは複数の相を含むY–Ba–Cu–O系の試料を常圧で測り、電気抵抗と磁気測定の両方で80〜93 Kの転移を報告した。表題の93 Kだけを読んでも、何Kで抵抗が測定限界を下回ったのかは決められない。','In 1987 Wu and colleagues measured a multiphase Y–Ba–Cu–O sample at ambient pressure. Both electrical and magnetic measurements indicated a transition between 80 and 93 K. The 93 K in the title alone does not tell us when resistance fell below the measurement limit.'),
-         papers('ybc'),
-         t('冷却時に抵抗が下がり始める温度、下がり幅の中点、抵抗をゼロと判定する温度は、転移に幅があれば異なる。1993年のHg–Ba–Ca–Cu–O系の論文も複数の相を含む試料で、抵抗と磁気測定から約133 Kという最高値を報告した。比較には、何を測り、どの点を読んだかが欠かせない。','When a transition has finite width, the onset, midpoint and zero-resistance temperatures differ. The 1993 Hg–Ba–Ca–Cu–O study also examined a multiphase material and reported a maximum near 133 K from magnetic and resistivity measurements. A comparison needs both the observable and the criterion used to read it.'),papers('hgc')],
-        [t('203 Kから250 Kへの差をどう読むか','How should we interpret the gap between 203 and 250 K?'),
-         t('2015年の硫黄水素化物系で報告された203 Kは約155 GPaで得られ、後の研究ではH₃S相の超伝導とされた。2019年のLaH₁₀では約170 GPaで約250 K。2019年の論文では抵抗がゼロになったことに加え、磁場をかけると転移温度が下がることや、同位体による違いも報告している。','The 203 K transition reported in sulfur hydride in 2015 occurred near 155 GPa and was assigned to H₃S in subsequent work. In 2019, LaH₁₀ reached about 250 K near 170 GPa. The team reported zero resistance, a decrease in transition temperature under a magnetic field and an isotope effect.'),
-         papers('sh')+' · '+pressure+' · '+papers('la'),
-         t('二つの報告では圧力と化合物の両方が変わった。47 Kの差を15 GPaで割っても、一つの物質の圧力係数にはならない。圧力の効果を調べるなら、同じ組成と結晶相を保てる範囲で圧力を変え、転移温度を同じ基準で読み取る必要がある。','Both the compound and the pressure changed between reports. Dividing 47 K by 15 GPa cannot give a material’s pressure coefficient. To measure that coefficient, vary pressure while holding composition and crystal phase fixed, and use the same transition criterion throughout.')]
-      ],see:[thermal,nobel,link('https://review.bussei.jp/topic/2603/2026-03_superconducting-diode-effect','Review · '+t('超伝導ダイオード効果','Superconducting diode effect (in Japanese)'))],sources:tcRefs+' · '+pressure
+        [t('常圧でも、転移の始まりをどう決めるか','Defining onset at ambient pressure'),
+         t('Qiらの二ホウ化マグネシウム（MgB₂）では、添加物を含まない試料S5の臨界温度が38.0 K、転移幅が0.8 Kと記載されている。表ではこの臨界温度を論文の報告値として扱った。転移幅を機械的に差し引いても、ゼロ抵抗を観測した温度は求められない。','Qi and colleagues give 38.0 K and a transition width of 0.8 K for undoped MgB₂ sample S5. The chart retains the authors’ reported temperature. Subtracting the width does not establish where the resistance became indistinguishable from zero.'),
+         papers('mg'),
+         t('銅酸化物YBCOの成膜後、加工前の試料では、Juknaが転移開始を91.4 K、幅を約0.4 Kと報告した。四端子法で10 µAを流し、抵抗低下の10%と90%の点を結ぶ直線を引く。これと常伝導状態の直線を延長したものとの交点が、この実験での開始温度だ。','For an as-grown YBCO film, Jukna reports an onset of 91.4 K and a width near 0.4 K. The four-probe measurement used 10 µA. A line through 10% and 90% of the resistive drop intersects the extrapolated normal-state line at the onset. Using the first visible bend instead could give a different onset even for the same trace.'),
+         papers('ybc')],
+        [t('薄膜のひずみと外から加える圧力','Substrate strain and applied pressure'),
+         t('Liらが調べたのは、Prを含む層とSrを含む層を組み合わせたニッケル酸化物の積層薄膜（LSP327）だ。基板に合わせて成長した膜には、面内に約2%の圧縮ひずみがある。この薄膜の「常圧」は、結晶格子が自由に緩和した状態を意味しない。','The LSP327 film studied by Li combines Pr-bearing and Sr-bearing nickelate layers. Growth on a substrate imposes about 2% in-plane compression. Ambient pressure therefore still leaves a strained lattice in this film. The heterostructure pairs (La,Pr)₃Ni₂O₇ with (La,Sr)₃Ni₂O₇. The chart follows sample S3 throughout the pressure series.'),
+         papers('s3'),
+         t('試料S3では常圧での転移開始は約32.4 Kで、1.5 Kでも抵抗率が残った。圧力を5 GPaにすると開始は約47.1 K、7 GPaで約48.5 Kに達した。5 GPaでのゼロ抵抗が約5.3 Kという結果と合わせると、開始温度の上昇だけから、電極間で抵抗が消える温度は推定できない。','S3 showed onset near 32.4 K at ambient pressure, with finite resistivity at 1.5 K. Onset rose to 47.1 K at 5 GPa and 48.5 K at 7 GPa. The 5.3 K zero at 5 GPa shows why onset alone cannot predict lossless transport between contacts.'),
+         papers('s3')],
+        [t('水素化物では冷却か昇温かも確認する','Cooling versus warming in a hydride'),
+         t('2026年のLa–Sc–Hの報告では、195〜268 GPaの圧力下で転移開始が270 Kを超えた。ゼロ抵抗を記録した最高温度は冷却時262 K、昇温時287 Kだ。この二つは測定方向ごとの最高値で、差の25 Kをそのまま一つの測定サイクルの履歴幅とはみなせない。','For La–Sc–H at 195–268 GPa, a 2026 report gives onsets above 270 K. The highest zero-resistance temperatures were 262 K on cooling and 287 K on warming. These maxima need not belong to one cycle, so their difference cannot establish a hysteresis width.'),
+         papers('la'),
+         t('同報告では磁場を加えると転移温度が下がることも確認している。次に抵抗曲線を比べるときは、試料、圧力、磁場、測定電流、温度を変えた方向をそろえ、転移開始とゼロ抵抗を別々に読もう。どの条件が結果を変えたのかが見えやすくなる。','The study also found suppression of the transition in a magnetic field. Compare traces at matched pressure, field, current and sweep direction on an identified specimen. Read onset and zero separately to isolate the effect of each variable.'),
+         papers('la','s3')]
+      ],see:[thermal,nobel,link('https://review.bussei.jp/topic/2603/2026-03_superconducting-diode-effect','Review · '+t('超伝導ダイオード効果','Superconducting diode effect (in Japanese)'))],sources:tcRefs
     },
     nobel:{
       description:t('1973年と2025年のノーベル物理学賞をつなぐジョセフソン接合。電子と回路のトンネル効果の違いを、7回の受賞と原著論文から読み解きます。','The Josephson junction links the 1973 and 2025 physics prizes. Follow seven Nobel Prizes to explore tunnelling, electronic devices and resistance.'),

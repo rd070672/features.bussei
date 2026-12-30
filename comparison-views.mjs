@@ -1,8 +1,8 @@
-import {metalRates,goal,metalSummary,carbides,interval,carInputs,vehicleTotals,rack,magnetHistory,operatingPoint} from './comparisons.mjs'
+import {metalRates,goal,metalSummary,carbides,meltingPoint,ablation,carInputs,vehicleTotals,rack,magnetHistory,operatingPoint} from './comparisons.mjs'
 import {read,note,plot,table,row} from './evidence-views.mjs'
 
 export const comparisonDefaults={
-  'self-sufficiency':{key:'fy2026'},melting:{key:'Ta80',celsius:0},
+  'self-sufficiency':{key:'fy2026'},melting:{key:'Hf',celsius:1},
   'ev-minerals':{key:'all'},'rack-power':{key:'bus',kw:1000,resistance:10},
   'energy-product':{key:'1984',level:50}
 }
@@ -48,26 +48,22 @@ function supply({key},t){
       `Plot · ${editions(t)[key]}. The last value is <b>${gap.toFixed(1)} percentage points</b> below the 80% threshold. A dash marks a year outside that table.`))
 }
 function melting({key,celsius},t){
-  const unit=celsius?'°C':'K',offset=celsius?273.15:0
-  const x=v=>111+(v+offset-3900)*0.51
-  const ticks=celsius?[3700,3800,3900,4000]:[3900,4000,4100,4200,4300]
-  const lines=ticks.map(v=>`<path d="M${x(v)} 20V215" stroke="var(--edge)"/>${xy(x(v),236,v,'middle',12)}`).join('')
+  const unit=celsius?'°C':'K',offset=celsius?0:273.15
+  const x=v=>64+(v-offset-2800)*.21
+  const ticks=celsius?[3000,3300,3600,3900]:[3100,3400,3700,4000,4300]
+  const lines=ticks.map(v=>`<path d="M${x(v)} 15V165" stroke="var(--edge)"/>${xy(x(v),184,v,'middle',12)}`).join('')
   const marks=Object.entries(carbides).map(([k,[name]],i)=>{
-    const {center,u,lo,hi}=interval(k,celsius),y=40+i*39
-    return `<g data-choose="${k}">${xy(100,y+4,name,'end',14)}
-      <path d="M${x(lo)} ${y}H${x(hi)}M${x(lo)} ${y-6}v12M${x(hi)} ${y-6}v12" stroke="var(--${k===key?'pulse':'paint'})" stroke-width="2.5"/>
-      <circle cx="${x(center)}" cy="${y}" r="${k===key?6:4.5}" fill="var(--${k===key?'pulse':'paint'})"><title>${Math.round(center)} ± ${u} ${unit}</title></circle></g>`
+    const v=meltingPoint(k,celsius),y=30+i*38
+    return `<g data-choose="${k}">${xy(53,y+4,name,'end',14)}
+      <circle cx="${x(v)}" cy="${y}" r="${key===k?7:5}" fill="var(--${key===k?'pulse':'paint'})"/>
+      ${xy(x(v)+11,y+4,Math.round(v),'start',13)}</g>`
   }).join('')
-  const {center,u,lo,hi}=interval(key,celsius)
-  const delta=carbides.Hf[1]-carbides[key][1]
-  return read(carbides[key][0]+' · '+Math.round(center)+' ± '+u+' '+unit,t('不確かさの範囲','Uncertainty range')+' '+Math.round(lo)+'–'+Math.round(hi)+' '+unit)+
-    `<div class="two lab-pair">${plot(t('融点と不確かさ','Melting points and uncertainty'),lines+marks+xy(222,258,t('融点','Melting point')+' ('+unit+')'),265)}
-    <div>${table([t('組成','Carbide'),unit,'± ('+unit+')'],Object.entries(carbides).map(([k,[name,,u]])=>row([name,Math.round(interval(k,celsius).center),u],k,key)))}
-    ${note(key==='Hf'?t('この実験で中心値が最も高い試料です。','This sample has the highest central value in the study.'):
-      t(`HfC₀.₉₈ との中心値の差は <b>${delta} K</b>。横線は${hi>=interval('Hf',celsius).lo?'重なります':'重なりません'}。`,
-      `Difference from HfC₀.₉₈ · <b>${delta} K</b>. The bars ${hi>=interval('Hf',celsius).lo?'overlap':'do not overlap'}.`))}</div></div>`
+  return read(carbides[key][0]+' · ≈ '+Math.round(meltingPoint(key,celsius))+' '+unit,t('総説の代表値','Survey value'))+
+    plot(t('炭化物の融点','Carbide melting points'),lines+marks+xy(192,209,t('融点','Melting point')+' ('+unit+')','middle',13),218)+
+    `<h3>W–HfC · ${t('2,800℃の損耗試験','Ablation test at 2,800 °C')}</h3>`+
+    table(['HfC<br>wt%',t('厚さ','Thickness')+'<br>mm',t('貫通','Time')+'<br>s',t('報告値','Reported')+'<br>mm/s',t('再計算','Calculated')+'<br>mm/s'],
+      ablation.map(([f,,d,s,v])=>row([f,d.toFixed(1),s,v.toFixed(4),(d/s).toFixed(4)])))
 }
-
 function ev({key},t){
   const {keys,ev,ice,ratio}=vehicleTotals(key)
   const car=`<g stroke-linejoin="round">

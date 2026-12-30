@@ -17,13 +17,12 @@ export const quotes={
 }
 export const perGram=price=>price*32150.7/1000000
 export const priceNames={Pd:['パラジウム','Palladium'],Pt:['白金','Platinum'],Ir:['イリジウム','Iridium'],Rh:['ロジウム','Rhodium'],Ru:['ルテニウム','Ruthenium']}
-// Lu et al. 2019 Table 1 and section 3. No interpolation of unreported slices.
+// Zhang et al. (2026), Table 1. Original, GBDP, GBDPA, reported ± in each column.
 export const properties={
-  hc:['固有保磁力','Intrinsic coercivity','H<sub>cJ</sub>','kA/m',1180,1685,0],
-  br:['残留磁束密度','Remanence','B<sub>r</sub>','T',1.407,1.395,3],
-  bh:['最大エネルギー積','Maximum energy product','(BH)<sub>max</sub>','kJ/m³',351.48,347.98,2]
+  hc:['固有保磁力','Intrinsic coercivity','H<sub>cJ</sub>','kOe',8.95,23.20,24.24,.03],
+  br:['残留磁束密度','Remanence','B<sub>r</sub>','kGs',14.51,14.29,14.21,.01],
+  bh:['最大エネルギー積','Maximum energy product','(BH)<sub>max</sub>','MGOe',49.58,49.94,49.25,.16]
 }
-export const slices={A:1816,D:1509,G:1804}
 export const change=(a,b)=>100*(b-a)/a
 // USGS GIP 167, p.1. Examples, not a bill of materials.
 export const parts={

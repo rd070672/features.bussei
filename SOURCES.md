@@ -66,56 +66,62 @@ Node.js 24 で `node build.mjs`、`node --test tests/*.test.mjs` を実行する
 
 ## 材料の性能と限界
 
+2026年12月30日確認。以下の論文と資料の数値をもとに独自の説明、計算と図解を作成。MDPI各論文は[CC BY](https://creativecommons.org/licenses/by/4.0/)、Tu、Li各論文は[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)。CryoHeatFlowの配布物はGPLv3。原著の図版やコードの転載はせず、公開された物性値・係数と測定条件を参照した。メーカー資料、技術報告書、論文、配布データは各リンク先の利用条件に従う。
+
 <a name="source-carbon-fiber"></a>
 
 ### 08　[炭素繊維の強度と弾性率はどう違う？](https://features.bussei.jp/carbon-fiber/)
 
-- [Torayca Technical Manual (2020) p. 5](https://www.toraycma.com/wp-content/uploads/Torayca-Technical-Manual_4-28-2020.pdf#page=8) の標準、中、高弾性率から各2品種を抽出。T300、T700S、T800S、T1100G、M40J、M60J。引張特性は樹脂含浸ストランドの公称値。[T1100G](https://www.toraycma.com/wp-content/uploads/T1100G-Data-Sheet.pdf#page=1) と [M60J](https://www.toraycma.com/wp-content/uploads/M60J-Data-Sheet.pdf#page=1) の Fiber Properties の強度・弾性率・密度を別途照合。各資料の表や写真は転載せず、比較に必要な数値を用いて独自に作図。設計許容値を与える資料として用いない。
-- 1 MPa / (1 g/cm³) = 1 kN·m/kg、1 GPa / (1 g/cm³) = 1 MN·m/kg。一定の質量 m と長さ L で断面積 S = m/(ρL)、最大荷重のモデルは強度 × S、軸方向ばね定数は ES/L。線形弾性のひずみは応力 / E。配向と欠陥の背景は [Johnson (1987)](https://doi.org/10.1088/0022-3727/20/3/007) の抄録と [Zhou ほか (2014)](https://doi.org/10.1016/j.carbon.2014.04.073) の抄録・実験節を参照。メーカーの6品種間の差の原因を断定しない。
+- [Toray Carbon Fibers Europe, Typical Fiber Properties, AQ. 863, 2024年7月、p. 1](https://toray-cfe.com/wp-content/uploads/2025/02/Torayca-Typical-Fibers-Properties.pdf#page=1)。URLの年と資料の発行年は異なる。T300、T700SC、T800H、T1000G、M40J、M60Jの引張強度（MPa）、引張弾性率（GPa）、密度（g/cm³）を抽出。樹脂含浸ストランドの代表値。強度、弾性率をそれぞれ密度で割ると、数値の単位は kN·m/kg、MN·m/kg。100 MPaでの弾性ひずみ（%）は 10/E（EはGPa単位）。
+- 長さ L、質量 m、密度 ρ の一様な束で F = (σ/ρ)m/L、ばね定数 k = (E/ρ)m/L²。荷重の均等分担を仮定。1 m、1 gでのT1000GとM60Jの破断荷重比は1.79、逆順の剛性比は1.87。樹脂や織り方を含む積層板の値には外挿しない。
+- [Yuほか、Nanomaterials 15 (2025) 1335](https://doi.org/10.3390/nano15171335)、§§2–3、表1と図4–5。0GF、10GF、15GFの面内結晶子サイズと10GFの単繊維引張試験。実験の延伸率を市販品の製法には対応付けない。
 
 <a name="source-hardness"></a>
 
 ### 09　[ダイヤモンドの硬さはどう測る？](https://features.bussei.jp/hardness/)
 
-- Dub ほか [Crystals 7, 369 (2017)](https://www.mdpi.com/2073-4352/7/12/369) の §3.1–3.3、図2、表1–2、式(2)・(4)。著者らによる [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) の値を抜粋し、単位を換算、対角線を変えた感度計算を追加。理想圧子の係数は Westbrook [NBS SP 702 (1985) p. 17](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication702.pdf#page=27) と照合した。NBSのkgf・mmによる硬さ数値とは単位が異なる。
-- 投影面積の原表単位 10⁶ nm² は 1 µm²。d = √(2A)。計算は表の換算対角線を起点とし、H [GPa] = 1000 C F [N] / d [µm]²。1 N/µm² = 1000 GPa。C は表1の補正係数。表示値を再び計算に使わず最後に丸めた。ダイヤモンドでは画像上の13.06と換算値10.96を同じ係数で比較。cBN (111) B では表示桁を使うと報告値と0.1 GPa違うため、両方を明記。
-- ナノ多結晶cBNは表2の81.40 µm²から12.76 µmを得るが、同表の12.51 µmを再現できない。原因を推測せず計算対象から除外した。方位と荷重の異なる試料の順位を推定しない。
+- [Tuほか、Nature Communications 16 (2025) 11303](https://doi.org/10.1038/s41467-025-66456-7) の [Source Data（XLSX）](https://pmc-oa-opendata.s3.amazonaws.com/PMC12722708.1/41467_2025_66456_MOESM5_ESM.xlsx)。Fig.2aはHSD-1の5荷重、Fig.2bは9.8 Nでの6試料。各行は試験力または試料名、硬さの平均、標準偏差。図2の注記では各7回。9.8 NにおけるHSD-1の標準偏差は表示桁の短いFig.2bを使用。表中のGPaは小数第1位に丸めた。
+- Methodsの式(1)を用い、2方向の平均対角線 d（µm）を √(1854.4 F/H) で逆算。FはN、HはGPa。HSD-1で9.34 µm。平均硬さの逆算値は生の圧痕寸法とは区別。仮定した読みの変化率 δ に対する硬さの変化率は (1+δ)⁻²−1。図はこの関係を描いた独自の模式図。
+- [Jaworska、Materials 18 (2025) 634](https://doi.org/10.3390/ma18030634) 表3のTiC結合相を用いたダイヤモンド複合材料。焼結体の試験値は上の荷重別系列に加えていない。
 
 <a name="source-wire"></a>
 
 ### 10　[銅線とアルミ線、同じ抵抗ならどちらが軽い？](https://features.bussei.jp/wire/)
 
-- [IEC 60028:1925 の公開概要](https://webstore.iec.ch/en/publication/98)で標準軟銅に対する導電率の表示方法を確認した。規格本文は転載していない。数値の出所は以下の公開資料である。
-- 米国標準局 [Handbook 100 (1966), pp. 10–11](https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf#page=16) の20 ℃の標準軟銅は抵抗率 1/58 Ω·mm²/m、密度8.89 g/cm³。[Handbook 109 (1972), p. 5, Table 1](https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook109.pdf#page=13) のEC-H19は20 ℃で0.028264 Ω·mm²/m、2.703 g/cm³。表の61% IACSから逆算せず、抵抗率の欄を使用した。
-- 長さ L (m)、断面積 A (mm²)、抵抗率 ρ、密度 D とすると R = ρL/A (Ω)、質量 m = DAL/1000 (kg)、直径 d = 2√(A/π) (mm)。同じ長さで抵抗を合わせると断面積比は抵抗率比、質量を合わせると断面積比は密度比の逆数。材料費を等しくする単価の比は質量比の逆数。金属単価の実績値や電力設備の安全設計値は扱っていない。
+- [Stamoulisほか、Energies 19 (2026) 6019](https://doi.org/10.3390/en19246019) 表5。20℃における銅、アルミの代表抵抗率 1.68×10⁻⁸、約2.82×10⁻⁸ Ω·m を10⁶倍して Ω·mm²/m に、密度 8,960、約2,700 kg/m³ を1,000で割り g/cm³ に換算した。特定の電線規格の保証値ではない。
+- 断面積 A（mm²）、長さ L（m）で抵抗 ρL/A（Ω）、質量 DAL/1000（kg）、直径 2√(A/π)（mm）。アルミの断面積は、同一抵抗なら銅の断面積に抵抗率比 Al/Cu、同一質量なら密度比 Cu/Al を掛ける。等金属費での単価比は質量比の逆数。100 m・銅10 mm²・等抵抗でアルミは16.79 mm²、4.532 kg。
+- [Qiuほか、Materials 19 (2026) 5465](https://doi.org/10.3390/ma19245465) のAl/Cu超音波接合に関する整理（文献152の箇所）。25℃から200 Aで5分。荷重0、750 Nに対する終点での20 mm区間の概算抵抗に電流の二乗を掛けた。平均電力や接触抵抗単体と混同しない。
 
 <a name="source-thermal"></a>
 
 ### 11　[銅の熱伝導率は低温でどう変わる？](https://features.bussei.jp/thermal/)
 
-- [6061-T6](https://trc.nist.gov/cryogenics/materials/6061%20Aluminum/6061_T6Aluminum_rev.htm)、[304](https://trc.nist.gov/cryogenics/materials/304Stainless/304Stainless_rev.htm)、[無酸素銅](https://trc.nist.gov/cryogenics/materials/OFHC%20Copper/OFHC_Copper_rev1.htm) の NIST Cryogenic Material Properties の Thermal Conductivity 欄。銅はRRR 50、300の列。全系列のデータ範囲が重なる4〜300 Kを使用し、表の近似誤差を図注に併記した。
-- T をK、k をW/(m·K)の数値とする。合金と鋼は x = log₁₀ T として log₁₀ k = a + bx + … + ix⁸。銅は x = √T として log₁₀ k = (a + cx + ex² + gx³ + ix⁴)/(1 + bx + dx² + fx³ + hx⁴)。対数目盛の描画点は等比間隔とし、数値表示は選択した温度で式を再評価した。
-- RRRの例は [NBS Technical Note 1053](https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1053.pdf#page=10) を参照。NISTの銅の各系列には原表が表示したRRRを使い、同一の測定プロトコルで独自に求め直した値とは扱っていない。低温の試料依存性は [NBS Monograph 131](https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph131.pdf#page=20)、定常伝熱は [CERN-2024-003, II.7](https://cds.cern.ch/record/2929323/files/document.pdf#page=8) と照合した。
+- [CryoHeatFlow 1.1.0、2026年5月1日](https://pypi.org/project/cryoheatflow/1.1.0/) のソース配布版、cryoheatflow/conductivity.py 内の k_cu_rrr50、k_cu_rrr100、k_al6061、k_ss の係数と関数形。既存のNIST近似式を収録した版であり、2026年の新規実測値ではない。共通の4〜300 Kに限定し、鋼種間の差を推定しない。アルミと鋼はlog₁₀(T)の多項式、銅は√Tの有理式からlog₁₀(k)を求める。
+- 断面積10⁻⁶ m²、長さ0.1 m。側面での熱交換・内部発熱・接触熱抵抗を省き、低温端から300 Kまで k(T) を0.25 K間隔の台形則で積分して10⁻⁵ mを掛けた。低温端10 Kのとき、RRR 100、50、6061-T6、鋼の順に1.8781、1.5795、0.3227、0.0303 W。300 Kのとき全て0 W。
+- [Neumann・Brchnelova、Aerospace 11 (2024) 177](https://doi.org/10.3390/aerospace11030177) の冷却板とRRR、[Zhuほか、cMat、2026年12月5日オンライン公開](https://doi.org/10.1002/cmt2.70061) の銅の熱輸送・散乱の解説。[Monchau、THEMACS、2025年5月、pp. 1–3](https://themacs-engineering.com/wp-content/uploads/2025/05/Mesure-de-la-conductivite-thermique-du-cuivre-en-condition-cryogeniques-en-GB.pdf) の測定系と50 K未満の制限。近似式の校正には用いていない。
 
 <a name="source-magnets"></a>
 
 ### 12　[ネオジム磁石の「強さ」とは？](https://features.bussei.jp/magnets/)
 
-- [Lu et al. (2019)](https://doi.org/10.3390/ma12233881)（CC BY 4.0）の実験条件、表1・図1–2、6–7と本文中の数値をもとに再計算・再作図。磁石全体の測定値と切片の測定値を区別した。A・D・G以外の値は図から読み取らず、補間もしない。[日本磁気学会「永久磁石と応用」第1回「磁石の種類とその評価」](https://www.magnetics.jp/wp-content/uploads/PermanentMagnets_1.pdf#page=8) §3.3 で指標の定義を照合。測定条件の異なる別の磁石へ変化率を適用しない。
+- [Zhangほか、Metals 16 (2026) 1119](https://doi.org/10.3390/met16101119) §2、表1、図1、微細組織の観察と考察。室温、最大印加磁場7 T、配向と平行。3試料ずつ、各試料で3測定の中央値を採用。元の磁石、900℃・10時間の拡散後、さらに500℃・2時間の焼鈍後の順。原表の kOe、kGs、MGOe と±表記を使用し、誤差の定義は推定しない。
+- 変化率は 100×(新しい値−基準値)/基準値。固有保磁力は初期値8.95 kOeを基準に+170.84%、拡散後23.20 kOeを基準に+4.48%。いずれも終点は24.24 kOe。[Wangほか、Materials 18 (2025) 736](https://doi.org/10.3390/ma18040736) の温度別試験は別の拡散源を用いた例。温度特性の代入には使わない。
 
 <a name="source-melting"></a>
 
 ### 13　[融点が約4,000℃なら何度まで使える？](https://features.bussei.jp/melting/)
 
-- Cedillos-Barraza ほか [Scientific Reports 6, 37962 (2016)](https://doi.org/10.1038/srep37962) の表1「This work」の5組成、図3・4a、[実験法](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131352/)。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) の公開論文から実験値を抽出、換算・再作図。表中の他の実験や計算は混ぜない。0.3 MPaのアルゴン中。中心値 T と不確かさ u に対し横線の端点は T ± u。放射率・データの分散・校正の寄与を含む。著者の表示をそのまま用い、特定の信頼水準を追加で仮定していない。
-- [NISTの単位解説](https://www.nist.gov/pml/owm/si-units-temperature) に従い中心値から273.15を引く。温度差と不確かさの数値は不変。酸化は [Scott ほか、J. Am. Ceram. Soc. 106 (2023) 3116–3126](https://doi.org/10.1111/jace.18941) の抄録で確認。酸素圧0.8 mbar、1300 ℃、HfC の C/Hf は0.65、0.81、0.94。別試料の酸化実験から融点、寿命、許容温度を推定しない。
+- [Quほか、Nanomaterials 16 (2026) 693](https://doi.org/10.3390/nano16110693) 表1、Carbidesの融点（℃）4件。ケルビンへの換算は273.15を加算し、整数に丸めた。個々の融点の誤差範囲は補わない。
+- [Zhengほか、Metals 15 (2025) 925](https://doi.org/10.3390/met15080925) §2、表1、§§3–4。HfCの割合は質量%。線損耗速度を厚さ（mm）/貫通時間（s）で再計算。15%材は5.1/241 ≈ 0.02116 mm/sで、報告値0.0211と公表桁からの再計算値0.0212を併記した。10%材と20%材の比には丸める前の商を用いた。
+- 同じ論文の抄録は酸素・アセチレン炎、方法欄はArとH₂の直流プラズマ。どちらかを確定したとせず、組成・相対密度が異なる4試料の比較に限定。使用上限温度、長時間の耐久性や試験雰囲気に外挿しない。
 
 <a name="source-superconductivity"></a>
 
 ### 14　[超伝導の臨界温度、常圧と高圧で何が違う？](https://features.bussei.jp/superconductivity/)
 
-- [Wu ほか (1987)](https://doi.org/10.1103/PhysRevLett.58.908)、[Schilling ほか (1993)](https://doi.org/10.1038/363056a0)、[Nagamatsu ほか (2001)](https://doi.org/10.1038/35065039)、[Drozdov ほか (2015)](https://doi.org/10.1038/nature14964)、[同 (2019)](https://doi.org/10.1038/s41586-019-1201-8) の公表年と各論文の表題・抄録の転移温度。1987年は80〜93 Kの上端を点にし、幅を縦線で示す。1993年は最高値。複数相を含む試料を一つの化学式に帰属させない。
-- 1993年の常圧は [Nature Materials, refs. 76–77](https://www.nature.com/articles/nmat716)、MgB₂の常圧は [Nature Communications (2022)](https://www.nature.com/articles/s41467-022-35191-8)、H₃Sの155 GPaは [Errea ほか (2016)](https://www.nature.com/articles/nature17175) と照合。常圧の内部値nullは0 GPaや欠測を表さない。すべての超伝導体の最高値を網羅したものではない。
+- [Qiほか、Materials 17 (2024) 1903](https://doi.org/10.3390/ma17081903) 表2、無添加MgB₂（S5）の報告値38.0 Kと幅0.8 K。[Jukna、Materials 18 (2025) 3890](https://doi.org/10.3390/ma18163890) の四端子測定法と加工前のYBCO薄膜。10 µAで抵抗低下の10〜90%を結ぶ直線と常伝導部分の外挿線の交点。
+- [Liほか、Nature Communications 17 (2026) 3276](https://doi.org/10.1038/s41467-026-69660-1) 図1〜3。LSP327は (La,Pr)₃Ni₂O₇/(La,Sr)₃Ni₂O₇ 積層膜。S3の常圧、5、7 GPaについて著者の定義に従った開始温度を採用。5 GPaで開始47.1 Kとゼロ5.3 Kの差は41.8 K。常圧では1.5 Kにも残留抵抗率あり。ゼロ抵抗の未観測を0 Kとして扱わない。
+- [Songほか、Nature、2026年12月16日オンライン公開](https://doi.org/10.1038/s41586-026-11438-y) の[公開抄録](https://pubmed.ncbi.nlm.nih.gov/43199571/)。La–Sc–Hの圧力範囲195〜268 GPa、開始270 K超、ゼロ抵抗の最高温度は冷却262 K、昇温287 K。グラフは冷却側を使用。圧力範囲の端を当該測定点とみなさず、単一試料の履歴とも解釈しない。
 
 ## 製品から読み解く材料科学
 
@@ -337,7 +343,7 @@ node --input-type=module -e "import * as x from './materials.mjs'; console.log(J
 
 2026-12-30 確認。数値と計算は physics.mjs、図表は study-plots.mjs、日英の本文と参照先は studies.mjs に収録した。数値は比較のための丸め値で、最後の桁まで測定できたことを意味しない。比較用の図案と図表は独自に作成した。
 
-第11回に示した順で3つのHTMLを .cache/thermal0.html、.cache/thermal1.html、.cache/thermal2.html に、第26回のAPI応答を .cache/awards.json に保存する。リポジトリ直下で `node scripts/verify_studies.mjs` を実行すると原表との照合と、4〜300 Kの全整数温度での式の再計算ができる。一般公開のビルドにはこれらの取得物を含めない。
+第11回で参照した [CryoHeatFlow 1.1.0のソース配布版](https://files.pythonhosted.org/packages/f7/c7/73049181cb18659d26a11d9831f6e7e7cd60c4b23638bfa94255fbad4100/cryoheatflow-1.1.0.tar.gz) から cryoheatflow-1.1.0/cryoheatflow/conductivity.py を `.cache/conductivity.py` に、第26回のAPI応答を `.cache/awards.json` に保存する。`node scripts/verify_studies.mjs` はソースを実行せずに係数36個を読み取り、独立な式と比較して4〜300 Kの全整数温度で1,188点を照合する。一般公開のビルドに取得物は含めない。
 
 米国政府の刊行物については掲載元・版・欄を明記し、数値と式から独自に再計算した。第三者に権利がある資料の全文・図表や規格本文は配布しない。論文と受賞資料からは個別の事実・数値・氏名を使用し、解説・図・分類を独自に作成した。各資料はリンク先の利用条件に従う。
 

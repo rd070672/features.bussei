@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {metalRates,metalSummary,carbides,interval,vehicleTotals,rack,magnetHistory,operatingPoint} from '../comparisons.mjs'
+import {metalRates,metalSummary,carbides,meltingPoint,ablation,vehicleTotals,rack,magnetHistory,operatingPoint} from '../comparisons.mjs'
 import {comparisonDefaults,comparisonPlot} from '../comparison-views.mjs'
 import {controls} from '../views.mjs'
 
@@ -16,19 +16,13 @@ test('資料の版を接続せず、対象年度と差を版ごとに集計',()=
   assert.equal(gap.toFixed(1),'45.8')
   assert.equal((metalRates.fy2025[2022]-metalRates.fy2026[2022]).toFixed(1),'0.7')
 })
-test('5組成の不確かさと単位換算で差を保存',()=>{
-  assert.equal(Object.keys(carbides).length,5)
-  for(const key of Object.keys(carbides)){
-    const a=interval(key,0),b=interval(key,1)
-    assert.equal(a.u,b.u)
-    assert.equal((a.center-b.center).toFixed(2),'273.15')
-    assert.ok(Math.abs((b.hi-b.lo)-2*a.u)<1e-9)
-  }
-  assert.equal(Math.round(interval('Hf',1).center),3959)
-  assert.equal(interval('Hf',0).lo,4148)
-  assert.equal(interval('Ta80',0).hi,4260)
-  assert.equal(interval('Hf',0).center-interval('Ta80',0).center,54)
-  assert.ok(interval('Ta',0).hi<interval('Hf',0).lo)
+test('炭化物の単位換算と厚さ・貫通時間からの損耗速度',()=>{
+  assert.deepEqual(Object.values(carbides).map(r=>r[1]),[3900,3800,3530,3067])
+  for(const key of Object.keys(carbides))
+    assert.ok(Math.abs(meltingPoint(key,0)-meltingPoint(key,1)-273.15)<1e-9)
+  assert.deepEqual(ablation.map(([,,d,t])=>(d/t).toFixed(4)),['0.0208','0.0175','0.0212','0.0232'])
+  assert.equal(ablation[2][4],.0211)
+  assert.equal((100*((5.2/224)/(5.3/302)-1)).toFixed(0),'32')
 })
 test('EVの品目選択を双方に適用してから合計と倍率を計算',()=>{
   for(const [key,len,total,ratio] of [['all',8,206.7,'6.15'],['nonGraphite',7,140.4,'4.18'],['both',3,77.8,'2.32']]){
@@ -73,7 +67,7 @@ test('第20〜24回の日英図表、全選択肢、共有条件、出典',()=>{
     assert.ok(html.split('<article>')[1].split('</article>')[0].match(/class="refs"/g).length>=9)
     for(const [,key] of form.matchAll(/<option value="([^"]+)"/g)){
       const states=[{...initial,key}]
-      if(id==='melting')states.push({...initial,key,celsius:1})
+      if(id==='melting')states.push({...initial,key,celsius:0})
       for(const [,name,min,max] of form.matchAll(/name="(\w+)" type="range".*?min="(\d+)" max="(\d+)"/g))
         for(const v of [min,max])states.push({...initial,key,[name]:+v})
       for(const state of states){

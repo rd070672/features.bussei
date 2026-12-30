@@ -1,13 +1,13 @@
 import {num} from './models.mjs'
-import {wires,fits,conductivity,transitions,awards,paths,prizeURL,synthesis} from './physics.mjs'
+import {wires,fits,conductivity,heatLeak,transitions,awards,paths,prizeURL,synthesis} from './physics.mjs'
 
 export const studyDefaults={
-  wire:{key:'resistance',area:10,length:100},thermal:{key:'cu300',kelvin:10},
-  superconductivity:{key:'la'},nobel:{key:'tunnel'},discovery:{key:'targets'}
+  wire:{key:'resistance',area:10,length:100},thermal:{key:'cu100',kelvin:10},
+  superconductivity:{key:'s35'},nobel:{key:'tunnel'},discovery:{key:'targets'}
 }
 const materials=t=>({
-  cu300:t('無酸素銅','OFHC copper')+' · RRR 300',cu50:t('無酸素銅','OFHC copper')+' · RRR 50',
-  al:t('アルミ合金 6061-T6','6061-T6 aluminium'),ss:t('ステンレス鋼 304','304 stainless steel')
+  cu100:t('銅','Copper')+' · RRR 100',cu50:t('銅','Copper')+' · RRR 50',
+  al:t('アルミ合金 6061-T6','6061-T6 aluminium'),ss:t('ステンレス鋼','Stainless steel')
 })
 const sets=t=>({targets:t('すべての目標物質','All targets'),flagged:t('自動判定で成功','Automated positive calls')})
 export function studyControls(id,state,t,slider){
@@ -16,7 +16,7 @@ export function studyControls(id,state,t,slider){
     resistance:t('直流抵抗','DC resistance'),area:t('断面積','Cross-sectional area'),mass:t('質量','Mass')
   })+slider('area',t('銅線の断面積','Copper cross-section'),'mm²',1,50,1)+slider('length',t('長さ','Wire length'),'m',10,500,10)
   if(id==='thermal')return pick(t('注目する材料','Highlight a material'),materials(t))+slider('kelvin',t('温度','Temperature'),'K',4,300,1)
-  if(id==='superconductivity')return pick(t('公表年と材料','Year and material'),Object.fromEntries(Object.entries(transitions).map(([k,[y,m]])=>[k,y+' · '+m])))
+  if(id==='superconductivity')return pick(t('試料と圧力','Sample and pressure'),Object.fromEntries(Object.entries(transitions).map(([k,[,m,,P]])=>[k,m+' · '+(P===null?t('常圧','Ambient'):P+' GPa')])))
   if(id==='nobel')return pick(t('研究テーマ','Research theme'),Object.fromEntries(Object.entries(paths).map(([k,[ja,en]])=>[k,t(ja,en)])))
   return pick(t('割合の分母','Denominator'),sets(t))
 }
@@ -70,40 +70,25 @@ function thermal({key,kelvin:T},t){
    </svg>
    <div><h3>${T} K · W/(m·K)</h3>
    ${keys.map((k,i)=>`<div data-choose="${k}" class="lab-key line${i}${k===key?' match':''}"><i></i><span>${labels[k]}</span><b>${kValue(conductivity(k,T))}</b></div>`).join('')}
-   <p class="lab-note">${t('銅の熱伝導率の比','Copper conductivity ratio')}<br>RRR 300 / RRR 50 = <b>${num(conductivity('cu300',T)/conductivity('cu50',T),2)}</b></p></div>
+   <p class="lab-note">${t('銅の熱伝導率の比','Copper conductivity ratio')}<br>RRR 100 / RRR 50 = <b>${num(conductivity('cu100',T)/conductivity('cu50',T),2)}</b></p>
+   <p class="lab-note">${t('選択した材料の侵入熱（300 K → ','Heat leak for selection (300 K → ')}${T} K${t('）',')')}<br><b>${num(heatLeak(key,T)*1000,2)} mW</b> · 1 mm² × 100 mm</p></div>
   </div>
   <details><summary>${t('代表温度での値','Values at selected temperatures')} · W/(m·K)</summary>
-  <table><thead><tr><th>K</th><th>Cu 300</th><th>Cu 50</th><th>6061-T6</th><th>304</th></tr></thead><tbody>
+  <table><thead><tr><th>K</th><th>Cu 100</th><th>Cu 50</th><th>6061-T6</th><th>SS</th></tr></thead><tbody>
    ${[4,10,20,77,100,200,300].map(a=>`<tr><th scope="row">${a}</th>${keys.map(k=>`<td>${kValue(conductivity(k,a))}</td>`).join('')}</tr>`).join('')}
-  </tbody></table><p class="minor">${t('Cuの数字はRRR。','Numbers after Cu indicate RRR.')}</p></details>`
+  </tbody></table><p class="minor">${t('Cuの数字はRRR。SSはステンレス鋼。','Numbers after Cu indicate RRR. SS denotes stainless steel.')}</p></details>`
 }
 function superconductivity({key},t){
-  const [year,name,T,P,ref,doi]=transitions[key]
-  const press=p=>p?'≈ '+p+' GPa':t('常圧','Ambient pressure')
-  const x=a=>34+289*(a-1985)/36,y=b=>221-185*b/275
-  const marks=Object.entries(transitions).map(([k,[a,s,b,p]])=>{
-    const c=k===key,high=!!p
-    return `<g transform="translate(${x(a)} ${y(b)})" class="tc-mark line${high?2:0}" data-choose="${k}">
-     <circle r="15" fill="transparent"/>
-     ${c?'<circle r="11" stroke="currentColor" fill="none"/>':''}
-     ${high?'<path d="M0 -7 7 0 0 7 -7 0Z" fill="var(--series)"/>':'<circle r="6" fill="var(--series)"/>'}
-     ${k==='ybc'?`<path d="M0 0V${y(80)-y(93)}h4h-8" stroke="var(--series)" stroke-width="2"/>`:''}
-     ${tick(high?-14:12,4,b+' K',high?'end':'start')}
-    </g>`
-  }).join('')
-  const grid=[0,50,100,150,200,250].map(v=>`<path d="M34 ${y(v)}H330"/>`+tick(28,y(v)+4,v,'end')).join('')+
-    [1990,2000,2010,2020].map(v=>`<path d="M${x(v)} 36V221"/>`+tick(x(v),239,v)).join('')
-  return metric(year+' · '+name,T+' K (≈ '+num(T-273.15)+' °C) · '+press(P))+
-  `<div class="two lab-pair">
-  <div><svg viewBox="0 0 352 266" class="lab-plot" role="img" aria-label="${t('5報の公表年と臨界温度','Critical temperature by publication year')}">
-    ${tick(34,17,t('臨界温度（K）','Critical temperature (K)'),'start')}<g class="lab-grid">${grid}</g>${marks}${tick(183,262,t('公表年','Publication year'))}
-  </svg><p class="minor">● ${t('常圧','Ambient pressure')}　◆ ${t('高圧','High pressure')}</p></div>
-  <div><table><thead><tr><th>${t('年・材料','Year · system')}</th><th>K</th><th>${t('圧力','Pressure')}</th></tr></thead><tbody>
-  ${Object.entries(transitions).map(([k,[a,s,b,p]])=>`<tr class="${key===k?'match':''}" data-choose="${k}"><th scope="row">${a} · ${s}</th><td>${b}</td><td>${p?'≈ '+p+' GPa':t('常圧','Ambient')}</td></tr>`).join('')}
-  </tbody></table>
-  <p class="minor">${t('選択した報告','Selected study')} · <a href="https://doi.org/${doi}">${ref} ↗</a></p></div></div>`
+  const [year,name,T,P,ref,doi,criterion,zero]=transitions[key]
+  const labels={reported:t('報告値','Reported'),onset:t('転移開始','Onset'),cooling:t('冷却時のゼロ抵抗の最高温度','Highest zero on cooling')}
+  const pressure=a=>a===null?t('常圧','Ambient'):a+' GPa'
+  const rows=Object.entries(transitions).map(([k,[,s,b,p,,,kind,z]])=>`<tr class="${key===k?'match':''}" data-choose="${k}">
+    <th scope="row">${s}<br>${pressure(p)}</th><td>${labels[kind]}${z?t('<br>ゼロ抵抗','<br>Zero'):''}</td>
+    <td>${kind==='cooling'?b:b.toFixed(1)}${z?' / '+z:''}<div class="tc-track"><i style="width:${100*b/300}%"></i>${z?`<b style="left:${100*z/300}%"></b>`:''}</div></td></tr>`).join('')
+  return metric(name+' · '+pressure(P),T+' K · '+labels[criterion])+
+    `<p class="lab-note">${zero?t('同じ試料のゼロ抵抗','Zero resistance on the same sample')+' '+zero+' K · ':''}<a href="https://doi.org/${doi}">${ref} ↗</a></p>
+    <table class="tc-table"><thead><tr><th>${t('試料・圧力','Sample and pressure')}</th><th>${t('判定基準','Criterion')}</th><th>0–300 K</th></tr></thead><tbody>${rows}</tbody></table>`
 }
-
 function nobel({key},t){
   const [ja,en,years]=paths[key]
   return metric(t(ja,en),years.join(' → '))+

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {recovery,share,urbanTotals,quotes,perGram,properties,change,slices,boardMg} from '../materials.mjs'
+import {recovery,share,urbanTotals,quotes,perGram,properties,change,boardMg} from '../materials.mjs'
 import {extraDefaults,panel} from '../panels.mjs'
 test('都市鉱山の総量と掲載区分との差を保持、kgとトンの換算',()=>{
   const kg=Object.values(recovery).reduce((s,r)=>s+r[2],0)
@@ -25,10 +25,11 @@ test('白金族5金属の順位、換算、原典の前年比',()=>{
   assert.ok(quotes.Ir[4]<quotes.Rh[4])
   assert.equal(perGram(quotes.Rh[4]).toFixed(2),'186.47')
 })
-test('磁石全体の変化率と切片間の差を区別',()=>{
-  assert.deepEqual(Object.values(properties).map(v=>change(v[4],v[5]).toFixed(2)),['42.80','-0.85','-1.00'])
-  assert.equal(slices.A-slices.D,307)
-  assert.equal(slices.G-slices.D,295)
+test('粒界拡散と焼鈍の順に処理前と直前を区別',()=>{
+  const changes=(a,b)=>Object.values(properties).map(v=>change(v[a],v[b]).toFixed(2))
+  assert.deepEqual(changes(4,6),['170.84','-2.07','-0.67'])
+  assert.deepEqual(changes(5,6),['4.48','-0.56','-1.38'])
+  assert.deepEqual(Object.values(properties).map(v=>v[7]),[.03,.01,.16])
 })
 test('表示の言語、公開番号、記事内リンクと新図表',()=>{
   const ids=JSON.parse(readFileSync('plan.json','utf8')).flatMap(g=>g.topics.map(row=>row[2]))

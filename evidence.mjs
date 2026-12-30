@@ -1,20 +1,18 @@
 import {historyRows,solarRows} from './records.mjs'
 
-// Dub et al., Tables 1 and 2. The nano compact is discussed separately.
+// Tu et al. (2025), Fig. 2b and 2a. Mean and SD (GPa) at 9.8 N, then HSD-1 by load.
 export const indents={
-  diamond:[4.91,60.05,10.96,79.7,1.9501],
-  '111A':[1.96,38.46,8.77,48.9,1.9184],
-  '111B':[1.96,39.05,8.84,48.2,1.9184],
-  '001-100':[1.96,38.04,8.72,49.4,1.9184],
-  '001-110':[1.96,43.36,9.31,43.4,1.9184]
+  diamond:[208.29184,9.52518],SCD:[96.6,2.20149],PCD:[99.62553,3.20184],
+  HSD2:[169,12.08643],HSD3:[140.8,7.45373],HSD4:[134.30438,9.0758]
 }
-export const equivalentDiagonal=area=>Math.sqrt(2*area)
-export const vickers=(force,diagonal,coefficient)=>1000*coefficient*force/diagonal**2
+export const loadSeries=[[0.98,469.46061,56.15929],[1.96,369.33982,34.87347],[2.94,304.16258,26.01533],[4.9,224.99478,14.45373],[9.8,...indents.diamond]]
+export const equivalentDiagonal=(force,h)=>Math.sqrt(1854.4*force/h)
+export const vickers=(force,diagonal)=>1854.4*force/diagonal**2
 
-// Toray, nominal properties of impregnated strands. MPa, GPa, g/cm³.
+// Toray Carbon Fibers Europe (July 2024), impregnated strands. MPa, GPa, g/cm³.
 export const fibers={
-  T300:[3530,230,1.76], T700S:[4900,230,1.80], T800S:[5880,294,1.80],
-  T1100G:[7000,324,1.79], M40J:[4400,377,1.77], M60J:[3820,588,1.93]
+  T300:[3530,230,1.76], T700SC:[4900,230,1.80], T800H:[5490,294,1.81],
+  T1000G:[6370,294,1.80], M40J:[4400,377,1.77], M60J:[3820,588,1.93]
 }
 export function specific(key){
   const [strength,modulus,density]=fibers[key]

@@ -1,5 +1,5 @@
 import {num} from './models.mjs'
-import {urbanTotals,recovery,share,priceNames,quotes,perGram,properties,slices,change,parts,boardMg} from './materials.mjs'
+import {urbanTotals,recovery,share,priceNames,quotes,perGram,properties,change,parts,boardMg} from './materials.mjs'
 
 export const extraDefaults={
  urban:{key:'Au'},phone:{key:'display',grams:10},prices:{key:'Rh',year:2025},magnets:{key:'hc'}
@@ -50,21 +50,18 @@ function prices({key,year},en,t){
     <p class="minor">${t('共通の横軸','Common scale')} 0–${num(max,2)} ${unit}　·　1 t ≈ 32,150.7 ${t('トロイオンス','troy ounces')}</p>`
 }
 function magnets({key},en,t){
-  const m=properties[key], [,,symbol,unit,a,b,d]=m
-  const labels=[t('処理前','Before'),t('処理後','After')]
-  const delta=change(a,b)
-  return metric(m[+en]+' '+symbol,'300 K　/　'+(delta>0?'+':'')+num(delta,2)+'%')+
-   `<div class="two"><div><h3>${t('磁石全体','Whole magnet')} · ${unit}</h3>
-     ${[a,b].map((n,i)=>row(labels[i],n,Math.max(a,b),num(n,d),i===1)).join('')}
-     <p class="minor">${t('棒はゼロ起点。全幅は選んだ指標の大きい方の値。','Each bar starts at zero. Full scale is the larger of the pair.')}</p></div>
-   <div class="reading"><h3>${t('処理後の固有保磁力の分布','Intrinsic coercivity by slice after treatment')} · kA/m</h3>
-   <div class="cuts">${[...'ABCDEFG'].map(k=>`<span class="${slices[k]?'known':''}">${k}</span>`).join('')}</div>
-   <div class="slice-labels">${Object.entries(slices).map(([k,v])=>`<b>${k} · ${num(v)}</b>`).join('')}</div>
-   <p class="minor">${t('両端が表面側、Dが中央。論文本文に数値のある3切片を示す。','A and G are the outer slices and D is the central one. The paper gives numerical values for these three slices in the text.')}</p></div></div>
-   <details><summary>${t('全3指標の測定値','All three measurements')}</summary><table>
-    <thead><tr><th>300 K</th><th>${labels[0]}</th><th>${labels[1]}</th></tr></thead>
-    <tbody>${Object.values(properties).map(([,,s,u,x,y,n])=>`<tr><td>${s} (${u})</td><td>${num(x,n)}</td><td>${num(y,n)}</td></tr>`).join('')}</tbody></table></details>`
+  const m=properties[key], [,,symbol,unit,a,b,c,spread]=m
+  const labels=[t('処理前','Original'),t('拡散後','GBDP'),t('焼鈍後','GBDPA')]
+  const pct=(x,y)=>(y>x?'+':'')+num(change(x,y),2)+'%'
+  return metric(m[+en]+' '+symbol,t('処理前 → 焼鈍後','Original → GBDPA')+' · '+pct(a,c))+
+    `<div><h3>${t('室温での測定','Room temperature')} · ${unit}</h3>
+    ${[a,b,c].map((n,i)=>row(labels[i],n,Math.max(a,b,c),num(n,2),i===2)).join('')}
+    <p class="minor">${t('棒はゼロ起点。原表の各値に付された幅','Zero baseline. Reported spread per value')} ± ${num(spread,2)} ${unit}</p>
+    <p class="lab-note">${labels[0]} → ${labels[1]} <b>${pct(a,b)}</b>　 ${labels[1]} → ${labels[2]} <b>${pct(b,c)}</b></p></div>
+    <table class="mag-values"><thead><tr><th>${t('指標','Property')}</th>${labels.map(label=>`<th>${label}</th>`).join('')}</tr></thead>
+    <tbody>${Object.entries(properties).map(([id,[,,s,u,x,y,z]])=>`<tr data-choose="${id}" class="${id===key?'match':''}"><th scope="row">${s}<br>${u}</th>${[x,y,z].map(v=>`<td>${num(v,2)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
 }
+
 function phone({key,grams},en,t){
   const pane=(k,x,y,w,h,inner)=>`<g data-choose="${k}" class="${k===key?'active-part':''}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>${inner}<text x="${x+w/2}" y="${y+h/2+5}">${parts[k][+en]}</text></g>`
   const range=(a,b)=>num(boardMg(grams,a),2)+'–'+num(boardMg(grams,b),2)+' mg'

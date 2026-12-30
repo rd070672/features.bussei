@@ -10,8 +10,9 @@ export function more(en,t,link,notes,app){
   const rhStudy=link('https://doi.org/10.1016/j.nantod.2025.102707','Tang et al. · Nano Today 62 (2025), 102707')
   const rhImages=link('https://www.nagoya-u.ac.jp/researchinfo/result/upload_images/20250318_imass.pdf#page=2',t('名古屋大学「排気ガスを吸着・分解する金属微粒子表面の動き」2025年3月18日、pp. 2–3、図2・3','Nagoya University · Rh nanoparticles, 18 March 2025, pp. 2–3, Figs. 2–3 (in Japanese)'))
   const gram=link(mcs(95),'USGS 2026 · Gold, p. 91, note 1')
-  const lu=link('https://www.mdpi.com/1996-1944/12/23/3881','Lu et al. · Materials 12 (2019), 3881, §§2–3, Table 1, Figs. 1–2, 6–7')
-  const terms=link('https://www.magnetics.jp/wp-content/uploads/PermanentMagnets_1.pdf#page=8',t('日本磁気学会「永久磁石と応用」第1回「磁石の種類とその評価」§3.3','Magnetics Society of Japan · Permanent Magnets and Applications, Part 1, §3.3 (in Japanese)'))
+  const zhang=link('https://www.mdpi.com/2075-4701/16/10/1119','Zhang et al. · Metals 16 (2026) 1119, §2, Table 1, Fig. 1')
+  const shells=link('https://www.mdpi.com/2075-4701/16/10/1119','Zhang et al. · Metals 16 (2026) 1119, microstructure and discussion')
+  const wang=link('https://www.mdpi.com/1996-1944/18/4/736','Wang et al. · Materials 18 (2025) 736, magnetic measurements')
   const related=(id,name)=>link((en?'/en/':'/')+id+'/',name)
   return {
     urban:{
@@ -90,24 +91,31 @@ export function more(en,t,link,notes,app){
       see:[notes('77-ir','Ir'),related('atlas',t('元素資源の世界地図','Mineral atlas'))],sources:pgm+' · '+prices+' · '+gram+' · '+rhStudy+' · '+rhImages
     },
     magnets:{
-      question:t('磁化の向きが反転しにくい磁石ほど、最大エネルギー積も大きいのだろうか。','Does a magnet that resists magnetisation reversal also have a higher maximum energy product?'),
-      lead:t('Luらはネオジム・鉄・ホウ素（Nd–Fe–B）系の焼結磁石に、結晶粒の境界を通じてテルビウム（Tb）を拡散させた。300 Kで比べると、磁化の反転しにくさを表す固有保磁力は42.8%増えた。一方、最大エネルギー積はほぼ変わらず、測定値の差は約1%だった。','Lu and colleagues diffused terbium (Tb) along grain boundaries in sintered neodymium–iron–boron (Nd–Fe–B) magnets. At 300 K, intrinsic coercivity, a measure of resistance to magnetisation reversal, increased by 42.8%. The maximum energy product changed little. The two reported values differed by about 1%.'),
-      refs:lu,
-      figure:t('粒界拡散処理の前後で比べる磁気特性','Magnetic properties before and after diffusion'),
-      guide:t('磁気特性を選ぶと、磁石全体の処理前後の値を比較できる。切片の図には、どの指標を選んでも処理後の固有保磁力を表示する。','Choose a property to compare the whole magnet before and after treatment. The slice diagram always shows intrinsic coercivity after treatment.'),
-      caption:t('Luらは市販のN-48焼結磁石（30 mm × 30 mm × 7 mm）にTb₂O₃を含む混合物を塗り、950 ℃で10時間、続いて500 ℃で2時間熱処理した。変化率（%）＝（処理後の値 − 処理前の値）÷ 処理前の値 × 100。表1の値から計算した変化率で、統計的有意性を示すものではない。','Lu et al. coated commercial N-48 sintered magnets (30 mm × 30 mm × 7 mm) with a mixture containing Tb₂O₃. They heated the magnets for 10 h at 950 °C and then 2 h at 500 °C. Percentage change = (after − before) / before × 100. Changes calculated from Table 1 do not establish statistical significance.'),
-      credit:lu+' · '+link('https://creativecommons.org/licenses/by/4.0/',t('CC BY 4.0 · 数値から再作図','CC BY 4.0 · replotted from data')),
+      question:t('磁化を反転させるのに必要な磁場が約2.7倍になった。磁石を小さくできるか。','If a magnet withstands 2.7 times the reverse field, can it be made smaller?'),
+      lead:t('ネオジム磁石にテルビウム（Tb）を含む合金を拡散させ、さらに熱処理を施すと、固有保磁力が8.95 kOeから24.24 kOeになった。ところが、磁石の小型化を考えるときの目安になる最大エネルギー積は、49.58 MGOeから49.25 MGOeへわずかに下がった。Zhangらの実験で二つの指標が違う動きをした理由を、減磁曲線から読み解こう。','Diffusing a terbium-bearing alloy into a neodymium magnet and then annealing it raised intrinsic coercivity from 8.95 to 24.24 kOe. The maximum energy product, often used to compare magnet sizes, edged down from 49.58 to 49.25 MGOe. Where do those numbers come from on a demagnetisation curve?'),
+      refs:zhang,
+      figure:t('粒界拡散と追加焼鈍で変わる三つの磁気特性','Three magnetic properties after diffusion and annealing'),
+      guide:t('固有保磁力、残留磁束密度、最大エネルギー積を切り替えよう。上段は処理前から追加焼鈍後までの変化率、棒の下は直前の工程からの変化率を示す。','Switch between coercivity, remanence and energy product. The top figure compares the last stage with the original magnet. Below the bars, percentages compare successive stages.'),
+      caption:t('室温で測定。GBDPは粒界拡散後、GBDPAは追加焼鈍後。各条件で試料3個を用い、各試料を3回測った中央値を採用した。単位と±の値は原表に従い、±を信頼区間と仮定していない。','Room-temperature values. GBDP follows diffusion and GBDPA includes a further anneal. Three specimens per condition, with the median of three readings per specimen. Units and ± values follow Table 1. No confidence level is assumed.'),
+      credit:zhang,
       sections:[
-        [t('減磁曲線で読み分ける三つの指標','Reading three properties from demagnetisation curves'),
-         t('着磁後に磁界Hをゼロに戻したときの磁束密度Bが、残留磁束密度 B<sub>r</sub> だ。逆方向に磁界を強めると、Bがゼロになる点と、磁気分極Jがゼロになる点がある。前者での磁界の大きさを H<sub>cB</sub>、後者を固有保磁力 H<sub>cJ</sub> と呼ぶ。最大エネルギー積は、B–H曲線の第2象限で |BH| がとる最大値だ。','Remanence B<sub>r</sub> is the flux density B remaining when the field H returns to zero after magnetisation. With increasing reverse field, the field magnitudes at which B and magnetic polarisation J reach zero are denoted H<sub>cB</sub> and H<sub>cJ</sub>, respectively. The latter is intrinsic coercivity. The maximum energy product is the largest |BH| in the second quadrant of the B–H curve.'),
-         terms,
-         t('固有保磁力は1,180から1,685 kA/mへ増えた。一方、残留磁束密度は1.407から1.395 T、最大エネルギー積は351.48から347.98 kJ/m³へと、差はどちらも約1%以内にとどまった。変化の大きさはこの材料と処理条件での結果であり、組成や製法を変えた磁石でも同じになるとは限らない。','Intrinsic coercivity rose from 1,180 to 1,685 kA/m. Remanence changed from 1.407 to 1.395 T, and the maximum energy product from 351.48 to 347.98 kJ/m³. Both decreases were about 1% or less. The size of these changes may differ for magnets with other compositions or processing histories.'),lu],
-        [t('表面側の切片Aと中央の切片Dで307 kA/mの差','A gap of 307 kA/m within one magnet'),
-         t('著者らは磁石の中央部から一辺7 mmの立方体を切り出し、拡散方向に沿って7枚に分けた。両端の切片AとGの固有保磁力は、それぞれ1,816 kA/mと1,804 kA/m。中央の切片Dは1,509 kA/mだった。磁石全体で測った1,685 kA/mという値だけでは、こうした位置による違いは見えてこない。','The authors cut a 7 mm cube from the centre of the magnet and divided it into seven slices along the direction of diffusion. The outer slices A and G had intrinsic coercivities of 1,816 and 1,804 kA/m. The central slice D measured 1,509 kA/m. The difference between A and D was 307 kA/m. The value for the whole magnet, 1,685 kA/m, masks this variation.'),
-         lu,
-         t('論文の元素分布像には、表面に近い結晶粒の外周にTbが集まる様子が示されている。位置による固有保磁力の違いをどこまで説明できるかを調べるには、各切片で粒界と主相のTb濃度を別々に定量し、試料の寸法と測定方向をそろえて比較する方法が考えられる。','The authors’ elemental maps show Tb enrichment at the edges of grains near the surface. To test how much this explains the variation in coercivity, one could measure Tb concentrations in the grain boundaries and the main phase separately for each slice, keeping specimen dimensions and measurement direction constant.'),lu]
+        [t('逆磁場を強くしながら、どこを読むか','Three readings on a reverse-field sweep'),
+         t('一度磁化した磁石で、内部の磁場 H をゼロに戻したときに残る磁束密度 B が残留磁束密度 Bᵣ だ。そこから磁化とは逆向きに磁場を強くし、磁気分極 J がゼロになったときの磁場の大きさを固有保磁力 HcJ と呼ぶ。B がゼロになる点と区別したい。','Magnetise a specimen and bring the internal field H back to zero. The flux density B that remains is remanence, Bᵣ. Now increase the field in the reverse direction until the magnetic polarisation J vanishes. The magnitude of that field is intrinsic coercivity HcJ. The point where B vanishes is a different intercept.'),
+         zhang,
+         t('H が負で B が正の領域では、曲線上の一点から両軸へ垂線を下ろすと、面積が |BH| の長方形ができる。その最大値が最大エネルギー積だ。HcJ が大きくなっても、この長方形が最も大きくなる付近で B が増えなければ、エネルギー積はほとんど変わらない。','In the second quadrant H is negative and B is positive. Drop perpendiculars from any point on the B–H curve to the axes. The rectangle has area |BH|. The largest such area is the maximum energy product. Moving the zero of J farther out need hardly change the largest rectangle if the B–H curve around it stays put.'),
+         zhang],
+        [t('900℃の拡散と500℃の焼鈍を分ける','Separating diffusion at 900 °C from annealing at 500 °C'),
+         t('ZhangらはNd–Fe–B焼結磁石の両端面にPr、Tb、Co、Al、Gaを含む合金の薄帯を置いた。薄帯の合計質量は元の磁石の2.8%。真空炉で900℃に10時間保ち、炉内で冷却した段階で、固有保磁力はすでに23.20 kOeに達していた。','Zhang and colleagues placed alloy ribbons containing Pr, Tb, Co, Al and Ga on opposite faces of a sintered Nd–Fe–B magnet. The ribbons together weighed 2.8% of the original magnet mass. After ten hours at 900 °C in a vacuum furnace and cooling in the furnace, intrinsic coercivity had already reached 23.20 kOe.'),
+         zhang,
+         t('続く500℃、2時間の焼鈍による上積みは1.04 kOe。拡散直後を基準にすると4.48%の増加だ。同じ工程で残留磁束密度は14.29から14.21 kGsへ、最大エネルギー積は49.94から49.25 MGOeへと低下した。どの工程で何を得たかは、処理前と最終値だけでは分からない。','The additional two hours at 500 °C added 1.04 kOe, or 4.48% relative to the diffused state. Over that step remanence fell from 14.29 to 14.21 kGs and maximum energy product from 49.94 to 49.25 MGOe. Comparing only the initial and final values would hide the small peak in energy product after diffusion.'),
+         zhang],
+        [t('表面と内部で粒界の組成が違う','The microstructure changes with depth'),
+         t('拡散面の近くでは、結晶粒の外周にTbが濃縮した層が見つかった。一方、Tbの濃縮が弱い内部には、Ndに富む領域と相対的にFeの多い領域が粒と粒の間に共存していた。磁石全体の保磁力の変化を、表面で見た一種類の組織だけに結び付けるのは難しい。','Near the diffusion surface, microscopy revealed Tb-rich shells around grains. Deeper inside, where less Tb accumulated, the grain boundaries contained both Nd-rich and comparatively Fe-rich regions. A surface image alone therefore cannot establish which local change accounts for the gain across the magnet.'),
+         shells,
+         t('モーター用の磁石を選ぶなら、実際に温度が上がったときの減磁も確かめたい。WangらはTbを含む拡散源を変え、20、90、140℃で磁気特性を調べた。今回の磁石でも各温度で減磁曲線を取り、運転中に受ける逆磁場で磁束密度がどれだけ残るかを比較するのが次の検証になる。','Temperature is another variable in a motor. Wang and colleagues varied the Tb-bearing diffusion source and measured magnetic properties at 20, 90 and 140 °C. A follow-up for the magnets in this chart could repeat those temperature steps and compare the flux density retained at the reverse field expected in operation.'),
+         wang]
       ],
-      see:[notes('65-tb','Tb'),app('ai','magnets','Data &amp; AI · '+t('永久磁石','Permanent magnets')),link('https://review.bussei.jp/topic/2604/2026-04_GB-exchange-soft-magnet','Review · '+t('軟磁性材料の粒界','Grain boundaries in soft magnets (in Japanese)'))],sources:lu+' · '+terms
+      see:[notes('65-tb','Tb'),app('ai','magnets','Data &amp; AI · '+t('永久磁石','Permanent magnets')),link('https://review.bussei.jp/topic/2604/2026-04_GB-exchange-soft-magnet','Review · '+t('軟磁性材料の粒界','Grain boundaries in soft magnets (in Japanese)'))],sources:zhang+' · '+wang
     }
   }
 }

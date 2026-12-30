@@ -4,12 +4,11 @@ export function evidence(en,t,link,notes,app){
   const review=(path,ja,eng)=>link('https://review.bussei.jp/topic/'+path,'Review · '+t(ja,eng+' (in Japanese)'))
   const elements=app('tools','tools/elements','Tools · '+t('元素周期表と物性データ','Periodic table and material properties'))
   const mechanical=app('ai','elastic-2015','Data &amp; AI · '+t('無機結晶の弾性特性','Elastic properties of inorganic crystals'))
-  const hard=link('https://www.mdpi.com/2073-4352/7/12/369','Dub et al. · Crystals 7 (2017) 369, §3.3, Tables 1–2 &amp; Fig. 2')
-  const nist=link('https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication702.pdf#page=27','Westbrook · NBS SP 702 (1985), Vickers Hardness, p. 17')
-  const manual=link('https://www.toraycma.com/wp-content/uploads/Torayca-Technical-Manual_4-28-2020.pdf#page=8','Toray · TORAYCA Technical Manual (2020), Typical Fiber Properties, p. 5')
-  const sheets=refs(link('https://www.toraycma.com/wp-content/uploads/T1100G-Data-Sheet.pdf#page=1','Toray · T1100G, p. 1'),link('https://www.toraycma.com/wp-content/uploads/M60J-Data-Sheet.pdf#page=1','Toray · M60J, p. 1'))
-  const carbon=link('https://doi.org/10.1088/0022-3727/20/3/007','Johnson · J. Phys. D 20 (1987) 286, abstract')
-  const zhou=link('https://doi.org/10.1016/j.carbon.2014.04.073','Zhou et al. · Carbon 76 (2014) 232–239, abstract &amp; experimental section')
+  const hard=link('https://doi.org/10.1038/s41467-025-66456-7','Tu et al. · Nature Communications 16 (2025) 11303, Fig. 2a–b, Methods Eq. (1)')
+  const sourceData=link('https://pmc-oa-opendata.s3.amazonaws.com/PMC12722708.1/41467_2025_66456_MOESM5_ESM.xlsx','Tu et al. (2025) · Source Data, Fig.2a &amp; Fig.2b (XLSX)')
+  const composites=link('https://www.mdpi.com/1996-1944/18/3/634','Jaworska · Materials 18 (2025) 634, Table 3')
+  const manual=link('https://toray-cfe.com/wp-content/uploads/2025/02/Torayca-Typical-Fibers-Properties.pdf#page=1','Toray Carbon Fibers Europe · Typical Fiber Properties, AQ. 863, July 2024, p. 1')
+  const draw=link('https://www.mdpi.com/2079-4991/15/17/1335','Yu et al. · Nanomaterials 15 (2025) 1335, §§2–3, Table 1, Figs. 4–5')
   const pc=link('https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/CSV','NCBI · PubChem Periodic Table, CSV, YearDiscovered (2026-12-30)')
   const rsc=link('https://periodic-table.rsc.org/element/13/','Royal Society of Chemistry · Aluminium, History')
   const riken=link('https://www.riken.jp/pr/news/2016/20161130_1/',t('理化学研究所「113番元素の名称・記号が正式決定」2016年11月30日','RIKEN · Naming element 113, 30 November 2016 (in Japanese)'))
@@ -29,50 +28,62 @@ export function evidence(en,t,link,notes,app){
   const doe=link('https://www.energy.gov/cmei/systems/perovskite-research-directions','US DOE · Perovskite Research Directions, Tandem Devices')
   return {
     hardness:{
-      description:t('ダイヤモンドのビッカース硬さ79.7 GPaを原子間力顕微鏡による圧痕の測定から再計算。cBNの結晶方位と、対角線の読み方による違いを調べます。','Recalculate the reported 79.7 GPa Vickers hardness of diamond from an AFM measurement and compare two orientations of cubic boron nitride.'),
-      question:t('同じ圧痕でも、対角線の読み方で硬さはどれだけ変わる？','How much can two readings of one indent change the hardness?'),
-      lead:t('合成ダイヤモンドの (111) 面を4.91 Nで押したとき、Dubらが報告したビッカース硬さは79.7 GPaでした。ところが画像の対角線をそのまま式に入れると、同じ補正係数でも56.1 GPaになります。違いを生むのは、圧子が触れた範囲をどこまでと見るかです。','Dub and colleagues reported a Vickers hardness of 79.7 GPa for the (111) face of synthetic diamond under 4.91 N. Using the diagonal visible in the image gives 56.1 GPa with the same correction. The difference comes down to how the contact area is defined.'),
-      refs:hard,
-      figure:t('圧痕の対角線を変えてみる','Vary the indentation diagonal'),
-      guide:t('試料を選び、対角線を5%長くしてみてください。実線は論文の換算値、破線は試算に使う正方形です。変化率が0%なら重なります。','Select a sample and increase the diagonal by 5%. The solid square uses the published equivalent diagonal. The dashed square shows the trial value. They coincide at 0%.'),
-      caption:t('表は荷重、等面積の正方形の対角線、ビッカース硬さの報告値。cBN (111) B は表の8.84 µmで計算すると48.1 GPa、報告値は48.2 GPaです。±10%は仮定した範囲で、測定の不確かさを表しません。','The table lists reported loads, equivalent diagonals and Vickers hardness. For cBN (111) B, the printed 8.84 µm gives 48.1 GPa versus the reported 48.2 GPa. The ±10% range is hypothetical and carries no estimate of measurement uncertainty.'),
-      credit:refs(hard,link('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')+' · '+t('数値を抜粋し再計算・作図','Selected values, recalculated and replotted')),
+      description:t('ダイヤモンドのビッカース硬さを、圧痕の対角線と試験力から計算。積層欠陥を導入した試料と単結晶の実測値を比べ、荷重依存性と測定のばらつきを読み解く。','Calculate Vickers hardness from diagonal length and force. Compare diamond samples at the same load and explore scatter and load dependence.'),
+      question:t('同じ試料で469 GPaと208 GPa。何が違うのか。','How can one diamond specimen give both 469 GPa and 208 GPa?'),
+      lead:t('ダイヤモンドをダイヤモンドで押す。残ったくぼみの幅がわずか10 µmほどでも、硬さの違いを読み取れるだろうか。Tuらが2025年に発表したダイヤモンドの試料HSD-1では、試験力を0.98 Nから9.8 Nに増やすと、ビッカース硬さの平均は469.5 GPaから208.3 GPaに下がった。まず力をそろえ、圧痕のどこを測るかを確かめよう。','Press a diamond tip into diamond and the mark may span only ten micrometres. In 2025 Tu and colleagues reported two strikingly different mean Vickers hardness values for sample HSD-1. Increasing the force from 0.98 to 9.8 N lowered the result from 469.5 to 208.3 GPa. How much does reading the mark matter?'),
+      refs:refs(hard,sourceData),
+      figure:t('圧痕の対角線とビッカース硬さ','Indent diagonals and Vickers hardness'),
+      guide:t('試料を選び、対角線を5%長く読んだ場合を試そう。破線が試算に使う圧痕だ。下の表ではHSD-1だけに絞り、試験力を変えた結果を比較できる。','Choose a sample and increase the diagonal by 5%. The dashed outline shows the trial reading. The lower table follows HSD-1 across five loads.'),
+      caption:t('原論文の図2a、bの公開データを小数第1位に丸めた。SDは7回の測定の標準偏差。図の対角線は平均硬さから式（1）を逆算した値で、各圧痕の対角線の平均とは異なり得る。','Means and standard deviations (SD) for seven measurements are rounded to one decimal from Fig. 2a,b. Inverting Eq. (1) at the mean hardness need not yield the mean diagonal.'),
+      credit:refs(hard,sourceData,link('https://creativecommons.org/licenses/by-nc-nd/4.0/',t('原論文のライセンス','Article licence')+' · CC BY-NC-ND 4.0')),
       sections:[
-        [t('硬さの式に長さの二乗が入る理由','Why the diagonal is squared'),
-        t('四角すいの圧子を押し込むと、試料にくぼみが残ります。相似な圧痕では面積が長さの二乗に比例します。荷重 F を N、対角線 d を µm で入れると、硬さは H [GPa] = 1000 C F / d²。理想的な圧子での係数 C は1.8544です。式の1000は単位換算によるものです。','A square pyramid pressed into a surface leaves an impression. For geometrically similar impressions, area scales with the square of length. With force F in N and diagonal d in µm, H [GPa] = 1000 C F / d². The ideal indenter gives C = 1.8544. The factor of 1000 converts the units.'),nist,
-        t('ダイヤモンドの圧子自体も弾性変形します。論文の補正係数はダイヤモンドで1.9501、立方晶窒化ホウ素（cBN）で1.9184。係数と荷重を固定すると、d を5%長く読むだけで H は 1/1.05² 倍、約9.3%小さくなります。','The diamond tip also deforms elastically. The authors used 1.9501 for diamond and 1.9184 for cubic boron nitride (cBN). Holding load and coefficient fixed, a 5% longer diagonal reduces H by about 9.3%, since it multiplies H by 1/1.05².'),hard],
-        [t('画像の13.06 µmが10.96 µmになるまで','From 13.06 to 10.96 µm'),
-        t('原子間力顕微鏡（AFM）の像に見える対角線は13.06 µm。著者らは、黒鉛への相変化を示す領域から投影接触面積 A を約60.05 µm²と見積もりました。同じ面積を持つ正方形に置き換えると d = √(2A) ≈ 10.96 µm。これで79.7 GPaを再現できます。','The diagonal in the atomic force microscope (AFM) image measures 13.06 µm. The authors used the region they identified as transformed to graphite to estimate a projected contact area A of about 60.05 µm². A square of that area has d = √(2A) ≈ 10.96 µm, reproducing 79.7 GPa.'),hard,
-        t('ナノ多結晶cBN焼結体については、表2の81.40 µm²を式(4)に入れると12.76 µmとなり、表の12.51 µmとは一致しません。どの値に差異の原因があるかは表だけでは判定できず、この試料は操作図から外しました。','For the nanopolycrystalline cBN compact, inserting 81.40 µm² from Table 2 into equation (4) gives 12.76 µm. The table lists 12.51 µm. The table alone cannot resolve the discrepancy, so we omitted this specimen from the interactive figure.'),hard],
-        [t('同じ面でも圧子の向きで変わるか','Does the orientation matter on one face?'),
-        t('cBNの (001) 面で荷重を1.96 Nにそろえると、⟨100⟩方向は49.4 GPa、⟨110⟩方向は43.4 GPaでした。差は6.0 GPa。材料名だけを頼りに一つの硬さを割り当てると、この差は見えなくなります。','For cBN (001) under 1.96 N, the reported values are 49.4 GPa along ⟨100⟩ and 43.4 GPa along ⟨110⟩. Assigning a single number to cBN would hide a 6.0 GPa difference.'),hard,
-        t('方位差の再現性を検証するなら、同じ結晶で圧痕の位置を変え、各方位で反復します。面積の判定者も変え、方位間の差と読み取りのばらつきを比べる必要があります。この表から全物質の硬さの順位は決められません。','To test reproducibility, repeat the indents at different positions on one crystal and have multiple readers trace the contact areas. Compare the orientation effect with the variation between readings. These measurements cannot establish a universal ranking of materials.'),hard]
+        [t('ひし形のどこまでが圧痕か','Where does the impression end?'),
+         t('ビッカース試験では、先端が正四角すいの圧子を試料に押し込み、荷重を取り除いてから、残った四つの角を結ぶ。向かい合う角の間の距離を2方向で測り、その平均を d とする。角から細く延びる亀裂まで含めると、圧痕を実際よりも大きく見積もってしまう。','A Vickers indenter has a square pyramidal tip. After unloading, locate the four corners of the residual impression. Measure both diagonals and take their arithmetic mean d. Following a thin crack beyond a corner would overstate the size of the impression.'),
+         hard,
+         t('試験力 F をN、対角線 d をµmで表すと、論文の式は H = 1854.4 F/d²（GPa）となる。9.8 N、208.3 GPaから逆算した対角線は約9.34 µm。同じ荷重で単結晶ダイヤモンド（SCD）の平均硬さ96.6 GPaに相当するのは約13.72 µmだ。幅の差は約4.4 µmでも、硬さの比は2倍を超える。','With F in newtons and d in micrometres, the paper gives H = 1854.4 F/d² in GPa. At 9.8 N, 208.3 GPa implies 9.34 µm. For single-crystal diamond (SCD), 96.6 GPa implies 13.72 µm. Just 4.4 µm separates the two lengths, yet the hardness ratio exceeds two.'),
+         refs(hard,sourceData)],
+        [t('読み取り誤差と測定のばらつきを分ける','Sensitivity and repeatability'),
+         t('対角線を5%長く読むと、計算される硬さは元の値の1/1.05²倍、すなわち9.3%小さくなる。反対に5%短く読むと10.8%大きくなる。この非対称性は、硬さが長さの二乗に反比例するためだ。スライダーで与えた5%は測定器の精度を示す数字ではない。','Overreading the diagonal by 5% multiplies hardness by 1/1.05², a decrease of 9.3%. Reading it 5% short raises hardness by 10.8%. The inverse square explains the asymmetry. The assumed 5% is a sensitivity test, not an instrument specification.'),
+         hard,
+         t('実際のばらつきはどうか。HSD-1の標準偏差を平均で割ると、0.98 Nでは約12%、9.8 Nでは約4.6%になる。小さい荷重で平均値が高いときほど、相対的なばらつきも大きい。この表だけで、荷重による差のすべてを画像の読み取り誤差に帰すことはできない。仮に同じ場所を撮った画像を複数の人が独立に読み、さらに別の場所に付けた圧痕でも同じ手順を繰り返せば、角の判定による差と、試料内の位置による差を分けて調べられる。','For HSD-1 the standard deviation divided by the mean falls from about 12% at 0.98 N to 4.6% at 9.8 N. The higher mean at low load comes with greater relative scatter. These data alone cannot attribute the load dependence to image reading. To isolate that contribution, ask several readers to mark the corners of the same image independently. Repeat the exercise at different sites to separate differences between readers from variation across the wafer.'),
+         refs(hard,sourceData)],
+        [t('積層欠陥を入れるとなぜ硬くなるのか','What changes when the stacking sequence breaks?'),
+         t('Tuらは化学気相成長中に窒素の供給を周期的に切り替えた。供給時間を1周期あたり6秒としたHSD-1では、原子面の積み重ねの順序が局所的にずれた積層欠陥が三次元的に交差していた。著者らは、その網目が変形を担う転位の運動を妨げると解釈している。同じ9.8 NでHSD-2は169.0 GPa、HSD-4は134.3 GPaだった。','Tu’s team pulsed nitrogen during chemical vapour deposition. In HSD-1, grown with six seconds of nitrogen per cycle, local interruptions in the stacking sequence formed a three-dimensional network. The authors propose that this network impedes dislocation motion. At the same 9.8 N load the means for HSD-2 and HSD-4 were 169.0 and 134.3 GPa. Reporting only the chemical identity of a specimen would obscure these differences in its internal structure.'),
+         hard,
+         t('多結晶ダイヤモンド（PCD）では粒と粒をつなぐ相にも注目したい。Jaworskaの総説には、炭化チタンを結合相に用いた焼結体の例がある。工具の刃先を選ぶときは、結合相や作製条件を記録し、同じ荷重での圧痕に加えて、同じ被削材を切った後の欠けや摩耗幅も比べる必要がある。','For polycrystalline diamond (PCD), the phase joining the grains matters too. Jaworska reviews compacts bonded with titanium carbide. A tool comparison could document binder and processing, match indentation loads, then measure edge chipping and wear on the same workpiece material.'),
+         composites]
       ],
       see:[related('carbon-fiber','炭素繊維の強度と弾性率','Carbon fibre strength and stiffness'),notes('6-c',t('炭素','Carbon')),mechanical],
-      sources:refs(hard,nist)
+      sources:refs(hard,sourceData,composites)
     },
     'carbon-fiber':{
-      description:t('炭素繊維の引張強度と弾性率を東レの6品種で比較。T1100GとM60Jの比強度・比弾性率を密度から計算し、軽さと伸びにくさの関係を読み解きます。','Compare tensile strength, modulus and density across six carbon fibre grades. See why T1100G and M60J trade places when you change the property.'),
-      question:t('引っ張っても切れにくい繊維は、伸びにくい？','Does the fibre that withstands the most stress also stretch the least?'),
-      lead:t('東レの炭素繊維T300とT700Sは、引張弾性率がともに230 GPaです。一方、引張強度は3,530 MPaと4,900 MPa。弾性域で同じ応力をかけたときの伸び方は似ていても、破断までに耐える応力はT700Sのほうが約39%大きくなります。','Toray reports the same tensile modulus, 230 GPa, for T300 and T700S. Their tensile strengths are 3,530 and 4,900 MPa. Similar stretching under a small applied stress can coexist with a 39% difference in strength.'),
+      description:t('炭素繊維6品種の引張強度、弾性率、密度を比較。等質量の繊維が支える力と伸びを計算し、炭素化時の延伸と結晶構造の関係をたどる。','Compare strength, stiffness and density for six carbon fibres. Calculate extension at equal mass and see how drawing during carbonisation affects structure.'),
+      question:t('同じ重さの繊維で、切れにくさと伸びにくさを両立できるか。','Would you choose the same fibre to carry a load as to limit extension?'),
+      lead:t('長さ1 mの炭素繊維を100 MPaの応力で引っ張ると、T300もT700SCも約0.43 mm伸びる。ところが、切れるまでに耐えられる応力はT700SCの方が約39%大きい。繊維の「強さ」を一つの数字で表そうとすると、この違いを見落とす。東レの6品種を使って、荷重を支える場合と、寸法を保つ場合を考えよう。','Under 100 MPa of tension, a metre of T300 or T700SC carbon fibre extends by about 0.43 mm. Yet T700SC sustains about 39% more stress before failure. Which grade would you choose to carry a load, and which to hold a dimension? Six Toray grades show how the answers can differ.'),
       refs:manual,
-      figure:t('密度と引張特性を6品種で比べる','Six grades plotted against density'),
-      guide:t('縦軸を強度から弾性率に切り替え、T1100GとM60Jの位置を比べてください。品種を選ぶと密度で割った値も表示します。','Switch the vertical axis from strength to modulus and watch T1100G and M60J. Select a grade to see both properties divided by density.'),
-      caption:t('標準・中・高弾性率の各区分から2品種ずつ選択。横軸は密度1.75〜1.95 g/cm³を拡大しています。表は左から品種、密度、引張強度、引張弾性率。樹脂含浸ストランド試験による引張特性の公称値です。','We selected two grades from each modulus class. The density axis spans 1.75–1.95 g/cm³. The table gives grade, density, tensile strength and modulus. Nominal tensile properties were measured on resin-impregnated strands.'),
-      credit:refs(manual,sheets),
+      figure:t('炭素繊維6品種の密度と引張特性','Density and tensile properties of six fibres'),
+      guide:t('縦軸を引張強度から弾性率に切り替え、T1000GとM60Jを比べよう。品種を選ぶと、密度で割った値と100 MPaでの弾性ひずみが分かる。','Switch from strength to modulus and compare T1000G with M60J. Select a grade to see its specific properties and calculated elastic strain at 100 MPa.'),
+      caption:t('横軸は密度の1.75〜1.95 g/cm³を拡大した。表の列は品種、密度、引張強度、引張弾性率。樹脂含浸ストランド試験による代表値で、設計許容値ではない。','The density scale spans 1.75–1.95 g/cm³. The table lists grade, density, strength and modulus. The tensile data are typical impregnated-strand results, not design allowables.'),
+      credit:manual,
       sections:[
-        [t('応力とひずみのグラフで何を見るか','Two readings from a stress–strain curve'),
-        t('力を断面積で割ると応力、伸びを元の長さで割るとひずみです。縦軸に応力、横軸にひずみを取ると、弾性率は弾性域での傾き、引張強度は耐えた最大の引張応力です。','Stress is force per cross-sectional area. Strain is extension divided by original length. On a plot of stress against strain, modulus measures the elastic slope. Tensile strength is the highest tensile stress sustained.'),refs(carbon,zhou),
-        t('この6品種の中で引張強度が最大なのはT1100Gの7,000 MPa、弾性率が最大なのはM60Jの588 GPaです。仮に応力を100 MPaとし、線形弾性を仮定すると、ひずみはT1100Gで約0.031%、M60Jで約0.017%です。','T1100G has the highest strength in this set at 7,000 MPa. M60J has the highest modulus at 588 GPa. Assuming linear elasticity at a stress of 100 MPa, strain would be about 0.031% for T1100G and 0.017% for M60J.'),sheets],
-        [t('重さと長さが同じならどうなるか','Comparing fibres of equal mass and length'),
-        t('一様な棒の質量を m、長さを L、密度を ρ とすると、断面積は m/(ρL) です。同じ質量と長さなら、耐えられる引張力の目安は引張強度を密度で割った比強度に、軸方向のばね定数は比弾性率 E/ρ に比例します。','A uniform rod of mass m, length L and density ρ has cross-section m/(ρL). At fixed mass and length, its ideal tensile load capacity scales with strength divided by density. Its axial spring constant scales with specific modulus E/ρ.'),manual,
-        t('T1100Gの比強度は約3,911 kN·m/kgで、M60Jの約1.98倍です。逆にM60Jの比弾性率は約305 MN·m/kgで、T1100Gの約1.68倍。これは繊維方向だけを考えた換算で、積層板の強度や設計許容値には使えません。','T1100G has a specific strength of about 3,911 kN·m/kg, 1.98 times that of M60J. M60J has a specific modulus of about 305 MN·m/kg, 1.68 times that of T1100G. These axial comparisons do not establish laminate properties or design allowables.'),sheets],
-        [t('繊維の中で何が違うのか','What changes inside a fibre?'),
-        t('Johnsonは、弾性率と炭素層面の配向、強度と欠陥や組織の関係を整理しています。ZhouらはT300の受入材と1,400 ℃、1,600 ℃で熱処理した繊維を単繊維引張試験と透過電子顕微鏡で調べ、微結晶間の荷重伝達に着目しました。','Johnson linked modulus to the alignment of carbon layers and strength to flaws and structural organisation. Zhou and colleagues studied as-received T300 and fibres heat-treated at 1,400 and 1,600 °C, combining single-fibre tension tests and transmission electron microscopy to examine load transfer between crystallites.'),refs(carbon,zhou),
-        t('公称値の表には個々の試験結果の分布がありません。配向の影響を確かめるには、試験長をそろえた単繊維で、配向分布と弾性率を測り、破断起点の観察結果を強度の分布と突き合わせるのが一案です。','The nominal values give no distribution of individual tests. One way to probe the role of orientation would be to measure alignment and modulus at a common gauge length, then compare fracture origins with the distribution of single-fibre strengths.'),refs(manual,zhou)]
+        [t('同じだけ伸びても、破断荷重は違う','Equal extension, different breaking loads'),
+         t('引張試験で繊維に加えた力を断面積で割ると応力、伸びを元の長さで割るとひずみになる。応力とひずみの関係を直線で近似したとき、その傾きが引張弾性率 E だ。T300とT700SCはいずれも230 GPa。冒頭の伸びは、1,000 mmに100 MPaと230,000 MPaの比を掛けて求めた。','Stress is force divided by cross-sectional area. Strain is extension divided by initial length. In a linear approximation, the slope of stress against strain is the tensile modulus E. Both grades have E = 230 GPa. Multiply 1,000 mm by 100 MPa / 230,000 MPa to reproduce the extension.'),
+         manual,
+         t('一方、引張強度は破断までの最大応力を表す。断面積を1 mm²と仮定すると、1 MPaは1 Nの荷重に対応する。T300の3,530 MPaとT700SCの4,900 MPaの差は、力に直すと1,370 Nだ。中弾性率のT800HとT1000Gでも、弾性率はともに294 GPaだが、強度には約16%の差がある。','Tensile strength is the maximum stress sustained in the test. For a hypothetical area of 1 mm², each MPa corresponds to 1 N. The difference between 3,530 and 4,900 MPa amounts to 1,370 N. T800H and T1000G also share a modulus, 294 GPa, yet their strengths differ by 16%.'),
+         manual],
+        [t('長さ1 m、質量1 gにそろえる','One metre and one gram'),
+         t('同じ質量を使えるなら、密度の小さい繊維ほど太くできる。長さ L、質量 m、密度 ρ の一様な束では、繊維の総断面積は m/(ρL)。強度を σ とすると、破断荷重の目安は (σ/ρ)×m/L となる。長さと質量を固定した途端に、比強度 σ/ρ が力の大小を決める。','A less dense fibre gives more area for the same mass. A uniform bundle of length L, mass m and density ρ has a fibre area of m/(ρL). Multiplying by strength σ gives a nominal breaking load of (σ/ρ) × m/L. At fixed mass and length the deciding factor is specific strength.'),
+         manual,
+         t('全繊維が均等に荷重を負担すると仮定しよう。1 m、1 gでの計算値はT1000Gが約3.54 kN、M60Jが約1.98 kN。逆に、同じ力で伸びを小さくしたければ、軸方向のばね定数 (E/ρ)×m/L² を比べる。M60Jの比弾性率はT1000Gの約1.87倍で、伸びは約54%に抑えられる。','Assume equal load sharing. For 1 m and 1 g the estimates are 3.54 kN for T1000G and 1.98 kN for M60J. To limit extension, compare axial stiffness (E/ρ) × m/L². The specific modulus of M60J is 1.87 times that of T1000G, so it extends only about 54% as far under the same force. For the same fibre length, doubling the mass doubles both stiffness and load capacity. The two performance ratios stay fixed.'),
+         manual],
+        [t('炭素化の途中で繊維を引くとどうなるか','Drawing the fibre during carbonisation'),
+         t('弾性率が変わる過程を、Yuらはポリアクリロニトリル（PAN）系繊維で調べた。1,400℃の炭素化工程で延伸率を0、5、10、15%に変え、続いて無張力で2,400℃まで加熱して黒鉛化した。延伸率10%の試料では、単繊維の弾性率が408.6 GPaに達した。','Yu and colleagues drew polyacrylonitrile (PAN) fibres by 0, 5, 10 or 15% during carbonisation at 1,400 °C. They then graphitised the fibres at 2,400 °C without tension. The single-filament modulus reached 408.6 GPa after 10% drawing.'),
+         draw,
+         t('X線回折から推定した黒鉛層の面内の結晶子サイズは、延伸なしで3.94 nm、10%で8.78 nm、15%では5.13 nmに戻った。引くほど結晶子が大きくなるわけではない。市販品の強度差の原因を調べるには、同じ試験長での単繊維の破断応力の分布と、破断が始まった場所の観察も組み合わせたい。','The in-plane crystallite size inferred from X-ray diffraction rose from 3.94 nm at zero draw to 8.78 nm at 10%, then fell to 5.13 nm at 15%. To explain the commercial strength differences, one could compare failure stress distributions at a common gauge length and examine fracture origins. The test geometry matters here. Yu’s group pulled individual filaments, whereas Toray reports resin-impregnated bundles. None of the four laboratory draw ratios can be assigned to a commercial grade from this comparison.'),
+         refs(draw,manual)]
       ],
       see:[related('hardness','ダイヤモンドの硬さ','Diamond hardness'),related('wire','銅線とアルミ線の質量','Copper and aluminium wire mass'),notes('6-c',t('炭素','Carbon'))],
-      sources:refs(manual,sheets,carbon,zhou)
+      sources:refs(manual,draw)
     },
     'element-history':{
       description:t('元素の発見年を118元素の周期表でたどります。ニホニウムの初合成・発見認定・命名、アルミニウムの単離を例に、PubChemの年を読み解きます。','Explore discovery dates for 118 elements and see why synthesis, recognition and naming give different dates for nihonium.'),

@@ -53,15 +53,38 @@ for (const lang of ['ja','en']) {
     const a=stories[id]
     const category=plan.find(g=>g.topics.some(row=>row[2]===id))
     const shared=sharedTopics.get(id)
-    const group=category.topics.filter(row=>row[2])
-    const indexLabel=choose('この分野の'+group.length+'本','In this subject')
-    const sectionIndex=`<details class="field-index">
-      <summary>${indexLabel}</summary>
-      <nav aria-label="${t(category.name)}">${group.map(row=>{
-        const pos=number(live.indexOf(row))
-        const label=`<small>${choose('第'+pos+'回','Article '+pos)}</small><span>${t(row[0])}</span>`
-        return row[2]===id?`<strong aria-current="page">${label}</strong>`:`<a href="${href(row[2])}">${label}</a>`
-      }).join('')}</nav>
+    const reader=plan.slice(0,2).includes(category)
+    const articleLinks=subject=>subject.topics.filter(row=>row[2]).map(row=>{
+      const pos=number(live.indexOf(row))
+      const label=`<small>${reader?pos:choose('第'+pos+'回','Article '+pos)}</small><span>${t(row[0])}</span>`
+      return row[2]===id?`<strong aria-current="page">${label}</strong>`:`<a href="${href(row[2])}">${label}</a>`
+    }).join('')
+    const tocTitle=choose('目次','On this page')
+    const relatedHeading=choose('関連ページ','Related reading')
+    const sourceHeading=choose('出典と再計算','Sources and calculations')
+    const entries=[['figure',a.figure],...a.sections.map(([heading],j)=>['section-'+(j+1),heading]),['related',relatedHeading],['sources',sourceHeading]]
+    const rails=reader?`<div class="reader-tools">
+        <details class="series-index">
+          <summary>${choose('記事一覧','Articles')}</summary>
+          <nav aria-label="${t(first.title)}">
+            <a class="rail-title" href="${href(first.id)}">${t(first.title)}</a>
+            ${plan.map(subject=>`<details class="rail-group"${subject===category?' open':''}>
+              <summary>${t(subject.name)}</summary>
+              <div>${articleLinks(subject)}</div>
+            </details>`).join('')}
+          </nav>
+        </details>
+        <details class="outline">
+          <summary>${tocTitle}</summary>
+          <nav aria-label="${tocTitle}">
+            <div class="rail-title">${tocTitle}</div>
+            ${entries.map(([anchor,heading])=>`<a href="#${anchor}">${heading}</a>`).join('')}
+          </nav>
+        </details>
+      </div>`:''
+    const sectionIndex=reader?'':`<details class="field-index">
+      <summary>${choose('この分野の'+category.topics.length+'本','In this subject')}</summary>
+      <nav aria-label="${t(category.name)}">${articleLinks(category)}</nav>
     </details>`
     const trail=`<nav class="breadcrumbs" aria-label="${choose('現在位置','Breadcrumb')}">
       <a href="${home}">Features</a><a href="${href(first.id)}">${t(first.title)}</a><a href="${href(first.id)}#${category.id}">${t(category.name)}</a>
@@ -74,7 +97,9 @@ for (const lang of ['ja','en']) {
       const label=choose('第'+no+'回','Article '+no)
       return `<a rel="${prev?'prev':'next'}" href="${href(row[2])}"><small>${prev?'← '+label:label+' →'}</small>${headline(t(row[0]))}</a>`
     }
-    const story=`<main class="bussei-frame story">
+    const story=`<main class="bussei-frame story${reader?' reader':''}">
+      ${rails}
+      <div class="story-content">
       <div class="story-path">${trail}${cross}${sectionIndex}</div>
       <article>
         <div class="feature-cover">
@@ -92,16 +117,16 @@ for (const lang of ['ja','en']) {
           ${id==='solar'?'<!-- '+solarNotice+' -->':''}<figcaption>${a.caption}<div class="refs">${a.credit}</div></figcaption>
         </figure>
         <div class="column">
-         ${a.sections.map(([title,p,c,q,d])=>`<section><h2>${title}</h2><p>${p}</p>${c?'<div class="refs">'+c+'</div>':''}<p>${q}</p>${d?'<div class="refs">'+d+'</div>':''}</section>`).join('')}
-         <aside><h2>${choose('関連ページ','Related reading')}</h2><div class="related-links">${a.see.join('')}</div>
-         <h2>${choose('出典と再計算','Sources and calculations')}</h2>
+         ${a.sections.map(([title,p,c,q,d],j)=>`<section id="section-${j+1}"><h2>${title}</h2><p>${p}</p>${c?'<div class="refs">'+c+'</div>':''}<p>${q}</p>${d?'<div class="refs">'+d+'</div>':''}</section>`).join('')}
+         <aside><h2 id="related">${relatedHeading}</h2><div class="related-links">${a.see.join('')}</div>
+         <h2 id="sources">${sourceHeading}</h2>
          <div class="refs">${a.sources}<br>${choose('資料確認日','Accessed')} ${checked} · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${id}">${choose('取得手順・利用条件・計算式','Methods and calculations (in Japanese)')} ↗</a></div></aside>
          ${cross}
          <nav class="trail" aria-label="${t(first.title)}${choose('の記事を移動',' navigation')}">
           ${neighbor(-1)}<a class="back-index" href="${href(first.id)}#article-${id}">${t(first.title)}${choose('の目次',' contents')}</a>${neighbor(1)}
          </nav>
         </div>
-      </article></main>`
+      </article></div></main>`
     page(id+'/',t(topic)+' | Bussei Features',escape(a.description||a.question),story)
   })
   function page(path,title,description,content){

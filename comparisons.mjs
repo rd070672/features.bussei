@@ -11,15 +11,11 @@ export function metalSummary(key){
   return {points,firstYear,year,last,change:last-first,gap:goal-last}
 }
 
-// Cedillos-Barraza et al., Table 1. Formula, temperature (K), uncertainty (K).
-export const carbides={
-  Ta:['TaC₁.₀₀',4041,77],Ta80:['Ta₀.₈Hf₀.₂C',4178,82],mixed:['Ta₀.₅Hf₀.₅C',4077,78],
-  Hf80:['Ta₀.₂Hf₀.₈C',4120,80],Hf:['HfC₀.₉₈',4232,84]
-}
-export function interval(key,celsius){
-  const [,kelvin,u]=carbides[key],center=kelvin-(celsius?273.15:0)
-  return {center,u,lo:center-u,hi:center+u}
-}
+// Qu et al. (2026), Table 1. Survey values, °C.
+export const carbides={Hf:['HfC',3900],Ta:['TaC',3800],Zr:['ZrC',3530],Ti:['TiC',3067]}
+export const meltingPoint=(key,celsius)=>carbides[key][1]+(celsius?0:273.15)
+// Zheng et al. (2025), Table 1. wt% HfC, relative density %, thickness mm, time s, reported mm/s.
+export const ablation=[[5,98.2,5.1,245,.0208],[10,99.9,5.3,302,.0175],[15,99.9,5.1,241,.0211],[20,97.1,5.2,224,.0232]]
 
 // IEA (2021). Tenths of a kg per vehicle. Null denotes no separate amount listed.
 export const carInputs={

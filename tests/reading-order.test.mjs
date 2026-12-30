@@ -35,19 +35,29 @@ for(const en of [false,true]){
     }
     for(const group of plan)for(const [,,slug] of group.topics){
       const story=html(slug)
-      const menu=story.split('<details class="field-index">')[1].split('</details>')[0]
+      const reader=plan.indexOf(group)<2
+      const menu=story.split(reader?'<details class="rail-group" open>':'<details class="field-index">')[1].split('</details>')[0]
+      if(reader){
+        const index=story.split('<details class="series-index">')[1].split('<details class="outline">')[0]
+        assert.equal(index.match(/class="rail-group"/g).length,6)
+        assert.equal(index.match(/aria-current="page"/g).length,1)
+        const toc=story.split('<details class="outline">')[1].split('</details>')[0]
+        const anchors=[...toc.matchAll(/href="#([^"]+)"/g)].map(m=>m[1])
+        assert.deepEqual(anchors,['figure',...articles(en,data)[slug].sections.map((_,i)=>'section-'+(i+1)),'related','sources'])
+        for(const id of anchors)assert.equal(story.split(' id="'+id+'"').length,2)
+      }else assert.ok(!story.includes('reader-tools'))
       const links=[...menu.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1])
       assert.deepEqual(links,group.topics.filter(r=>r[2]!==slug).map(r=>prefix+r[2]+'/'))
       assert.equal((menu.match(/aria-current="page"/g)||[]).length,1)
-      assert.ok(menu.includes('aria-current="page"><small>'+(en?'Article ':'第')+number(slug)))
+      assert.ok(menu.includes('aria-current="page"><small>'+(reader?'':en?'Article ':'第')+number(slug)))
       assert.ok(story.includes('data-number="'+number(slug)+'"><span>'+titles[0]+' / '))
       assert.ok(story.includes('SOURCES.md#source-'+slug+'"'))
       assert.doesNotMatch(story,/特集[１２12]|Series [12]\b|Browse Feature [12]\b/)
     }
   })
-  test('元素・資源・経済の本文と図に出典を置き、計算と検証案も段落ごとに区別する '+prefix,()=>{
+  test('第1・第2分野の本文と図に出典を置き、計算と検証案も段落ごとに区別する '+prefix,()=>{
     const a=articles(en,data)
-    for(const [,,slug] of plan[0].topics){
+    for(const [,,slug] of plan.slice(0,2).flatMap(g=>g.topics)){
       const story=a[slug]
       assert.match(story.refs,/href="https:/)
       assert.match(story.credit,/href="https:/)
@@ -60,7 +70,8 @@ for(const en of [false,true]){
         }
       }
       for(const [,ref] of JSON.stringify(story).matchAll(/<a href=\\"https:.*?\\">(.*?) ↗<\/a>/g)){
-        assert.doesNotMatch(ref,/\b(19\d\d|20[01]\d|202[0-3])\b/)
+        // A four-digit article number (e.g. Materials Art. 1903) is not a publication year.
+        assert.doesNotMatch(ref.replace(/Art\. \d+\b/g,''),/\b(19\d\d|20[01]\d|202[0-3])\b/)
       }
     }
     const cu=render('byproducts',{key:'Cu',ppm:10,recovery:80},en,data)

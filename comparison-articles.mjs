@@ -15,10 +15,9 @@ export function comparisons(en,t,link,notes,app){
   const panel=dated('https://www.meti.go.jp/shingikai/sankoshin/seizo_sangyo/mining/pdf/001_03_00.pdf#page=19','経産省「ベースメタルの自給率目標の推移と評価」2024年10月28日、鉱業小委員会資料3、p. 19','METI · Base metal targets, mining committee paper 3, 28 October 2024, p. 19')
   const white=dated('https://www.enecho.meti.go.jp/about/whitepaper/2025/pdf/2_1.pdf#page=3','資源エネルギー庁「エネルギー白書2025」第3部第1章第1節','ANRE · Energy White Paper 2025, Part 3, Ch. 1, §1')
   const refining=link('https://internationalcopper.org/wp-content/uploads/2026/10/ICA-LCA-Global-Summary-2026.pdf#page=5','International Copper Association · Life Cycle Assessment Summary Report, Global 2026, p. 5')
-  const heat=doi('10.1038/srep37962','Cedillos-Barraza et al. · Sci. Rep. 6 (2016) 37962, Table 1 &amp; Fig. 4a')
-  const heatMethods=link('https://pmc.ncbi.nlm.nih.gov/articles/PMC5131352/','Cedillos-Barraza et al. (2016) · Methods &amp; Fig. 3')
-  const oxidation=doi('10.1111/jace.18941','Scott et al. · J. Am. Ceram. Soc. 106 (2023) 3116–3126, abstract')
-  const units=link('https://www.nist.gov/pml/owm/si-units-temperature','NIST · SI Units, Temperature')
+  const heat=link('https://www.mdpi.com/2079-4991/16/11/693','Qu et al. · Nanomaterials 16 (2026) 693, Table 1')
+  const ablate=link('https://www.mdpi.com/2075-4701/15/8/925','Zheng et al. · Metals 15 (2025) 925, §2, Table 1')
+  const oxides=link('https://www.mdpi.com/2075-4701/15/8/925','Zheng et al. · Metals 15 (2025) 925, §§3–4')
   const iea=link('https://www.iea.org/data-and-statistics/charts/minerals-used-in-electric-cars-compared-to-conventional-cars','IEA (2021) · Minerals used in electric cars compared to conventional cars, Paris, 5 May')
   const summary=link('https://www.iea.org/reports/the-role-of-critical-minerals-in-clean-energy-transitions/executive-summary','IEA · The Role of Critical Minerals in Clean Energy Transitions (2021), executive summary')
   const pencea=link('https://www.globeco.ro/wp-content/uploads/vol/split/vol_11_no_1/geo_2023_vol11_no1_art_007.pdf#page=5','Pencea · Global Economic Observer 11 (2023), Table 4, p. 65')
@@ -73,27 +72,33 @@ export function comparisons(en,t,link,notes,app){
       sources:refs(fy8,fy7,panel,evaluation,white,discontinuity,refining)
     },
     melting:{
-      description:t('炭化ハフニウムと炭化タンタルの融点をレーザー加熱実験の原表から比較。測定の不確かさと酸化試験から、耐熱温度との違いを解説します。','Compare laser melting data for hafnium and tantalum carbides. Explore uncertainty and see what an oxidation test reveals about service temperature.'),
-      question:t('炭化ハフニウムの融点は約3,959 ℃。酸素があるとどうなる？','Hafnium carbide melts near 3,959 °C. What changes in oxygen?'),
-      lead:t('炭化ハフニウム HfC₀.₉₈ の融点は、レーザー加熱実験で4,232 ± 84 K、摂氏で約3,959 ± 84 ℃と報告されました。一方、組成の異なる炭化ハフニウムを酸素にさらした別の実験では、1,300 ℃で表面に酸化物の層ができました。固体のままでも材料は変化します。','A laser heating study reported a melting point of 4,232 ± 84 K, about 3,959 ± 84 °C, for HfC₀.₉₈. In a separate experiment, hafnium carbides with different carbon contents formed oxide layers in oxygen at 1,300 °C. A solid can change long before it melts.'),
-      refs:refs(heat,units,oxidation),
-      figure:t('炭化物の融点を不確かさとともに比べる','Compare melting points with their uncertainties'),
-      guide:t('組成を選ぶと、測定の中心値が最も高い試料との差が出ます。Kと℃を切り替え、横線の幅も比べてください。','Choose a composition to compare its central value with the highest one. Switch between K and °C and watch the widths of the bars.'),
-      caption:t('2016年の同一論文の実験値5件。点は中心値、横線は著者が示した±の範囲。摂氏は K の数値から273.15を引き、整数に丸めています。組成式の下付き数字は原子数の比を示します。','Five experimental values from one 2016 study. Points mark central values and bars show the authors’ uncertainty ranges. We subtract 273.15 and round to the nearest degree for °C. Subscripts give atomic ratios.'),
-      credit:refs(heat,units,cc+' · '+t('表1の実験値を抜粋し、単位換算・作図','Experimental row of Table 1, converted and replotted')),
+      description:t('炭化ハフニウムなど4種の融点と、タングステン複合材の2,800℃での貫通時間を比較。酸化層と気孔に注目し、融点から使用温度を決められない理由を解説する。','Compare melting points for four carbides with burn-through times for W–HfC at 2,800 °C. Explore the roles of oxides, porosity and specimen thickness.'),
+      question:t('融点が約3,900℃の炭化ハフニウムを増やすと、熱に耐える時間は延びるか。','Will adding more hafnium carbide, which melts near 3,900 °C, extend time to failure?'),
+      lead:t('タングステン（W）に炭化ハフニウム（HfC）を加えた板を2,800℃で加熱した。HfCが質量の10%を占める板は、貫通するまで302秒もった。同じ試験でHfCを20%に増やすと、貫通までの時間は224秒に短くなった。融点が約3,900℃の成分を増やしても、板が長持ちしなかったのはなぜだろう。','A tungsten plate containing 10% hafnium carbide (HfC) by mass lasted 302 seconds in a burn-through test at 2,800 °C. A plate with 20% HfC lasted only 224 seconds. Why did adding more of a constituent that melts near 3,900 °C fail to extend the life of the plate?'),
+      refs:refs(heat,ablate),
+      figure:t('炭化物の融点と複合材の貫通時間','Carbide melting points and composite burn-through times'),
+      guide:t('上の図で炭化物を選び、融点を℃とKで切り替えよう。下の表は別の試験で、Wに加えたHfCの質量割合を変えた。厚さを貫通時間で割った値を論文の報告値と比べられる。','Select a carbide and toggle °C and K. The separate table varies the mass fraction of HfC in tungsten. Compare published rates with thickness divided by burn-through time.'),
+      caption:t('上図は総説の代表値。換算は K = ℃ + 273.15 とし整数に丸めた。下表はZhengらの表1。再計算には公表桁の厚さと時間を使った。各炭化物の融点と複合材の試験温度を区別したい。','Survey values rounded to whole degrees after conversion using K = °C + 273.15. Rates are recalculated from the displayed thicknesses and times in Zheng et al., Table 1. Only the composites underwent the ablation test.'),
+      credit:refs(heat,ablate),
       sections:[
-        [t('54 Kの差をどう読むか','What does a gap of 54 K tell us?'),
-        t('タンタルとハフニウムの比が4対1の Ta₀.₈Hf₀.₂C は4,178 ± 82 Kです。HfC₀.₉₈ との差は54 Kですが、前者の範囲は4,096〜4,260 K、後者は4,148〜4,316 K。二つの範囲には重なりがあります。','Ta₀.₈Hf₀.₂C, with four tantalum atoms per hafnium atom on average, gave 4,178 ± 82 K. Its central value is 54 K below that for HfC₀.₉₈. Their ranges, 4,096–4,260 K and 4,148–4,316 K, overlap.'),heat,
-        t('この5組成で最高の中心値を示したのは HfC₀.₉₈ です。範囲の重なりだけで差の有意性は判定できません。共通の校正誤差が差を取ると相殺されるか、試料ごとに放射率の誤差がどう異なるかで、差の不確かさが変わるためです。','HfC₀.₉₈ has the highest central value of the five. Overlap alone cannot establish statistical significance. Uncertainty in the difference depends on which calibration errors cancel and how the emissivity errors vary between samples.'),refs(heat,heatMethods)],
-        [t('まぶしい試料の温度をどう決めるか','Reading temperature from a glowing sample'),
-        t('Cedillos-Barrazaらはアルゴン圧0.3 MPaで試料の表面をレーザー加熱しました。冷却中、液体が固まるときの潜熱で温度低下が一時的に緩みます。この変化と、表面で反射する光の信号を組み合わせて相変化を調べました。','Cedillos-Barraza and colleagues heated the surface with a laser in argon at 0.3 MPa. As liquid solidifies, latent heat slows cooling. The team examined this feature in the cooling curve alongside changes in reflected light.'),heatMethods,
-        t('放射温度計で同じ明るさを観測しても、光を放射しやすい表面とそうでない表面では温度が異なります。著者らは放射率に相対10%の不確かさを仮定し、測定値のばらつき、温度計の校正と合わせて温度の不確かさを算出しました。','Two surfaces can appear equally bright to a pyrometer at different temperatures if their emissivities differ. The authors assumed 10% relative uncertainty in spectral emissivity and propagated it alongside variation in the data and uncertainty in the instrument calibration.'),heatMethods],
-        [t('使用温度を決めるには何が足りないか','What would establish a service temperature?'),
-        t('Scottらは炭素とハフニウムの原子数比が0.65、0.81、0.94の試料を、酸素圧0.8 mbar、1,300 ℃で酸化させました。すべての試料で多層の酸化皮膜が生じ、最外層には多孔質の酸化ハフニウムが見られました。','Scott and colleagues oxidised samples with carbon-to-hafnium atomic ratios of 0.65, 0.81 and 0.94 at 1,300 °C and an oxygen pressure of 0.8 mbar. All formed multilayer scales with porous hafnium oxide at the surface.'),oxidation,
-        t('1,300 ℃はこの試験の温度であり、酸化が始まる温度でも、使用できる上限でもありません。同じ組成・気孔率で試験片をそろえ、雰囲気と保持時間を変えて、酸化層の厚さと残存強度の両方を測る必要があります。','The 1,300 °C test establishes neither the onset of oxidation nor an operating limit. A follow-up could hold composition and porosity constant, vary atmosphere and exposure time, and measure both oxide thickness and retained strength.'),oxidation]
+        [t('融点と部品が機能を失う温度','Melting and loss of function'),
+         t('Quらが2026年の総説にまとめた融点は、HfCが3,900℃、炭化タンタル（TaC）が3,800℃、炭化ジルコニウム（ZrC）が3,530℃、炭化チタン（TiC）が3,067℃だ。複数の文献を集めた代表値で、同じ装置で一斉に測った結果ではない。HfCとTaCの差を100℃ちょうどの精度で保証する表でもない。','A 2026 review by Qu and colleagues lists HfC at 3,900 °C, tantalum carbide at 3,800 °C, zirconium carbide at 3,530 °C and titanium carbide at 3,067 °C. These are representative values from several sources. The 100 °C gap between HfC and TaC has no assigned uncertainty from a common measurement campaign.'),
+         heat,
+         t('融点は、所定の圧力や組成で固体と液体が共存できる温度の目安になる。これに対し、高温の流れにさらした板では、表面の化学反応や生成物の脱落によっても厚さが減る。こうした損耗をアブレーションと呼ぶ。板の裏側まで穴が開けば、周囲に固体が残っていても遮熱板の役割は果たせない。','Melting describes coexistence of solid and liquid at specified pressure and composition. In a hot gas stream, surface reactions and removal of reaction products can also consume a plate. Such loss of material is called ablation. A thermal shield can be perforated while much of it is still solid.'),
+         refs(heat,ablate)],
+        [t('厚さの違いを補って比べる','Accounting for different thicknesses'),
+         t('ZhengらはWにHfCを5、10、15、20質量%加え、加熱中心の温度を放射温度計で測った。設定は2,800℃、報告された変動幅は±25℃だ。論文の抄録には酸素・アセチレン炎、実験方法にはアルゴンと水素のプラズマ噴流と記載されている。雰囲気を再現するには、この食い違いを著者に確認する必要がある。','Zheng and colleagues tested 5, 10, 15 and 20 wt% HfC, monitoring the heated centre by infrared thermometry at 2,800 °C with fluctuations of ±25 °C. The abstract specifies an oxyacetylene flame but the methods describe an argon–hydrogen plasma jet. Reproducing the atmosphere requires clarification from the authors.'),
+         ablate,
+         t('10%材は厚さ5.3 mm、20%材は5.2 mmだ。厚さを貫通時間で割ると、それぞれ毎秒0.0175 mmと0.0232 mm。厚さの差を考慮しても、20%材の平均損耗速度は約32%大きい。この比は表の丸め前の割り算から求めた。試験中のどの瞬間も一定の速さで削れたことまでは意味しない。15%材では、表の厚さと時間から求めた0.0212 mm/sと報告値の0.0211 mm/sに末尾1桁の差がある。','Divide 5.3 mm by 302 s for the 10% plate and 5.2 mm by 224 s for the 20% plate. The rates are 0.0175 and 0.0232 mm/s. Using the unrounded quotients, the second plate lost thickness about 32% faster. These averages over the full test cannot resolve changes in rate as the surface evolved. For the 15% plate, 5.1 mm divided by 241 s rounds to 0.0212 mm/s. The published rate is 0.0211 mm/s. The displayed precision does not justify correcting either column to force agreement.'),
+         ablate],
+        [t('表面で生じた酸化物を追う','What formed on the surface?'),
+         t('著者らは10%材で、酸化物HfW₂O₈の緻密な層にHfO₂の粒子が分散していることに注目した。HfCをさらに増やした試料では酸化物が層状に分かれる。二つの酸化物は温度が変わったときの伸び縮みが違うため、その境界に微小な亀裂が生じやすくなると著者らは解釈した。','The authors highlight a dense HfW₂O₈ layer with dispersed HfO₂ particles at 10% HfC. At higher additions the oxides separated into layers. The team proposes that mismatch in thermal expansion promotes microcracking where the two oxides meet.'),
+         oxides,
+         t('もう一つの違いは焼結後の密度だ。理論密度に対する割合は10%材で99.9%、20%材で97.1%だった。添加量だけの効果を調べるには、相対密度と厚さをそろえ、途中で加熱を止めた試料の断面で亀裂と気孔を数えたい。今回の結果が示すのは、実験した4条件のうち10%材の損耗が最も遅かったことだ。','Relative density also differed, at 99.9% for the 10% plate and 97.1% for the 20% plate. A follow-up could match thickness and density and count pores and cracks in cross-sections after interrupted exposures. The 10% plate had the slowest loss among the four tested conditions.'),
+         refs(ablate,oxides)]
       ],
       see:[story('hardness','ダイヤモンドの硬さ','Diamond hardness'),story('thermal','低温の熱伝導率','Low-temperature thermal conductivity'),app('ai','equilibrium','Data &amp; AI · '+t('有限温度の相平衡','Finite-temperature phase equilibria'))],
-      sources:refs(heat,heatMethods,oxidation,units)
+      sources:refs(heat,ablate)
     },
     'ev-minerals':{
       description:t('EVはエンジン車の約6倍の鉱物を使うというIEAの比較を再計算。黒鉛・銅など8品目の内訳と、電池の種類によって変わる条件を図解します。','Recalculate the IEA comparison of mineral inputs for an electric car and a conventional car. Change the list of minerals and examine the battery assumptions.'),

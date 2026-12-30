@@ -1,6 +1,6 @@
 /* Feature numbers 10–14. Source editions and conversions are in SOURCES.md.
    Wire resistivities in ohm mm²/m and densities in g/cm³ at 20 °C. */
-export const conductors={Cu:[1/58,8.89],Al:[0.028264,2.703]}
+export const conductors={Cu:[0.0168,8.96],Al:[0.0282,2.70]}
 export function wires(mode,area,length){
   const [rc,dc]=conductors.Cu, [ra,da]=conductors.Al
   const alArea=area*({resistance:ra/rc,area:1,mass:dc/da})[mode]
@@ -10,9 +10,9 @@ export function wires(mode,area,length){
   })
 }
 
-// NIST Cryogenic Material Properties, thermal conductivity only, data range 4–300 K.
+// CryoHeatFlow 1.1.0 (NIST fits), thermal conductivity only, data range 4–300 K.
 export const fits={
-  cu300:[1.357,.3981,2.669,-.1346,-.6683,.01342,.05773,.0002147,0],
+  cu100:[2.2154,-.47461,-.88068,.13871,.29505,-.02043,-.04831,.001281,.003207],
   cu50:[1.8743,-.41538,-.6018,.13294,.26426,-.0219,-.051276,.0014871,.003723],
   al:[.07918,1.0957,-.07277,.08084,.02803,-.09464,.04179,-.00571,0],
   ss:[-1.4087,1.3982,.2543,-.6260,.2334,.4256,-.4658,.1650,-.0199]
@@ -26,14 +26,29 @@ export function conductivity(key,T){
   return 10**(poly([a,c,e,g,i],x)/poly([1,b,d,f,h],x))
 }
 
-// Selected publications, not a record sequence. null denotes ambient pressure, never vacuum.
-// K, GPa. In the first report 93 K is the upper end of an 80–93 K transition.
+// Steady one-dimensional heat flow from 300 K. Trapezoids of at most 0.25 K.
+export function heatLeak(key,cold){
+  const n=Math.ceil((300-cold)*4)
+  let previous=conductivity(key,cold),integral=0
+  if(!n)return 0
+  const step=(300-cold)/n
+  for(let i=1;i<=n;i++){
+    const next=conductivity(key,i===n?300:cold+i*step)
+    integral+=step*(previous+next)/2
+    previous=next
+  }
+  return integral*1e-6/.1 // W, 1 mm² over 100 mm
+}
+
+// Year, material, K, pressure (GPa, null = ambient), reference, DOI, criterion, zero (if paired).
+const li=['Li et al. · Nat. Commun. 17 (2026) 3276, Fig. 3','10.1038/s41467-026-69660-1']
 export const transitions={
-  ybc:[1987,'Y–Ba–Cu–O',93,null,'Wu et al. · Phys. Rev. Lett. 58, 908 (1987)','10.1103/PhysRevLett.58.908'],
-  hgc:[1993,'Hg–Ba–Ca–Cu–O',133,null,'Schilling et al. · Nature 363, 56 (1993)','10.1038/363056a0'],
-  mg:[2001,'MgB₂',39,null,'Nagamatsu et al. · Nature 410, 63 (2001)','10.1038/35065039'],
-  sh:[2015,'H₃S',203,155,'Drozdov et al. · Nature 525, 73 (2015)','10.1038/nature14964'],
-  la:[2019,'LaH₁₀',250,170,'Drozdov et al. · Nature 569, 528 (2019)','10.1038/s41586-019-1201-8']
+  mg:[2024,'MgB₂ · S5',38,null,'Qi et al. · Materials 17 (2024) Art. 1903, Table 2','10.3390/ma17081903','reported'],
+  ybc:[2025,'YBCO',91.4,null,'Jukna · Materials 18 (2025) 3890, Methods and Results','10.3390/ma18163890','onset'],
+  s3:[2026,'LSP327 · S3',32.4,null,...li,'onset'],
+  s35:[2026,'LSP327 · S3',47.1,5,...li,'onset',5.3],
+  s37:[2026,'LSP327 · S3',48.5,7,...li,'onset'],
+  la:[2026,'La–Sc–H',262,'195–268','Song et al. · Nature (2026), La–Sc–H, abstract','10.1038/s41586-026-11438-y','cooling']
 }
 
 // Each entry is a selected Nobel Prize in Physics. Themes are our own reading paths.

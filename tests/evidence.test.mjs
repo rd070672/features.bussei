@@ -2,29 +2,27 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {solarRows,solarNotice} from '../records.mjs'
-import {indents,equivalentDiagonal,vickers,fibers,specific,historyTable,datedCount,physicalThickness,solarSeries,outputMW} from '../evidence.mjs'
+import {indents,loadSeries,equivalentDiagonal,vickers,fibers,specific,historyTable,datedCount,physicalThickness,solarSeries,outputMW} from '../evidence.mjs'
 import {evidenceDefaults,evidencePlot} from '../evidence-views.mjs'
 import {controls} from '../views.mjs'
 
-test('圧痕の面積換算、表の表示桁と感度',()=>{
-  assert.equal(Object.keys(indents).length,5)
-  for(const [f,a,d,h,c] of Object.values(indents)){
-    assert.equal(+equivalentDiagonal(a).toFixed(2),d)
-    assert.ok(Math.abs(vickers(f,d,c)-h)<0.1)
-    assert.equal((100*(vickers(f,d*1.05,c)/vickers(f,d,c)-1)).toFixed(1),'-9.3')
+test('9.8 Nの平均硬さからの逆算と荷重別データ',()=>{
+  assert.equal(Object.keys(indents).length,6)
+  assert.deepEqual(loadSeries.at(-1),[9.8,...indents.diamond])
+  for(const [h,sd] of Object.values(indents)){
+    const d=equivalentDiagonal(9.8,h)
+    assert.ok(sd>0 && Math.abs(vickers(9.8,d)-h)<1e-8)
+    assert.equal((100*(vickers(9.8,d*1.05)/h-1)).toFixed(1),'-9.3')
   }
-  assert.equal(vickers(4.91,10.96,1.9501).toFixed(1),'79.7')
-  assert.equal(vickers(4.91,13.06,1.9501).toFixed(1),'56.1')
-  assert.equal(vickers(1.96,8.84,1.9184).toFixed(1),'48.1')
-  assert.equal(equivalentDiagonal(81.40).toFixed(2),'12.76')
+  assert.equal(equivalentDiagonal(9.8,208.29184).toFixed(2),'9.34')
 })
 test('炭素繊維の密度換算と6品種の引張特性',()=>{
   assert.equal(Object.keys(fibers).length,6)
-  assert.equal(fibers.T300[1],fibers.T700S[1])
-  assert.equal(Math.round(100*(fibers.T700S[0]/fibers.T300[0]-1)),39)
-  const [s,m]=specific('T1100G'),[s2,m2]=specific('M60J')
-  assert.deepEqual([s,m,s2,m2].map(Math.round),[3911,181,1979,305])
-  assert.deepEqual([(s/s2).toFixed(2),(m2/m).toFixed(2)],['1.98','1.68'])
+  assert.equal(fibers.T300[1],fibers.T700SC[1])
+  assert.equal(Math.round(100*(fibers.T700SC[0]/fibers.T300[0]-1)),39)
+  const [s,m]=specific('T1000G'),[s2,m2]=specific('M60J')
+  assert.deepEqual([s,m,s2,m2].map(Math.round),[3539,163,1979,305])
+  assert.deepEqual([(s/s2).toFixed(2),(m2/m).toFixed(2)],['1.79','1.87'])
 })
 test('118元素の座標、Ancientの除外、Nhの初合成年',()=>{
   assert.equal(new Set(historyTable.map(r=>r.key)).size,118)

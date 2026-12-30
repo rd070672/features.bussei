@@ -1,17 +1,13 @@
-import {indents,vickers,fibers,specific,historyTable,datedCount,physicalThickness,solarSeries,outputMW} from './evidence.mjs'
+import {indents,equivalentDiagonal,loadSeries,vickers,fibers,specific,historyTable,datedCount,physicalThickness,solarSeries,outputMW} from './evidence.mjs'
 
 export const evidenceDefaults={
   hardness:{key:'diamond',delta:0},
-  'carbon-fiber':{key:'T1100G',quantity:0},
+  'carbon-fiber':{key:'T1000G',quantity:0},
   'element-history':{key:'Nh',year:2004},
   'high-k':{key:'insulator',k:20},
   solar:{key:'all',year:2026}
 }
-const samples=t=>({
-  diamond:t('ダイヤモンド (111)','Diamond (111)'),
-  '111A':'cBN (111) A','111B':'cBN (111) B',
-  '001-100':'cBN (001) ⟨100⟩','001-110':'cBN (001) ⟨110⟩'
-})
+const samples=()=>({diamond:'HSD-1',SCD:'SCD (100)',PCD:'PCD',HSD2:'HSD-2',HSD3:'HSD-3',HSD4:'HSD-4'})
 const quantities=t=>[t('引張強度','Tensile strength'),t('引張弾性率','Tensile modulus')]
 const parts=t=>({
   silicon:[t('Si · チャネル','Si · Channel'),t('ゲート電圧で、ソースとドレインの間を流れる電流を調節します。','The gate voltage controls current between source and drain.')],
@@ -27,7 +23,7 @@ const filters=t=>({
 export function evidenceControls(id,state,t,slider){
   const select=(label,list)=>`<label>${label}<select name="key">${Object.entries(list).map(([k,v])=>`<option value="${k}"${k===state.key?' selected':''}>${v}</option>`).join('')}</select></label>`
   switch(id){
-    case 'hardness':return select(t('試料と圧痕の向き','Sample and orientation'),samples(t))+slider('delta',t('対角線の変化率（仮定）','Assumed change in diagonal'),'%',-10,10,1)
+    case 'hardness':return select(t('試料（9.8 N）','Sample at 9.8 N'),samples(t))+slider('delta',t('対角線の変化率（仮定）','Assumed change in diagonal'),'%',-10,10,1)
     case 'carbon-fiber':return select(t('炭素繊維の品種','Carbon fibre grade'),Object.fromEntries(Object.keys(fibers).map(k=>[k,k])))+
       `<div class="f-modes">${quantities(t).map((q,i)=>`<button type="button" name="quantity" value="${i}" aria-pressed="${i===state.quantity}">${q}</button>`).join('')}</div>`
     case 'element-history':return select(t('原子番号と元素名','Atomic number and element'),Object.fromEntries(historyTable.map(r=>[r.key,r.z+' · '+r.key+' '+t(r.ja,r.name)])))+
@@ -47,21 +43,22 @@ export const table=(head,rows)=>`<table><thead><tr>${head.map(h=>`<th scope="col
 export const row=(values,k,current)=>`<tr${k?' data-choose="'+k+'"':''}${k&&k===current?' class="match"':''}><th scope="row">${values[0]}</th>${values.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`
 
 function hardness({key,delta},t){
-  const label=samples(t),[f,area,d,,c]=indents[key]
-  const diagonal=d*(1+delta/100),hv=vickers(f,diagonal,c),shift=100*((d/diagonal)**2-1)
+  const label=samples(),f=9.8,d=equivalentDiagonal(f,indents[key][0])
+  const diagonal=d*(1+delta/100),hv=vickers(f,diagonal),shift=100*((d/diagonal)**2-1)
   const outline=(a,reference)=>{
-    const r=a*7.5
+    const r=a*5.5
     return `<path d="M-${r} 0L0 -${r}L${r} 0L0 ${r}Z" stroke="var(--${reference?'paint':'pulse'})" stroke-width="${reference?3:2}" ${reference?'fill="var(--soft)"':'fill="none" stroke-dasharray="5 3"'}/>`
   }
   return read(label[key]+t(' · 再計算 ',' · Calculated ')+hv.toFixed(1)+' GPa',t('計算値の変化','Calculated change')+' '+(shift>0?'+':'')+shift.toFixed(1)+'%')+
-    `<div class="two lab-pair">${plot(t('等面積の正方形と仮定した対角線','Equal-area square and trial diagonal'),
+    `<div class="two lab-pair">${plot(t('平均硬さから逆算した対角線と仮定した対角線','Inferred diagonal and trial diagonal'),
       `<g transform="translate(180 109)">${outline(d,true)}${outline(diagonal,false)}
-        <path d="M-${diagonal*7.5} 0H${diagonal*7.5}" stroke="currentColor"/>
+        <path d="M-${diagonal*5.5} 0H${diagonal*5.5}" stroke="currentColor"/>
         <text y="-10" text-anchor="middle" font-size="16" font-weight="600">${diagonal.toFixed(2)} µm</text></g>
         <path d="M15 225H42" stroke="var(--paint)" stroke-width="3"/><path d="M194 225H222" stroke-dasharray="5 3" stroke="var(--pulse)" stroke-width="2"/>
-        <text x="50" y="229">${t('原表の対角線','Reported diagonal')}</text><text x="230" y="229">${t('仮定した対角線','Trial diagonal')}</text>`)}
-    <div>${table([t('原表の試料','Sample'),'N','µm','GPa'],Object.entries(indents).map(([k,[f,,d,h]])=>row([label[k],f,d.toFixed(2),h.toFixed(1)],k,key)))}
-    ${note(t(`投影面積 <b>${area.toFixed(2)} µm²</b>。荷重 ${f} N と補正係数 ${c} を固定し、対角線だけを変えた試算です。`,`Projected area <b>${area.toFixed(2)} µm²</b>. The model varies only the diagonal, holding load at ${f} N and the coefficient at ${c}.`))}</div></div>`
+        <text x="50" y="229">${t('逆算した対角線','Inferred diagonal')}</text><text x="230" y="229">${t('仮定した対角線','Trial diagonal')}</text>`)}
+    <div>${table([t('試料','Sample'),'GPa ± SD',t('逆算 µm','Inferred µm')],Object.entries(indents).map(([k,[h,sd]])=>row([label[k],h.toFixed(1)+' ± '+sd.toFixed(1),equivalentDiagonal(f,h).toFixed(2)],k,key)))}
+    ${note(t('試験力はすべて9.8 N。実線は平均硬さから逆算した圧痕で、写真の実測値ではない。','All at 9.8 N. The solid outline is inferred from mean hardness. It is not a measured impression.'))}</div></div>`+
+    table(['HSD-1 · N',t('平均硬さ（GPa）','Mean hardness (GPa)'),'SD (GPa)'],loadSeries.map(([n,h,sd])=>row([n,h.toFixed(1),sd.toFixed(1)])))
 }
 function fiber({key,quantity:q},t){
   const unit=q?'GPa':'MPa',label=quantities(t)[q]
@@ -69,10 +66,10 @@ function fiber({key,quantity:q},t){
   const text=label+' ('+unit+')'
   const data=Object.entries(fibers)
   const points=data.map(([k,values])=>{
-    const right=k==='M60J',selected=key===k
+    const right=k==='M60J'||k==='T1000G',selected=key===k
     return `<g data-choose="${k}" transform="translate(${x(values[2])} ${y(values[q])})">
        <circle r="${selected?7:5}" fill="var(--${selected?'pulse':'paint'})" stroke="var(--paper)"/>
-       <text x="${right?-10:11}" text-anchor="${right?'end':'start'}" y="${q&&k==='T800S'?10:q&&k==='T1100G'?3:4}" font-size="13" font-weight="${selected?750:500}">${k}</text></g>`
+       <text x="${right?-10:11}" text-anchor="${right?'end':'start'}" y="4" font-size="13" font-weight="${selected?750:500}">${k}</text></g>`
   }).join('')
   const [s,m]=specific(key)
   return read(key+' · '+fibers[key][q]+' '+unit,t('密度','Density')+' '+fibers[key][2].toFixed(2)+' g/cm³')+
@@ -80,7 +77,7 @@ function fiber({key,quantity:q},t){
     grid(x,y,[1.75,1.80,1.85,1.90,1.95],q?[0,150,300,450,600]:[0,2000,4000,6000,8000],v=>v.toFixed(2))+points+
     `<text x="190" y="245" text-anchor="middle">${t('密度','Density')} (g/cm³)</text>`,250)}
     <div>${table([t('品種','Grade'),'g/cm³','MPa','GPa'],data.map(([k,[s,m,d]])=>row([k,d.toFixed(2),s,m],k,key)))}
-    ${note(`<b>${key}</b> · ${t('比強度','Specific strength')} ${s.toFixed(0)} kN·m/kg<br>${t('比弾性率','Specific modulus')} ${m.toFixed(0)} MN·m/kg`)}</div></div>`
+    ${note(`<b>${key}</b> · ${t('比強度','Specific strength')} ${s.toFixed(0)} kN·m/kg<br>${t('比弾性率','Specific modulus')} ${m.toFixed(0)} MN·m/kg<br>${t('100 MPaでのひずみ','Strain at 100 MPa')} ${(10/fibers[key][1]).toFixed(3)}%`)}</div></div>`
 }
 
 function periodic({key,year},t){

@@ -45,8 +45,13 @@
 .lab-key i{height:3px;background:var(--series)}
 .lab-key.line1 i,.lab-key.line3 i{background:none;border-top:3px dashed var(--series)}
 .lab-key.line3 i{border-top-style:dotted}
-.tc-mark text{font-size:13px;font-weight:600}
-.tc-mark:hover text{fill:var(--series)}
+.tc-table{table-layout:fixed;width:100%}
+.tc-table :is(th,td){white-space:normal;overflow-wrap:anywhere;text-align:left}
+.tc-table :is(th,td):last-child{width:35%}
+.tc-track{position:relative;margin-top:7px;height:6px;background:var(--soft)}
+.tc-track i{display:block;background:var(--sea);height:100%}
+.tc-track b{position:absolute;background:var(--pulse);top:-2px;width:3px;height:10px}
+@media(max-width:500px){.tc-table :is(th,td){font-size:12px;padding:10px 4px}}
 .award-path{max-width:840px;margin:0 auto}
 .award-path>div{display:grid;grid-template-columns:110px 1fr;position:relative;padding:18px 0 20px;font-size:16px;line-height:1.8}
 .award-path>div:not(:last-child):before{position:absolute;content:"";left:12px;top:40px;height:calc(100% - 5px);border-left:2px solid var(--edge)}
