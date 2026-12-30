@@ -1,3 +1,4 @@
+import {evidence} from './evidence-articles.mjs'
 import {studies} from './studies.mjs'
 import {more} from './more.mjs'
 import {mcs,sourceName,chartData,ratioKeys} from './models.mjs'
@@ -13,7 +14,7 @@ const review=link('https://pubmed.ncbi.nlm.nih.gov/26601159/','Nassar, Graedel &
 export function articles(en,data){
   const t=(ja,eng)=>en?eng:ja
   const notes=(num,label)=>{
-    const translated=en&&['3-li','27-co'].includes(num)
+    const translated=en&&['3-li','27-co','6-c','14-si'].includes(num)
     return link('https://notes.bussei.jp/'+(translated?'en/':'')+'elem/'+num,'Notes · '+label+(en&&!translated?' (in Japanese)':''))
   }
   const app=(site,path,label)=>link('https://'+site+'.bussei.jp/'+(en?'en/':'')+path,label)
@@ -22,6 +23,7 @@ export function articles(en,data){
   return {
     ...more(en,t,link,notes,app),
     ...studies(en,t,link,notes,app),
+    ...evidence(en,t,link,notes,app),
     atlas:{
       question:t('銅の鉱山生産量と精製量で、世界一の国は同じだろうか。','Do the countries that mine the most copper also refine the most?'),
       lead:t('2025年、世界で最も多く銅を採掘したのはチリで、世界の鉱山生産量の約23%を占めた。精製量の首位は中国だ。中国の世界シェアは鉱山生産では7.8%、精製では48.3%に達する。いずれも米国地質調査所（USGS）の推計値から計算した。','Chile mined more copper than any other country in 2025, accounting for about 23% of world output. China led in refining. It accounted for 7.8% of copper mined worldwide and 48.3% of copper refined, based on US Geological Survey (USGS) estimates.'),

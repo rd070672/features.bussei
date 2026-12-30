@@ -102,6 +102,8 @@ function refresh(){
   }
   const summary={
     atlas:'.readout',
+    solar:'.readout,.pv-panel',
+    'carbon-fiber':'.readout,.lab-note',
     wire:'.readout,.wire-table,.lab-note',
     discovery:'.readout,.lab-note',
     reserves:'.readout,.reading strong,.crossing',

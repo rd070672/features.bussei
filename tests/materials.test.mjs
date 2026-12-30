@@ -31,7 +31,7 @@ test('磁石全体の変化率と切片間の差を区別',()=>{
   assert.equal(slices.G-slices.D,295)
 })
 test('表示の言語、公開番号、記事内リンクと新図表',()=>{
-  const ids=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets','wire','thermal','superconductivity','nobel','discovery']
+  const ids=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets','wire','thermal','superconductivity','nobel','discovery','hardness','carbon-fiber','element-history','high-k','solar']
   for(const en of [true,false]){
     const base=en?'/en/':'/'
     for(const [i,id] of ids.entries()){

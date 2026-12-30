@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
 import { writeSitemap } from './sitemap.mjs'
 
+import {solarNotice} from './records.mjs'
 import {articles,checked} from './articles.mjs'
 import {controls,render,defaults} from './views.mjs'
 import {illustration} from './art.mjs'
@@ -18,14 +19,15 @@ const names=JSON.parse(read('countries.json'))
 const land=JSON.parse(read('land.json'))
 // Keep issue numbers stable when a topic in an earlier category is released.
 const published=plan.flatMap(g=>g.topics).filter(a=>a[2])
-const order=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets','wire','thermal','superconductivity','nobel','discovery']
+const order=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets','wire','thermal','superconductivity','nobel','discovery','hardness','carbon-fiber','element-history','high-k','solar']
 const live=order.map(id=>published.find(row=>row[2]===id))
 if(live.some(row=>!row)||new Set(live).size!==published.length)throw Error('Check publication order against plan.json')
 mkdirSync(new URL('en/',dist),{recursive:true})
 mkdirSync(new URL('cards/',dist),{recursive:true})
-for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','style.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css']) {
+for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','style.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs']) {
   copyFileSync(new URL(file,import.meta.url),new URL(file.split('/').at(-1),dist))
 }
+write('solar-notice.txt',solarNotice+'\n')
 write('data.mjs','export const data='+JSON.stringify(data)+',names='+JSON.stringify(names)+'\n')
 for (const lang of ['ja','en']) {
   const en = lang==='en'
@@ -38,7 +40,7 @@ for (const lang of ['ja','en']) {
   const choose=(ja,eng)=>en?eng:ja
   const stories=articles(en,data)
   const href=id=>'/'+prefix+id+'/'
-  const headline=text=>en?text:text.replace(/(銅線と|アルミ線、|同じ抵抗なら|どちらが|銅の熱伝導率は|低温で|超伝導の|臨界温度、|常圧と高圧で|ノーベル|物理学賞で|たどる|量子トンネル|材料探索AIの|合成成功率は|抵抗・断面積・|質量の|温度を変えて|熱伝導率を|五つの報告を|温度と圧力で|受賞テーマを|三つの経路で|同じ36件を|元素資源の|都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|本当に|副産物として|元素は|あと何年|電池材料の|性能と|地殻存在度と|2025年の|副産物はどこから、|埋蔵量と|正極の組成から|元素別の|15元素と|希土類の)/g,'$1<wbr>')
+  const headline=text=>en?text:text.replace(/(ダイヤモンドの|硬さは|炭素繊維の|強度と|弾性率は|元素の(?=発見年)|発見年は|半導体に|ハフニウムを|ペロブスカイト|太陽電池の|変換効率は|どこまで|圧痕の|対角線を|密度と|引張特性を|発見年を|トランジスタの|絶縁膜を|研究セルの|測定面積で|銅線と|アルミ線、|同じ抵抗なら|どちらが|銅の熱伝導率は|低温で|超伝導の|臨界温度、|常圧と高圧で|ノーベル|物理学賞で|たどる|量子トンネル|材料探索AIの|合成成功率は|抵抗・断面積・|質量の|温度を変えて|熱伝導率を|五つの報告を|温度と圧力で|受賞テーマを|三つの経路で|同じ36件を|元素資源の|都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|本当に|副産物として|元素は|あと何年|電池材料の|性能と|地殻存在度と|2025年の|副産物はどこから、|埋蔵量と|正極の組成から|元素別の|15元素と|希土類の)/g,'$1<wbr>')
   const issue=choose('元素と資源','Elements &amp; resources')
   const title = en ? 'Bussei Features' : '特集 | Bussei Features'
   const status = t('準備中')
@@ -66,7 +68,9 @@ for (const lang of ['ja','en']) {
   <img src="/cover.svg" alt="">
 </a>
 <section class="edition"><h2>${choose('新着特集','Latest features')}</h2>
-<div class="shelf latest">${live.slice(9).map(([topic,,id],i)=>card(topic,id,i+9)).join('')}</div></section>
+<div class="shelf latest">${live.slice(14).map(([topic,,id],i)=>card(topic,id,i+14)).join('')}</div></section>
+<section class="edition"><h2>${choose('電気・熱の物性と材料研究','Electricity, heat and materials research')}</h2>
+<div class="shelf five">${live.slice(9,14).map(([topic,,id],i)=>card(topic,id,i+9)).join('')}</div></section>
 <section class="edition"><h2>${choose('身近な製品から磁石まで','From everyday devices to magnets')}</h2>
 <div class="shelf">${live.slice(5,9).map(([topic,,id],i)=>card(topic,id,i+5)).join('')}</div></section>
 <section class="edition"><h2>${choose('元素の希少性と供給を考える','Understanding scarcity and supply')}</h2>
@@ -82,7 +86,7 @@ for (const lang of ['ja','en']) {
   live.forEach(([topic,,id],i)=>{
     const a=stories[id]
     const category=plan.find(g=>g.topics.some(row=>row[2]===id))
-    const shortCategory=({performance:choose('材料の性能','Materials'),research:choose('材料研究','Research'),history:choose('科学史・技術史','History')})[category.id]||t(category.name)
+    const shortCategory=({products:choose('製品と材料','Devices'),energy:choose('環境・エネルギー','Energy'),performance:choose('材料の性能','Materials'),research:choose('材料研究','Research'),history:choose('科学史・技術史','History')})[category.id]||t(category.name)
     const next=live[(i+1)%live.length]
     const story=`<main class="bussei-frame story">
       <nav class="trail"><a href="/${prefix}">← Features</a><span>${i<9?issue:shortCategory}　/　${number(i)}</span></nav>
@@ -99,7 +103,7 @@ for (const lang of ['ja','en']) {
           <noscript>${choose('初期条件での図を表示しています。条件を変更するにはJavaScriptを有効にしてください。','The chart shows the default values. Enable JavaScript to change the settings.')}</noscript>
           <div class="result">${render(id,defaults[id],en,data,names,land)}</div>
           <div class="copy-figure" hidden><button type="button">${choose('今の条件で図のリンクをコピー','Copy link with these settings')}</button><span role="status"></span></div>
-          <figcaption>${a.caption}<div class="refs">${a.credit}</div></figcaption>
+          ${id==='solar'?'<!-- '+solarNotice+' -->':''}<figcaption>${a.caption}<div class="refs">${a.credit}</div></figcaption>
         </figure>
         <div class="column">
          ${a.sections.map(([title,p,c,q,d])=>`<section><h2>${title}</h2><p>${p}</p>${c?'<div class="refs">'+c+'</div>':''}<p>${q}</p>${d?'<div class="refs">'+d+'</div>':''}</section>`).join('')}
@@ -152,6 +156,7 @@ for (const lang of ['ja','en']) {
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/article.css">
 <link rel="stylesheet" href="/study.css">
+<link rel="stylesheet" href="/evidence.css">
 ${path?'<script type="module" src="/interactive.mjs"></script>':''}
 <script defer src="/site.js"></script>
 </head>

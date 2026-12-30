@@ -1,9 +1,9 @@
-@media(min-width:1110px){.shelf.latest{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(min-width:901px) and (max-width:1109px){.shelf.latest{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1110px){.shelf:is(.latest,.five){grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:901px) and (max-width:1109px){.shelf:is(.latest,.five){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){
- .latest>a:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;align-content:center}
- .latest>a:last-child:nth-child(odd)>div{grid-row:span 2;align-self:stretch;display:grid;align-items:center}
- .latest>a:last-child:nth-child(odd) h3{align-self:end;margin-top:0}
+ :is(.latest,.five)>a:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;align-content:center}
+ :is(.latest,.five)>a:last-child:nth-child(odd)>div{grid-row:span 2;align-self:stretch;display:grid;align-items:center}
+ :is(.latest,.five)>a:last-child:nth-child(odd) h3{align-self:end;margin-top:0}
 }
 .controls select{max-width:100%;width:100%;min-width:0}
 .copy-figure:not([hidden]){display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-top:18px;font-size:14px}

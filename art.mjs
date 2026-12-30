@@ -3,6 +3,20 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
+ hardness:'<path d="M28 164 228 107 428 164 228 223Z" fill="#154456"/><path d="M28 164v12l200 57 200-57v-12l-200 59Z" fill="#237277"/>'+
+   repeat(3,i=>`<path d="M${174-i*34} 164 228 ${149-i*10} ${282+i*34} 164 228 ${179+i*10}Z" stroke="${i===0?gold:'#8ed8ce'}" opacity="${1-.35*i}" stroke-dasharray="${i?'3 3':'none'}"/>`)+
+   '<path d="M127 52 180 15H275L329 52 228 143Z" fill="#226076" stroke-width="1.8"/><path d="M127 52H329L278 66H180Z" fill="#a0ebe3"/><path d="M180 15 216 51 275 15 278 66 228 143 180 66Z" fill="#82d7da" fill-opacity=".35"/><path d="M180 66 216 51 278 66M228 143 127 52M228 143 329 52" stroke="#caffff"/><path d="M174 164H282m-10-5 10 5-10 5m-88-10-10 5 10 5" stroke="#ffda92" stroke-width="2"/>',
+ 'carbon-fiber':repeat(2,i=>`<g transform="translate(${80+i*23} ${133+i*56}) rotate(-18)">
+   ${repeat(4,r=>repeat(10,j=>`<g transform="translate(${j*2-r*12} ${j*5+r*4})"><path d="M0 0H290" stroke="${r===2&&j<3?gold:['#214b62','#357682','#73bdb8','#419191'][r]}" stroke-width="5"/><ellipse rx="3.2" ry="4" fill="#133046" stroke="${r===2&&j<3?gold:'#93ece3'}"/></g>`))}</g>`)+
+   '<path d="M145 55 57 83l12-17m-12 17 21 5M298 193l88-28-12 17m12-17-21-5" stroke="#ffda92" stroke-width="3"/>',
+ 'element-history':repeat(7,r=>repeat(18,c=>r===0&&c>0&&c<17||r>0&&r<3&&c>1&&c<12?'':`<rect x="${30+c*22}" y="${29+r*22}" width="18" height="18" rx="2" fill="${r===6&&c===12?gold:(r*11+c*3)%5>1?'#277683':'#173749'}" stroke-opacity=".65"/>`))+
+    '<path d="M30 205H426" stroke-width="1.5"/>'+repeat(5,i=>`<circle cx="${30+99*i}" cy="205" r="4" fill="${gold}"/>`)+
+    '<path d="M303 160 235 64" stroke="#ffda92"/>'+node(225,54,'Nh'),
+ 'high-k':repeat(4,i=>`<g transform="translate(0 ${164-i*31})"><path d="M56 0 233 -49 406 0 230 49Z" fill="${['#3b8088','#215069','#e6ad59','#487e91'][i]}"/><path d="M56 0V11L230 60 406 11V0L230 49Z" fill="#12374a"/></g>`)+
+   '<path d="M78 68 156 90 214 73 274 90 333 73M125 56 206 33 277 52 308 43M237 117V145" stroke="#ffce8a" stroke-width="7"/>'+node(347,123,'Hf')+node(176,187,'Si'),
+ solar:repeat(3,i=>`<g transform="translate(0 ${172-30*i})"><path d="M55 -16 289 -57 407 -4 173 38Z" fill="${['#174573','#326c87','#226b6b'][i]}"/><path d="M55 -16V-8L173 46 407 4V-4L173 38Z" fill="#193d56"/></g>`)+
+    repeat(8,i=>`<path d="M${55+i*29.25} ${96-i*5.125}l118 54" opacity=".8"/>`)+repeat(5,i=>`<path d="M${55+i*23.6} ${96+i*10.8}l234-41" opacity=".8"/>`)+
+    repeat(4,i=>`<path d="M${189+48*i} ${20-i*5}l-46 75m-2-20 2 20 18-9" stroke="${gold}" stroke-width="2.5"/>`),
  wire:[['#c76e4c','#9b503a','#ffc98c'],['#85a9b6','#446477','#e0f4f2']].map(([face,side,top],j)=>`<g transform="translate(${j?223:65} ${j?155:150}) rotate(-27)">
    <path d="M0 -47H135A28 47 0 0 1 135 47H0Z" fill="${side}" stroke="${top}"/><path d="M0 -24H155M0 -32H151" stroke="${top}" stroke-width="3" opacity=".65"/>
    <ellipse rx="31" ry="47" fill="${face}" stroke="${top}" stroke-width="2"/>

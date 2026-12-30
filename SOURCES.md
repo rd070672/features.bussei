@@ -76,3 +76,38 @@ node --input-type=module -e "import * as x from './materials.mjs'; console.log(J
 第11回に示した順で3つのHTMLを .cache/thermal0.html、.cache/thermal1.html、.cache/thermal2.html に、第13回のAPI応答を .cache/awards.json に保存する。リポジトリ直下で `node scripts/verify_studies.mjs` を実行すると原表との照合と、4〜300 Kの全整数温度での式の再計算ができる。一般公開のビルドにはこれらの取得物を含めない。
 
 米国政府の刊行物については掲載元・版・欄を明記し、数値と式から独自に再計算した。第三者に権利がある資料の全文・図表や規格本文は配布しない。論文と受賞資料からは個別の事実・数値・氏名を使用し、解説・図・分類を独自に作成した。各資料はリンク先の利用条件に従う。
+
+## 第15〜19回の調査記録
+
+原資料は2026年12月30日に確認。表示用の文章は evidence-articles.mjs、数値と計算は evidence.mjs と records.mjs、図の描画は evidence-views.mjs、再計算の検査は tests/evidence.test.mjs に収録。画像は独自に描画した。日英は同じ数値から生成する。
+
+### 15　ビッカース硬さ
+
+- Dub ほか [Crystals 7, 369 (2017)](https://www.mdpi.com/2073-4352/7/12/369) の §3.1–3.3、図2、表1–2、式(2)・(4)。著者らによる [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) の値を抜粋し、単位を換算、対角線を変えた感度計算を追加。理想圧子の係数は Westbrook [NBS SP 702 (1985) p. 17](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nbsspecialpublication702.pdf#page=27) と照合した。NBSのkgf・mmによる硬さ数値とは単位が異なる。
+- 投影面積の原表単位 10⁶ nm² は 1 µm²。d = √(2A)。計算は表の換算対角線を起点とし、H [GPa] = 1000 C F [N] / d [µm]²。1 N/µm² = 1000 GPa。C は表1の補正係数。表示値を再び計算に使わず最後に丸めた。ダイヤモンドでは画像上の13.06と換算値10.96を同じ係数で比較。cBN (111) B では表示桁を使うと報告値と0.1 GPa違うため、両方を明記。
+- ナノ多結晶cBNは表2の81.40 µm²から12.76 µmを得るが、同表の12.51 µmを再現できない。原因を推測せず計算対象から除外した。方位と荷重の異なる試料の順位を推定しない。
+
+### 16　炭素繊維の引張特性
+
+- [Torayca Technical Manual (2020) p. 5](https://www.toraycma.com/wp-content/uploads/Torayca-Technical-Manual_4-28-2020.pdf#page=8) の標準、中、高弾性率から各2品種を抽出。T300、T700S、T800S、T1100G、M40J、M60J。引張特性は樹脂含浸ストランドの公称値。[T1100G](https://www.toraycma.com/wp-content/uploads/T1100G-Data-Sheet.pdf#page=1) と [M60J](https://www.toraycma.com/wp-content/uploads/M60J-Data-Sheet.pdf#page=1) の Fiber Properties の強度・弾性率・密度を別途照合。各資料の表や写真は転載せず、比較に必要な数値を用いて独自に作図。設計許容値を与える資料として用いない。
+- 1 MPa / (1 g/cm³) = 1 kN·m/kg、1 GPa / (1 g/cm³) = 1 MN·m/kg。一定の質量 m と長さ L で断面積 S = m/(ρL)、最大荷重のモデルは強度 × S、軸方向ばね定数は ES/L。線形弾性のひずみは応力 / E。配向と欠陥の背景は [Johnson (1987)](https://doi.org/10.1088/0022-3727/20/3/007) の抄録と [Zhou ほか (2014)](https://doi.org/10.1016/j.carbon.2014.04.073) の抄録・実験節を参照。メーカーの6品種間の差の原因を断定しない。
+
+### 17　元素発見年
+
+- NCBI [PubChem Periodic Table CSV](https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/CSV) から原子番号、記号、英名、YearDiscovered の事実情報のみ抽出。原子番号順で118行。Ancient の13件は null で保持し、残り105件を数値年以下で集計した。現在の周期表と日本語名を用いた。過去の周期表やその年に単離できた元素数を再現するものではない。
+- [英国王立化学会の Al の歴史](https://periodic-table.rsc.org/element/13/) と対照。Nh の観測と同定は理研の [2015年発表](https://www.riken.jp/en/news_pubs/research_news/pr/2015/20151231_1/) と [2016年発表](https://www.riken.jp/pr/news/2016/20161130_1/)、[IUPACの認定](https://iupac.org/discovery-and-assignment-of-elements-with-atomic-numbers-113-115-117-and-118/) と [名称・記号の発表](https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/) を区別。年の差は暦年の引き算。
+
+### 18　半導体の絶縁膜
+
+- [Mistry ほか、IEDM 2007](https://doi.org/10.1109/IEDM.2007.4418914) の抄録と製造工程、[Intelの2007年1月28日の発表](https://www.intel.com/pressroom/archive/releases/2007/20070128comp.htm) と [高誘電率膜の解説](https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm) を照合。漏れ電流の比較は1月の発表値を採用し、異なる構造・条件の倍率と混ぜない。図は機能別に再構成し、配線は9層中1層のみ。ゲート電極の元素や絶縁膜の詳細組成は特定していない。
+- 独立した測定例 [Dorvel ほか、ACS Nano (2012)、図1DとEOTの式](https://libna.mntl.illinois.edu/pdf/publications/141_dorvel.pdf#page=4)。平行板で EOT = Σ(3.9 tᵢ/kᵢ)。EOT = 1.0 nmを固定し、図では単層の比誘電率を仮定。本文の界面層0.4 nmも試算であり、実製品の仕様ではない。電流のモデルは含めていない。
+
+### 19　太陽電池の変換効率
+
+- DOE/NLR/ALLIANCE [Best Research-Cell Efficiency Chart](https://www.nlr.gov/pv/cell-efficiency) の掲載ページ更新日2026年12月15日。[XLSX](https://www.nlr.gov/docs/libraries/pv/cell-efficiency-data-table.xlsx) の PIP & NREL data から、Eff. Chart Cell Type が Perovskite cells または Perovskite/Si、Suns が1の行を抽出。全567件から各26、18件。図本体への採否とは独立に抽出し、年・区分が同じ行も残した。Year は測定年、効率は Combined efficiency (%) を小数第2位まで保持。欠測年の補間なし。区分ごとに指定年までの最大値を取り、同率なら元表で先の行を示す。片方が空なら差は表示しない。
+- [ガイド PDF pp. 4–5](https://www.nlr.gov/docs/libraries/pv/nrel-record-cell-efficiency-data-table-guide.pdf#page=4) に従い ap と da を区別。DA は da に統一、面積区分の空欄3件は全記録のみに含めた。#397 の面積「0. 0955」は内部空白を除去。IDは先頭のゼロを省略。0.95〜1.05 cm² は本記事で設けた範囲で規格値ではない。標準的な測定条件は 1000 W/m²、25 ℃、AM1.5G。各試験所の不確かさを一律の絶対誤差には換算しない。出力 [mW] = 放射照度 [W/m²] × 面積 [cm²] × 10⁻⁴ × 効率 [%] / 100 × 1000。
+- #491 は [Al-Ashouri ほか、Science (2020)](https://pubmed.ncbi.nlm.nih.gov/33303611/)、#560 は [Solar cell efficiency tables 第68版 表2](https://doi.org/10.1016/j.joule.2026.102494)、#567 は [LONGiのESTI認証発表](https://www.longi.com/en/news/crystalline-silicon-perovskite-tandem-solar-cell-new-world-efficiency-2026/) と照合。吸収層の役割は [米国エネルギー省](https://www.energy.gov/cmei/systems/perovskite-research-directions) を参照。データの利用条件は元ブックの Disclaimer 全文を records.mjs、日英の該当HTML、[公開用原文](https://features.bussei.jp/solar-notice.txt) に収録。二次集計と図の作成は本サイトによる。
+
+### 元表からの再抽出
+
+第17回のCSVを `.cache/pc-elements.csv`、第19回のブックを `.cache/solar.xlsx` に保存し、Python 3.10以降と openpyxl で `python scripts/extract-records.py` を実行する。取得版のSHA-256を照合し、版が異なる場合は書き換えず停止する。通常ビルドにはPythonや原資料の再取得は不要。数値の再現と日英表示の検証は `node build.mjs`、`node --test tests/*.test.mjs` を使用する。
