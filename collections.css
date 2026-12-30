@@ -202,30 +202,18 @@
 .features .series-cover.future p{max-width:31em}
 .features .series-cover.future h1:lang(ja){font-size:clamp(26px,3.25vw,41px)}
 .shortcuts.future h2{border-color:var(--future)}
-.shortcuts.future :is(h2 span,.chapter-label),.future .chapter h2 span,.future-intro header small,.future-cite span{color:var(--future)}
+.shortcuts.future :is(h2 span,.chapter-label),.future .chapter h2 span,.future-cite span{color:var(--future)}
 .future .chapter h2{border-color:var(--future)}
-.future :is(.jump-links,.future-intro,.future-topics){scroll-margin-top:18px}
+.future :is(.jump-links,.future-topics){scroll-margin-top:18px}
 .future .jump-links{border-bottom:1px solid var(--line);padding-bottom:14px}
-.future-intro{max-width:760px;margin:36px auto 52px;line-height:1.95}
-.future-intro header small{font-weight:640;font-size:15px;letter-spacing:.04em}
-.future-intro h2,.future-topics>h2{font-size:clamp(22px,2.4vw,30px);line-height:1.48;margin:6px 0 14px;text-wrap:balance}
-.future-intro h3{font-size:20px;line-height:1.5;margin:24px 0 8px}
-.future-intro p+p{margin-top:14px}
-.future-intro cite,.flux figcaption,.future-cite{font-style:normal;font-size:13px;line-height:1.7;color:var(--muted)}
-.future-intro a,.future-cite a,.future aside a{color:var(--link);text-decoration:underline;text-underline-offset:.22em}
-.flux{margin:24px 0;padding:clamp(16px,3vw,28px);background:var(--vp-c-bg-soft);border-block:1px solid var(--line)}
-.flux h3{margin:0;font-size:18px}
-.flux-head,.issue-filter,.future-cite{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.future-topics>h2{font-size:clamp(22px,2.4vw,30px);line-height:1.48;margin:6px 0 14px;text-wrap:balance}
+.future-cite{font-style:normal;font-size:13px;line-height:1.7;color:var(--muted)}
+.future-cite a,.future aside a{color:var(--link);text-decoration:underline;text-underline-offset:.22em}
+.issue-filter,.future-cite{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .future [role=group]{display:flex;flex-wrap:wrap;gap:6px}
 .future button{color:var(--vp-c-text-1);font-size:14px;font-weight:550;line-height:1.45;padding:8px 14px;border:1px solid var(--edge);border-radius:5px;background:var(--vp-c-bg)}
 .future button:hover{border-color:var(--link)}
 .future button[aria-pressed=true]{background:var(--link);border-color:var(--link);color:var(--vp-c-bg)}
-.flux-row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 12px;line-height:1.55;margin:19px 0;font-size:15px}
-.flux-row b{font-variant-numeric:tabular-nums}
-.flux-row div{grid-column:1/-1;background:var(--line)}
-.flux-row i{display:block;height:13px;background:var(--future)}
-.flux-row:last-child i{background:var(--cool)}
-.flux figcaption{margin:18px 0 0;text-align:left}
 .future-topics{border-top:1px solid var(--edge);padding-top:26px}
 .future-topics>p{max-width:55em}
 .issue-filter{margin:20px 0 30px;gap:12px}
@@ -253,8 +241,6 @@
  .features .series-cover.future :is(h1,h2):lang(ja){font-size:clamp(18px,5vw,24px);width:100%;word-break:normal}
  .features .series-cover.future :is(h1,h2):lang(en){width:78%}
  .features .series-cover.future p{width:58%;word-break:normal}
- .future-intro{margin:22px 0 34px}
- .flux-row{font-size:13px}
  .future button{padding:9px 11px}
  .future .jump-links{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
  .future .jump-links a:first-child{grid-column:1/-1}
@@ -266,7 +252,6 @@
 .future .jump-links a,.future .future-cite a,.future .chapter h2{overflow-wrap:anywhere}
 .future-topics .topic{grid-template-columns:minmax(0,1fr) auto}
 @media(max-width:370px){.future .jump-links:lang(en){grid-template-columns:1fr}.future-topics .topic:lang(en){grid-template-columns:1fr}.future .chapter h2:lang(en){display:block}.future .chapter h2:lang(en) span{display:block}}
-.future-intro header small{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.55}
 
 /* The introduction precedes the four chapters and has its own address. */
 .nobel-materials .preview a{display:block;width:fit-content;line-height:1.6;margin:6px 0}
@@ -275,3 +260,6 @@
 .prize-intro span:not([aria-hidden]){color:var(--muted);font-size:14px}
 .prize-intro:hover strong{text-decoration:underline;text-underline-offset:.24em}
 @media(max-width:600px){.prize-intro{column-gap:9px}.prize-intro strong{font-size:15px}}
+
+.future .prize-intro{border-color:var(--future)}
+.future .prize-intro small{color:var(--future)}

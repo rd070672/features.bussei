@@ -17,11 +17,15 @@ export const introId='nobel-introduction'
 export const introTitle='ノーベル賞を12の実験で読む'
 add(introId,'nobel/introduction')
 
+export const futureIntro='future-introduction'
+export const futureTitle='核融合炉から金星まで、材料は何に耐えるのか'
+add(futureIntro,'future/introduction')
+
 export const route=id=>routes.get(id)??id
 export const pagePath=id=>id?route(id)+'/':''
 // A path now occupied by an index must never be emitted as a redirect.
 const occupied=new Set(routes.values())
-export const moved=[...routes.keys()].filter(id=>id!==introId&&!occupied.has(id))
+export const moved=[...routes.keys()].filter(id=>id!==introId&&id!==futureIntro&&!occupied.has(id))
 
 export function redirectPage(lang,dest){
   const title=lang==='ja'?'移動先を開く':'Continue to the new address'

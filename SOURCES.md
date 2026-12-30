@@ -626,3 +626,16 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - 図5はN05・N06、[Martinisら (1985) 図2](https://doi.org/10.1103/PhysRevLett.55.1543)、[Bednorzら (1987)](https://doi.org/10.1209/0295-5075/3/3/021) の測定対象を整理した。温度・試料を共通とみなさない。
 - 図6は [Songら (2023)](https://doi.org/10.1038/s44221-023-00103-7) の野外採水量（MOF-303の質量基準）と[Chenら (2026) 図5d〜g](https://doi.org/10.1038/s41467-026-76774-z) の密閉試験の総量。後者は脱着60分、吸着30分の16サイクル。両装置の運転条件、単位、分母を分けた。
 - 図7は[ブラッグの講演](https://www.nobelprize.org/uploads/2018/06/wl-bragg-lecture.pdf#page=3) の一次反射を仮定し、面間隔と波長をnmに統一。2θ = 2 arcsin(λ / 2d) を度に変換。図8はN01とN12の発光・吸収の違いを整理。粒径は[2023年の解説](https://www.nobelprize.org/uploads/2023/10/advanced-chemistryprize2023-2.pdf)でCdSeの約12〜115 Åを確認し、nmに換算した。
+
+<a name="source-future-introduction"></a>
+### 序章　[核融合炉から金星まで、材料は何に耐えるのか](https://features.bussei.jp/future/introduction/)
+
+2026年12月31日確認。各節の数値は以下の原著または試験機関の報告による。本文・図・図注の原文や写真は転載せず、報告値を基に独自に作図・換算した。出版社の有料記事は公開要旨・公開図説明の範囲を使い、数値の根拠を有料の図の読み取りに依存させていない。出典ごとの権利表示に従い、論文、添付資料、図版の再配布は行わない。原著の測定条件や試験数が異なるので一律の誤差範囲を付与せず、異なる試験の公称値を寿命や安全率の推定に使わない。
+
+- 図1　[QST、ITER Japan News 116](https://www.fusion.qst.go.jp/ITER/iter/ITER_Japan_News_116.html) 図4～5とその間の説明。2023年の直線部への10 MW/m²を5,000回、20 MW/m²を300＋700回。湾曲部を除く。[Wuほか（2025）](https://doi.org/10.1038/s41928-025-01449-4) 要旨・図3で水冷チップの除熱量とポンプ動力を区別。1 m²＝10,000 cm²で、3,000 W/cm²＝30 MW/m²、30/20＝1.5。1,000 Wのケトルは面積換算の仮定例で、装置の実加熱面積を意味しない。温度差の式は一定断面・定常一次元の熱抵抗の定義。[Xiaoほか（2026）](https://doi.org/10.1038/s41928-026-01724-y) 要旨の絶縁性流体の限界熱流束は別の運転条件。
+- 日陰と電極　[Wangほか（2026）](https://doi.org/10.1038/s41560-026-02067-w) 要旨・図1～3の逆電圧試験。初期効率30%は仮定。30% × 0.92＝27.6%。[Kimほか（2026）](https://doi.org/10.1038/s41467-026-75113-6) 要旨・長時間試験の方法。運転と休止を区別。
+- 図2　[Sangほか（2026）](https://doi.org/10.1038/s41467-026-73012-4) 図5d,eと補足表1。350回と409 Wh/kgは別条件で、後者の分母に加圧部材を加えていない。表示する一辺 L は仮定値。圧力 p はMPa、L はcmで、力は p × (10L)² N。25,000 N ÷ 9.80665 m/s² ≈ 2,549 kg。圧力分布・セル剛性のモデルではない。[Kravchykほか（2026）](https://doi.org/10.1038/s42004-026-02293-z) 図1～2は圧縮機構を含む試算。
+- 送電と配管　[NEDO（2021）図8](https://www.nedo.go.jp/news/press/AA5_101496.html) の延長1,000 m、三相3,000 Aに換算した比較。[NIST（2022）要旨](https://www.nist.gov/publications/evaluating-natural-gas-pipeline-steel-blended-hydrogen-service) の対象は試験したX70鋼。
+- 図3　[Zhongほか（2025）](https://doi.org/10.1038/s41467-025-67826-x) 要旨と図4f。5.9 fJ/bit × 110または130 Gbit/s＝0.649または0.767 mW。駆動回路などを除いた例。[Olszewskiほか（2026）](https://doi.org/10.1038/s41563-026-02718-z) 要旨で基板温度とマイクロ波損失の関係を確認。
+- 図4　[NASAによるアルテミスI調査（2024）](https://www.nasa.gov/missions/artemis/nasa-identifies-cause-of-artemis-i-orion-heat-shield-char-loss/)、[2026年7月の技術報告要旨](https://ntrs.nasa.gov/citations/20260006849)、[アルテミスII飛行後の解析（2026年10月）](https://www.nasa.gov/missions/artemis/artemis-2/rigorous-analysis-confirms-nasas-artemis-ii-heat-shield-performance/) を照合。模式図に温度・圧力の数値尺度はない。
+- 図5　[NASA Glennの発振器の試験報告](https://science.nasa.gov/science-research/science-enabling-technology/technology-highlights/electronics-demonstrate-operability-in-simulated-venus-conditions/) のGEER試験は2016年4月、521 h ÷ 24＝約21.7日。[NASAの2023年資料](https://ntrs.nasa.gov/citations/20230009203) のクロック回路60日と別掲。[システムの要求](https://ntrs.nasa.gov/citations/20220011738)と部品の試験は区別した。宇宙服は[NASA NTRS 20230000758](https://ntrs.nasa.gov/citations/20230000758) の模擬粒子による比較。

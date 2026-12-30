@@ -21,7 +21,9 @@ for(const prefix of ['','en/'])test('第3特集の序章、目次、原典と日
   assert.ok(page.includes('id="locale" href="'+(prefix?'/':'/en/')+'future/"'))
   assert.ok(main.includes('id="overview"')&&main.includes('id="topics"'))
   assert.ok(main.includes('src="/'+future.art+'"'))
-  assert.deepEqual([...main.matchAll(/data-flux="(\d+)"/g)].map(m=>Number(m[1])*100),[1000,2000,3000])
+  const article=read(prefix+"future/introduction/index.html")
+  assert.ok(main.includes('href="/'+prefix+'future/introduction/"'))
+  assert.deepEqual([...article.matchAll(/data-flux="(\d+)"/g)].map(m=>Number(m[1])*100),[1000,2000,3000])
   assert.equal((main.match(/<small>(準備中|In preparation)<\/small>/g)||[]).length,12)
   for(const {id,topics} of futureChapters){
     assert.ok(hub.includes('href="/'+prefix+'future/#'+id+'"')&&main.includes('id="'+id+'"'))

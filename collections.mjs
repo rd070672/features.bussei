@@ -1,4 +1,4 @@
-import {introId,introTitle} from './routes.mjs'
+import {introId,introTitle,futureIntro,futureTitle} from './routes.mjs'
 import {future,futureChapters,futureContents} from './future.mjs'
 import {mineralContents} from './mineral-index.mjs'
 import {illustration} from './art.mjs'
@@ -36,7 +36,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     const h=index?'h2':'h1', tag=index?'a':'div'
     const open=index?` href="${href(section.id)}"`:''
     const action=index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:
-      i===2?`<a class="open-series" href="#overview">${choose('序章を読む','Read the prologue')}${arrow}</a>`:i===0?'':`<a class="open-series" href="${href(introId)}">${choose("序章を読む","Read the introduction")}${arrow}</a>`
+      i===2?`<a class="open-series" href="${href(futureIntro)}">${choose('序章を読む','Read the prologue')}${arrow}</a>`:i===0?'':`<a class="open-series" href="${href(introId)}">${choose("序章を読む","Read the introduction")}${arrow}</a>`
     return `<${tag} class="series-cover ${section.id}"${open}>
       <div class="series-title">
         <div class="series-mark"><strong>${summary[i]}</strong></div>
@@ -53,7 +53,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
       return `<a href="${href(section.id)}#${group.id}"><span class="chapter-label">${chapter(j)}</span><strong>${t(group.heading??group.name)}</strong>${arrow}</a>`
     }).join('')
     const archive=plan.map(g=>`<a hidden id="${g.id}" data-subject href="${href(section.id)}#${g.id}">${t(g.name)}</a>`).join('')
-    const cross=i===2?`<div class="preview"><p>${choose("序章公開中・各論準備中","Prologue available · Articles in preparation")}</p><a href="${href(section.id)}#overview">${t("実験の記録をどう読むか")}${arrow}</a></div>`:i===1?`<div class="preview"><p>${status}</p><a href="${href(introId)}"><small>${choose("序章","Intro")}</small> ${t(introTitle)}${arrow}</a>${available.slice(0,1).map(({article})=>`<a href="${href(article)}">${t(bySlug.get(article).title)}${arrow}</a>`).join("")}</div>`:`<div class="preview"><p>${progress}</p><a href="${href('atlas')}">${t(bySlug.get('atlas').title)}${arrow}</a></div>${archive}`
+    const cross=i===2?`<div class="preview"><p>${choose("序章公開中・各論準備中","Prologue available · Articles in preparation")}</p><a href="${href(futureIntro)}">${t(futureTitle)}${arrow}</a></div>`:i===1?`<div class="preview"><p>${status}</p><a href="${href(introId)}"><small>${choose("序章","Intro")}</small> ${t(introTitle)}${arrow}</a>${available.slice(0,1).map(({article})=>`<a href="${href(article)}">${t(bySlug.get(article).title)}${arrow}</a>`).join("")}</div>`:`<div class="preview"><p>${progress}</p><a href="${href('atlas')}">${t(bySlug.get('atlas').title)}${arrow}</a></div>${archive}`
     return `<section class="shortcuts ${section.id}">
       <h2><span>${t(section.title)}</span>${t('章から探す')}</h2>
       <nav aria-label="${t(section.title)}${choose('の目次',' contents')}">${links}</nav>${cross}

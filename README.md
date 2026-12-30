@@ -8,6 +8,7 @@
 - [材料データ記事一覧](https://features.bussei.jp/metals/#library) は6分野38本。[英語版](https://features.bussei.jp/en/metals/#library)と共通で分野順に01〜38の通し番号を付けます。従来のサイト直下の分野別ハッシュは資料一覧の同じ分野へ引き継ぎます。
 - [物質の常識を変えた発見](https://features.bussei.jp/nobel/) は[序章「ノーベル賞を12の実験で読む」](https://features.bussei.jp/nobel/introduction/)と4章12テーマで構成しています。[英語版](https://features.bussei.jp/en/nobel/)も共通の [章とテーマの原簿](nobel-plan.json) を使います。N05は[第2章 2-2](https://features.bussei.jp/nobel/quantum-tunneling/)として資料一覧の第26回と共用し、他の11テーマは準備中です。題名のリンクは公開済みの本文だけに設け、受賞年からは公式の授賞理由に移動できます。
 - 物質の常識を変えた発見の調査方針は [企画書](NOBEL_PLAN.md) にあります。受賞年の対応を変更したら、同書の手順で [調査台帳](editorial/nobel-1901-2026.csv) を再生成して照合してください。
+- [未来の技術を阻む材料の壁](https://features.bussei.jp/future/) は[序章「核融合炉から金星まで、材料は何に耐えるのか」](https://features.bussei.jp/future/introduction/)と4章12テーマ。[英語版](https://features.bussei.jp/en/future/introduction/)、[企画と調査資料](editorial/future-plan.md)、[換算方法と利用条件](SOURCES.md#source-future-introduction)も参照してください。
 - [材料データ特集の企画原簿](plan.json) の各行は題名案、図表案、公開済みの場合のみ第3項に記事のIDを持ちます。既刊の番号は plan.json の掲載順で統一します。序章の左には章へのリンク、右には本文目次を表示します。分野別の範囲は01〜07、08〜14、15〜20、21〜26、27〜32、33〜38です。英語の対応表は [en.json](en.json) です。
 - 各分野の改稿状況と本文の分量、確認した材料・技術を[改稿記録](editorial/materials-review.md)にまとめています。
 - [執筆・検証手順](AGENTS.md) に従い、数値と主張の出典を明示してください。原典と比較条件を確認した記事だけを公開します。

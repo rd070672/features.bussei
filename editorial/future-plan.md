@@ -6,7 +6,7 @@
 
 ## 公開範囲
 
-序章と4章12テーマの目次を一つのページに掲載する。調査項目・一次資料への入口は [future-plan.json](../future-plan.json) で管理する。各論の本文がそろうまでは「準備中」とし、テーマ名にリンクを張らない。熱、界面、劣化、損失は編集部の分類で、該当する課題は複数選べる。
+[序章](https://features.bussei.jp/future/introduction/)は[英語版](https://features.bussei.jp/en/future/introduction/)とともに独立記事とし、4章12テーマの目次から案内する。[資料と再計算](../SOURCES.md#source-future-introduction)を参照。調査項目・一次資料への入口は [future-plan.json](../future-plan.json) で管理する。各論の本文がそろうまでは「準備中」とし、テーマ名にリンクを張らない。熱、界面、劣化、損失は編集部の分類で、該当する課題は複数選べる。
 
 ## 序章の根拠と再計算（2026年12月31日確認）
 

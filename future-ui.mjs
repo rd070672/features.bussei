@@ -1,19 +1,8 @@
-const chart=document.querySelector('.flux')
 const filter=document.querySelector('.issue-filter')
 const topics=[...document.querySelectorAll('[data-issues]')]
 const groups=[...document.querySelectorAll('.future-topics .chapter')]
 function select(group,button){
   for(const el of group.querySelectorAll('button'))el.setAttribute('aria-pressed',el===button)
-}
-const units=chart.querySelector('[data-units]')
-units.hidden=false
-for(const button of units.querySelectorAll('button')){
-  button.onclick=()=>{
-    select(units,button)
-    for(const row of chart.querySelectorAll('[data-flux]')){
-      row.textContent=(row.dataset.flux*button.value).toLocaleString('en-US')+' '+button.textContent
-    }
-  }
 }
 function narrow(button){
   select(filter,button)

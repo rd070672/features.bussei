@@ -1,6 +1,7 @@
+import {futureArticle} from './future-intro.mjs'
 import {analyticsScript} from './analytics.mjs'
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
-import {metals as minerals,discoveries as chapters,introId,introTitle,pagePath,moved,redirectPage} from './routes.mjs'
+import {metals as minerals,discoveries as chapters,introId,introTitle,futureIntro,pagePath,moved,redirectPage} from './routes.mjs'
 import {collections,collectionPages,prizeRail} from './collections.mjs'
 import {copperFigure,copperRail} from './copper-views.mjs'
 import {atlasRail} from './mineral-index.mjs'
@@ -32,7 +33,7 @@ const published=[...live,[introTitle,'',introId],...copperRows,...features.map(r
 if(new Set(published.map(row=>row[2])).size!==published.length || new Set(minerals.map(r=>r.id)).size!==minerals.length)throw Error('Duplicate article path')
 mkdirSync(new URL('en/',dist),{recursive:true})
 mkdirSync(new URL('cards/',dist),{recursive:true})
-for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','chuquicamata.webp','atlas.css','nobel-intro.css','nobel-cover.webp','future-cover.svg','future-ui.mjs','style.css','collections.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css','archive-views.mjs','archive-data.mjs','archive.css']) {
+for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','chuquicamata.webp','atlas.css','nobel-intro.css','nobel-cover.webp','future-cover.svg','future-ui.mjs','future-intro.css','future-calc.mjs','style.css','collections.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css','archive-views.mjs','archive-data.mjs','archive.css']) {
   copyFileSync(new URL(file,import.meta.url),new URL(file.split('/').at(-1),dist))
 }
 write('solar-notice.txt',solarNotice+'\n')
@@ -169,6 +170,8 @@ for (const lang of ['ja','en']) {
       </article></div></main>`
     page(id,t(topic)+' | Bussei Features',escape(a.description||a.question),story)
   })
+  const guide=futureArticle({t,choose,href,home})
+  page(futureIntro,guide.title+' | Bussei Features',escape(guide.description),guide.html)
   for(const id of moved){
     const dir=prefix+id+'/'
     mkdirSync(new URL(dir,dist),{recursive:true})
@@ -197,7 +200,7 @@ followOldArticle()
   const isArticle=!!path&&!collections.some(c=>c.id===slug)
   const cuPage=archive.some(c=>c.slug===slug)
   const sectionRef=c=>({'@type':'CollectionPage',name:plain(t(c.title)),url:root+prefix+pagePath(c.id)})
-  const parent=isArticle?{isPartOf:(sharedTopics.has(slug)?[second]:[first]).map(sectionRef)}:
+  const parent=isArticle?{isPartOf:(slug===futureIntro?[collections.find(c=>c.id==='future')]:sharedTopics.has(slug)?[second]:[first]).map(sectionRef)}:
     path?{isPartOf:{'@type':'CollectionPage',url:root+prefix}}:{hasPart:collections.map(sectionRef)}
   const schema={
     '@context':'https://schema.org','@type':isArticle?'Article':'CollectionPage',...parent,
@@ -238,8 +241,9 @@ followOldArticle()
 <link rel="stylesheet" href="/archive.css">
 <link rel="stylesheet" href="/collections.css">
 ${['',first.id,...series].includes(slug)||sharedTopics.has(slug)?'<link rel="stylesheet" href="/atlas.css">':''}
+${slug===futureIntro?'<link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/future-intro.css"><script type="module" src="/future-calc.mjs"></script>':''}
 ${slug===introId?'<link rel="stylesheet" href="/nobel-intro.css">':''}
-${isArticle&&!cuPage&&slug!==introId&&!features.some(f=>f.slug===slug)?'<script type="module" src="/interactive.mjs"></script>':''}
+${isArticle&&slug!==futureIntro&&!cuPage&&slug!==introId&&!features.some(f=>f.slug===slug)?'<script type="module" src="/interactive.mjs"></script>':''}
 ${cuPage?'<link rel="stylesheet" href="/copper.css"><script type="module" src="/copper-ui.mjs"></script>':''}
 <script defer src="/site.js"></script>
 <script>${analyticsScript('https://features.bussei.jp')}</script></head>
