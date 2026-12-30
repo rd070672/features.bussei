@@ -102,8 +102,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
       const label=t(title)
       const heading=article?`<a href="${href(article)}">${label}${arrow}</a>`:label
       const state=article?`<strong>${t('公開中')}</strong>`:`<small>${t('準備中')}</small>`
-      const origin=article?`<p>${archiveTitle} · ${choose('第'+bySlug.get(article).index+'回','Article '+bySlug.get(article).index)}</p>`:''
-      return `<li id="${id}" class="topic${article?' available':''}"><div><h3>${heading}</h3>${origin}</div>${state}<div class="awards">${prizes.map(prizeLink).join('')}</div></li>`
+      return `<li id="${id}" class="topic${article?' available':''}"><div><h3>${heading}</h3></div>${state}<div class="awards">${prizes.map(prizeLink).join('')}</div></li>`
     }).join('\n')
     return `<section class="chapter" id="${group.id}"><h2><span>${chapter(i)}</span>${t(group.name)}</h2><ul>${rows}</ul></section>`
   }
@@ -117,4 +116,15 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
       plan.map(library).join('')+`<section class="subject" id="copper-archive"><h2>${choose('銅の計算例（旧版）','Copper calculations (archive)')}</h2><ul>${archive.map(r=>`<li><a class="story-link" href="${href(r.slug)}"><div class="thumb">${illustration(r.slug)}</div><div class="story-label"><h3>${t(r.title)}${arrow}</h3></div></a></li>`).join('')}</ul></section></details>`+sources),
     'nobel-materials':collection(second,1,prizeNotice+'<div class="chapters">'+chapters.map(chapterList).join('')+'</div>'+prizeSources)
   }
+}
+
+export function prizeRail(chapters,t,choose,href,current){
+  return `<div class="atlas-rail">${chapters.map(({id,name,topics},i)=>
+    `<a href="${href('nobel-materials')}#${id}"><small>${choose('第'+(i+1)+'章','Chapter '+(i+1))}</small>${t(name)}</a>`+
+    topics.map(({article,title},j)=>{
+      if(!article)return ''
+      const label=`<small>${i+1}-${j+1}</small>${t(title)}`
+      return article===current?`<strong aria-current="page">${label}</strong>`:`<a href="${href(article)}">${label}</a>`
+    }).join('')
+  ).join('')}</div>`
 }

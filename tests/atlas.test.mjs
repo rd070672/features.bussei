@@ -49,7 +49,7 @@ test('HHIの上下限、その他の分割、欠測の取り扱い',()=>{
   assert.throws(()=>distribution(data.Pt,1))
 })
 for(const en of [false,true])test('金属資源の科学の序章・章目次と図表、数式、出典 '+(en?'en':'ja'),()=>{
-  const base=en?'/en/':'/',url=slug=>base+slug+'/'
+  const base=en?'/en/':'/',url=slug=>base+(slug==='materials'?'metals':'metals/'+slug)+'/'
   const page=slug=>read('dist'+url(slug)+'index.html')
   const index=page('materials').split('<main ')[1].split('id="library"')[0]
   const body=page('atlas').split('<main ')[1].split('</main>')[0]

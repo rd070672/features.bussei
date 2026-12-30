@@ -54,8 +54,10 @@ export const transitions={
 // Each entry is a selected Nobel Prize in Physics. Themes are our own reading paths.
 export const awards={
   1956:['トランジスタ効果','Transistor effect',['William B. Shockley','John Bardeen','Walter H. Brattain'],'半導体の中を流れる電流を制御するトランジスタの働き。','Controlling current in a semiconductor with a transistor.'],
-  1973:['トンネル効果','Tunnelling',['Leo Esaki','Ivar Giaever','Brian D. Josephson'],'江崎は半導体、ジェーバーは超伝導体でのトンネル現象を実験で調べた。ジョセフソンは障壁を越える超電流の性質を理論で予言した。','Esaki studied tunnelling in semiconductors and Giaever in superconductors. Josephson predicted how a supercurrent would behave across a barrier.'],
+  1972:['超伝導のBCS理論','BCS theory of superconductivity',['John Bardeen','Leon N. Cooper','Robert Schrieffer'],'電子が対をつくって生じる超伝導を微視的に説明した。','BCS theory explains superconductivity microscopically through the pairing of electrons.'],
+  1973:['トンネル効果','Tunnelling',['Leo Esaki','Ivar Giaever','Brian D. Josephson'],'江崎は半導体、ジェーバーは超伝導体でのトンネル現象を実験で調べた。ジョセフソンは接合を流れる超電流の性質を理論で予言した。','Esaki studied tunnelling in semiconductors and Giaever in superconductors. Josephson predicted how a supercurrent would behave across a barrier.'],
   1985:['量子ホール効果','Quantised Hall effect',['Klaus von Klitzing'],'磁場中の二次元電子系で、ホール抵抗がとびとびの値をとる。','In a magnetic field, the Hall resistance of a two-dimensional electron system takes discrete values.'],
+  1986:['走査トンネル顕微鏡','Scanning tunnelling microscope',['Ernst Ruska','Gerd Binnig','Heinrich Rohrer'],'ビーニッヒとローラーは探針と試料の間のトンネル電流で表面を調べた。ルスカは電子顕微鏡の開発で受賞した。','Binnig and Rohrer used tunnelling between a tip and a sample to probe surfaces. Ruska was recognised separately for the electron microscope.'],
   2000:['半導体と集積回路','Heterostructures and integrated circuits',['Zhores Alferov','Herbert Kroemer','Jack Kilby'],'異なる半導体を接合するヘテロ構造の開発と、集積回路の発明への貢献。','Semiconductor heterostructures enabled fast and optoelectronic devices. A separate part of the prize recognised the invention of the integrated circuit.'],
   2007:['巨大磁気抵抗効果','Giant magnetoresistance',['Albert Fert','Peter Grünberg'],'磁性層の磁化の向きが互いに平行か反平行かで、積層膜の抵抗が大きく変わる。','In multilayers, resistance changes markedly when the magnetisations of adjacent magnetic layers switch between parallel and antiparallel alignment.'],
   2014:['青色LED','Blue LEDs',['Isamu Akasaki','Hiroshi Amano','Shuji Nakamura'],'高効率の青色発光ダイオードが、省電力で明るい白色光源への道を開いた。','Efficient blue light-emitting diodes made bright, energy-efficient white light sources possible.'],
@@ -63,7 +65,7 @@ export const awards={
 }
 export const prizeURL=y=>'https://www.nobelprize.org/prizes/physics/'+y+'/summary/'
 export const paths={
-  tunnel:['トンネル効果','Tunnelling',[1973,2025]],
+  tunnel:['超伝導とトンネル効果','Superconductivity and tunnelling',[1972,1973,1986,2025]],
   devices:['半導体デバイス','Semiconductor devices',[1956,1973,2000,2014]],
   resistance:['電気抵抗を測る','Measuring resistance',[1985,2007]]
 }

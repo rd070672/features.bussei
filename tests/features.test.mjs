@@ -1,3 +1,4 @@
+import {route} from '../routes.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync, existsSync} from 'node:fs'
@@ -33,8 +34,8 @@ test('物質の常識を変えた発見の章と受賞年は公式記録の調�
 for(const prefix of ['','en/'])test('特集一覧と二つの目次、既刊・準備中・公式記録 /'+prefix,()=>{
   const html=read(prefix)
   const base='/'+prefix
-  const first=main(read(prefix+'materials/')), second=main(read(prefix+'nobel-materials/'))
-  for(const section of ['materials','nobel-materials']){
+  const first=main(read(prefix+'metals/')), second=main(read(prefix+'nobel/'))
+  for(const section of ['metals','nobel']){
     assert.ok(main(html).includes('href="'+base+section+'/"'))
     const directory=read(prefix+section+'/')
     assert.ok(directory.includes('id="locale" href="'+(prefix?'/':'/en/')+section+'/"'))
@@ -43,20 +44,23 @@ for(const prefix of ['','en/'])test('特集一覧と二つの目次、既刊・�
   }
   const links=[...first.matchAll(/class="story-link" href="([^"]+)"/g)].map(m=>m[1])
   const archived=JSON.parse(readFileSync('copper-archive.json','utf8')).map(c=>c.slug)
-  assert.deepEqual(links,[...slugs,...archived].map(k=>base+k+'/'))
+  assert.deepEqual(links,[...slugs,...archived].map(k=>base+route(k)+'/'))
   for(const g of plan){
-    assert.ok(main(html).includes('id="'+g.id+'" data-subject href="'+base+'materials/#'+g.id+'"'))
+    assert.ok(main(html).includes('id="'+g.id+'" data-subject href="'+base+'metals/#'+g.id+'"'))
     assert.ok(first.includes('href="#'+g.id+'"')&&first.includes('id="'+g.id+'"'))
-    for(const [,,id] of g.topics)assert.ok(main(read(prefix+id+'/')).includes('href="'+base+'materials/#'+(id==='atlas'?'ore':g.id)+'"'))
+    for(const [,,id] of g.topics){
+      const chapter=id==='nobel'?'nobel/#electrons':'metals/#'+(id==='atlas'?'ore':g.id)
+      assert.ok(main(read(prefix+route(id)+'/')).includes('href="'+base+chapter+'"'))
+    }
   }
   assert.equal((second.match(/<small>(準備中|In preparation)<\/small>/g)||[]).length,11)
   for(const chapter of prizes){
-    assert.ok(main(html).includes('href="'+base+'nobel-materials/#'+chapter.id+'"'))
+    assert.ok(main(html).includes('href="'+base+'nobel/#'+chapter.id+'"'))
     for(const item of chapter.topics){
       const block=second.split('<li id="'+item.id+'"')[1].split('</li>')[0]
       if(item.article){
-        assert.ok(block.includes('href="'+base+item.article+'/"'))
-        assert.ok(main(read(prefix+item.article+'/')).includes('href="'+base+'nobel-materials/#'+item.id+'"'))
+        assert.ok(block.includes('href="'+base+route(item.article)+'/"'))
+        assert.ok(main(read(prefix+route(item.article)+'/')).includes('href="'+base+'nobel/#'+item.id+'"'))
       }else{
         assert.doesNotMatch(block,/href="\/|<h3><a|<time|<img/)
         assert.match(block,/<small>(準備中|In preparation)<\/small>/)

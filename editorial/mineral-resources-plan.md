@@ -1,8 +1,8 @@
 # 金属資源の科学　編集計画
 
-[特集目次](https://features.bussei.jp/materials/) ｜ [序章「元素資源の世界地図」](https://features.bussei.jp/atlas/) ｜ [日英共通の章と記事](../mineral-plan.json) ｜ [出典・検算記録](../SOURCES.md#source-atlas)
+[特集目次](https://features.bussei.jp/metals/) ｜ [序章「元素資源の世界地図」](https://features.bussei.jp/metals/atlas/) ｜ [日英共通の章と記事](../mineral-plan.json) ｜ [出典・検算記録](../SOURCES.md#source-atlas)
 
-2026年12月30日。序章と全4章16本を公開（計17本）。旧版の銅の計算記事と分野別の既刊は[資料一覧](https://features.bussei.jp/materials/#library)に分離する。
+2026年12月30日。序章と全4章16本を公開（計17本）。旧版の銅の計算記事と分野別の既刊は[資料一覧](https://features.bussei.jp/metals/#library)に分離する。
 
 ## 序章　元素資源の世界地図
 

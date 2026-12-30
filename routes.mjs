@@ -1,0 +1,33 @@
+// Stable data keys (including the former article key "nobel") are independent of public paths.
+import {readFileSync} from 'node:fs'
+
+const read=f=>JSON.parse(readFileSync(new URL(f,import.meta.url),'utf8'))
+export const metals=read('mineral-plan.json')
+export const discoveries=read('nobel-plan.json')
+export const routes=new Map([['materials','metals'],['nobel-materials','nobel']])
+const add=(id,path)=>{
+  if(routes.has(id)||!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(path)||[...routes.values()].includes(path))
+    throw Error('Invalid or duplicate feature route '+id+' '+path)
+  routes.set(id,path)
+}
+for(const id of ['atlas',...metals.flatMap(c=>c.articles||[])])add(id,'metals/'+id)
+for(const {article,slug} of discoveries.flatMap(c=>c.topics))if(article)add(article,'nobel/'+(slug||article))
+
+export const route=id=>routes.get(id)??id
+export const pagePath=id=>id?route(id)+'/':''
+// A path now occupied by an index must never be emitted as a redirect.
+const occupied=new Set(routes.values())
+export const moved=[...routes.keys()].filter(id=>!occupied.has(id))
+
+export function redirectPage(lang,dest){
+  const title=lang==='ja'?'移動先を開く':'Continue to the new address'
+  return `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} | Bussei Features</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://features.bussei.jp${dest}">
+<script>location.replace("${dest}"+location.search+location.hash)</script>
+<meta http-equiv="refresh" content="0;url=${dest}">
+</head><body><a href="${dest}">${title}</a></body></html>`
+}

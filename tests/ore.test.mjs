@@ -18,8 +18,8 @@ test('マントス・ブランコスの年計と四半期、対数平均の寄�
   assert.equal((80.7*.93/.81).toFixed(1),'92.7')
 })
 for(const en of [false,true])test('公開済み順に序章と各論を結ぶ。本文とリンクの照合 '+(en?'en':'ja'),()=>{
-  const path=en?'/en/':'/',html=id=>read('dist'+path+id+'/index.html')
-  const index=html('materials').split('class="metal-chapters">')[1].split('id="library"')[0]
+  const path=en?'/en/metals/':'/metals/',html=id=>read('dist'+path+id+'/index.html')
+  const index=read('dist'+path+'index.html').split('class="metal-chapters">')[1].split('id="library"')[0]
   const rows=plan.flatMap(c=>c.articles||[]),all=['atlas',...rows],stories=articles(en,data)
   assert.deepEqual([...index.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]),rows.map(id=>path+id+'/'))
   for(const [i,id] of all.entries()){

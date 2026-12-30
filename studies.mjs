@@ -1,4 +1,5 @@
-import {transitions,prizeURL} from './physics.mjs'
+import {tunnelling} from './quantum-tunneling.mjs'
+import {transitions} from './physics.mjs'
 export function studies(en,t,link,notes,app){
   const related=(id,ja,eng)=>link((en?'/en/':'/')+id+'/',t(ja,eng))
   const wire=related('wire','銅線とアルミ線','Copper and aluminium wire')
@@ -13,9 +14,6 @@ export function studies(en,t,link,notes,app){
   const cryo=link('https://themacs-engineering.com/wp-content/uploads/2025/05/Mesure-de-la-conductivite-thermique-du-cuivre-en-condition-cryogeniques-en-GB.pdf','Monchau · THEMACS (2025), pp. 1–3')
   const papers=(...keys)=>keys.map(k=>link('https://doi.org/'+transitions[k][5],transitions[k][4])).join(' · ')
   const tcRefs=papers('mg','ybc','s3','la')
-  const prize=(...years)=>years.map(y=>link(prizeURL(y),'Nobel Prize in Physics · '+y)).join(' · ')
-  const academy=link('https://www.nobelprize.org/uploads/2025/10/press-physicsprize2025.pdf#page=1',t('スウェーデン王立科学アカデミー 2025年10月7日、p. 1','Royal Swedish Academy of Sciences · 7 October 2025, p. 1'))
-  const circuit=link('https://doi.org/10.1103/PhysRevLett.55.1543','Martinis et al. · Phys. Rev. Lett. 55 (1985), 1543')+' · '+link('https://doi.org/10.1103/PhysRevLett.55.1908','Devoret et al. · Phys. Rev. Lett. 55 (1985), 1908')
   const lab=link('https://www.nature.com/articles/s41586-023-06734-w','Szymanski et al. · Nature 624 (2023), Fig. 2 '+t('（訂正後）','(corrected)'))
   const fix=link('https://www.nature.com/articles/s41586-025-09992-y','Szymanski et al. · Author Correction, Nature 650 (2026), E1')
   const gnome=link('https://www.nature.com/articles/s41586-023-06735-9','Merchant et al. · Nature 624 (2023), Fig. 1b–c')
@@ -102,26 +100,7 @@ export function studies(en,t,link,notes,app){
          papers('la','s3')]
       ],see:[thermal,nobel,link('https://review.bussei.jp/topic/2603/2026-03_superconducting-diode-effect','Review · '+t('超伝導ダイオード効果','Superconducting diode effect (in Japanese)'))],sources:tcRefs
     },
-    nobel:{
-      description:t('1973年と2025年のノーベル物理学賞をつなぐジョセフソン接合。電子と回路のトンネル効果の違いを、7回の受賞と原著論文から読み解きます。','The Josephson junction links the 1973 and 2025 physics prizes. Follow seven Nobel Prizes to explore tunnelling, electronic devices and resistance.'),
-      question:t('1973年と2025年のノーベル物理学賞。二つの「トンネル効果」では、何が障壁を越えたのか。','The 1973 and 2025 physics prizes both recognised tunnelling. What tunnelled in each case?'),
-      lead:t('1973年に注目されたのは、薄い障壁を挟んだ二つの物質の間を流れる電流だった。2025年には、超伝導回路を一つの量子系として扱い、その状態が変わる過程を観測した実験が評価された。二つの受賞をつなぐ装置がジョセフソン接合だ。','The 1973 prize recognised work on currents crossing a thin barrier between materials. The 2025 prize honoured experiments in which a superconducting circuit behaved as a quantum system and tunnelled between states. A Josephson junction connects the two stories.'),
-      refs:prize(1973,2025)+' · '+academy,
-      figure:t('受賞テーマを三つの経路でたどる','Explore seven prizes along three paths'),
-      guide:t('「トンネル効果」「半導体デバイス」「電気抵抗を測る」から選ぶと、関連する受賞年と研究者が表示される。1973年は二つの経路に登場する。','Choose tunnelling, semiconductor devices or resistance measurements. Follow the linked years to the prize summaries. The 1973 prize appears on two paths.'),
-      caption:t('1956〜2025年のノーベル物理学賞から7回を選んだ。氏名と受賞年はノーベル賞の公式記録に基づく。テーマの分類と受賞年の結び付けは本記事独自のもの。線は共通する研究テーマを示し、時間の長さや直接の因果関係は表さない。','Seven Nobel Prizes in Physics were selected from 1956–2025. Names and award years follow the official records. Our groupings connect related questions. The spacing has no time scale and the links do not imply direct causation.'),
-      credit:prize(1956,1973,1985,2000,2007,2014,2025)+' · '+link('https://www.nobelprize.org/uploads/2018/06/klitzing-lecture.pdf#page=15','von Klitzing · Nobel Lecture, Fig. 13')+' · '+link('https://www.nobelprize.org/uploads/2018/06/popular-physicsprize2007.pdf#page=4','Royal Swedish Academy of Sciences · GMR (2007), p. 4'),
-      sections:[
-        [t('薄い絶縁層を流れる超電流','A supercurrent through a thin barrier'),
-         t('1973年の物理学賞の半分を江崎玲於奈とアイヴァー・ジェーバーが分けた。江崎は半導体で、ジェーバーは超伝導体で、粒子が古典力学では通り抜けられない障壁を量子力学的に通り抜ける現象を調べた。','Leo Esaki and Ivar Giaever shared half of the 1973 prize. They investigated tunnelling in semiconductors and superconductors, respectively. Quantum mechanics allows a particle to pass through a barrier that would block it in classical mechanics.'),
-         prize(1973),
-         t('残る半分を受賞したブライアン・ジョセフソンは、二つの超伝導体を薄い絶縁層で隔てても、電圧をかけずに超電流が流れ得ると予言した。この接合を流れる超電流は、両側の超伝導状態を表す波の位相差に依存する。位相差が、次の実験で観測の主役になる。','Brian Josephson received the other half. He predicted that a supercurrent could flow across a thin insulating layer between superconductors even at zero voltage. That current depends on the phase difference between the superconducting states on either side. The phase difference itself became the focus of later experiments.'),link('https://www.nobelprize.org/uploads/2025/10/popular-physicsprize2025-3.pdf#page=4','Royal Swedish Academy of Sciences · Physics 2025, p. 4')],
-        [t('回路が量子力学に従うことをどう確かめたか','How did the researchers test the circuit’s quantum behaviour?'),
-         t('1985年の二つの論文では、接合に一定の電流を流し、電圧がゼロの状態から抜け出す過程を調べた。十分に冷やすと、単位時間当たりにその状態を抜け出す確率は温度にほとんど依存しなくなり、巨視的な量子トンネル効果の計算とよく一致した。','Two papers from 1985 studied a current-biased junction. The team measured how quickly it escaped from a state with zero voltage. At sufficiently low temperatures the escape rate became nearly independent of temperature and agreed closely with the prediction for macroscopic quantum tunnelling.'),
-         circuit,
-         t('さらに、位相差という回路全体に関わる量に対して、許されるエネルギーがとびとびになることも観測した。ここで越える障壁は、接合の絶縁膜そのものではなく、位相差に応じて変わるエネルギーの山だ。論文が出た1985年から受賞までは40年。この図の年は実験年ではなく受賞年である。','The researchers also resolved discrete energy levels associated with the phase difference, a collective variable. Here the barrier is a hill in the energy landscape of that phase difference. The insulating layer is part of the apparatus. The prize came 40 years after the two papers appeared, which is why the chart places this work in 2025.'),circuit+' · '+academy]
-      ],see:[superconductivity,wire,related('magnets','磁石の強さ','Magnetic properties')],sources:prize(1973,2025)+' · '+circuit
-    },
+    nobel:tunnelling({t,en,link,related}),
     discovery:{
       description:t('A-Labの合成成功率は63%か90%か。2026年の著者訂正から分母の違いを図解し、GNoMEの38万件の予測と実験による確認を区別します。','Why do the A-Lab figures give both 63% and 90%? Explore the 2026 correction and see how the results differ from GNoME’s 381,000 predicted structures.'),
       question:t('同じ実験結果から「63%」と「90%」。材料合成の成績を比べるには、どちらを使えばよいのか。','How can one materials study give both 63% and 90%, and which figure measures synthesis success?'),

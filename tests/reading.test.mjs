@@ -1,3 +1,4 @@
+import {route} from '../routes.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -51,7 +52,7 @@ test('主産物と原料の名称、正極組成、価格の比較年',()=>{
 })
 test('日英各記事の図の名前、スライダーのラベル、関連記事の言語',()=>{
   for(const id of Object.keys(defaults))for(const prefix of ['','en/']){
-    const html=read('dist/'+prefix+id+'/index.html')
+    const html=read('dist/'+prefix+route(id)+'/index.html')
     assert.match(html,/aria-labelledby="chart-title">\s*<h2 id="chart-title">/)
     assert.match(html,/<noscript>[^<]+<\/noscript>/)
     for(const [,name] of html.matchAll(/<input id="(\w+)" name="\w+" type="range"/g)){

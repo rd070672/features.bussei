@@ -43,7 +43,8 @@ test('超伝導の公表年・温度・圧力、受賞テーマの重複',()=>{
   const years=Object.values(paths).flatMap(a=>a[2])
   assert.equal(years.filter(y=>y===1973).length,2)
   assert.deepEqual([...new Set(years)].sort(),Object.keys(awards).map(Number))
-  assert.equal(Object.values(awards).flatMap(a=>a[2]).length,18)
+  assert.equal(Object.values(awards).flatMap(a=>a[2]).length,24)
+  assert.deepEqual(paths.tunnel[2],[1972,1973,1986,2025])
 })
 test('A-Labの物質数、XRD判定保留、試行数を区別',()=>{
   const {confirmed,flagged,targets,trials}=synthesis
@@ -71,7 +72,7 @@ test('全選択肢の日英表示、共有画像の寸法、公開URLと構造�
     const meta=JSON.parse(html.match(/<script type="application\/ld\+json">(.*)<\/script>/)[1])
     assert.equal(meta.url,url)
     assert.equal(meta.inLanguage,path.startsWith('/en/')?'en':'ja')
-    assert.equal(meta['@type'],['/','/materials/','/nobel-materials/'].includes(path.replace(/^\/en\//,'/'))?'CollectionPage':'Article')
+    assert.equal(meta['@type'],['/','/metals/','/nobel/'].includes(path.replace(/^\/en\//,'/'))?'CollectionPage':'Article')
     assert.ok(html.includes('property="og:image" content="'+meta.image+'"'))
     images.add(meta.image)
     const img=readFileSync('dist'+new URL(meta.image).pathname)

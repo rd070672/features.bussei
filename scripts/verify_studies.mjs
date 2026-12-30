@@ -24,4 +24,4 @@ for(const [year,entry] of Object.entries(awards)){
   assert.deepEqual(prize.laureates.map(l=>l.knownName.en),entry[2])
   names+=entry[2].length
 }
-console.log('CryoHeatFlow 1.1.0, 36 coefficients and 1188 values OK. Nobel years 7, laureate names',names)
+console.log('CryoHeatFlow 1.1.0, 36 coefficients and 1188 values OK. Nobel years',Object.keys(awards).length,'laureate entries',names)

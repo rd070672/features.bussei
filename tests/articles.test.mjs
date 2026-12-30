@@ -1,3 +1,4 @@
+import {route} from '../routes.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -70,9 +71,9 @@ test('公開済みのみ日英の記事、出典、言語切替、サイトマ�
   const all=new Set([...ids,...JSON.parse(read('mineral-plan.json')).flatMap(g=>g.articles||[]),...JSON.parse(read('copper-archive.json')).map(c=>c.slug)])
   assert.equal(sitemap.match(/<loc>/g).length,2*(3+all.size))
   for(const id of all)for(const en of [true,false]){
-    const url=(en?'/en/':'/')+id+'/'
+    const url=(en?'/en/':'/')+route(id)+'/'
     const html=read('dist'+url+'index.html')
-    assert.ok(html.includes('id="locale" href="'+(en?'/':'/en/')+id+'/"'))
+    assert.ok(html.includes('id="locale" href="'+(en?'/':'/en/')+route(id)+'/"'))
     assert.ok(sitemap.includes('https://features.bussei.jp'+url+'</loc>'))
     assert.match(html,/<figcaption>.*href="https:/)
     assert.doesNotMatch(html,/undefined|NaN|`|準備中|In preparation/)

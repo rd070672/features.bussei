@@ -2,15 +2,15 @@
 
 2026-12-30 確認。図は独自に作図した。表の値は出典が示す推定や丸めを含み、表示桁は精度を保証しない。誤差の分布を仮定せず、信頼区間は付けていない。
 
-[日本語版の目次](https://features.bussei.jp/materials/)と[英語版の目次](https://features.bussei.jp/en/materials/)は [plan.json](plan.json) の既刊番号を維持する。新特集は [mineral-plan.json](mineral-plan.json) で管理し、[序章](#source-atlas)を各章と分けた。記事ごとに根拠と式をまとめ、複数記事に共通する確認手順は巻末に収録した。
+[日本語版の目次](https://features.bussei.jp/metals/)と[英語版の目次](https://features.bussei.jp/en/metals/)は [plan.json](plan.json) の既刊番号を維持する。新特集は [mineral-plan.json](mineral-plan.json) で管理し、[序章](#source-atlas)を各章と分けた。記事ごとに根拠と式をまとめ、複数記事に共通する確認手順は巻末に収録した。
 
-Node.js 24 で `node build.mjs`、`node --test tests/*.test.mjs` を実行する。記事本文は articles.mjs、企画・公開パスは plan.json で管理する。
+Node.js 24 で `node build.mjs`、`node --test tests/*.test.mjs` を実行する。本文は articles.mjs から読み込み、企画のIDと公開パスの対応は [routes.mjs](routes.mjs) で管理する。
 
 ## 元素・資源・経済
 
 <a name="source-atlas"></a>
 
-### 01　[元素資源の世界地図](https://features.bussei.jp/atlas/)
+### 01　[元素資源の世界地図](https://features.bussei.jp/metals/atlas/)
 
 序章と旧版の識別番号01は同じURLを使用する。[本文](atlas-article.mjs)、[地図](views.mjs)、[比較図](atlas-panels.mjs)、[計算](atlas-metrics.mjs)、[照合テスト](tests/atlas.test.mjs)。図の数値は表示直前に丸めた。
 
@@ -222,10 +222,15 @@ Intel年表の番号1、4〜8。暦年順を明示。トランジスタ数は400
 
 <a name="source-nobel"></a>
 
-### 26　[ノーベル物理学賞でたどる量子トンネル効果](https://features.bussei.jp/nobel/)
+### 26　[ノーベル物理学賞でたどる量子トンネル効果](https://features.bussei.jp/nobel/quantum-tunneling/)
 
-- [ノーベル賞公式API](https://api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=1956&yearTo=2025&nobelPrizeCategory=phy&limit=100) の awardYear、category、laureates と、各年の公式概要を参照。1956、1973、1985、2000、2007、2014、2025年を選び、受賞者18名の表記を照合した。経路の分類は独自で、重複する1973年を2回数えていない。
-- 実験の記述は [Martinis ほか (1985)](https://doi.org/10.1103/PhysRevLett.55.1543)、[Devoret ほか (1985)](https://doi.org/10.1103/PhysRevLett.55.1908)、[王立科学アカデミーによる2025年の解説](https://www.nobelprize.org/uploads/2025/10/popular-physicsprize2025-3.pdf#page=4) を参照。論文公表年と受賞年を区別した。
+2026年12月31日確認。[第2章 2-2](https://features.bussei.jp/nobel/quantum-tunneling/)と資料一覧26は同じ記事。[計算と段落別の出典](quantum-tunneling.mjs)・[検算](tests/routes.test.mjs)。以下の論文から数値と条件を読み、式、図表、説明は独自に作成した。論文や講演録の画像・原図・本文は再配布しない。
+
+- 図1は[公式API](https://api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=1956&yearTo=2025&nobelPrizeCategory=phy&limit=100) と各年の授賞理由で照合。物理学賞1956、1972、1973、1985、1986、2000、2007、2014、2025年の9件で受賞者は延べ24名、実人数23名。Bardeenは1956、1972年に受賞した。分類は編集部による。1973年は複数テーマに属する。
+- 図2は探針と試料の距離に対する矩形障壁近似。[BinnigとRohrerの講演](https://www.nobelprize.org/uploads/2018/06/binnig-lecture.pdf)、[NIST SP 959](https://physics.nist.gov/cuu/pdf/wallet_2022.pdf) を参照。nmからm、eVからJに換算し、距離を増す前との電流比で比較する。
+- 図3〜6は [Devoretら (1985) 式1〜5と図1〜3](https://doi.org/10.1103/PhysRevLett.55.1908)、[Martinisら (1985) 図2〜4](https://doi.org/10.1103/PhysRevLett.55.1543)、[スウェーデン王立科学アカデミーの解説 (2025)](https://www.nobelprize.org/uploads/2025/10/advanced-physicsprize2025.pdf)。図3は極小点を基準に描いた。図4では9.489 μA、6.35 pFを固定。図5は実験と散逸を含む理論の比較。図6は光子1個のエネルギーを温度とμeVに換算した値。
+- 図7は [Kimら (2026)](https://doi.org/10.1038/s41598-026-46352-w) の[表1](https://pmc.ncbi.nlm.nih.gov/articles/PMC13260367/)。乾式加工の平均抵抗は表1の4.39 kΩと本文の3.92 kΩが一致しない。3条件を同じ表から採り、本文中に相違を明記。膜厚と容量の比較は [Klausら (2026) 図3](https://doi.org/10.3390/nano16100569) を参照。
+- 図8は [Kwonら (2026) 図3、4と表1](https://doi.org/10.1038/s41598-026-70944-1)。Δ = 0.158 meV、E_C/h = 240 MHz。200 MHzは仮定。室温抵抗を用いた推定で、各素子の分光実測値ではない。抵抗調整と緩和時間の測定では試料を区別した。
 
 ## 環境・エネルギー
 
@@ -423,7 +428,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-copper-mine-output"></a>
 
-### 1-1　[銅鉱山の生産量を決めるもの](https://features.bussei.jp/copper-mine-output/)
+### 1-1　[銅鉱山の生産量を決めるもの](https://features.bussei.jp/metals/copper-mine-output/)
 
 2026年12月30日確認。[日英本文と図の計算](copper-mine-output.mjs)、[検算](tests/ore.test.mjs)。原表や論文の図は再配布せず、引用元の該当箇所から数値を抽出して独自に計算・作図した。
 
@@ -434,7 +439,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-rare-metal-scarcity"></a>
 
-### 1-2　[レアメタルは本当に希少なのか？](https://features.bussei.jp/rare-metal-scarcity/)
+### 1-2　[レアメタルは本当に希少なのか？](https://features.bussei.jp/metals/rare-metal-scarcity/)
 
 2026年12月30日確認。[日英本文と図の計算](rare-metal-scarcity.mjs)、[検算](tests/ore.test.mjs)。原表や論文の図は再配布せず、引用元の該当箇所から数値を抽出して独自に計算・作図した。
 
@@ -444,7 +449,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-tellurium-supply"></a>
 
-### 1-3　[テルルだけを増産しにくい理由](https://features.bussei.jp/tellurium-supply/)
+### 1-3　[テルルだけを増産しにくい理由](https://features.bussei.jp/metals/tellurium-supply/)
 
 2026年12月30日確認。[日英本文と図の計算](tellurium-supply.mjs)、[検算](tests/ore.test.mjs)。原表や論文の図は再配布せず、引用元の該当箇所から数値を抽出して独自に計算・作図した。
 
@@ -455,7 +460,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-metal-reserve-life"></a>
 
-### 1-4　[金属資源はあと何年使えるのか？](https://features.bussei.jp/metal-reserve-life/)
+### 1-4　[金属資源はあと何年使えるのか？](https://features.bussei.jp/metals/metal-reserve-life/)
 
 2026年12月30日確認。[日英本文と図の計算](metal-reserve-life.mjs)、[検算](tests/ore.test.mjs)。原表や論文の図は再配布せず、引用元の該当箇所から数値を抽出して独自に計算・作図した。
 
@@ -467,7 +472,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-copper-cost-price"></a>
 
-### 2-1　[銅の生産コストと市場価格はなぜ違うのか？](https://features.bussei.jp/copper-cost-price/)
+### 2-1　[銅の生産コストと市場価格はなぜ違うのか？](https://features.bussei.jp/metals/copper-cost-price/)
 
 2026年12月30日確認。[本文と図表](copper-cost-price.mjs)、[検算](tests/ore.test.mjs)。原報の図版・表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
 
@@ -478,7 +483,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-three-way-catalyst"></a>
 
-### 2-2　[排ガス浄化触媒に貴金属が必要な理由](https://features.bussei.jp/three-way-catalyst/)
+### 2-2　[排ガス浄化触媒に貴金属が必要な理由](https://features.bussei.jp/metals/three-way-catalyst/)
 
 2026年12月30日確認。[本文と図表](three-way-catalyst.mjs)、[検算](tests/ore.test.mjs)。原報の図版・表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
 
@@ -489,7 +494,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-japan-metal-supply"></a>
 
-### 2-3　[日本は金属資源をどこまで確保できているか？](https://features.bussei.jp/japan-metal-supply/)
+### 2-3　[日本は金属資源をどこまで確保できているか？](https://features.bussei.jp/metals/japan-metal-supply/)
 
 2026年12月30日確認。[本文と図表](japan-metal-supply.mjs)、[検算](tests/ore.test.mjs)。原報の図版・表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
 
@@ -500,7 +505,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-copper-aluminium-joints"></a>
 
-### 2-4　[銅をアルミニウムに置き換えられるか？](https://features.bussei.jp/copper-aluminium-joints/)
+### 2-4　[銅をアルミニウムに置き換えられるか？](https://features.bussei.jp/metals/copper-aluminium-joints/)
 
 2026年12月30日確認。[本文と図表](copper-aluminium-joints.mjs)、[検算](tests/ore.test.mjs)。原報の図版・表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
 
@@ -512,7 +517,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-copper-emission-sources"></a>
 
-### 3-1　[銅の生産でCO₂はどこから排出されるのか？](https://features.bussei.jp/copper-emission-sources/)
+### 3-1　[銅の生産でCO₂はどこから排出されるのか？](https://features.bussei.jp/metals/copper-emission-sources/)
 
 2026年12月30日確認。[本文と図表](copper-emission-sources.mjs)、[検算](tests/ore.test.mjs)。原報の図版・表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
 
@@ -524,7 +529,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-urban-mine-grades"></a>
 
-### 3-2　[都市鉱山は天然鉱山より豊かなのか？](https://features.bussei.jp/urban-mine-grades/)
+### 3-2　[都市鉱山は天然鉱山より豊かなのか？](https://features.bussei.jp/metals/urban-mine-grades/)
 
 2026年12月30日確認。[本文と図表](urban-mine-grades.mjs)、[検算](tests/ore.test.mjs)。原報の図版・表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
 
@@ -537,7 +542,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-copper-in-steel-scrap"></a>
 
-### 3-3　[鉄スクラップから銅を取り除くのが難しい理由](https://features.bussei.jp/copper-in-steel-scrap/)
+### 3-3　[鉄スクラップから銅を取り除くのが難しい理由](https://features.bussei.jp/metals/copper-in-steel-scrap/)
 
 2026年12月30日確認。[本文・図表・出典](copper-in-steel-scrap.mjs)、[検算](tests/ore.test.mjs)。原報の図表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
 
@@ -547,7 +552,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-hydrogen-steel-emissions"></a>
 
-### 3-4　[水素製鉄は本当に脱炭素化につながるのか？](https://features.bussei.jp/hydrogen-steel-emissions/)
+### 3-4　[水素製鉄は本当に脱炭素化につながるのか？](https://features.bussei.jp/metals/hydrogen-steel-emissions/)
 
 2026年12月30日確認。[本文・図表・出典](hydrogen-steel-emissions.mjs)、[検算](tests/ore.test.mjs)。原報の図表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
 
@@ -557,7 +562,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-copper-electrowinning"></a>
 
-### 4-1　[銅の電解採取に必要な電力は何で決まるのか？](https://features.bussei.jp/copper-electrowinning/)
+### 4-1　[銅の電解採取に必要な電力は何で決まるのか？](https://features.bussei.jp/metals/copper-electrowinning/)
 
 2026年12月30日確認。[本文・図表・出典](copper-electrowinning.mjs)、[検算](tests/ore.test.mjs)。原報の図表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
 
@@ -566,7 +571,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-aluminium-electricity"></a>
 
-### 4-2　[アルミニウムはなぜ「電気の缶詰」と呼ばれるのか？](https://features.bussei.jp/aluminium-electricity/)
+### 4-2　[アルミニウムはなぜ「電気の缶詰」と呼ばれるのか？](https://features.bussei.jp/metals/aluminium-electricity/)
 
 2026年12月30日確認。[本文・図表・出典](aluminium-electricity.mjs)、[検算](tests/ore.test.mjs)。原報の図表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
 
@@ -576,7 +581,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-battery-mineral-demand"></a>
 
-### 4-3　[電池材料の進化は資源制約を解消できるか？](https://features.bussei.jp/battery-mineral-demand/)
+### 4-3　[電池材料の進化は資源制約を解消できるか？](https://features.bussei.jp/metals/battery-mineral-demand/)
 
 2026年12月30日確認。[本文・図表・出典](battery-mineral-demand.mjs)、[検算](tests/ore.test.mjs)。原報の図表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
 
@@ -586,7 +591,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-data-centre-copper"></a>
 
-### 4-4　[AIデータセンターはなぜ大量の銅を必要とするのか？](https://features.bussei.jp/data-centre-copper/)
+### 4-4　[AIデータセンターはなぜ大量の銅を必要とするのか？](https://features.bussei.jp/metals/data-centre-copper/)
 
 2026年12月30日確認。[本文・図表・出典](data-centre-copper.mjs)、[検算](tests/ore.test.mjs)。原報の図表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
 

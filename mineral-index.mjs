@@ -20,6 +20,6 @@ export function atlasRail(rows,t,choose,href,id){
     ${item('atlas','元素資源の世界地図',choose('序章','Introduction'))}
     ${rows.map(({id,name,heading,topics,articles=[]},i)=>`<a href="${href('materials')}#${id}">
       <small>${choose('第'+(i+1)+'章','Chapter '+(i+1))}　${t(name)}</small>${t(heading)}</a>${articles.map((slug,j)=>item(slug,topics[j],(i+1)+'-'+(j+1))).join('')}`).join('')}
-    <p>${choose('各章のリンクから掲載予定の記事を確認できます。','Chapter links show the planned articles.')}</p>
+    <p>${choose('章名を選ぶと、その章の記事一覧に戻ります。','Select a chapter to return to its articles.')}</p>
   </div>`
 }

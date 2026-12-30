@@ -60,7 +60,7 @@ test('電気量、電力量、価数と電流効率。溶媒系の違いを再�
 })
 for(const en of [false,true])test('銅の旧版3記事の本文、出典、図、記事間移動と全アンカー '+(en?'en':'ja'),()=>{
   const base=en?'/en/':'/'
-  const index=read('dist'+base+'materials/index.html')
+  const index=read('dist'+base+'metals/index.html')
   const stories=articles(en,minerals)
   assert.deepEqual(slugs,Object.keys(cuFigures))
   for(const [i,{slug}] of chapters.entries()){

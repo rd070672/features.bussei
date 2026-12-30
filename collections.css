@@ -127,7 +127,7 @@
  .breadcrumbs a+a:before{margin-inline:8px}
  .story-path{margin-top:16px;row-gap:6px}
  .story-path+article .feature-cover{margin-top:14px}
- .story:has([data-story=nobel]) .feature-cover svg{width:38%;right:-1%;top:65%}
+ .story.prize-story .feature-cover svg{width:34%;right:0;top:68%}
 }
 @media(max-width:370px){
  .hub .series-cover,.collection .series-cover{padding:16px}

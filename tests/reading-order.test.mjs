@@ -1,3 +1,4 @@
+import {route} from '../routes.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -17,12 +18,12 @@ test('資料と再現方法は分野順。各記事の照合先に同じ番号�
   const added=JSON.parse(read('copper-archive.json')).map(c=>c.slug).filter(id=>!slugs.includes(id))
   assert.deepEqual(anchors,[...slugs,...added,...JSON.parse(read('mineral-plan.json')).flatMap(g=>g.articles||[])])
   for(const group of plan)for(const [title,,slug] of group.topics){
-    assert.ok(methods.includes('### '+number(slug)+'　['+title+'](https://features.bussei.jp/'+slug+'/)'))
+    assert.ok(methods.includes('### '+number(slug)+'　['+title+'](https://features.bussei.jp/'+route(slug)+'/)'))
   }
 })
 for(const en of [false,true]){
   const prefix=en?'/en/':'/'
-  const html=slug=>read('dist'+prefix+(slug?slug+'/':'')+'index.html')
+  const html=slug=>read('dist'+prefix+(slug?route(slug)+'/':'')+'index.html')
   const titles=en?['The Science of Metal Resources','Discoveries That Changed How We See Matter']:['金属資源の科学','物質の常識を変えた発見']
   test('特集名と記事番号を分離し、分野内目次で現在の記事を示す '+prefix,()=>{
     const hub=html('')
@@ -36,6 +37,11 @@ for(const en of [false,true]){
     }
     for(const group of plan)for(const [,,slug] of group.topics){
       const story=html(slug)
+      if(slug==='nobel'){
+        assert.ok(story.includes('data-number="26"><span>'+titles[1]+' / '))
+        assert.ok(story.includes('class="atlas-rail"'))
+        continue
+      }
       if(slug==='atlas'){
         assert.ok(story.includes('data-number="01"><span>'+titles[0]+' / '))
         assert.ok(story.includes('SOURCES.md#source-atlas"'))
@@ -54,7 +60,7 @@ for(const en of [false,true]){
         for(const id of anchors)assert.equal(story.split(' id="'+id+'"').length,2)
       }else assert.ok(!story.includes('reader-tools'))
       const links=[...menu.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1])
-      assert.deepEqual(links,group.topics.filter(r=>r[2]!==slug).map(r=>prefix+r[2]+'/'))
+      assert.deepEqual(links,group.topics.filter(r=>r[2]!==slug).map(r=>prefix+route(r[2])+'/'))
       assert.equal((menu.match(/aria-current="page"/g)||[]).length,1)
       assert.ok(menu.includes('aria-current="page"><small>'+(reader?'':en?'Article ':'第')+number(slug)))
       assert.ok(story.includes('data-number="'+number(slug)+'"><span>'+(en?'Materials data':'材料データ')+' / '))

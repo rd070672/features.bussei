@@ -22,8 +22,13 @@ import {evidence} from './evidence-articles.mjs'
 import {studies} from './studies.mjs'
 import {more} from './more.mjs'
 import {mcs,sourceName,chartData,ratioKeys} from './models.mjs'
+import {pagePath} from './routes.mjs'
 export const checked='2026-12-30'
-const link=(url,label)=>`<a href="${url}">${label} ↗</a>`
+const link=(url,label)=>{
+  // Legacy article modules refer to internal pages by their data keys.
+  const dest=url.replace(/^(\/(?:en\/)?)([a-z0-9-]+)\/(?=[?#]|$)/,(_,base,key)=>base+pagePath(key))
+  return `<a href="${dest}">${label} ↗</a>`
+}
 const page=(n,label)=>link(mcs(n),label+' · p. '+(n-4))
 const crust=link('https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-026-73294-8/MediaObjects/41467_2026_73294_MOESM1_ESM.pdf#page=8','Teixeira et al. · Nature Communications 17 (2026), 6696, Supplementary Table 2, pp. 8–9')
 const tantalum=link('https://doi.org/10.1016/j.mtcomm.2025.112980','Wang et al. · Materials Today Communications 47 (2025), 112980, abstract')
