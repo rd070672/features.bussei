@@ -102,6 +102,9 @@ function refresh(){
   }
   const summary={
     atlas:'.readout',
+    'rack-power':'.readout,table,.lab-note',
+    'energy-product':'.readout,.lab-note',
+    melting:'.readout,.lab-note',
     solar:'.readout,.pv-panel',
     'carbon-fiber':'.readout,.lab-note',
     wire:'.readout,.wire-table,.lab-note',

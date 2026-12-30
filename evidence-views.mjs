@@ -38,13 +38,13 @@ export function evidenceControls(id,state,t,slider){
     case 'solar':return select(t('比較する面積の条件','Area filter'),filters(t))+slider('year',t('測定年の上限','Last measurement year'),t('年',''),2013,2026,1)
   }
 }
-const read=(a,b)=>`<div class="readout"><strong>${a}</strong><span>${b}</span></div>`
-const note=s=>`<div class="lab-note">${s}</div>`
-const plot=(desc,body,h=240)=>`<svg class="lab-plot" role="img" aria-label="${desc}" viewBox="0 0 360 ${h}">${body}</svg>`
+export const read=(a,b)=>`<div class="readout"><strong>${a}</strong><span>${b}</span></div>`
+export const note=s=>`<div class="lab-note">${s}</div>`
+export const plot=(desc,body,h=240)=>`<svg class="lab-plot" role="img" aria-label="${desc}" viewBox="0 0 360 ${h}">${body}</svg>`
 const grid=(x,y,xs,ys,f=v=>v)=>`<g class="lab-grid">${xs.map(a=>`<path d="M${x(a)} 25V205"/><text text-anchor="middle" x="${x(a)}" y="222">${f(a)}</text>`).join('')}
   ${ys.map(b=>`<path d="M44 ${y(b)}H339"/><text text-anchor="end" x="37" y="${y(b)+4}">${b}</text>`).join('')}</g>`
-const table=(head,rows)=>`<table><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`
-const row=(values,k,current)=>`<tr${k?' data-choose="'+k+'"':''}${k&&k===current?' class="match"':''}><th scope="row">${values[0]}</th>${values.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`
+export const table=(head,rows)=>`<table><thead><tr>${head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`
+export const row=(values,k,current)=>`<tr${k?' data-choose="'+k+'"':''}${k&&k===current?' class="match"':''}><th scope="row">${values[0]}</th>${values.slice(1).map(v=>`<td>${v}</td>`).join('')}</tr>`
 
 function hardness({key,delta},t){
   const label=samples(t),[f,area,d,,c]=indents[key]

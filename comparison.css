@@ -1,0 +1,17 @@
+.active-col{font-weight:700;color:var(--sea)}
+.mineral24 td{width:34%}
+.amount24{position:relative;display:block;padding:0 2px 5px}
+.amount24:after{content:"";position:absolute;bottom:0;left:0;width:var(--bar);background:var(--paint);height:4px}
+.amount24.v1:after{background:var(--pulse)}
+.rack-layer rect{fill:var(--soft);stroke:var(--edge)}
+.glyph24{stroke:var(--paint)}
+.rack-layer.selected rect{fill:var(--paint)}
+.lab-plot .rack-layer.selected text{fill:var(--paper)}
+.rack-layer.selected .glyph24{stroke:var(--paper)}
+.rack-layer:hover rect{stroke:var(--pulse);stroke-width:2}
+[data-story="rack-power"] .lab-pair th:first-child{white-space:normal}
+[data-story="energy-product"] .lab-pair thead th{white-space:normal;line-height:1.35}
+@media(max-width:500px){
+ [data-story="rack-power"] .lab-pair th:first-child{max-width:94px}
+ [data-story="self-sufficiency"] .lab-pair table{font-size:12px}
+}

@@ -3,6 +3,24 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
+ 'self-sufficiency':repeat(4,i=>`<g transform="translate(${79+i*92} ${146+Math.sin(i*2)*23})">
+   ${repeat(3,j=>`<g transform="translate(0 ${-j*19})"><path d="M-38 0 -15 -13H38L15 0Z" fill="${['#d4865d','#9cb0bd','#91c7c7','#d0cbcd'][i]}" stroke="#c1e4e2"/><path d="M-38 0H15L38 -13V1L15 14H-38Z" fill="#1d4b61"/><path d="M15 0V14"/></g>`)}
+   ${node(0,-85,['Cu','Pb','Zn','Sn'][i])}</g>`)+
+   '<path d="M80 177V208H356V178M172 191V208M264 163V208M217 208v22m-9-9 9 9 9-9" stroke="#ffda92" stroke-width="2"/>',
+ melting:repeat(5,i=>repeat(8,j=>`<g transform="translate(${75+41*j+(i%2)*18} ${112+i*26})">
+    <path d="M-9 0H9" opacity=".36"/><circle r="${(i+j)%2?6:10}" fill="${(i+j)%2?'#204960':i<=1&&j>=2&&j<=5?gold:'#5fbcb5'}" stroke="${i<=1&&j>=2&&j<=5?gold:'#94ddd7'}"/></g>`))+
+   '<path d="M70 14 206 102 245 102 110 14Z" fill="#ffbe6d" opacity=".24" stroke="none"/><path d="M90 14 226 103" stroke="#ffe0a3" stroke-width="3"/><ellipse cx="226" cy="106" rx="66" ry="12" fill="#ffc873" stroke="#fff4d2"/>'+
+    repeat(7,i=>`<path d="M${216+14*i} ${84-i%2*8} q-9 -9 0 -19 t0 -19" stroke="${gold}" opacity="${1-i*.09}"/>`),
+ 'ev-minerals':'<path d="M28 161V128Q28 107 91 101L157 51Q167 45 193 45H270Q295 44 345 100L413 116Q431 124 430 173H28Z" fill="#245b69" stroke-width="2.5"/><path d="M110 98 170 58H221V98ZM233 58H274Q298 58 324 98H233Z" fill="#10273f"/><path d="M91 119H350V151M226 119V141" stroke="#ffda92" stroke-width="3"/>'+
+   repeat(2,i=>`<g transform="translate(${99+i*257} 170)"><circle r="38" stroke-width="3" fill="#112c40"/><circle r="21" stroke-width="2"/><circle r="8" fill="#71cabc"/></g>`)+
+   repeat(10,i=>`<rect x="${151+i*15}" y="141" width="11" height="25" rx="2" stroke="none" fill="${i%3?'#8ad2ca':gold}"/>`)+'<path d="M39 211H420" opacity=".5"/>',
+ 'rack-power':repeat(3,i=>`<g transform="translate(${72+i*103} ${35-i*4})"><path d="M0 0 27 -13H118L91 0Z" fill="#478984"/><path d="M91 0 118 -13V154L91 167Z" fill="#295e70"/><rect width="91" height="167" fill="#112e43" stroke-width="2"/>
+   ${repeat(8,j=>`<g transform="translate(8 ${10+19*j})"><rect width="74" height="13" rx="2" stroke-opacity=".54"/><circle cx="8" cy="6.5" r="2" fill="${gold}" stroke="none"/><path d="M23 6.5H67" stroke-dasharray="2 3" opacity=".7"/></g>`)}
+   <path d="M85 3V183H28" stroke-width="4" stroke="#ffc178"/></g>`)+'<path d="M100 218H383V19" stroke="#ffc178" stroke-width="3"/><path d="M367 46 403 46 383 86Z" fill="#ffc178" stroke="none"/>',
+ 'energy-product':repeat(6,i=>`<path d="M126 78C${97-i*42} ${9-i*4} ${91-i*22} ${220+i*3} 168 161" stroke-width="1.6" opacity="${1-i*.12}"/>`)+
+    repeat(6,i=>`<path d="M331 78C${363+i*42} ${9-i*4} ${369+i*22} ${220+i*3} 292 161" stroke-width="1.6" opacity="${1-i*.12}"/>`)+
+   '<path d="M127 76 174 46H331L284 76Z" fill="#69bbb7"/><path d="M127 76H284V162H127Z" fill="#1f747c"/><path d="M284 76 331 46V132L284 162Z" fill="#245266"/><path d="M206 76H284V162H206Z" fill="#d88857" stroke="#ffda92"/><path d="M206 76 253 46H331L284 76Z" fill="#ffc77f" stroke="#ffda92"/><g stroke="none" fill="#fff" font-size="28" font-weight="600"><text x="156" y="129">S</text><text x="234" y="129">N</text></g>'+
+   repeat(4,i=>`<path d="M245 164q0 ${27+i*14} -79 0" stroke="#ffda92"/>`),
  hardness:'<path d="M28 164 228 107 428 164 228 223Z" fill="#154456"/><path d="M28 164v12l200 57 200-57v-12l-200 59Z" fill="#237277"/>'+
    repeat(3,i=>`<path d="M${174-i*34} 164 228 ${149-i*10} ${282+i*34} 164 228 ${179+i*10}Z" stroke="${i===0?gold:'#8ed8ce'}" opacity="${1-.35*i}" stroke-dasharray="${i?'3 3':'none'}"/>`)+
    '<path d="M127 52 180 15H275L329 52 228 143Z" fill="#226076" stroke-width="1.8"/><path d="M127 52H329L278 66H180Z" fill="#a0ebe3"/><path d="M180 15 216 51 275 15 278 66 228 143 180 66Z" fill="#82d7da" fill-opacity=".35"/><path d="M180 66 216 51 278 66M228 143 127 52M228 143 329 52" stroke="#caffff"/><path d="M174 164H282m-10-5 10 5-10 5m-88-10-10 5 10 5" stroke="#ffda92" stroke-width="2"/>',

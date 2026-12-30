@@ -19,12 +19,12 @@ const names=JSON.parse(read('countries.json'))
 const land=JSON.parse(read('land.json'))
 // Keep issue numbers stable when a topic in an earlier category is released.
 const published=plan.flatMap(g=>g.topics).filter(a=>a[2])
-const order=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets','wire','thermal','superconductivity','nobel','discovery','hardness','carbon-fiber','element-history','high-k','solar']
+const order=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets','wire','thermal','superconductivity','nobel','discovery','hardness','carbon-fiber','element-history','high-k','solar','self-sufficiency','melting','ev-minerals','rack-power','energy-product']
 const live=order.map(id=>published.find(row=>row[2]===id))
 if(live.some(row=>!row)||new Set(live).size!==published.length)throw Error('Check publication order against plan.json')
 mkdirSync(new URL('en/',dist),{recursive:true})
 mkdirSync(new URL('cards/',dist),{recursive:true})
-for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','style.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs']) {
+for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','style.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css']) {
   copyFileSync(new URL(file,import.meta.url),new URL(file.split('/').at(-1),dist))
 }
 write('solar-notice.txt',solarNotice+'\n')
@@ -40,7 +40,7 @@ for (const lang of ['ja','en']) {
   const choose=(ja,eng)=>en?eng:ja
   const stories=articles(en,data)
   const href=id=>'/'+prefix+id+'/'
-  const headline=text=>en?text:text.replace(/(ダイヤモンドの|硬さは|炭素繊維の|強度と|弾性率は|元素の(?=発見年)|発見年は|半導体に|ハフニウムを|ペロブスカイト|太陽電池の|変換効率は|どこまで|圧痕の|対角線を|密度と|引張特性を|発見年を|トランジスタの|絶縁膜を|研究セルの|測定面積で|銅線と|アルミ線、|同じ抵抗なら|どちらが|銅の熱伝導率は|低温で|超伝導の|臨界温度、|常圧と高圧で|ノーベル|物理学賞で|たどる|量子トンネル|材料探索AIの|合成成功率は|抵抗・断面積・|質量の|温度を変えて|熱伝導率を|五つの報告を|温度と圧力で|受賞テーマを|三つの経路で|同じ36件を|元素資源の|都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|本当に|副産物として|元素は|あと何年|電池材料の|性能と|地殻存在度と|2025年の|副産物はどこから、|埋蔵量と|正極の組成から|元素別の|15元素と|希土類の)/g,'$1<wbr>')
+  const headline=text=>en?text:text.replace(/(日本の|金属資源の|融点が|約4,000℃なら|何度まで|電気自動車に|必要な鉱物は|AIデータ|センターで|なぜ|直流800 Vを|ネオジム磁石は|どう強く|資料の版を|年度別の|炭化物の|融点を|数える品目を|1台分の|同じ電力を|銅の母線で|減磁曲線に|長方形を|ダイヤモンドの|硬さは|炭素繊維の|強度と|弾性率は|元素の(?=発見年)|発見年は|半導体に|ハフニウムを|ペロブスカイト|太陽電池の|変換効率は|どこまで|圧痕の|対角線を|密度と|引張特性を|発見年を|トランジスタの|絶縁膜を|研究セルの|測定面積で|銅線と|アルミ線、|同じ抵抗なら|どちらが|銅の熱伝導率は|低温で|超伝導の|臨界温度、|常圧と高圧で|ノーベル|物理学賞で|たどる|量子トンネル|材料探索AIの|合成成功率は|抵抗・断面積・|質量の|温度を変えて|熱伝導率を|五つの報告を|温度と圧力で|受賞テーマを|三つの経路で|同じ36件を|元素資源の|都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|本当に|副産物として|元素は|あと何年|電池材料の|性能と|地殻存在度と|2025年の|副産物はどこから、|埋蔵量と|正極の組成から|元素別の|15元素と|希土類の)/g,'$1<wbr>').replaceAll('800 V','800&nbsp;V')
   const issue=choose('元素と資源','Elements &amp; resources')
   const title = en ? 'Bussei Features' : '特集 | Bussei Features'
   const status = t('準備中')
@@ -68,7 +68,9 @@ for (const lang of ['ja','en']) {
   <img src="/cover.svg" alt="">
 </a>
 <section class="edition"><h2>${choose('新着特集','Latest features')}</h2>
-<div class="shelf latest">${live.slice(14).map(([topic,,id],i)=>card(topic,id,i+14)).join('')}</div></section>
+<div class="shelf latest">${live.slice(19).map(([topic,,id],i)=>card(topic,id,i+19)).join('')}</div></section>
+<section class="edition"><h2>${choose('材料の測り方と元素の役割','Measuring materials and exploring elements')}</h2>
+<div class="shelf five">${live.slice(14,19).map(([topic,,id],i)=>card(topic,id,i+14)).join('')}</div></section>
 <section class="edition"><h2>${choose('電気・熱の物性と材料研究','Electricity, heat and materials research')}</h2>
 <div class="shelf five">${live.slice(9,14).map(([topic,,id],i)=>card(topic,id,i+9)).join('')}</div></section>
 <section class="edition"><h2>${choose('身近な製品から磁石まで','From everyday devices to magnets')}</h2>
@@ -86,7 +88,7 @@ for (const lang of ['ja','en']) {
   live.forEach(([topic,,id],i)=>{
     const a=stories[id]
     const category=plan.find(g=>g.topics.some(row=>row[2]===id))
-    const shortCategory=({products:choose('製品と材料','Devices'),energy:choose('環境・エネルギー','Energy'),performance:choose('材料の性能','Materials'),research:choose('材料研究','Research'),history:choose('科学史・技術史','History')})[category.id]||t(category.name)
+    const shortCategory=({resources:choose('資源・経済','Resources'),products:choose('製品と材料','Devices'),energy:choose('環境・エネルギー','Energy'),performance:choose('材料の性能','Materials'),research:choose('材料研究','Research'),history:choose('科学史・技術史','History')})[category.id]||t(category.name)
     const next=live[(i+1)%live.length]
     const story=`<main class="bussei-frame story">
       <nav class="trail"><a href="/${prefix}">← Features</a><span>${i<9?issue:shortCategory}　/　${number(i)}</span></nav>
@@ -157,6 +159,7 @@ for (const lang of ['ja','en']) {
 <link rel="stylesheet" href="/article.css">
 <link rel="stylesheet" href="/study.css">
 <link rel="stylesheet" href="/evidence.css">
+<link rel="stylesheet" href="/comparison.css">
 ${path?'<script type="module" src="/interactive.mjs"></script>':''}
 <script defer src="/site.js"></script>
 </head>

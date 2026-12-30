@@ -111,3 +111,37 @@ node --input-type=module -e "import * as x from './materials.mjs'; console.log(J
 ### 元表からの再抽出
 
 第17回のCSVを `.cache/pc-elements.csv`、第19回のブックを `.cache/solar.xlsx` に保存し、Python 3.10以降と openpyxl で `python scripts/extract-records.py` を実行する。取得版のSHA-256を照合し、版が異なる場合は書き換えず停止する。通常ビルドにはPythonや原資料の再取得は不要。数値の再現と日英表示の検証は `node build.mjs`、`node --test tests/*.test.mjs` を使用する。
+
+## 第20〜24回の調査記録
+
+2026年12月30日確認。各記事の日英共通の値と計算は comparisons.mjs、表示は comparison-views.mjs、本文と出典の対応は comparison-articles.mjs にある。原資料の図・写真・PDFは再配布せず、数値を選んで独自に集計・作図した。以下の再計算では途中で丸めず、表示時に桁を調整した。
+
+### 20　日本のベースメタル自給率
+
+- 経済産業省の地方税制改正要望の「政策目標の達成状況」から鉱物資源（ベースメタル）欄のみを採録。[令和8年度分、PDF p. 60](https://www.meti.go.jp/main/zeisei/zeisei_fy2026/zeisei_r/chihouzei.pdf#page=60) の2019〜2023年度と [令和7年度分、PDF p. 31](https://www.meti.go.jp/main/zeisei/zeisei_fy2025/zeisei_k/chihozei.pdf#page=31) の2018〜2022年度を別々に表示。隣接する石油・天然ガスの自主開発比率は別指標。目標下限との差は 80 − 各版の最終年度値、期間中の変化は最終年度値 − 初年度値（いずれもポイント）。目標年の値は予測していない。
+- 2022年度には [エネルギー白書2025、第3部第1章第1節](https://www.enecho.meti.go.jp/about/whitepaper/2025/pdf/2_1.pdf#page=3) の37.7%と [2025年政策評価、PDF p. 8](https://www.meti.go.jp/policy/policy_management/seisaku_hyoka/2025/tax/04-kaigaitoshi2.pdf#page=8) の37.0%が併存。後者の2023年度値も34.2%。[審議会資料3、p. 19](https://www.meti.go.jp/shingikai/sankoshin/seizo_sangyo/mining/pdf/001_03_00.pdf#page=19) の4鉱種・価格加重・権益按分を参照。同資料の分母は国内地金生産量、令和8年度要望では金属需要と記載。原料別の再集計は行わず、資料間の差の原因は保留。[令和7年度国税関係、PDF p. 63](https://www.meti.go.jp/main/zeisei/zeisei_fy2025/zeisei_k/kokuzei.pdf#page=63) の統計終了と代替データの記述にも留意した。国の公表統計と資料名・掲載箇所を明記し、比較・注記は本サイトで行った。
+
+### 21　炭化物の融点と酸化
+
+- Cedillos-Barraza ほか [Scientific Reports 6, 37962 (2016)](https://doi.org/10.1038/srep37962) の表1「This work」の5組成、図3・4a、[実験法](https://pmc.ncbi.nlm.nih.gov/articles/PMC5131352/)。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) の公開論文から実験値を抽出、換算・再作図。表中の他の実験や計算は混ぜない。0.3 MPaのアルゴン中。中心値 T と不確かさ u に対し横線の端点は T ± u。放射率・データの分散・校正の寄与を含む。著者の表示をそのまま用い、特定の信頼水準を追加で仮定していない。
+- [NISTの単位解説](https://www.nist.gov/pml/owm/si-units-temperature) に従い中心値から273.15を引く。温度差と不確かさの数値は不変。酸化は [Scott ほか、J. Am. Ceram. Soc. 106 (2023) 3116–3126](https://doi.org/10.1111/jace.18941) の抄録で確認。酸素圧0.8 mbar、1300 ℃、HfC の C/Hf は0.65、0.81、0.94。別試料の酸化実験から融点、寿命、許容温度を推定しない。
+
+### 22　電気自動車の鉱物使用量
+
+- IEA (2021), [Minerals used in electric cars compared to conventional cars](https://www.iea.org/data-and-statistics/charts/minerals-used-in-electric-cars-compared-to-conventional-cars), IEA, Paris, 5 May, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。75 kWh、NMC622正極、黒鉛負極で鉄鋼・アルミを除く車両全体。[報告書の要旨](https://www.iea.org/reports/the-role-of-critical-minerals-in-clean-energy-transitions/executive-summary) と [pp. 90–91](https://www.iea.org/files/ffd2a83b-8c30-4e9d-980a-52b6d9a86fdc/TheRoleofCriticalMineralsinCleanEnergyTransitions.pdf#page=91) を参照。
+- 品目別の小数第1位の値は [Pencea (2023) 表4、p. 65](https://www.globeco.ro/wp-content/uploads/vol/split/vol_11_no_1/geo_2023_vol11_no1_art_007.pdf#page=5) から取得し、[Minerals Council of Australia (2023) 図20、p. 31](https://minerals.org.au/wp-content/uploads/2023/10/Future-Critical_Meeting-the-minerals-investment-challenge_2023.pdf#page=31) の品目別数値と照合。両方ともIEAに由来し、独立した車両調査2件ではない。単位はIEAと表4のkg/台を採用。表4のダッシュは null とし、掲載された値だけを0.1 kg単位で足す。両車に同じ品目選択を適用。206.7/33.6、140.4/33.6、77.8/33.6の3通り。用途例と再集計は本サイトの作図で、電池設計の変更や現在の平均車両を表さない。
+- [米国DOE、Critical Materials Assessment (2023)、§2.1.3.1](https://www.energy.gov/sites/default/files/2023-07/doe-critical-material-assessment_07312023.pdf#page=41) と [IEAのモーター解説、p. 132](https://www.iea.org/files/0b32e014-f1c6-43f6-9c9f-ee9bfc8c2e65/Whatnextfortheglobalcarindustry.pdf#page=132) により用途を確認。[Global EV Outlook 2026](https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries) では2025年の容量ベースのシェアと注記を参照した。
+
+### 23　データセンターの配電
+
+- [NVIDIA、2025年5月20日発表](https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/) の54 V、1 MW時の銅母線最大200 kgという仮想例と [配電方式](https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories/) を参照。[TI SSZTD83B、p. 1](https://www.ti.com/lit/ta/ssztd83b/ssztd83b.pdf#page=1) はGaNの用途を参照し、同資料の48 Vの例は54 Vの銅量として使わない。[Zhang & Feng (2026) §§2.1–2.3](https://doi.org/10.3390/electronics15235508) の電流値との比較も行った。
+- [OpenStax Physics 第19章](https://openstax.org/books/physics/pages/19-key-equations) の式を用い、I [A] = 1000 × P [kW] / V [V]、発熱 [W] = I² × 往復抵抗 [µΩ] × 10⁻⁶。損失率の分母は負荷端電力。800 Vと54 Vで抵抗と負荷が同じなら発熱比は (54/800)²。100〜1000 kW、1〜30 µΩは可視化用の独自の仮定で、装置仕様・設計値ではない。電力変換・冷却・接触抵抗の内訳は推計しない。
+
+### 24　焼結ネオジム磁石の最大エネルギー積
+
+- [Sagawa ほか (1984) 抄録](https://doi.org/10.1063/1.333572)、[Kaneko ほか (2000) 図12](https://www.jstage.jst.go.jp/article/jjspm1947/47/2/47_2_139/_pdf#page=5)、[Rodewald ほか (2002) 抄録](https://doi.org/10.1109/TMAG.2002.803075)、[Kuniyoshi ほか (2004) §4、図7](https://www.jstage.jst.go.jp/article/jjspm1947/51/9/51_9_698/_pdf#page=4) から焼結体の例を抽出。2000年の量産材と研究試料は区別し、研究試料の444 kJ/m³を [同年のIEEE論文](https://doi.org/10.1109/20.908767) と照合。2002年の残留磁気分極は H = 0 での値として Bᵣ に使用した。発表年で整理し、年次最高値・市場平均・温度補正済み比較とはしていない。
+- [日本磁気学会「永久磁石と応用」第1回、図1-13](https://www.magnetics.jp/wp-content/uploads/PermanentMagnets_1.pdf#page=8) を参考に磁気分極一定の独自モデルを作図。B = Bᵣ × スライダーの割合、|H| = (Bᵣ − B)/μ₀。μ₀ ≈ 4π × 10⁻⁷ H/m。T × kA/m は kJ/m³。直線モデルの最大値 Bᵣ²/(4μ₀) は J/m³ なので1000で割る。論文値を曲線から逆算したものではない。
+
+### 確認手順
+
+Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の順で代表値、単位、範囲、選択肢、日英の出典を検査。全記事は `node --test tests/*.test.mjs` で確認する。経産省・資源エネルギー庁・IEAと一部出版社のページは検証環境からの直接照会でHTTP 403となったため、検索で取得した原資料の該当ページ・表・抄録と照合した。IEAのチャートCSVそのものを再取得したとはしていない。
