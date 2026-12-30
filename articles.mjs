@@ -1,3 +1,4 @@
+import {archive} from './archive-articles.mjs'
 import {comparisons} from './comparison-articles.mjs'
 import {evidence} from './evidence-articles.mjs'
 import {studies} from './studies.mjs'
@@ -25,6 +26,7 @@ export function articles(en,data){
     ...more(en,t,link,notes,app),
     ...studies(en,t,link,notes,app),
     ...evidence(en,t,link,notes,app),
+    ...archive(en,t,link,notes,app),
     ...comparisons(en,t,link,notes,app),
     atlas:{
       question:t('銅の鉱山生産量と精製量で、世界一の国は同じだろうか。','Do the countries that mine the most copper also refine the most?'),

@@ -1,0 +1,17 @@
+.lab-plot .pole-label text{fill:var(--paper);font-weight:750}
+.archive-pair .research-world{max-width:none}
+.research-world path{stroke:var(--paper);stroke-width:.65}
+.band0{fill:var(--pulse);background:var(--pulse)}
+.band1{fill:var(--paint);background:var(--paint)}
+.band2{fill:color-mix(in srgb,var(--paint) 48%,var(--paper));background:color-mix(in srgb,var(--paint) 48%,var(--paper))}
+.band3{fill:var(--edge);background:var(--edge)}
+.geo-labels{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 15px;font-size:14px;margin:10px auto}
+.geo-labels i{display:inline-block;width:12px;height:12px;margin-right:5px}
+.archive-pair :is(td,th){padding-inline:5px;line-height:1.45}
+.archive-pair thead th{white-space:normal}
+.archive-pair th[scope=row]{white-space:normal}
+[data-story="materials-timeline"] .archive-pair td:last-child{white-space:normal}
+@media(max-width:480px){
+  .archive-pair :is(td,th){padding-inline:3px}
+  [data-story="title-trends"] .archive-pair :is(td,th){font-size:clamp(10px,3.1vw,13px)}
+}

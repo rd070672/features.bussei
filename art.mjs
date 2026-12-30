@@ -3,6 +3,34 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
+ airframes:`<g transform="rotate(-14 230 120)"><path d="M46 128 94 116 53 74H79L144 106H200L155 19H184L275 105H384Q449 116 383 133H275L184 221H155L200 134H125L75 161H50L91 129Z" fill="#17445b" stroke-width="3"/>
+  ${repeat(15,i=>`<path d="M${139+i*15} 107q7 14 0 26" opacity=".55"/>`)}
+  <path d="M200 106 161 25M200 134 161 215M275 105 184 19M275 133 184 221M100 118H390" stroke="${gold}" stroke-width="3"/>
+  ${repeat(2,i=>`<rect x="232" y="${67+86*i}" width="53" height="21" rx="9" fill="#316777" stroke-width="2"/>`)}</g>`,
+ 'motor-core':`<g transform="translate(230 120)"><circle r="104" stroke-width="3"/>
+  ${repeat(24,i=>`<path transform="rotate(${15*i})" d="M-8 -103V-76H8V-103" fill="#388385"/>`)}
+  ${repeat(8,i=>`<path transform="rotate(${45*i})" d="M-22 -61Q0 -70 22 -61L13 -37H-13Z" fill="${i%2?gold:'#4f959a'}"/>`)}
+  <circle r="25" stroke-width="4"/>${repeat(3,i=>`<path d="M-120 ${-40+i*12}C-245 -98 -216 97 -121 ${40-i*12}M120 ${-40+i*12}C245 -98 216 97 121 ${40-i*12}" stroke="${gold}" stroke-width="2"/>`)}</g>`,
+ 'materials-timeline':'<path d="M30 184H426m-9-7 9 7-9 7M82 170v28m140-28v28m140-28v28" stroke-width="2"/><path d="M40 134 78 34 113 94 123 138 77 153Z M78 34 66 122 77 153 104 119 78 34M40 134 66 122 104 119 123 138" fill="#285767" stroke-width="2"/><path d="M208 146 201 88 217 28 238 86 228 146ZM217 42 218 135M191 140H245" stroke="#ffda92" stroke-width="4"/>'+
+  repeat(6,i=>`<path d="M${331+i*13} 37v113M307 ${61+i*13}h110" stroke-width="4"/>`)+'<rect x="319" y="50" width="86" height="86" fill="#163d52" stroke-width="3"/><rect x="340" y="71" width="44" height="44" fill="#ffda92"/>',
+ 'bit-density':repeat(13,i=>`<ellipse cx="221" cy="137" rx="${42+12*i}" ry="${19+5.4*i}" stroke-width="${i===8?5:1.4}" stroke="${i===8?gold:'#76ccc3'}"/>`)+
+   '<path d="M389 30 418 65 279 103 252 94 265 82Z" fill="#22516b" stroke-width="3"/><circle cx="390" cy="50" r="21" fill="#153547" stroke-width="4"/><path d="M266 98 259 154" stroke="#ffda92" stroke-width="4"/>',
+ 'chip-scaling':repeat(3,i=>`<g transform="translate(${56+127*i} ${114+25*i})"><path d="M0 0 56 -35 108 -11 52 23Z M0 0V41L52 66 108 31V-11L52 23V66" fill="#24516b" stroke-width="2"/>${repeat(i+1,j=>`<path d="M${10+14*j} ${-6+6*j}v-49l47-29 7 3v48l-47 31v-48l47-31" fill="#3b8f92" stroke-width="2"/>`)}<path d="M2 -37V-72L55 -48V-9" stroke="${gold}" stroke-width="6"/></g>`),
+ 'aluminium-energy':repeat(3,i=>`<g transform="translate(${97+i*10} ${136-i*40})"><path d="M0 0 142 -24 226 3 82 29Z" fill="#95bfc4"/><path d="M0 0V30L82 60 226 34V3L82 29V60" fill="#356475" stroke-width="2"/></g>`)+
+   '<path d="M54 124C41 55 105 18 192 15m-20 -9 20 9-14 15M402 111C437 193 305 229 248 224m12 -13-12 13 18 9" stroke="#ffda92" stroke-width="4"/>',
+ steel:'<path d="M196 19H270L268 50 310 139 282 195H184L155 139 198 50Z" fill="#154058" stroke-width="3"/><path d="M167 155H300L282 194H184Z" fill="#cd7b46"/><path d="M55 127H174M283 44H393V75M282 181H354L385 211" stroke="#ffda92" stroke-width="5"/>'+
+  repeat(5,i=>repeat(4,j=>`<circle cx="${205+j*19+(i%2)*7}" cy="${56+i*19}" r="7" fill="${i>2?gold:'#599996'}"/>`))+node(89,94,'H₂')+node(393,99,'H₂O')+node(233,173,'Fe'),
+ electrolysis:'<path d="M78 43H380V207H78Z" fill="#16435a" stroke-width="2"/><path d="M178 43V207M282 43V207" stroke="#ffda92" stroke-width="8"/>'+
+  repeat(8,i=>`<path d="M${197+9*i} 43q-9 19 0 41t0 41t0 41t0 41"/>`)+repeat(2,i=>repeat(7,j=>`<circle cx="${115+i*214+19*Math.cos(j*2)}" cy="${33+j*25}" r="${6+j%4}" fill="#38808d"/>`))+node(168,125,'Ir')+node(292,125,'Pt'),
+ scrap:repeat(7,i=>`<g transform="translate(${46+i*43} ${53+i*14}) rotate(${10+i*20})"><path d="M-22 36V-16L6 -20V48H41V78H-22Z" fill="#376374" stroke-width="2"/></g>`)+
+   repeat(4,i=>`<path d="M49 ${185+i*8}C87 57 141 247 204 123S358 153 396 ${39+i*8}" stroke="#e9a06c" stroke-width="4"/>`)+node(373,112,'Cu')+node(96,85,'Fe'),
+ 'research-map':`<g transform="translate(220 120)"><circle r="105" fill="#16425b"/>${repeat(4,i=>`<ellipse rx="${17+i*25}" ry="105"/><ellipse ry="${17+i*25}" rx="105"/>`)}
+ ${repeat(7,i=>`<path d="M-72 26Q${i*76-220} -173 ${84+i*14} ${54-i*15}" stroke="${gold}" stroke-width="1.7"/><circle cx="${84+i*14}" cy="${54-i*15}" r="5" fill="${gold}"/>`)}<circle cx="-72" cy="26" r="10" fill="${gold}"/></g>`,
+ 'title-trends':repeat(11,i=>`<path d="M${64+i*33} 199v-${20+i*9+15*Math.sin(i)}" stroke-width="16" opacity=".48"/>`)+
+  '<path d="M37 199H427M64 180 97 170 130 136 163 145 196 129 229 143 262 107 295 81 328 75 361 38 394 30" stroke-width="4" stroke="#ffda92"/>'+repeat(3,i=>`<circle cx="${[130,229,361][i]}" cy="${[136,143,38][i]}" r="9" fill="#20546b" stroke-width="3" stroke="#ffda92"/>`),
+ 'alloy-space':repeat(8,i=>repeat(8-i,j=>`<circle cx="${98+19*i+38*j}" cy="${201-i*24}" r="${6+(i+j)%5}" stroke-width="1.8" fill="${(i+2*j)%7===0?gold:'#2b6874'}"/>`))+node(88,89,'Al')+node(368,90,'Co'),
+ lattice:repeat(2,i=>`<g transform="translate(${46+i*194} 86)"><path d="M0 0H117V117H0Z M44 -45H161V72H44Z M0 0 44 -45M0 117 44 72M117 0 161 -45M117 117 161 72" stroke-width="2" stroke="${i?gold:'#8ed8ce'}"/>${repeat(8,j=>`<circle cx="${(j%2)*117+(j>3?44:0)}" cy="${(j%4>1?117:0)-(j>3?45:0)}" r="9" fill="${i?gold:'#76cabb'}"/>`)}</g>`),
+ 'data-bias':repeat(7,i=>repeat([1,2,5,4,2,6,8][i],j=>`<g transform="translate(${58+i*52} ${191-j*21})"><path d="M-20 0 5 -9 24 0 0 10ZM-20 0V15L0 25 24 15V0L0 10V25" fill="${i===6?'#9d6138':'#225969'}" stroke="${i===6?gold:'#8ed8ce'}" stroke-width="1.6"/></g>`)),
  'self-sufficiency':repeat(4,i=>`<g transform="translate(${79+i*92} ${146+Math.sin(i*2)*23})">
    ${repeat(3,j=>`<g transform="translate(0 ${-j*19})"><path d="M-38 0 -15 -13H38L15 0Z" fill="${['#d4865d','#9cb0bd','#91c7c7','#d0cbcd'][i]}" stroke="#c1e4e2"/><path d="M-38 0H15L38 -13V1L15 14H-38Z" fill="#1d4b61"/><path d="M15 0V14"/></g>`)}
    ${node(0,-85,['Cu','Pb','Zn','Sn'][i])}</g>`)+

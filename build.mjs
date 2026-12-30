@@ -19,12 +19,12 @@ const names=JSON.parse(read('countries.json'))
 const land=JSON.parse(read('land.json'))
 // Keep issue numbers stable when a topic in an earlier category is released.
 const published=plan.flatMap(g=>g.topics).filter(a=>a[2])
-const order=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets','wire','thermal','superconductivity','nobel','discovery','hardness','carbon-fiber','element-history','high-k','solar','self-sufficiency','melting','ev-minerals','rack-power','energy-product']
+const order=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets','wire','thermal','superconductivity','nobel','discovery','hardness','carbon-fiber','element-history','high-k','solar','self-sufficiency','melting','ev-minerals','rack-power','energy-product','airframes','motor-core','materials-timeline','bit-density','chip-scaling','aluminium-energy','steel','electrolysis','scrap','research-map','title-trends','alloy-space','lattice','data-bias']
 const live=order.map(id=>published.find(row=>row[2]===id))
 if(live.some(row=>!row)||new Set(live).size!==published.length)throw Error('Check publication order against plan.json')
 mkdirSync(new URL('en/',dist),{recursive:true})
 mkdirSync(new URL('cards/',dist),{recursive:true})
-for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','style.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css']) {
+for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','style.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css','archive-views.mjs','archive-data.mjs','archive.css']) {
   copyFileSync(new URL(file,import.meta.url),new URL(file.split('/').at(-1),dist))
 }
 write('solar-notice.txt',solarNotice+'\n')
@@ -40,7 +40,7 @@ for (const lang of ['ja','en']) {
   const choose=(ja,eng)=>en?eng:ja
   const stories=articles(en,data)
   const href=id=>'/'+prefix+id+'/'
-  const headline=text=>en?text:text.replace(/(日本の|金属資源の|融点が|約4,000℃なら|何度まで|電気自動車に|必要な鉱物は|AIデータ|センターで|なぜ|直流800 Vを|ネオジム磁石は|どう強く|資料の版を|年度別の|炭化物の|融点を|数える品目を|1台分の|同じ電力を|銅の母線で|減磁曲線に|長方形を|ダイヤモンドの|硬さは|炭素繊維の|強度と|弾性率は|元素の(?=発見年)|発見年は|半導体に|ハフニウムを|ペロブスカイト|太陽電池の|変換効率は|どこまで|圧痕の|対角線を|密度と|引張特性を|発見年を|トランジスタの|絶縁膜を|研究セルの|測定面積で|銅線と|アルミ線、|同じ抵抗なら|どちらが|銅の熱伝導率は|低温で|超伝導の|臨界温度、|常圧と高圧で|ノーベル|物理学賞で|たどる|量子トンネル|材料探索AIの|合成成功率は|抵抗・断面積・|質量の|温度を変えて|熱伝導率を|五つの報告を|温度と圧力で|受賞テーマを|三つの経路で|同じ36件を|元素資源の|都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|本当に|副産物として|元素は|あと何年|電池材料の|性能と|地殻存在度と|2025年の|副産物はどこから、|埋蔵量と|正極の組成から|元素別の|15元素と|希土類の)/g,'$1<wbr>').replaceAll('800 V','800&nbsp;V')
+  const headline=text=>en?text:text.replace(/(ボーイング787の|複合材は|機体の|モーターの|鉄損は|回転数だけで|石器から|半導体まで、|材料の歴史を|ハードディスクの|1ビットは|トランジスタは|微細化で|アルミ1 kgの|再生で|エネルギーは|水素で|鉄をつくると|CO₂は|水電解に|白金族は|鉄スクラップに|銅が混じると|物性物理の|論文は|グラフェンと|MXene、|合金の|「未探索」は|第一原理計算で|格子定数は|材料データベースの|平均は|日本の|金属資源の|融点が|約4,000℃なら|何度まで|電気自動車に|必要な鉱物は|AIデータ|センターで|なぜ|直流800 Vを|ネオジム磁石は|どう強く|資料の版を|年度別の|炭化物の|融点を|数える品目を|1台分の|同じ電力を|銅の母線で|減磁曲線に|長方形を|ダイヤモンドの|硬さは|炭素繊維の|強度と|弾性率は|元素の(?=発見年)|発見年は|半導体に|ハフニウムを|ペロブスカイト|太陽電池の|変換効率は|どこまで|圧痕の|対角線を|密度と|引張特性を|発見年を|トランジスタの|絶縁膜を|研究セルの|測定面積で|銅線と|アルミ線、|同じ抵抗なら|どちらが|銅の熱伝導率は|低温で|超伝導の|臨界温度、|常圧と高圧で|ノーベル|物理学賞で|たどる|量子トンネル|材料探索AIの|合成成功率は|抵抗・断面積・|質量の|温度を変えて|熱伝導率を|五つの報告を|温度と圧力で|受賞テーマを|三つの経路で|同じ36件を|元素資源の|都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|本当に|副産物として|元素は|あと何年|電池材料の|性能と|地殻存在度と|2025年の|副産物はどこから、|埋蔵量と|正極の組成から|元素別の|15元素と|希土類の)/g,'$1<wbr>').replaceAll('800 V','800&nbsp;V')
   const issue=choose('元素と資源','Elements &amp; resources')
   const title = en ? 'Bussei Features' : '特集 | Bussei Features'
   const status = t('準備中')
@@ -67,8 +67,15 @@ for (const lang of ['ja','en']) {
   </div>
   <img src="/cover.svg" alt="">
 </a>
+<nav aria-label="${t('特集の分野')}">${nav}</nav>
 <section class="edition"><h2>${choose('新着特集','Latest features')}</h2>
-<div class="shelf latest">${live.slice(19).map(([topic,,id],i)=>card(topic,id,i+19)).join('')}</div></section>
+<div class="shelf latest">${live.slice(33).map(([topic,,id],i)=>card(topic,id,i+33)).join('')}</div></section>
+<section class="edition"><h2>${choose('製造とリサイクルのエネルギー','Energy, production and recycling')}</h2>
+<div class="shelf">${live.slice(29,33).map(([topic,,id],i)=>card(topic,id,i+29)).join('')}</div></section>
+<section class="edition"><h2>${choose('材料と技術の歩み','Materials and technology through time')}</h2>
+<div class="shelf five">${live.slice(24,29).map(([topic,,id],i)=>card(topic,id,i+24)).join('')}</div></section>
+<section class="edition"><h2>${choose('資源から製品の設計まで','From resources to product design')}</h2>
+<div class="shelf five">${live.slice(19,24).map(([topic,,id],i)=>card(topic,id,i+19)).join('')}</div></section>
 <section class="edition"><h2>${choose('材料の測り方と元素の役割','Measuring materials and exploring elements')}</h2>
 <div class="shelf five">${live.slice(14,19).map(([topic,,id],i)=>card(topic,id,i+14)).join('')}</div></section>
 <section class="edition"><h2>${choose('電気・熱の物性と材料研究','Electricity, heat and materials research')}</h2>
@@ -77,7 +84,7 @@ for (const lang of ['ja','en']) {
 <div class="shelf">${live.slice(5,9).map(([topic,,id],i)=>card(topic,id,i+5)).join('')}</div></section>
 <section class="edition"><h2>${choose('元素の希少性と供給を考える','Understanding scarcity and supply')}</h2>
 <div class="shelf">${live.slice(1,5).map(([topic,,id],i)=>card(topic,id,i+1)).join('')}</div></section>
-<h2 class="directory">${choose('分野別の特集と今後の企画','All features and upcoming topics')}</h2>
+<h2 class="directory">${choose('分野別の特集一覧','All features by subject')}</h2>
 <nav aria-label="${t('特集の分野')}">${nav}</nav>
 <div class="groups">${groups}</div>
 <aside>
@@ -160,6 +167,7 @@ for (const lang of ['ja','en']) {
 <link rel="stylesheet" href="/study.css">
 <link rel="stylesheet" href="/evidence.css">
 <link rel="stylesheet" href="/comparison.css">
+<link rel="stylesheet" href="/archive.css">
 ${path?'<script type="module" src="/interactive.mjs"></script>':''}
 <script defer src="/site.js"></script>
 </head>

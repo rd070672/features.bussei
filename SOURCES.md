@@ -145,3 +145,99 @@ node --input-type=module -e "import * as x from './materials.mjs'; console.log(J
 ### 確認手順
 
 Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の順で代表値、単位、範囲、選択肢、日英の出典を検査。全記事は `node --test tests/*.test.mjs` で確認する。経産省・資源エネルギー庁・IEAと一部出版社のページは検証環境からの直接照会でHTTP 403となったため、検索で取得した原資料の該当ページ・表・抄録と照合した。IEAのチャートCSVそのものを再取得したとはしていない。
+
+## 第25〜38回　製品・技術史・環境・研究データ
+
+2026年12月30日確認。記事の各段落と図の下にも出典を表示。メーカー、業界団体、博物館、研究機関、出版社の資料は個別の事実と数値を参照し、構成図とグラフは独自に作図した。資料の画像、PDF、原表の複製は配布しない。未記載の誤差や信頼区間は仮定しない。引用元にアクセス制御がある場合は検索経由で確認できた当該ページ・抄録を用いた。記事の仮想条件や研究提案は編集部の試算・提案として区別した。
+
+### 25　航空機の構造材料
+
+[Boeing · 787 ARFF, Composite structure trends, slide 4](https://www.boeing.com/content/dam/boeing/v2/airports/arff/787_composite_arff_data_2025.pdf#page=4) ／ [US GAO · Aviation and Climate Change (2009), GAO-09-554, p. 25](https://www.gao.gov/assets/gao-09-554.pdf#page=30) ／ [US GAO · Aviation Safety (2011), GAO-11-849, pp. 4–7, Figs. 1–2](https://www.gao.gov/assets/gao-11-849.pdf#page=10)
+
+Boeingのスライド4の複合材比率は747、757/767、777、787の順に1、3、11、50％。GAO-09-554本文p.25は777で12％、787で50％。GAO-11-849のp.6でエンジンを除外することを確認。777と787の差を別々に計算。二つの原資料の777を平均したり機種別の空虚重量に掛けたりしない。
+
+### 26　モーターの鉄損
+
+[Kimball · Synchronous Machines (2026), Eq. 1](https://ece.mst.edu/media/academic/ece/documents/coursenotes/ee3501electromechanics-new/EE3501_5_6__EE3541_7_8__Synchronous_Machines.pdf#page=1) ／ [JFE Steel · Super Core F1E-002, product specifications, 10JNEX900, PDF p. 10](https://www.jfe-steel.co.jp/en/products/electrical/catalog/f1e-002.pdf#page=10) ／ [Yoshizaki et al. · JFE Giho 52 (2023), pp. 41–46, Evaluation Techniques for Motor Characteristics](https://www.jfe-steel.co.jp/research/giho/052/pdf/052-08.pdf#page=1)
+
+P極・N rpmで f = PN/120 Hz。400 HzならN = 48,000/P。10JNEX900（0.10 mm）の正弦波1 T、400 Hzでの上限を確認。加工試験に用いた20JNEH1500と10JNHF600は別の鋼種。磁極の配置は模式図で、鉄損の周波数内挿は行わない。
+
+### 27　材料史
+
+[UNESCO · Neolithic Site of Çatalhöyük, no. 1405, East Mound](https://whc.unesco.org/en/list/1405/) ／ [ICOMOS · WHC-12/36.COM/INF.8B1 (2012), Çatalhöyük, description](https://whc.unesco.org/document/152590#page=2) ／ [Historic England · England’s Historic Periods, Bronze and Iron Ages](https://historicengland.org.uk/listing/the-list/historic-periods) ／ [Computer History Museum · The Silicon Engine, 1947, point-contact transistor](https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/) ／ [Computer History Museum · The Silicon Engine, 1954, silicon transistors](https://www.computerhistory.org/siliconengine/silicon-transistors-offer-superior-operating-characteristics/)
+
+東丘の期間はUNESCO記載の7400〜6200 BCE、イングランドの区分はHistoric Englandのページで指定された境界を使用。1947年と1954年は出来事。BCEは負数、CEは年数から1を引いた通し座標に変換し、紀元0年を挟まない。端年を厳密な物質移行年とはみなさない。
+
+### 28　磁気記録
+
+[Computer History Museum · The Storage Engine, 2014, areal density](https://www.computerhistory.org/storageengine/hdd-areal-density-reaches-1-terabit-sq-in/) ／ [Seagate · One Terabit per Square Inch (2012), HAMR demonstration](https://investors.seagate.com/news/news-details/2012/Seagate-reaches-One-Terabit-per-Square-Inch-Milestone-in-Hard-Drive-Storage-with-New-Technology-Demonstration/default.aspx) ／ [Seagate · TP707-1-1712US (2017), From PMR to SMR to HAMR](https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/ti-dm/tech-insights/en-us/docs/TP707-1-1712US_HAMR.pdf#page=3)
+
+IBM 350の100 × 20、IBM 3330の4,040 × 192 ≈ 78万を博物館資料と照合。Seagateの実証値が超えた1 Tb/in²を10¹²とする。1 in = 25,400,000 nm。長さへの換算はDの平方根で割り、棒の長さをlog₁₀（一辺/nm）÷ 6で表示。2012年は実証年で、製品化を示す点ではない。
+
+### 29　CPU
+
+[Intel · History of Intel Chips (2012), 327635-001US, entries 1, 4–8](https://www.thailand.intel.com/content/dam/www/public/us/en/documents/corporate-information/history-intel-chips-timeline-poster.pdf#page=1) ／ [Bohr & Mistry · Intel’s 22 nm Transistor Technology (2011), slides 5, 14](https://www.intel.com/content/dam/www/public/us/en/documents/presentation/revolutionary-22nm-transistor-technology-presentation.pdf#page=14)
+
+Intel年表の番号1、4〜8。暦年順を明示。トランジスタ数は4004の2,300で割り、製造寸法からは同じ面積を仮定して(10 µm / d)²を求める。286と386は公称寸法が等しい。22 nmの立体構造は別資料で説明し、倍率の計算対象外。
+
+### 30　アルミニウムの一次エネルギー
+
+[International Aluminium Institute · Aluminium recycling saves 95% of the energy, 2019 basis and data sources](https://international-aluminium.org/landing/aluminium-recycling-saves-95-of-the-energy-needed-for-primary-aluminium-production/) ／ [US DOE · Energy Requirements for the U.S. Aluminum Industry, secondary aluminium, §8.3.1](https://www1.eere.energy.gov/manufacturing/resources/aluminum/pdfs/al_theoretical.pdf#page=84)
+
+IAIが比較した2019年の世界の新地金186 GJ/tと再生地金8.3 GJ/t。再生地金の調査地域、年、対象合金の違いは原資料のデータ源を参照。1 GJ/t = 1 MJ/kg、kWh換算は3.6で割る。質量分率rで線形補間。削減率100 × (186 − 8.3) / 186 ≈ 95.5％。追加的な混合作業や組成補正は考慮しない。
+
+### 31　製鉄
+
+[worldsteel · Sustainability Indicators 2026, pp. 5, 12, indicator 1b](https://worldsteel.org/wp-content/uploads/Sustainability-Indicators-2026.pdf#page=5) ／ [worldsteel · Raw materials, iron ore and steel scrap](https://worldsteel.org/about-steel/raw-materials/) ／ [Vogl, Åhman & Nilsson · J. Cleaner Prod. 203 (2018), 736–745, base case, DOI 10.1016/j.jclepro.2018.08.279](https://doi.org/10.1016/j.jclepro.2018.08.279)
+
+worldsteelの2026年版pp.5,12のCO₂指標1b（2023〜2025年）を採用し、温室効果ガスのCO₂換算量を表す1aと区別。水素直接還元は別枠で、原著の3.48 MWh/t溶鋼 × 電力排出係数（g CO₂/kWh）÷ 1,000 = t CO₂/t溶鋼。製造工程全体の原単位と引き算しない。
+
+### 32　PEM水電解
+
+[US DOE · Technical Targets for PEM Electrolyzer Stacks and Systems, status and targets, notes c–g](https://www.energy.gov/cmei/fuels/technical-targets-proton-exchange-membrane-electrolysis) ／ [US DOE · Hydrogen Production: Electrolysis, polymer electrolyte membrane](https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis)
+
+DOEの両電極合計とシステム消費電力量の2行を使用。2022年の現状値、2026年の目標、最終目標の組はそれぞれ(0.8, 55)、(0.1, 51)、(0.03, 46)。MW × g/kW = kg、MW × 1,000 ÷ (kWh/kg) = kg/h。スタック定格とシステム入力を独立に仮定。元素別の装填量、年間更新需要、実プラントの稼働率は求めていない。
+
+### 33　鋼中の銅
+
+[Daehn, Serrenho & Allwood · Metall. Mater. Trans. B 50 (2019), introduction, DOI 10.1007/s11663-019-01537-9](https://link.springer.com/article/10.1007/s11663-019-01537-9) ／ [worldsteel · Raw materials, iron ore and steel scrap](https://worldsteel.org/about-steel/raw-materials/) ／ [Graedel et al. · What Do We Know About Metal Recycling Rates? (2011), abstract](https://pubs.usgs.gov/publication/70034205)
+
+初期質量1,000 kg、銅4 kg。分離率r、残る銅c = 4(1 − r) kg、残る金属m = 996 + c kg、追加する鉄中のCu質量分率b、目標上限a = 0.001。追加量は max(0, (c − am)/(a − b)) kg。bは0、0.0002、0.0005の仮定。銅以外の損失なし。実製品の合否は鋼種別の規格で別途確認する。金属の使用済み製品からのリサイクル率は2011年の推定。
+
+### 34　所属国・地域
+
+[OpenAlex Works · 3104, 2024, affiliations](https://api.openalex.org/works?filter=primary_topic.subfield.id:3104,publication_year:2024,type:article&group_by=authorships.countries) ／ [OpenAlex Works · 3104, 2019, affiliations](https://api.openalex.org/works?filter=primary_topic.subfield.id:3104,publication_year:2019,type:article&group_by=authorships.countries) ／ [OpenAlex Works · 2505, 2024, affiliations](https://api.openalex.org/works?filter=primary_topic.subfield.id:2505,publication_year:2024,type:article&group_by=authorships.countries) ／ [OpenAlex · Group, how work counts are grouped](https://help.openalex.org/api/grouping/) ／ [OpenAlex · Topics and primary topics](https://help.openalex.org/data/topics/) ／ [Natural Earth · Admin 0, 1:110m](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/)
+
+OpenAlex Worksで主題の下位分野を[3104](https://api.openalex.org/subfields/3104)、[2505](https://api.openalex.org/subfields/2505)と確認。上記3つの集計URLの応答を順に `.cache/oa38.json`、`.cache/oa19.json`、`.cache/oaChem.json` として保存した。分母はmeta.count。全group_byの合計を別に表示し、上位10件を地図と表に掲載。共著国へはそれぞれ1件。所属不明を総数から引いていない。地図は第1回と同じNatural Earthのパブリックドメインの境界。国籍や研究実施地を推定しない。
+
+### 35　タイトル検索
+
+[OpenAlex · graphene, 2015–2025](https://api.openalex.org/works?filter=title.search:graphene,from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article&group_by=publication_year) ／ [OpenAlex · perovskite, 2015–2025](https://api.openalex.org/works?filter=title.search:perovskite,from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article&group_by=publication_year) ／ [OpenAlex · mxene, 2015–2025](https://api.openalex.org/works?filter=title.search:mxene,from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article&group_by=publication_year) ／ [OpenAlex · Search, stemming and exact search](https://help.openalex.org/api/searching/) ／ [Naguib et al. · Adv. Mater. 23 (2011), 4248–4253, DOI 10.1002/adma.201102306](https://pubmed.ncbi.nlm.nih.gov/21861270/)
+
+上記3語のAPI結果を順に `.cache/graphene.json`、`.cache/oa38b.json`、`.cache/mxene.json` として保存。2015-01-01〜2025-12-31のtype:articleを年別集計。title.searchはAPIの応答でdisplay_name.searchに正規化。語幹処理があり、論文は検索語間で重なり得る。各語の11年の合計は154,573、74,156、18,267件。比較は2025年÷基準年と差の両方で示す。
+
+両記事は[OpenAlex](https://openalex.org/)の公開書誌データ（CC0）の集計で、照会先は更新される。件数は取得日現在のスナップショットを `archive-data.mjs` に保持した。後日取得した件数との差があれば、収録の変化、分類、検索仕様を先に確認する。
+
+### 36　多主元素合金
+
+[Borg et al. · Scientific Data (2020), 10.1038/s41597-020-00768-9, Methods and Data Records](https://www.nature.com/articles/s41597-020-00768-9) ／ [Citrine Informatics · MPEA_dataset.csv, d31e251, FORMULA](https://github.com/CitrineInformatics/MPEA_dataset/blob/d31e2510cccc3fb9e79d43ad62652f64ef8c2c5e/MPEA_dataset.csv)
+
+[固定版CSV](https://raw.githubusercontent.com/CitrineInformatics/MPEA_dataset/d31e2510cccc3fb9e79d43ad62652f64ef8c2c5e/MPEA_dataset.csv)を `.cache/mpea38c.csv` に保存。[リポジトリのライセンス](https://github.com/CitrineInformatics/MPEA_dataset/blob/d31e2510cccc3fb9e79d43ad62652f64ef8c2c5e/LICENSE) はApache 2.0。原著・データに帰属を明記し、集計値を公開。1,545行のFORMULA列を分解し、指定の5元素だけの行を抽出。分数で原子比を規格化し、処理履歴・試験回数の違いをまとめる。d = max |100 xᵢ − 20|（xᵢは原子分率）を求める。同じdでも組成が異なれば別に数える。値の丸めによる見かけの差があり得る。
+
+### 37　第一原理計算
+
+[Csonka et al. · Assessing the Performance of Recent Density Functionals for Bulk Solids (2009), Table II](https://arxiv.org/pdf/0903.4037#page=22) ／ [Ullrich & Yang · arXiv:1305.1388v2 (2014), Table II](https://arxiv.org/pdf/1305.1388#page=6)
+
+Csonkaら表IIのBAND/LCAO計算のうちLDA、PBE、PBEsolおよびExpt.−ZPAE列を使用。UllrichとYang表IIと同じ6物質を照合した。二つの表は同じ計算系列であり、独立した二つの実験とは扱わない。計算値から補正済み実験値を引き、符号付き平均と絶対値の平均を取る。原論文の全24物質の統計ではない。
+
+### 38　結晶系と弾性率
+
+[Elastic Tensor Data · Figshare v2, elastic_tensor_2015.json.gz, file 13220603](https://doi.org/10.6084/m9.figshare.7108787.v2) ／ [de Jong et al. · Scientific Data 2 (2015), 150009, Methods and Technical Validation](https://pmc.ncbi.nlm.nih.gov/articles/PMC4432655/) ／ [pymatgen v2025.6.14 · SpacegroupAnalyzer.get_crystal_system, space groups 1–230](https://github.com/materialsproject/pymatgen/blob/v2025.6.14/src/pymatgen/symmetry/analyzer.py#L202-L232) ／ [IUCr · J. Appl. Cryst. (2026), yr5160, crystal system key on first page](https://journals.iucr.org/j/issues/2026/01/00/yr5160/yr5160.pdf#page=1)
+
+[Dryad原データ](https://doi.org/10.5061/dryad.h505v)に由来する[Figshareのファイル13220603](https://ndownloader.figshare.com/files/13220603)を `.cache/el38.gz` に保存。再配布するのは独自に集計した件数・平均のみ。Figshareの版情報には明示的なライセンス名がなかったため原ファイルの再配布許可は仮定しない。1,181件のmaterial_idの一意性を確認し、space_groupを1–2、3–15、16–74、75–142、143–167、168–194、195–230で分類。K_VRH、G_VRHの平均を各結晶系で求め、件数重みと6群等重みで比較。未収録はnull。
+
+### 再計算と表示の検証
+
+- 上記のファイルを配置し、Python 3.11以降の標準ライブラリで `python scripts/archive.py` を実行。第34〜38回の集計値を生成する。固定ファイルはSHA-256、OpenAlexはクエリ、集計グループ数と年別合計を検査する。OpenAlexの応答メタデータ仕様が変わったら条件を照合してから更新する。
+- 通常のビルドは外部への照会不要。`node build.mjs`、`node --test tests/*.test.mjs` で全記事を確認。追加の `tests/archive.test.mjs` は年代順、単位換算、収支、欠測、図の条件、出典、日英の表示を検査する。
+- UNESCO、Historic England、Seagateの発表、ScienceDirect、IUCrなどで自動取得が制限される場合がある。公開検索の該当箇所と別経路で取得できた資料を併用した。

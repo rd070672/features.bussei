@@ -7,7 +7,7 @@ const id=root.dataset.story
 const initial=defaults[id]
 const state={...initial}
 const en=document.documentElement.lang==='en'
-const land=Object.fromEntries([...root.querySelectorAll('[data-code]')].map(el=>[el.dataset.code,el.getAttribute('d')]))
+const land=Object.fromEntries([...root.querySelectorAll('[data-code],[data-geo]')].map(el=>[el.dataset.code||el.dataset.geo,el.getAttribute('d')]))
 const output=root.querySelector('.result')
 const locale=document.querySelector('#locale')
 const controls=root.querySelector('.controls')
