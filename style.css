@@ -65,4 +65,4 @@ img {position:absolute;z-index:-1;width:39%;max-height:139%;right:4%;top:55%;tra
  img {right:-25%;width:64%;top:55%}
 }
 }
-:lang(ja):is(header p,.feature-cover p) {word-break:keep-all;overflow-wrap:anywhere}
+:lang(ja):is(header p,.feature-cover p) {line-break:strict;text-wrap:pretty}

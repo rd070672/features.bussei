@@ -40,10 +40,11 @@ a.feature-cover:hover .read,.shelf a:hover h3,.groups li a:hover h3,.story a:hov
 .guide{font-size:15px}
 figcaption{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .controls{display:flex;align-items:flex-end;gap:16px 32px;padding:20px;flex-wrap:wrap;background:var(--soft);margin:18px 0 24px}
-.controls label{display:grid;gap:6px;font-weight:550;font-size:14px;flex:1;min-width:min(195px,100%)}
+.controls :is(label,.sliding){display:grid;gap:6px;font-weight:550;font-size:14px;flex:1;min-width:min(195px,100%)}
 .controls select,.controls button{background:var(--paper);border:1px solid var(--edge);border-radius:4px;min-height:42px;padding:4px 10px;font-size:16px}
-.controls label:only-child{max-width:460px}
-.controls .sliding{grid-template-columns:1fr auto}
+.controls :is(label,.sliding):only-child{max-width:460px}
+.controls .sliding{grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
+.controls .sliding label{display:block;min-width:0}
 .controls output{color:var(--sea);font-size:17px}
 .controls input{grid-column:1/-1;width:100%;accent-color:var(--paint);margin:0;height:36px;cursor:pointer}
 .periods{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;flex:1 1 570px}
@@ -69,6 +70,7 @@ figcaption{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .atlas-map [data-info]{cursor:pointer}
 .atlas-map [data-info]:hover{stroke:#ce6a19;stroke-width:2}
 .legend{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:12px;font-size:12px}
+.legend span{white-space:nowrap}
 .legend i{display:inline-block;width:14px;height:14px;background:var(--fill);margin-right:5px;vertical-align:-2px;border:1px solid #81909666}
 .inspect{font-weight:600;color:var(--sea);background:var(--soft);margin-top:12px;padding:8px 12px;font-size:15px}
 .ranking strong{margin-bottom:12px}
@@ -92,6 +94,17 @@ figcaption{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .bar{display:grid;grid-template-columns:5em 1fr 4.6em;align-items:center;gap:8px;font-size:14px;margin-top:10px}
 .bar i{height:13px}
+.crossing .bar i{position:relative}
+.crossing .bar i::after{content:"";position:absolute;left:calc(100% / 1.15);top:-4px;bottom:-4px;border-left:2px solid var(--vp-c-text-1)}
+.readout .formula{font-size:18px;letter-spacing:.02em}
+.formula sub{vertical-align:sub;font-size:.78em;line-height:0}
+.host{align-self:center}
+@media(max-width:480px){
+ .legend{display:grid;grid-template-columns:repeat(2,1fr);gap:5px 10px}
+ .place-picker select{min-width:0;max-width:100%}
+}
+.routes strong small{font-size:15px;white-space:normal;overflow-wrap:anywhere}
+.routes a small{white-space:nowrap}
 .bar span{text-align:right}
 .hot em{background:var(--pulse)}
 .hot{color:var(--ink);font-weight:650}
@@ -148,7 +161,27 @@ figcaption{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
  .bar{font-size:13px;gap:5px}
 }
 
-.more-arrow{white-space:nowrap}
+.more-arrow{white-space:nowrap;display:inline-block}
+.story :is(h2,h3,p):lang(ja),.shelf :is(h3,p):lang(ja){line-break:strict}
+.story .feature-cover p:lang(ja){word-break:normal;overflow-wrap:normal;text-wrap:balance}
+.announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.related-links{display:flex;flex-wrap:wrap;gap:7px 20px}
+.story .refs,.story .source{font-size:14px}
+.story p+ .refs{margin-top:5px}
+.story .column h2{line-height:1.55;text-wrap:balance}
+.story .refs a,.story .source{text-decoration-color:var(--edge)}
+.story .refs a:hover,.story .source:hover{text-decoration-color:currentColor}
+.story :is(.intro,.column) sub{font-size:.75em;line-height:0}
+.place-picker{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:550;margin-top:12px}
+.place-picker select{width:100%;min-width:0;flex:1 1 12em;min-height:42px;border-radius:4px;background:var(--paper);padding:4px 6px;border:1px solid var(--edge);font-size:16px}
+.atlas-map .map-focus{stroke:#cd5600;stroke-width:1.6}
+.inspect{min-height:3.9em}
+@media(max-width:700px){
+ .story .refs,.story .source{font-size:13px}
+ .place-picker select{flex-basis:100%}
+ .story .column section{margin-top:28px}
+ .story .column section h2{padding-top:22px}
+}
 .edition h2{margin-top:32px;font-size:clamp(18px,2vw,22px);line-height:1.45}
 .edition .shelf{margin-top:14px}
 .shelf p{margin-top:6px;color:var(--vp-c-text-2);font-size:14px;line-height:1.7}

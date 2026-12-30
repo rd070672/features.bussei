@@ -71,17 +71,29 @@ for line in ab.splitlines():
     if len(parts)==3 and parts[1] in data:
         data[parts[1]]["ppm"]=float(parts[2])
 assert sum("ppm" in x for x in data.values()) == 9
-Path("minerals.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+Path("minerals.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
 
 # Equirectangular map, 1000 units across, Antarctica outside the viewing window.
 def path(ring):
     points=[(round((lon+180)*1000/360,1),round((84-lat)*1000/360,1)) for lon,lat in ring[:-1]]
     return "M"+" ".join(f"{x},{y}" for x,y in points)+"Z"
 paths={}
+labels={}
 for feature in geo["features"]:
     key=feature["properties"]["ADM0_A3"]
     if key=="ATA": continue
+    props=feature['properties']
+    labels[key]=[props['NAME_JA'],props['NAME_EN']]
     geometry=feature["geometry"]
     groups=geometry["coordinates"] if geometry["type"]=="MultiPolygon" else [geometry["coordinates"]]
     paths[key]="".join(path(ring) for group in groups for ring in group)
-Path("land.json").write_text(json.dumps(paths,separators=(",",":"))+"\n",encoding="utf8")
+# Keep editorial labels for countries in the original tables.
+listed = {code for entry in data.values() for code in entry["rows"]}
+original = json.loads(Path("countries.json").read_text(encoding="utf8"))
+countries = {key: value for key, value in original.items() if key in listed}
+assert set(countries) == listed, "Add bilingual labels for new entries in the source tables"
+for key in sorted(labels.keys() - listed):
+    countries[key] = labels[key]
+countries['TWN'][0]='台湾'
+Path("countries.json").write_text(json.dumps(countries,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
+Path("land.json").write_text(json.dumps(paths,separators=(",",":"))+"\n",encoding="utf8",newline="\n")

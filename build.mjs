@@ -37,7 +37,7 @@ for (const lang of ['ja','en']) {
   const choose=(ja,eng)=>en?eng:ja
   const stories=articles(en,data)
   const href=id=>'/'+prefix+id+'/'
-  const headline=text=>en?text:text.replace(/(都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|副産物として|元素は|電池材料の|性能と|地殻存在度と|2025年の|主産物と|副産物の関係、|現在の埋蔵量と|仮定した|正極の組成から|元素別の|15元素と|希土類合計の)/g,'$1<wbr>')
+  const headline=text=>en?text:text.replace(/(元素資源の|都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|本当に|副産物として|元素は|あと何年|電池材料の|性能と|地殻存在度と|2025年の|副産物はどこから、|埋蔵量と|正極の組成から|元素別の|15元素と|希土類の)/g,'$1<wbr>')
   const issue=choose('元素と資源','Elements &amp; resources')
   const title = en ? 'Bussei Features' : '特集 | Bussei Features'
   const status = t('準備中')
@@ -58,7 +58,7 @@ for (const lang of ['ja','en']) {
 <a href="${href(live[0][2])}" class="feature-cover">
   <div class="copy">
     <div class="kicker"><span>01</span><b>${issue}</b></div>
-    <h2>${t(live[0][0])}</h2>
+    <h2>${headline(t(live[0][0]))}</h2>
     <p>${stories.atlas.question}</p>
     <span class="read">${choose('特集を読む','Read the story')} →</span>
   </div>
@@ -87,17 +87,19 @@ for (const lang of ['ja','en']) {
          ${illustration(id)}
         </div>
         <div class="column intro"><p>${a.lead}</p><div class="refs">${a.refs}</div></div>
-        <figure data-story="${id}">
-          <h2>${headline(a.figure)}</h2><p class="guide">${a.guide}</p>
+        <figure data-story="${id}" id="figure" aria-labelledby="chart-title">
+          <h2 id="chart-title">${headline(a.figure)}</h2><p class="guide">${a.guide}</p>
           <div class="controls" hidden>${controls(id,defaults[id],en,data)}</div>
-          <div class="result" aria-live="polite">${render(id,defaults[id],en,data,names,land)}</div>
+          <div class="announcement" role="status" aria-atomic="true"></div>
+          <noscript>${choose('初期条件での図を表示しています。条件を変更するにはJavaScriptを有効にしてください。','The chart shows the default values. Enable JavaScript to change the settings.')}</noscript>
+          <div class="result">${render(id,defaults[id],en,data,names,land)}</div>
           <figcaption>${a.caption}<div class="refs">${a.credit}</div></figcaption>
         </figure>
         <div class="column">
-         ${a.sections.map(([title,p,c,q,d])=>`<section><h2>${title}</h2><p>${p}</p><div class="refs">${c}</div><p>${q}</p>${d?'<div class="refs">'+d+'</div>':''}</section>`).join('')}
-         <aside><h2>${choose('関連ページ','Related reading')}</h2>${a.see.join('　')}
+         ${a.sections.map(([title,p,c,q,d])=>`<section><h2>${title}</h2><p>${p}</p>${c?'<div class="refs">'+c+'</div>':''}<p>${q}</p>${d?'<div class="refs">'+d+'</div>':''}</section>`).join('')}
+         <aside><h2>${choose('関連ページ','Related reading')}</h2><div class="related-links">${a.see.join('')}</div>
          <h2>${choose('出典と再計算','Sources and calculations')}</h2>
-         <div class="refs">${a.sources}<br>${choose('資料確認日','Accessed')} ${checked} · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md">${choose('取得手順・利用条件・計算式','Methods, terms and calculations')} ↗</a></div></aside>
+         <div class="refs">${a.sources}<br>${choose('資料確認日','Accessed')} ${checked} · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md">${choose('取得手順・利用条件・計算式','Methods and calculations (in Japanese)')} ↗</a></div></aside>
          <nav class="trail"><a href="/${prefix}">← Features</a><a href="${href(next[2])}">${t(next[0])} →</a></nav>
         </div>
       </article></main>`

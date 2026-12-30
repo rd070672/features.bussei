@@ -33,14 +33,14 @@ export const parts={
    ['Ga','液晶画面を照らすLEDの材料','LED backlighting for LCDs']]],
  board:['回路基板','Circuit board',[
    ['Si','集積回路の半導体','Semiconductor in integrated circuits'],
-   ['Cu','電気や熱を伝える配線','Conducting electricity and heat'],
+   ['Cu','電気や熱を伝える配線','Wiring that conducts electricity and heat'],
    ['Sn','部品を接合するはんだ','Solder for component joints'],
    ['Ta','電圧を安定させるコンデンサ','Capacitors for voltage regulation']]],
  cell:['電池','Battery',[
    ['Li','リチウムイオン電池の正極材料','Lithium-ion cathode material'],
    ['C','負極に使われる黒鉛','Graphite in the anode']]],
- motor:['音と振動','Sound and vibration',[
+ motor:['音と振動','Sound / vibration',[
    ['W','振動を生むおもり','Mass in a vibration mechanism'],
-   ['REE','スピーカーや振動モーターの磁石に使う希土類元素（総称）','Rare-earth elements as a group in speaker and motor magnets']]]
+   ['REE','スピーカーや振動モーターの磁石に使う希土類元素（総称）','Rare-earth elements in speaker and motor magnets']]]
 }
 export const boardMg=(grams,pct)=>grams*pct*10

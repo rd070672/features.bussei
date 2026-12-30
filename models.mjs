@@ -9,7 +9,7 @@ export const elements = {
 export const metals = Object.keys(elements)
 export const finite = Number.isFinite
 export const mcs = page => 'https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page='+page
-export const ratioKeys = data => metals.filter(k=>k!=='Li' && data[k].rows.WLD.every(finite))
+export const ratioKeys = data => metals.filter(k=>k!=='Li' && data[k].rows.WLD.slice(0,2).every(finite))
 export function ratio(data,key) {
   if (!ratioKeys(data).includes(key)) throw Error('Incompatible totals')
   const [production,reserve]=data[key].rows.WLD
@@ -40,4 +40,5 @@ export const sources = {
 export const num=(n,d=0)=>n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d})
 export const amount=n=>num(n,Number.isInteger(n)?0:1)
 export const sourceName = 'USGS · Mineral Commodity Summaries 2026 · v1.2'
+export const metricAllowed=(key,metric)=>metric===0 || (metric===1&&!['Pt','Pd'].includes(key)) || (metric===2&&key==='Cu')
 export const chartData = d => Object.entries(d).filter(([,m])=>m.ppm)

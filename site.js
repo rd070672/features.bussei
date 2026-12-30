@@ -10,5 +10,7 @@ theme.addEventListener('click',()=>{
   try { localStorage.setItem('theme',active?'dark':'light') } catch {}
 })
 document.getElementById('locale').addEventListener('click',event=>{
-  event.currentTarget.hash=location.hash
+  const fig=document.querySelector('[data-story]')
+  const box=fig?.getBoundingClientRect()
+  event.currentTarget.hash=box && box.top<innerHeight/2 && box.bottom>innerHeight/2 ? 'figure' : location.hash
 })

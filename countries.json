@@ -210,5 +210,505 @@
   "WLD": [
     "世界計",
     "World"
+  ],
+  "AFG": [
+    "アフガニスタン",
+    "Afghanistan"
+  ],
+  "AGO": [
+    "アンゴラ",
+    "Angola"
+  ],
+  "ALB": [
+    "アルバニア",
+    "Albania"
+  ],
+  "ARE": [
+    "アラブ首長国連邦",
+    "United Arab Emirates"
+  ],
+  "ATF": [
+    "フランス領南方・南極地域",
+    "French Southern and Antarctic Lands"
+  ],
+  "AUT": [
+    "オーストリア",
+    "Austria"
+  ],
+  "AZE": [
+    "アゼルバイジャン",
+    "Azerbaijan"
+  ],
+  "BEL": [
+    "ベルギー",
+    "Belgium"
+  ],
+  "BEN": [
+    "ベナン",
+    "Benin"
+  ],
+  "BFA": [
+    "ブルキナファソ",
+    "Burkina Faso"
+  ],
+  "BGD": [
+    "バングラデシュ",
+    "Bangladesh"
+  ],
+  "BGR": [
+    "ブルガリア",
+    "Bulgaria"
+  ],
+  "BHS": [
+    "バハマ",
+    "The Bahamas"
+  ],
+  "BIH": [
+    "ボスニア・ヘルツェゴビナ",
+    "Bosnia and Herzegovina"
+  ],
+  "BLR": [
+    "ベラルーシ",
+    "Belarus"
+  ],
+  "BLZ": [
+    "ベリーズ",
+    "Belize"
+  ],
+  "BRN": [
+    "ブルネイ",
+    "Brunei"
+  ],
+  "BTN": [
+    "ブータン",
+    "Bhutan"
+  ],
+  "BWA": [
+    "ボツワナ",
+    "Botswana"
+  ],
+  "CAF": [
+    "中央アフリカ共和国",
+    "Central African Republic"
+  ],
+  "CHE": [
+    "スイス",
+    "Switzerland"
+  ],
+  "CMR": [
+    "カメルーン",
+    "Cameroon"
+  ],
+  "COG": [
+    "コンゴ共和国",
+    "Republic of the Congo"
+  ],
+  "COL": [
+    "コロンビア",
+    "Colombia"
+  ],
+  "CRI": [
+    "コスタリカ",
+    "Costa Rica"
+  ],
+  "CYN": [
+    "北キプロス・トルコ共和国",
+    "Turkish Republic of Northern Cyprus"
+  ],
+  "CYP": [
+    "キプロス",
+    "Cyprus"
+  ],
+  "CZE": [
+    "チェコ",
+    "Czech Republic"
+  ],
+  "DJI": [
+    "ジブチ",
+    "Djibouti"
+  ],
+  "DNK": [
+    "デンマーク",
+    "Denmark"
+  ],
+  "DOM": [
+    "ドミニカ共和国",
+    "Dominican Republic"
+  ],
+  "DZA": [
+    "アルジェリア",
+    "Algeria"
+  ],
+  "ECU": [
+    "エクアドル",
+    "Ecuador"
+  ],
+  "EGY": [
+    "エジプト",
+    "Egypt"
+  ],
+  "ERI": [
+    "エリトリア",
+    "Eritrea"
+  ],
+  "ESP": [
+    "スペイン",
+    "Spain"
+  ],
+  "EST": [
+    "エストニア",
+    "Estonia"
+  ],
+  "FIN": [
+    "フィンランド",
+    "Finland"
+  ],
+  "FJI": [
+    "フィジー",
+    "Fiji"
+  ],
+  "FLK": [
+    "フォークランド諸島",
+    "Falkland Islands"
+  ],
+  "FRA": [
+    "フランス",
+    "France"
+  ],
+  "GBR": [
+    "イギリス",
+    "United Kingdom"
+  ],
+  "GEO": [
+    "ジョージア",
+    "Georgia"
+  ],
+  "GIN": [
+    "ギニア",
+    "Guinea"
+  ],
+  "GMB": [
+    "ガンビア",
+    "The Gambia"
+  ],
+  "GNB": [
+    "ギニアビサウ",
+    "Guinea-Bissau"
+  ],
+  "GNQ": [
+    "赤道ギニア",
+    "Equatorial Guinea"
+  ],
+  "GRC": [
+    "ギリシャ",
+    "Greece"
+  ],
+  "GTM": [
+    "グアテマラ",
+    "Guatemala"
+  ],
+  "GUY": [
+    "ガイアナ",
+    "Guyana"
+  ],
+  "HND": [
+    "ホンジュラス",
+    "Honduras"
+  ],
+  "HRV": [
+    "クロアチア",
+    "Croatia"
+  ],
+  "HTI": [
+    "ハイチ",
+    "Haiti"
+  ],
+  "HUN": [
+    "ハンガリー",
+    "Hungary"
+  ],
+  "IRL": [
+    "アイルランド",
+    "Ireland"
+  ],
+  "IRQ": [
+    "イラク",
+    "Iraq"
+  ],
+  "ISL": [
+    "アイスランド",
+    "Iceland"
+  ],
+  "ISR": [
+    "イスラエル",
+    "Israel"
+  ],
+  "ITA": [
+    "イタリア",
+    "Italy"
+  ],
+  "JAM": [
+    "ジャマイカ",
+    "Jamaica"
+  ],
+  "JOR": [
+    "ヨルダン",
+    "Jordan"
+  ],
+  "KEN": [
+    "ケニア",
+    "Kenya"
+  ],
+  "KGZ": [
+    "キルギス",
+    "Kyrgyzstan"
+  ],
+  "KHM": [
+    "カンボジア",
+    "Cambodia"
+  ],
+  "KOS": [
+    "コソボ共和国",
+    "Kosovo"
+  ],
+  "KWT": [
+    "クウェート",
+    "Kuwait"
+  ],
+  "LBN": [
+    "レバノン",
+    "Lebanon"
+  ],
+  "LBR": [
+    "リベリア",
+    "Liberia"
+  ],
+  "LBY": [
+    "リビア",
+    "Libya"
+  ],
+  "LKA": [
+    "スリランカ",
+    "Sri Lanka"
+  ],
+  "LSO": [
+    "レソト",
+    "Lesotho"
+  ],
+  "LTU": [
+    "リトアニア",
+    "Lithuania"
+  ],
+  "LUX": [
+    "ルクセンブルク",
+    "Luxembourg"
+  ],
+  "LVA": [
+    "ラトビア",
+    "Latvia"
+  ],
+  "MAR": [
+    "モロッコ",
+    "Morocco"
+  ],
+  "MDA": [
+    "モルドバ",
+    "Moldova"
+  ],
+  "MKD": [
+    "北マケドニア",
+    "North Macedonia"
+  ],
+  "MNE": [
+    "モンテネグロ",
+    "Montenegro"
+  ],
+  "MRT": [
+    "モーリタニア",
+    "Mauritania"
+  ],
+  "MWI": [
+    "マラウイ",
+    "Malawi"
+  ],
+  "NAM": [
+    "ナミビア",
+    "Namibia"
+  ],
+  "NER": [
+    "ニジェール",
+    "Niger"
+  ],
+  "NIC": [
+    "ニカラグア",
+    "Nicaragua"
+  ],
+  "NLD": [
+    "オランダ",
+    "Netherlands"
+  ],
+  "NOR": [
+    "ノルウェー",
+    "Norway"
+  ],
+  "NPL": [
+    "ネパール",
+    "Nepal"
+  ],
+  "NZL": [
+    "ニュージーランド",
+    "New Zealand"
+  ],
+  "OMN": [
+    "オマーン",
+    "Oman"
+  ],
+  "PAK": [
+    "パキスタン",
+    "Pakistan"
+  ],
+  "PAN": [
+    "パナマ",
+    "Panama"
+  ],
+  "PRI": [
+    "プエルトリコ",
+    "Puerto Rico"
+  ],
+  "PRY": [
+    "パラグアイ",
+    "Paraguay"
+  ],
+  "PSX": [
+    "パレスチナ",
+    "Palestine"
+  ],
+  "QAT": [
+    "カタール",
+    "Qatar"
+  ],
+  "ROU": [
+    "ルーマニア",
+    "Romania"
+  ],
+  "SAH": [
+    "西サハラ",
+    "Western Sahara"
+  ],
+  "SAU": [
+    "サウジアラビア",
+    "Saudi Arabia"
+  ],
+  "SDN": [
+    "スーダン",
+    "Sudan"
+  ],
+  "SDS": [
+    "南スーダン",
+    "South Sudan"
+  ],
+  "SEN": [
+    "セネガル",
+    "Senegal"
+  ],
+  "SLB": [
+    "ソロモン諸島",
+    "Solomon Islands"
+  ],
+  "SLE": [
+    "シエラレオネ",
+    "Sierra Leone"
+  ],
+  "SLV": [
+    "エルサルバドル",
+    "El Salvador"
+  ],
+  "SOL": [
+    "ソマリランド",
+    "Somaliland"
+  ],
+  "SOM": [
+    "ソマリア",
+    "Somalia"
+  ],
+  "SRB": [
+    "セルビア",
+    "Serbia"
+  ],
+  "SUR": [
+    "スリナム",
+    "Suriname"
+  ],
+  "SVK": [
+    "スロバキア",
+    "Slovakia"
+  ],
+  "SVN": [
+    "スロベニア",
+    "Slovenia"
+  ],
+  "SWZ": [
+    "エスワティニ",
+    "Eswatini"
+  ],
+  "SYR": [
+    "シリア",
+    "Syria"
+  ],
+  "TCD": [
+    "チャド",
+    "Chad"
+  ],
+  "TGO": [
+    "トーゴ",
+    "Togo"
+  ],
+  "TJK": [
+    "タジキスタン",
+    "Tajikistan"
+  ],
+  "TKM": [
+    "トルクメニスタン",
+    "Turkmenistan"
+  ],
+  "TLS": [
+    "東ティモール",
+    "East Timor"
+  ],
+  "TTO": [
+    "トリニダード・トバゴ",
+    "Trinidad and Tobago"
+  ],
+  "TUN": [
+    "チュニジア",
+    "Tunisia"
+  ],
+  "TWN": [
+    "台湾",
+    "Taiwan"
+  ],
+  "UGA": [
+    "ウガンダ",
+    "Uganda"
+  ],
+  "UKR": [
+    "ウクライナ",
+    "Ukraine"
+  ],
+  "URY": [
+    "ウルグアイ",
+    "Uruguay"
+  ],
+  "VEN": [
+    "ベネズエラ",
+    "Venezuela"
+  ],
+  "VUT": [
+    "バヌアツ",
+    "Vanuatu"
+  ],
+  "YEM": [
+    "イエメン",
+    "Yemen"
   ]
 }
