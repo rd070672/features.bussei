@@ -10,6 +10,7 @@
 .series-cover{--tint:#9debdc;position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;padding:clamp(24px,2.4vw,34px);background:linear-gradient(110deg,#0d223b 8%,#123448 66%,#124d53);color:white;line-height:1.55}
 .series-cover.nobel-materials{--tint:#ffda92;background:#0b1d36}
 .features .series-cover.nobel-materials img{inset:0 0 0 auto;width:min(56%,465px);height:100%;max-height:none;transform:none;object-fit:cover;object-position:50% 4%;opacity:.53;mask-image:linear-gradient(90deg,transparent,#0003 22%,#000 52%)}
+.features .series-cover.nobel-materials .series-title :is(h1,h2):lang(ja){word-break:normal}
 .features .series-cover.nobel-materials .series-title{width:55%;text-shadow:0 1px 4px #071e35}
 .series-cover img{position:absolute;right:-6%;top:50%;width:51%;mask-image:linear-gradient(to right,transparent,#000 12%);height:auto;transform:translateY(-50%);z-index:-1}
 .series-title{width:59%}
@@ -23,6 +24,8 @@
 .indices{margin-top:clamp(28px,3.2vw,44px)}
 .shortcuts h2,.subject h2,.chapter h2{display:flex;align-items:baseline;gap:14px;font-size:clamp(18px,1.9vw,23px);line-height:1.45;text-wrap:pretty;padding-bottom:12px;border-bottom:2px solid var(--link)}
 .shortcuts h2 span,.chapter h2 span,.chapter-label{font:620 14px/1.45 var(--vp-font-family-base);color:var(--link);white-space:nowrap}
+.shortcuts h2:lang(en){flex-direction:column;gap:4px}
+.shortcuts h2:lang(en) span{white-space:normal;text-wrap:balance}
 .shortcuts.nobel-materials h2,.chapter h2{border-color:var(--bronze)}
 .shortcuts.nobel-materials h2 span,.chapter h2 span,.chapter-label{color:var(--bronze)}
 .shortcuts.materials .chapter-label{color:var(--link)}

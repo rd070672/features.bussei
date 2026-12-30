@@ -23,7 +23,7 @@ test('資料と再現方法は分野順。各記事の照合先に同じ番号�
 for(const en of [false,true]){
   const prefix=en?'/en/':'/'
   const html=slug=>read('dist'+prefix+(slug?slug+'/':'')+'index.html')
-  const titles=en?['The Science of Metal Resources','Nobel Prizes']:['金属資源の科学','ノーベル賞特集']
+  const titles=en?['The Science of Metal Resources','Discoveries That Changed How We See Matter']:['金属資源の科学','物質の常識を変えた発見']
   test('特集名と記事番号を分離し、分野内目次で現在の記事を示す '+prefix,()=>{
     const hub=html('')
     for(const [i,key] of ['materials','nobel-materials'].entries()){

@@ -54,7 +54,7 @@ for (const lang of ['ja','en']) {
   const home='/'+prefix
   const [first,second]=collections
   const catalog=collectionPages({plan,minerals,archive,chapters,live,href,home,t,choose,headline,number})
-  page('',collections.map(c=>t(c.title)).join(choose('・',' &amp; '))+' | Bussei Features',choose('金属資源の科学とノーベル賞特集。元素資源の世界地図から、採掘と精製の地理的な違いを読み解きます。','The science of metal resources and the Nobel Prizes. Explore a world map of mining and refining.'),catalog.hub)
+  page('',collections.map(c=>t(c.title)).join(choose('・',' &amp; '))+' | Bussei Features',choose('「金属資源の科学」と「物質の常識を変えた発見」。金属の供給と資源循環、ノーベル物理学賞・化学賞の研究をデータと原著論文からたどります。','Explore The Science of Metal Resources and Discoveries That Changed How We See Matter through data and original Nobel Prize research.'),catalog.hub)
   for(const section of collections){
     page(section.id+'/',t(section.title)+' | Bussei Features',t(section.description),catalog[section.id])
   }

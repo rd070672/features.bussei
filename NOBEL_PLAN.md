@@ -1,4 +1,4 @@
-# ノーベル賞特集
+# 物質の常識を変えた発見
 
 **ノーベル物理学賞・化学賞から読む材料科学**　｜　Bussei Features 連載企画　｜　2026年12月30日
 
@@ -8,7 +8,7 @@
 
 ## 入口は一つ、探し方は三つ
 
-[総合トップ](https://features.bussei.jp/)に[材料データ特集](https://features.bussei.jp/materials/)と[ノーベル賞特集](https://features.bussei.jp/nobel-materials/)を並べ、[ノーベル賞特集の英語版](https://features.bussei.jp/en/nobel-materials/)にも同じ目次を置く。既刊の量子トンネル記事は両特集から同じURLへ案内する。現在は章別の目次と公式受賞記録へのリンクを掲載している。以下は記事の公開に合わせて拡張する案。
+[総合トップ](https://features.bussei.jp/)に[金属資源の科学](https://features.bussei.jp/materials/)と[物質の常識を変えた発見](https://features.bussei.jp/nobel-materials/)を並べ、[物質の常識を変えた発見の英語版](https://features.bussei.jp/en/nobel-materials/)にも同じ目次を置く。既刊の量子トンネル記事は両特集から同じURLへ案内する。現在は章別の目次と公式受賞記録へのリンクを掲載している。以下は記事の公開に合わせて拡張する案。
 
 1. **製品・現象から探す**　スマートフォンの光、電池、磁気記録から最初の3本へ。何が測れれば疑問に答えられるかを各カードの1行目に置く。
 2. **年から探す**　物理と化学を2段に並べる。受賞年、原著発表年、実証年を異なる記号で示す。共同受賞は授賞理由の部分ごとに開き、他の功績を消さない。モバイルは年代を選ぶ縦の一覧にする。

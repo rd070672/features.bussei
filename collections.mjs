@@ -5,8 +5,8 @@ import {illustration} from './art.mjs'
 export const collections=[
   {id:'materials',title:'金属資源の科学',art:'chuquicamata.webp',
     description:'鉱山から先端材料、そして資源循環へ。金属の供給を左右する技術と経済を、実験と統計から読み解きます。'},
-  {id:'nobel-materials',title:'ノーベル賞特集',art:'nobel-cover.webp',
-    description:'材料科学に関わる物理学賞と化学賞を、原著論文から読み解きます。'}
+  {id:'nobel-materials',title:'物質の常識を変えた発見',art:'nobel-cover.webp',
+    description:'ノーベル物理学賞・化学賞に輝いた研究は、物質の見方をどう変えたのか。原著論文の図と実験からたどります。'}
 ]
 const arrow='<span aria-hidden="true"> →</span>'
 export function collectionPages({plan,minerals,archive,chapters,live,href,home,t,choose,headline,number}){
@@ -26,7 +26,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
   const archiveTitle=choose('材料データ記事一覧','Materials archive')
   const status=choose(`${available.length}本公開中・${topics.length-available.length}本準備中`,
     `${available.length} ${available.length===1?'article':'articles'} available · ${topics.length-available.length} in preparation`)
-  const wrap=s=>choose(s.replace(/(鉱山から|先端材料、|そして|資源循環へ。|金属の供給を|左右する|技術と経済を、|実験と統計から|材料科学に関わる|つながりを、|元素の産地や|材料の性能、|研究の動向を|物理学賞と|化学賞の|受賞研究を、|原著論文から)/g,'$1<wbr>'),s)
+  const wrap=s=>choose(s.replace(/(鉱山から|先端材料、|そして|資源循環へ。|金属の供給を|左右する|技術と経済を、|実験と統計から|ノーベル物理学賞・|化学賞に|輝いた研究は、|物質の見方を|どう変えたのか。|原著論文の|図と実験から|つながりを、|元素の産地や|材料の性能、|研究の動向を|物理学賞と|化学賞の|受賞研究を、|原著論文から)/g,'$1<wbr>'),s)
   const leadTitle=slug=>slug==='atlas'?t('元素資源の世界地図を読む'):
     slug==='nobel'?t('量子トンネル効果を読む'):t(bySlug.get(slug).title)
   function banner(section,i,index){

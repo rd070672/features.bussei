@@ -18,7 +18,7 @@ const inventory=readFileSync('editorial/nobel-1901-2026.csv','utf8').trim().spli
 const slugs=plan.flatMap(g=>g.topics.map(r=>r[2]))
 const main=html=>html.split('<main ')[1].split('</main>')[0]
 const read=path=>readFileSync('dist/'+path+'index.html','utf8')
-test('ノーベル賞特集の章と受賞年は公式記録の調査台帳と一致',()=>{
+test('物質の常識を変えた発見の章と受賞年は公式記録の調査台帳と一致',()=>{
   assert.equal(prizes.length,4)
   const topics=prizes.flatMap(c=>c.topics)
   assert.equal(topics.length,12)
