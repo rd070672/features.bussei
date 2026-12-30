@@ -1,5 +1,3 @@
-import {dataCitations} from './data-citations.mjs'
-
 // These are the citation fragments emitted by our article templates. Links in
 // interactive charts, related reading and licensing credits stay untouched.
 const link=/<a href="([^"]+)">([^<]*)<\/a>/g
@@ -45,7 +43,7 @@ function entry({number,links,plots},en){
     return `<a href="${url}">${label}</a>`
   })
   const where=plots.length?`<span class="source-figures">${figures(plots,en)}</span>`:''
-  return `<li id="ref-${number}">${items.join(' · ')}${where}</li>`
+  return `<li id="ref-${number}"><span class="source-number">[${number}]</span> <span class="source-detail">${items.join(' · ')}${where}</span></li>`
 }
 
 export function formatReferences(html,en,bibliography=''){
@@ -82,46 +80,28 @@ export function formatReferences(html,en,bibliography=''){
     captions.push(sources)
     for(const s of sources)s.plots.push(captions.length)
   }
-  // Some articles only recorded sources next to paragraphs.
-  for(const [fragment] of body.matchAll(block))collect(fragment)
   const marker=s=>`<a href="#ref-${s.number}" aria-label="${en?'Source ':'出典'}${s.number}">[${s.number}]</a>`
+  // Reuse the article-wide number, deduplicating only within this citation.
+  const markers=sources=>sources.sort((a,b)=>a.number-b.number).map(marker).join(' ')
   let fig=0
-  const cited=new Set()
-  const content=body.replace(/<figcaption>.*?<\/figcaption>|<p>(?:(?!<\/p>).)*<\/p><div class="refs">.*?<\/div>/gs,part=>{
-    if(part.startsWith('<figcaption>')){
-      const sources=captions[fig++]
-      const groups=new Map()
-      for(const s of sources){
-        if(s.plots[0]!==fig)continue
-        const key=figures(s.plots,en)
-        if(!groups.has(key))groups.set(key,[])
-        groups.get(key).push(s)
-      }
-      const marks=[...groups].map(([label,refs])=>{
-        const showRange=groups.size>1||refs[0].plots.length>1
-        const title=en?(showRange?'Sources for '+label:'Sources'):(showRange?label+'の出典':'出典')
-        return title+' '+refs.sort((a,b)=>a.number-b.number).map(marker).join(' ')
-      })
-      return part.replace(block,(_,tag,refs)=>{
-        const other=[noteText(refs),...(refs.match(/<a href="#sources">.*?<\/a>/g)||[])]
-        if(marks.length)other.push(marks.join('　'))
-        const text=other.filter(Boolean).join(' · ')
-        return text?`<span class="refs figure-sources">${text}</span>`:''
-      })
+  const withFigures=body.replace(/<figcaption>.*?<\/figcaption>/gs,caption=>{
+    const sources=captions[fig++]
+    return caption.replace(block,(_,tag,refs)=>{
+      const other=[noteText(refs),...(refs.match(/<a href="#sources">.*?<\/a>/g)||[])]
+      other.push((en?(sources.length===1?'Source ':'Sources '):'出典 ')+markers(sources))
+      return `<span class="refs figure-sources">${other.filter(Boolean).join(' · ')}</span>`
+    })
+  })
+  const content=withFigures.replace(/<p>((?:(?!<\/p>).)*)<\/p><div class="refs">(.*?)<\/div>/gs,(_,paragraph,refs)=>{
+    const marks=markers(collect(refs))
+    const note=noteText(refs).replace(/^#\d+(, #\d+)*$/,'')
+    if(marks){
+      // Keep the citation with the sentence introducing a displayed equation.
+      const at=paragraph.search(/(?:\s*(?:<math display="block".*?<\/math>|<span class="cu-eq">.*?<\/span>))+\s*$/s)
+      const pos=at<0?paragraph.length:at
+      paragraph=paragraph.slice(0,pos)+`<sup class="data-cite">${marks}</sup>`+paragraph.slice(pos)
     }
-    return part.replace(block,(_,tag,refs,offset)=>{
-      const paragraph=part.slice(0,offset).split('<p>').at(-1)
-      const marks=[]
-      for(const [,url] of refs.matchAll(link)){
-        const s=index.get(documentKey(url))
-        if(!s||s.plots.length||cited.has(s))continue
-        if(!dataCitations.some(([end,value])=>url.endsWith(end)&&paragraph.includes(value)))continue
-        marks.push(marker(s))
-        cited.add(s)
-      }
-      const note=noteText(refs).replace(/^#\d+(, #\d+)*$/,'')
-      return (marks.length?`<sup class="data-cite">${marks.join(' ')}</sup>`:'')+(note?`<div class="minor">${note}</div>`:'')
-    }).replace(/<\/p>(<sup class="data-cite">.*?<\/sup>)/g,'$1</p>')
+    return `<p>${paragraph}</p>`+(note?`<div class="minor">${note}</div>`:'')
   })
   if(fig!==captions.length||content.includes('<div class="refs">'))throw Error('Unprocessed references: '+body.match(/<h1>.*?<\/h1>/)?.[0]+' '+fig+'/'+captions.length+' '+content.match(/.{0,55}<div class="refs">.{0,65}/)?.[0])
   const list=[...index.values()].map(s=>entry(s,en)).join('\n')

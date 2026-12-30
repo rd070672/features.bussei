@@ -201,9 +201,9 @@ figcaption{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .story .data-cite{font-size:.72em;line-height:0;margin-inline-start:.24em}
 .story :is(.figure-sources,.data-cite) a{white-space:nowrap;font-weight:550;text-decoration:none}
 .story :is(.figure-sources,.data-cite) a:hover{text-decoration:underline}
-.story .source-list{padding-inline-start:2.3em;list-style:decimal}
-.story .source-list li{display:list-item;line-height:1.75;padding:6px 0 6px .25em;scroll-margin-top:100px}
-.story .source-list li::marker{font-variant-numeric:tabular-nums;content:"[" counter(list-item) "]  "}
+.story .source-list{padding:0;list-style:none}
+.story .source-list li{display:grid;grid-template-columns:2.3em minmax(0,1fr);align-items:baseline;gap:.55em;line-height:1.75;padding:6px 0;scroll-margin-top:100px}
+.story .source-number{font-variant-numeric:tabular-nums;font-weight:650;color:var(--ink);text-align:right;white-space:nowrap}
 .story .source-list li:target{background:color-mix(in srgb,var(--sea) 12%,transparent);outline:2px solid var(--sea);outline-offset:2px}
 .story .source-figures{display:inline-block;margin-inline-start:.6em;font-weight:550}
 .story :is(.intro,.column) sub{font-size:.75em;line-height:0}

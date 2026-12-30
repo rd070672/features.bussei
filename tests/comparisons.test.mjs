@@ -64,7 +64,7 @@ test('第20〜24回の日英図表、全選択肢、共有条件、出典',()=>{
     const html=readFileSync('dist/'+(en?'en/':'')+id+'/index.html','utf8')
     assert.ok(html.includes(comparisonPlot(id,initial,t)))
     assert.ok(html.includes('<figcaption>'))
-    assert.match(html,/<ol class="refs source-list"><li id="ref-1"><a href="https:/)
+    assert.match(html,/<ol class="refs source-list"><li id="ref-1"><span class="source-number">\[1\]<\/span> .*?<a href="https:/)
     assert.doesNotMatch(html,/<\/p><div class="refs">/)
     for(const [,key] of form.matchAll(/<option value="([^"]+)"/g)){
       const states=[{...initial,key}]

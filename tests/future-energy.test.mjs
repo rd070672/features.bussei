@@ -40,7 +40,7 @@ for(const base of ['/','/en/'])test('第1〜4章は /future/ 内の個別記事�
     assert.match(html,/<figcaption>.*href="#ref-/)
     for(const anchor of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+anchor[1]+'"'),anchor[1])
     if(base==='/'){
-      const text=Array.from(html.split('<article>')[1].split('<aside>')[0].matchAll(/<p>(.*?)<\/p>/gs),m=>m[1]).join('')
+      const text=Array.from(html.split('<article>')[1].split('<aside>')[0].matchAll(/<p>(.*?)<\/p>/gs),m=>m[1].replace(/<sup class="data-cite">.*?<\/sup>/g,'')).join('')
       assert.ok(text.length>4500&&text.length<5500)
     }
   }
