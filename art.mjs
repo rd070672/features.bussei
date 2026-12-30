@@ -3,6 +3,14 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
+ 'japan-metal-supply':`<g class="full-diagram" stroke-width="1.7">
+  <path d="M36 158H283l28-17h104l-46 54H84Z" fill="#205867"/>
+  <path d="M56 175H385M44 203h349M89 213h237" opacity=".65"/>
+  <path d="M85 157v-35H74v-17h67v17h-8v35m-32-52V75m-12 13h27M286 155V74l67-41 25 24m-92 21-56 24m57-37-63 24v15h11v-6m117-64v62" />
+  ${repeat(4,i=>`<path d="M${85+14*i} 112h7" stroke="${gold}" stroke-width="4"/>`)}
+  ${repeat(2,i=>`<path d="M${147+65*i} 155v-21l28-16 27 16v21" fill="#ad7943" stroke="${gold}"/>`)}
+  ${node(352,112,'Cu')}
+ </g>`,
  'three-way-catalyst':`<g class="full-diagram" stroke-width="1.6">
     <path d="M130 63 297 15C367 2 412 154 346 179l-169 45Z" fill="#195767"/>
     ${repeat(6,i=>`<path d="M${144+i*32} ${59-i*9}c70-16 114 139 46 162" opacity=".53"/>`)}

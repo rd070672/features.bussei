@@ -486,3 +486,14 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [GM, DOE DE-EE0009196 最終報告、2024年10月](https://www.osti.gov/servlets/purl/2472859) pp.2, 11–12, 24–25, 31–32。図1のNOのT50上昇幅と表1の化学吸着分散度（1%未満をゼロ扱いしない）。直径dの球の比表面積は面積πd²を質量ρπd³/6で除した幾何学モデル。図12のRh濃度の比較と車両試験での全PGM削減を区別。
 - [Jiangほか (2024)](https://onlinelibrary.wiley.com/doi/10.1002/smo.20240004) のNO解離と選択性、[EPA MOVES6 (2026)](https://www.epa.gov/system/files/documents/2026-09/420r26006.pdf#page=21) の2節、2.2.2節を参照。[Kurzydym (2026)](https://www.combustion-engines.eu/pdf-218134-135849?filename=135849.pdf#page=4) 式19〜25、表2と式48〜50。R = 8.314 J/(mol K)、200 °Cを基準に前指数因子を固定して比較。走行モデルの再較正後の値や個別試料の推定値としては使わない。排出量積分は質量流量をg/sとした連続表示。
 - [Liuほか (2025)](https://doi.org/10.1039/D4CY00921E) [本文](https://www.sciencedirect.com/org/science/article/pii/S2044475325001947) 2.4節、3.2節、図7・8と結論。被覆型のZr比率は0、0.1、0.2、0.3、0.5。実際の間隔で描画。初期処理後（DG）の酸素貯蔵量・放出速度と水熱劣化後（HTA）のT90を混同しない。HTAのセリア単体NOₓは要旨260 °C、本文と結論258 °C。x=0.5のCOは要旨251 °C、本文252 °C。いずれも本文を採用。これらは被覆型と固溶体のx=0.1の比較には影響しない。
+
+<a name="source-japan-metal-supply"></a>
+
+### 2-3　[日本は金属資源をどこまで確保できているか？](https://features.bussei.jp/japan-metal-supply/)
+
+2026年12月30日確認。[本文と図表](japan-metal-supply.mjs)、[検算](tests/ore.test.mjs)。原報の図版・表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
+
+- [JOGMEC「鉱物資源マテリアルフロー2025」銅](https://journal.jogmec.go.jp/content/300805605.pdf) 表2-2-1、4-1、4-2-1、5。2024暦年、純分千t。生産1,567、内需842、見掛消費831。再生分は表5の定義を優先。2023年の内訳の和371と小計372を区別。銅くずの輸入138、輸出340は銅合金くずと別計。[経済産業省2025年8月、pp. 6–8](https://www.meti.go.jp/policy/policy_management/seisaku_hyoka/2025/tax/04-kaigaitoshi2.pdf#page=8) の34.2%は2023年度。この資料の注記は銅、鉛、亜鉛、錫と明記。別資料の鉱種構成を適用していない。
+- [OECD Supply Chain Resilience Review 2025](https://www.oecd.org/en/publications/oecd-supply-chain-resilience-review_94e3a8ea-en/full-report/understanding-trade-dependency-and-the-impacts-of-disruptions_b1b5743d.html) のHHIを精鉱輸入の銅量に適用。相手国別の丸め値を固定して残余国を除いた二乗和と一括した二乗和で挟む。等分散・等相関のモデルは本稿で導出。共分散の対角項はσ²H、非対角項はρσ²(1−H)。標準偏差の比を表示する。観測された相関ではない。
+- [三菱商事 Annual Financial Report 2025](https://www.mitsubishicorp.com/jp/en/ir/library/afr/assets_r24/pdf/afr2025.pdf#page=8)、[Anglo American、Q4 2024 Production Report、2025年公表](https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group-v9/PLC/media/press-release/releases/2025pr/q4-2024-production-report.pdf#page=7) の100%基準、脚注7と生産・支払対象・販売を区別。40%×306,300 tは持分換算。[JOGMEC、2026年3月11日](https://www.jogmec.go.jp/news/release/release_01236.html) の40%はオプションで、初期6年の平均精鉱量715,000 tの40%が286,000 t、銅約77,000 t。日本着の実績に換算しない。
+- [Suyantaraほか 2024、原著要旨](https://doi.org/10.1063/5.0235818) の二鉱物試験。泡への分配87%、23%。銅の存在比を仮定した残留分は0.77(1−x)+0.13x。[JOGMEC、2025年12月](https://www.jogmec.go.jp/news/release/release_01276.html) のチリ銅公社との取り組みは別件。各資料は出典を明記した短い数値参照と独自の解説・再計算に限定。

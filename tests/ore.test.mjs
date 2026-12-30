@@ -128,3 +128,20 @@ test('第2章 貴金属費の上限、温度感度、劣化後の浄化温度と
   assert.equal((shells[1][3]-shells[1][1])/2,18.5)
   close(3600/142500,.0252631579)
 })
+
+import {origins,concentration,relativeSD,retained} from '../japan-metal-supply.mjs'
+test('電気銅の収支と精鉱の輸入集中度、相関仮定、権益、二鉱物の分配',()=>{
+  assert.equal(1273+231+63,1567)
+  assert.equal(530+288+24,842)
+  assert.equal(1567+5-741,831)
+  assert.equal((29400/831).toFixed(1),'35.4')
+  const a=origins.map(concentration)
+  assert.deepEqual(a.map(x=>x.sum),[1172,1230])
+  assert.deepEqual(a.map(x=>(1/x.high).toFixed(2)),['5.12','3.95'])
+  assert.ok(a[0].high<a[1].low)
+  assert.deepEqual([0,.5,1].map(r=>(100*relativeSD(a[1].high,r)).toFixed(1)),['50.3','79.1','100.0'])
+  close(.4*306300,122520)
+  close(.4*715000,286000)
+  close(retained(.1),.706)
+  close(retained(.3),.578)
+})

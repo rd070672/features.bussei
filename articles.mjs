@@ -1,3 +1,4 @@
+import {supplyArticle} from './japan-metal-supply.mjs'
 import {catalystArticle} from './three-way-catalyst.mjs'
 import {costArticle} from './copper-cost-price.mjs'
 import {reserveArticle} from './metal-reserve-life.mjs'
@@ -49,6 +50,7 @@ export function articles(en,data){
     'metal-reserve-life':reserveArticle({t,link,page,notes,app,data,en}),
     'copper-cost-price':costArticle({t,link,page,notes,app,data,en}),
     'three-way-catalyst':catalystArticle({t,link,page,notes,app,data,en}),
+    'japan-metal-supply':supplyArticle({t,link,page,notes,app,data,en}),
     atlas:atlasArticle({t,link,page,notes,app,annual,land,data,en}),
     rarity:{
       question:t('地殻に同じくらい含まれている元素でも、鉱山での生産量に差がつくのはなぜか。','Why can two metals with similar abundances in the crust have such different mine outputs?'),

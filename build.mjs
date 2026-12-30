@@ -73,7 +73,7 @@ for (const lang of ['ja','en']) {
     const archiveLabel=n=>choose('旧版 · ','Archive · ')+t(archive[n].name)
     const group=copper?{id:'copper-archive'}:category
     const label=feature?choose('第'+(feature.i+1)+'章','Chapter '+(feature.i+1))+'　'+(feature.i+1)+'-'+(feature.j+1):prologue?choose('序章','Introduction'):copper?archiveLabel(ci):choose('第'+number(i)+'回','Article '+number(i))
-    const storyTitle=feature&&!en?t(topic).replace(/(テルルだけを|銅鉱山の生産量|レアメタルは|金属資源は|あと何年|銅の生産コストと|市場価格は|排ガス浄化触媒に)/g,'$1<wbr>'):copper?headline(t(topic)).replace('1 kg','1&nbsp;kg').replace(/(銅1&nbsp;kgの|製造に使う|エネルギーを|銅1&nbsp;kgを|つくると、|温室効果ガスは|国際価格から|電線の|元素資源の)/g,'$1<wbr>'):headline(t(topic))
+    const storyTitle=feature&&!en?t(topic).replace(/(テルルだけを|銅鉱山の生産量|レアメタルは|金属資源は|あと何年|銅の生産コストと|市場価格は|排ガス浄化触媒に|日本は金属資源を|どこまで|銅をアルミニウムに)/g,'$1<wbr>'):copper?headline(t(topic)).replace('1 kg','1&nbsp;kg').replace(/(銅1&nbsp;kgの|製造に使う|エネルギーを|銅1&nbsp;kgを|つくると、|温室効果ガスは|国際価格から|電線の|元素資源の)/g,'$1<wbr>'):headline(t(topic))
     const articleLinks=subject=>subject.topics.filter(row=>row[2]).map(row=>{
       const pos=number(live.indexOf(row))
       const label=`<small>${reader?pos:choose('第'+pos+'回','Article '+pos)}</small><span>${t(row[0])}</span>`
