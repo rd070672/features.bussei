@@ -12,7 +12,8 @@
           "wear"
         ],
         "source": "QST · ITER Japan",
-        "url": "https://www.fusion.qst.go.jp/ITER/iter/ITER_Japan_News_116.html"
+        "url": "https://www.fusion.qst.go.jp/ITER/iter/ITER_Japan_News_116.html",
+        "article": "future-fusion"
       },
       {
         "id": "tandem",
@@ -23,7 +24,8 @@
           "wear"
         ],
         "source": "Nature Energy",
-        "url": "https://www.nature.com/articles/s41560-026-02067-w"
+        "url": "https://www.nature.com/articles/s41560-026-02067-w",
+        "article": "future-tandem"
       },
       {
         "id": "electrolysis",
@@ -34,7 +36,8 @@
           "loss"
         ],
         "source": "Nature Communications",
-        "url": "https://www.nature.com/articles/s41467-026-75113-6"
+        "url": "https://www.nature.com/articles/s41467-026-75113-6",
+        "article": "future-electrolysis"
       }
     ]
   },

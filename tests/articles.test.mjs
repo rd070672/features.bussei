@@ -68,7 +68,7 @@ test('公開済みのみ日英の記事、出典、言語切替、サイトマ�
   const ids=plan.flatMap(g=>g.topics).map(a=>a[2]).filter(Boolean)
   assert.deepEqual(ids,Object.keys(defaults).sort((a,b)=>ids.indexOf(a)-ids.indexOf(b)))
   const sitemap=read('dist/sitemap.xml')
-  const all=new Set([...standalone,'future-introduction','nobel-introduction',...ids,...JSON.parse(read('mineral-plan.json')).flatMap(g=>g.articles||[]),...JSON.parse(read('copper-archive.json')).map(c=>c.slug)])
+  const all=new Set([...standalone,'future-introduction','future-fusion','future-tandem','future-electrolysis','nobel-introduction',...ids,...JSON.parse(read('mineral-plan.json')).flatMap(g=>g.articles||[]),...JSON.parse(read('copper-archive.json')).map(c=>c.slug)])
   assert.equal(sitemap.match(/<loc>/g).length,2*(4+all.size))
   for(const id of all)for(const en of [true,false]){
     const url=(en?'/en/':'/')+route(id)+'/'

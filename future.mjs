@@ -12,7 +12,7 @@ export function futureContents(t,choose,href){
   const list=futureChapters.map(({id,name,topics},i)=>`<section class="chapter" id="${id}">
     <h2><span>${choose('第'+(i+1)+'章','Chapter '+(i+1))}</span>${t(name)}</h2>
     <ul>${topics.map(item=>`<li id="${item.id}" class="topic" data-issues="${item.tags.join(' ')}">
-      <h3>${t(item.title)}</h3><small>${t('準備中')}</small>
+      ${item.article?`<h3><a href="${href(item.article)}">${t(item.title)} →</a></h3><strong>${t('公開中')}</strong>`:`<h3>${t(item.title)}</h3><small>${t('準備中')}</small>`}
       <p>${t(item.focus)}</p><div class="future-cite"><span>${item.tags.map(v=>t(subjects[v])).join(' · ')}</span>${reference(item.id,item.source)}</div>
     </li>`).join('')}</ul></section>`).join('')
   return `${prologue}

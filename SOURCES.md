@@ -640,6 +640,34 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - 図4　[NASAによるアルテミスI調査（2024）](https://www.nasa.gov/missions/artemis/nasa-identifies-cause-of-artemis-i-orion-heat-shield-char-loss/)、[2026年7月の技術報告要旨](https://ntrs.nasa.gov/citations/20260006849)、[アルテミスII飛行後の解析（2026年10月）](https://www.nasa.gov/missions/artemis/artemis-2/rigorous-analysis-confirms-nasas-artemis-ii-heat-shield-performance/) を照合。模式図に温度・圧力の数値尺度はない。
 - 図5　[NASA Glennの発振器の試験報告](https://science.nasa.gov/science-research/science-enabling-technology/technology-highlights/electronics-demonstrate-operability-in-simulated-venus-conditions/) のGEER試験は2016年4月、521 h ÷ 24＝約21.7日。[NASAの2023年資料](https://ntrs.nasa.gov/citations/20230009203) のクロック回路60日と別掲。[システムの要求](https://ntrs.nasa.gov/citations/20220011738)と部品の試験は区別した。宇宙服は[NASA NTRS 20230000758](https://ntrs.nasa.gov/citations/20230000758) の模擬粒子による比較。
 
+## 特集 第3回　第1章　エネルギーをつくる
+
+2026年12月31日確認。各記事の表紙と図は独自の模式図・計算・集計。図の長さは原点からの棒の比で、個々の測定点を結ぶ補間は行わない。論文と機関資料の本文・写真・原図・データセットを転載せず、報告された少数の事実と測定条件を出典付きで紹介する。資料の著作権・再利用条件は各原著者・機関のリンク先の表示に従う。外部資料の利用許諾を本サイトのライセンスに含めない。
+
+<a name="source-future-fusion"></a>
+### 01　[核融合炉の壁は、何回の加熱に耐えられるか](https://features.bussei.jp/future/fusion/)
+
+- [QST、ITER Japan News 116](https://www.fusion.qst.go.jp/ITER/iter/ITER_Japan_News_116.html) 図4直後と図5。2023年6月の認証、受熱部1本に140枚。図2は直線部のみで、20 MW/m²は300＋700＝1,000回。湾曲部の5 MW/m²、5,000回は別。1 MW/m² × 10⁻⁴ m²＝100 W。定常時は流量と出入口温度差による熱収支。照射10秒は例示。[三菱重工業・QST、2025年10月2日](https://www.mhi.com/news/25100201.html) は実機用初号機の完成。
+- [Fan et al., High-heat-flux performance of monoblock target prepared with advanced W–K plate, Nuclear Fusion 66, 106001 (2026)](https://doi.org/10.1088/1741-4326/ae97f5) 序論、図2、3、8、10〜12、表5。図1は同論文の試験体を参考に熱経路を模式化。図3は表5をブロック1、3、2、4の順に並べた。原表の「/」は図12前後の記述から未検出とし、ゼロに置換しない。各条件別ブロックの最大深さを記載し、寿命分布・平均成長速度は推定しない。温度差比 2.196 / 1.977 − 1 ≈ 0.111。2,000 ℃超の放射率比に推定を含む。
+- [Yang Wang et al., Evolution and impacts of ITER-like W/Cu monoblocks with interface damage in EAST, Nuclear Fusion 66, 016044 (2026)](https://doi.org/10.1088/1741-4326/ae2341) 要旨。2021〜22年の別装置。赤外線観測と解析に基づく界面熱コンダクタンスと表面温度上昇を引用。放電回数を電子ビーム試験の回数に換算しない。冷却半減時間を用いる判別は本記事の検証案。
+
+<a name="source-future-tandem"></a>
+### 02　[太陽電池の一部が影に入ると、どこが傷むか](https://features.bussei.jp/future/tandem/)
+
+- [IEA PVPS Task 13, T13-30:2025 Annex, PVFS 1-19, Hot spot](https://iea-pvps.org/wp-content/uploads/2025/02/IEA-PVPS-T13-30-2025-PVFS-ANNEX-Degradation-and-Failure.pdf#page=58)。赤外線観察の解釈に使用。一般のモジュールの事例をタンデム固有の故障率に転用しない。
+- [Zhang et al., The Role of Current Mismatch on Reverse-Bias Stability of Monolithic Perovskite/Silicon Tandem Solar Cells, EcoEnergy 4, e70059 (2026)](https://doi.org/10.1002/ece2.70059) 図1、式1以降、図2、3、補足図S2〜S4に関する本文。図2は直列の和を仮定した例。6枚の例は 5 × 1.4 − 3.0＝4.0 V。2 Aで消費6 W。図3は −1.70 × n V（n＝1…5）を各1時間。約95％は全履歴後の相対値。970 nmは 1,240 / 970 ≈ 1.28 eV。デンバー4日分の実測スペクトルによる計算は実セルの劣化試験と区別する。
+- [Lina Wang et al., Improving the stability of monolithic perovskite/silicon tandems against reverse-bias stress using graded dielectric layers, Nature Energy 11, 1161–1170 (2026)](https://doi.org/10.1038/s41560-026-02067-w) 出版社の更新版要旨に示された物質系、提案機構と−15 V、1,000時間後の初期効率比92％超に限定。図1は層の並びの概念図。自由表面電荷がない誘電体の境界条件は説明用の近似で、実素子の電場値を逆算していない。
+
+<a name="source-future-electrolysis"></a>
+### 03　[水素をつくる触媒は、どこまで減らせるか](https://features.bussei.jp/future/electrolysis/)
+
+- [Eui Tae Kim et al., Dual-interface stabilization of low-iridium anodes for durable proton exchange membrane water electrolysis, Nature Communications (2026)](https://doi.org/10.1038/s41467-026-75113-6) 図1〜3、Methodsの塗布・担持量と単セル試験。図1は反応経路、図2は3.0 A/cm²を固定し担持量で除した試算。公称0.40 mg-Ir/cm² × 4 cm²＝1.6 mg、電流12 A。80 ℃の通常試験と50 ℃の大面積再現試験を区別。両極の触媒に含まれる金属量のみを加算し、輸送層の被覆は含めない。
+- 図3は図2b–dと本文の損失成分の前後差。20.4＋8.8＋1.2＝30.4 mV。運転記録の31.5 mV/khとは定義を区別。線形増加を仮定した例は 12 × 0.0315 × 1,000 / 2＝189 Wh。図4は図3e–iの127 µm膜のTEM解析結果（未処理1,000時間、ALD-7は1,100時間）。80 µm膜の2,600時間試験と混同しない。空隙面積率は三次元の連結率ではない。
+- [Dawei Wang et al., Ir-O-Mn embedded in porous nanosheets enhances charge transfer in low-iridium PEM electrolyzers, Nature Communications (2024)](https://doi.org/10.1038/s41467-024-54646-8) 補足図60に関する本文。0.1 mg-Ir/cm²での加速試験。測定時2 A/cm²、1.275 mV/1,000サイクル。時間あたりに変換しない。
+- [米国DOE、Technical Targets for Proton Exchange Membrane Electrolysis](https://www.energy.gov/cmei/fuels/technical-targets-proton-exchange-membrane-electrolysis) 2026年5月29日更新、2026 Targets列、脚注d〜g。両極合計の白金族金属量、性能、平均劣化率、寿命の目標。実績値ではない。
+
+## 特集 第2回　第1章　光る、蓄える、読み出す
+
 <a name="source-blue-led"></a>
 ### 1-1　[なぜ青色LEDは難しかったのか？](https://features.bussei.jp/nobel/blue-led/)
 
