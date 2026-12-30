@@ -18,7 +18,8 @@ const read=f=>fs.readFileSync(f,'utf8')
       const n=slug?(html.match(/data-number="\d+"><span>([^<]+)/)?.[1]||html.match(/class="series-mark"><strong>([^<]+)/)?.[1]):(en?'All features':'特集一覧')
       const title=slug?html.match(/<h1>(.*?)<\/h1>/)[1]:[...html.matchAll(/<div class="series-title">\s*<div class="series-mark">.*?<\/div>\s*<h2>(.*?)<\/h2>/g)].map(m=>m[1]).join('<br>')
       if(!title||!n)throw Error('Missing title or label for '+url.pathname)
-      const graphic=(!slug||slug==='atlas'||slug==='materials')?read('cover.svg'):
+      const graphic=(!slug||slug==='materials')?'<img style="width:530px;height:345px;object-fit:cover;object-position:right;mask-image:linear-gradient(90deg,transparent,#000 30%)" src="data:image/webp;base64,'+fs.readFileSync('metals-cover.webp').toString('base64')+'">':
+        slug==='atlas'?read('cover.svg'):
         slug==='nobel-materials'?read('discoveries.svg'):illustration(slug)
       const locale=en?'en':'ja'
       const filename='cards/'+(slug||'index')+'-'+locale+'.png'

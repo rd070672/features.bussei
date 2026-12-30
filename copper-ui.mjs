@@ -1,13 +1,12 @@
-import {cuFigures,copperChart,indicatorText} from './copper.mjs'
+import {cuFigures,copperChart} from './copper.mjs'
 
 const en=document.documentElement.lang==='en'
 const t=(ja,eng)=>en?eng:ja
 for(const figure of document.querySelectorAll('[data-cu]')){
   const id=figure.dataset.cu
-  const overview=id==='overview'
   const form=figure.querySelector('[data-params]')
   const controls=[...form.querySelectorAll('[name]')]
-  const initial=overview?{mass:1,grade:.5}:cuFigures[id]
+  const initial=cuFigures[id]
   const values={...initial}
   const locale=document.getElementById('locale')
   const notice=figure.querySelector('.copy-figure span')
@@ -27,14 +26,8 @@ for(const figure of document.querySelectorAll('[data-cu]')){
         else u.searchParams.set(name,v)
       }
     }
-    if(overview){
-      const figures=indicatorText(values.mass,values.grade)
-      figure.querySelectorAll('.cu-value').forEach((el,i)=>el.textContent=figures[i])
-      figure.querySelector('.cu-selected').textContent=form.querySelector('select').selectedOptions[0].textContent
-    }else{
-      figure.querySelector('.cu-result').innerHTML=copperChart(id,values,t)
-      notice.textContent=''
-    }
+    figure.querySelector('.cu-result').innerHTML=copperChart(id,values,t)
+    notice.textContent=''
     if(url.href!==location.href)history.replaceState(history.state,'',url)
     locale.setAttribute('href',other.pathname+other.search+other.hash)
   }

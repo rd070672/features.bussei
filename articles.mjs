@@ -1,3 +1,4 @@
+import {atlasArticle} from './atlas-article.mjs'
 import {copperArticles} from './copper-articles.mjs'
 import {archive} from './archive-articles.mjs'
 import {comparisons} from './comparison-articles.mjs'
@@ -36,27 +37,7 @@ export function articles(en,data){
     ...archive(en,t,link,notes,app),
     ...comparisons(en,t,link,notes,app),
     ...copper,
-    atlas:{
-      ...copper.atlas,
-      figure:t('15元素と希土類の生産量・埋蔵量','Production and reserves for 15 elements and the rare earths as a group'),
-      guide:t('銅（Cu）を選び、鉱山生産量と精製量を切り替えてみよう。地図か一覧で国・地域を選ぶと、同じ場所で二つの値を比較できる。精製量を掲載したのは銅のみ。','Choose copper (Cu) and select a country on the map or from the list. Switch between mining and refining to compare the two figures for that country. Refinery data are available for copper only.'),
-      caption:t('世界シェアは各国・地域の値を原表の世界計で割った。公表値は丸められているため、合計が100%にならない場合がある。灰色は未掲載、非開示、下限値などで、白のゼロとは区別した。順位は数値を個別に確認できる国・地域に限る。地図は正距円筒図法で南極を省き、境界はNatural Earthに従った。','Shares use the world total in the source table. Rounding can cause them to sum to more or less than 100%. Grey covers missing, withheld or otherwise unquantified entries and lower bounds. White indicates zero. Rankings include only countries and territories with individual numeric values. The equirectangular map omits Antarctica and uses Natural Earth boundaries.'),
-      credit:annual+' · '+t('地図の輪郭','Map outlines')+' · '+land,
-      sections:[
-        ...copper.atlas.sections,
-        [t('世界の精製量が鉱山生産量を上回る理由','Why is there more refined copper than mined copper?'),
-         t('鉱山生産量は鉱石に含まれる回収可能な銅の量で表す。2025年は世界で2,300万t、チリで530万t、中国で180万tだった。チリのシェアは530÷2,300で約23%。一方、中国の精製量は1,400万tで、こちらの分母には世界の精製量2,900万tを使う。','In 2025, mines produced 23 million tonnes of recoverable copper worldwide, including 5.3 million tonnes in Chile and 1.8 million in China. Chile’s share was 5.3 divided by 23, or about 23%. For China’s 14 million tonnes of refined copper, the denominator is the 29 million tonnes refined worldwide.'),
-         page(77,'USGS 2026 · Copper, World Mine and Refinery Production'),
-         t('精製にはスクラップも使う。米国では精製量85万tのうち、鉱石由来が79万t、スクラップ由来が6万tだった。ただし、世界の差の600万tをすべて再生銅とみなすには、原料在庫の増減や採掘から精製までの時間差を無視することになる。国別の収支には貿易量も必要だ。','Refineries also process scrap. Of 850,000 tonnes refined in the United States, 790,000 came from ores and 60,000 from scrap. Attributing the entire global gap of 6 million tonnes to recycling would ignore inventory changes and the time between mining and refining. National balances also require trade data.'),
-         page(76,'USGS 2026 · Copper, US refinery production')],
-        [t('コバルトの生産シェアと埋蔵量シェアを比べる','Why two cobalt maps look different'),
-         t('コンゴ民主共和国のコバルト鉱山生産量は23万t、世界計は31万t。表の値で割ると世界シェアは74.2%になる。USGSの本文には約73%とある。丸める前の値が公開されていないため、差の理由は断定できない。地図と順位表は公表された表の値にそろえた。','The Democratic Republic of the Congo mined an estimated 230,000 tonnes of cobalt out of 310,000 worldwide. Division gives 74.2%, while the USGS text says about 73%. The unrounded numbers are unavailable, so we cannot resolve the discrepancy. The map and ranking both use the published table.'),
-         page(75,'USGS 2026 · Cobalt, text and table'),
-         t('同国の埋蔵量は600万tで世界の1,200万tの50%だ。鉱山生産量は1年の実績や推計、埋蔵量はその時点で経済的に採掘できると見込む量である。元素の区分も確かめたい。白金とパラジウムは生産量が別々に載るが、埋蔵量の公表値は白金族全体の合計だ。','The country holds 6 million of the world’s 12 million tonnes of cobalt reserves, a 50% share. Production covers one year. Reserves describe what is economic to extract at the time of assessment. Check the element grouping too. USGS lists platinum and palladium output separately but reports only combined platinum-group reserves.'),
-         tables(['Co','Pt'])+' · '+page(221,'USGS 2026 · Appendix C')]
-      ],
-      see:[notes('27-co','Co'),notes('29-cu','Cu'),app('ai','magnets','Data &amp; AI · '+t('磁石','Magnets'))],sources:annual+'<br>'+copper.atlas.sources
-    },
+    atlas:atlasArticle({t,link,page,notes,app,annual,land,data,en}),
     rarity:{
       question:t('地殻に同じくらい含まれている元素でも、鉱山での生産量に差がつくのはなぜか。','Why can two metals with similar abundances in the crust have such different mine outputs?'),
       lead:t('地殻中の平均濃度はスズ（Sn）が2.3 ppm、タンタル（Ta）が2 ppm。ところが、2025年の世界の鉱山生産量は推計でスズがタンタルの116倍だった。岩石中の濃度から電子部品の使い方まで、何が希少性を左右するのだろう。','The crust contains an estimated 2.3 parts per million of tin (Sn) and 2 ppm of tantalum (Ta). Yet mines produced 116 times as much tin as tantalum in 2025. How does abundance in rocks relate to what mines can extract and what components need?'),

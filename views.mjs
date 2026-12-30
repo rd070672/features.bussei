@@ -44,6 +44,12 @@ export function atlasRows(data,key,metric){
   const rows=Object.entries(data[key].rows).map(([code,row])=>[code,row[metric]])
   return rows.filter(([c])=>c!=='OTH'&&c!=='WLD').sort((a,b)=>(finite(b[1])?b[1]:-1)-(finite(a[1])?a[1]:-1))
 }
+export function copperPair(data,code,en){
+  const row=data.Cu.rows[code],world=data.Cu.rows.WLD
+  if(!row)return ''
+  const share=i=>row[i]>0&&row[i]/world[i]<.001?'<0.1%':num(100*row[i]/world[i],1)+'%'
+  return (en?'Mining ':'鉱山 ')+share(0)+'　'+(en?'Refining ':'精製 ')+share(2)
+}
 export function atlas(data,names,land,{key,metric,place=''},en){
   const t=txt(en), m=data[key], world=m.rows.WLD[metric], rows=atlasRows(data,key,metric)
   const unit=key==='REO'?'t REO':'t'
@@ -84,6 +90,7 @@ export function atlas(data,names,land,{key,metric,place=''},en){
       </select>
     </div>
     <div class="inspect" data-auto="${rows[0][0]}" aria-live="polite">${detail(choice,m.rows[choice]?.[metric])}</div>
+    ${key==='Cu'&&metric!==1?`<div class="map-pair">${copperPair(data,choice,en).replaceAll('<','&lt;')}</div>`:''}
   </div><div class="ranking"><small>${t('世界計','World total')}${key==='Li'&&metric===0?t('（米国を除く）',' (excluding the US)'):''}</small><strong>${total}</strong>
     <h3>${shares?t('世界シェアの上位国・地域','Largest shares of the world total'):t('上位の国・地域','Leading countries and territories')}</h3>
     ${selected.map(([code,v])=>`<div data-rank="${code}"><span>${name(code)}</span><b>${shares?ratioOf(v):amount(v)+' '+unit}</b><i><em style="width:${scale(v,base)}%"></em></i></div>`).join('')}

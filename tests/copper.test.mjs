@@ -5,7 +5,7 @@ import {market,cathode,oreBalance,charge,faraday,electricity,sen,wireCost,priceE
 import {articles} from '../articles.mjs'
 
 const read=f=>readFileSync(f,'utf8')
-const chapters=JSON.parse(read('mineral-plan.json'))
+const chapters=JSON.parse(read('copper-archive.json'))
 const minerals=JSON.parse(read('minerals.json'))
 const slugs=chapters.map(r=>r.slug)
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} ≠ ${b}`)
@@ -58,17 +58,14 @@ test('電気量、電力量、価数と電流効率。溶媒系の違いを再�
   assert.equal((electricity(.4,99.71,1)*1e3).toFixed(1),'169.2')
   assert.equal((13848/3600).toFixed(2),'3.85')
 })
-for(const en of [false,true])test('銅4記事の本文、出典、図、章間移動と全アンカー '+(en?'en':'ja'),()=>{
+for(const en of [false,true])test('銅の旧版3記事の本文、出典、図、記事間移動と全アンカー '+(en?'en':'ja'),()=>{
   const base=en?'/en/':'/'
   const index=read('dist'+base+'materials/index.html')
-  const hub=read('dist'+base+'index.html')
   const stories=articles(en,minerals)
   assert.deepEqual(slugs,Object.keys(cuFigures))
-  for(const [i,{id,slug,next}] of chapters.entries()){
-    assert.equal(next.length,3)
+  for(const [i,{slug}] of chapters.entries()){
     const story=stories[slug],path=base+slug+'/',html=read('dist'+path+'index.html')
-    assert.ok(hub.includes('href="'+base+'materials/#'+id+'"'))
-    assert.ok(index.includes('id="'+id+'"')&&index.includes('href="'+path+'"'))
+    assert.ok(index.includes('id="copper-archive"')&&index.includes('href="'+path+'"'))
     const amount=[story.lead,...story.sections.flatMap(s=>[s[1],s[3]])].join('').replace(/<span class="cu-eq">.*?<\/span>/g,'').replace(/<[^>]+>|\s/g,'').length
     assert.ok(amount>=(en?3150:1730),slug+' '+amount)
     assert.ok(read("editorial/materials-review.md").split("\n").find(l=>l.includes("| /"+slug+"/ |")).includes(amount.toLocaleString("en-US")))
@@ -87,7 +84,7 @@ for(const en of [false,true])test('銅4記事の本文、出典、図、章間�
     assert.equal(rail.match(/aria-current="page"/g).length,1)
     for(const route of slugs)assert.equal(rail.includes('href="'+base+route+'/"'),slug!==route)
     const outline=html.split('<details class="outline">')[1].split('</details>')[0]
-    assert.deepEqual([...outline.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]),[...(i?[]:['balance']),'figure',...story.sections.map((_,j)=>'section-'+(j+1)),'related','sources'])
+    assert.deepEqual([...outline.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]),['figure',...story.sections.map((_,j)=>'section-'+(j+1)),'related','sources'])
     const pager=html.split('<nav class="trail"')[1].split('</nav>')[0]
     for(const [rel,k] of [['prev',i-1],['next',i+1]]){
       if(slugs[k])assert.ok(pager.includes('rel="'+rel+'" href="'+base+slugs[k]+'/"'))

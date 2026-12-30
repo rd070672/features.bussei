@@ -25,7 +25,6 @@ export function priceEffect(){
 }
 export const rates=(mass,grade)=>[oreBalance(grade,90,mass).ore,mass*market[2025].cu/1000,mass*cathode.total,mass*cathode.resources]
 export const cuFigures={
-  atlas:{grade:0.50,recovery:90},
   'copper-price':{length:100,area:2,year:2025},
   'copper-footprint':{kwh:2.2,grid:2024},
   'copper-energy':{voltage:2,eff:90}
@@ -38,7 +37,6 @@ export function copperControls(id,t){
     const v=initial[name]
     return `<div class="sliding"><label for="${name}">${label}</label><output for="${name}">${v} ${unit}</output><input id="${name}" name="${name}" type="range" min="${min}" max="${max}" step="${step}" value="${v}" data-unit="${unit}" aria-valuetext="${v} ${unit}"></div>`
   }
-  if(id==='atlas')return slider('grade',t('鉱石の銅品位','Ore grade'),'%','0.2',1.5,.05)+slider('recovery',t('選鉱の銅回収率','Mill recovery'),'%',60,98,1)
   if(id==='copper-price')return slider('length',t('導体の長さ','Conductor length'),'m',10,300,10)+slider('area',t('銅線の断面積','Copper cross-section'),'mm²',.5,10,.5)+slider('year',t('価格と為替の年','Price and FX year'),'',2024,2025,1)
   if(id==='copper-footprint')return slider('kwh',t('仮定する電力量','Assumed electricity use'),'kWh/kg',.5,5,.1)+slider('grid',t('チリの系統係数の年','Chilean grid year'),'',2018,2024,1)
   return slider('voltage',t('槽電圧','Cell voltage'),'V',1.5,2.5,.05)+slider('eff',t('電流効率','Current efficiency'),'%',75,100,1)
@@ -52,14 +50,6 @@ export function copperChart(id,s,t){
     const xs=[...new Set([...points,value])].sort((a,b)=>a-b)
     const rows=xs.map(x=>[(x===value?t('設定 ','Selected '):'')+label(x),calc(x)])
     return bars(rows,Math.max(...rows.map(r=>r[1])),unit,d,xs.indexOf(value))
-  }
-  if(id==='atlas'){
-    const {grade,recovery}=s
-    const x=oreBalance(grade,recovery)
-    return plot(stat(t('必要な鉱石','Ore feed'),v(x.ore,'kg',1))+stat(t('原料中の銅','Copper in feed'),v(x.feed,'kg',3))+stat(t('回収できない銅','Copper lost'),v(x.lost*1000,'g',1)),
-      t('品位別の鉱石量','Ore feed by grade')+' · '+recovery+'%',
-      comparison([.25,.5,1],grade,g=>digits(g,2)+'%',g=>oreBalance(g,recovery).ore,'kg',1),
-      t('精鉱中に銅1 kgを回収する試算。乾燥精鉱の品位を25%とすると精鉱は4 kg。製錬以降の損失は含まない。','For 1 kg of Cu recovered in concentrate. At 25% Cu, that is 4 kg of dry concentrate. Losses after the mill are excluded.'))
   }
   if(id==='copper-price'){
     const {length,area,year}=s,x=wireCost(length,area,year)

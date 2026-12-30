@@ -1,4 +1,4 @@
-import {defaults,render} from './views.mjs'
+import {defaults,render,copperPair} from './views.mjs'
 import {metricAllowed} from './models.mjs'
 import {data,names} from './data.mjs'
 
@@ -72,6 +72,8 @@ function inspect(path){
   current.classList.add('map-focus')
   const next=current.dataset.info
   if(info.textContent!==next)info.textContent=next
+  const pair=output.querySelector('.map-pair')
+  if(pair)pair.textContent=copperPair(data,current.dataset.code,en)
 }
 
 function refresh(){

@@ -1,12 +1,18 @@
 // Old links to /#resources etc. now point to the same subjects in the materials data collection.
 function followSubject(){
+  const section=document.getElementById(location.hash.slice(1))
+  const archive=section?.closest('details.cu-library')
+  if(archive&&!archive.open){
+    archive.open=true
+    section.scrollIntoView()
+  }
   const link=document.getElementById(location.hash.slice(1))
   if(!link?.matches('a[data-subject]'))return
   const target=new URL(link.href)
   target.search=location.search
   location.replace(target)
 }
-if(document.querySelector('.hub')){
+if(document.querySelector('.hub,.cu-library')){
   followSubject()
   window.addEventListener('hashchange',followSubject)
 }

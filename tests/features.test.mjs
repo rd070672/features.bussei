@@ -42,7 +42,8 @@ for(const prefix of ['','en/'])test('特集一覧と二つの目次、既刊・�
     assert.ok(directory.includes('href="'+base+'"'))
   }
   const links=[...first.matchAll(/class="story-link" href="([^"]+)"/g)].map(m=>m[1])
-  assert.deepEqual(links,slugs.map(k=>base+k+'/'))
+  const archived=JSON.parse(readFileSync('copper-archive.json','utf8')).map(c=>c.slug)
+  assert.deepEqual(links,[...slugs,...archived].map(k=>base+k+'/'))
   for(const g of plan){
     assert.ok(main(html).includes('id="'+g.id+'" data-subject href="'+base+'materials/#'+g.id+'"'))
     assert.ok(first.includes('href="#'+g.id+'"')&&first.includes('id="'+g.id+'"'))
