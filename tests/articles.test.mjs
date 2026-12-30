@@ -69,7 +69,7 @@ test('公開済みのみ日英の記事、出典、言語切替、サイトマ�
   assert.deepEqual(ids,Object.keys(defaults).sort((a,b)=>ids.indexOf(a)-ids.indexOf(b)))
   const sitemap=read('dist/sitemap.xml')
   const all=new Set([...standalone,'future-introduction','future-fusion','future-tandem','future-electrolysis','future-solid-cell','future-pipeline','future-cable','future-cooling','future-quantum','future-photonics','future-orion','future-moon','future-venus','nobel-introduction',...ids,...JSON.parse(read('mineral-plan.json')).flatMap(g=>g.articles||[]),...JSON.parse(read('copper-archive.json')).map(c=>c.slug)])
-  assert.equal(sitemap.match(/<loc>/g).length,2*(4+all.size))
+  assert.equal(sitemap.match(/<loc>/g).length,2*(7+all.size))
   for(const id of all)for(const en of [true,false]){
     const url=(en?'/en/':'/')+route(id)+'/'
     const html=read('dist'+url+'index.html')

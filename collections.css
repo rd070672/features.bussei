@@ -262,3 +262,50 @@
 @media(max-width:600px){.prize-intro{column-gap:9px}.prize-intro strong{font-size:15px}}
 
 .future .prize-intro small{color:var(--future)}
+
+/* The three previews share the same reading order as the published series. */
+.features .products,.features.products{--ink:#073342;--tint:#83f2dd;--spot:#117568}
+.features .ai-discovery,.features.ai-discovery{--ink:#1e1a48;--tint:#d4bcff;--spot:#6647b1}
+.features .industry,.features.industry{--ink:#321d28;--tint:#ffbb84;--spot:#a44422}
+.dark :is(.features,.shortcuts):is(.products,.ai-discovery,.industry){--spot:var(--tint)}
+.features .upcoming{background:var(--ink)}
+.features .upcoming img{right:0;width:41%;height:100%;object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent,#000 18%)}
+.features .upcoming .series-title :is(h1,h2,p):lang(ja){word-break:normal}
+.features .upcoming .series-title :is(h1,h2):lang(ja){word-break:keep-all}
+.features .upcoming .series-title p{text-wrap:pretty}
+.features .upcoming .series-mark strong{white-space:normal;word-break:normal;line-height:1.5}
+.features .upcoming .open-series{margin-top:16px}
+.planned {margin-top:24px}
+.planned .chapter{scroll-margin-top:16px}
+.planned .chapter h2{align-items:center;gap:10px}
+.planned .chapter p{color:var(--muted);font-size:15px;margin:4px 0 10px}
+.planned ol{list-style:none;padding:0;margin:0}
+.planned li{align-items:baseline;justify-content:start}
+.planned small,.planned h2 span,
+.shortcuts:is(.products,.ai-discovery,.industry) :is(.chapter-label,h2 span){color:var(--spot)}
+.planned small{font-size:14px;font-variant-numeric:tabular-nums}
+.planned h3{font-size:clamp(16px,1.4vw,18px);text-wrap:balance}
+.products .planned .chapter{border-top:2px solid var(--spot);padding-top:15px}
+.ai-discovery .planned{grid-template-columns:1fr;gap:24px}
+.ai-discovery .planned .chapter{border-inline-start:3px solid var(--spot);padding-inline-start:20px}
+.industry .planned .chapter{background:var(--vp-c-bg-soft);padding:22px}
+@media(min-width:901px){
+ .announcements{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.5vw,24px)}
+ .hub .announcements .series-cover{padding:22px}
+ .announcements .upcoming .series-title{width:100%}
+ .announcements .upcoming img{top:0;transform:none;height:115px;width:55%}
+ .announcements .series-title h2{font-size:clamp(19px,1.65vw,24px)}
+ .announcements .series-mark{width:52%;min-height:88px;align-items:start}
+ .announcements .series-mark strong{font-size:14px}
+ .ai-discovery .planned .chapter{display:grid;grid-template-columns:33% 1fr;gap:4px 26px;align-content:start}
+ .ai-discovery .planned ol{grid-area:1/2/3}
+ .ai-discovery .planned .chapter h2{align-self:end}
+ .ai-discovery .planned .chapter li:first-child{padding-top:0}
+}
+@media(max-width:620px){
+ .features .upcoming .series-title :is(h1,h2){width:100%}
+ .features .upcoming img{width:39%;top:65%;height:56%}
+ .features .upcoming .series-title p{width:63%}
+ .planned .chapter p{font-size:14px}
+ .industry .planned .chapter{padding:16px}
+}

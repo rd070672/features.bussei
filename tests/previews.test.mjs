@@ -1,0 +1,30 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import previews from '../preview-plan.json' with {type:'json'}
+
+const read=file=>readFileSync('dist/'+file,'utf8')
+for(const prefix of ['','en/'])test('第4〜6回は目次と章へのリンクのみを公開 /'+prefix,()=>{
+  const hub=read(prefix+'index.html')
+  const paths=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
+  assert.deepEqual(previews.map(p=>p.id),['products','ai-discovery','industry'])
+  for(const [i,{id,art,chapters}] of previews.entries()){
+    const url='/'+prefix+id+'/'
+    assert.deepEqual(paths.filter(p=>p.startsWith(url)),[url])
+    const main=read(prefix+id+'/index.html').split('<main ')[1].split('</main>')[0]
+    const label=prefix?'Preview · Feature '+(4+i):'予告 · 特集 第'+(4+i)+'回'
+    for(const html of [hub,main]){
+      assert.ok(html.includes(label)&&html.includes('src="/'+art+'"'))
+    }
+    assert.ok(hub.includes('href="'+url+'"'))
+    assert.ok(main.includes(prefix?'in preparation':'準備中'))
+    assert.doesNotMatch(main,/undefined|NaN|<article|<time|<h3><a/)
+    if(prefix)assert.doesNotMatch(main,/[ぁ-んァ-ヶ一-龥]/)
+    assert.deepEqual(chapters.map(c=>c.topics.length),[3,3,3,3])
+    assert.equal(main.match(/<h3>/g).length,12)
+    for(const c of chapters){
+      assert.ok(hub.includes('href="'+url+'#'+c.id+'"'))
+      assert.ok(main.includes('id="'+c.id+'"'))
+    }
+  }
+})

@@ -37,6 +37,7 @@ const published=[...live,[introTitle,'',introId],...copperRows,...features.map(r
 if(new Set(published.map(row=>row[2])).size!==published.length || new Set(minerals.map(r=>r.id)).size!==minerals.length)throw Error('Duplicate article path')
 mkdirSync(new URL('en/',dist),{recursive:true})
 mkdirSync(new URL('cards/',dist),{recursive:true})
+for(const {art} of collections)if(art.endsWith('.svg'))copyFileSync(new URL(art,import.meta.url),new URL(art,dist))
 for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','chuquicamata.webp','atlas.css','nobel-intro.css','nobel-cover.webp','west-cover.jpg','future-ui.mjs','future-energy.css','future-energy-ui.mjs','future-intro.css','future-calc.mjs','style.css','collections.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css','archive-views.mjs','archive-data.mjs','archive.css']) {
   copyFileSync(new URL(file,import.meta.url),new URL(file.split('/').at(-1),dist))
 }
