@@ -15,9 +15,10 @@ const read=f=>fs.readFileSync(f,'utf8')
       const en=url.pathname.startsWith('/en/')
       const slug=url.pathname.replace(/^\/(en\/)?/,'').replace(/\/$/,'')
       const html=read('dist'+url.pathname+'index.html')
-      const n=html.match(/Features　(\d+)<\/span>/)?.[1]
-      const title=slug?html.match(/<h1>(.*?)<\/h1>/)[1]:(en?'Materials and society in data and graphics':'データと図解で読む<wbr>物質と社会')
-      const graphic=(!slug||slug==='atlas')?read('cover.svg'):illustration(slug)
+      const n=html.match(/data-number="(\d+)"/)?.[1]||html.match(/class="series-mark"><strong>([^<]+)/)?.[1]
+      const title=slug?html.match(/<h1>(.*?)<\/h1>/)[1]:(en?'Materials science in data and Nobel discoveries':'材料科学のデータと<wbr>ノーベル賞の発見')
+      const graphic=(!slug||slug==='atlas'||slug==='materials')?read('cover.svg'):
+        slug==='nobel-materials'?read('discoveries.svg'):illustration(slug)
       const locale=en?'en':'ja'
       const filename='cards/'+(slug||'index')+'-'+locale+'.png'
       await p.setContent(`<!doctype html><html lang="${locale}"><meta charset=utf-8><style>

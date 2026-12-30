@@ -1,3 +1,16 @@
+// Old links to /#resources etc. now point to the same subjects in Series 1.
+function followSubject(){
+  const link=document.getElementById(location.hash.slice(1))
+  if(!link?.matches('a[data-subject]'))return
+  const target=new URL(link.href)
+  target.search=location.search
+  location.replace(target)
+}
+if(document.querySelector('.hub')){
+  followSubject()
+  window.addEventListener('hashchange',followSubject)
+}
+
 const theme = document.getElementById('theme')
 function setDark(active) {
   document.documentElement.classList.toggle('dark',active)

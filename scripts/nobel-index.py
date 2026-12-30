@@ -5,13 +5,16 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 items = json.loads((root / '.cache/nobel38.json').read_text(encoding='utf-8'))['nobelPrizes']
-# Provisional reading routes in NOBEL_PLAN.md. A route can refer to part of a prize.
-routes = {
-    'P2014': 'N01', 'C2019': 'N02', 'P2007': 'N03',
-    'P1956': 'N04', 'P2000': 'N04', 'P1973': 'N05', 'P2025': 'N05', 'P1987': 'N06',
-    'C1996': 'N07', 'P2010': 'N07', 'C1963': 'N08', 'C2000': 'N08', 'C2025': 'N09',
-    'P1914': 'N10', 'P1915': 'N10', 'C2011': 'N10', 'C1982': 'N11', 'P1986': 'N11', 'C2023': 'N12'
-}
+chapters = json.loads((root / 'nobel-plan.json').read_text(encoding='utf-8'))
+routes = {}
+existing = set()
+for chapter in chapters:
+    for topic in chapter['topics']:
+        for prize in topic['prizes']:
+            assert prize not in routes
+            routes[prize] = topic['id']
+        if topic.get('article'):
+            existing.add(topic['id'])
 rows = []
 for category, awarded, slots in [('Physics', 120, 231), ('Chemistry', 118, 202)]:
     selected = [p for p in items if p['category']['en'] == category and 1901 <= int(p['awardYear']) <= 2026]
@@ -24,7 +27,7 @@ for category, awarded, slots in [('Physics', 120, 231), ('Chemistry', 118, 202)]
         people = prize.get('laureates', [])
         if not people:
             assert not route and 'No Nobel Prize' in prize['topMotivation']['en']
-        status = '授賞なし' if not people else '既刊参照' if route == 'N05' else '候補' if route else '未判定'
+        status = '授賞なし' if not people else '既刊参照' if route in existing else '候補' if route else '未判定'
         url = f'https://www.nobelprize.org/prizes/{category.lower()}/{y}/summary/' if people else ''
         rows.append([y, category, len(people), status, route, url])
 assert sum(bool(row[4]) for row in rows) == len(routes)

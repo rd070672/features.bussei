@@ -36,9 +36,11 @@ test('表示の言語、公開番号、記事内リンクと新図表',()=>{
     const base=en?'/en/':'/'
     for(const [i,id] of ids.entries()){
       const text=readFileSync('dist'+base+id+'/index.html','utf8').split('<article>')[1].split('</article>')[0]
-      assert.ok(text.includes('Features　'+String(i+1).padStart(2,'0')))
+      assert.ok(text.includes('data-number="'+String(i+1).padStart(2,'0')+'"'))
+      assert.ok(text.includes('href="'+base+'materials/#article-'+id+'"'))
       assert.ok(text.includes('href="'+base+ids[(i+1)%ids.length]+'/"'))
-      for(const link of text.matchAll(/href="(\/[^"]*)"/g))assert.ok(link[1]===base||ids.some(k=>link[1]===base+k+'/'))
+      for(const link of text.matchAll(/href="(\/[^"]*)"/g))assert.ok(link[1]===base||ids.some(k=>link[1]===base+k+'/')||link[1]===base+'materials/#article-'+id||
+        (id==='nobel'&&link[1]===base+'nobel-materials/#N05'),link[1])
       if(id in extraDefaults){
         const body=panel(id,extraDefaults[id],en,(ja,eng)=>en?eng:ja)
         assert.ok(text.includes(body))

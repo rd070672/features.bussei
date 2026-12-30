@@ -13,14 +13,58 @@ test('企画原簿の分野・題名・図表案',()=>{
   assert.ok(!existsSync('dist/AGENTS.md'))
   assert.equal(readFileSync('dist/CNAME','utf8').trim(),'features.bussei.jp')
 })
-for(const prefix of ['','en/'])test('特集の予告、分野リンク、共通ナビ /'+prefix,()=>{
-  const html=readFileSync('dist/'+prefix+'index.html','utf8')
-  assert.equal(html.match(/<small>(?:準備中|In preparation)<\/small>/g)?.length??0,plan.flatMap(g=>g.topics).filter(row=>!row[2]).length)
-  for (const row of html.match(/<li>.*?<\/li>/g)) assert.equal(row.includes("<a "),!row.includes("<small>"))
-  for(const g of plan){
-    assert.match(g.id,/^[a-z-]+$/)
-    assert.ok(html.includes('href="#'+g.id+'"') && html.includes('id="'+g.id+'"'))
+const prizes=JSON.parse(readFileSync('nobel-plan.json','utf8'))
+const inventory=readFileSync('editorial/nobel-1901-2026.csv','utf8').trim().split(/\r?\n/).slice(1).map(line=>line.split(','))
+const slugs=plan.flatMap(g=>g.topics.map(r=>r[2]))
+const main=html=>html.split('<main ')[1].split('</main>')[0]
+const read=path=>readFileSync('dist/'+path+'index.html','utf8')
+test('特集2の章と受賞年は公式記録の調査台帳と一致',()=>{
+  assert.equal(prizes.length,4)
+  const topics=prizes.flatMap(c=>c.topics)
+  assert.equal(topics.length,12)
+  assert.equal(new Set(topics.map(t=>t.id)).size,topics.length)
+  assert.deepEqual(topics.filter(t=>t.article).map(t=>t.article),['nobel'])
+  for(const topic of topics){
+    const keys=inventory.filter(row=>row[4]===topic.id).map(([year,subject])=>subject[0]+year)
+    assert.deepEqual(keys.toSorted(),topic.prizes.toSorted())
+    assert.ok(keys.length>0)
   }
+})
+for(const prefix of ['','en/'])test('特集一覧と二つの目次、既刊・準備中・公式記録 /'+prefix,()=>{
+  const html=read(prefix)
+  const base='/'+prefix
+  const first=main(read(prefix+'materials/')), second=main(read(prefix+'nobel-materials/'))
+  for(const section of ['materials','nobel-materials']){
+    assert.ok(main(html).includes('href="'+base+section+'/"'))
+    const directory=read(prefix+section+'/')
+    assert.ok(directory.includes('id="locale" href="'+(prefix?'/':'/en/')+section+'/"'))
+    assert.doesNotMatch(directory,/interactive\.mjs|undefined|NaN/)
+    assert.ok(directory.includes('href="'+base+'"'))
+  }
+  const links=[...first.matchAll(/class="story-link" href="([^"]+)"/g)].map(m=>m[1])
+  assert.deepEqual(links.toSorted(),slugs.map(k=>base+k+'/').toSorted())
+  for(const g of plan){
+    assert.ok(main(html).includes('id="'+g.id+'" data-subject href="'+base+'materials/#'+g.id+'"'))
+    assert.ok(first.includes('href="#'+g.id+'"')&&first.includes('id="'+g.id+'"'))
+    for(const [,,id] of g.topics)assert.ok(main(read(prefix+id+'/')).includes('href="'+base+'materials/#'+g.id+'"'))
+  }
+  assert.equal((second.match(/<small>(準備中|In preparation)<\/small>/g)||[]).length,11)
+  for(const chapter of prizes){
+    assert.ok(main(html).includes('href="'+base+'nobel-materials/#'+chapter.id+'"'))
+    for(const item of chapter.topics){
+      const block=second.split('<li id="'+item.id+'"')[1].split('</li>')[0]
+      if(item.article){
+        assert.ok(block.includes('href="'+base+item.article+'/"'))
+        assert.ok(main(read(prefix+item.article+'/')).includes('href="'+base+'nobel-materials/#'+item.id+'"'))
+      }else{
+        assert.doesNotMatch(block,/href="\/|<h3><a|<time|<img/)
+        assert.match(block,/<small>(準備中|In preparation)<\/small>/)
+      }
+      for(const r of inventory.filter(r=>r[4]===item.id))assert.ok(block.includes('href="'+r[5]+'"'))
+    }
+  }
+  assert.equal(second.match(/class="prize"/g).length,19)
+  if(prefix)assert.doesNotMatch(first+second,/[ぁ-んァ-ヶ一-龥]/)
   for(const site of ['features','jobs','statics','llm','ai','review','notes','tools']){
     const body=html.slice(html.indexOf('<body>'))
     assert.equal(body.split('href="https://'+site+'.bussei.jp/'+prefix+'"').length-1,2,site)
