@@ -26,9 +26,9 @@
   {
     "id": "structure", "name": "構造をどう証明するか",
     "topics": [
-      {"id": "N10", "title": "結晶には必ず繰り返しがあるのか？", "prizes": ["P1914", "P1915", "C2011"]},
-      {"id": "N11", "title": "顕微鏡の明るい点は原子なのか？", "prizes": ["C1982", "P1986"]},
-      {"id": "N12", "title": "量子ドットはなぜ粒径によって色が変わるのか？", "prizes": ["C2023"]}
+      {"id": "N10", "title": "結晶には必ず繰り返しがあるのか？", "prizes": ["P1914", "P1915", "C2011"], "article": "crystals-and-quasicrystals"},
+      {"id": "N11", "title": "顕微鏡の明るい点は原子なのか？", "prizes": ["C1982", "P1986"], "article": "imaging-atoms"},
+      {"id": "N12", "title": "量子ドットはなぜ粒径によって色が変わるのか？", "prizes": ["C2023"], "article": "quantum-dot-colour"}
     ]
   }
 ]

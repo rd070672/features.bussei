@@ -6,6 +6,9 @@ import {cuprates} from './cuprate-superconductivity.mjs'
 import {carbonForms} from './carbon-cages-and-sheets.mjs'
 import {polymers} from './conducting-polymers.mjs'
 import {adsorption} from './mof-adsorption.mjs'
+import {diffraction} from './crystals-and-quasicrystals.mjs'
+import {microscopy} from './imaging-atoms.mjs'
+import {quantumDots} from './quantum-dot-colour.mjs'
 import {story44} from './data-centre-copper.mjs'
 import {story43} from './battery-mineral-demand.mjs'
 import {story42} from './aluminium-electricity.mjs'
@@ -69,6 +72,9 @@ export function articles(en,data){
     'carbon-cages-and-sheets':carbonForms({t,en,link}),
     'conducting-polymers':polymers({t,en,link}),
     'mof-adsorption':adsorption({t,en,link}),
+    'crystals-and-quasicrystals':diffraction({t,en,link}),
+    'imaging-atoms':microscopy({t,en,link}),
+    'quantum-dot-colour':quantumDots({t,en,link}),
     [introId]:introduction({t,en,link}),
     ...more(en,t,link,notes,app),
     ...studies(en,t,link,notes,app),

@@ -839,3 +839,34 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - 図1・7は[Kongら（2026）図2・4・5と本文](https://doi.org/10.1038/s41563-026-02621-7)。図1は298 K、5〜65 bar、標準状態273.15 K、101.325 kPa、結晶体積当たり。図7は250 mLタンク、5サイクルの比較に記載された値を結晶・充填体積の別に表示。HKUST-1の文献値190とタンク試験の139を混同しない。図2は[1989年](https://doi.org/10.1021/ja00197a079)、[1997年](https://doi.org/10.1002/anie.199717251)、[1999年](https://doi.org/10.1038/46248)の原著と[2025年選考資料](https://www.nobelprize.org/uploads/2025/10/advanced-chemistryprize2025.pdf)。
 - 図3は[IUPAC（2015）](https://doi.org/10.1515/pac-2014-1117)のBET式からC＝40、単分子層容量1で計算した模擬例。[61研究室の比較](https://doi.org/10.1002/adma.202201502)と区別。図4は[測定ガイド](https://pmc.ncbi.nlm.nih.gov/articles/PMC13352271/)と[高圧の注意点](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=960338)に基づき、モル密度（mmol/cm³）と細孔容積（cm³/g）の積を求めた。
 - 図5・6は[Vashishthaらの式1〜3](https://doi.org/10.1021/cbe.4c00127)の独立サイト模型。下限圧5 bar、上限圧35、65、100 bar。親和性は圧力積の平方根の逆数で最適化。図8は[等量吸着熱の式2](https://pmc.ncbi.nlm.nih.gov/articles/PMC8433756/)を一定熱で積分し、303 Kに対する圧力比を計算。図9は[Hanikelら（2019）図1b](https://doi.org/10.1021/acscentsci.9b00745)の30 ℃の薄層試験。吸着、85 ℃での再生、室内とモハーベ砂漠の集水量を区別した。
+
+## 物質の常識を変えた発見　第4章　構造をどう証明するか
+
+2026年12月31日確認。日英で同じ数値と関数を使う。[第4章のテスト](tests/chapter-four.test.mjs)で再計算と出典表示を検査する。出版社やノーベル財団の図版、顕微鏡写真、プレスリリースの文章は転載していない。測定条件と比較に必要な数値を出典付きで示し、説明、模式図、計算曲線と共有画像は独自に作成した。リンク先の図版の再利用には各権利者の条件を確認すること。誤差が記載されていない代表値には誤差棒を補っていない。
+
+<a name="source-crystals-and-quasicrystals"></a>
+### 4-1　[結晶には必ず繰り返しがあるのか？](https://features.bussei.jp/nobel/crystals-and-quasicrystals/)
+
+2026年12月31日確認。[計算と文献](crystals-and-quasicrystals.mjs)。
+
+- 図1・4は[Shechtmanらの図1・2と双晶の検討](https://doi.org/10.1103/PhysRevLett.53.1951)をもとにした幾何学。五方向の反対側に点を加えた模式図で、電子回折強度の再現ではない。図2は[ブラッグの条件](https://dictionary.iucr.org/Bragg%27s_law)に波長0.150 nm、一次を代入した散乱角。図3は三次元回転行列のトレース。
+- 図5・6は[Wolnyらのフィボナッチ列](https://doi.org/10.1107/S160057671601637X)と[構造因子](https://dictionary.iucr.org/Structure_factor)の計算例。L→LS、S→Lで伸ばした列の先頭N−1区間を使用。短い間隔を1、長い間隔を黄金比とした。点数Nは34と89で、それぞれ両端を合わせた等間隔列を対照とした。qS/(2π)は0〜2を1600等分し、複素振幅の絶対値の二乗をN²で割った。六指数の実例は[Takakuraらの2025年の解析](https://doi.org/10.1107/S2052252525004130)。[菊池図形についての議論](https://doi.org/10.1038/s43247-024-01941-3)は近似結晶の類似例として扱った。
+- 図7は[田村らのAu–In–Euの中性子回折と磁化率](https://doi.org/10.1038/s41567-025-02858-0)による転移温度。図8は[同グループの五元合金の図4と本文](https://doi.org/10.1021/jacs.6c03748)から、磁化率で見た転移と50〜300 Kのフィット結果を別系列にした。図4の組成順はGd、Tb、Dy。ワイス温度は図では中心値のみ。原論文は26.67(5)、13.18(4)、7.84(4) Kと報告。
+
+<a name="source-imaging-atoms"></a>
+### 4-2　[顕微鏡の明るい点は原子なのか？](https://features.bussei.jp/nobel/imaging-atoms/)
+
+2026年12月31日確認。[計算と文献](imaging-atoms.mjs)。
+
+- 図1は[Raghavanらの図2a〜e](https://doi.org/10.1038/s41467-026-68323-5)。Defect 1の二枚でバイアスも電流も異なる。図2・3は[電子波長](https://www.jeol.com/words/emterms/20121023.071258.php)と[位相コントラスト伝達関数](https://www.jeol.com/words/emterms/20121023.002700.php)を使用。200 kVで2.507934 pm。弱位相物体、球面収差ゼロ、正弦の引数を正の焦点ずれで正とした。空間周波数5 nm⁻¹で最初の正の零点は約15.95 nm。
+- 図4は[投影の関係](https://www.int.kit.edu/1731.php)からの作図。図5は[Kimらの拡張データ図9](https://doi.org/10.1038/s41565-026-02316-9)の非晶質炭素のシミュレーション。三方向の二乗平均平方根偏差4、5、9 pmの二乗和の平方根は約11 pm。二層グラフェンの実験の位置決定精度12 pmと区別した。[測定条件](https://shanghaitech.edu.cn/2026/1113/c1006a1129833/page.htm)は70 keV、13方位。
+- 図6・7は[STMの近似](https://doi.org/10.1103/PhysRevB.31.805)と[CODATA 2022推奨値](https://doi.org/10.1103/RevModPhys.97.025002)による計算。障壁を3、4、5 eVと仮定した電流比と4 eVでの探針変位。図8は測定条件を変えて構造を検証するための実験案。
+
+<a name="source-quantum-dot-colour"></a>
+### 4-3　[量子ドットはなぜ粒径によって色が変わるのか？](https://features.bussei.jp/nobel/quantum-dot-colour/)
+
+2026年12月31日確認。[計算と文献](quantum-dot-colour.mjs)。
+
+- 図1・5・6は[Tiwariらの表1](https://doi.org/10.3390/nano16140895)のウルツ鉱型CdSe四試料。閃亜鉛鉱型の表2は混ぜていない。TEMと質量分析・NMR由来の直径は表の±も保持し、同種の誤差とはみなしていない。2.04 eVの行にあるピーク位置268,528 Daと本文中の平均質量248 kDaは別に記載し、粒径は原表から採った。エネルギーと波長の換算にhc＝1,239.841984 eV nmを用いた。図2は[受賞の科学的背景](https://www.nobelprize.org/uploads/2023/10/advanced-chemistryprize2023-2.pdf)と原著に基づく。
+- 図3〜5は[Brusの理論](https://doi.org/10.1063/1.447218)と[球形の近似式](https://doi.org/10.1002/advs.201901345)に[有効質量とギャップ](https://doi.org/10.1021/acs.jpcc.8b12228)、[比誘電率](https://doi.org/10.1039/D4NA00795F)を代入した。直径の半分を半径に使う。図6・7の経験式は[Yuらの図2に対応する多項式](https://doi.org/10.1021/cm034081k)。表1の吸収エネルギーを波長に換算し、丸める前に代入した。発光波長や異なる材料には適用しない。
+- 図8は[発光寿命と量子収率](https://doi.org/10.1038/s41467-025-60848-5)の関係を使った二経路の仮想例。図9は[Baiらの2026年の報告](https://doi.org/10.1038/s41566-026-02041-8)の基板側発光素子。高輝度での効率維持率と時間経過による劣化を区別した。

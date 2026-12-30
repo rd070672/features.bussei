@@ -4,7 +4,7 @@
 
 「青色LEDで、なぜ青だけが難しかったのか」。身近な製品から一つの問いを選び、原著のグラフを読み、物質を変えると測定値がどう動くかを試す。最後に、受賞理由が実験のどの部分に対応するかを公式記録で確かめる。
 
-[序章「ノーベル賞を12の実験で読む」](https://features.bussei.jp/nobel/introduction/)と全4章・12の問いで構成する。序章には1テーマ1報の年表、実験と授賞理由の対応表、計算例を置く。全体の案内は12本の各論から独立させる。[第1章の3本](https://features.bussei.jp/nobel/#light-power)、[第2章の3本](https://features.bussei.jp/nobel/#electrons)、[第3章の3本](https://features.bussei.jp/nobel/#bonding)を日英で公開し、第4章の3本は準備中。企画IDと掲載番号を区別する。
+[序章「ノーベル賞を12の実験で読む」](https://features.bussei.jp/nobel/introduction/)と全4章・12の問いで構成する。序章には1テーマ1報の年表、実験と授賞理由の対応表、計算例を置く。全体の案内は12本の各論から独立させる。[第1章の3本](https://features.bussei.jp/nobel/#light-power)、[第2章の3本](https://features.bussei.jp/nobel/#electrons)、[第3章の3本](https://features.bussei.jp/nobel/#bonding)、[第4章の3本](https://features.bussei.jp/nobel/#structure)を日英で公開した。企画IDと掲載番号を区別する。
 
 ## 入口は一つ、探し方は三つ
 
@@ -35,13 +35,13 @@
 | N08 | [高分子に電流を流すには何を変えるか？](https://features.bussei.jp/nobel/conducting-polymers/) | [化学1963](https://www.nobelprize.org/prizes/chemistry/1963/summary/)・[化学2000](https://www.nobelprize.org/prizes/chemistry/2000/summary/) | 重合・立体規則性と導電性高分子の二つの功績を分ける。処理液の濃度ごとにP3HTの伝導率を比較し、熱電出力因子を検算する。 |
 | N09 | [金属有機構造体の吸着性能をどう測るか？](https://features.bussei.jp/nobel/mof-adsorption/) | [化学2025](https://www.nobelprize.org/prizes/chemistry/2025/summary/) | 孔の大きさと吸着等温線。分子種・温度・圧力をそろえ、最大吸着量と圧力範囲内で取り出せる量を区別する。 |
 | **第4章** | **構造をどう証明するか** | | |
-| N10 | 結晶には必ず繰り返しがあるのか | [物理1914](https://www.nobelprize.org/prizes/physics/1914/summary/)・[物理1915](https://www.nobelprize.org/prizes/physics/1915/summary/)・[化学2011](https://www.nobelprize.org/prizes/chemistry/2011/summary/) | 回折を発見すること、構造を解くこと、準結晶を同定することを分ける。規則性と並進周期が回折点にどう現れるかを比べる。 |
-| N11 | 顕微鏡の明るい点は原子なのか | [化学1982](https://www.nobelprize.org/prizes/chemistry/1982/summary/)・[物理1986](https://www.nobelprize.org/prizes/physics/1986/summary/) | 結晶学的電子顕微鏡法、電子光学、走査トンネル顕微鏡の信号形成を対照。一定電流像でバイアスを変えると何が変わるか。 |
-| N12 | 同じ半導体でなぜ粒径によって色が変わるか | [化学2023](https://www.nobelprize.org/prizes/chemistry/2023/summary/) | 量子ドットの粒径と吸収端・発光ピーク。粒径分布を含む実測と閉じ込めモデルを比較し、N01の組成制御と対照する。 |
+| N10 | [結晶には必ず繰り返しがあるのか？](https://features.bussei.jp/nobel/crystals-and-quasicrystals/) | [物理1914](https://www.nobelprize.org/prizes/physics/1914/summary/)・[物理1915](https://www.nobelprize.org/prizes/physics/1915/summary/)・[化学2011](https://www.nobelprize.org/prizes/chemistry/2011/summary/) | 回折を発見すること、構造を解くこと、準結晶を同定することを分ける。規則性と並進周期が回折点にどう現れるかを比べる。 |
+| N11 | [顕微鏡の明るい点は原子なのか？](https://features.bussei.jp/nobel/imaging-atoms/) | [化学1982](https://www.nobelprize.org/prizes/chemistry/1982/summary/)・[物理1986](https://www.nobelprize.org/prizes/physics/1986/summary/) | 結晶学的電子顕微鏡法、電子光学、走査トンネル顕微鏡の信号形成を対照。定電流像でバイアスと設定電流を変えたときの比較。 |
+| N12 | [量子ドットはなぜ粒径によって色が変わるのか？](https://features.bussei.jp/nobel/quantum-dot-colour/) | [化学2023](https://www.nobelprize.org/prizes/chemistry/2023/summary/) | 量子ドットの粒径と吸収端・発光ピーク。測定した粒径から閉じ込めのエネルギーを計算し、発光素子はN01と対照する。 |
 
 ## 公開記事の検証記録
 
-2026年12月31日に第1〜3章の9本を日英で検証。本文はリードと各節の2段落から、空白、数式、HTMLを除いて集計。図表や参考文献は含めない。
+2026年12月31日に第1〜4章の12本を日英で検証。本文はリードと各節の2段落から、空白、数式、HTMLを除いて集計。図表や参考文献は含めない。
 
 | 記事と再計算 | 日本語 | 英語（文字） | 図表 | 数式 | 資料 |
 |---|---:|---:|---:|---:|---:|
@@ -54,6 +54,9 @@
 | [3-1 フラーレンとグラフェン](SOURCES.md#source-carbon-cages-and-sheets) | 5,301 | 8,889 | 8 | 7 | 20 |
 | [3-2 導電性高分子](SOURCES.md#source-conducting-polymers) | 5,181 | 9,170 | 9 | 8 | 15 |
 | [3-3 金属有機構造体](SOURCES.md#source-mof-adsorption) | 5,213 | 8,729 | 9 | 7 | 17 |
+| [4-1 結晶と準結晶](SOURCES.md#source-crystals-and-quasicrystals) | 5,270 | 9,800 | 8 | 8 | 21 |
+| [4-2 電子顕微鏡と走査トンネル顕微鏡](SOURCES.md#source-imaging-atoms) | 5,145 | 9,478 | 8 | 7 | 18 |
+| [4-3 量子ドット](SOURCES.md#source-quantum-dot-colour) | 5,163 | 9,261 | 9 | 7 | 20 |
 
 第3章は炭素のかごとシート、高分子の鎖、気体が出入りする細孔の順で構成。[第3章の検算](tests/chapter-three.test.mjs)では炭素の結合数、グラフェンの準位、薄膜の抵抗と出力因子、メタンの取り出し量を検証する。
 
@@ -82,7 +85,7 @@
 | 物理学賞 | 126 | 120 | 6 | 231 |
 | 化学賞 | 126 | 118 | 8 | 202 |
 
-上表は両部門の全記録。材料関連の件数は未確定。台帳の内訳は新規記事の主な候補6枠、既刊の主題13枠、未判定219枠、授賞なし14枠である。既刊に背景として出る賞は別途判定する。賞の年枠は共同受賞でも1、受賞者延べ数は受賞ごとに集計した。API応答を `.cache/nobel38.json` に保存し、`python scripts/nobel-index.py` で再作成できる。編集ID、テーマ、受賞年の対応は [nobel-plan.json](nobel-plan.json) を正本とする。
+上表は両部門の全記録。材料関連の件数は未確定。台帳の内訳は既刊の主題19枠、未判定219枠、授賞なし14枠である。既刊に背景として出る賞は別途判定する。賞の年枠は共同受賞でも1、受賞者延べ数は受賞ごとに集計した。API応答を `.cache/nobel38.json` に保存し、`python scripts/nobel-index.py` で再作成できる。編集ID、テーマ、受賞年の対応は [nobel-plan.json](nobel-plan.json) を正本とする。
 
 - **中心テーマ**　授賞理由そのものが、固体・分子材料の合成、構造、物性または材料機能を使う素子に直接関係する。公式記録と原著の試料・測定量を対応付ける。
 - **測定・理論**　材料の解明に使われた具体例を原著で確認できる。中心テーマと切り替えて表示する。後世の応用だけを根拠に受賞理由を書き換えない。
@@ -93,7 +96,7 @@
 ## 公開順と品質管理
 
 1. 第1章はN01、N02、N03の順に公開。図表の計算と日英の読み順は[第1章のテスト](tests/chapter-one.test.mjs)で確認する。未確認の企画を公開カードに入れない。
-2. 第4章では、構造をどう証明するかを扱う。各回に「問い、測定値、再計算、解釈の限界、次に行う実験」を置く。図の標準状態がJavaScriptなしでも伝わり、日英・狭幅・明暗・共有URLで条件と出典を保持できるかを検証する。
+2. [第4章の検算](tests/chapter-four.test.mjs)では、回折の幾何と強度、電子顕微鏡の伝達関数、トンネル電流と探針の変位、量子ドットの吸収と粒径を扱う。各回に「問い、測定値、再計算、解釈の限界、次に行う実験」を置く。図の標準状態がJavaScriptなしでも伝わり、日英・狭幅・明暗・共有URLで条件と出典を保持できるかを検証する。
 3. Notesには理論の演習、Toolsには再計算、Data & AIには横断的な物性比較、Reviewには近年の追試や発展をつなぐ。各記事の公開時に実在する関連ページを確認する。
 4. 新たな受賞発表ごとに台帳を更新する。受賞年と原著年を別に保存する。受賞発表直後は公式資料で確認できる範囲を明記し、原著を精査した後に解説を増補する。
 5. 目標の1万PVは、連載全体・公開後90日・日英合計という評価案にする。集計が可能なら個別記事の閲覧数、検索からの流入、図の操作、次の記事への遷移を分けて確認する。予測値や達成実績は現段階で置かない。

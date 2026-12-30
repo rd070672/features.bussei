@@ -28,8 +28,10 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
   })
   const chapter=i=>choose(`第${i+1}章`,`Chapter ${i+1}`)
   const archiveTitle=choose('材料データ記事一覧','Materials archive')
-  const status=choose(`序章を含めて${available.length+1}本公開中・${topics.length-available.length}本準備中`,
-    `${available.length+1} articles including the introduction · ${topics.length-available.length} in preparation`)
+  const pending=topics.length-available.length
+  const status=pending
+    ?choose(`序章を含めて${available.length+1}本公開中・${pending}本準備中`,`${available.length+1} articles including the introduction · ${pending} in preparation`)
+    :choose(`序章を含む全${available.length+1}本を公開中`,`All ${available.length+1} articles available, including the introduction`)
   const wrap=s=>choose(s.replace(/(鉱山から|先端材料、|そして|資源循環へ。|金属の供給を|左右する|技術と経済を、|実験と統計から|ノーベル物理学賞・|化学賞に|輝いた研究は、|物質の見方を|どう変えたのか。|原著論文の|図と実験から|つながりを、|元素の産地や|材料の性能、|研究の動向を|物理学賞と|化学賞の|受賞研究を、|原著論文から)/g,'$1<wbr>'),s)
   function banner(section,i,index){
     const h=index?'h2':'h1', tag=index?'a':'div'
