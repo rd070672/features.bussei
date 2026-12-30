@@ -1,4 +1,5 @@
 import {energyArticle} from './future-energy.mjs'
+import {formatReferences} from './references.mjs'
 import {futureArticle} from './future-intro.mjs'
 import {analyticsScript} from './analytics.mjs'
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
@@ -98,7 +99,7 @@ for (const lang of ['ja','en']) {
     }).join('')
     const tocTitle=choose('目次','On this page')
     const relatedHeading=choose('関連ページ','Related reading')
-    const sourceHeading=choose('出典と再計算','Sources and calculations')
+    const sourceHeading=choose('出典','Sources')
     const entries=[['figure',a.figure],...a.sections.map(([heading],j)=>['section-'+(j+1),heading]),['related',relatedHeading],['sources',sourceHeading]]
 
     const rails=reader?`<div class="reader-tools">
@@ -174,20 +175,21 @@ for (const lang of ['ja','en']) {
          ${a.sections.map(([title,p,c,q,d],j)=>`<section id="section-${j+1}"><h2>${title}</h2><p>${p}</p>${c?'<div class="refs">'+c+'</div>':''}<p>${q}</p>${d?'<div class="refs">'+d+'</div>':''}${a.panels?.[j]||''}</section>`).join('')}
          <aside><h2 id="related">${relatedHeading}</h2><div class="related-links">${a.see.join('')}</div>
          <h2 id="sources">${sourceHeading}</h2>
-         <div class="refs">${a.sources}<br>${choose('資料確認日','Accessed')} ${reviewed} · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${id}">${choose('取得手順・利用条件・計算式','Methods and calculations (in Japanese)')} ↗</a></div></aside>
+         <!--bibliography-->
+         <div class="refs">${choose('資料確認日','Accessed')} ${reviewed} · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${id}">${choose('取得手順・利用条件・計算式','Methods and calculations (in Japanese)')} ↗</a></div></aside>
          ${cross}
          <nav class="trail" aria-label="${seriesTitle}${choose('の記事を移動',' navigation')}">
           ${neighbor(-1)}<a class="back-index" href="${shared?contents:href(first.id)}#${shared?shared.item.id:prologue?'prologue':feature?feature.chapter.id:copper?group.id:'article-'+id}">${seriesTitle}${choose('の目次',' contents')}</a>${neighbor(1)}
          </nav>
         </div>
       </article></div></main>`
-    page(id,t(topic)+' | Bussei Features',escape(a.description||a.question),story)
+    page(id,t(topic)+' | Bussei Features',escape(a.description||a.question),formatReferences(story,en,a.sources))
   })
   const guide=futureArticle({t,choose,href,home,shareOnX})
-  page(futureIntro,guide.title+' | Bussei Features',escape(guide.description),guide.html)
+  page(futureIntro,guide.title+' | Bussei Features',escape(guide.description),formatReferences(guide.html,en))
   futureStories.forEach(({article},i)=>{
     const report=energyArticle({t,choose,href,home,shareOnX},i)
-    page(article,report.title+' | Bussei Features',escape(report.description),report.html)
+    page(article,report.title+' | Bussei Features',escape(report.description),formatReferences(report.html,en))
   })
   for(const id of moved){
     const dir=prefix+id+'/'

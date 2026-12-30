@@ -46,7 +46,7 @@ export function plots(id,L,ref){
   let count=0
   function figure(title,visual,note,keys){
     count++
-    return `<figure class="probe-plot energy-plot" id="${count===1?'figure':'figure-'+count}"><h3>${L('図','Fig. ')}${count}　${title}</h3>${visual}<figcaption>${note} · ${ref(keys)}</figcaption></figure>`
+    return `<figure class="probe-plot energy-plot" id="${count===1?'figure':'figure-'+count}"><h3>${L('図','Fig. ')}${count}　${title}</h3>${visual}<figcaption>${note}<span class="refs">${ref(keys)}</span></figcaption></figure>`
   }
   function bars(unit,rows,max){
     return `<div class="energy-bars"><small>${unit}</small>${rows.map(([label,value,fmt,highlight])=>`<div><span>${label}</span><i>${value==null?'':`<b class="${highlight?'hot':'cool'}" style="width:${100*value/max}%"></b>`}</i><strong>${fmt}</strong></div>`).join('')}</div>`

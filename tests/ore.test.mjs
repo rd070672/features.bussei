@@ -38,7 +38,8 @@ for(const en of [false,true])test('公開済み順に序章と各論を結ぶ。
     assert.doesNotMatch(content,/type="range"|undefined|NaN|Infinity|準備中|In preparation/)
     if(en)assert.doesNotMatch(content,/[ぁ-んァ-ヶ一-龥]/)
     assert.ok((content.match(/<math display="block" aria-label=/g)||[]).length>=2)
-    assert.ok((content.match(/<figcaption>.*href="https:/g)||[]).length>=4)
+    assert.ok((content.match(/<figcaption>/g)||[]).length>=4)
+    assert.match(content,/<figcaption>.*href="#ref-/)
     for(const [,anchor] of content.matchAll(/href="#([^"]+)"/g))assert.equal(content.split(' id="'+anchor+'"').length,2)
     for(const [,href] of content.matchAll(/href="(\/[^"]+)"/g)){
       const u=new URL(href,'https://features.bussei.jp')

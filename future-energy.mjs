@@ -99,7 +99,7 @@ export function energyArticle({t,choose:L,href,home,shareOnX},index){
    return `<p>${t(jp)}</p>${keys?`<div class="refs">${ref(keys)}</div>`:''}`
  }).join('\n')
  const sections=body[id]
- const toc=L('目次','On this page'),related=L('関連ページ','Related reading'),methods=L('出典と再計算','Sources and calculations')
+ const toc=L('目次','On this page'),related=L('関連ページ','Related reading'),methods=L('出典','Sources')
  const outline=sections.map(({heading},i)=>['section-'+(i+1),t(heading)]).concat([['related',related],['sources',methods]])
  const adjacent=(r,rel,caption)=>r?`<a rel="${rel}" href="${href(r.article)}"><small>${caption}</small>${t(r.title)}</a>`:''
  const html=`<main class="bussei-frame story prologue chapter-story reader future-reader energy-story" data-chapter="${chapter.id}">
@@ -121,7 +121,8 @@ export function energyArticle({t,choose:L,href,home,shareOnX},index){
       <aside><h2 id="related">${related}</h2>
        <div class="related-links">${reading[id].map(([route,ja,en])=>`<a href="${route.startsWith('https:')?route:href(route)}">${L(ja,en)}</a>`).join('')}</div>
        <h2 id="sources">${methods}</h2>
-       <p>${L('各段落と図のリンクから原資料を確認できます。表紙の図は構造を説明する模式図です。','Links beside the text and figures lead to the original sources. The opening illustration is schematic.')}</p>
+       <!--bibliography-->
+       <p>${L('表紙の図は構造を説明する模式図です。','The opening illustration is schematic.')}</p>
        <div class="refs">${L('資料確認日','Accessed')} 2026-12-31 · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${item.article}">${L('出典・利用条件・計算方法','Sources, terms and calculations (Japanese)')} ↗</a></div>
       </aside>
       <nav class="trail">${adjacent(links[index],'prev',L('← 前の記事','← Previous'))}<a class="back-index" href="${group}">${chapterName}${L('の目次','')}</a>${adjacent(links[index+2],'next',L('次の記事 →','Next →'))}</nav>

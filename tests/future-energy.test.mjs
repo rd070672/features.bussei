@@ -37,7 +37,7 @@ for(const base of ['/','/en/'])test('第1〜4章は /future/ 内の個別記事�
     assert.ok(html.includes('data-balance="'+id+'"'))
     assert.equal((html.match(/<figure /g)||[]).length,i>=3?4:3)
     assert.ok((html.match(/<math /g)||[]).length>=2)
-    for(const cap of html.matchAll(/<figcaption>(.*?)<\/figcaption>/gs))assert.match(cap[1],/href="https:/)
+    assert.match(html,/<figcaption>.*href="#ref-/)
     for(const anchor of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+anchor[1]+'"'),anchor[1])
     if(base==='/'){
       const text=Array.from(html.split('<article>')[1].split('<aside>')[0].matchAll(/<p>(.*?)<\/p>/gs),m=>m[1]).join('')

@@ -34,7 +34,7 @@ const references=keys=>keys.split(' ').map(key=>{
 
 export function futureArticle({t,choose:L,href,home,shareOnX}){
   const index=href(future.id),series=t(future.title),title=t(futureTitle)
-  const intro=L('序章','Introduction'),toc=L('目次','On this page'),related=L('関連ページ','Related reading'),methods=L('出典と再計算','Sources and calculations')
+  const intro=L('序章','Introduction'),toc=L('目次','On this page'),related=L('関連ページ','Related reading'),methods=L('出典','Sources')
   const entries=introduction.map(([id,h])=>[id,t(h)]).concat([['related',related],['sources',methods]])
   const rail=futureChapters.map((chapter,i)=>`<a href="${index}#${chapter.id}"><small>${L('第'+(i+1)+'章','Chapter '+(i+1))}</small>${t(chapter.name)}</a>`).join('')
   const plots=figures(L,references,futureChapters,t,index)
@@ -72,7 +72,8 @@ export function futureArticle({t,choose:L,href,home,shareOnX}){
       <aside><h2 id="related">${related}</h2>
        <div class="related-links">${topics.filter(x=>x.article).map(x=>`<a href="${href(x.article)}">${t(x.title)} →</a>`).join('')}<a href="${index}#topics">${L('4章・12テーマの目次','All twelve topics')}</a><a href="${href('nobel')}">${L('量子トンネル効果','Quantum tunnelling')}</a><a href="${href('solar')}">${L('太陽電池の変換効率','Solar cell efficiency')}</a></div>
        <h2 id="sources">${methods}</h2>
-       <p>${L('本文と図に原著・技術報告を示しました。試験条件と報告値、設計上の試算、読者が設定した仮定を分けています。異なる装置の値は性能順位を示しません。','The papers and reports are linked beside the text and figures. Reported observations, engineering projections and adjustable examples have different meanings. Values from different devices do not rank performance.')}</p>
+       <!--bibliography-->
+       <p>${L('試験条件と報告値、設計上の試算、読者が設定した仮定を分けています。異なる装置の値は性能順位を示しません。','Reported observations, engineering projections and adjustable examples have different meanings. Values from different devices do not rank performance.')}</p>
        <div class="refs">${westCredit(L)}</div>
        <div class="refs">${L('資料確認日','Accessed')} 2026-12-31 · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${futureIntro}">${L('資料の範囲・利用条件・再計算','Sources, terms and calculations (Japanese)')} ↗</a></div>
       </aside>

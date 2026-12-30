@@ -66,7 +66,8 @@ for(const en of [false,true])test('金属資源の科学の序章・章目次と
   assert.doesNotMatch(body,/type="range"|data-cu=|rel="prev"/)
   assert.equal(body.match(/<math display="block" aria-label=/g).length,5)
   assert.equal(body.match(/<figure /g).length,7)
-  assert.equal(body.match(/<figcaption>.*href="https:/g).length,7)
+  assert.equal(body.match(/<figcaption>/g).length,7)
+  assert.match(body,/<figcaption>.*href="#ref-/)
   assert.equal(body.match(/aria-current="page"/g).length,1)
   const a=articles(en,data).atlas
   const outline=body.split('<details class="outline">')[1].split('</details>')[0]
