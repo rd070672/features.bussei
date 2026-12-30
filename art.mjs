@@ -3,6 +3,23 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
+ 'copper-price':`<g transform="translate(20 15) rotate(-9 210 110)">
+  ${repeat(9,i=>`<ellipse cx="${103+i*19}" cy="106" rx="73" ry="78" stroke="#e2a171" stroke-width="11" fill="#143c4c"/><ellipse cx="${103+i*19}" cy="106" rx="73" ry="78" stroke="#ffdfae" stroke-width="2"/>`)}
+  <path d="M254 181 Q362 206 380 122" stroke-width="10" stroke="#e2a171"/>
+  <path d="M254 180 Q362 205 380 121" stroke-width="2" stroke="#ffdfae"/>
+  ${node(260,107,'Cu')}${node(348,37,'$')}${node(372,118,'¥')}</g>`,
+ 'copper-footprint':`<g transform="translate(235 119)">
+  <circle r="102" stroke-dasharray="2 7" stroke-width="2"/><ellipse rx="177" ry="76" transform="rotate(-20)" stroke="#e5bd83"/>
+  ${repeat(4,i=>`<path d="M-58 ${-46+i*30}l90 -38 58 29 -88 41 -60 -32Z" fill="#8a543d" stroke="#ffce97" stroke-width="2"/>`)}
+  <path d="M-155-48v91h90m-47 -108v98m199 -73h40v119" stroke-dasharray="5 5"/>
+  ${node(-127,-57,'O')}${node(-128,6,'C')}${node(-128,69,'O')}${node(129,61,'Cu')}</g>`,
+ 'copper-energy':`<path d="M73 57v146h314V57M130 97V32h77m51 0h74v60" stroke-width="3"/>
+  <path d="M75 92H385V201H75Z" fill="#226a78" fill-opacity=".68" stroke="none"/>
+  <rect x="114" y="61" width="34" height="113" stroke="#a2c7db" fill="#487084" stroke-width="2"/>
+  <rect x="314" y="61" width="34" height="113" stroke="#ffcc90" fill="#bf7047" stroke-width="2"/>
+  <path d="M205 32h16m-8 -8v16m22-8h17M179 169h99l-11 -8m11 8 -11 8" stroke="#ffda92" stroke-width="3"/>
+  ${repeat(8,i=>`<circle cx="${91+12*(i%2)}" cy="${73+i*13}" r="${i%3+3}"/>`)}
+  ${node(219,125,'Cu²⁺')}${node(338,159,'Cu')}`,
  airframes:`<g transform="rotate(-14 230 120)"><path d="M46 128 94 116 53 74H79L144 106H200L155 19H184L275 105H384Q449 116 383 133H275L184 221H155L200 134H125L75 161H50L91 129Z" fill="#17445b" stroke-width="3"/>
   ${repeat(15,i=>`<path d="M${139+i*15} 107q7 14 0 26" opacity=".55"/>`)}
   <path d="M200 106 161 25M200 134 161 215M275 105 184 19M275 133 184 221M100 118H390" stroke="${gold}" stroke-width="3"/>

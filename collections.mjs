@@ -1,26 +1,27 @@
+import {copperContents} from './copper-views.mjs'
 import {illustration} from './art.mjs'
 
 // Chapter positions and article numbers are independent of collection names.
 export const collections=[
-  {id:'materials',title:'材料データ特集',art:'cover.svg',
-    description:'元素の産地や材料の性能、研究の動向を図で比べます。'},
+  {id:'materials',title:'鉱物資源特集',art:'cover.svg',
+    description:'銅1 kgから、資源・経済・環境・エネルギーのつながりを読み解きます。'},
   {id:'nobel-materials',title:'ノーベル賞特集',art:'discoveries.svg',
     description:'材料科学に関わる物理学賞と化学賞を、原著論文から読み解きます。'}
 ]
 const arrow='<span aria-hidden="true"> →</span>'
-export function collectionPages({plan,chapters,live,href,home,t,choose,headline,number}){
+export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,headline,number}){
   const [first,second]=collections
-  const groups=[plan,chapters]
+  const groups=[minerals,chapters]
   const bySlug=new Map(live.map(([title,,slug],i)=>[slug,{title,index:number(i)}]))
   const topics=chapters.flatMap(c=>c.topics)
   const available=topics.filter(r=>r.article)
   for(const {article} of available)if(!bySlug.has(article))throw Error('Missing article '+article)
   const summary=[
-    choose(`${plan.length}分野・全${live.length}本`,`${plan.length} subjects · ${live.length} articles`),
+    choose(`全${minerals.length}章・銅の${minerals.length}本を公開中`,`${minerals.length} chapters · ${minerals.length} copper articles`),
     choose(`全${chapters.length}章・${topics.length}テーマ`,`${chapters.length} chapters · ${topics.length} topics`)
   ]
   const chapter=i=>choose(`第${i+1}章`,`Chapter ${i+1}`)
-  const count=group=>choose(group.topics.length+'本',group.topics.length+' articles')
+  const archiveTitle=choose('材料データ記事一覧','Materials archive')
   const status=choose(`${available.length}本公開中・${topics.length-available.length}本準備中`,
     `${available.length} ${available.length===1?'article':'articles'} available · ${topics.length-available.length} in preparation`)
   const wrap=s=>choose(s.replace(/(材料科学に関わる|つながりを、|元素の産地や|材料の性能、|研究の動向を|物理学賞と|化学賞の|受賞研究を、|原著論文から)/g,'$1<wbr>'),s)
@@ -45,13 +46,12 @@ export function collectionPages({plan,chapters,live,href,home,t,choose,headline,
   const sources=`<aside><h2>${t('データと出典について')}</h2><p>${t('各記事では、図表と本文に原著論文や公的統計などの出典を示します。実測値、推計値、予測値を区別し、対象年、単位、比較条件、集計方法を明記します。')}</p></aside>`
   function shortcuts(section,i){
     const links=groups[i].map((group,j)=>{
-      // Keep old subject targets available even without JavaScript.
-      const legacy=i===0?` id="${group.id}" data-subject`:''
-      return `<a${legacy} href="${href(section.id)}#${group.id}">${i===1?`<span class="chapter-label">${chapter(j)}</span>`:''}<strong>${t(group.name)}</strong>${i===0?`<small>${count(group)}</small>`:''}${arrow}</a>`
+      return `<a href="${href(section.id)}#${group.id}"><span class="chapter-label">${chapter(j)}</span><strong>${t(group.name)}</strong>${arrow}</a>`
     }).join('')
-    const cross=i===1&&available.length?`<div class="preview"><p>${status}</p><a href="${href(available[0].article)}">${t(bySlug.get(available[0].article).title)}${arrow}</a></div>`:''
+    const archive=plan.map(g=>`<a hidden id="${g.id}" data-subject href="${href(section.id)}#${g.id}">${t(g.name)}</a>`).join('')
+    const cross=i===1&&available.length?`<div class="preview"><p>${status}</p><a href="${href(available[0].article)}">${t(bySlug.get(available[0].article).title)}${arrow}</a></div>`:`<div class="preview"><p>${choose('銅の4記事を読む','Start with copper')}</p><a href="${href('atlas')}">${t(minerals[0].title)}${arrow}</a></div>${archive}`
     return `<section class="shortcuts ${section.id}">
-      <h2><span>${t(section.title)}</span>${t(i?'章から探す':'分野から探す')}</h2>
+      <h2><span>${t(section.title)}</span>${t('章から探す')}</h2>
       <nav aria-label="${t(section.title)}${choose('の目次',' contents')}">${links}</nav>${cross}
     </section>`
   }
@@ -68,7 +68,7 @@ export function collectionPages({plan,chapters,live,href,home,t,choose,headline,
         <a href="${href(sibling.id)}">${t(sibling.title)}${arrow}</a>
       </nav>
       ${banner(section,i,false)}
-      <nav class="jump-links" aria-label="${t(i?'章から探す':'分野から探す')}">
+      <nav class="jump-links" aria-label="${t('章から探す')}">
         ${groups[i].map(g=>`<a href="#${g.id}">${t(g.name)}</a>`).join('')}
       </nav>
       ${body}
@@ -99,7 +99,7 @@ export function collectionPages({plan,chapters,live,href,home,t,choose,headline,
       const label=t(title)
       const heading=article?`<a href="${href(article)}">${label}${arrow}</a>`:label
       const state=article?`<strong>${t('公開中')}</strong>`:`<small>${t('準備中')}</small>`
-      const origin=article?`<p>${t(first.title)} · ${choose('第'+bySlug.get(article).index+'回','Article '+bySlug.get(article).index)}</p>`:''
+      const origin=article?`<p>${archiveTitle} · ${choose('第'+bySlug.get(article).index+'回','Article '+bySlug.get(article).index)}</p>`:''
       return `<li id="${id}" class="topic${article?' available':''}"><div><h3>${heading}</h3>${origin}</div>${state}<div class="awards">${prizes.map(prizeLink).join('')}</div></li>`
     }).join('\n')
     return `<section class="chapter" id="${group.id}"><h2><span>${chapter(i)}</span>${t(group.name)}</h2><ul>${rows}</ul></section>`
@@ -108,7 +108,9 @@ export function collectionPages({plan,chapters,live,href,home,t,choose,headline,
   const prizeSources=`<aside><h2>${t('データと出典について')}</h2><p>${t('章の構成とテーマの選定はBussei.jpによるものです。共同受賞の場合は、テーマに関連する功績に焦点を当てています。')}</p></aside>`
   return {
     hub,
-    materials:collection(first,0,plan.map(library).join('')+sources),
+    materials:collection(first,0,copperContents(minerals,t,choose,href)+
+      `<header class="cu-library" id="library"><h2>${archiveTitle}</h2><p>${choose('従来の6分野・全38本。記事番号とURLはそのままです。','The original 38 articles in six subject areas, with their existing numbers and URLs.')}</p></header>
+      <nav class="jump-links" aria-label="${archiveTitle}">${plan.map(g=>`<a href="#${g.id}">${t(g.name)}</a>`).join('')}</nav>`+plan.map(library).join('')+sources),
     'nobel-materials':collection(second,1,prizeNotice+'<div class="chapters">'+chapters.map(chapterList).join('')+'</div>'+prizeSources)
   }
 }

@@ -1,3 +1,4 @@
+import {copperArticles} from './copper-articles.mjs'
 import {archive} from './archive-articles.mjs'
 import {comparisons} from './comparison-articles.mjs'
 import {evidence} from './evidence-articles.mjs'
@@ -17,7 +18,6 @@ const doe=link('https://www.energy.gov/sites/default/files/2022-02/Energy%20Stor
 const coproduct=link('https://doi.org/10.3390/resources15080104','Ibrahim et al. · Resources 15 (2026), 104, copper refining and tellurium')
 const solarTe=link('https://www.energy.gov/sites/default/files/2025-01/DOE%20SETO%20CdTe%20Photovoltaics%20Perspective%20Paper.pdf#page=14','US DOE · Cadmium Telluride Photovoltaics Perspective Paper (2025), §3.2.1, pp. 14–15')
 const leach=link('https://www.bhp.com/-/media/documents/media/reports-and-presentations/2024/241118_chilecoppersitetour_presentation.pdf#page=57','BHP · 2024 Chilean copper site tour, 18 November 2024, slide 57')
-const flotation=link('https://doi.org/10.3390/min15111124','Ramírez-Madrid et al. · Minerals 15 (2025), 1124, §§1–2')
 export function articles(en,data){
   const t=(ja,eng)=>en?eng:ja
   const notes=(num,label)=>{
@@ -28,26 +28,22 @@ export function articles(en,data){
   const annual=link('https://doi.org/10.3133/mcs2026',sourceName)
   const rare=link('https://www.jogmec.go.jp/about/publish/jogmec-news-plus/plus_vol29.html',t('JOGMEC「クリティカルミネラル（重要鉱物）って何？」2025年5月15日、レアメタルの定義','JOGMEC · Critical minerals and rare metals in Japan, 15 May 2025 (in Japanese)'))
   const tables=keys=>keys.map(k=>page(data[k].page,k)).join(' · ')
+  const copper=copperArticles(en,t,notes)
   return {
     ...more(en,t,link,notes,app),
     ...studies(en,t,link,notes,app),
     ...evidence(en,t,link,notes,app),
     ...archive(en,t,link,notes,app),
     ...comparisons(en,t,link,notes,app),
+    ...copper,
     atlas:{
-      question:t('銅を最も多く採掘する国と、最も多く精製する国は同じだろうか。','Does the country that mines the most copper also refine the most?'),
-      lead:t('2025年に世界で最も多く銅を採掘したのはチリ、最も多く精製したのは中国だった。中国の世界シェアは、鉱山生産で7.8%、精製で48.3%になる。米国地質調査所（USGS）の推計を使い、鉱石から電線用の高純度銅を得るまで、工程ごとに地図を切り替えてみよう。','Chile led the world in copper mining in 2025, while China led in refining. China accounted for 7.8% of mine output and 48.3% of refined production, according to estimates from the US Geological Survey (USGS). The map follows copper through two stages on its way from ore to wire.'),
-      refs:page(77,'USGS 2026 · Copper'),
+      ...copper.atlas,
       figure:t('15元素と希土類の生産量・埋蔵量','Production and reserves for 15 elements and the rare earths as a group'),
       guide:t('銅（Cu）を選び、鉱山生産量と精製量を切り替えてみよう。地図か一覧で国・地域を選ぶと、同じ場所で二つの値を比較できる。精製量を掲載したのは銅のみ。','Choose copper (Cu) and select a country on the map or from the list. Switch between mining and refining to compare the two figures for that country. Refinery data are available for copper only.'),
       caption:t('世界シェアは各国・地域の値を原表の世界計で割った。公表値は丸められているため、合計が100%にならない場合がある。灰色は未掲載、非開示、下限値などで、白のゼロとは区別した。順位は数値を個別に確認できる国・地域に限る。地図は正距円筒図法で南極を省き、境界はNatural Earthに従った。','Shares use the world total in the source table. Rounding can cause them to sum to more or less than 100%. Grey covers missing, withheld or otherwise unquantified entries and lower bounds. White indicates zero. Rankings include only countries and territories with individual numeric values. The equirectangular map omits Antarctica and uses Natural Earth boundaries.'),
       credit:annual+' · '+t('地図の輪郭','Map outlines')+' · '+land,
       sections:[
-        [t('銅精鉱1 tに、銅は何kg含まれるか','How much copper is in a tonne of concentrate?'),
-         t('硫化鉱を使う乾式製錬では、鉱石を細かく砕き、水中で銅鉱物を気泡に付着させて集める。これが浮遊選鉱だ。得られる銅精鉱の銅品位は通常20〜30%。炉で溶かして銅を濃縮し、粗銅を経て陽極板に鋳造する。電解精製を経て陰極に析出する電気銅の純度は約99.99%に達する。','In a typical smelting route, sulphide ore is ground and copper minerals are collected on bubbles by flotation. The concentrate typically contains 20–30% copper. Smelting and converting yield blister copper. After further refining and casting, the anodes enter an electrolytic cell. Copper deposits on the cathode at about 99.99% purity.'),
-         copperRoute+' · '+flotation,
-         t('例えば銅品位25%の乾燥精鉱1 tに含まれる銅は250 kgだ。精鉱を産出国から輸入し、別の国で精製すれば、同じ銅が二つの国の異なる統計に載る。精鉱1 tをそのまま銅1 tとして地図に足せば、含有量を4倍に見積もってしまう。','A dry tonne of concentrate grading 25% contains 250 kg of copper. One country may mine it and another refine it, so the same metal can appear in two national series. Counting the whole tonne as copper would overstate its copper content fourfold.'),
-         t('品位25%と仮定した質量換算','Mass balance assuming a 25% grade')+' · '+copperRoute],
+        ...copper.atlas.sections,
         [t('世界の精製量が鉱山生産量を上回る理由','Why is there more refined copper than mined copper?'),
          t('鉱山生産量は鉱石に含まれる回収可能な銅の量で表す。2025年は世界で2,300万t、チリで530万t、中国で180万tだった。チリのシェアは530÷2,300で約23%。一方、中国の精製量は1,400万tで、こちらの分母には世界の精製量2,900万tを使う。','In 2025, mines produced 23 million tonnes of recoverable copper worldwide, including 5.3 million tonnes in Chile and 1.8 million in China. Chile’s share was 5.3 divided by 23, or about 23%. For China’s 14 million tonnes of refined copper, the denominator is the 29 million tonnes refined worldwide.'),
          page(77,'USGS 2026 · Copper, World Mine and Refinery Production'),
@@ -59,7 +55,7 @@ export function articles(en,data){
          t('同国の埋蔵量は600万tで世界の1,200万tの50%だ。鉱山生産量は1年の実績や推計、埋蔵量はその時点で経済的に採掘できると見込む量である。元素の区分も確かめたい。白金とパラジウムは生産量が別々に載るが、埋蔵量の公表値は白金族全体の合計だ。','The country holds 6 million of the world’s 12 million tonnes of cobalt reserves, a 50% share. Production covers one year. Reserves describe what is economic to extract at the time of assessment. Check the element grouping too. USGS lists platinum and palladium output separately but reports only combined platinum-group reserves.'),
          tables(['Co','Pt'])+' · '+page(221,'USGS 2026 · Appendix C')]
       ],
-      see:[notes('27-co','Co'),notes('29-cu','Cu'),app('ai','magnets','Data &amp; AI · '+t('磁石','Magnets'))],sources:annual+' · '+copperRoute+' · '+flotation
+      see:[notes('27-co','Co'),notes('29-cu','Cu'),app('ai','magnets','Data &amp; AI · '+t('磁石','Magnets'))],sources:annual+'<br>'+copper.atlas.sources
     },
     rarity:{
       question:t('地殻に同じくらい含まれている元素でも、鉱山での生産量に差がつくのはなぜか。','Why can two metals with similar abundances in the crust have such different mine outputs?'),

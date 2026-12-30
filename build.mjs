@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
 import {collections,collectionPages} from './collections.mjs'
+import {copperFigure,copperRail} from './copper-views.mjs'
 import { writeSitemap } from './sitemap.mjs'
 
 import {solarNotice} from './records.mjs'
@@ -11,6 +12,7 @@ const read = file => readFileSync(new URL(file,import.meta.url),'utf8')
 const dist = new URL('dist/',import.meta.url)
 const write = (file,html) => writeFileSync(new URL(file,dist),html)
 const plan = JSON.parse(read('plan.json'))
+const minerals = JSON.parse(read('mineral-plan.json'))
 const chapters=JSON.parse(read('nobel-plan.json'))
 const english = JSON.parse(read('en.json'))
 const escape = str => str.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -21,13 +23,16 @@ const names=JSON.parse(read('countries.json'))
 const land=JSON.parse(read('land.json'))
 // The bilingual catalogue, article numbers, link previews and pager share the same reading order.
 const live=plan.flatMap(g=>g.topics).filter(row=>row[2])
-if(new Set(live.map(row=>row[2])).size!==live.length)throw Error('Duplicate article path in plan.json')
+const copperRows=minerals.map(c=>[c.title,c.question,c.slug])
+const published=[...live,...copperRows.filter(r=>!live.some(row=>row[2]===r[2]))]
+if(new Set(published.map(row=>row[2])).size!==published.length || new Set(minerals.map(r=>r.slug)).size!==minerals.length)throw Error('Duplicate article path')
 mkdirSync(new URL('en/',dist),{recursive:true})
 mkdirSync(new URL('cards/',dist),{recursive:true})
 for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','discoveries.svg','style.css','collections.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css','archive-views.mjs','archive-data.mjs','archive.css']) {
   copyFileSync(new URL(file,import.meta.url),new URL(file.split('/').at(-1),dist))
 }
 write('solar-notice.txt',solarNotice+'\n')
+for(const file of ['copper.mjs','copper-ui.mjs','copper.css'])copyFileSync(new URL(file,import.meta.url),new URL(file,dist))
 write('data.mjs','export const data='+JSON.stringify(data)+',names='+JSON.stringify(names)+'\n')
 for (const lang of ['ja','en']) {
   const en = lang==='en'
@@ -43,17 +48,25 @@ for (const lang of ['ja','en']) {
   const headline=text=>en?text:text.replace(/(ボーイング787の|複合材は|機体の|モーターの|鉄損は|回転数だけで|石器から|半導体まで、|材料の歴史を|ハードディスクの|1ビットは|トランジスタは|微細化で|アルミ1 kgの|再生で|エネルギーは|水素で|鉄をつくると|CO₂は|水電解に|白金族は|鉄スクラップに|銅が混じると|物性物理の|論文は|グラフェンと|MXene、|合金の|「未探索」は|第一原理計算で|格子定数は|材料データベースの|平均は|日本の|金属資源の|融点が|約4,000℃なら|何度まで|電気自動車に|必要な鉱物は|AIデータ|センターで|なぜ|直流800 Vを|ネオジム磁石は|どう強く|資料の版を|年度別の|炭化物の|融点を|数える品目を|1台分の|同じ電力を|銅の母線で|減磁曲線に|長方形を|ダイヤモンドの|硬さは|炭素繊維の|強度と|弾性率は|元素の(?=発見年)|発見年は|半導体に|ハフニウムを|ペロブスカイト|太陽電池の|変換効率は|どこまで|圧痕の|対角線を|密度と|引張特性を|発見年を|トランジスタの|絶縁膜を|研究セルの|測定面積で|銅線と|アルミ線、|同じ抵抗なら|どちらが|銅の熱伝導率は|低温で|超伝導の|臨界温度、|常圧と高圧で|ノーベル|物理学賞で|たどる|量子トンネル|材料探索AIの|合成成功率は|抵抗・断面積・|質量の|温度を変えて|熱伝導率を|五つの報告を|温度と圧力で|受賞テーマを|三つの経路で|同じ36件を|元素資源の|都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|本当に|副産物として|元素は|あと何年|電池材料の|性能と|地殻存在度と|2025年の|副産物はどこから、|埋蔵量と|正極の組成から|元素別の|15元素と|希土類の)/g,'$1<wbr>').replaceAll('800 V','800&nbsp;V')
   const home='/'+prefix
   const [first,second]=collections
-  const catalog=collectionPages({plan,chapters,live,href,home,t,choose,headline,number})
-  page('',collections.map(c=>t(c.title)).join(choose('・',' &amp; '))+' | Bussei Features',t('材料科学のデータと、ノーベル賞にまつわる発見を、図解と原著論文から読み解く二つの特集です。'),catalog.hub)
+  const catalog=collectionPages({plan,minerals,chapters,live,href,home,t,choose,headline,number})
+  page('',collections.map(c=>t(c.title)).join(choose('・',' &amp; '))+' | Bussei Features',choose('鉱物資源とノーベル賞の二つの特集。銅の採掘、価格、環境、エネルギーを数式と図でたどります。','Explore mineral resources and Nobel Prizes in materials science. Calculate ore requirements, copper costs, emissions and energy.'),catalog.hub)
   for(const section of collections){
     page(section.id+'/',t(section.title)+' | Bussei Features',t(section.description),catalog[section.id])
   }
   const sharedTopics=new Map(chapters.flatMap(c=>c.topics).filter(x=>x.article).map(x=>[x.article,x.id]))
-  live.forEach(([topic,,id],i)=>{
+  published.forEach(([topic,,id],i)=>{
     const a=stories[id]
     const category=plan.find(g=>g.topics.some(row=>row[2]===id))
     const shared=sharedTopics.get(id)
-    const reader=plan.slice(0,2).includes(category)
+    const ci=minerals.findIndex(c=>c.slug===id)
+    const copper=ci>=0
+    const reader=copper||plan.slice(0,2).includes(category)
+    const seriesTitle=copper?t(first.title):choose('材料データ','Materials data')
+    const contents=href(first.id)+(copper?'':'#library')
+    const chapterName=n=>choose('第'+(n+1)+'章','Chapter '+(n+1))+' '+t(minerals[n].name)
+    const group=copper?minerals[ci]:category
+    const label=copper?chapterName(ci)+' · '+(ci+1)+'-1':choose('第'+number(i)+'回','Article '+number(i))
+    const storyTitle=copper?headline(t(topic)).replace('1 kg','1&nbsp;kg').replace(/(銅1&nbsp;kgの|製造に使う|エネルギーを|銅1&nbsp;kgを|つくると、|温室効果ガスは|国際価格から|電線の|元素資源の)/g,'$1<wbr>'):headline(t(topic))
     const articleLinks=subject=>subject.topics.filter(row=>row[2]).map(row=>{
       const pos=number(live.indexOf(row))
       const label=`<small>${reader?pos:choose('第'+pos+'回','Article '+pos)}</small><span>${t(row[0])}</span>`
@@ -63,12 +76,13 @@ for (const lang of ['ja','en']) {
     const relatedHeading=choose('関連ページ','Related reading')
     const sourceHeading=choose('出典と再計算','Sources and calculations')
     const entries=[['figure',a.figure],...a.sections.map(([heading],j)=>['section-'+(j+1),heading]),['related',relatedHeading],['sources',sourceHeading]]
+    if(a.balance)entries.unshift(['balance',a.balance])
     const rails=reader?`<div class="reader-tools">
         <details class="series-index">
           <summary>${choose('記事一覧','Articles')}</summary>
-          <nav aria-label="${t(first.title)}">
-            <a class="rail-title" href="${href(first.id)}">${t(first.title)}</a>
-            ${plan.map(subject=>`<details class="rail-group"${subject===category?' open':''}>
+          <nav aria-label="${seriesTitle}">
+            <a class="rail-title" href="${contents}">${seriesTitle}</a>
+            ${copper?copperRail(minerals,id,t,choose,href):plan.map(subject=>`<details class="rail-group"${subject===category?' open':''}>
               <summary>${t(subject.name)}</summary>
               <div>${articleLinks(subject)}</div>
             </details>`).join('')}
@@ -87,14 +101,14 @@ for (const lang of ['ja','en']) {
       <nav aria-label="${t(category.name)}">${articleLinks(category)}</nav>
     </details>`
     const trail=`<nav class="breadcrumbs" aria-label="${choose('現在位置','Breadcrumb')}">
-      <a href="${home}">Features</a><a href="${href(first.id)}">${t(first.title)}</a><a href="${href(first.id)}#${category.id}">${t(category.name)}</a>
+      <a href="${home}">Features</a><a href="${contents}">${seriesTitle}</a><a href="${href(first.id)}#${group.id}">${copper?chapterName(ci):t(group.name)}</a>
     </nav>`
     const cross=shared?`<a class="also-in" href="${href(second.id)}#${shared}">${t(second.title)} →</a>`:''
     const neighbor=step=>{
-      const row=live[i+step]
+      const row=copper?copperRows[ci+step]:live[i+step]
       if(!row)return ''
       const no=number(i+step),prev=step<0
-      const label=choose('第'+no+'回','Article '+no)
+      const label=copper?chapterName(ci+step):choose('第'+no+'回','Article '+no)
       return `<a rel="${prev?'prev':'next'}" href="${href(row[2])}"><small>${prev?'← '+label:label+' →'}</small>${headline(t(row[0]))}</a>`
     }
     const story=`<main class="bussei-frame story${reader?' reader':''}">
@@ -103,11 +117,12 @@ for (const lang of ['ja','en']) {
       <div class="story-path">${trail}${cross}${sectionIndex}</div>
       <article>
         <div class="feature-cover">
-         <div class="copy"><div class="kicker" data-number="${number(i)}"><span>${t(first.title)} / ${choose('第'+number(i)+'回','Article '+number(i))}</span><b>${checked.replaceAll('-','.')}</b></div><h1>${headline(t(topic))}</h1><p>${a.question}</p></div>
+         <div class="copy"><div class="kicker" data-number="${number(copper?ci:i)}"><span>${seriesTitle} / ${label}</span><b>${checked.replaceAll('-','.')}</b></div><h1>${storyTitle}</h1><p>${a.question}</p></div>
          ${illustration(id)}
         </div>
         <div class="column intro"><p>${a.lead}</p><div class="refs">${a.refs}</div></div>
-        <figure data-story="${id}" id="figure" aria-labelledby="chart-title">
+        ${copper?copperFigure(id,a,choose):''}
+        ${copper&&!a.balance?'':`<figure data-story="${id}" id="figure" aria-labelledby="chart-title">
           <h2 id="chart-title">${headline(a.figure)}</h2><p class="guide">${a.guide}</p>
           <div class="controls" hidden>${controls(id,defaults[id],en,data)}</div>
           <div class="announcement" role="status" aria-atomic="true"></div>
@@ -115,15 +130,15 @@ for (const lang of ['ja','en']) {
           <div class="result">${render(id,defaults[id],en,data,names,land)}</div>
           <div class="copy-figure" hidden><button type="button">${choose('今の条件で図のリンクをコピー','Copy link with these settings')}</button><span role="status"></span></div>
           ${id==='solar'?'<!-- '+solarNotice+' -->':''}<figcaption>${a.caption}<div class="refs">${a.credit}</div></figcaption>
-        </figure>
+        </figure>`}
         <div class="column">
          ${a.sections.map(([title,p,c,q,d],j)=>`<section id="section-${j+1}"><h2>${title}</h2><p>${p}</p>${c?'<div class="refs">'+c+'</div>':''}<p>${q}</p>${d?'<div class="refs">'+d+'</div>':''}</section>`).join('')}
          <aside><h2 id="related">${relatedHeading}</h2><div class="related-links">${a.see.join('')}</div>
          <h2 id="sources">${sourceHeading}</h2>
          <div class="refs">${a.sources}<br>${choose('資料確認日','Accessed')} ${checked} · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${id}">${choose('取得手順・利用条件・計算式','Methods and calculations (in Japanese)')} ↗</a></div></aside>
          ${cross}
-         <nav class="trail" aria-label="${t(first.title)}${choose('の記事を移動',' navigation')}">
-          ${neighbor(-1)}<a class="back-index" href="${href(first.id)}#article-${id}">${t(first.title)}${choose('の目次',' contents')}</a>${neighbor(1)}
+         <nav class="trail" aria-label="${seriesTitle}${choose('の記事を移動',' navigation')}">
+          ${neighbor(-1)}<a class="back-index" href="${href(first.id)}#${copper?group.id:'article-'+id}">${seriesTitle}${choose('の目次',' contents')}</a>${neighbor(1)}
          </nav>
         </div>
       </article></div></main>`
@@ -138,6 +153,7 @@ for (const lang of ['ja','en']) {
   const plain=s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"')
   const slug=path.slice(0,-1)
   const isArticle=!!path&&!collections.some(c=>c.id===slug)
+  const cuPage=minerals.some(c=>c.slug===slug)
   const sectionRef=c=>({'@type':'CollectionPage',name:plain(t(c.title)),url:root+prefix+c.id+'/'})
   const parent=isArticle?{isPartOf:(sharedTopics.has(slug)?collections:[first]).map(sectionRef)}:
     path?{isPartOf:{'@type':'CollectionPage',url:root+prefix}}:{hasPart:collections.map(sectionRef)}
@@ -179,7 +195,8 @@ for (const lang of ['ja','en']) {
 <link rel="stylesheet" href="/comparison.css">
 <link rel="stylesheet" href="/archive.css">
 <link rel="stylesheet" href="/collections.css">
-${isArticle?'<script type="module" src="/interactive.mjs"></script>':''}
+${isArticle&&(!cuPage||slug==='atlas')?'<script type="module" src="/interactive.mjs"></script>':''}
+${cuPage||slug===first.id?'<link rel="stylesheet" href="/copper.css"><script type="module" src="/copper-ui.mjs"></script>':''}
 <script defer src="/site.js"></script>
 </head>
 <body>

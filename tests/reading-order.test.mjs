@@ -14,7 +14,8 @@ const number=slug=>String(slugs.indexOf(slug)+1).padStart(2,'0')
 const methods=read('SOURCES.md')
 test('資料と再現方法は分野順。各記事の照合先に同じ番号・題名・URLを付ける',()=>{
   const anchors=[...methods.matchAll(/<a name="source-([a-z-]+)"/g)].map(m=>m[1])
-  assert.deepEqual(anchors,slugs)
+  const added=JSON.parse(read('mineral-plan.json')).map(c=>c.slug).filter(id=>!slugs.includes(id))
+  assert.deepEqual(anchors,[...slugs,...added])
   for(const group of plan)for(const [title,,slug] of group.topics){
     assert.ok(methods.includes('### '+number(slug)+'　['+title+'](https://features.bussei.jp/'+slug+'/)'))
   }
@@ -22,7 +23,7 @@ test('資料と再現方法は分野順。各記事の照合先に同じ番号�
 for(const en of [false,true]){
   const prefix=en?'/en/':'/'
   const html=slug=>read('dist'+prefix+(slug?slug+'/':'')+'index.html')
-  const titles=en?['Materials Data','Nobel Prizes']:['材料データ特集','ノーベル賞特集']
+  const titles=en?['Mineral Resources','Nobel Prizes']:['鉱物資源特集','ノーベル賞特集']
   test('特集名と記事番号を分離し、分野内目次で現在の記事を示す '+prefix,()=>{
     const hub=html('')
     for(const [i,key] of ['materials','nobel-materials'].entries()){
@@ -35,6 +36,12 @@ for(const en of [false,true]){
     }
     for(const group of plan)for(const [,,slug] of group.topics){
       const story=html(slug)
+      if(slug==='atlas'){
+        assert.ok(story.includes('data-number="01"><span>'+titles[0]+' / '))
+        assert.ok(story.includes('SOURCES.md#source-atlas"'))
+        assert.ok(story.includes('class="cu-rail"'))
+        continue // All four chapter rails and outlines are checked together in copper.test.mjs.
+      }
       const reader=plan.indexOf(group)<2
       const menu=story.split(reader?'<details class="rail-group" open>':'<details class="field-index">')[1].split('</details>')[0]
       if(reader){
@@ -50,7 +57,7 @@ for(const en of [false,true]){
       assert.deepEqual(links,group.topics.filter(r=>r[2]!==slug).map(r=>prefix+r[2]+'/'))
       assert.equal((menu.match(/aria-current="page"/g)||[]).length,1)
       assert.ok(menu.includes('aria-current="page"><small>'+(reader?'':en?'Article ':'第')+number(slug)))
-      assert.ok(story.includes('data-number="'+number(slug)+'"><span>'+titles[0]+' / '))
+      assert.ok(story.includes('data-number="'+number(slug)+'"><span>'+(en?'Materials data':'材料データ')+' / '))
       assert.ok(story.includes('SOURCES.md#source-'+slug+'"'))
       assert.doesNotMatch(story,/特集[１２12]|Series [12]\b|Browse Feature [12]\b/)
     }

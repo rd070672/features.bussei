@@ -39,13 +39,15 @@ test('表示の言語、公開番号、記事内リンクと新図表',()=>{
     for(const [i,id] of ids.entries()){
       const text=readFileSync('dist'+base+id+'/index.html','utf8').split('<article>')[1].split('</article>')[0]
       assert.ok(text.includes('data-number="'+String(i+1).padStart(2,'0')+'"'))
-      assert.ok(text.includes('href="'+base+'materials/#article-'+id+'"'))
+      assert.ok(text.includes('href="'+base+'materials/#'+(id==='atlas'?'ore':'article-'+id)+'"'))
       const pager=text.split('<nav class="trail"')[1].split('</nav>')[0]
       for(const [rel,j] of [['prev',i-1],['next',i+1]]){
-        if(!ids[j])assert.ok(!pager.includes('rel="'+rel+'"'))
+        if(id==='atlas'&&rel==='next')assert.ok(pager.includes('rel="next" href="'+base+'copper-price/"'))
+        else if(!ids[j])assert.ok(!pager.includes('rel="'+rel+'"'))
         else assert.ok(pager.includes('rel="'+rel+'" href="'+base+ids[j]+'/"><small>')&&pager.includes((en?'Article ':'第')+String(j+1).padStart(2,'0')+(en?'':'回')))
       }
       for(const link of text.matchAll(/href="(\/[^"]*)"/g))assert.ok(link[1]===base||ids.some(k=>link[1]===base+k+'/')||link[1]===base+'materials/#article-'+id||
+        (id==='atlas'&&[base+'materials/#ore',base+'copper-price/'].includes(link[1]))||
         (id==='nobel'&&link[1]===base+'nobel-materials/#N05'),link[1])
       if(id in extraDefaults){
         const body=panel(id,extraDefaults[id],en,(ja,eng)=>en?eng:ja)

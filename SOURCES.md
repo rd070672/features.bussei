@@ -1,8 +1,8 @@
-# 材料データ特集　資料と再現方法
+# 鉱物資源特集と既刊記事　資料と再現方法
 
 2026-12-30 確認。図は独自に作図した。表の値は出典が示す推定や丸めを含み、表示桁は精度を保証しない。誤差の分布を仮定せず、信頼区間は付けていない。
 
-[日本語版の目次](https://features.bussei.jp/materials/)と[英語版の目次](https://features.bussei.jp/en/materials/)は [plan.json](plan.json) の分野順に採番する。既存のURLは変えない。記事ごとに根拠と式をまとめ、複数記事に共通する確認手順は巻末に収録した。
+[日本語版の目次](https://features.bussei.jp/materials/)と[英語版の目次](https://features.bussei.jp/en/materials/)は [plan.json](plan.json) の既刊番号を維持する。新特集は [mineral-plan.json](mineral-plan.json) で章を管理し、[銅の計算](#ore-calculation)も併記した。記事ごとに根拠と式をまとめ、複数記事に共通する確認手順は巻末に収録した。
 
 Node.js 24 で `node build.mjs`、`node --test tests/*.test.mjs` を実行する。記事本文は articles.mjs、企画・公開パスは plan.json で管理する。
 
@@ -14,7 +14,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/*.test.mjs` を実行する
 
 - 地図・散布図は views.mjs、その他の計算は models.mjs を参照。地図と棒グラフの分母は原表の世界計に統一。色の境界は世界計の1%、5%、20%。世界計が下限値または不明のときは、どちらも最大の国・地域別公表値を100%とし、色の境界は10%、30%、60%とする。後者では世界シェアを計算しない。
 - USGS 2026「Copper」pp. 72–73 と「Cobalt」p. 71。銅の鉱山生産はチリ 5.3 / 23、中国 1.8 / 23、精製は中国 14 / 29（百万t）。米国の精製量は鉱石由来79万tとスクラップ由来6万t。コバルトは表の23 / 31と本文の約73%を区別。白金族の埋蔵量の範囲は p. 145。
-- [International Copper Association, Life Cycle Assessment Summary Report, Global 2026, p. 5](https://internationalcopper.org/wp-content/uploads/2026/10/ICA-LCA-Global-Summary-2026.pdf#page=5) の硫化鉱、銅精鉱（20〜30%）、電解精製後の純度（約99.99%）。気泡を使う浮遊選鉱は [Ramírez-Madrid et al. (2025), ``1–2](https://doi.org/10.3390/min15111124)。乾燥精鉱1,000 kg × 仮定品位0.25 = 含有銅250 kg。実際の回収量には歩留まりも必要。
+- [International Copper Association, Life Cycle Assessment Summary Report, Global 2026, p. 5](https://internationalcopper.org/wp-content/uploads/2026/10/ICA-LCA-Global-Summary-2026.pdf#page=5) の硫化鉱、銅精鉱（20〜30%）、電解精製後の純度（約99.99%）。気泡を使う浮遊選鉱は [Ramírez-Madrid et al. (2025), §§1–2](https://doi.org/10.3390/min15111124)。[第1章の式と検算](#ore-calculation)では乾燥精鉱4 kgから銅1 kgを計上した。
 
 <a name="source-prices"></a>
 
@@ -314,6 +314,49 @@ Csonkaら表IIのBAND/LCAO計算のうちLDA、PBE、PBEsolおよびExpt.−ZPAE
 
 - [Szymanski ほか (2023), Fig. 2 と本文](https://www.nature.com/articles/s41586-023-06734-w) の訂正後の数値と [2026年1月19日の著者訂正](https://www.nature.com/articles/s41586-025-09992-y) を照合。17日間の353試行と、対象57物質は別の集計単位。再解析で確認36、XRDだけでは判定保留4、自動的には成功と判定されなかったもの17。36/57と36/40では答える問いが異なる。後続の手作業による追加実験を含めていない。
 - [Merchant ほか (2023), Fig. 1](https://www.nature.com/articles/s41586-023-06735-9)、[Google DeepMindの照合方法の説明](https://deepmind.google/blog/millions-of-new-materials-discovered-with-deep-learning/)、[Berkeley Lab の発表](https://newscenter.lbl.gov/2023/11/29/google-deepmind-new-compounds-materials-project/) を確認。計算安定性、文献との一致、合成を試した割合を混同しない。
+
+## 鉱物資源特集　各章の銅の計算
+
+2026年12月30日に確認。[章と記事の対応](mineral-plan.json)、[本文](copper-articles.mjs)、[式・数値・単位](copper.mjs)、[検算](tests/copper.test.mjs)。試算は途中で丸めず、表示時に四捨五入した。価格、操業年、電力系統、製品境界が互いに異なる。各指標は同一鉱山の時系列ではない。
+
+<a name="ore-calculation"></a>
+
+### 1-1　[銅1 kgに必要な鉱石は？](https://features.bussei.jp/atlas/#balance)
+
+地図の典拠は[既刊01](#source-atlas)。粒子を分離した後の精鉱中の銅を1 kgとし、精鉱そのものや最終製品の質量と区別する。
+
+- [ICA, Life Cycle Assessment Summary Report, Global 2026, p. 5](https://internationalcopper.org/wp-content/uploads/2026/10/ICA-LCA-Global-Summary-2026.pdf#page=5) の典型的な精鉱品位20〜30%の範囲内で乾燥精鉱25%を仮定。銅回収率90%と原鉱品位0.50%は読者が変更できる設定。F = 1/(0.005 × 0.90) kg、C = 1/0.25 kg。T = F − C、尾鉱の銅分率は (F × 0.005 − 1)/T。乾燥重量で閉じる二産物のモデル。廃石、循環水、製錬回収率を含めない。
+- [Capstone Copper, 2025 Q4 Report to Shareholders, MD&A §3.2、PDF通算17ページ](https://capstonecopper.com/wp-content/uploads/2026/03/2025-Q4-Report-to-Shareholders-1.pdf#page=17)。Mantos Blancos の Mill operations と Copper in Concentrate の年計を照合。処理量は千t表示。2025年は 7,293,000/54,793、2024年は 5,866,000/37,744。表の品位と回収率を使った 7,293,000 × 0.0093 × 0.807 は54,734.6943 t。脚注2、3の精算条件と推定方法から、差を測定誤差と断定しない。
+- [Ramírez-Madridほか、Minerals 15 (2025) 1124](https://doi.org/10.3390/min15111124) §§2–3、図1、2。粘土量の異なるM1とM2の応答は同じ符号でない。最大回収率の変化量は要旨の%表現と区別し、§3の記載に従い百分率ポイントで表示。各試験2回。精鉱の重量回収率と銅回収率を分ける。
+
+<a name="source-copper-price"></a>
+
+### 2-1　[銅1 kgはいくら？ 国際価格から電線の材料費へ](https://features.bussei.jp/copper-price/)
+
+- [USGS, MCS 2026 v1.2, p. 72](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page=76) の2025eの440米セント/lbと、[チリ銅委員会（Cochilco）2025年12月31日](https://www.cochilco.cl/web/download/1002/diciembre-2025/15254/rueda-31-12-2025.pdf) のLME年初来平均451.095米セント/lbはそれぞれ100と0.45359237で割る。質量換算は[NIST Handbook 44（2026年版）付録C](<https://www.nist.gov/system/files/documents/2025/12/30/appc-26-HB44-20251222.pdf#page=17>) の国際ポンド。前者は推計であり、目次では下記の通年値を採用。
+- [World Bank, The Pink Sheet, December 2026, pp. 2–3](https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf#page=2) の年平均欄。銅は2024年9,142、2025年9,947、アルミは2,419、2,632米ドル/t。[米連邦準備制度理事会、G.5A、2026年1月5日、Japan 行](https://www.federalreserve.gov/releases/g5a/20260105/) の同じ暦年の年平均は151.4551、149.5686円/米ドル。名目価格。銅価の変化に為替の2年平均を掛けた寄与と、その逆の寄与を合計。日別価格と為替の共分散、実際の購入数量、加工費、税は含まない。
+- [Stamoulisほか、Energies 19 (2026) 6019、表5](https://doi.org/10.3390/en19246019)。抵抗率と密度の単位換算は[第10回](#source-wire)と共通。長さ100 m、銅断面積2 mm²で質量1.792 kg。等抵抗のアルミは断面積に2.82/1.68を掛ける。各質量 × ドル/t × 円/ドル ÷ 1,000。二日間の例と端子試験は教育用の仮定と提案。
+
+<a name="source-copper-footprint"></a>
+
+### 3-1　[銅1 kgをつくると、温室効果ガスはどれだけ出る？](https://features.bussei.jp/copper-footprint/)
+
+- [国際銅協会、Global 2026、表5](https://internationalcopper.org/wp-content/uploads/2026/10/ICA-LCA-Global-Summary-2026.pdf#page=11)。2023年操業の産業平均。表5の右端の製品列（電気銅）のEF 3.1 Climate Change – TotalとFossilを1,000で割る。図6の22%、27%、51%は化石由来分に対する丸め済み構成比。p. 10の電力消費の寄与率とは集計対象が異なる。表2の副産物の配分法を確認。pp. 2、6–7、13の対象範囲に基づき製品比較への転用を限定。
+- [Cochilco, DEPP 24/2025, pp. 5, 14–15](https://www.cochilco.cl/web/download/991/2025/15305/emisiones-de-gases-de-efecto-invernadero-asociadas-a-la-mineria-del-cobre-al-ano-2024.pdf#page=14) のSEN欄の2018〜2024年。1 t CO₂e/MWh = 1 kg CO₂e/kWh。図は仮想工程の kWh/kg × 年別係数。[同 DEPP 17/2025 §6.1](https://www.cochilco.cl/web/download/991/2025/15151/consumo-de-energia-en-la-mineria-del-cobre-actualizacion-ano-2024.pdf#page=27) の102,307 TJを3.6で割りGWhに直し、0.2017を掛けると約5,732 kt CO₂e。両報告は共通の調査に依拠している。
+- [Cujbaほか、Sustainability 18 (2026) 11507](https://doi.org/10.3390/su182211507) の事例研究と結論。採鉱段階の推計値で積み込みの比率は0.810/1.916 ≈ 42.3%。他社報告からの推定を含む。ICAの電気銅の製品原単位とは比較しない。
+
+<a name="source-copper-energy"></a>
+
+### 4-1　[銅1 kgの製造に使うエネルギーをどう測る？](https://features.bussei.jp/copper-energy/)
+
+- [BIPM、SI第9版 v4.01（2026）§2.2](https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf#page=125) の電気素量とアボガドロ定数の積を使い、銅のモル質量は[CIAAW、2024年版](https://ciaaw.org/abridged-atomic-weights.htm) の63.546を用いて0.063546 kg/molとした。標準原子量の幅は伝播させていない。
+- [Naidoo & Sole、Minerals 15 (2025) 957、§1、式1–3](https://doi.org/10.3390/min15090957) の硫酸酸性電解採取。Cu²⁺では z = 2。定電圧、銅1 kgについて、直流電力量は U z F/(3.6 × 10⁶ η M) kWh。0.89 Vは可逆電圧の大きさで、印加値ではない。約2.2 MWh/tを第3章の初期設定に使用。
+- [Chengほか、Sep. Purif. Technol. 354 (2025) 128914、公開要旨](https://doi.org/10.1016/j.seppur.2024.128914)。Cu(I)を経る廃白銅の系では z = 1。0.4 V、99.71%から169.2 kWh/tを再計算。要旨の169.18 kWh/tと比較。精度が示されていない入力の表示桁を超える差は論じない。
+- [Cochilco, DEPP 17/2025 §6.3、図23](https://www.cochilco.cl/web/download/991/2025/15151/consumo-de-energia-en-la-mineria-del-cobre-actualizacion-ano-2024.pdf#page=30) の2024年の選鉱13,079、浸出・溶媒抽出・電解採取13,848 MJ/銅純分tをそれぞれ3,600で割るとkWh/kgになる。[ICA、表3、5](https://internationalcopper.org/wp-content/uploads/2026/10/ICA-LCA-Global-Summary-2026.pdf#page=9) の41,840.09 MJ/tは一次エネルギーの生産に使う化石資源の指標。両者の差は他工程の電力量を意味しない。
+
+### 利用範囲
+
+各機関の公表資料から、計算に必要な数値と比較条件を抽出し、説明・図・試算は独自に作成した。Cochilcoの相場表は末尾の出典表示条件に従い機関名を表示。USGSの統計の扱いは下記の共通手順に従う。価格系列、産業報告と論文の原表・画像・本文・原データファイルは再配布しない。第三者データや要旨のみ確認した論文について、全文や図を再利用できるとはみなさない。
 
 ## データの取得と検証
 

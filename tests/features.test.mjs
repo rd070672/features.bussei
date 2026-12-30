@@ -46,7 +46,7 @@ for(const prefix of ['','en/'])test('特集一覧と二つの目次、既刊・�
   for(const g of plan){
     assert.ok(main(html).includes('id="'+g.id+'" data-subject href="'+base+'materials/#'+g.id+'"'))
     assert.ok(first.includes('href="#'+g.id+'"')&&first.includes('id="'+g.id+'"'))
-    for(const [,,id] of g.topics)assert.ok(main(read(prefix+id+'/')).includes('href="'+base+'materials/#'+g.id+'"'))
+    for(const [,,id] of g.topics)assert.ok(main(read(prefix+id+'/')).includes('href="'+base+'materials/#'+(id==='atlas'?'ore':g.id)+'"'))
   }
   assert.equal((second.match(/<small>(準備中|In preparation)<\/small>/g)||[]).length,11)
   for(const chapter of prizes){
