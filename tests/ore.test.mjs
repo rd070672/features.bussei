@@ -46,3 +46,12 @@ for(const en of [false,true])test('公開済み順に序章と各論を結ぶ。
     }
   }
 })
+
+import {abu,toTa} from '../rare-metal-scarcity.mjs'
+test('Sn/Taの分母、酸化物と元素の質量、二段の分配と精鉱量を照合',()=>{
+  assert.equal(data.Sn.rows.WLD[0]/data.Ta.rows.WLD[0],116)
+  close(252*toTa,206.381153894)
+  assert.deepEqual(abu.map(r=>(r[3]*r[4]*100).toFixed(2)),['81.18','80.47'])
+  assert.deepEqual(abu.map((r,i)=>(r[0]*[.8118,.8047][i]*1000/r[2]).toFixed(3)),['3.289','3.233'])
+  assert.equal((243.6/21.3).toFixed(1),'11.4')
+})

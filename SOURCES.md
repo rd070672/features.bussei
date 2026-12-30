@@ -429,3 +429,13 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [2024 Annual Information Form](https://capstonecopper.com/wp-content/uploads/2025/03/2024-Annual-Information-Form.pdf#page=38)のPDF pp.38、42–43、45で鉱物組成、埋蔵量のカットオフ、ミル、濃縮と設計処理量を確認。[2024年7月の停止と設備増設](https://capstonecopper.com/wp-content/uploads/2024/10/Capstone-Copper-Corp-Results-News-Release-2024-Q3-1.pdf#page=4)の寄与は因果推定していない。
 - [Minerals (2024) 式9](https://www.mdpi.com/2075-163x/14/12/1226)に粉砕系統の粒径を代入。同一仕事指数、出口250 µm、入口4,000と11,000 µmで比は1.13233。論文の鉱山は別で、数値は上記報告書から採用。
 - [Energies (2026) 式5、6](https://www.mdpi.com/1996-1073/19/20/4983)の加法的LMDIを独自に適用。両年のモデル値の対数平均に処理量、品位、実収率の各変化比の自然対数を掛ける。合計は年計のモデル値の差17,103.13 t。実収率の感度試算は同一処理量・同一銅量に限定。
+
+<a name="source-rare-metal-scarcity"></a>
+
+### 1-2　[レアメタルは本当に希少なのか？](https://features.bussei.jp/rare-metal-scarcity/)
+
+2026年12月30日確認。[日英本文と図の計算](rare-metal-scarcity.mjs)、[検算](tests/ore.test.mjs)。原表や論文の図は再配布せず、引用元の該当箇所から数値を抽出して独自に計算・作図した。
+
+- [JOGMEC NEWS PLUS 29 (2025)](https://www.jogmec.go.jp/about/publish/jogmec-news-plus/plus_vol29.html) の国内の分類、[Teixeiraほか (2026) 補足表2](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-026-73294-8/MediaObjects/41467_2026_73294_MOESM1_ESM.pdf#page=8) の集録値、USGS 2026のTa・Sn・Nb。地殻存在度は質量ppm、鉱山生産は2025年推計の金属純分t。同じ鉱山の組成や生産実績に読み替えない。
+- [Hassanほか (2025) 表9](https://www.nature.com/articles/s41598-025-92819-7.pdf#page=14)の当該試料（75 µm未満）の行。Ta₂O₅原鉱品位は表1の0.025%と区別し0.0252%、Nb₂O₅は0.009%。[CIAAWの簡約原子量](https://ciaaw.org/abridged-atomic-weights.htm)でTaは原鉱約206 ppm。遠心選鉱と磁選の各回収率からTaは0.857×0.9473、Nbは0.8435×0.954。表9の総回収率を使うと乾燥原鉱1 t当たり精鉱3.289 kgと3.233 kg。別々の逆算値で、実測された精鉱量ではない。表7は最終精鉱の酸化物換算値。
+- [磁選の比較実験](https://www.mdpi.com/2075-163x/15/2/114)の捕捉機構、[Ta₂O₅電極の面積式](https://www.mdpi.com/1424-8220/24/8/2544)、[Wangほか (2025) 要旨](https://doi.org/10.1016/j.mtcomm.2025.112980)の面積当たりの容量を参照。100 Vは化成条件。原料消費量や製品の信頼性の改善とはみなさない。
