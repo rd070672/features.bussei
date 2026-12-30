@@ -497,3 +497,15 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [OECD Supply Chain Resilience Review 2025](https://www.oecd.org/en/publications/oecd-supply-chain-resilience-review_94e3a8ea-en/full-report/understanding-trade-dependency-and-the-impacts-of-disruptions_b1b5743d.html) のHHIを精鉱輸入の銅量に適用。相手国別の丸め値を固定して残余国を除いた二乗和と一括した二乗和で挟む。等分散・等相関のモデルは本稿で導出。共分散の対角項はσ²H、非対角項はρσ²(1−H)。標準偏差の比を表示する。観測された相関ではない。
 - [三菱商事 Annual Financial Report 2025](https://www.mitsubishicorp.com/jp/en/ir/library/afr/assets_r24/pdf/afr2025.pdf#page=8)、[Anglo American、Q4 2024 Production Report、2025年公表](https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group-v9/PLC/media/press-release/releases/2025pr/q4-2024-production-report.pdf#page=7) の100%基準、脚注7と生産・支払対象・販売を区別。40%×306,300 tは持分換算。[JOGMEC、2026年3月11日](https://www.jogmec.go.jp/news/release/release_01236.html) の40%はオプションで、初期6年の平均精鉱量715,000 tの40%が286,000 t、銅約77,000 t。日本着の実績に換算しない。
 - [Suyantaraほか 2024、原著要旨](https://doi.org/10.1063/5.0235818) の二鉱物試験。泡への分配87%、23%。銅の存在比を仮定した残留分は0.77(1−x)+0.13x。[JOGMEC、2025年12月](https://www.jogmec.go.jp/news/release/release_01276.html) のチリ銅公社との取り組みは別件。各資料は出典を明記した短い数値参照と独自の解説・再計算に限定。
+
+<a name="source-copper-aluminium-joints"></a>
+
+### 2-4　[銅をアルミニウムに置き換えられるか？](https://features.bussei.jp/copper-aluminium-joints/)
+
+2026年12月30日確認。[本文と図表](copper-aluminium-joints.mjs)、[検算](tests/ore.test.mjs)。原報の図版・表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
+
+- [Stamoulisほか、Energies 19 (2026), 6019、表5](https://www.mdpi.com/1996-1073/19/24/6019) の20 °Cの抵抗率と密度。抵抗率をnΩ·m、長さをmm、断面積をmm²で入れると抵抗の数値はµΩ。幅50 mm、長さ300 mm、銅厚2 mmを比較基準とした本稿の計算。等抵抗のアルミ厚3.35714… mm。厚さ4 mmでは抵抗差8.1 µΩ。増分を3、6、12 µΩとした交点は約111、222、444 mm。増分は仮定。両端の値を長さの異なる試料から求める方法は検証案。
+- [World Bank、Pink Sheet、2026年12月、pp. 2–3](https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf#page=2) のLME地金年平均（2025年）9,947、2,632 USD/t。銅0.2688 kg、アルミ4 mmは0.162 kg。比較の差額は未丸めの2.6737536−0.426384＝2.2473696米ドル。
+- [Sampaioほか、Metals 15 (2025), 521](https://www.mdpi.com/2075-4701/15/5/521) 図3–4、式5–6、図12。C11000とAA6082-T6での理論比2.3と板厚比2.5。5 N·mと20 N·mは当該試験の比較条件。熱収支は静止した等方性導体の体積内でジュール発熱だけを残した微分形。[G. Kumarほか、J. Mater. Sci. 61 (2026)、要旨](https://doi.org/10.1007/s10853-026-12730-y) の母相の最大15%は別の過時効試料。
+- [N. Kumarほか、2024](https://doi.org/10.1016/j.jajp.2024.100250)（[公開原著](https://wrap.warwick.ac.uk/id/eprint/187572/1/1-s2.0-S2666330924000669-main.pdf)、CC BY 4.0）。実験節の寸法に紛らわしい記述があるため、タブ0.3 mm・母線1.5 mmは要旨と図2cを照合。図17と本文の150/200 A、180秒の抵抗を転記し瞬時電力を計算。図18の異種接合の表面温度は絶対的な温度表示で、周囲からの温度差に変換しない。銅同士の温度の記述には本文と結論の間に差があり数値比較から除外。抵抗差を板と界面に分解していない。
+- [Sinhmarほか、J. Energy Storage 104 (2024)、原著要旨](https://doi.org/10.1016/j.est.2024.114436)。溶接出力と通電電流は別。2,000 Wの試料を基準とする2,200 Wの試料の相対増加率のみ。全資料とも図表の転載は行わず、数値に出典を付し計算と模式図は本サイトで作成。

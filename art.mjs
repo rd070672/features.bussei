@@ -3,6 +3,17 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
+ 'copper-aluminium-joints':`<g class="full-diagram" stroke-width="1.7">
+  <path d="M39 167 252 88 302 117 89 197Z" fill="#b66945" stroke="#ffcb95"/>
+  <path d="M39 167v16l50 29 213-79v-16l-213 80Z" fill="#884b35" stroke="#ffcb95"/>
+  <path d="M89 197v15M39 175l50 30 213-80" stroke="#ffcb95"/>
+  <path d="M161 102 369 26 420 55 211 132Z" fill="#7ea7b3" stroke="#c2e0e6"/>
+  <path d="M161 102v24l50 30 209-77V55l-209 77Z" stroke="#c2e0e6" fill="#406378"/>
+  <path d="M211 132v24M161 114l50 30 209-77" stroke="#c2e0e6"/>
+  ${repeat(2,i=>`<g transform="translate(${226+i*47} ${103-i*17})"><ellipse rx="14" ry="8" fill="#26435b"/><path d="M-12 -10l11 -6 12 5v14L0 9 -12 3Z" fill="#456171" stroke="#f2efdb"/><path d="M-12 -9 0 -3 11 -10M0 -3V9" stroke="#f2efdb"/></g>`)}
+  <path d="M130 121v27M347 143V95" stroke-dasharray="3 4" stroke="${gold}"/>
+  ${node(130,92,'Cu')}${node(347,170,'Al')}
+ </g>`,
  'japan-metal-supply':`<g class="full-diagram" stroke-width="1.7">
   <path d="M36 158H283l28-17h104l-46 54H84Z" fill="#205867"/>
   <path d="M56 175H385M44 203h349M89 213h237" opacity=".65"/>

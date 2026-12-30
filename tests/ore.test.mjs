@@ -145,3 +145,23 @@ test('電気銅の収支と精鉱の輸入集中度、相関仮定、権益、�
   close(retained(.1),.706)
   close(retained(.3),.578)
 })
+
+import {barMetal,equalResistanceArea,allowance,crossover,measured,watts} from '../copper-aluminium-joints.mjs'
+test('母線の抵抗・質量・価格と両端の許容増分、タブ溶接試験の電力',()=>{
+  const cu=barMetal('Cu',100),eq=barMetal('Al',equalResistanceArea),al=barMetal('Al',200)
+  close(cu.resistance,50.4)
+  close(eq.resistance,cu.resistance)
+  close(al.resistance,42.3)
+  close(eq.kg,.135964285714)
+  close(al.kg,.162)
+  close(cu.usd-al.usd,2.2473696)
+  close(allowance(300),8.1)
+  close(6-allowance(100),3.3)
+  close(6-allowance(300),-2.1)
+  assert.equal(crossover(6,100),null)
+  assert.equal(crossover(6,equalResistanceArea),null)
+  for(const r of [3,6,12])close(allowance(crossover(r)),r)
+  assert.equal(Math.round(crossover(6)),222)
+  assert.deepEqual(measured.slice(1,3).map(r=>watts(r[2],200).toFixed(2)),['3.02','3.73'])
+  assert.deepEqual(measured.slice(1,3).map(r=>watts(r[1],150).toFixed(2)),['1.54','1.90'])
+})
