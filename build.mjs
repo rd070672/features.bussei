@@ -1,3 +1,4 @@
+import {analyticsScript} from './analytics.mjs'
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
 import {collections,collectionPages} from './collections.mjs'
 import {copperFigure,copperRail} from './copper-views.mjs'
@@ -213,7 +214,7 @@ ${['',first.id,...series].includes(slug)?'<link rel="stylesheet" href="/atlas.cs
 ${isArticle&&!cuPage&&!features.some(f=>f.slug===slug)?'<script type="module" src="/interactive.mjs"></script>':''}
 ${cuPage?'<link rel="stylesheet" href="/copper.css"><script type="module" src="/copper-ui.mjs"></script>':''}
 <script defer src="/site.js"></script>
-</head>
+<script>${analyticsScript('https://features.bussei.jp')}</script></head>
 <body>
 ${body}
 </body></html>
