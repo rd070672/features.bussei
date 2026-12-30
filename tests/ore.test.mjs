@@ -259,3 +259,32 @@ test('アルミニウムの物質収支、電解量、電力原単位と原報�
  assert.equal(heat42(256,128).toFixed(2),'4.13')
  assert.equal(heat42(215,112).toFixed(2),'4.03')
 })
+
+import {mol43,capacity43,inventory43,activeLi43,lifetime43,mass43} from '../battery-mineral-demand.mjs'
+test('正極の比容量、ICCTの丸めた係数と寿命換算を別に検算',()=>{
+ close(mol43[0],97.2795)
+ close(mol43[1],157.755)
+ close(capacity43(mol43[0]),275.5100627)
+ close(capacity43(mol43[1]),169.8930693)
+ close(activeLi43[0],99.0844822)
+ close(activeLi43[1],83.3186865)
+ assert.equal(mass43(inventory43[0][1],60),mass43(inventory43[0][2],75))
+ assert.equal(mass43(.1,60,100000),mass43(.08,60,125000))
+ assert.equal((21.6*(3*1.008+30.974+4*15.999)/30.974).toFixed(1),'68.3')
+ close(lifetime43(.08,1000,.9),.088888889)
+})
+
+import {current44,area44,kg44,rho44,loop44,split44,loss44} from '../data-centre-copper.mjs'
+test('MGXの片道抵抗と往復インダクタンス、分岐・温度・電流変動を検算',()=>{
+ close(current44(75.6,54),1400)
+ close(current44(1000,800),1250)
+ close(loop44(20)*1e6,60)
+ close(1400*loop44(20),.084)
+ close(area44*1e6,520.91743247)
+ close(kg44,8.243101635)
+ for (const [i,w] of [117.6,55.125,29.4].entries())close(loss44(split44[i]),w)
+ close(loss44(split44[0],65),135.730456529)
+ close(rho44(65)/rho44(25),135.730456529/117.6)
+ close((700**2+1400**2)*loop44(20)/2,73.5)
+ close(8.3e-9*20*700/100e-6,1.162)
+})

@@ -1,3 +1,5 @@
+import {story44} from './data-centre-copper.mjs'
+import {story43} from './battery-mineral-demand.mjs'
 import {story42} from './aluminium-electricity.mjs'
 import {story41} from './copper-electrowinning.mjs'
 import {story34} from './hydrogen-steel-emissions.mjs'
@@ -65,6 +67,8 @@ export function articles(en,data){
     'hydrogen-steel-emissions':story34({t,link,notes,en}),
     'copper-electrowinning':story41({t,link,notes,en}),
     'aluminium-electricity':story42({t,link,notes,en}),
+    'battery-mineral-demand':story43({t,link,notes,en}),
+    'data-centre-copper':story44({t,link,notes,en}),
     atlas:atlasArticle({t,link,page,notes,app,annual,land,data,en}),
     rarity:{
       question:t('地殻に同じくらい含まれている元素でも、鉱山での生産量に差がつくのはなぜか。','Why can two metals with similar abundances in the crust have such different mine outputs?'),

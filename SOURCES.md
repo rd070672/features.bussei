@@ -561,7 +561,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 2026年12月30日確認。[本文・図表・出典](copper-electrowinning.mjs)、[検算](tests/ore.test.mjs)。原報の図表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
 
-- [WSP La Caridad (2025)](https://www.sec.gov/Archives/edgar/data/1001838/000155837025002017/scco-20241231xex96d7.pdf#page=285) `14.2.6、表14.9。区別したのは定格35 kA、通常1.8–2.0 V、公称64.26 t/d、設計84 t/d、2023年実績。90%は照合用の仮定。[WSP Buenavista (2025)](https://www.sec.gov/Archives/edgar/data/1001838/000155837025002017/scco-20241231xex96d6.pdf#page=214) 表14.13の空欄は欠測。65.5%の集計と仮定を置いた合算64.3%を区別。
+- [WSP La Caridad (2025)](https://www.sec.gov/Archives/edgar/data/1001838/000155837025002017/scco-20241231xex96d7.pdf#page=285) 14.2.6節、表14.9。区別したのは定格35 kA、通常1.8–2.0 V、公称64.26 t/d、設計84 t/d、2023年実績。90%は照合用の仮定。[WSP Buenavista (2025)](https://www.sec.gov/Archives/edgar/data/1001838/000155837025002017/scco-20241231xex96d6.pdf#page=214) 表14.13の空欄は欠測。65.5%の集計と仮定を置いた合算64.3%を区別。
 - [Naidoo & Sole (2025)](https://doi.org/10.3390/min15090957)、[Ye & Chen (2024)](https://doi.org/10.1016/j.surfin.2024.105297)要旨の模擬試験と[Morellら (2026)](https://doi.org/10.1016/j.cep.2026.110761)図3B1と25 L試験。陽極の製法、電流効率、純度を分けた。電極電位は[IUPAC 2025](https://doi.org/10.1351/goldbook.09068)により試算。[原子量](https://ciaaw.org/abridged-atomic-weights.htm)と[ファラデー定数](https://doi.org/10.1063/5.0279860)はelectrochemical-units.mjsを参照。
 
 <a name="source-aluminium-electricity"></a>
@@ -573,3 +573,23 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [Alba 2025](https://www.albasmelter.com/uploads/ESGReport2025_1.pdf#page=59) の全体と電解ラインを分離。[Cuiら](https://icsoba.org/assets/files/publications/2025/Papers/AL12%20-%20Application%20of%20RuC%20Technology%20in%20600%20kA%20Aluminium%20Reduction%20Cells.pdf) の600 kA級の範囲から試算。94%は仮定。
 - [Depreeらの原報](https://enpot.com/assets/Depree-2024-A-Method-of-Cell-Heat-Balance-Control.pdf#page=4) p.422の112 kAの例は式に従い4.03 Vと再計算し表3に照合。本文の4.13 Vと区別。表1の放熱内訳と合計には各2 kWの差がある。
 - [電解槽の反応と内張り](https://www.mdpi.com/2075-4701/15/3/278) の式1–5と[二次合金の回収想定](https://doi.org/10.1016/j.wasman.2024.04.023) を区別。
+
+<a name="source-battery-mineral-demand"></a>
+
+### 4-3　[電池材料の進化は資源制約を解消できるか？](https://features.bussei.jp/battery-mineral-demand/)
+
+2026年12月30日確認。[本文・図表・出典](battery-mineral-demand.mjs)、[検算](tests/ore.test.mjs)。原報の図表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
+
+- [ICCT 2024 表A3–A4](https://theicct.org/wp-content/uploads/2024/02/ID-85-%E2%80%93-EV-supply-chain-Report-Letter-70112-v3.pdf#page=44) は米国向け想定。60/75 kWh、台数、平均放電量は独自例。リンは元素質量。表にない鉄などをゼロ扱いしない。
+- [Gorschらの分解研究](https://doi.org/10.1016/j.xcrp.2025.102453) の表1、正極比較用の720/528 Wh/kg、[構造の総説](https://doi.org/10.3390/ijms27156797) と[別セルの劣化試験](https://doi.org/10.1016/j.jpowsour.2024.234185) を区別。ICCTとセルの差から筐体の質量を推定しない。
+- [IEA 2025](https://www.iea.org/reports/global-critical-minerals-outlook-2025/beyond-nmc-batteries-supply-chain-issues-for-emerging-battery-technologies) の供給集中・リン酸の見通しと[IEA 2026](https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries) の導入実績を区別。
+
+<a name="source-data-centre-copper"></a>
+
+### 4-4　[AIデータセンターはなぜ大量の銅を必要とするのか？](https://features.bussei.jp/data-centre-copper/)
+
+2026年12月30日確認。[本文・図表・出典](data-centre-copper.mjs)、[検算](tests/ore.test.mjs)。原報の図表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
+
+- [OCP MGX 2024 表8-3](https://www.opencompute.org/documents/mgx-accelerated-computing-rack-and-trays-specification-101024-pdf/#page=36) の抵抗は片道、インダクタンスは往復。いずれも計算値。20 RUの給電と電流波形は独自例。[軟質銅の密度](https://www.kemper-group.com/de-de/content/04-produkte/walzprodukte/datenblaetter/datenblatt-cu-etp-03-2024.pdf#page=2) と[抵抗率の近似式](https://doi.org/10.3390/electronics15194423) による均一導体換算。実機の設計図や実測重量ではない。
+- [Latifら](https://arxiv.org/abs/2507.16781) はプレプリント。GPU Burnの計算機平均値と構成差を照合。[Wadehraらの要旨](https://experts.mcmaster.ca/scholarly-works/3626002) は別用途。
+- [NVIDIA 2025](https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/) のラック母線と列への給電、[OCP Mt. Diablo 2026](https://www.opencompute.org/documents/mt-diablo-disaggregated-power-rack-specification-v1-0-0/) の8.1.2–3、[IEA 2025 Box 2.1](https://www.iea.org/files/ef5e9b70-3374-4caa-ba9d-19c72253bfc4/GlobalCriticalMineralsOutlook2025.pdf#page=111) の従来型を含む2030年の年需要を区別。
