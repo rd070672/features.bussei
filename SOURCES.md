@@ -639,3 +639,33 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - 図3　[Zhongほか（2025）](https://doi.org/10.1038/s41467-025-67826-x) 要旨と図4f。5.9 fJ/bit × 110または130 Gbit/s＝0.649または0.767 mW。駆動回路などを除いた例。[Olszewskiほか（2026）](https://doi.org/10.1038/s41563-026-02718-z) 要旨で基板温度とマイクロ波損失の関係を確認。
 - 図4　[NASAによるアルテミスI調査（2024）](https://www.nasa.gov/missions/artemis/nasa-identifies-cause-of-artemis-i-orion-heat-shield-char-loss/)、[2026年7月の技術報告要旨](https://ntrs.nasa.gov/citations/20260006849)、[アルテミスII飛行後の解析（2026年10月）](https://www.nasa.gov/missions/artemis/artemis-2/rigorous-analysis-confirms-nasas-artemis-ii-heat-shield-performance/) を照合。模式図に温度・圧力の数値尺度はない。
 - 図5　[NASA Glennの発振器の試験報告](https://science.nasa.gov/science-research/science-enabling-technology/technology-highlights/electronics-demonstrate-operability-in-simulated-venus-conditions/) のGEER試験は2016年4月、521 h ÷ 24＝約21.7日。[NASAの2023年資料](https://ntrs.nasa.gov/citations/20230009203) のクロック回路60日と別掲。[システムの要求](https://ntrs.nasa.gov/citations/20220011738)と部品の試験は区別した。宇宙服は[NASA NTRS 20230000758](https://ntrs.nasa.gov/citations/20230000758) の模擬粒子による比較。
+
+<a name="source-blue-led"></a>
+### 1-1　[なぜ青色LEDは難しかったのか？](https://features.bussei.jp/nobel/blue-led/)
+
+2026年12月31日照合。日英の段落・図ごとの書誌・該当箇所は [blue-led.mjs](blue-led.mjs)。原著と選考資料から事実・数値を引用し、図は独自作成。原図・写真・本文・データセットの転載や再配布は行わない。
+
+- 図1は [Gavirneniら (2026) 図1、5、6](https://doi.org/10.1038/s44172-026-00661-0)。直径6 µm、SiO₂（3個）とSU-8（4個）の平均のピークWPEと対応する電流密度の概数。KOH併用群を混ぜず、個別値と誤差は推定しない。[Yanら (2026)](https://doi.org/10.1038/s41566-026-01990-4) の外部量子効率は別指標。
+- 図2、5は [1994年の原著抄録](https://doi.org/10.1063/1.111832) と [NIST](https://physics.nist.gov/cuu/pdf/wallet_2022.pdf) から hc/λ と (Pλ/hc)/(I/e)。530、630 nm は比較用、450 nmも単色近似。図3は [2014年選考資料 図3](https://www.nobelprize.org/uploads/2018/06/advanced-physicsprize2014.pdf) で層順を確認。
+- 図4は [1989年](https://doi.org/10.1143/JJAP.28.L2112) と [1992年](https://doi.org/10.1143/JJAP.31.L139) の正孔濃度（cm⁻³）と移動度（cm²/(V s)）から単一キャリア近似。ρ = 1/(e p μₚ)。[NISTのホール測定](https://www.nist.gov/pml/nanoscale-device-characterization-division/popular-links/hall-effect/hall-effect)で換算式を照合し、原著の概数と計算値を併記。
+- 図6は [ABCモデル](https://pmc.ncbi.nlm.nih.gov/articles/PMC8064358/) の無次元化で x = n/√(A/C)、r = √(AC)/B、η = x/(r+x+rx²)。r は例示。図7は同じ円柱で側面積を体積で割った 4/d。明所視の測光は [NIST](https://www.nist.gov/pml/sensor-science/optical-radiation/realization-candela) で照合。
+
+<a name="source-lithium-ion-voltage"></a>
+### 1-2　[リチウムイオン電池の電圧を決めるのは何か？](https://features.bussei.jp/nobel/lithium-ion-voltage/)
+
+2026年12月31日照合。書誌、段落別の出典、再計算は [lithium-ion-voltage.mjs](lithium-ion-voltage.mjs)。文献の報告値と当サイトの計算を分け、原著の図版・本文・データセットは転載、再配布しない。
+
+- 図1は [2019年の選考解説](https://www.nobelprize.org/uploads/2019/10/popular-chemistryprize2019.pdf)、[MIT 講義13](https://ocw.mit.edu/courses/10-626-electrochemical-energy-systems-spring-2014/e87e16b891cb649be6032e375c30e322_MIT10_626S14_Lec13_Lithi.pdf)、[黒鉛の図3A](https://pmc.ncbi.nlm.nih.gov/articles/PMC7500179/) の概数で同一基準の正極と負極の差。図2は [TiS₂ (1976)](https://doi.org/10.1126/science.192.4244.1126)、[LiCoO₂ (1980)](https://doi.org/10.1016/0025-5408(80)90012-4)、[選考資料 (2019)](https://www.nobelprize.org/uploads/2019/10/advanced-chemistryprize2019-2.pdf)、[吉野らの米国特許](https://patents.google.com/patent/US4668595A/en) から。1985年の炭素の種類は選考資料による。
+- 図3はLi、Co、Oを6.94、58.933、15.999とし Δx F/(3.6 M) を計算。[2026年の総説](https://pmc.ncbi.nlm.nih.gov/articles/PMC13378681/) と照合。図4の205、179 mAh/gと81.9、63.5%は [4.6 Vでの比較 (2026) 抄録](https://doi.org/10.1021/acsami.6c16435)。標本数と誤差は推定しない。
+- 図5、6は上記MIT資料と[正則溶液の論文](https://pmc.ncbi.nlm.nih.gov/articles/PMC6375981/)から。基準の線形項を除き g/(RT)=x ln x+(1−x) ln(1−x)+wx(1−x)、w=0,3。298.15 K。w=3では左右対称なので左の極小を二分法で求め、右端は1から引く。共存区間では共通接線の傾き0を使い、その外は微分して −1/F 倍。てこの法則はサイト基準。理想例でありLFPの定量曲線ではない。
+- 図7は [Rehmら (2025) 図1と本文](https://doi.org/10.1016/j.jpowsour.2025.236290) のLIB_HEに限定。図8は2 mVを仮定した局所の誤差伝播。2026年の[黒鉛の動作中観察](https://doi.org/10.1038/s41586-026-10862-4) と[NMCのヒステリシス比較](https://doi.org/10.1149/1945-7111/ae94f2)は別実験として扱った。
+
+<a name="source-giant-magnetoresistance"></a>
+### 1-3　[磁化の向きでなぜ抵抗が変わるのか？](https://features.bussei.jp/nobel/giant-magnetoresistance/)
+
+2026年12月31日照合。書誌、参照箇所、図表の計算は [giant-magnetoresistance.mjs](giant-magnetoresistance.mjs)。報告値・定義に基づく独自の表と模式図を使用。論文・授賞資料の文章、図版、データセットの転載や再配布はしない。
+
+- 図1は [Baibichら (1988) p. 2473 図2の説明と本文](https://nucssp.rmki.kfki.hu/articles/catalog/88/baibich.prl.61.2472.1988.pdf#page=2)。ゼロ磁場54、変化幅約23（µΩ cm）。銀保護膜の補正なし。−23/54 と +23/(54−23) の比較で、図のデジタイズは行わない。図2、3は[Binaschら (1989)](https://doi.org/10.1103/PhysRevB.39.4828)、[Grünberg講演 図8–9](https://www.nobelprize.org/uploads/2018/06/grunberg_lecture.pdf#page=9)、[2007年の選考資料 p. 4](https://www.nobelprize.org/uploads/2018/06/advanced-physicsprize2007-1.pdf#page=4)で照合。温度、繰り返し数、磁場方向を区別した。
+- 図4、5、8は[Fert講演](https://www.nobelprize.org/uploads/2017/07/fert_lecture-1.pdf)と[総説](https://pmc.ncbi.nlm.nih.gov/articles/PMC4934330/)に基づく膜面垂直通電の仮想例。抵抗の単位はΩ。二経路 (2r+s, 2R+s)、(r+R+s, r+R+s) を各々並列合成。r=1、R=4。片方の層の選択性だけを反転すると両配置が入れ替わる。[Sutoら (2024)](https://doi.org/10.1063/5.0207980) は室温の符号を対照。
+- 図6、7は[AMR](https://pmc.ncbi.nlm.nih.gov/articles/PMC6122149/) と[余弦近似](https://doi.org/10.1103/PhysRevB.60.9224)、[層間結合 Eqs. 2.9–2.13](https://pure.tue.nl/ws/portalfiles/portal/46838941/474238-1.pdf#page=19)。Jは文献の負の交換定数の絶対値。m = max(−1,min(1,H/Hₛ))、u = 1−m²。均一回転、異方性なし。角度は度からラジアンに換算。感度例は1 mA × 1 Ω × (cos 80° − cos 100°)/2。
+- 2026年の[銅下地のGMR](https://doi.org/10.1063/5.0319854) と[レーザー熱処理のAMR](https://doi.org/10.1063/5.0304815) は別の指標。原著の抄録から確認できる範囲に限り記述した。

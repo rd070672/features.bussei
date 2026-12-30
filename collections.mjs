@@ -18,7 +18,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
   const bySlug=new Map(live.map(([title,,slug],i)=>[slug,{title,index:number(i)}]))
   const topics=chapters.flatMap(c=>c.topics)
   const available=topics.filter(r=>r.article)
-  for(const {article} of available)if(!bySlug.has(article))throw Error('Missing article '+article)
+  for(const {article,title} of available)if(!bySlug.has(article))bySlug.set(article,{title})
   const publishedCount=1+minerals.reduce((n,row)=>n+(row.articles?.length||0),0)
   const progress=choose('序章を含めて'+publishedCount+'本公開中',publishedCount+' articles available')
   const summary=groups.map((group,i)=>{

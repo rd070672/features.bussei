@@ -2,9 +2,9 @@
   {
     "id": "light-power", "name": "光る、蓄える、読み出す",
     "topics": [
-      {"id": "N01", "title": "なぜ青色LEDは難しかったのか？", "prizes": ["P2014"]},
-      {"id": "N02", "title": "リチウムイオン電池の電圧を決めるのは何か？", "prizes": ["C2019"]},
-      {"id": "N03", "title": "磁化の向きでなぜ抵抗が変わるのか？", "prizes": ["P2007"]}
+      {"id": "N01", "title": "なぜ青色LEDは難しかったのか？", "prizes": ["P2014"], "article": "blue-led"},
+      {"id": "N02", "title": "リチウムイオン電池の電圧を決めるのは何か？", "prizes": ["C2019"], "article": "lithium-ion-voltage"},
+      {"id": "N03", "title": "磁化の向きでなぜ抵抗が変わるのか？", "prizes": ["P2007"], "article": "giant-magnetoresistance"}
     ]
   },
   {

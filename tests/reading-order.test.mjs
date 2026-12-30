@@ -1,4 +1,4 @@
-import {route} from '../routes.mjs'
+import {route,standalone} from '../routes.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -16,7 +16,7 @@ const methods=read('SOURCES.md')
 test('資料と再現方法は分野順。各記事の照合先に同じ番号・題名・URLを付ける',()=>{
   const anchors=[...methods.matchAll(/<a name="source-([a-z-]+)"/g)].map(m=>m[1])
   const added=JSON.parse(read('copper-archive.json')).map(c=>c.slug).filter(id=>!slugs.includes(id))
-  assert.deepEqual(anchors,[...slugs,...added,...JSON.parse(read('mineral-plan.json')).flatMap(g=>g.articles||[]),'nobel-introduction','future-introduction'])
+  assert.deepEqual(anchors,[...slugs,...added,...JSON.parse(read('mineral-plan.json')).flatMap(g=>g.articles||[]),'nobel-introduction','future-introduction',...standalone])
   for(const group of plan)for(const [title,,slug] of group.topics){
     assert.ok(methods.includes('### '+number(slug)+'　['+title+'](https://features.bussei.jp/'+route(slug)+'/)'))
   }

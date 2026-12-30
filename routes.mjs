@@ -11,7 +11,10 @@ const add=(id,path)=>{
   routes.set(id,path)
 }
 for(const id of ['atlas',...metals.flatMap(c=>c.articles||[])])add(id,'metals/'+id)
-for(const {article,slug} of discoveries.flatMap(c=>c.topics))if(article)add(article,'nobel/'+(slug||article))
+const prizeTopics=discoveries.flatMap(c=>c.topics).filter(t=>t.article)
+for(const {article,slug} of prizeTopics)add(article,'nobel/'+(slug||article))
+// The tunnelling feature is also a numbered item in the original data archive.
+export const standalone=prizeTopics.filter(r=>r.article!=='nobel').map(r=>r.article)
 
 export const introId='nobel-introduction'
 export const introTitle='ノーベル賞を12の実験で読む'
@@ -25,7 +28,7 @@ export const route=id=>routes.get(id)??id
 export const pagePath=id=>id?route(id)+'/':''
 // A path now occupied by an index must never be emitted as a redirect.
 const occupied=new Set(routes.values())
-export const moved=[...routes.keys()].filter(id=>id!==introId&&id!==futureIntro&&!occupied.has(id))
+export const moved=[...routes.keys()].filter(id=>id!==introId&&id!==futureIntro&&!standalone.includes(id)&&!occupied.has(id))
 
 export function redirectPage(lang,dest){
   const title=lang==='ja'?'移動先を開く':'Continue to the new address'

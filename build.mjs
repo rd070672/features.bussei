@@ -1,7 +1,7 @@
 import {futureArticle} from './future-intro.mjs'
 import {analyticsScript} from './analytics.mjs'
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
-import {metals as minerals,discoveries as chapters,introId,introTitle,futureIntro,pagePath,moved,redirectPage} from './routes.mjs'
+import {metals as minerals,discoveries as chapters,introId,introTitle,futureIntro,standalone,pagePath,moved,redirectPage} from './routes.mjs'
 import {collections,collectionPages,prizeRail} from './collections.mjs'
 import {copperFigure,copperRail} from './copper-views.mjs'
 import {atlasRail} from './mineral-index.mjs'
@@ -29,7 +29,8 @@ const archive=JSON.parse(read('copper-archive.json'))
 const copperRows=archive.map(c=>[c.title,'',c.slug])
 const features=minerals.flatMap((chapter,i)=>(chapter.articles||[]).map((slug,j)=>({slug,topic:chapter.topics[j],chapter,i,j})))
 const series=['atlas',...features.map(r=>r.slug)]
-const published=[...live,[introTitle,'',introId],...copperRows,...features.map(r=>[r.topic,'',r.slug])]
+const prizeRows=chapters.flatMap(c=>c.topics.filter(t=>standalone.includes(t.article)).map(t=>[t.title,'',t.article]))
+const published=[...live,[introTitle,'',introId],...copperRows,...features.map(r=>[r.topic,'',r.slug]),...prizeRows]
 if(new Set(published.map(row=>row[2])).size!==published.length || new Set(minerals.map(r=>r.id)).size!==minerals.length)throw Error('Duplicate article path')
 mkdirSync(new URL('en/',dist),{recursive:true})
 mkdirSync(new URL('cards/',dist),{recursive:true})
@@ -50,7 +51,7 @@ for (const lang of ['ja','en']) {
   const choose=(ja,eng)=>en?eng:ja
   const stories=articles(en,data)
   const href=id=>'/'+prefix+pagePath(id)
-  const headline=text=>en?text:text.replace(/(ノーベル賞を|12の実験で|ボーイング787の|複合材は|機体の|モーターの|鉄損は|回転数だけで|石器から|半導体まで、|材料の歴史を|ハードディスクの|1ビットは|トランジスタは|微細化で|アルミ1 kgの|再生で|エネルギーは|水素で|鉄をつくると|CO₂は|水電解に|白金族は|鉄スクラップに|銅が混じると|物性物理の|論文は|グラフェンと|MXene、|合金の|「未探索」は|第一原理計算で|格子定数は|材料データベースの|平均は|日本の|金属資源の|融点が|約4,000℃なら|何度まで|電気自動車に|必要な鉱物は|AIデータ|センターで|なぜ|直流800 Vを|ネオジム磁石は|どう強く|資料の版を|年度別の|炭化物の|融点を|数える品目を|1台分の|同じ電力を|銅の母線で|減磁曲線に|長方形を|ダイヤモンドの|硬さは|炭素繊維の|強度と|弾性率は|元素の(?=発見年)|発見年は|半導体に|ハフニウムを|ペロブスカイト|太陽電池の|変換効率は|どこまで|圧痕の|対角線を|密度と|引張特性を|発見年を|トランジスタの|絶縁膜を|研究セルの|測定面積で|銅線と|アルミ線、|同じ抵抗なら|どちらが|銅の熱伝導率は|低温で|超伝導の|臨界温度、|常圧と高圧で|ノーベル|物理学賞で|たどる|量子トンネル|材料探索AIの|合成成功率は|抵抗・断面積・|質量の|温度を変えて|熱伝導率を|五つの報告を|温度と圧力で|受賞テーマを|三つの経路で|同じ36件を|元素資源の|都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|本当に|副産物として|元素は|あと何年|電池材料の|性能と|地殻存在度と|2025年の|副産物はどこから、|埋蔵量と|正極の組成から|元素別の|15元素と|希土類の)/g,'$1<wbr>').replaceAll('800 V','800&nbsp;V')
+  const headline=text=>en?text:text.replace(/(なぜ青色LEDは|難しかったのか|リチウムイオン電池の|電圧を決めるのは|磁化の向きで|なぜ抵抗が|変わるのか|ノーベル賞を|12の実験で|ボーイング787の|複合材は|機体の|モーターの|鉄損は|回転数だけで|石器から|半導体まで、|材料の歴史を|ハードディスクの|1ビットは|トランジスタは|微細化で|アルミ1 kgの|再生で|エネルギーは|水素で|鉄をつくると|CO₂は|水電解に|白金族は|鉄スクラップに|銅が混じると|物性物理の|論文は|グラフェンと|MXene、|合金の|「未探索」は|第一原理計算で|格子定数は|材料データベースの|平均は|日本の|金属資源の|融点が|約4,000℃なら|何度まで|電気自動車に|必要な鉱物は|AIデータ|センターで|なぜ|直流800 Vを|ネオジム磁石は|どう強く|資料の版を|年度別の|炭化物の|融点を|数える品目を|1台分の|同じ電力を|銅の母線で|減磁曲線に|長方形を|ダイヤモンドの|硬さは|炭素繊維の|強度と|弾性率は|元素の(?=発見年)|発見年は|半導体に|ハフニウムを|ペロブスカイト|太陽電池の|変換効率は|どこまで|圧痕の|対角線を|密度と|引張特性を|発見年を|トランジスタの|絶縁膜を|研究セルの|測定面積で|銅線と|アルミ線、|同じ抵抗なら|どちらが|銅の熱伝導率は|低温で|超伝導の|臨界温度、|常圧と高圧で|ノーベル|物理学賞で|たどる|量子トンネル|材料探索AIの|合成成功率は|抵抗・断面積・|質量の|温度を変えて|熱伝導率を|五つの報告を|温度と圧力で|受賞テーマを|三つの経路で|同じ36件を|元素資源の|都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|本当に|副産物として|元素は|あと何年|電池材料の|性能と|地殻存在度と|2025年の|副産物はどこから、|埋蔵量と|正極の組成から|元素別の|15元素と|希土類の)/g,'$1<wbr>').replaceAll('800 V','800&nbsp;V')
   const home='/'+prefix
   const [first,second]=collections
   const sharedTopics=new Map(chapters.flatMap((chapter,i)=>chapter.topics.map((item,j)=>[item.article,{item,chapter,no:(i+1)+'-'+(j+1),index:i+1}])).filter(([id])=>id))
@@ -115,7 +116,7 @@ for (const lang of ['ja','en']) {
     const trail=`<nav class="breadcrumbs" aria-label="${choose('現在位置','Breadcrumb')}">
       <a href="${home}">Features</a><a href="${contents}">${seriesTitle}</a>${shared?.chapter?`<a href="${contents}#${shared.chapter.id}">${t(shared.chapter.name)}</a>`:inSeries||overview?'':`<a href="${href(first.id)}#${group.id}">${copper?archiveLabel(ci):t(group.name)}</a>`}
     </nav>`
-    const cross=shared&&!overview?`<a class="also-in" href="${href(first.id)}#article-${id}">${choose('材料データ記事一覧','Materials archive')} →</a>`:''
+    const cross=shared&&category?`<a class="also-in" href="${href(first.id)}#article-${id}">${choose('材料データ記事一覧','Materials archive')} →</a>`:''
     const neighbor=step=>{
       if(shared){
         const next=prizeSeries[prizeSeries.indexOf(id)+step]
@@ -148,7 +149,7 @@ for (const lang of ['ja','en']) {
         </div>
         <div class="column intro"><p>${a.lead}</p><div class="refs">${a.refs}</div></div>
         ${copper?copperFigure(id,a,choose):''}
-        ${feature||overview?a.primary:copper?'':`<figure data-story="${id}" id="figure" aria-labelledby="chart-title">
+        ${a.primary?a.primary:copper?'':`<figure data-story="${id}" id="figure" aria-labelledby="chart-title">
           <h2 id="chart-title">${prologue||shared?'<span class="fig-no">FIG. 01</span>':''}${headline(a.figure)}</h2><p class="guide">${a.guide}</p>
           <div class="controls" hidden>${controls(id,defaults[id],en,data)}</div>
           <div class="announcement" role="status" aria-atomic="true"></div>
@@ -243,7 +244,7 @@ followOldArticle()
 ${['',first.id,...series].includes(slug)||sharedTopics.has(slug)?'<link rel="stylesheet" href="/atlas.css">':''}
 ${slug===futureIntro?'<link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/future-intro.css"><script type="module" src="/future-calc.mjs"></script>':''}
 ${slug===introId?'<link rel="stylesheet" href="/nobel-intro.css">':''}
-${isArticle&&slug!==futureIntro&&!cuPage&&slug!==introId&&!features.some(f=>f.slug===slug)?'<script type="module" src="/interactive.mjs"></script>':''}
+${isArticle&&slug!==futureIntro&&!cuPage&&slug!==introId&&!standalone.includes(slug)&&!features.some(f=>f.slug===slug)?'<script type="module" src="/interactive.mjs"></script>':''}
 ${cuPage?'<link rel="stylesheet" href="/copper.css"><script type="module" src="/copper-ui.mjs"></script>':''}
 <script defer src="/site.js"></script>
 <script>${analyticsScript('https://features.bussei.jp')}</script></head>

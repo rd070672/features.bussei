@@ -24,7 +24,8 @@ test('物質の常識を変えた発見の章と受賞年は公式記録の調�
   const topics=prizes.flatMap(c=>c.topics)
   assert.equal(topics.length,12)
   assert.equal(new Set(topics.map(t=>t.id)).size,topics.length)
-  assert.deepEqual(topics.filter(t=>t.article).map(t=>t.article),['nobel'])
+  assert.equal(topics.find(t=>t.id==='N05').article,'nobel')
+  assert.deepEqual(topics.filter(t=>t.article).map(t=>t.id),[...new Set(inventory.filter(r=>r[3]==='既刊参照').map(r=>r[4]))].sort())
   for(const topic of topics){
     const keys=inventory.filter(row=>row[4]===topic.id).map(([year,subject])=>subject[0]+year)
     assert.deepEqual(keys.toSorted(),topic.prizes.toSorted())
@@ -53,7 +54,7 @@ for(const prefix of ['','en/'])test('特集一覧と二つの目次、既刊・�
       assert.ok(main(read(prefix+route(id)+'/')).includes('href="'+base+chapter+'"'))
     }
   }
-  assert.equal((second.match(/<small>(準備中|In preparation)<\/small>/g)||[]).length,11)
+  assert.equal((second.match(/<small>(準備中|In preparation)<\/small>/g)||[]).length,prizes.flatMap(c=>c.topics).filter(r=>!r.article).length)
   for(const chapter of prizes){
     assert.ok(main(html).includes('href="'+base+'nobel/#'+chapter.id+'"'))
     for(const item of chapter.topics){

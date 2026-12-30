@@ -64,7 +64,7 @@ export function archive(en,t,link,notes,app){
        [t('小さくしても記録を消さないために','Keeping small bits stable'),
         t('磁性粒子を小さくすると熱揺らぎの影響が強まる。磁気異方性を高めれば磁化の向きは安定するが、ヘッドの磁場で反転させるのが難しくなる。熱アシスト磁気記録（HAMR）では書き込む場所を一時的に加熱する。','Small magnetic grains are vulnerable to thermal fluctuations. Higher anisotropy helps them retain magnetization but makes reversal by the head harder. Heat-assisted magnetic recording (HAMR) briefly heats the region being written.'),'hm demo',
         t('密度を上げた効果を比較するには、同じ温度と保持時間での読み出し誤り率を測る。隣のトラックを繰り返し書き換える条件も加えれば、加熱領域の広がりが記録の保持に及ぼす影響を検討できる。','A fair density comparison would measure read errors at the same temperature and retention time. Rewriting neighbouring tracks repeatedly could test how far the effect of heating extends.'),'hm']],
-      [local('energy-product','磁石の減磁曲線','Demagnetization curves'),tool('micromagnetics',t('磁化の計算','Micromagnetics'))]),
+      [local('giant-magnetoresistance','磁化の向きでなぜ抵抗が変わるのか？','Why does resistance change with magnetisation?'),local('energy-product','磁石の減磁曲線','Demagnetization curves'),tool('micromagnetics',t('磁化の計算','Micromagnetics'))]),
     'chip-scaling':story(
       t('同じ1.5 µmのIntel 286と386で、トランジスタ数は約2倍になった。寸法だけで説明できるだろうか。','Intel’s 286 and 386 shared a 1.5 µm process label. Why did the transistor count roughly double?'),
       t('Intelの年表では、1971年の4004は2,300個、1993年のPentiumは310万個のトランジスタを載せている。個数の比は約1,348倍。製造寸法だけから見積もる単純な面積比の約156倍とは大きく異なる。','Intel lists 2,300 transistors for the 1971 4004 and 3.1 million for the 1993 Pentium. The count grew about 1,348-fold. Squaring the ratio of the process sizes gives only about 156.'),'intel',

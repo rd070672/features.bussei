@@ -1,4 +1,4 @@
-import {route} from '../routes.mjs'
+import {route,standalone} from '../routes.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -42,7 +42,7 @@ test('表示の言語、公開番号、記事内リンクと新図表',()=>{
       assert.ok(text.includes('data-number="'+String(i+1).padStart(2,'0')+'"'))
       if(id==='nobel'){
         assert.ok(text.includes('href="'+base+'nobel/#N05"'))
-        assert.ok(text.includes('rel="prev" href="'+base+'nobel/introduction/"'))
+        assert.ok(text.includes('rel="prev" href="'+base+route(standalone.at(-1)||'nobel-introduction')+'/"'))
         assert.doesNotMatch(text,/rel="next"/)
         continue
       }
@@ -55,6 +55,7 @@ test('表示の言語、公開番号、記事内リンクと新図表',()=>{
         else assert.ok(pager.includes('rel="'+rel+'" href="'+base+route(ids[j])+'/"><small>')&&pager.includes((en?'Article ':'第')+String(j+1).padStart(2,'0')+(en?'':'回')))
       }
       for(const link of text.matchAll(/href="(\/[^"]*)"/g))assert.ok(link[1]===base||ids.some(k=>link[1]===base+route(k)+'/')||link[1]===base+'metals/#article-'+id||
+        (id==='bit-density'&&link[1]===base+route('giant-magnetoresistance')+'/')||
         (id==='atlas'&&[base+'metals/#prologue',base+'metals/copper-mine-output/'].includes(link[1])),link[1])
       if(id in extraDefaults){
         const body=panel(id,extraDefaults[id],en,(ja,eng)=>en?eng:ja)

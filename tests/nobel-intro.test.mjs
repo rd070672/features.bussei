@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {introId,discoveries,pagePath,moved} from '../routes.mjs'
+import {introId,route,standalone,discoveries,pagePath,moved} from '../routes.mjs'
 import {articles} from '../articles.mjs'
 import {experiments,photonEV,eqe,scatteringAngle} from '../nobel-intro.mjs'
 
@@ -39,7 +39,7 @@ for(const en of [false,true])test('目次、年表、12本の原著、関連記�
   const html=read('dist'+target+'index.html')
   const parent=base+'nobel/', next=parent+'quantum-tunneling/'
   for(const path of [base,parent,next])assert.ok(read('dist'+path+'index.html').includes('href="'+target+'"'),path)
-  assert.ok(html.includes('rel="next" href="'+next+'"'))
+  assert.ok(html.includes('rel="next" href="'+base+route(standalone[0]||'nobel')+'/"'))
   assert.ok(html.includes('href="'+parent+'#introduction"'))
   assert.ok(html.includes('<link rel="stylesheet" href="/nobel-intro.css">'))
   assert.ok(!html.includes('src="/interactive.mjs"'))
