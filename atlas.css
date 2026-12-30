@@ -175,6 +175,9 @@
 .ore-sketch div:last-child b{color:#ffcf91}
 @container (max-width:610px){
  .chapter-story .feature-cover svg{width:58%;right:-19%;top:62%}
+ .chapter-story .feature-cover svg:has(.full-diagram){width:38%;right:-2%}
+ .chapter-story .feature-cover:has(.full-diagram) .copy :is(h1,p){width:65%;text-wrap:balance}
+ .chapter-story .feature-cover:has(.full-diagram) .copy h1:lang(ja){width:70%;font-size:clamp(16px,5.15cqi,25px)}
  .chapter-story .feature-cover .copy h1{width:72%;font-size:clamp(17px,5.6cqi,25px)}
  .ore-table :is(th,td){padding:8px 2px;font-size:12px}
  .ore-modes label{padding:10px 8px;font-size:13px}

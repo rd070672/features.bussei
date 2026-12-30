@@ -109,3 +109,22 @@ test('第2章 鉱山別原価の再計算、製錬条件と二つの銅価での
   }
   assert.throws(()=>netCu(.15,3),RangeError)
 })
+
+import {pgm,metalUSD,ratios,shells,solution} from '../three-way-catalyst.mjs'
+test('第2章 貴金属費の上限、温度感度、劣化後の浄化温度と劣化前の貯蔵量を区別',()=>{
+  assert.deepEqual([.5,.2].map(g=>metalUSD('Rh',g,1).toFixed(2)),['93.24','37.30'])
+  close(metalUSD('Rh',.2,0)/metalUSD('Rh',.5,0),.4)
+  assert.equal((pgm.Pd[1]/pgm.Pt[1]).toFixed(2),'0.92')
+  assert.ok(pgm.Pd[0]>pgm.Pt[0]&&pgm.Pd[1]<pgm.Pt[1])
+  for(const e of [150,78,104]){
+    close(ratios(e,200),1)
+    for(const d of [180,220])close(ratios(e,d),Math.exp(-e*1000/8.314/(273.15+d))/Math.exp(-e*1000/8.314/473.15))
+  }
+  assert.deepEqual([150,78,104].map(e=>ratios(e,220).toFixed(2)),['4.69','2.23','2.92'])
+  assert.deepEqual(shells.map(s=>s[0]),[0,.1,.2,.3,.5])
+  assert.deepEqual(solution.slice(1).map((v,i)=>v-shells[1][i+1]),[13,25,19])
+  for(let i=1;i<=3;i++)assert.equal(Math.min(...shells.map(row=>row[i])),shells[1][i])
+  for(let i=4;i<=5;i++)assert.equal(Math.max(...shells.map(row=>row[i])),shells[1][i])
+  assert.equal((shells[1][3]-shells[1][1])/2,18.5)
+  close(3600/142500,.0252631579)
+})

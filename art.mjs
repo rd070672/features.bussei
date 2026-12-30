@@ -3,7 +3,17 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
- 'copper-cost-price':`<g stroke-width="1.6">
+ 'three-way-catalyst':`<g class="full-diagram" stroke-width="1.6">
+    <path d="M130 63 297 15C367 2 412 154 346 179l-169 45Z" fill="#195767"/>
+    ${repeat(6,i=>`<path d="M${144+i*32} ${59-i*9}c70-16 114 139 46 162" opacity=".53"/>`)}
+    <g transform="translate(150,142) rotate(-16)">
+      <ellipse rx="69" ry="85" fill="#102f42"/><ellipse rx="62" ry="77" stroke="#ffce90"/>
+      ${repeat(11,j=>repeat(9,i=>((i-4)/4.5)**2+((j-5)/5.8)**2<.82?`<rect x="${(i-4)*13-5}" y="${(j-5)*13-5}" width="10" height="10" rx="1" fill="#39787e"/>`:'') )}
+    </g>
+    <path d="M30 120l39 -11m-8 -5 8 5-4 9M23 149l49 -13m-8 -5 8 5-4 9M25 178l52 -14m-8 -5 8 5-4 9" stroke="#ffce90" stroke-width="2"/>
+    ${node(248,54,'Pt')}${node(365,84,'Pd')}${node(293,185,'Rh')}
+  </g>`,
+ 'copper-cost-price':`<g class="full-diagram" stroke-width="1.6">
   <path d="M39 32v159h383M39 72h375M39 112h375M39 152h375" opacity=".4" stroke-dasharray="3 5"/>
   <path d="M41 156 104 99 164 118 220 68 279 96 336 42 408 64" stroke="${gold}" stroke-width="3.5"/>
   ${[[104,99],[164,118],[220,68],[279,96],[336,42]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#163649" stroke="${gold}"/>`).join('')}

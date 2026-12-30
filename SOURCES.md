@@ -473,3 +473,14 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [Harmony, Wafi-Golpu 2024](https://www.sec.gov/Archives/edgar/data/1023514/000162828024044479/wafi-golpuxsxk1300trs2024.htm) 表12-3・12-4と16.4節。TC 100ドル/dmt、運賃40ドル/wmt、水分9%、RC 0.10ドル/支払対象lb、銅価3ドル/lbを抽出。支払率は同節の一般例で、契約実績ではない。品位20～30%で、96.5%と1品位ポイント控除後の低い方を使用。金銀・諸控除・追加選鉱費は含めない。1 lb = 0.45359237 kg。
 - [Gengほか (2024)](https://www.mdpi.com/2075-163x/14/10/1026) 表5の品位と回収率を使い、別案件の費用を仮定。含有銅1 t当たりの銅分の受取額を試算し、同じ原鉱量なら受取額が等しくなる回収率を計算した。品位25%・回収率85%は仮想案。[チリ銅委員会](https://www.cochilco.cl/web/download/1002/diciembre-2025/15254/rueda-31-12-2025.pdf) 2025年末の年初来平均451.095米セント/lbに置き換えた場合も照合。差額は丸め前の値から求めた。会社資料の実現価格（4.65／4.66ドル）やLME平均の相違は原因が確定できず、本文に明記した。
 - 取引の定義は[LME](https://www.lme.com/en/Market-data/Reports-and-data/LME-Official-Prices)、市況は[世界銀行 (2025)](https://blogs.worldbank.org/en/opendata/metal-prices-poised-to-strengthen-further) と[JOGMEC (2026)](https://journal.jogmec.go.jp/metal/current-topics/current-topics_01146.html)。データ配信の転載は行わず、比較に必要な年次値と出典を示した。
+
+<a name="source-three-way-catalyst"></a>
+
+### 2-2　[排ガス浄化触媒に貴金属が必要な理由](https://features.bussei.jp/three-way-catalyst/)
+
+2026年12月30日確認。[本文と図表](three-way-catalyst.mjs)、[検算](tests/ore.test.mjs)。原報の図版・表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
+
+- [USGS MCS 2026](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page=148) pp.144–145 脚注6、p.216の換算。2024年と2025年推計の未加工金属年平均価格（Engelhard、USGS収録値）を1トロイオンス31.103 gで換算。粉末100 gという共通の仮定でRh 0.5 gと0.2 gを比較。完成品の実売価、使用量や原価を表す数値ではない。
+- [GM, DOE DE-EE0009196 最終報告、2024年10月](https://www.osti.gov/servlets/purl/2472859) pp.2, 11–12, 24–25, 31–32。図1のNOのT50上昇幅と表1の化学吸着分散度（1%未満をゼロ扱いしない）。直径dの球の比表面積は面積πd²を質量ρπd³/6で除した幾何学モデル。図12のRh濃度の比較と車両試験での全PGM削減を区別。
+- [Jiangほか (2024)](https://onlinelibrary.wiley.com/doi/10.1002/smo.20240004) のNO解離と選択性、[EPA MOVES6 (2026)](https://www.epa.gov/system/files/documents/2026-09/420r26006.pdf#page=21) の2節、2.2.2節を参照。[Kurzydym (2026)](https://www.combustion-engines.eu/pdf-218134-135849?filename=135849.pdf#page=4) 式19〜25、表2と式48〜50。R = 8.314 J/(mol K)、200 °Cを基準に前指数因子を固定して比較。走行モデルの再較正後の値や個別試料の推定値としては使わない。排出量積分は質量流量をg/sとした連続表示。
+- [Liuほか (2025)](https://doi.org/10.1039/D4CY00921E) [本文](https://www.sciencedirect.com/org/science/article/pii/S2044475325001947) 2.4節、3.2節、図7・8と結論。被覆型のZr比率は0、0.1、0.2、0.3、0.5。実際の間隔で描画。初期処理後（DG）の酸素貯蔵量・放出速度と水熱劣化後（HTA）のT90を混同しない。HTAのセリア単体NOₓは要旨260 °C、本文と結論258 °C。x=0.5のCOは要旨251 °C、本文252 °C。いずれも本文を採用。これらは被覆型と固溶体のx=0.1の比較には影響しない。
