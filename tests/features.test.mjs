@@ -15,8 +15,8 @@ test('企画原簿の分野・題名・図表案',()=>{
 })
 for(const prefix of ['','en/'])test('特集の予告、分野リンク、共通ナビ /'+prefix,()=>{
   const html=readFileSync('dist/'+prefix+'index.html','utf8')
-  assert.equal(html.match(/<small>(?:準備中|In preparation)<\/small>/g)?.length,38)
-  assert.doesNotMatch(html,/<li>.*?<a /)
+  assert.equal(html.match(/<small>(?:準備中|In preparation)<\/small>/g)?.length,33)
+  for (const row of html.match(/<li>.*?<\/li>/g)) assert.equal(row.includes("<a "),!row.includes("<small>"))
   for(const g of plan){
     assert.match(g.id,/^[a-z-]+$/)
     assert.ok(html.includes('href="#'+g.id+'"') && html.includes('id="'+g.id+'"'))

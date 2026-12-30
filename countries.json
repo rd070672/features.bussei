@@ -1,0 +1,214 @@
+{
+  "TZA": [
+    "タンザニア",
+    "Tanzania"
+  ],
+  "CAN": [
+    "カナダ",
+    "Canada"
+  ],
+  "USA": [
+    "米国",
+    "United States"
+  ],
+  "KAZ": [
+    "カザフスタン",
+    "Kazakhstan"
+  ],
+  "UZB": [
+    "ウズベキスタン",
+    "Uzbekistan"
+  ],
+  "PNG": [
+    "パプアニューギニア",
+    "Papua New Guinea"
+  ],
+  "IDN": [
+    "インドネシア",
+    "Indonesia"
+  ],
+  "ARG": [
+    "アルゼンチン",
+    "Argentina"
+  ],
+  "CHL": [
+    "チリ",
+    "Chile"
+  ],
+  "COD": [
+    "コンゴ民主共和国",
+    "DR Congo"
+  ],
+  "RUS": [
+    "ロシア",
+    "Russia"
+  ],
+  "GRL": [
+    "グリーンランド",
+    "Greenland"
+  ],
+  "ZAF": [
+    "南アフリカ",
+    "South Africa"
+  ],
+  "MEX": [
+    "メキシコ",
+    "Mexico"
+  ],
+  "BRA": [
+    "ブラジル",
+    "Brazil"
+  ],
+  "BOL": [
+    "ボリビア",
+    "Bolivia"
+  ],
+  "PER": [
+    "ペルー",
+    "Peru"
+  ],
+  "CUB": [
+    "キューバ",
+    "Cuba"
+  ],
+  "ZWE": [
+    "ジンバブエ",
+    "Zimbabwe"
+  ],
+  "MLI": [
+    "マリ共和国",
+    "Mali"
+  ],
+  "NGA": [
+    "ナイジェリア",
+    "Nigeria"
+  ],
+  "GHA": [
+    "ガーナ",
+    "Ghana"
+  ],
+  "CIV": [
+    "コートジボワール",
+    "Côte d’Ivoire"
+  ],
+  "GAB": [
+    "ガボン",
+    "Gabon"
+  ],
+  "ZMB": [
+    "ザンビア",
+    "Zambia"
+  ],
+  "MOZ": [
+    "モザンビーク",
+    "Mozambique"
+  ],
+  "BDI": [
+    "ブルンジ",
+    "Burundi"
+  ],
+  "MDG": [
+    "マダガスカル",
+    "Madagascar"
+  ],
+  "THA": [
+    "タイ",
+    "Thailand"
+  ],
+  "LAO": [
+    "ラオス",
+    "Laos"
+  ],
+  "MMR": [
+    "ミャンマー",
+    "Myanmar"
+  ],
+  "VNM": [
+    "ベトナム",
+    "Vietnam"
+  ],
+  "PRK": [
+    "北朝鮮",
+    "North Korea"
+  ],
+  "KOR": [
+    "韓国",
+    "South Korea"
+  ],
+  "MNG": [
+    "モンゴル",
+    "Mongolia"
+  ],
+  "IND": [
+    "インド",
+    "India"
+  ],
+  "IRN": [
+    "イラン",
+    "Iran"
+  ],
+  "ARM": [
+    "アルメニア",
+    "Armenia"
+  ],
+  "SWE": [
+    "スウェーデン",
+    "Sweden"
+  ],
+  "POL": [
+    "ポーランド",
+    "Poland"
+  ],
+  "DEU": [
+    "ドイツ",
+    "Germany"
+  ],
+  "TUR": [
+    "トルコ",
+    "Turkey"
+  ],
+  "PRT": [
+    "ポルトガル",
+    "Portugal"
+  ],
+  "NCL": [
+    "ニューカレドニア",
+    "New Caledonia"
+  ],
+  "AUS": [
+    "オーストラリア",
+    "Australia"
+  ],
+  "CHN": [
+    "中国",
+    "China"
+  ],
+  "PHL": [
+    "フィリピン",
+    "Philippines"
+  ],
+  "MYS": [
+    "マレーシア",
+    "Malaysia"
+  ],
+  "JPN": [
+    "日本",
+    "Japan"
+  ],
+  "ETH": [
+    "エチオピア",
+    "Ethiopia"
+  ],
+  "RWA": [
+    "ルワンダ",
+    "Rwanda"
+  ],
+  "OTH": [
+    "その他",
+    "Other"
+  ],
+  "WLD": [
+    "世界計",
+    "World"
+  ]
+}
