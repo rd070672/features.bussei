@@ -26,9 +26,9 @@
 .shortcuts.nobel-materials h2,.chapter h2{border-color:var(--bronze)}
 .shortcuts.nobel-materials h2 span,.chapter h2 span,.chapter-label{color:var(--bronze)}
 .shortcuts.materials .chapter-label{color:var(--link)}
-.features .series-cover.materials p:lang(ja){word-break:normal;text-wrap:balance}
+.features .series-cover.materials p:lang(ja){word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .shortcuts nav a{display:flex;align-items:baseline;gap:12px;line-height:1.5;padding:14px 0;border-bottom:1px solid var(--line);color:var(--link)}
-.shortcuts nav strong{flex:1;text-wrap:pretty;font-size:16px;font-weight:580}
+.shortcuts nav strong{flex:1;text-wrap:balance;font-size:16px;font-weight:580}
 .shortcuts nav small,.subject h2 small{font-size:14px;font-weight:400;color:var(--muted)}
 .preview{margin-top:14px;font-size:15px}
 .preview p{font-size:13px;color:var(--muted);margin-bottom:2px}
