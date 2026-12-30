@@ -5,7 +5,8 @@ const fs=require('node:fs')
 const read=f=>fs.readFileSync(f,'utf8')
 ;(async()=>{
   const browser=await chromium.launch({channel:'msedge',headless:true})
-  const {routes}=await import('../routes.mjs')
+  const {energyArt}=await import('../future-energy-art.mjs')
+  const {routes,futureStories}=await import('../routes.mjs')
   const ids=new Map([...routes].map(([id,path])=>[path,id]))
   const {illustration}=await import('../art.mjs')
   try{
@@ -23,7 +24,8 @@ const read=f=>fs.readFileSync(f,'utf8')
       const title=slug?html.match(/<h1>(.*?)<\/h1>/)[1]:(en?'Materials science in data and diagrams':'データと図解で読む<br>物質と社会')
       if(!title||!n)throw Error('Missing title or label for '+url.pathname)
       const west=slug==='future'||slug==='future-introduction'
-      const graphic=(!slug||slug==='materials'||slug==='nobel-materials')?'<img style="width:530px;height:345px;opacity:.56;filter:saturate(.55);object-fit:cover;object-position:'+(slug==='nobel-materials'?'center 4%':'center')+';mask-image:linear-gradient(90deg,transparent,#000 36%)" src="data:image/webp;base64,'+fs.readFileSync(slug==='nobel-materials'?'nobel-cover.webp':'chuquicamata.webp').toString('base64')+'">':
+      const energy=futureStories.find(t=>t.article===slug)
+      const graphic=energy?energyArt(energy.id):(!slug||slug==='materials'||slug==='nobel-materials')?'<img style="width:530px;height:345px;opacity:.56;filter:saturate(.55);object-fit:cover;object-position:'+(slug==='nobel-materials'?'center 4%':'center')+';mask-image:linear-gradient(90deg,transparent,#000 36%)" src="data:image/webp;base64,'+fs.readFileSync(slug==='nobel-materials'?'nobel-cover.webp':'chuquicamata.webp').toString('base64')+'">':
         west?'<img style="width:530px;height:345px;opacity:.8;filter:saturate(.55);object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 46%)" src="data:image/jpeg;base64,'+fs.readFileSync('west-cover.jpg').toString('base64')+'">':
         slug==='atlas'?read('cover.svg'):
         illustration(slug)

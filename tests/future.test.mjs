@@ -36,13 +36,16 @@ for(const prefix of ['','en/'])test('第3特集の序章、目次、原典と日
   const article=read(prefix+"future/introduction/index.html")
   assert.ok(main.includes('href="/'+prefix+'future/introduction/"'))
   assert.deepEqual([...article.matchAll(/data-flux="(\d+)"/g)].map(m=>Number(m[1])*100),[1000,2000,3000])
-  assert.equal((main.match(/<small>(準備中|In preparation)<\/small>/g)||[]).length,12)
+  assert.equal((main.match(/<small>(準備中|In preparation)<\/small>/g)||[]).length,9)
   for(const {id,topics} of futureChapters){
     assert.ok(hub.includes('href="/'+prefix+'future/#'+id+'"')&&main.includes('id="'+id+'"'))
     for(const row of topics){
       const item=main.split('<li id="'+row.id+'"')[1].split('</li>')[0]
       assert.ok(item.includes('href="'+row.url+'"'))
-      assert.doesNotMatch(item,/<h3><a|href="\/|<time|<img/)
+      if(row.article){
+        assert.ok(item.includes('href="/'+prefix+'future/'+row.id+'/"'))
+        assert.doesNotMatch(item,/準備中|In preparation/)
+      }else assert.doesNotMatch(item,/<h3><a|href="\/|<time|<img/)
     }
   }
   if(prefix)assert.doesNotMatch(main,/[ぁ-んァ-ヶ一-龥]/)

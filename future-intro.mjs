@@ -69,13 +69,13 @@ export function futureArticle({t,choose:L,href,home}){
       ].map(([id,num,text])=>`<a href="#${id}"><b>${num}</b>${text} ↓</a>`).join('')}</nav>
       ${sections}
       <aside><h2 id="related">${related}</h2>
-       <div class="related-links"><a href="${index}#topics">${L('4章・12テーマの目次','All twelve topics')}</a><a href="${href('nobel')}">${L('量子トンネル効果','Quantum tunnelling')}</a><a href="${href('solar')}">${L('太陽電池の変換効率','Solar cell efficiency')}</a></div>
+       <div class="related-links">${topics.filter(x=>x.article).map(x=>`<a href="${href(x.article)}">${t(x.title)} →</a>`).join('')}<a href="${index}#topics">${L('4章・12テーマの目次','All twelve topics')}</a><a href="${href('nobel')}">${L('量子トンネル効果','Quantum tunnelling')}</a><a href="${href('solar')}">${L('太陽電池の変換効率','Solar cell efficiency')}</a></div>
        <h2 id="sources">${methods}</h2>
        <p>${L('本文と図に原著・技術報告を示しました。試験条件と報告値、設計上の試算、読者が設定した仮定を分けています。異なる装置の値は性能順位を示しません。','The papers and reports are linked beside the text and figures. Reported observations, engineering projections and adjustable examples have different meanings. Values from different devices do not rank performance.')}</p>
        <div class="refs">${westCredit(L)}</div>
        <div class="refs">${L('資料確認日','Accessed')} 2026-12-31 · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${futureIntro}">${L('資料の範囲・利用条件・再計算','Sources, terms and calculations (Japanese)')} ↗</a></div>
       </aside>
-      <nav class="trail"><a class="back-index" href="${index}#overview">${L('特集の目次へ','Back to the collection')}</a></nav>
+      <nav class="trail"><a class="back-index" href="${index}#overview">${L('特集の目次へ','Back to the collection')}</a><a rel="next" href="${href(topics[0].article)}"><small>${L("次の記事 →","Next →")}</small>${t(topics[0].title)}</a></nav>
      </div>
     </article>
    </div>
