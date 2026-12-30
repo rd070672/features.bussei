@@ -1,3 +1,4 @@
+import {computingPlots} from './future-computing-plots.mjs'
 import {deliveryPlots} from './future-delivery-plots.mjs'
 const mono=(x)=>`<mi mathvariant="normal">${x}</mi>`
 const sub=(v,s)=>`<msub><mi>${v}</mi>${mono(s)}</msub>`
@@ -5,6 +6,12 @@ const ratio=(n,d)=>`<mfrac><mrow>${n}</mrow><mrow>${d}</mrow></mfrac>`
 const op=x=>`<mo>${x}</mo>`
 const plus=op('+'),eq=op('=')
 const formulas={
+ resistance:sub('R','max')+eq+ratio(sub('T','max')+op('−')+sub('T','in'),'<mi>q</mi>'),
+ hydraulic:sub('P','hyd')+eq+'<mi>Δ</mi><mi>p</mi><mover><mi>V</mi><mo>˙</mo></mover>',
+ decay:sub('P','1')+op('(')+'<mi>t</mi>'+op(')')+eq+'<msup><mi>e</mi><mrow>'+op('−')+ratio('<mi>t</mi>',sub('T','1'))+'</mrow></msup>',
+ quality:sub('Q','1')+eq+'<mn>2</mn><mi>π</mi><mi>f</mi>'+sub('T','1'),
+ bit:sub('E','bit')+eq+ratio('<mi>C</mi><msubsup><mi>V</mi><mi mathvariant="normal">pp</mi><mn>2</mn></msubsup>','<mn>4</mn>'),
+ modulation:sub('P','mod')+eq+sub('E','bit')+'<mi>R</mi>',
  cellvoltage:sub('V','cell')+eq+sub('E','+')+op('−')+sub('E','−'),
  force:'<mi>F</mi>'+eq+'<mi>p</mi><mi>A</mi>',
  stress:'<mi>Δ</mi><mi>K</mi>'+eq+'<mi>Y</mi><mi>Δ</mi><mi>σ</mi><msqrt><mi>π</mi><mi>a</mi></msqrt>',
@@ -38,6 +45,8 @@ export function plots(id,L,ref){
     return `<div class="energy-bars"><small>${unit}</small>${rows.map(([label,value,fmt,highlight])=>`<div><span>${label}</span><i>${value==null?'':`<b class="${highlight?'hot':'cool'}" style="width:${100*value/max}%"></b>`}</i><strong>${fmt}</strong></div>`).join('')}</div>`
   }
   const calc=(name,min,max,step,x,unit,output,y,result)=>`<div class="energy-calc" data-balance="${id}" hidden><label>${name} <b data-x>${x}</b> ${unit}<input type="range" min="${min}" max="${max}" step="${step}" value="${x}"></label><div>${output} <output><b data-y>${y}</b> ${result}</output></div></div>`
+  const computing=computingPlots(L,figure,bars,calc)
+  if(computing[id])return {...computing,path:computing[id]}
   const delivery=deliveryPlots(L,figure,bars,calc)
   if(delivery[id])return {...delivery,path:delivery[id]}
   function path(){

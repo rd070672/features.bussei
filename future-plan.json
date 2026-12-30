@@ -95,7 +95,8 @@
           "loss"
         ],
         "source": "Nature Electronics",
-        "url": "https://www.nature.com/articles/s41928-025-01449-4"
+        "url": "https://www.nature.com/articles/s41928-025-01449-4",
+        "article": "future-cooling"
       },
       {
         "id": "quantum",
@@ -106,7 +107,8 @@
           "loss"
         ],
         "source": "Nature Materials",
-        "url": "https://www.nature.com/articles/s41563-026-02718-z"
+        "url": "https://www.nature.com/articles/s41563-026-02718-z",
+        "article": "future-quantum"
       },
       {
         "id": "photonics",
@@ -116,7 +118,8 @@
           "loss"
         ],
         "source": "Nature Communications",
-        "url": "https://www.nature.com/articles/s41467-025-67826-x"
+        "url": "https://www.nature.com/articles/s41467-025-67826-x",
+        "article": "future-photonics"
       }
     ]
   },

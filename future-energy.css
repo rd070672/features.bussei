@@ -36,6 +36,7 @@
 .energy-story .energy-bars>div>span{overflow-wrap:anywhere}
 .energy-calc input:focus-visible{outline-offset:1px}
 
-.energy-story[data-chapter="delivery"] .feature-cover .copy h1:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
+.energy-story:is([data-chapter="delivery"],[data-chapter="computing"]) .feature-cover .copy h1:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
 .delivery-pairs strong:nth-child(2){color:var(--blue)}
 .delivery-pairs strong:last-child{color:var(--copper)}
+.energy-story[data-chapter="computing"] :is(h2,h3){text-wrap:balance}

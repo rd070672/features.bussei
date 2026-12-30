@@ -694,6 +694,34 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - 図4は同報告の30 MW・6.6 kV、力率1の試算。三相で 30 × 10⁶ / (√3 × 6600) ≈ 2,624 A、各相3条、875² × 0.0889 × 9 ≈ 612,577 W（本文は原報の612 kWを採用）。式6は 1667＋1.7 × 800＋27＋0.38 × 1000＋40 × 6＋1120＝4,794 W。COP 0.1なら47.9 kW。式8は√3 × 200 × 83 ≈ 28,752 VA、力率1として28.8 kW。窒素ガスを全量利用する想定で 100 × (1−28.8/612) ≈ 95.3％、583.2 × 8,760 ≈ 511万kWh。操作図は従来線の抵抗を固定し 612 × (電流比)² kW。冷却電力の定数近似で、実際の損益分岐を示さない。
 - [Noe et al., Superconducting high-power cables and lines—development status and technology roadmap, Supercond. Sci. Technol. 39, 023501 (2026)](https://doi.org/10.1088/1361-6668/ae15c2) 超電導ケーブルの損失と石狩2号線、図19〜21、図21直後。図3は冷却設備の電気入力 45.3＋23.6＋48.9＋0.33＝118.13 kW。平均冷却熱負荷との比 2.6 / 118.1 ≈ 0.022。[Watanabe et al., Heat leak and pressure drop measurements of the 1000 m class superconducting DC power transmission system in Ishikari, J. Phys.: Conf. Ser. 1054, 012076 (2018)](https://doi.org/10.1088/1742-6596/1054/1/012076) 要旨、2016年の第2回冷却試験。外管温度別の配管・終端熱侵入量に限定。
 
+## 特集 第3回　第3章　計算を支える
+
+2026年12月31日確認。各論の日英版で共通。参照した版、図番号、数値の定義を以下に記す。出版社・著者・発表機関に帰属する原図、写真、本文や配布データは転載せず、公表された数値と事実に基づいて模式図、グラフ、計算例を独自に作成した。原資料の利用条件はリンク先の各版に従う。棒は記載された代表値から作図し、誤差や未報告の値は補っていない。末尾の検証案は編集部の提案。
+
+<a name="source-future-cooling"></a>
+### 07　[チップに水路を刻むと、どれだけ冷えるか](https://features.bussei.jp/future/cooling/)
+
+- [Wu et al., Jet-enhanced manifold microchannels for cooling electronics up to a heat flux of 3,000 W cm⁻², Nature Electronics 8, 810–817 (2025)](https://doi.org/10.1038/s41928-025-01449-4) 図1〜4、Methods。記事の図1は三層の構造を簡略化。図2は原著図3cの記述から、直線状の側壁、120 mL/min、600 W/cm²、50、25 µmの順に 600 × (0.041, 0.036) ＝ (24.6, 21.6) K。入口水温との差。幅と本数が同時に変わる。
+- 図3は原著図3eの説明にある120 mL/minでの圧力差。25、50 µmの各幅で直線からのこぎり歯への変化率は (70.5 / 75.3 − 1) × 100 ≈ −6.4％、(66.4 / 76.9 − 1) × 100 ≈ −13.7％。流れの解釈は原著図3g〜iの計算。図4は120 mL/min ＝ 2 × 10⁻⁶ m³/sで、圧力差をkPaで入力すると2倍がmW。駆動効率40％、84 Wの熱収支、入口30 ℃の温度制限は独立の仮定。
+- 原著図4aの2,986 W/cm²は29.86 W/mm²、最高温度は約22＋132＝154 ℃。水の出入口温度差は補足図6の説明。要旨の約3,000 W/cm²と0.9 W/cm²は面積基準。記事図4と同一運転点として扱わない。
+- [van Erp et al., Co-designing electronics with microfluidics for more sustainable cooling, Nature 585, 211–216 (2020)](https://doi.org/10.1038/s41586-020-2666-1) 要旨、素子と流路の一体化。[Xiao et al., Horizontal-up microfluidics for embedded chip cooling with a dielectric fluid, Nature Electronics 9, 1253–1260 (2026)](https://doi.org/10.1038/s41928-026-01724-y) 要旨、HFE-7100の二相冷却における限界熱流束の最大値。
+
+<a name="source-future-quantum"></a>
+### 08　[量子ビットの情報は、どこへ逃げるのか](https://features.bussei.jp/future/quantum/)
+
+- [Krantz et al., A quantum engineer’s guide to superconducting qubits (2019)](https://arxiv.org/abs/1904.06560) 超伝導回路と緩和・位相緩和。記事図1は初期励起確率1、熱励起なし、T₁ ＝ 500 µsと仮定し、100 exp(−t / 500) ％。t はµs。50 µs後の1万試行の期待値は約9,048回。
+- [Olszewski et al., Krypton-sputtered tantalum films for scalable high-performance quantum devices, Nature Materials 25, 2227–2233 (2026)](https://doi.org/10.1038/s41563-026-02718-z) 公刊版要旨の量子ビットの品質係数は最大1,690万。周波数4 GHzを仮定して 16.9 × 10⁶ / (2π × 4 × 10⁹) ≈ 672 µs。
+- [同著者らのプレプリント、arXiv:2601.20091v1 (2026)](https://arxiv.org/html/2601.20091v1) II、III節、図1〜4。記事図2は電極縁の模式図。誘電損失の数値は仮定。記事図3はα相の観察下限で、境界付近ではβ相の例もある。記事図4はKr、350 ℃で成膜した共振器。原著図3の説明に従い平均光子数1未満と10万で、内部品質係数の中央値の逆数をppmで表示。10⁶ / (4.1 × 10⁶) ≈ 0.244、10⁶ / (25 × 10⁶) ＝ 0.040。図4の量子ビット7個は各約12時間。酸素洗浄なしの3個のうち最も高い素子別中央値1,440万と公刊版の最大値を区別。
+- [Bland et al., Millisecond lifetimes and coherence times in 2D transmon qubits, Nature 647, 343–348 (2025)](https://doi.org/10.1038/s41586-025-09687-4) 要旨、図1〜3、最良の素子の最大値と時間平均。[Princeton University, 2025年11月5日発表](https://www.princeton.edu/news/2025/11/05/princeton-puts-quantum-computing-fast-track-new-qubit) 研究背景。
+
+<a name="source-future-photonics"></a>
+### 09　[光でチップをつなぐと、電力はどれだけ減るか](https://features.bussei.jp/future/photonics/)
+
+- [Zhong et al., Ultracompact and large-bandwidth silicon modulator in a CMOS-compatible foundry, Nature Communications 17, 1069 (2026)](https://doi.org/10.1038/s41467-025-67826-x) 図1〜4、Methods、Discussion。記事図1は信号の経路。記事図2は原著図3b、−3 V、透過光がピークから1、2、3 dB低下する点での3 dB電気光学帯域59、97、110 GHz超。最終点は下限。図4の110、130 Gbit/sでのBERはそれぞれ0.0038未満、0.02未満。消光比は理論見積もりと実測を区別した。
+- 記事図3は設計容量5.9 fF、信号振幅約2 V、独立等確率のNRZを仮定。5.9 × 2² / 4 ＝ 5.9 fJ/bit、R をGbit/sで入力し5.9 R / 1000 mWとする。接合の計算値であり、端子で測定した電力ではない。熱による波長補正と通信休止時間の試験は提案。
+- [Daudlin et al., Three-dimensional photonic integration for ultra-low-energy, high-bandwidth interchip data links, Nature Photonics 19, 502–509 (2025)](https://doi.org/10.1038/s41566-025-01633-0) 要旨、図1。記事図4は10 Gbit/sでの送受信回路50＋70＝120 fJ/bit。80チャネル同時動作の換算は120 × 10 × 80 / 1000 ＝ 96 mW。
+- [Chen et al., Energy Efficient and High Bandwidth Quantum Dot Comb Laser Based Silicon Microring Transmitter for Optical Interconnects, IEEE JSTQE (2024年オンライン公開)](https://doi.org/10.1109/JSTQE.2024.3432313) 要旨、光源を含む送信側。[Intel, Intel Demonstrates First Fully Integrated Optical I/O Chiplet (2024)](https://www.intel.com/content/www/us/en/newsroom/news/intel-unveils-first-integrated-optical-io-chiplet.html) 発表本文、同一パッケージの光I/Oと着脱式光モジュールに関するメーカー比較。電気配線との比較や別装置の数値の加算には用いない。
+
 ## 特集 第2回　第1章　光る、蓄える、読み出す
 
 <a name="source-blue-led"></a>

@@ -4,10 +4,22 @@ import {futureIntro,futureTitle} from './routes.mjs'
 import {energyArt} from './future-energy-art.mjs'
 import {equation,plots} from './future-energy-plots.mjs'
 
-const chapters=['one','two'].map(key=>JSON.parse(readFileSync(new URL('./future-chapter-'+key+'.json',import.meta.url),'utf8')))
+const chapters=['one','two','three'].map(key=>JSON.parse(readFileSync(new URL('./future-chapter-'+key+'.json',import.meta.url),'utf8')))
 const stories=futureChapters.flatMap(c=>c.topics.filter(t=>t.article))
 const links=[{article:futureIntro,title:futureTitle},...stories]
 const sources={
+ wu:['Z. Wu et al. · Nature Electronics (2025), Figs. 1–4, Methods','https://doi.org/10.1038/s41928-025-01449-4'],
+ erp:['R. van Erp et al. · Nature (2020), abstract','https://doi.org/10.1038/s41586-020-2666-1'],
+ xiao:['W. Xiao et al. · Nature Electronics (2026), abstract','https://doi.org/10.1038/s41928-026-01724-y'],
+ guide:['P. Krantz et al. · A quantum engineer’s guide to superconducting qubits (2019), Fig. 4, pp. 13–14','https://arxiv.org/abs/1904.06560'],
+ ta:['M. W. Olszewski et al. · Nature Materials (2026), abstract','https://doi.org/10.1038/s41563-026-02718-z'],
+ tap:['M. W. Olszewski et al. · arXiv:2601.20091v1 (2026), Sections II–III, Figs. 1–4','https://arxiv.org/html/2601.20091v1'],
+ bland:['M. P. Bland et al. · Nature (2025), Figs. 1–3','https://doi.org/10.1038/s41586-025-09687-4'],
+ princeton:['Princeton University · 2025-11-05','https://www.princeton.edu/news/2025/11/05/princeton-puts-quantum-computing-fast-track-new-qubit'],
+ zhong:['H. Zhong et al. · Nature Communications (2026), Figs. 1–4, Methods','https://doi.org/10.1038/s41467-025-67826-x'],
+ daudlin:['S. Daudlin et al. · Nature Photonics (2025), abstract, Fig. 1','https://doi.org/10.1038/s41566-025-01633-0'],
+ comb:['J. Chen et al. · IEEE JSTQE (2024 online), abstract','https://doi.org/10.1109/JSTQE.2024.3432313'],
+ intel:['Intel · Optical I/O chiplet (2024)','https://www.intel.com/content/www/us/en/newsroom/news/intel-unveils-first-integrated-optical-io-chiplet.html'],
  sch:['J. Schubert et al. · J. Electrochem. Soc. (2026), Figs. 2, 3, 7','https://doi.org/10.1149/1945-7111/aea0a2'],
  sang:['Sang et al. · Nature Communications (2026), Fig. 5d–e, Table S1','https://doi.org/10.1038/s41467-026-73012-4'],
  chen:['Chen et al. · Nature Communications (2026), abstract','https://doi.org/10.1038/s41467-026-79379-8'],
@@ -31,6 +43,9 @@ const sources={
  mn:['D. Wang et al. · Nature Communications (2024), Supplementary Fig. 60','https://doi.org/10.1038/s41467-024-54646-8']
 }
 const reading={
+ cooling:[['future-fusion','核融合炉の冷却','Cooling a fusion reactor'],['thermal','銅の熱伝導率','Thermal conductivity of copper'],['future-photonics','光変調器と発熱','Modulation and heat']],
+ quantum:[['superconductivity','超伝導の臨界温度','Superconducting transitions'],['nobel','量子トンネル効果','Quantum tunnelling'],['future-cable','超電導ケーブルの損失','Superconducting cable losses']],
+ photonics:[['future-cooling','チップの冷却','Cooling chips'],['future-quantum','共振器の損失','Resonator losses'],['wire','銅線とアルミ線','Copper and aluminium wires']],
  'solid-cell':[['lithium-ion-voltage','リチウムイオン電池の電圧','Lithium-ion cell voltage'],['https://tools.bussei.jp/tools/fem','有限要素法シミュレーション','Finite element tool (Japanese)']],
  pipeline:[['future-electrolysis','水素をつくる触媒','Making hydrogen'],['https://review.bussei.jp/topic/2604/2026-04_H-diffusion-kMC-Ni','多結晶ニッケル中の水素拡散','Hydrogen diffusion in nickel (Japanese)'],['https://tools.bussei.jp/tools/fem','応力とき裂のシミュレーション','Stress and crack model (Japanese)']],
  cable:[['future-fusion','核融合炉の熱収支','Heat transfer in fusion'],['wire','銅線とアルミ線','Copper and aluminium wires'],['superconductivity','超伝導の臨界温度','Superconducting transitions']],
@@ -45,7 +60,7 @@ export function energyArticle({t,choose:L,href,home},index){
  const chapterName=L('第'+(chapterIndex+1)+'章','Chapter '+(chapterIndex+1))
  const number=String(index+1).padStart(2,'0')
  const series=t(future.title), title=t(item.title), description=t(item.focus)
- const headline=title.replace(/(全固体電池は、|強く|押さえなくても|天然ガスの配管で|超電導送電は、|冷却を含めても)/g,'$1<wbr>')
+ const headline=title.replace(/(全固体電池は、|強く|押さえなくても|天然ガスの配管で|超電導送電は、|冷却を含めても|チップに|水路を刻むと、|量子ビットの|情報は、|どこへ|光で|チップをつなぐと、|電力は)/g,'$1<wbr>')
  const group=href(future.id)+'#'+chapter.id
  const label=chapterName+' · '+number
  const nav=links.map((x,i)=>{
@@ -83,7 +98,7 @@ export function energyArticle({t,choose:L,href,home},index){
       <aside><h2 id="related">${related}</h2>
        <div class="related-links">${reading[id].map(([route,ja,en])=>`<a href="${route.startsWith('https:')?route:href(route)}">${L(ja,en)}</a>`).join('')}</div>
        <h2 id="sources">${methods}</h2>
-       <p>${L('各段落と図のリンクから原資料を確認できます。表紙の断面は構造を説明する模式図です。','Links beside the text and figures lead to the original sources. The opening cross-section is schematic.')}</p>
+       <p>${L('各段落と図のリンクから原資料を確認できます。表紙の図は構造を説明する模式図です。','Links beside the text and figures lead to the original sources. The opening illustration is schematic.')}</p>
        <div class="refs">${L('資料確認日','Accessed')} 2026-12-31 · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${item.article}">${L('出典・利用条件・計算方法','Sources, terms and calculations (Japanese)')} ↗</a></div>
       </aside>
       <nav class="trail">${adjacent(links[index],'prev',L('← 前の記事','← Previous'))}<a class="back-index" href="${group}">${chapterName}${L('の目次','')}</a>${adjacent(links[index+2],'next',L('次の記事 →','Next →'))}</nav>

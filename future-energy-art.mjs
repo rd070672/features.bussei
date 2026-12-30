@@ -5,6 +5,31 @@ const arrow=(x,y,h,c)=>`<path d="M${x} ${y}v${h}m-7 -8l7 8 7 -8" fill="none" str
 const circle=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
 const gold='#ffcd79',blue='#60c7ed',teal='#79ebd5',coral='#ff9670',navy='#102943'
 const art={
+cooling:()=>`
+    ${tile(24,38,316,161,'url(#steel)')+tile(24,201,316,14,coral)}
+    ${range(4).map(i=>`<g transform="translate(${35+i*76} 0)">
+      <path d="M2 47H66L48 94H20Z" fill="url(#cool)"/>
+      ${tile(26,84,16,38,blue)+tile(1,110,66,68,'url(#cool)')}
+      <path d="M2 132l9 6-9 6 9 6-9 6 9 6-9 6M67 132l-9 6 9 6-9 6 9 6-9 6 9 6" stroke="#aac3d7" fill="none" stroke-width="5"/>
+      ${arrow(34,13,63,teal)+arrow(34,117,40,'#c5ffff')}
+      <path d="M34 159q-4 10-17 10M34 159q4 10 17 10" stroke="#c5ffff" stroke-width="2" fill="none"/>
+      ${tile(7,221,54,6,gold)}
+    </g>`).join('')}`,
+  quantum:()=>`
+    ${tile(17,135,330,93,'url(#cool)')}
+    ${[24,221].map(x=>tile(x,89,119,39,'url(#steel)')+tile(x,128,119,7,coral)+`<path d="M${x} 126v-39h119v39" fill="none" stroke="${teal}" stroke-width="4"/>`).join('')}
+    ${range(5).map(i=>`<path d="M${136-17*i} 84 Q182 ${36-i*17} ${228+17*i} 84 M${141-17*i} 136 Q182 ${166+i*29} ${223+17*i} 136" stroke="${gold}" fill="none" stroke-width="2.3"/>`).join('')}
+    ${range(3).map(i=>tile(148,97+i*12,68,2,gold)).join('')}
+    <g font-family="Arial" font-size="19" text-anchor="middle" fill="${navy}"><text x="80" y="115">Ta</text><text x="283" y="115">Ta</text><text x="59" y="201" fill="white">Si</text></g>`,
+  photonics:()=>`
+    <defs><radialGradient id="mode"><stop stop-color="#fffdd7"/><stop offset=".42" stop-color="#ffcb72" stop-opacity=".9"/><stop offset="1" stop-color="#ff8650" stop-opacity="0"/></radialGradient></defs>
+    ${tile(81,25,202,20,'url(#steel)')+tile(81,209,202,20,'url(#steel)')+tile(93,47,178,45,'#226288')+tile(93,162,178,45,'#2d797a')}
+    ${range(8).map(i=>tile(105+i*21,53,8,28,blue)+tile(105+i*21,173,8,28,teal)).join('')}
+    ${tile(13,89,338,38,blue)+tile(13,127,338,38,teal)}
+    <ellipse cx="182" cy="127" rx="123" ry="58" fill="url(#mode)"/>
+    ${range(7).map(i=>circle(26+21*i,127,9-i*.63,navy)+circle(338-21*i,127,9-i*.63,navy)).join('')}
+    <path d="M6 127H112Q126 124 140 127T162 127q10-42 20 0t20 0Q212 114 224 127T248 127H358" fill="none" stroke="#fffbd1" stroke-width="2.8"/>`,
+
 'solid-cell':()=>`
     ${[0,1,2,3,4].map(j=>arrow(68+j*57,9,33,gold)).join('')}
     ${tile(24,54,316,14,'url(#steel)')+tile(32,73,300,5,gold)+tile(32,80,300,68,'#234b59')}
