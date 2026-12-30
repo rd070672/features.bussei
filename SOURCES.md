@@ -229,8 +229,9 @@ Intel年表の番号1、4〜8。暦年順を明示。トランジスタ数は400
 - 図1は[公式API](https://api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=1956&yearTo=2025&nobelPrizeCategory=phy&limit=100) と各年の授賞理由で照合。物理学賞1956、1972、1973、1985、1986、2000、2007、2014、2025年の9件で受賞者は延べ24名、実人数23名。Bardeenは1956、1972年に受賞した。分類は編集部による。1973年は複数テーマに属する。
 - 図2は探針と試料の距離に対する矩形障壁近似。[BinnigとRohrerの講演](https://www.nobelprize.org/uploads/2018/06/binnig-lecture.pdf)、[NIST SP 959](https://physics.nist.gov/cuu/pdf/wallet_2022.pdf) を参照。nmからm、eVからJに換算し、距離を増す前との電流比で比較する。
 - 図3〜6は [Devoretら (1985) 式1〜5と図1〜3](https://doi.org/10.1103/PhysRevLett.55.1908)、[Martinisら (1985) 図2〜4](https://doi.org/10.1103/PhysRevLett.55.1543)、[スウェーデン王立科学アカデミーの解説 (2025)](https://www.nobelprize.org/uploads/2025/10/advanced-physicsprize2025.pdf)。図3は極小点を基準に描いた。図4では9.489 μA、6.35 pFを固定。図5は実験と散逸を含む理論の比較。図6は光子1個のエネルギーを温度とμeVに換算した値。
-- 図7は [Kimら (2026)](https://doi.org/10.1038/s41598-026-46352-w) の[表1](https://pmc.ncbi.nlm.nih.gov/articles/PMC13260367/)。乾式加工の平均抵抗は表1の4.39 kΩと本文の3.92 kΩが一致しない。3条件を同じ表から採り、本文中に相違を明記。膜厚と容量の比較は [Klausら (2026) 図3](https://doi.org/10.3390/nano16100569) を参照。
+- 図7は [Kimら (2026)](https://doi.org/10.1038/s41598-026-46352-w) の[表1](https://pmc.ncbi.nlm.nih.gov/articles/PMC13260367/)。乾式加工の平均抵抗は表1の4.39 kΩと本文の3.92 kΩが一致しない。3条件を同じ表から採り、本文中に相違を明記。膜厚と容量の比較は [Langら (2026) 図3](https://doi.org/10.3390/nano16100569) を参照。
 - 図8は [Kwonら (2026) 図3、4と表1](https://doi.org/10.1038/s41598-026-70944-1)。Δ = 0.158 meV、E_C/h = 240 MHz。200 MHzは仮定。室温抵抗を用いた推定で、各素子の分光実測値ではない。抵抗調整と緩和時間の測定では試料を区別した。
+- 図9は [Djordjevicら (2025) Fig. 1 と Methods の Quantum devices](https://doi.org/10.1038/s41467-025-56413-9)。1系統の第1シャピロステップに接合N個を設定し、V = Nhf/(2e)、Rʜ = h/(2e²)、I = V/Rʜ とした独自の計算。70 GHzとN=128、512、1024は例示。原報の電流比較器による変換と区別する。2026年12月31日に書誌と原著照合。図3の筆頭著者名をLangに訂正した。
 
 ## 環境・エネルギー
 
@@ -697,3 +698,30 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - 図4、5、8は[Fert講演](https://www.nobelprize.org/uploads/2017/07/fert_lecture-1.pdf)と[総説](https://pmc.ncbi.nlm.nih.gov/articles/PMC4934330/)に基づく膜面垂直通電の仮想例。抵抗の単位はΩ。二経路 (2r+s, 2R+s)、(r+R+s, r+R+s) を各々並列合成。r=1、R=4。片方の層の選択性だけを反転すると両配置が入れ替わる。[Sutoら (2024)](https://doi.org/10.1063/5.0207980) は室温の符号を対照。
 - 図6、7は[AMR](https://pmc.ncbi.nlm.nih.gov/articles/PMC6122149/) と[余弦近似](https://doi.org/10.1103/PhysRevB.60.9224)、[層間結合 Eqs. 2.9–2.13](https://pure.tue.nl/ws/portalfiles/portal/46838941/474238-1.pdf#page=19)。Jは文献の負の交換定数の絶対値。m = max(−1,min(1,H/Hₛ))、u = 1−m²。均一回転、異方性なし。角度は度からラジアンに換算。感度例は1 mA × 1 Ω × (cos 80° − cos 100°)/2。
 - 2026年の[銅下地のGMR](https://doi.org/10.1063/5.0319854) と[レーザー熱処理のAMR](https://doi.org/10.1063/5.0304815) は別の指標。原著の抄録から確認できる範囲に限り記述した。
+
+## 物質の常識を変えた発見　第2章　電子の通り道をつくる
+
+2026年12月31日照合。日英の各段落、図表、再計算用の式から原著・受賞講演・計測資料にリンクした。原著の報告値と独自の試算を区別し、抄録で確認した数値に未報告の条件、誤差、試料数を補わない。書誌、少数の数値と物理法則を参照し、模式図・表・計算曲線を独自に作成。論文の文章・図版、授賞資料、測定データ一式は転載・再配布しない。[第2章の検算](tests/chapter-two.test.mjs)。
+
+<a name="source-semiconductor-heterostructures"></a>
+### 2-1　[半導体の接合からヘテロ構造へ](https://features.bussei.jp/nobel/semiconductor-heterostructures/)
+
+2026年12月31日。参照箇所と式は [semiconductor-heterostructures.mjs](semiconductor-heterostructures.mjs)。[1948年の図1](https://doi.org/10.1103/PhysRev.74.230) と[1956年の授賞](https://www.nobelprize.org/prizes/physics/1956/summary/)、[2000年の選考解説](https://www.nobelprize.org/uploads/2018/06/advanced-physicsprize2000-6.pdf) を対応させた。
+
+- 図1・7の [Asterisら (2026) 抄録、表I・IIと図8](https://doi.org/10.1063/5.0312252) から、1・3・5チャネルの300 Kのシート抵抗170、65、45 Ω/□。図7はSC8、SC9、MC4、MC6を300 Kと77 Kで比較し、両表のホール面密度と移動度から1/(enμ)を再計算。SC9の300 Kの169は抄録では170と丸められる。多層の抄録の低温値は2 Kと明記し、77 K欄に転記しない。単層と同一の電荷分布・散乱を仮定した170/5は比較用。[Kubotaら (2026)](https://doi.org/10.1063/5.0323168) のSc組成17%、障壁4 nmの散乱解析は別試料。
+- 図2・3は[MIT 6.012](https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/d4188477c2031371931b0ac68b034217_MIT6_012F09_exam1_formula.pdf#page=2) と[Berkeley](https://hkn.eecs.berkeley.edu/examfiles/ee130_fa12_f_sol.pdf#page=2)。300 KのSiで真性密度10¹⁰ cm⁻³、誘電率10⁻¹² F/cmの丸め値。電荷中性条件で空乏層幅を配分。理想ダイオードの指数項の傾きから1桁当たりの電圧を計算。
+- 図4・5は[Kroemer講演](https://www.nobelprize.org/uploads/2018/06/kroemer-lecture.pdf) と[量子井戸の講義](https://people.eecs.berkeley.edu/~wu/2005/2005/LectureNotes/4_QuantumMechanics.pdf#page=4)。タイプIの模式図、次いで無限障壁の有効質量近似。図6は[冷水・三村 (1982) 抄録](https://doi.org/10.1016/0022-0248(82)90465-1)の移動度とゲート長2 µmの相互コンダクタンス。図8は[Dillら (2025) 式3–5](https://doi.org/10.1063/5.0248998)を弱磁場、同符号の二層に適用した仮想例。実在試料の密度を逆算しない。
+
+### 2-2　[量子トンネル効果](https://features.bussei.jp/nobel/quantum-tunneling/)
+
+2026年12月31日改訂。既刊の[資料一覧第26回の出典と図1〜9](#source-nobel)を共用。[Langら (2026) 図3](https://doi.org/10.3390/nano16100569) の著者名と接合容量を再照合。[Djordjevicら (2025)](https://doi.org/10.1038/s41467-025-56413-9) の実験から電圧・抵抗の量子標準を結ぶ節を追加。図9の電流は比較器で倍率を掛ける前の計算値。
+
+<a name="source-cuprate-superconductivity"></a>
+### 2-3　[銅酸化物の超伝導をどう確かめるか？](https://features.bussei.jp/nobel/cuprate-superconductivity/)
+
+2026年12月31日。参照箇所と式は [cuprate-superconductivity.mjs](cuprate-superconductivity.mjs)。[1987年の授賞](https://www.nobelprize.org/prizes/physics/1987/summary/)と[講演の図1.5](https://www.nobelprize.org/uploads/2018/06/bednorz-muller-lecture.pdf#page=9)を参照。
+
+- 図1は[Wangら (2026年12月1日) 査読済み早期公開版の抄録](https://doi.org/10.1038/s41586-026-11486-4)。転移開始40 K超とゼロ抵抗24 K。前者に特定の抵抗率基準を仮定しない。[初版のプレプリント](https://arxiv.org/abs/2606.03981v1) の下限との差を試料の変化とは解釈しない。[Luoら (2026)](https://doi.org/10.1038/s41586-026-10857-1)の単層Bi-2201とは別系統。
+- 図2・3は[1986年原著の電気伝導測定](https://doi.org/10.1007/BF01303701) と[Keithley 第7版](https://chem.uiowa.edu/sites/chem.uiowa.edu/files/2024-03/LowLevelHandbook_7Ed.pdf#page=203)。反転後の電圧成分の限界nVをmAで割りµΩに換算。図4は[1987年の薄膜論文の幅の定義](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=905474)を中点30 Kの仮想曲線で説明。s = ΔT/(2 ln 9)。図5の[磁化率報告](https://doi.org/10.1209/0295-5075/3/3/021)の最高温度を別の試料の抵抗と一対一に対応させない。
+- 図6は[反磁場係数](https://doi.org/10.1103/PhysRevApplied.10.014030)、図7は[平板の解、式34.42–43](https://physics.umd.edu/courses/Phys732/einstein/HomeworkSpring2010/P732HmwkSet1.pdf#page=2)。等方的な無限平板、弱い平行磁場、半厚d、侵入長λとし、x = d/λで平均遮蔽率1 − tanh(x)/x。図8は[第二種超伝導体の解説](https://www.nobelprize.org/uploads/2013/06/advanced-physicsprize2003.pdf#page=5) と[NISTの定数](https://physics.nist.gov/cuu/pdf/wallet_2022.pdf)から三角格子の面積を磁束量子と平均磁束密度で求めた。
+- 図9は[Liuら (2026) 抄録・本文](https://doi.org/10.1038/s43246-025-01054-0)。BaHfO₃添加前後の臨界電流密度と磁束クリープの変化を各系列内で比較。両系列では母材、成膜法、析出物の整合性が異なる。

@@ -64,7 +64,7 @@ for(const en of [false,true])test('第1章の本文、出典、図表、関連�
   const base=en?'/en/':'/'
   const url=id=>base+route(id)+'/'
   const page=id=>read('dist'+url(id)+'index.html')
-  const nav=['nobel-introduction',...slugs,'nobel']
+  const nav=['nobel-introduction',...slugs,'semiconductor-heterostructures']
   const catalog=articles(en,JSON.parse(read('minerals.json')))
   assert.deepEqual(discoveries[0].topics.map(t=>t.article),slugs)
   assert.ok(page('bit-density').includes('href="'+url(slugs[2])+'"'))

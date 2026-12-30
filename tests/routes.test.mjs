@@ -86,8 +86,8 @@ test('量子トンネル効果は段落ごとに出典を示す。分量から�
       assert.match(refs,/href="https:\/\//,title)
       assert.match(more,/href="https:\/\//,title)
     }
-    assert.equal(story.match(/<figure\b/g).length,8)
-    assert.equal(story.match(/<math\b/g).length,17)
+    assert.equal(story.match(/<figure\b/g).length,9)
+    assert.equal(story.match(/<math\b/g).length,19)
     for(const item of ['PhysRevLett.55.1543','PhysRevLett.55.1908','s41598-026-46352-w','nano16100569','s41598-026-70944-1','PMC13260367','4.39 kΩ','3.92 kΩ'])assert.ok(story.includes(item),item)
   }
 })

@@ -1,4 +1,4 @@
-import {route,standalone} from '../routes.mjs'
+import {route} from '../routes.mjs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -42,8 +42,8 @@ test('表示の言語、公開番号、記事内リンクと新図表',()=>{
       assert.ok(text.includes('data-number="'+String(i+1).padStart(2,'0')+'"'))
       if(id==='nobel'){
         assert.ok(text.includes('href="'+base+'nobel/#N05"'))
-        assert.ok(text.includes('rel="prev" href="'+base+route(standalone.at(-1)||'nobel-introduction')+'/"'))
-        assert.doesNotMatch(text,/rel="next"/)
+        assert.ok(text.includes('rel="prev" href="'+base+route('semiconductor-heterostructures')+'/"'))
+        assert.ok(text.includes('rel="next" href="'+base+route('cuprate-superconductivity')+'/"'))
         continue
       }
       assert.ok(text.includes('href="'+base+'metals/#'+(id==='atlas'?'prologue':'article-'+id)+'"'))

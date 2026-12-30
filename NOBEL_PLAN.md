@@ -4,7 +4,7 @@
 
 「青色LEDで、なぜ青だけが難しかったのか」。身近な製品から一つの問いを選び、原著のグラフを読み、物質を変えると測定値がどう動くかを試す。最後に、受賞理由が実験のどの部分に対応するかを公式記録で確かめる。
 
-[序章「ノーベル賞を12の実験で読む」](https://features.bussei.jp/nobel/introduction/)と全4章・12の問いで構成する。序章には1テーマ1報の年表、実験と授賞理由の対応表、計算例を置く。全体の案内は12本の各論から独立させる。[第1章の3本](https://features.bussei.jp/nobel/#light-power)と[第2章 2-2・量子トンネル](https://features.bussei.jp/nobel/quantum-tunneling/)を日英で公開し、ほか8本は準備中。企画IDと掲載番号を区別する。
+[序章「ノーベル賞を12の実験で読む」](https://features.bussei.jp/nobel/introduction/)と全4章・12の問いで構成する。序章には1テーマ1報の年表、実験と授賞理由の対応表、計算例を置く。全体の案内は12本の各論から独立させる。[第1章の3本](https://features.bussei.jp/nobel/#light-power)と[第2章の3本](https://features.bussei.jp/nobel/#electrons)を日英で公開し、第3・4章の6本は準備中。企画IDと掲載番号を区別する。
 
 ## 入口は一つ、探し方は三つ
 
@@ -27,9 +27,9 @@
 | N02 | [リチウムイオン電池の電圧を決めるのは何か？](https://features.bussei.jp/nobel/lithium-ion-voltage/) | [化学2019](https://www.nobelprize.org/prizes/chemistry/2019/summary/) | 電極ごとの電位と組成を並べる。対Li電位から両極の差を求め、容量・エネルギー密度と区別する。 |
 | N03 | [磁化の向きでなぜ抵抗が変わるのか？](https://features.bussei.jp/nobel/giant-magnetoresistance/) | [物理2007](https://www.nobelprize.org/prizes/physics/2007/summary/) | 磁性層と非磁性層の断面、磁場対抵抗。抵抗変化率を二つの分母で比較し、温度・膜厚を固定する。[磁気記録](https://features.bussei.jp/bit-density/)から誘導。 |
 | **第2章** | **電子の通り道をつくる** | | |
-| N04 | 半導体の接合から、異なる材料を重ねる技術へ | [物理1956](https://www.nobelprize.org/prizes/physics/1956/summary/)・[物理2000](https://www.nobelprize.org/prizes/physics/2000/summary/) | バンド図と電流の制御。2000年はヘテロ構造と集積回路の二つの授賞理由を分ける。[微細化](https://features.bussei.jp/chip-scaling/)に接続。 |
-| N05 | 量子トンネル効果で何が障壁を通り抜けるのか？ | [物理1973](https://www.nobelprize.org/prizes/physics/1973/summary/)・[物理2025](https://www.nobelprize.org/prizes/physics/2025/summary/) | [既刊第26回](https://features.bussei.jp/nobel/quantum-tunneling/)を全面改稿。9回の受賞を示し、1985年の実験から2026年の接合の加工・評価までたどる。 |
-| N06 | 銅酸化物のどの観測から超伝導といえるか | [物理1987](https://www.nobelprize.org/prizes/physics/1987/summary/) | 抵抗と磁化の温度依存を比較。転移の始まり、ゼロ抵抗、遮蔽の判定を分け、[既刊の臨界温度](https://features.bussei.jp/superconductivity/)と役割を分ける。 |
+| N04 | [半導体の接合からヘテロ構造へ](https://features.bussei.jp/nobel/semiconductor-heterostructures/) | [物理1956](https://www.nobelprize.org/prizes/physics/1956/summary/)・[物理2000](https://www.nobelprize.org/prizes/physics/2000/summary/) | バンド図と電流の制御。2000年はヘテロ構造と集積回路の二つの授賞理由を分ける。[微細化](https://features.bussei.jp/chip-scaling/)に接続。 |
+| N05 | [量子トンネル効果で何が障壁を通り抜けるのか？](https://features.bussei.jp/nobel/quantum-tunneling/) | [物理1973](https://www.nobelprize.org/prizes/physics/1973/summary/)・[物理2025](https://www.nobelprize.org/prizes/physics/2025/summary/) | [既刊第26回](https://features.bussei.jp/nobel/quantum-tunneling/)を全面改稿。9回の受賞を示し、1985年の実験から2026年の接合の加工・評価までたどる。 |
+| N06 | [銅酸化物の超伝導をどう確かめるか？](https://features.bussei.jp/nobel/cuprate-superconductivity/) | [物理1987](https://www.nobelprize.org/prizes/physics/1987/summary/) | 抵抗と磁化の温度依存を比較。転移の始まり、ゼロ抵抗、遮蔽の判定を分け、[既刊の臨界温度](https://features.bussei.jp/superconductivity/)と役割を分ける。 |
 | **第3章** | **結合の仕方で機能が変わる** | | |
 | N07 | 同じ炭素で、球とシートは何が違うか | [化学1996](https://www.nobelprize.org/prizes/chemistry/1996/summary/)・[物理2010](https://www.nobelprize.org/prizes/physics/2010/summary/) | C₆₀の質量スペクトルとグラフェンの電気伝導から、各測定で構造や物性についていえる範囲を切り分ける。 |
 | N08 | 高分子に電流を流すには何を変えるか | [化学1963](https://www.nobelprize.org/prizes/chemistry/1963/summary/)・[化学2000](https://www.nobelprize.org/prizes/chemistry/2000/summary/) | 重合・立体規則性と導電性高分子の二つの功績を分ける。同じ試料のドーピング前後の導電率を対数軸で読む。 |
@@ -39,15 +39,20 @@
 | N11 | 顕微鏡の明るい点は原子なのか | [化学1982](https://www.nobelprize.org/prizes/chemistry/1982/summary/)・[物理1986](https://www.nobelprize.org/prizes/physics/1986/summary/) | 結晶学的電子顕微鏡法、電子光学、走査トンネル顕微鏡の信号形成を対照。一定電流像でバイアスを変えると何が変わるか。 |
 | N12 | 同じ半導体でなぜ粒径によって色が変わるか | [化学2023](https://www.nobelprize.org/prizes/chemistry/2023/summary/) | 量子ドットの粒径と吸収端・発光ピーク。粒径分布を含む実測と閉じ込めモデルを比較し、N01の組成制御と対照する。 |
 
-## 創刊時の3本をどう作るか
+## 公開記事の検証記録
 
-2026年12月31日に第1章の3本を日英で検証。本文はリードと各節の2段落から、空白、数式、HTMLを除いて集計。図表や参考文献は含めない。
+2026年12月31日に第1・2章の6本を日英で検証。本文はリードと各節の2段落から、空白、数式、HTMLを除いて集計。図表や参考文献は含めない。
 
 | 記事と再計算 | 日本語 | 英語（文字） | 図表 | 数式 | 資料 |
 |---|---:|---:|---:|---:|---:|
 | [1-1 青色LED](SOURCES.md#source-blue-led) | 5,168 | 8,326 | 7 | 9 | 18 |
 | [1-2 リチウムイオン電池](SOURCES.md#source-lithium-ion-voltage) | 5,030 | 8,327 | 8 | 8 | 19 |
 | [1-3 巨大磁気抵抗](SOURCES.md#source-giant-magnetoresistance) | 5,041 | 8,470 | 8 | 10 | 15 |
+| [2-1 半導体のヘテロ構造](SOURCES.md#source-semiconductor-heterostructures) | 5,164 | 8,771 | 8 | 9 | 20 |
+| [2-2 量子トンネル効果](SOURCES.md#source-nobel) | 6,140 | 11,134 | 9 | 19 | 22 |
+| [2-3 銅酸化物の超伝導](SOURCES.md#source-cuprate-superconductivity) | 5,063 | 8,944 | 9 | 9 | 18 |
+
+第2章では界面に集めた電子の移動度、量子標準が作る電流、超伝導転移を判定する電圧と磁化を順に扱う。N05は既刊のURLと資料一覧第26回の位置を保ち、N04とN06を結ぶ実験を追加。[第2章の検算](tests/chapter-two.test.mjs)は図の数値、段落と図の出典、序章と各論からの順路を含む。
 
 ### N01　青色LED
 
@@ -72,7 +77,7 @@
 | 物理学賞 | 126 | 120 | 6 | 231 |
 | 化学賞 | 126 | 118 | 8 | 202 |
 
-上表は両部門の全記録。材料関連の件数は未確定。台帳の内訳は新規記事の主な候補14枠、既刊の主題5枠、未判定219枠、授賞なし14枠である。既刊に背景として出る賞は別途判定する。賞の年枠は共同受賞でも1、受賞者延べ数は受賞ごとに集計した。API応答を `.cache/nobel38.json` に保存し、`python scripts/nobel-index.py` で再作成できる。編集ID、テーマ、受賞年の対応は [nobel-plan.json](nobel-plan.json) を正本とする。
+上表は両部門の全記録。材料関連の件数は未確定。台帳の内訳は新規記事の主な候補11枠、既刊の主題8枠、未判定219枠、授賞なし14枠である。既刊に背景として出る賞は別途判定する。賞の年枠は共同受賞でも1、受賞者延べ数は受賞ごとに集計した。API応答を `.cache/nobel38.json` に保存し、`python scripts/nobel-index.py` で再作成できる。編集ID、テーマ、受賞年の対応は [nobel-plan.json](nobel-plan.json) を正本とする。
 
 - **中心テーマ**　授賞理由そのものが、固体・分子材料の合成、構造、物性または材料機能を使う素子に直接関係する。公式記録と原著の試料・測定量を対応付ける。
 - **測定・理論**　材料の解明に使われた具体例を原著で確認できる。中心テーマと切り替えて表示する。後世の応用だけを根拠に受賞理由を書き換えない。
@@ -83,7 +88,7 @@
 ## 公開順と品質管理
 
 1. 第1章はN01、N02、N03の順に公開。図表の計算と日英の読み順は[第1章のテスト](tests/chapter-one.test.mjs)で確認する。未確認の企画を公開カードに入れない。
-2. 第2章から第4章へ。各回に「問い、測定値、再計算、解釈の限界、次に行う実験」を置く。図の標準状態がJavaScriptなしでも伝わり、日英・狭幅・明暗・共有URLで条件と出典を保持できるかを検証する。
+2. 第3章から第4章へ。各回に「問い、測定値、再計算、解釈の限界、次に行う実験」を置く。図の標準状態がJavaScriptなしでも伝わり、日英・狭幅・明暗・共有URLで条件と出典を保持できるかを検証する。
 3. Notesには理論の演習、Toolsには再計算、Data & AIには横断的な物性比較、Reviewには近年の追試や発展をつなぐ。各記事の公開時に実在する関連ページを確認する。
 4. 新たな受賞発表ごとに台帳を更新する。受賞年と原著年を別に保存する。受賞発表直後は公式資料で確認できる範囲を明記し、原著を精査した後に解説を増補する。
 5. 目標の1万PVは、連載全体・公開後90日・日英合計という評価案にする。集計が可能なら個別記事の閲覧数、検索からの流入、図の操作、次の記事への遷移を分けて確認する。予測値や達成実績は現段階で置かない。

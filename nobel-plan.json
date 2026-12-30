@@ -10,9 +10,9 @@
   {
     "id": "electrons", "name": "電子の通り道をつくる",
     "topics": [
-      {"id": "N04", "title": "半導体の接合からヘテロ構造へ", "prizes": ["P1956", "P2000"]},
+      {"id": "N04", "title": "半導体の接合からヘテロ構造へ", "prizes": ["P1956", "P2000"], "article": "semiconductor-heterostructures"},
       {"id": "N05", "title": "量子トンネル効果で何が障壁を通り抜けるのか？", "prizes": ["P1973", "P2025"], "article": "nobel", "slug": "quantum-tunneling"},
-      {"id": "N06", "title": "銅酸化物の超伝導をどう確かめるか？", "prizes": ["P1987"]}
+      {"id": "N06", "title": "銅酸化物の超伝導をどう確かめるか？", "prizes": ["P1987"], "article": "cuprate-superconductivity"}
     ]
   },
   {

@@ -1,6 +1,8 @@
 import {blueLED} from './blue-led.mjs'
 import {cellVoltage} from './lithium-ion-voltage.mjs'
 import {giantMR} from './giant-magnetoresistance.mjs'
+import {heterojunctions} from './semiconductor-heterostructures.mjs'
+import {cuprates} from './cuprate-superconductivity.mjs'
 import {story44} from './data-centre-copper.mjs'
 import {story43} from './battery-mineral-demand.mjs'
 import {story42} from './aluminium-electricity.mjs'
@@ -59,6 +61,8 @@ export function articles(en,data){
     'blue-led':blueLED({t,en,link}),
     'lithium-ion-voltage':cellVoltage({t,en,link}),
     'giant-magnetoresistance':giantMR({t,en,link}),
+    'semiconductor-heterostructures':heterojunctions({t,en,link}),
+    'cuprate-superconductivity':cuprates({t,en,link}),
     [introId]:introduction({t,en,link}),
     ...more(en,t,link,notes,app),
     ...studies(en,t,link,notes,app),
