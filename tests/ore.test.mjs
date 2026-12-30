@@ -55,3 +55,14 @@ test('Sn/Taの分母、酸化物と元素の質量、二段の分配と精鉱量
   assert.deepEqual(abu.map((r,i)=>(r[0]*[.8118,.8047][i]*1000/r[2]).toFixed(3)),['3.289','3.233'])
   assert.equal((243.6/21.3).toFixed(1),'11.4')
 })
+
+import {recovered,absorber} from '../tellurium-supply.mjs'
+test('テルルの回収上限と原単位、粒子から薄膜までの基準を区別',()=>{
+  assert.deepEqual([.5,1.9,4].map(g=>recovered(1e5,g,100).toFixed(2)),['2.45','9.31','19.60'])
+  close(recovered(100000,1.9,45),4.189375304)
+  close(.8816*.992,.8745472)
+  close(absorber(3,20),46.65180617)
+  close(absorber(2,20)/absorber(3,20),2/3)
+  assert.equal(Math.round(1000*recovered(1e5,1.9,45)/absorber(3,20)),90)
+  assert.equal(Math.round(100*(1-Math.exp(-3))),95)
+})

@@ -143,6 +143,7 @@
 .prologue .trail{display:grid}
 .prologue .trail .back-index{white-space:normal}
 .chapter-story .feature-cover .copy h1{word-break:normal;text-wrap:balance}
+.chapter-story .feature-cover .copy h1:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
 .chapter-story .feature-cover svg{width:40%;right:1%}
 .chapter-story .atlas-rail :is(a,strong){padding:9px 0}
 .atlas-rail a[href*="#"]{font-size:.9em}

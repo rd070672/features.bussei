@@ -1,3 +1,4 @@
+import {teArticle} from './tellurium-supply.mjs'
 import {rareArticle} from './rare-metal-scarcity.mjs'
 import {mineArticle} from './copper-mine-output.mjs'
 import {atlasArticle} from './atlas-article.mjs'
@@ -41,6 +42,7 @@ export function articles(en,data){
     ...copper,
     'copper-mine-output':mineArticle({t,link,page,notes,app,data,en}),
     'rare-metal-scarcity':rareArticle({t,link,page,notes,app,data,en}),
+    'tellurium-supply':teArticle({t,link,page,notes,app,data,en}),
     atlas:atlasArticle({t,link,page,notes,app,annual,land,data,en}),
     rarity:{
       question:t('地殻に同じくらい含まれている元素でも、鉱山での生産量に差がつくのはなぜか。','Why can two metals with similar abundances in the crust have such different mine outputs?'),

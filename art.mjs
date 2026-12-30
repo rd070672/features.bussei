@@ -3,6 +3,11 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
+ 'tellurium-supply':`<g stroke-width="1.6"><path d="M56 52v143h338V52M57 93h336" fill="#155466"/>
+ ${repeat(4,i=>`<path d="M${86+i*82} 28v103l21 26V49Z" fill="#e2935a" stroke="#ffd496"/><path d="M${127+i*82} 43v106l14 9V52Z" fill="#5ac2bd"/>`)}
+ ${repeat(57,i=>`<circle cx="${73+i*5.47}" cy="${189-i%4*4-Math.sin(i*.3)*2}" r="2.2" stroke="none" fill="#ffd27b"/>`)}
+ <path d="M72 40h-34v-11h316M355 41h62v122" stroke-dasharray="4 4"/>
+ ${node(126,41,'Cu')}${node(335,187,'Te')}</g>`,
  'rare-metal-scarcity':`<g transform="translate(24 8)"><path d="M18 169 82 31 149 10 177 90 119 201 49 210ZM82 31 119 201M149 10 128 61 49 210M18 169 128 61 177 90" fill="#1c5263" stroke-width="1.8"/>
   ${repeat(6,i=>`<path d="M${204+i*27} 61v119l12 9v-119Z" fill="${i%2?'#2a616b':'#d8904f'}" stroke="${i%2?'#95d5ce':gold}"/>`)}
   <path d="M158 109h37m-10 -9 10 9-10 10M251 49V27h70m-26 171v20h-63" stroke-width="2"/>

@@ -439,3 +439,14 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [JOGMEC NEWS PLUS 29 (2025)](https://www.jogmec.go.jp/about/publish/jogmec-news-plus/plus_vol29.html) の国内の分類、[Teixeiraほか (2026) 補足表2](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41467-026-73294-8/MediaObjects/41467_2026_73294_MOESM1_ESM.pdf#page=8) の集録値、USGS 2026のTa・Sn・Nb。地殻存在度は質量ppm、鉱山生産は2025年推計の金属純分t。同じ鉱山の組成や生産実績に読み替えない。
 - [Hassanほか (2025) 表9](https://www.nature.com/articles/s41598-025-92819-7.pdf#page=14)の当該試料（75 µm未満）の行。Ta₂O₅原鉱品位は表1の0.025%と区別し0.0252%、Nb₂O₅は0.009%。[CIAAWの簡約原子量](https://ciaaw.org/abridged-atomic-weights.htm)でTaは原鉱約206 ppm。遠心選鉱と磁選の各回収率からTaは0.857×0.9473、Nbは0.8435×0.954。表9の総回収率を使うと乾燥原鉱1 t当たり精鉱3.289 kgと3.233 kg。別々の逆算値で、実測された精鉱量ではない。表7は最終精鉱の酸化物換算値。
 - [磁選の比較実験](https://www.mdpi.com/2075-163x/15/2/114)の捕捉機構、[Ta₂O₅電極の面積式](https://www.mdpi.com/1424-8220/24/8/2544)、[Wangほか (2025) 要旨](https://doi.org/10.1016/j.mtcomm.2025.112980)の面積当たりの容量を参照。100 Vは化成条件。原料消費量や製品の信頼性の改善とはみなさない。
+
+<a name="source-tellurium-supply"></a>
+
+### 1-3　[テルルだけを増産しにくい理由](https://features.bussei.jp/tellurium-supply/)
+
+2026年12月30日確認。[日英本文と図の計算](tellurium-supply.mjs)、[検算](tests/ore.test.mjs)。原表や論文の図は再配布せず、引用元の該当箇所から数値を抽出して独自に計算・作図した。
+
+- USGS 2026 pp.188–189。テルルの生産量と能力、米国の中間品、スウェーデンの精鉱、脚注6〜9を区別。[ICA 2026](https://internationalcopper.org/wp-content/uploads/2026/10/ICA-LCA-Global-Summary-2026.pdf#page=5)の電解精製と電解採取の境界を採用。
+- [Paschalidouほか (2026)](https://www.mdpi.com/2071-1050/18/12/6273) の工程モデルと感度分析を参照。対象銅量10万tは比較用。殿物発生率201.58/41,140とし、品位0.5、1.9、4%と回収率15、45、75%を独自に組み合わせた。参考値1.9%・45%で約4.19 t。原報の環境負荷の配分計算や世界生産量を再現したものではない。
+- [Chenほか (2026) 要旨](https://doi.org/10.1016/j.seppur.2025.135249)の浸出率88.16%、沈殿効率99.20%から直列で87.45472%。製品純度96.50%は別。アブラミ式の記号は[Metals (2026) 式8](https://www.mdpi.com/2075-4701/16/10/1071)の表記に合わせた。反応機構は著者の解釈。
+- [米国DOE (2025) pp.14–15](https://www.energy.gov/sites/default/files/2025-01/DOE%20SETO%20CdTe%20Photovoltaics%20Perspective%20Paper.pdf#page=14)、[密度の表1](https://www.mdpi.com/1996-1944/17/5/1147)、[CIAAW](https://ciaaw.org/abridged-atomic-weights.htm)を参照。均一膜の質量と同じ面積の出力から独自に試算。5,850 kg/m³ × 3×10⁻⁶ m × 127.60/240.01 を200 W/m²で割り、t/GWへ換算した。[減衰式の形](https://www.mdpi.com/2226-4310/12/12/1072)のみ参照し、X線の係数は転用していない。[薄膜の解析例](https://www.nature.com/articles/s41598-025-12006-6.pdf#page=4)とは別に、無次元の光学的厚さで計算した。
