@@ -65,14 +65,14 @@ test('公開済みのみ日英の記事、出典、言語切替、サイトマ�
   const ids=plan.flatMap(g=>g.topics).map(a=>a[2]).filter(Boolean)
   assert.deepEqual(ids,Object.keys(defaults).sort((a,b)=>ids.indexOf(a)-ids.indexOf(b)))
   const sitemap=read('dist/sitemap.xml')
-  assert.equal(sitemap.match(/<loc>/g).length,12)
+  assert.equal(sitemap.match(/<loc>/g).length,20)
   for(const id of ids)for(const en of [true,false]){
     const url=(en?'/en/':'/')+id+'/'
     const html=read('dist'+url+'index.html')
     assert.ok(html.includes('id="locale" href="'+(en?'/':'/en/')+id+'/"'))
     assert.ok(sitemap.includes('https://features.bussei.jp'+url+'</loc>'))
     assert.match(html,/<figcaption>.*href="https:/)
-    assert.doesNotMatch(html,/undefined|NaN|準備中|In preparation/)
+    assert.doesNotMatch(html,/undefined|NaN|`|準備中|In preparation/)
     if(en)assert.doesNotMatch(html.split('<article>')[1].split('</article>')[0],/[ぁ-んァ-ヶ一-龥]/)
   }
 })

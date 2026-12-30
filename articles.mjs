@@ -1,3 +1,4 @@
+import {more} from './more.mjs'
 import {mcs,sourceName,chartData,ratioKeys} from './models.mjs'
 export const checked='2026-12-30'
 const link=(url,label)=>`<a href="${url}">${label} ↗</a>`
@@ -14,13 +15,14 @@ export function articles(en,data){
   const annual=link('https://doi.org/10.3133/mcs2026',sourceName)
   const tables=keys=>keys.map(k=>page(data[k].page,k)).join(' · ')
   return {
+    ...more(en,t,link,notes),
     atlas:{
       question:t('鉱山の所在地と、金属を精製する場所はどれほど違うのか。','Where are metals mined, and where are they refined?'),
-      lead:t('2025年の銅の世界生産量に占める中国の割合は推計で、鉱山生産で7.8%、精製で48.3%。どの工程に注目するかで、地図の中心は変わる。','In 2025, China accounted for an estimated 7.8% of copper mine output and 48.3% of refinery output. Changing the production stage shifts the centre of the map.'),
+      lead:t('2025年、世界の銅のうち中国で採掘されたのは推計7.8%。精製量でみると中国のシェアは48.3%に上がる。工程を切り替えて、地図の色がどう変わるか確かめよう。','In 2025, China accounted for an estimated 7.8% of copper mine output and 48.3% of refinery output. Changing the production stage shifts the centre of the map.'),
       refs:page(77,'USGS 2026 · Copper'),
       figure:t('15元素と希土類合計の資源地図','Resource atlas of 15 elements and rare earths as a group'),
-      guide:t('元素を選び、地図上の国に触れる。銅（Cu）では精製量にも切り替えられる。','Select a symbol, then tap a country. Choose Cu to compare refining with mining.'),
-      caption:t('国別の値を原表の丸め済み世界計で割った。掲載国の合算とは一致しない場合がある。非開示、値なし、少量、未掲載は白地のゼロとは区別し、下限値も色分けと順位から除外した。地図は正距円筒図法で南極を省略。国境は底図に従う。','Shares use rounded world totals, which can differ from country sums. Withheld, unavailable, small, missing and lower-bound figures are excluded from colours and rankings. Zero is separate. Equirectangular base map without Antarctica. Boundaries follow the base map.'),
+      guide:t('まず銅（Cu）の「鉱山生産量」と「精製量」を切り替える。国を選ぶと数量を確認できる。精製量は銅のみ収録。','Select a symbol, then tap a country. Choose Cu to compare refining with mining.'),
+      caption:t('国別シェアは原表の丸め済み世界計を分母とする。掲載国の合算とは一致しない場合がある。非開示、値なし、少量、未掲載は白で示すゼロとは区別し、下限値も色分けと順位から除外した。地図は正距円筒図法で南極を省略。国境は底図に従う。','Shares use rounded world totals, which can differ from country sums. Withheld, unavailable, small, missing and lower-bound figures are excluded from colours and rankings. Zero is separate. Equirectangular base map without Antarctica. Boundaries follow the base map.'),
       credit:land,
       sections:[
         [t('銅を追うと、二つの世界計が見える','Two different world totals for copper'),
@@ -36,7 +38,7 @@ export function articles(en,data){
     },
     rarity:{
       question:t('地殻に同じくらい含まれる元素は、同じくらい採れるのか。','Do similarly abundant elements have similar mine output?'),
-      lead:t('スズとタンタルの地殻存在度は2.3 ppmと2 ppm。ところが2025年に世界の鉱山で生産されたスズの量は、タンタルの約116倍だった。','Tin and tantalum occur at 2.3 and 2 ppm in the crust. Yet mines produced about 116 times as much tin as tantalum in 2025.'),
+      lead:t('地殻中の平均濃度はスズが2.3 ppm、タンタルが2 ppmと近い。ところが、2025年の世界の鉱山生産量は推計でスズがタンタルの約116倍だった。','Tin and tantalum occur at 2.3 and 2 ppm in the crust. Yet mines produced about 116 times as much tin as tantalum in 2025.'),
       refs:crust+' · '+tables(['Sn','Ta']),
       figure:t('地殻存在度と2025年の鉱山生産量','Crustal abundance and estimated mine production in 2025'),
       guide:t('点を選んで、横方向の差と縦方向の差を比べる。','Pick a point to compare horizontal and vertical distances.'),
@@ -46,7 +48,7 @@ export function articles(en,data){
         [t('散布図で縦に並ぶ二つの点','Reading two vertically aligned points'),
          t('スズの推計生産量29万tをタンタルの2,500 tで割ると116になる。横軸の濃度比はわずか1.15。別の組では、リチウムとニオブはいずれも20 ppmだが、生産量はそれぞれ29万t（米国除く）と11万2,000 tだった。','Dividing 290,000 t of tin by 2,500 t of tantalum gives 116. Their horizontal ratio is only 1.15. Lithium and niobium both sit at 20 ppm but their output was 290,000 t (excluding the US) and 112,000 t respectively.'),
          tables(['Sn','Ta','Li','Nb'])+' · '+crust,
-         t('横軸は地殻全体を平均した濃度の推定値だ。仮に2 ppmの岩石だけから1 kgを取り出せば、全量回収でも500 tの岩石が要る。この計算を実際の採掘量と結びつけるには、鉱床の品位と回収率が要る。','The horizontal axis estimates an average across the crust. At 2 ppm, extracting 1 kg would require 500 t of rock even at full recovery. A mine-specific calculation needs the deposit grade and recovery rate.')],
+         t('横軸の地殻存在度は、地殻全体で平均した質量濃度の推定値だ。目的の元素を2 ppm含む岩石からその元素を1 kg取り出すには、全量回収でも500 tの岩石が要る。この計算を実際の採掘量と結びつけるには、鉱床の品位と回収率が要る。','The horizontal axis estimates an average across the crust. At 2 ppm, extracting 1 kg would require 500 t of rock even at full recovery. A mine-specific calculation needs the deposit grade and recovery rate.')],
         [t('「レア」を検証できる問いに変える','What would test scarcity?'),
          t('USGSは、希土類が地殻には比較的豊富でも採掘できる濃集部は少ないと述べている。タンタルについては米国の鉱床で低品位や鉱物組成の複雑さを挙げる。','USGS describes rare earths as relatively abundant in the crust but rarely concentrated in mineable deposits. It also reports low grades and complex mineralogy in US tantalum deposits.'),
          page(157,'Rare earths')+' · '+page(190,'Tantalum'),
@@ -55,7 +57,7 @@ export function articles(en,data){
     },
     byproducts:{
       question:t('テルルを増産したいとき、なぜ銅の精製工程に注目するのか。','Why look at copper refining when trying to produce more tellurium?'),
-      lead:t('USGSによれば、歴史的にテルル生産の90%超が銅の電解精製で生じる陽極泥に由来した。微量元素をどの段階で集めるかが、供給の鍵になる。','Historically, over 90% of tellurium production came from anode slimes in electrolytic copper refining, according to USGS. Where trace elements collect matters for supply.'),
+      lead:t('銅の電解精製では、陽極から「陽極泥」と呼ばれる残渣が生じる。米国地質調査所（USGS）によると、これまでに生産されたテルルの90%超はこの陽極泥から回収された。','Historically, over 90% of tellurium production came from anode slimes in electrolytic copper refining, according to USGS. Where trace elements collect matters for supply.'),
       refs:page(193,'USGS 2026 · Tellurium'),
       figure:t('主産物と副産物の関係、回収量の試算','Host and companion metals, with a recovery calculation'),
       guide:t('主産物を選ぶと回収経路の例が変わる。副産物名から原典を開ける。','Choose a host for example pathways. Select a companion to open the source.'),
@@ -82,9 +84,9 @@ export function articles(en,data){
       credit:annual+' · '+tables(ratioKeys(data)),
       sections:[
         [t('年2%増なら、何年目に届くか','What changes at 2% annual growth?'),
-         t('初年の生産量をP、年間増加率をgと置く。2年目はP(1+g)、3年目はP(1+g)²。n年間の合計は等比数列の和 P{(1+g)ⁿ−1}/g となる。gがゼロなら nP だ。','With output P in year one and annual growth g, the next years yield P(1+g) and P(1+g)². The geometric sum over n years is P{(1+g)ⁿ−1}/g, or nP when g is zero.'),
+         t('初年の生産量をP、年間増加率を小数で表した値をg（年2%なら0.02）と置く。2年目はP(1+g)、3年目はP(1+g)²。n年間の合計は等比数列の和 P{(1+g)ⁿ−1}/g となる。gがゼロなら nP だ。','With output P in year one and annual growth g, the next years yield P(1+g) and P(1+g)². The geometric sum over n years is P{(1+g)ⁿ−1}/g, or nP when g is zero.'),
          page(77,'Copper'),
-         t('銅で年2%増なら、累積量が初期埋蔵量に達するのは32年目。一定生産なら43年目だ。ここでは途中で価格が変わらず、新しい鉱床も加わらず、生産を計画どおり続けられると仮定した。枯渇時期の予測には使えない。','At 2% growth, cumulative copper output reaches the initial stock during year 32, compared with year 43 at a constant rate. The model assumes unchanged prices, no reserve additions and unconstrained planned output. It cannot forecast depletion.')],
+         t('銅の生産を毎年2%増やすと、累積生産量は31年目末で初期埋蔵量の99.5%、32年目末で103.8%に相当する。計画上の累積量が初期埋蔵量に達するのは32年目。生産量が一定なら43年目だ。ここでは途中で価格が変わらず、新しい鉱床も加わらず、生産を計画どおり続けられると仮定した。枯渇時期の予測には使えない。','At 2% growth, cumulative copper output reaches the initial stock during year 32, compared with year 43 at a constant rate. The model assumes unchanged prices, no reserve additions and unconstrained planned output. It cannot forecast depletion.')],
         [t('1970年の銅で確かめる','A historical check using copper'),
          t('USGSの付録Cによると、1970年時点で銅の埋蔵量は約2億8,000万tと推定された。その後の累積生産量は約7億1,200万tに達し、当初の推計を上回った。経済的に採掘できる範囲は探査や価格、技術の変化で更新される。','USGS Appendix C puts 1970 copper reserves at about 280 million tonnes. Subsequent production reached about 712 million tonnes, well above the initial estimate. Exploration, prices and technology change what can economically be mined.'),
          page(221,'Appendix C')+' · '+link('https://www.usgs.gov/publications/mineral-resources-reserves-peak-production-and-future','USGS · Mineral resources, reserves, peak production and the future'),
@@ -93,7 +95,7 @@ export function articles(en,data){
     },
     batteries:{
       question:t('正極のコバルトを減らすと、どの元素がどれだけ増えるのか。','When a cathode uses less cobalt, which element takes its place?'),
-      lead:t('正極活物質100 kg当たり、NMC111からNMC811に組成を変えると、コバルトは約20 kgから約6 kgへ、ニッケルは約20 kgから約48 kgへ変わる。理想組成から計算してみよう。','For 100 kg of active cathode, switching from NMC111 to NMC811 reduces cobalt from about 20 to 6 kg and increases nickel from about 20 to 48 kg. We calculate this from ideal compositions.'),
+      lead:t('電池の正極でリチウムを出し入れする材料を「正極活物質」と呼ぶ。100 kgの活物質をNMC111からNMC811に替えると、理想組成でコバルトは約20 kgから約6 kgへ減り、ニッケルは約20 kgから約48 kgへ増える。','For 100 kg of active cathode, switching from NMC111 to NMC811 reduces cobalt from about 20 to 6 kg and increases nickel from about 20 to 48 kg. We calculate this from ideal compositions.'),
       refs:atomic+' · '+doe,
       figure:t('正極の組成から元素別の質量を求める','Element masses from cathode composition'),
       guide:t('材料と活物質の質量を変える。電解液、負極、集電箔、外装などは含まない。','Change the material and active mass. Electrolyte, anode, current collectors and housing are excluded.'),

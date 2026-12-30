@@ -16,9 +16,13 @@ const pages=[]
 const data=JSON.parse(read('minerals.json'))
 const names=JSON.parse(read('countries.json'))
 const land=JSON.parse(read('land.json'))
-const live=plan.flatMap(g=>g.topics).filter(a=>a[2])
+// Keep issue numbers stable when a topic in an earlier category is released.
+const published=plan.flatMap(g=>g.topics).filter(a=>a[2])
+const order=['atlas','rarity','byproducts','reserves','batteries','urban','phone','prices','magnets']
+const live=order.map(id=>published.find(row=>row[2]===id))
+if(live.some(row=>!row)||new Set(live).size!==published.length)throw Error('Check publication order against plan.json')
 mkdirSync(new URL('en/',dist),{recursive:true})
-for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','style.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs']) {
+for (const file of ['CNAME','shared/brand.css','shared/bussei.svg','cover.svg','style.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs']) {
   copyFileSync(new URL(file,import.meta.url),new URL(file.split('/').at(-1),dist))
 }
 write('data.mjs','export const data='+JSON.stringify(data)+',names='+JSON.stringify(names)+'\n')
@@ -33,7 +37,7 @@ for (const lang of ['ja','en']) {
   const choose=(ja,eng)=>en?eng:ja
   const stories=articles(en,data)
   const href=id=>'/'+prefix+id+'/'
-  const headline=text=>en?text:text.replace(/(レアメタルは|副産物として|元素は|電池材料の|性能と|地殻存在度と|2025年の|主産物と|副産物の関係、|現在の埋蔵量と|仮定した|正極の組成から|元素別の|15元素と|希土類合計の)/g,'$1<wbr>')
+  const headline=text=>en?text:text.replace(/(都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|副産物として|元素は|電池材料の|性能と|地殻存在度と|2025年の|主産物と|副産物の関係、|現在の埋蔵量と|仮定した|正極の組成から|元素別の|15元素と|希土類合計の)/g,'$1<wbr>')
   const issue=choose('元素と資源','Elements &amp; resources')
   const title = en ? 'Bussei Features' : '特集 | Bussei Features'
   const status = t('準備中')
@@ -41,23 +45,29 @@ for (const lang of ['ja','en']) {
   const nav = plan.map(({id,name})=>`<a href="#${id}">${t(name)}</a>`).join('\n')
   const groups = plan.map(({id,name,topics},i) => {
     const list = topics.map(([topic,graphic,slug]) => slug?
-      `<li><a href="${href(slug)}"><h3>${headline(t(topic))} →</h3><p>${t(graphic)}</p></a></li>`:
+      `<li><a href="${href(slug)}"><h3>${headline(t(topic))}<span class="more-arrow" aria-hidden="true"> →</span></h3><p>${t(graphic)}</p></a></li>`:
       `<li><div><h3>${t(topic)}</h3><p>${t(graphic)}</p></div><small>${status}</small></li>`
     ).join('\n')
     return `<section id="${id}"><h2><span>${number(i)}</span>${t(name)}</h2><ul>\n${list}\n</ul></section>`
   }).join('\n')
+  function card(topic,id,i){
+    return `<a href="${href(id)}"><div><span>${number(i)}</span>${illustration(id)}</div><h3>${headline(t(topic))}<span class="more-arrow" aria-hidden="true"> →</span></h3><p>${stories[id].question}</p></a>`
+  }
   const content = `<main class="bussei-frame features">
 <header><h1>${heading}</h1><p>${t('物質と社会のつながりを、データと図解で読み解きます。')}</p></header>
 <a href="${href(live[0][2])}" class="feature-cover">
   <div class="copy">
     <div class="kicker"><span>01</span><b>${issue}</b></div>
-    <h2>${t(plan[0].topics[0][0])}</h2>
+    <h2>${t(live[0][0])}</h2>
     <p>${stories.atlas.question}</p>
     <span class="read">${choose('特集を読む','Read the story')} →</span>
   </div>
   <img src="/cover.svg" alt="">
 </a>
-<div class="shelf">${live.slice(1).map(([topic,,id],i)=>`<a href="${href(id)}"><div><span>${number(i+1)}</span>${illustration(id)}</div><h3>${headline(t(topic))} →</h3></a>`).join('')}</div>
+<section class="edition"><h2>${choose('身近な製品から磁石まで','From everyday devices to magnets')}</h2>
+<div class="shelf">${live.slice(5).map(([topic,,id],i)=>card(topic,id,i+5)).join('')}</div></section>
+<section class="edition"><h2>${choose('元素の希少性と供給を考える','Understanding scarcity and supply')}</h2>
+<div class="shelf">${live.slice(1,5).map(([topic,,id],i)=>card(topic,id,i+1)).join('')}</div></section>
 <h2 class="directory">${choose('分野別の特集と今後の企画','All features and upcoming topics')}</h2>
 <nav aria-label="${t('特集の分野')}">${nav}</nav>
 <div class="groups">${groups}</div>

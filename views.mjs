@@ -1,8 +1,9 @@
+import {extraDefaults,extraControls,panel} from './panels.mjs'
 import {elements,metals,finite,amount,num,ratioKeys,ratio,cumulative,crossing,companionKg,composition,formulas,chartData,sources,mcs,sourceName} from './models.mjs'
 
 export const defaults={
-  atlas:{key:'Co',metric:0},rarity:{key:'Ta'},reserves:{key:'Cu',growth:2},
-  byproducts:{key:'Cu',ppm:10,recovery:60},batteries:{key:'NMC811',kg:100}
+  atlas:{key:'Cu',metric:0},rarity:{key:'Ta'},reserves:{key:'Cu',growth:2},
+  byproducts:{key:'Cu',ppm:10,recovery:60},batteries:{key:'NMC811',kg:100},...extraDefaults
 }
 const txt=(en)=> (ja,english)=>en?english:ja
 const scale=(a,m)=>100*a/m
@@ -15,6 +16,7 @@ export function controls(id,state,en,data){
     return `<label>${label}<select name="key">${keys.map(k=>`<option value="${k}"${k===state.key?' selected':''}>${elements[k]?k+' · '+elements[k][+en]:k==='Al'?t('Al · ボーキサイト','Al · Bauxite'):k}</option>`).join('')}</select></label>`
   }
   const slider=(name,label,unit,min,max,step)=>`<label class="sliding">${label}<output for="${name}">${state[name]} ${unit}</output><input id="${name}" name="${name}" type="range" value="${state[name]}" min="${min}" max="${max}" step="${step}" data-unit="${unit}" aria-valuetext="${state[name]} ${unit}"></label>`
+  if(extraDefaults[id])return extraControls(id,state,en,t,slider)
   if(id==='atlas'){
     const grid=metals.map(k=>{
       const [ja,eng,z,period,group]=elements[k]
@@ -42,7 +44,7 @@ export function atlas(data,names,land,{key,metric},en){
   const detail=(c,v)=>name(c)+' · '+fmt(v,t)+(finite(v)?' '+unit:'')+(shares&&finite(v)?' · '+ratioOf(v):'')
   const paths=Object.entries(land).map(([code,d])=>{
     const value=m.rows[code]?.[metric]
-    const a=value===undefined?` data-info="${t('国別の個別値なし','No individual value reported')}"`:` data-info="${detail(code,value)}"`
+    const a=value===undefined?` data-info="${t('個別の掲載値なし','No individual value reported')}"`:` data-info="${detail(code,value)}"`
     return `<path data-code="${code}" class="level${band(value)}" d="${d}"${a}/>`
   }).join('')
   const extra=key==='Li'&&metric===0?t('米国の生産量は非開示。世界計も米国分を除く（脚注8）。','US output is withheld and excluded from the total (note 8).'):
@@ -53,7 +55,7 @@ export function atlas(data,names,land,{key,metric},en){
   return `<div class="readout"><strong>${key}　${elements[key][+en]}</strong><span>${categories(en)[metric]} · ${metric===1?t('2026年版','2026 edition'):t('2025年推計','2025 estimate')}</span></div>
   <div class="maprow"><div>
     <svg class="atlas-map" viewBox="0 0 1000 400" role="img" aria-label="${elements[key][+en]} · ${categories(en)[metric]}">${paths}</svg>
-    <div class="legend">${[t('数値対象外','No figure'),'0','&lt;10%','10–&lt;30%','30–&lt;60%','≥60%'].map((v,i)=>`<span><i class="level${i}"></i>${v}</span>`).join('')}</div>
+    <div class="legend">${[t('個別値なし','No figure'),'0','&lt;10%','10–&lt;30%','30–&lt;60%','≥60%'].map((v,i)=>`<span><i class="level${i}"></i>${v}</span>`).join('')}</div>
     <p class="minor">${t('色は掲載国・地域の最大値を100%とした比。区間は正の値に適用。','Colour is relative to the largest listed country or territory. Bins apply to positive values.')}</p>
     <div class="inspect">${detail(...rows[0])}</div>
   </div><div class="ranking"><small>${t('世界計','World total')}</small><strong>${fmt(world,t)}${world==='NA'?'':' '+unit}</strong>
@@ -94,9 +96,9 @@ function reserves(data,{key,growth},en){
   return `<div class="readout"><strong>${elements[key][+en]} · ${num(r,1)} ${t('年分','years')}</strong><span>${amount(R)} t ÷ ${amount(p)} t/${t('年','year')}</span></div>
   <div class="two"><div><h3>${t('生産量を固定した場合の R/P（年）','R/P at constant production (years)')}</h3>${compare.map(k=>bar(k,ratio(data,k),max,num(ratio(data,k),1),k===key)).join('')}</div>
   <div class="reading"><h3>${t('累積生産量が現在の埋蔵量に届く年','First year cumulative output reaches current reserves')}</h3><strong>${t('第','Year ')}${Math.ceil(n-1e-9)}${t('年目','')}</strong>
-  <p>${t('年','Annual growth ')}+${growth}% · ${t('埋蔵量の追加なし','no additions')}</p>
-  ${[Math.ceil(n-1e-9)-1,Math.ceil(n-1e-9)].map(y=>bar(y+t('年',' y'),cumulative(y,g)/r,1.15,num(100*cumulative(y,g)/r,1)+'%')).join('')}
-  <p>${t('2本の棒は累積生産計画量 ÷ 初期埋蔵量。100%を超えた分も計画量をそのまま積算。','The two bars show cumulative planned output divided by initial reserves, including any overshoot.')}</p>
+  <p>${t('年率 ','Annual growth ')}+${growth}% · ${t('埋蔵量の追加なし','no additions')}</p>
+  ${[Math.ceil(n-1e-9)-1,Math.ceil(n-1e-9)].map(y=>bar(y+t('年目',' y'),cumulative(y,g)/r,1.15,num(100*cumulative(y,g)/r,1)+'%')).join('')}
+  <p>${t('棒は計画上の累積生産量を初期埋蔵量で割った値。100%を超える部分も計画に含めた。','The two bars show cumulative planned output divided by initial reserves, including any overshoot.')}</p>
   <a href="${mcs(data[key].page)}">USGS 2026 · p. ${data[key].page-4} ↗</a></div></div>`
 }
 function companions({key,ppm,recovery},en){
@@ -116,9 +118,10 @@ function batteries({key,kg},en){
   const keys=Object.keys(formulas)
   return `<div class="readout"><strong>${key} · ${kg} kg</strong><span>${t('モル質量','Molar mass')} ≈ ${num(mass,2)} g/mol</span></div>
   <div class="two"><div><h3>${t('元素別の質量（kg）','Mass per element (kg)')}</h3>${Object.entries(parts).map(([k,x])=>bar(k,x,kg,num(x,2),k==='Co')).join('')}</div>
-  <div><h3>${t('同じ活物質質量に含まれるCo（kg）','Cobalt for equal active mass (kg)')}</h3>${keys.map(k=>{const v=composition(k,kg).parts.Co||0;return bar(k,v,kg*.22,num(v,2),key===k)}).join('')}<p class="minor">${t('それぞれの棒はゼロ起点。上限は元素別では全質量、Co比較では全質量の22%。','Both scales start at zero and extend to 100% and 22% of active mass respectively.')}</p></div></div>`
+  <div><h3>${t('活物質の質量をそろえたときのCo（kg）','Cobalt for equal active mass (kg)')}</h3>${keys.map(k=>{const v=composition(k,kg).parts.Co||0;return bar(k,v,kg*.22,num(v,2),key===k)}).join('')}<p class="minor">${t('それぞれの棒はゼロ起点。上限は元素別では全質量、Co比較では全質量の22%。','Both scales start at zero and extend to 100% and 22% of active mass respectively.')}</p></div></div>`
 }
 export function render(id,state,en,data,names,land){
+  if(extraDefaults[id])return panel(id,state,en,txt(en))
   if(id==='atlas')return atlas(data,names,land,state,en)
   if(id==='rarity')return rarity(data,state.key,en)
   if(id==='reserves')return reserves(data,state,en)
