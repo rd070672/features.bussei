@@ -509,3 +509,15 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [Sampaioほか、Metals 15 (2025), 521](https://www.mdpi.com/2075-4701/15/5/521) 図3–4、式5–6、図12。C11000とAA6082-T6での理論比2.3と板厚比2.5。5 N·mと20 N·mは当該試験の比較条件。熱収支は静止した等方性導体の体積内でジュール発熱だけを残した微分形。[G. Kumarほか、J. Mater. Sci. 61 (2026)、要旨](https://doi.org/10.1007/s10853-026-12730-y) の母相の最大15%は別の過時効試料。
 - [N. Kumarほか、2024](https://doi.org/10.1016/j.jajp.2024.100250)（[公開原著](https://wrap.warwick.ac.uk/id/eprint/187572/1/1-s2.0-S2666330924000669-main.pdf)、CC BY 4.0）。実験節の寸法に紛らわしい記述があるため、タブ0.3 mm・母線1.5 mmは要旨と図2cを照合。図17と本文の150/200 A、180秒の抵抗を転記し瞬時電力を計算。図18の異種接合の表面温度は絶対的な温度表示で、周囲からの温度差に変換しない。銅同士の温度の記述には本文と結論の間に差があり数値比較から除外。抵抗差を板と界面に分解していない。
 - [Sinhmarほか、J. Energy Storage 104 (2024)、原著要旨](https://doi.org/10.1016/j.est.2024.114436)。溶接出力と通電電流は別。2,000 Wの試料を基準とする2,200 Wの試料の相対増加率のみ。全資料とも図表の転載は行わず、数値に出典を付し計算と模式図は本サイトで作成。
+
+<a name="source-copper-emission-sources"></a>
+
+### 3-1　[銅の生産でCO₂はどこから排出されるのか？](https://features.bussei.jp/copper-emission-sources/)
+
+2026年12月30日確認。[本文と図表](copper-emission-sources.mjs)、[検算](tests/ore.test.mjs)。原報の図版・表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
+
+- [国際銅協会、Global Copper LCA 2026](https://internationalcopper.org/wp-content/uploads/2026/10/ICA-LCA-Global-Summary-2026.pdf#page=6) pp. 5–6、表2・5、pp. 10, 13。合計列の精鉱中の銅と電気銅の差は3,657.71−3,638.01＝19.70 kg CO₂e/t。表5の純分列と精鉱列の比は約4.16。24.06%から求めた逆数と整合し、p. 6の3.85とは一致しない。差異の原因は未確定。異なる生産経路と副産物配分を含み、特定設備の前後差として扱えない。
+- [Cochilco、DEPP 24/2025](https://www.cochilco.cl/web/download/991/2025/15305/emisiones-de-gases-de-efecto-invernadero-asociadas-a-la-mineria-del-cobre-al-ano-2024.pdf) pp. 2, 5, 7–10, 14, 16, 19–20, 23。直接排出に占める露天掘りと、電力量に占める選鉱の割合は分母が異なる。軽油のCO₂は20.2×0.99×44/12 t/TJ。100 t×9.8 m/s²×100 m＝98 MJは理想例。SEN係数の比0.2017/0.2421に、仮定した処理量比を掛けた。年計102,307 TJの検算は5,732 kt CO₂e。
+- [Anglo American (2025) Q4 2024 Production Report p. 7](https://www.angloamerican.com/~/media/Files/A/Anglo-American-Group-v9/PLC/media/press-release/releases/2025pr/q4-2024-production-report.pdf#page=7) のケジャベコの年間処理量と生産から鉱石/銅比を計算。ペルーでの実績にチリの電力係数を掛けていない。再粉砕の実収率と電力増は試験設計の仮定。
+- [JOGMEC 2025 銅 p. 3](https://journal.jogmec.go.jp/content/300805605.pdf#page=3)、[JX金属 佐賀関の工程解説](https://www.jx-nmm.com/company/industry/metal-recycling/index.html)、[三菱重工パワーインダストリー 2025年3月28日の取材記事](https://power-ids-solutions.com/energy/ind-thermalpgf/ind-thermalpgf-20/)。JXの事業紹介は日付表示のない設備の補足。転炉反応は硫化銅に限った総括収支。事業者の図版・写真は不使用。
+- [Cepeda-Katoほか、J. Ind. Ecol. 30 (2026)](https://link.springer.com/article/10.1007/s44498-026-00020-4) 本文と図1–3、6–7。本文記載の基準条件および再エネ等の複合条件のうち両端のみを独自作図。補足Excelの直接取得ができず、中間条件や工程別の未確認値は使用しなかった。モデルの結果を実測や汎用の限界品位とはしない。

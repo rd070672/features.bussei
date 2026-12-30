@@ -1,3 +1,4 @@
+import {emissionsArticle} from './copper-emission-sources.mjs'
 import {jointArticle} from './copper-aluminium-joints.mjs'
 import {supplyArticle} from './japan-metal-supply.mjs'
 import {catalystArticle} from './three-way-catalyst.mjs'
@@ -53,6 +54,7 @@ export function articles(en,data){
     'three-way-catalyst':catalystArticle({t,link,page,notes,app,data,en}),
     'japan-metal-supply':supplyArticle({t,link,page,notes,app,data,en}),
     'copper-aluminium-joints':jointArticle({t,link,page,notes,app,data,en}),
+    'copper-emission-sources':emissionsArticle({t,link,page,notes,app,data,en}),
     atlas:atlasArticle({t,link,page,notes,app,annual,land,data,en}),
     rarity:{
       question:t('地殻に同じくらい含まれている元素でも、鉱山での生産量に差がつくのはなぜか。','Why can two metals with similar abundances in the crust have such different mine outputs?'),

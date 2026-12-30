@@ -165,3 +165,16 @@ test('母線の抵抗・質量・価格と両端の許容増分、タブ溶接�
   assert.deepEqual(measured.slice(1,3).map(r=>watts(r[2],200).toFixed(2)),['3.02','3.73'])
   assert.deepEqual(measured.slice(1,3).map(r=>watts(r[1],150).toFixed(2)),['1.54','1.90'])
 })
+
+import {impact31,chileGrid,fuelCO2,mill31,oreRatio,gridChange,pathways} from '../copper-emission-sources.mjs'
+test('精鉱の質量基準、燃料の酸化、電力排出係数、選鉱の境界条件、シナリオを検算',()=>{
+  const [wet,metal,cathode]=impact31[0]
+  close(metal-cathode,19.70)
+  assert.equal((metal/wet).toFixed(2),(1/.2406).toFixed(2))
+  close(fuelCO2(20.2,.99),73.326)
+  assert.equal(Math.round(102307/3.6*chileGrid[6]),5732)
+  assert.deepEqual(oreRatio.map(v=>v.toFixed(1)),['124.7','162.9'])
+  assert.ok(mill31.every(([feed,cu,g])=>cu<feed*g/100))
+  assert.deepEqual([1,1.2,1.3].map(q=>(100+gridChange(q)).toFixed(1)),['83.3','100.0','108.3'])
+  assert.deepEqual(pathways.slice(1).map(row=>Math.round(100*(1-row[0]/pathways[0][0]))),[39,37])
+})

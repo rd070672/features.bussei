@@ -3,6 +3,13 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
+ 'copper-emission-sources':`<g class="full-diagram" stroke-width="1.7" stroke-linejoin="round">
+   <path d="M45 177H408M36 190H417M64 163v-46l66-32v32l62-32v78M213 175V99l82 30v46M247 109l6-59h26l4 74M320 175l5-94h24l7 94" fill="#174654"/>
+   <path d="M253 62h27M325 93h24M66 132h124M72 149h81M299 152h21M355 143h35v32" />
+   <path d="M34 117 103 65l33 9 32-23 45 32 30-7M266 39Q269 17 309 27T372 25M338 69Q342 52 365 53T407 45" opacity=".6"/>
+   <path d="M48 209h93l25-18 31 23 35-50 27 45h129" stroke="${gold}" stroke-width="2.6"/>
+   ${node(165,120,'Cu')}
+ </g>`,
  'copper-aluminium-joints':`<g class="full-diagram" stroke-width="1.7">
   <path d="M39 167 252 88 302 117 89 197Z" fill="#b66945" stroke="#ffcb95"/>
   <path d="M39 167v16l50 29 213-79v-16l-213 80Z" fill="#884b35" stroke="#ffcb95"/>
