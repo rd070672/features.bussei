@@ -19,9 +19,9 @@ const read=f=>fs.readFileSync(f,'utf8')
       const n=slug?(html.match(/data-number="\d+"><span>([^<]+)/)?.[1]||html.match(/class="series-mark"><strong>([^<]+)/)?.[1]):(en?'All features':'特集一覧')
       const title=slug?html.match(/<h1>(.*?)<\/h1>/)[1]:[...html.matchAll(/<div class="series-title">\s*<div class="series-mark">.*?<\/div>\s*<h2>(.*?)<\/h2>/g)].map(m=>m[1]).join('<br>')
       if(!title||!n)throw Error('Missing title or label for '+url.pathname)
-      const graphic=(!slug||slug==='materials')?'<img style="width:530px;height:345px;object-fit:cover;object-position:right;mask-image:linear-gradient(90deg,transparent,#000 30%)" src="data:image/webp;base64,'+fs.readFileSync('metals-cover.webp').toString('base64')+'">':
+      const graphic=(!slug||slug==='materials'||slug==='nobel-materials')?'<img style="width:530px;height:345px;opacity:.56;filter:saturate(.55);object-fit:cover;object-position:'+(slug==='nobel-materials'?'center 4%':'center')+';mask-image:linear-gradient(90deg,transparent,#000 36%)" src="data:image/webp;base64,'+fs.readFileSync(slug==='nobel-materials'?'nobel-cover.webp':'chuquicamata.webp').toString('base64')+'">':
         slug==='atlas'?read('cover.svg'):
-        slug==='nobel-materials'?read('discoveries.svg'):illustration(slug)
+        illustration(slug)
       const locale=en?'en':'ja'
       const filename='cards/'+(slug||'index')+'-'+locale+'.png'
       await p.setContent(`<!doctype html><html lang="${locale}"><meta charset=utf-8><style>
@@ -35,7 +35,7 @@ const read=f=>fs.readFileSync(f,'utf8')
        footer{margin:0 65px;display:flex;align-items:center;gap:20px;font-size:25px;letter-spacing:1.4px;color:#a9dbdf}
        footer:before{content:"";width:48px;height:4px;background:#ffda92}
       </style><header>Bussei.jp <span>Features</span><b>${n}</b></header><main><h1>${title}</h1>${graphic}</main>
-      <footer>features.bussei.jp${url.pathname}</footer></html>`)
+      <footer>features.bussei.jp${url.pathname}</footer>${!slug||slug==='materials'?'<small style="position:absolute;right:65px;bottom:54px;color:#c7d4df;font-size:16px">Chuquicamata · Berg2 / Wikimedia Commons · CC BY-SA 4.0 · cropped and toned</small>':''}</html>`)
       await p.evaluate(()=>{
         const h=document.querySelector('h1')
         for(let font=parseInt(getComputedStyle(h).fontSize);h.scrollHeight>336 || h.scrollWidth>592;){

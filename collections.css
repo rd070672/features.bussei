@@ -8,7 +8,9 @@
 .hub .series-title{display:flex;flex-direction:column;align-items:flex-start;height:100%}
 .hub .series-title p{flex:1}
 .series-cover{--tint:#9debdc;position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;padding:clamp(24px,2.4vw,34px);background:linear-gradient(110deg,#0d223b 8%,#123448 66%,#124d53);color:white;line-height:1.55}
-.series-cover.nobel-materials{--tint:#ffda92;background:linear-gradient(110deg,#101e38 10%,#202f50 68%,#443b4a)}
+.series-cover.nobel-materials{--tint:#ffda92;background:#0b1d36}
+.features .series-cover.nobel-materials img{inset:0 0 0 auto;width:min(56%,465px);height:100%;max-height:none;transform:none;object-fit:cover;object-position:50% 4%;opacity:.53;mask-image:linear-gradient(90deg,transparent,#0003 22%,#000 52%)}
+.features .series-cover.nobel-materials .series-title{width:55%;text-shadow:0 1px 4px #071e35}
 .series-cover img{position:absolute;right:-6%;top:50%;width:51%;mask-image:linear-gradient(to right,transparent,#000 12%);height:auto;transform:translateY(-50%);z-index:-1}
 .series-title{width:59%}
 .series-mark{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px}
@@ -26,7 +28,7 @@
 .shortcuts.materials .chapter-label{color:var(--link)}
 .features .series-cover.materials p:lang(ja){word-break:normal;text-wrap:balance}
 .shortcuts nav a{display:flex;align-items:baseline;gap:12px;line-height:1.5;padding:14px 0;border-bottom:1px solid var(--line);color:var(--link)}
-.shortcuts nav strong{flex:1;font-size:16px;font-weight:580}
+.shortcuts nav strong{flex:1;text-wrap:pretty;font-size:16px;font-weight:580}
 .shortcuts nav small,.subject h2 small{font-size:14px;font-weight:400;color:var(--muted)}
 .preview{margin-top:14px;font-size:15px}
 .preview p{font-size:13px;color:var(--muted);margin-bottom:2px}
@@ -99,6 +101,8 @@
  .collection-nav,.story-path,.breadcrumbs,.story .also-in{font-size:13px}
 }
 @media(max-width:620px){
+ .features .series-cover.nobel-materials .series-title{width:100%}
+ .features .series-cover.nobel-materials img{width:54%;mask-image:linear-gradient(90deg,transparent,#0003 25%,#000 52%)}
  .series-grid{margin-top:18px}
  .hub .series-cover,.collection .series-cover{padding:20px}
  .series-mark strong{font-size:13px}

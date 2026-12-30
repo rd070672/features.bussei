@@ -23,7 +23,9 @@ Node.js 24 で `node build.mjs`、`node --test tests/*.test.mjs` を実行する
 - **図6　希土類**　[IEA (2026), Rare Earth Elements, pp.7–8](https://www.iea.org/files/88d2b060-4c5b-46cc-8727-c60576cb937d/RareearthelementsPathwaystosecureanddiversifiedsupplychains.pdf#page=8)。2024年中国の工程別シェア。採掘と分離・精製はNd、Pr、Dy、Tb。最後の棒は焼結永久磁石。図1の希土類全体の酸化物換算値と分母も年も異なる。
 - **図7　日本の原料調達**　[JOGMEC『鉱物資源マテリアルフロー2025』銅、表4-2-1](https://journal.jogmec.go.jp/content/300805605.pdf#page=13)の2024年列。単位は純分千t。合計1,230、チリ543、ペルー204、インドネシア136、カナダ110。その他は合計との差237。上位2か国は約60.7%。翌年の精製量と差し引かない。
 
-特集表紙の露天掘り鉱山は生成AIで制作したイメージで、特定の鉱山を撮影したものではない。序章の地球儀は地図と共通のNatural Earthの輪郭を使い、[描画スクリプト](scripts/globe.mjs)で正射図に投影した装飾図。定量データは本文の図1〜7に示す。
+特集表紙（2026年12月30日確認）。[Chuquicamata Mine Panorama](https://commons.wikimedia.org/wiki/File:Chuquicamata_Mine_Panorama.jpg)（チリ、2015年5月27日撮影、Berg2 / Wikimedia Commons）。縮小・WebP化し、表示範囲・彩度・濃淡を調整。表紙の当該写真部分も [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。[Alfred Nobel](https://commons.wikimedia.org/wiki/File:AlfredNobel_adjusted.jpg) は Gösta Florman / The Royal Library、1896年以前、Wikimedia Commons、パブリックドメイン。写真は表紙用で、本文の測定データには使用していない。
+
+序章の地球儀は地図と共通のNatural Earthの輪郭を使い、[描画スクリプト](scripts/globe.mjs)で正射図に投影した装飾図。定量データは本文の図1〜7に示す。
 
 <a name="source-prices"></a>
 

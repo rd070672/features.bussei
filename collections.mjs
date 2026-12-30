@@ -3,9 +3,9 @@ import {illustration} from './art.mjs'
 
 // Chapter positions and article numbers are independent of collection names.
 export const collections=[
-  {id:'materials',title:'金属資源の科学',art:'metals-cover.webp',
+  {id:'materials',title:'金属資源の科学',art:'chuquicamata.webp',
     description:'鉱山から先端材料、そして資源循環へ。金属の供給を左右する技術と経済を、実験と統計から読み解きます。'},
-  {id:'nobel-materials',title:'ノーベル賞特集',art:'discoveries.svg',
+  {id:'nobel-materials',title:'ノーベル賞特集',art:'nobel-cover.webp',
     description:'材料科学に関わる物理学賞と化学賞を、原著論文から読み解きます。'}
 ]
 const arrow='<span aria-hidden="true"> →</span>'
@@ -42,13 +42,13 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
         <p>${wrap(t(section.description))}</p>
         ${action}
       </div>
-      <img src="/${section.art}" width="${i?460:1774}" height="${i?240:887}" alt="">
+      <img src="/${section.art}" width="${i?800:1920}" height="${i?1075:754}" alt="${i?choose('アルフレッド・ノーベルの肖像写真','Portrait of Alfred Nobel'):choose('チリのチュキカマタ銅鉱山、Berg2 撮影、CC BY-SA 4.0','Chuquicamata mine in Chile, photo by Berg2, CC BY-SA 4.0')}">
     </${tag}>`
   }
-  const sources=`<aside><h2>${t('データと出典について')}</h2><p>${t('各記事では、図表と本文に原著論文や公的統計などの出典を示します。実測値、推計値、予測値を区別し、対象年、単位、比較条件、集計方法を明記します。')}</p></aside>`
+  const sources=`<aside><h2>${t('データと出典について')}</h2><p>${t('各記事では、図表と本文に原著論文や公的統計などの出典を示します。実測値、推計値、予測値を区別し、対象年、単位、比較条件、集計方法を明記します。')}</p><p><a href="https://commons.wikimedia.org/wiki/File:Chuquicamata_Mine_Panorama.jpg">${choose('表紙写真　チリのチュキカマタ銅鉱山（2015年）','Cover photograph of the Chuquicamata mine in Chile (2015)')}</a> · Berg2 / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> ${choose('（トリミング・色調調整）','(cropped and toned)')}</p></aside>`
   function shortcuts(section,i){
     const links=groups[i].map((group,j)=>{
-      return `<a href="${href(section.id)}#${group.id}"><span class="chapter-label">${chapter(j)}</span><strong>${t(group.name)}</strong>${arrow}</a>`
+      return `<a href="${href(section.id)}#${group.id}"><span class="chapter-label">${chapter(j)}</span><strong>${t(group.heading??group.name)}</strong>${arrow}</a>`
     }).join('')
     const archive=plan.map(g=>`<a hidden id="${g.id}" data-subject href="${href(section.id)}#${g.id}">${t(g.name)}</a>`).join('')
     const cross=i===1&&available.length?`<div class="preview"><p>${status}</p><a href="${href(available[0].article)}">${t(bySlug.get(available[0].article).title)}${arrow}</a></div>`:`<div class="preview"><p>${progress}</p><a href="${href('atlas')}">${t(bySlug.get('atlas').title)}${arrow}</a></div>${archive}`
@@ -108,7 +108,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     return `<section class="chapter" id="${group.id}"><h2><span>${chapter(i)}</span>${t(group.name)}</h2><ul>${rows}</ul></section>`
   }
   const prizeNotice=`<div class="prize-note"><strong>${status}</strong><p>${t('受賞年のリンクから、ノーベル賞公式サイトの授賞理由を確認できます。')}</p></div>`
-  const prizeSources=`<aside><h2>${t('データと出典について')}</h2><p>${t('章の構成とテーマの選定はBussei.jpによるものです。共同受賞の場合は、テーマに関連する功績に焦点を当てています。')}</p></aside>`
+  const prizeSources=`<aside><h2>${t('データと出典について')}</h2><p>${t('章の構成とテーマの選定はBussei.jpによるものです。共同受賞の場合は、テーマに関連する功績に焦点を当てています。')}</p><p><a href="https://commons.wikimedia.org/wiki/File:AlfredNobel_adjusted.jpg">${choose('表紙写真　アルフレッド・ノーベルの肖像（1896年以前）','Cover photograph of Alfred Nobel, before 1896')}</a> · Gösta Florman / The Royal Library · Wikimedia Commons (public domain)</p></aside>`
   return {
     hub,
     materials:collection(first,0,
