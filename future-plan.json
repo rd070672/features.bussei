@@ -54,7 +54,8 @@
           "wear"
         ],
         "source": "Nature Communications",
-        "url": "https://www.nature.com/articles/s41467-026-73012-4"
+        "url": "https://www.nature.com/articles/s41467-026-73012-4",
+        "article": "future-solid-cell"
       },
       {
         "id": "pipeline",
@@ -64,7 +65,8 @@
           "wear"
         ],
         "source": "NIST",
-        "url": "https://www.nist.gov/publications/evaluating-natural-gas-pipeline-steel-blended-hydrogen-service"
+        "url": "https://www.nist.gov/publications/evaluating-natural-gas-pipeline-steel-blended-hydrogen-service",
+        "article": "future-pipeline"
       },
       {
         "id": "cable",
@@ -75,7 +77,8 @@
           "loss"
         ],
         "source": "NEDO",
-        "url": "https://www.nedo.go.jp/news/press/AA5_101496.html"
+        "url": "https://www.nedo.go.jp/news/press/AA5_101496.html",
+        "article": "future-cable"
       }
     ]
   },
