@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif" viewBox="0 0 460 240" aria-hidden="true" fill="none">
+<defs>
+<radialGradient id="sea" cx=".3" cy=".26" r=".76">
+<stop stop-color="#277681"/>
+<stop offset="1" stop-color="#0b213d"/>
+</radialGradient>
+</defs>
+<g transform="translate(225 135) rotate(19)" stroke="#91ddd2">
+<circle r="117" fill="url(#sea)"/>
+<g stroke-width=".85" opacity=".54">
+<ellipse rx="29" ry="117"/>
+<ellipse rx="57" ry="117"/>
+<ellipse rx="82" ry="117"/>
+<ellipse rx="101" ry="117"/>
+<ellipse rx="113" ry="117"/>
+<path d="M-30.28 113.01q30.28 1.74 60.56 0"/>
+<path d="M-58.50 101.32q58.50 6.50 117.00 0"/>
+<path d="M-82.73 82.73q82.73 13.00 165.46 0"/>
+<path d="M-101.32 58.50q101.32 19.50 202.65 0"/>
+<path d="M-113.01 30.28q113.01 24.26 226.03 0"/>
+<path d="M-117 0.00q117 26 234 0"/>
+<path d="M-113.01 -30.28q113.01 24.26 226.03 0"/>
+<path d="M-101.32 -58.50q101.32 19.50 202.65 0"/>
+<path d="M-82.73 -82.73q82.73 13.00 165.46 0"/>
+<path d="M-58.50 -101.32q58.50 6.50 117.00 0"/>
+<path d="M-30.28 -113.01q30.28 1.74 60.56 0"/>
+<path d="M0 -117V117"/>
+</g>
+<circle r="132" stroke-dasharray="1 5" stroke-width="3"/>
+</g>
+<path d="M114 93C-73 210 93 239 321 118S436 20 326 69" stroke="#efd094" stroke-width="1.5"/>
+<g transform="translate(84 151)">
+<rect x="-25" y="-25" width="50" height="50" fill="#102a43" stroke="#efd094" rx="4"/>
+<text y="8" text-anchor="middle" fill="#ffe0a3" font-size="23" font-weight="600">Au</text>
+</g>
+<g transform="translate(327 61)">
+<rect x="-25" y="-25" width="50" height="50" fill="#102a43" stroke="#efd094" rx="4"/>
+<text y="8" text-anchor="middle" fill="#ffe0a3" font-size="23" font-weight="600">Nd</text>
+</g>
+<g transform="translate(353 162)">
+<rect x="-25" y="-25" width="50" height="50" fill="#102a43" stroke="#efd094" rx="4"/>
+<text y="8" text-anchor="middle" fill="#ffe0a3" font-size="23" font-weight="600">Pt</text>
+</g>
+</svg>
