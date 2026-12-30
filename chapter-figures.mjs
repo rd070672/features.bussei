@@ -25,3 +25,16 @@ export function figure(n,title,body,note,refs){
   <figcaption>${note}<div class="refs">${refs}</div></figcaption></figure>`
 }
 export const refs=(link,spec)=>Object.fromEntries(Object.entries(spec).map(([k,[label,url]])=>[k,link(url,label)]))
+
+// Position 0 is the opening comparison. Other positions follow section n.
+export function chapterCharts(t,rows){
+  const panels={},title=t(rows[0][1],rows[0][2])
+  let primary
+  for(const [i,[after,ja,en,content,note,caption,source]] of rows.entries()){
+    const html=figure(i+1,t(ja,en),content,t(note,caption),source)
+    if(i===0 && after===0)primary=html
+    else if(after>0 && !panels[after-1])panels[after-1]=html
+    else throw Error('Invalid chart position '+after)
+  }
+  return {title,primary,panels}
+}

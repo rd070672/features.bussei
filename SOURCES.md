@@ -534,3 +534,23 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - [Iveson & Galvin (2024)](https://doi.org/10.1016/j.mineng.2024.108729)の要旨の二産物の実収率に関する近似。供給・精鉱・尾鉱の品位の相対不確かさを等しく置き、独立測定を仮定した設計上の例。逆算値に対する誤差評価には用いない。
 - [Diallo et al. (2024)](https://doi.org/10.1016/j.mineng.2024.108824)の2.1、3.1節、表4。実装基板粉末1,000 gの金610.2 mg、P5の金586.6 mgと銀46.02 mg、P5の全固体0.657 g。分母を変えて実収率と純度を検算。図7は直列の金量収支の仮想比較。96.1%のみ実験の値を例示に借り、別試料の粒度分布や国内の回収率と掛け合わせていない。
 - [電気通信事業者協会 2024年度（2025年公表）](https://www.tca.or.jp/mobile-recycle/news/2025/1217.html)の実績・数値目標と注2・3、[MRN 2025年度](https://www.tca.or.jp/mobile-recycle/result/)の本体の台数と重量。1台当たりの質量は各年度の総量の比。[環境省・経産省 令和6年度の小型家電（2026年3月10日）](https://www.env.go.jp/council/content/03recycle03/000383080.pdf#page=22)の印刷頁21–22。認定事業者の年間処理量84,761 t当たりの再資源化金量254 kgから2.997 g/t。鉱石の品位や実収率との混同を避け、入口4、6 g/tは説明のための仮定に限った。
+
+<a name="source-copper-in-steel-scrap"></a>
+
+### 3-3　[鉄スクラップから銅を取り除くのが難しい理由](https://features.bussei.jp/copper-in-steel-scrap/)
+
+2026年12月30日確認。[本文・図表・出典](copper-in-steel-scrap.mjs)、[検算](tests/ore.test.mjs)。原報の図表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
+
+- [Koinig et al. (2026)](https://doi.org/10.3390/pr14050746) Figs. 10–13。出口の和490.92 kgと本文の490 kg、とくに銅含有物の質量と元素量を区別。図3、4は仮想配合。
+- [Gramlich et al. (2026)](https://doi.org/10.1002/srin.202400844) Table 1、Figs. 2, 7、選択酸化と試験雰囲気。[小東ほか (2026)](https://doi.org/10.2320/jinstmet.J202542) Figs. 2–7, 式1・結言。原報p.55にも約65倍とあるが、記載係数の比は6.52。図7は同一時間の一次元変位の試算。
+- [Ushikubo et al. (2026)](https://doi.org/10.2355/tetsutohagane.TETSU-2026-028)の鉛浴試験、[Sun et al. (2025)](https://doi.org/10.2355/isijinternational.ISIJINT-2025-083)の塩化試験を区別。酸素交換の試算は他の活量一定、R = 8.314 J mol⁻¹ K⁻¹での反応商の変化。
+
+<a name="source-hydrogen-steel-emissions"></a>
+
+### 3-4　[水素製鉄は本当に脱炭素化につながるのか？](https://features.bussei.jp/hydrogen-steel-emissions/)
+
+2026年12月30日確認。[本文・図表・出典](hydrogen-steel-emissions.mjs)、[検算](tests/ore.test.mjs)。原報の図表・PDFは配布せず、出典を付した数値の引用と独自の計算・作図に限った。
+
+- [HYBRIT 2024年8月27日](https://www.hybritdevelopment.se/en/hybrit-six-years-of-research-paves-the-way-for-fossil-free-iron-and-steel-production-on-an-industrial-scale/)の脚注と実証結果。鋼とDRIの分母、生物由来と化石由来、丸めを区別。[CIAAW 2024](https://ciaaw.org/abridged-atomic-weights.htm)から完全還元の物質収支を計算。
+- [Hessling et al. (2024)](https://doi.org/10.2355/isijinternational.ISIJINT-2023-443) Figs. 3–6、8–11。断面観察の還元率50%の保持時間。金属化率とは区別。
+- [Eckl et al. (2026)](https://doi.org/10.3390/en19153620) Figs. 3–10。鋼1 t当たり電力は図4記載の1,356.2、230.7、1,134.9 MJを合算。13%の電源別排出と全量DRIでの13.88 GJを混同しない。著者の系統ケース441.7 kg CO₂e、91.42 kg CO₂e/MWhから電源だけを変えて線形感度を計算。高炉2,200は比較値。600と時間帯別の例は仮定。

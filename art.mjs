@@ -3,6 +3,8 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
 const gold='#ffda92'
 const node=(x,y,s)=>`<g transform="translate(${x} ${y})"><circle r="25" fill="#0c3042" stroke="${gold}" stroke-width="1.6"/><text y="7" text-anchor="middle" stroke="none" fill="${gold}" font-size="20" font-weight="600">${s}</text></g>`
 const illustrations={
+ 'hydrogen-steel-emissions':`<g class="full-diagram" stroke-width="1.7" stroke-linejoin="round"><path d="M156 34h119v42l27 23-11 60-47 46h-58l-47-46-11-60 28-23z" fill="#164552"/><path d="M142 106h145m-142 44h140M156 57H77v52H43m232-52h86v57h40M74 158h65M291 158h70v38h41M190 205v17m50-17v17"/><path d="M122 149l14 9-14 9m226-65 13 12 12-12M87 100l-10 10-10-10" stroke="${gold}"/>${repeat(15,i=>`<circle cx="${177+18*(i%5)}" cy="${63+15*Math.floor(i/5)}" r="5"/>`)}${node(66,158,'H₂')}${node(360,55,'H₂O')}${node(215,157,'Fe')}</g>`,
+ 'copper-in-steel-scrap':`<g class="full-diagram" stroke-width="1.7" stroke-linejoin="round"><path d="M42 57h372v22H42z" fill="#2a5261"/><path d="M42 85l32 60-23 50m23-50 107-14 35-46m-35 46 33 77m-5-22 97-26 49 42m-49-42 19-75m0 42 82 15"/><path d="M47 85h358M215 85l-34 46 12 21m132-67-12 52" stroke="${gold}" stroke-width="4"/>${repeat(7,i=>`<circle cx="${192+i*1.67}" cy="${158+i*5.2}" r="1.4" fill="${gold}" stroke="none"/>`)}${node(124,105,'Cu')}${node(262,127,'Fe')}</g>`,
  'urban-mine-grades':`<g class="full-diagram" stroke-width="1.7" stroke-linejoin="round">
     <g transform="rotate(-9 105 120)">
      <rect x="56" y="25" width="98" height="190" rx="13" fill="#12394a"/>

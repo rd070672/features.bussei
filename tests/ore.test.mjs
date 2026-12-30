@@ -205,3 +205,31 @@ test('携帯本体の金品位・分配・二産物収支と、基板から回�
   assert.deepEqual(mrn.map(([,n,m])=>(1000*m/n).toFixed(1)),['118.2','103.2'])
   close(japanOutput,2.9966612)
 })
+
+import {scrap33,copper33,dilution33,length33,D33} from '../copper-in-steel-scrap.mjs'
+test('鉄スクラップの出口質量、銅の持込み、希釈、粒界拡散を原報と照合',()=>{
+ const {keep,miss,eject,hit,iron,other}=scrap33
+ close(keep+eject,490.92)
+ close(hit+iron+other,eject)
+ assert.equal((100*(1-miss/keep)).toFixed(3),'99.907')
+ assert.equal(copper33(.25,.001).toFixed(3),'0.123')
+ assert.deepEqual([0,.02,.05,.08].map(x=>+dilution33(.30,.1,x).toFixed(1)),[2,2.5,4,10])
+ assert.deepEqual(D33.slice(0,2).map(d=>length33(d,60).toFixed(2)),['0.12','10.51'])
+ assert.equal((D33[2]/D33[1]).toFixed(1),'6.5')
+ assert.equal(Math.round(8.314*1873*Math.log(100)/1000),72)
+})
+
+import {iron34,hydrogen34,oxygen34,electric34,inputs34,grid34,target34,pellet34} from '../hydrogen-steel-emissions.mjs'
+test('水素還元の理論収支・水蒸気の時間比・電力と排出の境界条件',()=>{
+ close(iron34,111.69)
+ close(oxygen34+hydrogen34,483.88396454)
+ assert.equal(hydrogen34.toFixed(1),'54.1')
+ close(electric34[0],1356.2)
+ close(inputs34[1][1],2.7218)
+ close(pellet34[0][1]/pellet34[0][0],3.6)
+ close(58.3-5.3-50.2,2.8)
+ assert.ok(Math.abs(inputs34[1][1]/3.6*91.42+76.20-145.19)<.2)
+ assert.ok(Math.abs(grid34(29.5)-203.6)<1)
+ assert.deepEqual([2200,1100,220].map(x=>target34(x).toFixed(1)),['547.5','262.2','33.9'])
+ for(const x of [220,1100,2200])close(grid34(target34(x)),x)
+})

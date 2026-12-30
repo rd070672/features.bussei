@@ -2,7 +2,7 @@
 
 [特集目次](https://features.bussei.jp/materials/) ｜ [序章「元素資源の世界地図」](https://features.bussei.jp/atlas/) ｜ [日英共通の章と記事](../mineral-plan.json) ｜ [出典・検算記録](../SOURCES.md#source-atlas)
 
-2026年12月30日。序章と第1章全4本、第2章全4本、第3章の2本を公開（計11本）。残り6本は準備中。旧版の銅の計算記事と分野別の既刊は[資料一覧](https://features.bussei.jp/materials/#library)に分離する。
+2026年12月30日。序章と第1章全4本、第2章全4本、第3章全4本を公開（計13本）。残り4本は準備中。旧版の銅の計算記事と分野別の既刊は[資料一覧](https://features.bussei.jp/materials/#library)に分離する。
 
 ## 序章　元素資源の世界地図
 
