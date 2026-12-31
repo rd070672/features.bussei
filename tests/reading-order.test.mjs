@@ -35,7 +35,7 @@ for(const en of [false,true]){
       const sibling=prefix+route(i?'materials':'nobel-materials')+'/'
       const link=collection.split('<nav class="collection-nav"')[1].split('</nav>')[0].split('href="'+sibling+'">')[1]
       assert.ok(link.split('</a>')[0].includes(titles[1-i]))
-      assert.ok(collection.includes(en?'Feature '+(i+1)+' · '+(i?12:16)+' topics':'特集 第'+(i+1)+'回 '+(i?12:16)+'テーマ'))
+      assert.ok(collection.includes('<strong>'+(en?'Feature '+(i+1):'特集 第'+(i+1)+'回')+'</strong>'))
     }
     for(const group of plan)for(const [,,slug] of group.topics){
       const story=html(slug)

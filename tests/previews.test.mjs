@@ -17,14 +17,15 @@ for(const prefix of ['','en/'])test('第4回は全5章を公開、第5・6回は
     const main=read(prefix+id+'/index.html').split('<main ')[1].split('</main>')[0]
     assert.equal(readFileSync('dist/'+art).toString('ascii',8,12),'WEBP')
     for(const value of [photo.source,photo.terms,photo.author,photo.license])assert.ok(main.includes(value))
-    const label=prefix?'Feature '+(i+4)+' · '+chapters.length*3+' topics':'特集 第'+(i+4)+'回 '+chapters.length*3+'テーマ'
+    const label='<strong>'+(prefix?'Feature '+(i+4):'特集 第'+(i+4)+'回')+'</strong>'
     for(const html of [hub,main]){
       assert.ok(html.includes(label)&&html.includes('src="/'+art+'"'))
     }
     assert.ok(hub.includes('href="'+url+'"'))
     assert.equal(main.includes(prefix?'in preparation':'準備中'),id!=='products')
     if(id==='products')assert.ok(main.includes('href="'+url+'introduction/"'))
-    assert.doesNotMatch(main,/undefined|NaN|<article|<time/)
+    assert.doesNotMatch(main,/undefined|NaN|<article/)
+    assert.equal(main.includes('<time'),id==='products')
     if(prefix)assert.doesNotMatch(main,/[ぁ-んァ-ヶ一-龥]/)
     const count=id==='products'?5:4
     assert.deepEqual(chapters.map(c=>c.topics.length),Array(count).fill(3))

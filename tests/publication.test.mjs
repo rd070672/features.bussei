@@ -83,22 +83,31 @@ test('検索用の本文・新着・タグ目次は日英の全記事に対応�
   }
 })
 
-test('全記事一覧はテーマ数と記事本数を区別し、各回と過去の特集に直接移動できる',()=>{
+test('表紙に回名と掲載日を示し、記事一覧は件数を付けず各回と過去の特集に移動できる',()=>{
   for(const prefix of ['','en/']){
     const hub=read(prefix+'index.html')
-    const label=n=>n+(prefix?' articles':'本')
     const jump=hub.split('<nav class="catalog-jump"')[1].split('</nav>')[0]
-    const total=prefix?'('+catalog.length+')':label(catalog.length)
-    assert.ok(hub.includes('<small aria-live="polite">'+total+'</small>'))
     assert.deepEqual([...jump.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),[
       '#articles-1','#articles-2','#articles-3','#articles-4','/'+prefix+'ai-discovery/','/'+prefix+'industry/','#past-features'
     ])
-    for(const [i,n] of [17,13,13,12].entries()){
-      const group=hub.split('<summary id="articles-'+(i+1)+'">')[1].split('</details>')[0]
-      assert.ok(group.includes('<small>'+label(n)+'</small></summary>'))
-      assert.equal(group.match(/<li data-tags=/g).length,n)
+    const directory=hub.split('<section id="catalog">')[1].split('</main>')[0]
+    assert.doesNotMatch(directory,/<small|\d+本/)
+    const marks=[...hub.matchAll(/<div class="series-mark">(.*?)<\/div>/g)].map(m=>m[1])
+    const paths=['metals','nobel','future','products','ai-discovery','industry']
+    assert.equal(marks.length,paths.length)
+    for(const [i,path] of paths.entries()){
+      const mark=marks[i],label=prefix?'Feature '+(i+1):'特集 第'+(i+1)+'回'
+      assert.ok(mark.startsWith('<strong>'+label+'</strong>'))
+      assert.doesNotMatch(mark,/テーマ|topics|予告|Preview|公開/)
+      assert.ok(read(prefix+path+'/index.html').includes('<div class="series-mark">'+mark+'</div>'))
+      const articles=catalog.filter(([url])=>url.startsWith('/'+path+'/'))
+      if(!articles.length){
+        assert.doesNotMatch(mark,/<time/)
+        continue
+      }
+      const earliest=articles.map(([url])=>read(prefix+url.slice(1)+'index.html').match(/class="kicker"[^>]*>.*?<b>([^<]+)<\/b>/)[1]).sort()[0]
+      assert.ok(mark.includes((prefix?'Published':'掲載日')+' <time datetime="'+earliest.replaceAll('.','-')+'">'+earliest+'</time>'))
     }
-    assert.ok(hub.includes(prefix?'Feature 4 · 15 topics':'特集 第4回 15テーマ'))
   }
 })
 

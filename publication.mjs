@@ -57,7 +57,6 @@ function catalog(pending,{t,choose,href,collections,pastFeatures}){
 }
 
 function directory(list,{choose,t,href,collections,pastFeatures}){
-  const countLabel=count=>choose(count+'本',count+(count===1?' article':' articles'))
   const jump=(section,i)=>{
     const n=i+1,listed=list.some(a=>a.section===section)
     const dest=listed?'#articles-'+n:href(section.id)
@@ -73,14 +72,13 @@ function directory(list,{choose,t,href,collections,pastFeatures}){
     const rows=parts.map(h=>`<div class="catalog-chapter"><h3>${h}</h3><ul>`+
       items.filter(a=>a.heading===h).map(a=>`<li data-tags="${a.tags.join(' ')}"><a href="${a.url}">${a.title}</a></li>`).join('')+'</ul></div>').join('')
     const title=(n?choose(...feature(n))+' ':'')+t(section.title)
-    const count=n?' <small>'+countLabel(items.length)+'</small>':''
     const target=n?' id="articles-'+n+'"':''
     const link=n?'':`<a class="past-link" href="${href(section.id)}">${t('目次を見る')} →</a>`
-    return `<details class="catalog-group ${section.id}" open><summary${target}>${title}${count}</summary>${link}<div class="catalog-columns">${rows}</div></details>`
+    return `<details class="catalog-group ${section.id}" open><summary${target}>${title}</summary>${link}<div class="catalog-columns">${rows}</div></details>`
   }
   const past=pastFeatures.map(group).join('')
   const pastTitle=choose('過去の特集','Past features')
-  return `<section id="catalog"><h2>${choose('全記事一覧','All articles')} <small aria-live="polite">${choose(list.length+'本','('+list.length+')')}</small></h2>
+  return `<section id="catalog"><h2>${choose('全記事一覧','All articles')}</h2>
   <nav class="catalog-jump" aria-label="${choose('特集の回を選ぶ','Jump to a feature')}">
     ${collections.map(jump).join('')}${past?`<a href="#past-features">${pastTitle}</a>`:''}
   </nav>

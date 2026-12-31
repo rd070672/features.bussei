@@ -66,6 +66,7 @@
 .series-cover img{position:absolute;right:-6%;top:50%;width:51%;mask-image:linear-gradient(to right,transparent,#000 12%);height:auto;transform:translateY(-50%);z-index:-1}
 .series-title{width:59%}
 .series-mark{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px}
+.series-mark .issue-date{font-size:13px;line-height:1.5;color:#d1deec;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums}
 .series-mark strong{word-break:keep-all;overflow-wrap:anywhere;font-size:15px;font-weight:580;letter-spacing:.025em;color:#e2e8ef}
 .series-title :is(h1,h2){font-size:clamp(19px,2.1vw,28px);font-weight:680;line-height:1.4;margin:14px 0 10px;color:var(--tint);letter-spacing:.01em;text-wrap:balance}
 .series-title p{font-size:15px;line-height:1.85;color:#e0eaf1;text-wrap:pretty}

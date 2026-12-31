@@ -88,12 +88,10 @@ if(readerTools){
 // The directory is a complete static list even without JavaScript.
 const catalog=document.querySelector('#catalog')
 const jumps=catalog?.querySelector('.catalog-jump')
-const countLabel=n=>document.documentElement.lang==='ja'?n+'本':n+(n===1?' article':' articles')
 // Only links from an article's keywords request a filtered directory.
 const tag=new URLSearchParams(location.search).get('tag')
 if(catalog && tag && [...catalog.querySelectorAll('li[data-tags]')].some(item=>item.dataset.tags.split(' ').includes(tag))){
   catalog.querySelector('.catalog-all').hidden=false
-  let total=0
   for(const group of catalog.querySelectorAll('details')){
     let count=0
     for(const part of group.querySelectorAll('.catalog-chapter')){
@@ -106,13 +104,9 @@ if(catalog && tag && [...catalog.querySelectorAll('li[data-tags]')].some(item=>i
       count+=n
     }
     group.hidden=!count
-    const badge=group.querySelector('summary small')
-    if(badge)badge.textContent=countLabel(count)
-    total+=count
   }
   const past=catalog.querySelector('#past-features')
   if(past)past.hidden=!past.querySelector('details:not([hidden])')
-  catalog.querySelector('h2 small').textContent=document.documentElement.lang==='ja'?total+'本':'('+total+')'
   for(const link of jumps.querySelectorAll('a')){
     const target=document.getElementById(link.hash.slice(1))
     link.hidden=!target||!!target.closest('[hidden]')

@@ -23,6 +23,8 @@ const read=f=>fs.readFileSync(f,'utf8')
       if(process.argv.length>2&&!process.argv.slice(2).includes(slug||'index'))continue
       const html=read('dist'+url.pathname+'index.html')
       const n=slug?(html.match(/data-number="\d+"><span>([^<]+)/)?.[1]||html.match(/class="series-mark"><strong>([^<]+)/)?.[1]):(en?'All features':'特集一覧')
+      const date=slug?html.match(/class="issue-date">([^<]+)<time [^>]+>([^<]+)<\/time>/):null
+      const stamp=date?'<time>'+date[1]+date[2]+'</time>':''
       const title=slug?html.match(/<h1>(.*?)<\/h1>/)[1]:(en?'Materials science in data and diagrams':'データと図解で読む<br>物質と社会')
       if(!title||!n)throw Error('Missing title or label for '+url.pathname)
       const west=slug==='future'||slug==='future-introduction'
@@ -41,6 +43,7 @@ const read=f=>fs.readFileSync(f,'utf8')
       await p.setContent(`<!doctype html><html lang="${locale}"><meta charset=utf-8><style>
        *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 91% 45%,#194e59 0,#102e46 39%,#0c2039 76%);font-family:Arial,"Yu Gothic UI",sans-serif;color:#f8fdff}
        header{display:flex;align-items:center;gap:28px;height:134px;margin:0 65px;border-bottom:1px solid #77c5c969;font-size:34px;font-weight:700}
+       header time{margin-left:22px;font-size:22px;color:#d1deec;font-weight:500;white-space:nowrap}
        header span{color:#95e6da;letter-spacing:4px;font-size:28px;text-transform:uppercase}
        header b{margin-left:auto;color:#ffda92;font-size:${en&&n.length>40?26:34}px}
        main{display:flex;align-items:center;height:386px;padding-left:65px;gap:15px}
@@ -51,7 +54,7 @@ const read=f=>fs.readFileSync(f,'utf8')
        ${preview?'header b{font-size:22px;text-align:right;text-wrap:balance}':''}
        footer{margin:0 65px;display:flex;align-items:center;gap:20px;font-size:25px;letter-spacing:1.4px;color:#a9dbdf}
        footer:before{content:"";width:48px;height:4px;background:#ffda92}
-      </style><header>Bussei.jp <span>Features</span><b>${n}</b></header><main><h1>${heading}</h1>${graphic}</main>
+      </style><header>Bussei.jp <span>Features</span><b>${n}${stamp}</b></header><main><h1>${heading}</h1>${graphic}</main>
       <footer>features.bussei.jp${url.pathname}</footer>${credit?'<small style="position:absolute;right:65px;bottom:24px;color:#c7d4df;font-size:16px">'+credit+'</small>':''}</html>`)
       await p.evaluate(()=>{
         const h=document.querySelector('h1')

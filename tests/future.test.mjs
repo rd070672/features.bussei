@@ -4,11 +4,10 @@ import {readFileSync} from 'node:fs'
 import {future,futureChapters} from '../future.mjs'
 const read=file=>readFileSync('dist/'+file,'utf8')
 const topics=futureChapters.flatMap(c=>c.topics)
-for(const prefix of ['','en/'])test('3特集の回次と序章を除くテーマ数 /'+prefix,()=>{
+for(const prefix of ['','en/'])test('3特集の回次と掲載日 /'+prefix,()=>{
   const hub=read(prefix+'index.html')
   for(const [i,slug] of ['metals','nobel','future'].entries()){
-    const count=[16,12,12][i]
-    const label=prefix?`Feature ${i+1} · ${count} topics`:`特集 第${i+1}回 ${count}テーマ`
+    const label='<strong>'+(prefix?'Feature '+(i+1):'特集 第'+(i+1)+'回')+'</strong><span class="issue-date">'
     assert.ok(hub.includes(label)&&read(prefix+slug+'/index.html').includes(label))
   }
   for(const path of ['future/','future/introduction/']){

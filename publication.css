@@ -53,7 +53,6 @@
 }
 #catalog summary::marker{color:var(--spot)}
 #catalog summary::-webkit-details-marker{color:var(--spot)}
-#catalog small{margin-left:.5em;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 #catalog .catalog-columns{columns:20rem 3;column-gap:clamp(24px,3vw,40px);padding:2px 0 5px}
 #catalog .catalog-chapter{padding:0 0 12px}
 /* Indent the list so wrapped lines and their dividers share the title's left edge. */
@@ -70,7 +69,6 @@
 .hub .catalog-chapter a:is(:hover,:focus-visible){
   color:var(--spot);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px
 }
-#catalog summary:is(:hover,:focus-visible) small{color:inherit}
 #catalog summary:focus-visible,.hub .catalog-chapter a:focus-visible{outline-color:var(--spot)}
 .story{--link:var(--sea);--muted:var(--dim);--title-ink:var(--vp-c-text-1)}
 .story .learn{margin:24px 0 0;padding:18px 22px;background:var(--vp-c-bg-soft);border-inline-start:3px solid var(--link);font-size:16px;font-weight:450;line-height:1.7}

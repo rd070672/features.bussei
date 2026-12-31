@@ -12,6 +12,8 @@ export const collections=[
     description:'ノーベル物理学賞・化学賞に輝いた研究は、物質の見方をどう変えたのか。原著論文の図と実験からたどります。'},
   future,...previews
 ]
+// First article date. Leave issues with only a prospective contents page undated.
+const issueDates={materials:'2026-12-30','nobel-materials':'2026-12-31',future:'2026-12-31',products:'2026-12-31'}
 export const numbers={
   id:'numbers',title:'数字で読む物質・材料研究',
   description:'銅はなぜ精鉱のまま海を渡るのか。光ファイバーの中心を空洞にすると、なぜ光が遠くまで届くのか。実験と統計から、材料の性質と使い方を読み解きます。'
@@ -22,9 +24,11 @@ const arrow='<span aria-hidden="true"> →</span>'
 export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,headline}){
   const [first,second]=collections
   const groups=[minerals,chapters,futureChapters,...previews.map(p=>p.chapters)]
-  const summary=groups.map((group,i)=>{
-    const total=group.flatMap(c=>c.topics).length
-    return choose(`特集 第${i+1}回 ${total}テーマ`,`Feature ${i+1} · ${total} topics`)
+  const mark=collections.map(({id},i)=>{
+    const label=choose(`特集 第${i+1}回`,`Feature ${i+1}`)
+    const date=issueDates[id]
+    const stamp=date?`<span class="issue-date">${choose('掲載日','Published')} <time datetime="${date}">${date.replaceAll('-','.')}</time></span>`:''
+    return `<div class="series-mark"><strong>${label}</strong>${stamp}</div>`
   })
   const chapter=i=>choose(`第${i+1}章`,`Chapter ${i+1}`)
   const archiveTitle=t(numbers.title)
@@ -36,7 +40,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
       const {photo}=section
       return `<${tag} class="series-cover upcoming ${section.id}"${open}>
         <div class="series-title">
-          <div class="series-mark"><strong>${summary[i]}</strong></div>
+          ${mark[i]}
           <${h}>${t(section.title).replace(/(身近な製品の|AIは新材料を|日本の産業を)/,'$1<wbr>')}</${h}>
           <p>${t(section.description)}</p>
           ${index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:''}
@@ -47,7 +51,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
     const action=index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:''
     return `<${tag} class="series-cover ${section.id}"${open}>
       <div class="series-title">
-        <div class="series-mark"><strong>${summary[i]}</strong></div>
+        ${mark[i]}
         <${h}>${index&&i===2?wrap(t(section.title)).replace('阻む','阻む<wbr>'):wrap(t(section.title))}</${h}>
         <p>${wrap(t(section.description))}</p>
         ${action}
