@@ -28,6 +28,7 @@ const dist = new URL('dist/',import.meta.url)
 const write = (file,html) => writeFileSync(new URL(file,dist),html)
 const plan = JSON.parse(read('plan.json'))
 const english = JSON.parse(read('en.json'))
+const openings = JSON.parse(read('opening-headings.json'))
 const escape = str => str.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const plain=s=>s.replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replaceAll('&amp;','&')
 const number = i => String(i+1).padStart(2,'0')
@@ -78,6 +79,13 @@ for (const lang of ['ja','en']) {
   const prefix = en ? 'en/' : ''
   const root = 'https://features.bussei.jp/'
   const choose=(ja,eng)=>en?eng:ja
+  // Earlier articles have a standalone lead before their first figure or numbered section.
+  const openingHeading=id=>{
+    const key=pagePath(id).slice(0,-1)
+    const pair=openings[key]
+    if(pair?.length!==2||!pair.every(s=>s.trim()))throw Error('Missing opening heading for '+key)
+    return escape(choose(...pair))
+  }
   const scrollButton=(direction,label)=>`<button type="button" data-scroll="${direction}" aria-label="${label}" title="${label}">
     <svg class="${direction}" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -124,6 +132,7 @@ for (const lang of ['ja','en']) {
     const contents=href(parent.id)
     const storyTitle=feature&&!en?t(topic).replace(/(テルルだけを|銅鉱山の生産量|レアメタルは|金属資源は|あと何年|銅の生産コストと|市場価格は|排ガス浄化触媒に|日本は金属資源を|どこまで|銅をアルミニウムに|銅の生産で|CO₂は|どこから|都市鉱山は|天然鉱山より|鉄スクラップから|銅を取り除くのが|水素製鉄は|本当に|脱炭素化に|銅の電解採取に|必要な電力は|アルミニウムは|電気の缶詰」|電池材料の進化は|資源制約を|AIデータセンターは|大量の銅を)/g,'$1<wbr>'):parent===numbers?questionTitle(t(topic)):headline(t(topic))
     const tocTitle=choose('目次','On this page')
+    const opening=openingHeading(id)
     const relatedHeading=choose('関連ページ','Related reading')
     const other=related.get(id)
     const companion=other&&!a.see.some(link=>link.includes('href="'+href(other)+'"'))
@@ -144,6 +153,7 @@ for (const lang of ['ja','en']) {
           <summary>${tocTitle}</summary>
           <nav aria-label="${tocTitle}">
             <div class="rail-title">${tocTitle}</div>
+            <a href="#opening">${opening}</a>
             ${entries.map(([anchor,heading],j)=>`${part(j,"outline-part")}<a href="#${anchor}">${heading}</a>`).join('')}
           </nav>
         </details>
@@ -158,7 +168,7 @@ for (const lang of ['ja','en']) {
          ${shareOnX(id,t(topic))}
          ${illustration(id)}
         </div>
-        <div class="column intro"><p>${a.lead}</p><div class="refs">${a.refs}</div></div>
+        <div class="column intro"><h2 id="opening">${opening}</h2><p>${a.lead}</p><div class="refs">${a.refs}</div></div>
         ${a.primary?a.primary:`<figure data-story="${id}" id="figure" aria-labelledby="chart-title">
           <h2 id="chart-title">${prologue||shared?'<span class="fig-no">FIG. 01</span>':''}${headline(a.figure)}</h2><p class="guide">${a.guide}</p>
           <div class="controls" hidden>${controls(id,defaults[id],en,data)}</div>
@@ -179,7 +189,7 @@ for (const lang of ['ja','en']) {
       </article></div></main>`
     page(id,t(topic)+' | Bussei Features',escape(a.description||a.question),formatReferences(story,en,a.sources))
   })
-  const guide=futureArticle({t,choose,href,shareOnX})
+  const guide=futureArticle({t,choose,href,shareOnX,opening:openingHeading(futureIntro)})
   page(futureIntro,guide.title+' | Bussei Features',escape(guide.description),formatReferences(guide.html,en))
   futureStories.forEach(({article},i)=>{
     const report=energyArticle({t,choose,href,shareOnX},i)

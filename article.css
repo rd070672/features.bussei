@@ -67,7 +67,6 @@
 .column aside h2{font-size:17px}
 .column aside h2:not(:first-child){margin-top:18px}
 .intro{margin:32px auto}
-.intro p{font-weight:550}
 .refs,.source,.minor,.guide,figcaption{color:var(--dim);font-size:13px;line-height:1.75;overflow-wrap:anywhere}
 .refs,.minor,.guide,.source{margin-top:8px}
 .source{display:block}
@@ -203,6 +202,10 @@ figcaption{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .story .refs,.story .source{font-size:14px}
 .story p+ .refs{margin-top:5px}
 .story .column h2{line-height:1.55;text-wrap:balance}
+.story .feature-cover + .column > section:first-child > h2{border-top:none;padding-top:0}
+.story .intro > h2:lang(ja),
+.story .feature-cover + .column > section:first-child > h2:lang(ja),
+.story .learn li:lang(ja){word-break:auto-phrase}
 .story .refs a,.story .source{text-decoration-color:var(--edge)}
 .story .refs a:hover,.story .source:hover{text-decoration-color:currentColor}
 .story figcaption .figure-sources{display:inline;margin:0;font:inherit}

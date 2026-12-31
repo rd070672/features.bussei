@@ -7,7 +7,6 @@
 .issue-intro .column:lang(en){line-height:1.72}
 .issue-intro .column .learn{background:var(--frost)}
 .issue-intro .column section h2{margin-bottom:14px}
-.issue-intro .column section:first-child h2{border-top:none;padding-top:0}
 .issue-intro .column aside{margin-top:38px}
 .issue-intro .numbered-eq{min-height:52px;margin-block:18px;gap:5px}
 .issue-intro .numbered-eq math{font-size:1.19em;line-height:1.4;padding-block:6px}

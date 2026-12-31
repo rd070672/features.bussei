@@ -75,7 +75,7 @@ for(const en of [false,true])test('金属資源の科学の序章・章目次と
   const a=articles(en,data).atlas
   const outline=body.split('<details class="outline">')[1].split('</details>')[0]
   const ids=[...outline.matchAll(/href="#([^"]+)"/g)].map(m=>m[1])
-  assert.deepEqual(ids,['figure',...a.sections.map((_,i)=>'section-'+(i+1)),'related','sources'])
+  assert.deepEqual(ids,['opening','figure',...a.sections.map((_,i)=>'section-'+(i+1)),'related','sources'])
   for(const id of [...ids,'balance'])assert.equal(body.split(' id="'+id+'"').length,2)
   const prose=[a.lead,...a.sections.flatMap(r=>[r[1],r[3]])].join('').replace(/<math.*?<\/math>/g,'').replace(/<[^>]+>|\s/g,'')
   assert.ok(en?prose.length>8000:prose.length>=4750&&prose.length<=5300)

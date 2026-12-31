@@ -49,7 +49,7 @@ for(const en of [false,true]){
       const menu=index.split('<ul aria-labelledby="rail-'+group.id+'">')[1].split('</ul>')[0]
       const toc=story.split('<details class="outline">')[1].split('</details>')[0]
       const anchors=[...toc.matchAll(/href="#([^"]+)"/g)].map(m=>m[1])
-      assert.deepEqual(anchors,['figure',...articles(en,data)[slug].sections.map((_,i)=>'section-'+(i+1)),'related','sources'])
+      assert.deepEqual(anchors,['opening','figure',...articles(en,data)[slug].sections.map((_,i)=>'section-'+(i+1)),'related','sources'])
       for(const id of anchors)assert.equal(story.split(' id="'+id+'"').length,2)
       const links=[...menu.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1])
       assert.deepEqual(links,group.topics.filter(r=>r[2]!==slug).map(r=>prefix+route(r[2])+'/'))

@@ -35,10 +35,10 @@ const references=keys=>keys.split(' ').map(key=>{
   return `<a href="${url}">${name} ↗</a>`
 }).join(' · ')
 
-export function futureArticle({t,choose:L,href,shareOnX}){
+export function futureArticle({t,choose:L,href,shareOnX,opening}){
   const index=href(future.id),series=t(future.title),title=t(futureTitle)
   const toc=L('目次','On this page'),related=L('関連ページ','Related reading'),methods=L('出典','Sources')
-  const entries=introduction.map(([id,h])=>[id,t(h)]).concat([['related',related],['sources',methods]])
+  const entries=[['opening',opening],...introduction.map(([id,h])=>[id,t(h)]),['related',related],['sources',methods]]
   const rail=seriesRail(future.id,futureIntro,t,L,href)
   const plots=figures(L,references,futureChapters,t,index)
   function paragraph([text,keys]){
@@ -63,7 +63,7 @@ export function futureArticle({t,choose:L,href,shareOnX}){
      <div class="feature-cover"><div class="copy"><div class="kicker" data-number="00"><b>2026.12.31</b></div><h1>${title}</h1><p>${description}</p></div>
       ${shareOnX(futureIntro,title)}
       <img src="/${future.art}" alt="" width="1280" height="853"></div>
-     <div class="column intro">${lead}</div>
+     <div class="column intro"><h2 id="opening">${opening}</h2>${lead}</div>
      <div class="column">
       <nav class="probe-nav" aria-label="${L('問いから読む','Explore a question')}">${[
         ['figure','3,000 W/cm²',L('熱を逃がす','Moving heat')],

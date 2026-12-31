@@ -111,6 +111,24 @@ test('表紙に回名と掲載日を示し、記事一覧は件数を付けず�
   }
 })
 
+test('日英の各記事は目次の先頭と同じ見出し、導入の一段落、冒頭案内の順に始まる',()=>{
+  for(const [path,ja,en] of catalog)for(const prefix of ['','en/']){
+    const url=prefix+path.slice(1)
+    const page=read(url+'index.html')
+    const lead=page.split('<article>')[1].split('<div class="learn">')[0]
+    const opening=lead.slice(lead.indexOf('<div class="column'))
+    const link=page.split('<details class="outline">')[1].match(/<a href="#([^"]+)">(.+?)<\/a>/)
+    assert.ok(link,url)
+    const [,id,label]=link
+    assert.notEqual(label,prefix?en:ja,url)
+    assert.equal(page.split(' id="'+id+'"').length,2,url)
+    assert.ok(opening.includes('id="'+id+'"'),url)
+    assert.equal(opening.match(/<h2\b/g)?.length,1,url)
+    assert.equal(opening.match(/<h2[^>]*>(.*?)<\/h2>/)?.[1],label,url)
+    assert.match(opening,/<\/h2>\s*<p>(?:(?!<\/p>)[\s\S])+<\/p>\s*$/,url)
+  }
+})
+
 test('冒頭の3項目・タグ・図と式の通し番号・出典の順序と戻り先',()=>{
   for(const [path] of catalog)for(const prefix of ['','en/']){
     const page=read(prefix+path.slice(1)+'index.html')

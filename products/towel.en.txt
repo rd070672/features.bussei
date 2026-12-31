@@ -1,5 +1,5 @@
 Two towels reach the same peak rate but take up different amounts in ten seconds. Follow the water through the yarn.
-#The same peak rate, a different wipe
+#Why a towel leaves a streak on the second wipe
 Touch a corner of a towel to a splash on the basin. The first drop vanishes on contact. Use the same corner again and this time it leaves a streak. There is plenty of dry cloth left. Why does the water fail to reach it?
 Consider two towels in a 2024 report by the Ehime Institute of Industrial Technology. Both took up water at a peak rate of 0.19 mL per second. Both reached that peak 2.20 seconds after first contact.[1]
 One used ordinary cotton yarn. The other used yarn treated with size, a temporary stiffener, before some of its twist was removed. After ten seconds the first towel had taken up 1.00 mL and the second 1.33 mL. Equal peak rates, yet a third more water in one towel. Picture a graph of uptake rate q against time t. Its height tells us how many millilitres enter the fabric each second. The volume V taken up by time T is the area under the graph.

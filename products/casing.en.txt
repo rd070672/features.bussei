@@ -1,5 +1,5 @@
 See how a fabric holds its shape under pressure yet bends to follow the road.
-#How can a tyre fold into a box?
+#How a folding tyre supports a rider
 A new bicycle tyre arrives folded in thirds. Its sidewall feels as thin as cloth. Fit it to a wheel and inflate it, and it holds its round shape under the weight of an adult. If an inner tube can keep air in, why wrap it in another skin laced with threads?
 Start with what air does. It pushes perpendicular to every surface it touches. At rest, it presses equally hard upwards, downwards and sideways. If the skin could stretch indefinitely, the tyre would never hold its intended width. Keeping nearly the same dimensions as pressure rises takes a skin that resists stretching along its surface.
 There is a catch. When a wheel crosses a joint in the pavement, the tyre needs to give locally. Flatten any part of the ring and the surrounding surface must bend. A thick, rigid shell would resist stretching, but every bump would lift the entire wheel. A useful skin bends easily in one small patch while resisting expansion as a whole.
