@@ -5,8 +5,12 @@ import {energyArt} from './future-energy-art.mjs'
 import {equation,plots} from './future-energy-plots.mjs'
 
 const chapters=['one','two','three','four'].map(key=>JSON.parse(readFileSync(new URL('./future-chapter-'+key+'.json',import.meta.url),'utf8')))
+const checks=JSON.parse(readFileSync(new URL('./future-chapter-checks.json',import.meta.url),'utf8'))
 const stories=futureChapters.flatMap(c=>c.topics.filter(t=>t.article))
 const sources={
+ twoLayer:["Thermal Behavior of Carbon-Phenolic/Silica Phenolic Dual-Layer Ablator Specimens · Materials 16 (2023), §3.2, Fig. 10 and Table 5", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10488554/"],
+ stackLoss:["Evaluation of AC losses in stacked REBCO tapes · Plasma and Fusion Research 16 (2021), 2405071, abstract", "https://doi.org/10.1585/pfr.16.2405071"],
+ freqSteel:["Yamabe et al. · Procedia Structural Integrity 2 (2016), abstract, room-temperature SM490B tests", "https://doi.org/10.1016/j.prostr.2016.06.068"],
  arrayShade:["Key challenges in perovskite–silicon tandems · Carbon Energy, § on shading", "https://doi.org/10.1002/cey2.70241"],
  operating:["Measuring metal halide perovskite single cell degradation · Sustainable Energy &amp; Fuels (2024), p. 3 of PDF", "https://doi.org/10.1039/D3SE01268A"],
  irPath:["Röttcher et al. · ChemElectroChem (2025), abstract", "https://doi.org/10.1002/celc.202500098"],
@@ -137,7 +141,16 @@ export function energyArticle({t,choose:L,href,shareOnX},index){
    return `<a href="${url}">${name} ↗</a>`
  }).join(' · ')
  const diagrams=plots(id,L,ref)
+ function comparison(){
+   const {title,rows,note,keys}=checks[id]
+   const n=1+body[id].flatMap(section=>section.rows).filter(r=>typeof r==='string'&&r.startsWith('@')&&r!=='@comparison').length
+   const local=pair=>L(...pair)
+   const head=rows[0].map(label=>'<th scope="col">'+local(label)+'</th>').join('')
+   const lines=rows.slice(1).map(([first,...cells])=>'<tr><th scope="row">'+local(first)+'</th>'+cells.map(c=>'<td>'+local(c)+'</td>').join('')+'</tr>').join('')
+   return '<figure class="probe-plot energy-plot evidence" id="figure-'+n+'"><h3 id="comparison-title">'+L('図','Fig. ')+n+'　'+local(title)+'</h3><table aria-labelledby="comparison-title"><thead><tr>'+head+'</tr></thead><tbody>'+lines+'</tbody></table><figcaption>'+local(note)+'<span class="refs">'+ref(keys)+'</span></figcaption></figure>'
+ }
  const rows=data=>data.map(r=>{
+   if(r==='@comparison')return comparison()
    if(typeof r==='string')return r.startsWith('@')?diagrams[r.slice(1)]():equation(r.slice(1))
    const [jp,keys]=r
    return `<p>${t(jp)}</p>${keys?`<div class="refs">${ref(keys)}</div>`:''}`

@@ -53,3 +53,11 @@
 .extreme-ranges b{display:block;height:16px;background:var(--blue)}
 .extreme-ranges strong{text-align:end}
 .extreme-ranges div small{display:flex;justify-content:space-between}
+
+.energy-story figure.evidence table{width:100%;table-layout:fixed;white-space:normal;border-collapse:collapse;line-height:1.55;font-size:clamp(13px,2.5cqi,16px)}
+.energy-story figure.evidence :is(th,td){text-align:left;vertical-align:top;white-space:normal;min-width:0;padding:10px 8px;overflow-wrap:anywhere;border:0;border-bottom:1px solid var(--line,#a6b6bf)}
+.energy-story figure.evidence th:first-child{width:25%}
+.energy-story figure.evidence thead th{background:#163f54;color:#fff}
+.energy-story figure.evidence tbody th{color:var(--sea);background:transparent;font-weight:700}
+.energy-story figure.evidence tbody tr:nth-child(odd){background:color-mix(in srgb,var(--sea) 6%,transparent)}
+@media(max-width:520px){.energy-story figure.evidence :is(th,td){padding:8px 4px}}

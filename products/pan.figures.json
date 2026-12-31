@@ -1,0 +1,62 @@
+{
+  "1": {
+    "ja": [
+      "同じ底を二方向から見る",
+      "<div class=\"lab-drawing\"><svg viewBox=\"0 0 360 220\" aria-hidden=\"true\"><defs><marker id=\"r\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerWidth=\"5\" markerHeight=\"5\"><path fill=\"#b64223\" d=\"M0 0L8 4L0 8Z\"></path></marker></defs><rect x=\"24\" y=\"90\" width=\"310\" height=\"80\" rx=\"3\" fill=\"#56758a\"></rect><rect x=\"24\" y=\"104\" width=\"310\" height=\"52\" fill=\"#a7ded3\"></rect><path d=\"M35 89Q48 53 80 72Q124 64 151 76T220 65Q292 51 320 89\" fill=\"#ffd067\"></path><g stroke-width=\"4\" fill=\"none\" stroke=\"#b64223\" marker-end=\"url(#r)\"><path d=\"M94 204V57\"></path><path d=\"M264 204V57\"></path><path d=\"M96 121H41\"></path><path d=\"M101 121H173\"></path><path d=\"M256 121H192\"></path><path d=\"M270 121H316\"></path></g><text x=\"180\" y=\"25\" fill=\"currentColor\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">卵に向かう熱</text><text x=\"180\" y=\"147\" fill=\"#164938\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">アルミ層</text><text x=\"178\" y=\"196\" fill=\"currentColor\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">熱源</text><text x=\"178\" y=\"60\" fill=\"#a55e08\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">卵液</text></svg></div>",
+      "三層底の模式断面。縦矢印は上下の熱流、横矢印は加熱部から広がる熱。厚さは説明用。[1]"
+    ],
+    "en": [
+      "Two directions in one base",
+      "<div class=\"lab-drawing\"><svg viewBox=\"0 0 360 220\" aria-hidden=\"true\"><defs><marker id=\"r\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerWidth=\"5\" markerHeight=\"5\"><path fill=\"#b64223\" d=\"M0 0L8 4L0 8Z\"></path></marker></defs><rect x=\"24\" y=\"90\" width=\"310\" height=\"80\" rx=\"3\" fill=\"#56758a\"></rect><rect x=\"24\" y=\"104\" width=\"310\" height=\"52\" fill=\"#a7ded3\"></rect><path d=\"M35 89Q48 53 80 72Q124 64 151 76T220 65Q292 51 320 89\" fill=\"#ffd067\"></path><g stroke-width=\"4\" fill=\"none\" stroke=\"#b64223\" marker-end=\"url(#r)\"><path d=\"M94 204V57\"></path><path d=\"M264 204V57\"></path><path d=\"M96 121H41\"></path><path d=\"M101 121H173\"></path><path d=\"M256 121H192\"></path><path d=\"M270 121H316\"></path></g><text x=\"180\" y=\"25\" fill=\"currentColor\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">Up to the egg</text><text x=\"180\" y=\"147\" fill=\"#164938\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">Aluminium</text><text x=\"178\" y=\"196\" fill=\"currentColor\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">Heat source</text><text x=\"178\" y=\"60\" fill=\"#a55e08\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">Egg</text></svg></div>",
+      "Schematic section. Vertical arrows carry heat to the egg, horizontal arrows spread it away from the source. Thicknesses illustrative.[1]"
+    ]
+  },
+  "2": {
+    "ja": [
+      "横へ流れる熱の分担",
+      "<div class=\"kBars\"><div><span>鋼 1 mm</span><span class=\"track\"><i style=\"width:3.755868544600939%\"></i></span><strong>3.8%</strong></div><div><span>Al 2 mm</span><span class=\"track\"><i style=\"width:96.24413145539906%\"></i></span><strong>96.2%</strong></div></div>",
+      "各層の温度勾配をそろえた計算。鋼は両面の合計。[1][2]"
+    ],
+    "en": [
+      "Shares of lateral heat flow",
+      "<div class=\"kBars\"><div><span>Steel 1 mm</span><span class=\"track\"><i style=\"width:3.755868544600939%\"></i></span><strong>3.8%</strong></div><div><span>Al 2 mm</span><span class=\"track\"><i style=\"width:96.24413145539906%\"></i></span><strong>96.2%</strong></div></div>",
+      "Calculated at equal gradients. Steel includes both skins.[1][2]"
+    ]
+  },
+  "3": {
+    "ja": [
+      "同じ3 mmで、中の層を厚くする",
+      "<div data-model=\"pan\"><label class=\"slider\">アルミの厚さ<input aria-label=\"アルミの厚さ\" type=\"range\" min=\"0\" max=\"3\" step=\"0.1\" value=\"2\"><b></b></label><output aria-live=\"polite\"></output></div>",
+      "有効熱伝導率の単位は W/(m·K)。残りは鋼。界面抵抗はゼロと仮定。両端は単一材料。[1][2]"
+    ],
+    "en": [
+      "Change the core in a 3 mm base",
+      "<div data-model=\"pan\"><label class=\"slider\">Aluminium thickness<input aria-label=\"Aluminium thickness\" type=\"range\" min=\"0\" max=\"3\" step=\"0.1\" value=\"2\"><b></b></label><output aria-live=\"polite\"></output></div>",
+      "Effective conductivities in W/(m·K). Steel fills the remaining thickness. Perfect bonding. The limits are single materials.[1][2]"
+    ]
+  },
+  "4": {
+    "ja": [
+      "調理面の平均温度と最高・最低の差",
+      "<table><tr><th scope=\"col\">層の記号</th><th scope=\"col\">平均</th><th scope=\"col\">温度差</th></tr><tr><td>1111</td><td>758.01 K</td><td>37.62 K</td></tr><tr><td>1114</td><td>757.25 K</td><td>35.20 K</td></tr><tr><td>1113</td><td>757.22 K</td><td>40.29 K</td></tr></table>",
+      "底面の輪状部分を773 Kに固定し、上面で水が沸騰する条件。原著表1の数値計算。1は銅、4はクロムニッケル鋼、3はアルミニウム。各層2.5 mm。[3]"
+    ],
+    "en": [
+      "Mean temperature and range",
+      "<table><tr><th scope=\"col\">Layers</th><th scope=\"col\">Mean</th><th scope=\"col\">Range</th></tr><tr><td>1111</td><td>758.01 K</td><td>37.62 K</td></tr><tr><td>1114</td><td>757.25 K</td><td>35.20 K</td></tr><tr><td>1113</td><td>757.22 K</td><td>40.29 K</td></tr></table>",
+      "The heated ring was held at 773 K with boiling water above. Simulations from Table 1. Codes 1, 4 and 3 denote copper, chromium–nickel steel and aluminium. Each layer is 2.5 mm.[3]"
+    ]
+  },
+  "5": {
+    "ja": [
+      "卵液の温度をそろえた四つの試料",
+      "<table><tr><th scope=\"col\">試料</th><th scope=\"col\">材料・表面</th><th scope=\"col\">板厚</th></tr><tr><td>I</td><td>鉄</td><td>1.6 mm</td></tr><tr><td>S</td><td>ステンレス鋼</td><td>4.5 mm</td></tr><tr><td>F</td><td>フッ素樹脂塗膜</td><td>4.5 mm</td></tr><tr><td>D</td><td>微粒子配合の塗膜</td><td>3.0 mm</td></tr></table>",
+      "表面が160 ℃になった時点で15±1 ℃の卵液を加え、IHで500 W、90秒間加熱。大会要旨の試料条件。板厚は塗膜の厚さではない。[4]"
+    ],
+    "en": [
+      "Four pans tested with the same egg temperature",
+      "<table><tr><th scope=\"col\">ID</th><th scope=\"col\">Material or surface</th><th scope=\"col\">Thickness</th></tr><tr><td>I</td><td>Iron</td><td>1.6 mm</td></tr><tr><td>S</td><td>Stainless steel</td><td>4.5 mm</td></tr><tr><td>F</td><td>Fluoropolymer</td><td>4.5 mm</td></tr><tr><td>D</td><td>Diamond-filled coating</td><td>3.0 mm</td></tr></table>",
+      "Egg mixture at 15 ± 1 °C was added at a surface temperature of 160 °C. Induction heating at 500 W lasted 90 s. Specimens from the conference abstract. Thickness is for the pan, not the coating.[4]"
+    ]
+  }
+}

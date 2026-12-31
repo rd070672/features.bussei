@@ -5,38 +5,56 @@
     "description": "ボールペンからスマートフォンまで、身近な製品を分解し、使い心地を決める部品の形と材料の性質を探ります。",
     "art": "products-cover.webp",
     "photo": {
-      "width": 1500, "height": 1000,
+      "width": 1500,
+      "height": 1000,
       "ja": "ボールペンのペン先",
       "en": "Ballpoint pen tip",
-      "author": "Przemek P", "year": 2013,
+      "author": "Przemek P",
+      "year": 2013,
       "source": "https://commons.wikimedia.org/wiki/File:Ballpoint_pen_macro.jpg",
-      "license": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     "intro": "牛乳パックはなぜ片側だけ開けやすいのか",
     "introArticle": "products-introduction",
     "chapters": [
       {
-        "id": "writing", "article": "products-writing", "anchors": ["ink","pencil","rubber"], "title": "書く、消す。線はどこへ行くのか",
+        "id": "writing",
         "name": "書く、消す",
         "focus": "紙に残るものと、紙から離れるものを見比べます。",
         "topics": [
           "ボールペンの先で、インクはどう紙に移るのか",
           "鉛筆の芯の硬さと線の濃さは何で決まるのか",
           "消しゴムのかすに黒鉛が集まるのはなぜか"
+        ],
+        "articles": [
+          "products-ballpoint",
+          "products-pencil",
+          "products-eraser"
         ]
       },
       {
-        "id": "kitchen", "article": "products-kitchen", "anchors": ["flask","pan","glass"], "title": "台所でたどる熱の通り道",
+        "id": "kitchen",
         "name": "温度を保つ、熱を伝える",
         "focus": "熱の通り道を、容器の断面に沿ってたどります。",
         "topics": [
           "真空断熱の水筒から、熱はどこを通って逃げるのか",
           "フライパンの底に異なる金属を重ねるのはなぜか",
           "耐熱ガラスは急な温度変化にどう耐えるのか"
+        ],
+        "articles": [
+          "products-flask",
+          "products-pan",
+          "products-glass"
         ]
       },
       {
-        "id": "movement", "articles": ["products-sole", "products-casing", "products-temple"],
+        "id": "movement",
+        "articles": [
+          "products-sole",
+          "products-casing",
+          "products-temple"
+        ],
         "name": "曲げる、受け止める",
         "focus": "繰り返し力を加えたときの変形と回復に注目します。",
         "topics": [
@@ -46,7 +64,12 @@
         ]
       },
       {
-        "id": "surfaces", "articles": ["products-umbrella", "products-towel", "products-smudge"],
+        "id": "surfaces",
+        "articles": [
+          "products-umbrella",
+          "products-towel",
+          "products-smudge"
+        ],
         "name": "表面で水や油を扱う",
         "focus": "液滴の形と、繊維や膜の隙間を手掛かりにします。",
         "topics": [
@@ -56,7 +79,12 @@
         ]
       },
       {
-        "id": "smartphone", "articles": ["products-cover-glass", "products-touch-panel", "products-graphite-sheet"],
+        "id": "smartphone",
+        "articles": [
+          "products-cover-glass",
+          "products-touch-panel",
+          "products-graphite-sheet"
+        ],
         "name": "スマートフォンを分解する",
         "focus": "指先が触れるガラスからチップの熱を逃がすシートまで、薄い層を一枚ずつたどります。",
         "topics": [
@@ -73,12 +101,15 @@
     "description": "AIが提案した結晶を、いつ「発見」と呼べるのか。既知物質との照合から合成、構造解析、物性測定までを追います。",
     "art": "discovery-cover.webp",
     "photo": {
-      "width": 514, "height": 832,
+      "width": 514,
+      "height": 832,
       "ja": "A-Labの試料回収・評価用ロボットアーム（図c）",
       "en": "A-Lab robotic arm for sample retrieval and characterisation (panel c)",
-      "author": "N. J. Szymanski et al.", "year": 2023,
+      "author": "N. J. Szymanski et al.",
+      "year": 2023,
       "source": "https://commons.wikimedia.org/wiki/File:Robotic_installations_for_sample_transfer_in_the_A-Lab_%28inorganic_chemistry_autonomous_laboratory%29.webp",
-      "license": "CC BY 4.0", "terms": "https://creativecommons.org/licenses/by/4.0/"
+      "license": "CC BY 4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/"
     },
     "intro": "新しい結晶構造と、新しい材料は同じか",
     "chapters": [
@@ -130,12 +161,15 @@
     "description": "鋼板、シリコンウエハー、炭素繊維。日本のものづくりを支える技術を、工場の工程と製品の品質を結びつけて読み解きます。",
     "art": "industry-cover.webp",
     "photo": {
-      "width": 1440, "height": 1080,
+      "width": 1440,
+      "height": 1080,
       "ja": "川崎市扇島のJFEスチール製鉄所",
       "en": "JFE steelworks on Ogishima, Kawasaki, Japan",
-      "author": "Kaz Ish", "year": 2011,
+      "author": "Kaz Ish",
+      "year": 2011,
       "source": "https://commons.wikimedia.org/wiki/File:JFE_Keihin_Steel_works_%2C_Ohgishima_%2C_Kawasaki_-_panoramio.jpg",
-      "license": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
+      "license": "CC BY-SA 3.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     "intro": "試作で得た性能を、量産でどうそろえるのか",
     "chapters": [

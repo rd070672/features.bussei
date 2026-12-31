@@ -12,9 +12,9 @@ const resources=[
   ['future/quantum future/cable','ai','/supercon','超伝導体の転移温度','Superconducting Transition Temperatures'],
   ['future/photonics','tools','/tools/fdtd','FDTDシミュレーション','FDTD simulation'],
   ['steel aluminium-energy','tools','/tools/ellingham','エリンガム図','Ellingham Diagram'],
-  ['metals/rare-metal-scarcity metals/tellurium-supply metals/metal-reserve-life future/cooling products/kitchen products/graphite-sheet products/touch-panel','tools','/tools/elements','元素周期表と物性データ','Periodic Table and Material Properties'],
+  ['metals/rare-metal-scarcity metals/tellurium-supply metals/metal-reserve-life future/cooling products/flask products/pan products/glass products/graphite-sheet products/touch-panel','tools','/tools/elements','元素周期表と物性データ','Periodic Table and Material Properties'],
   ['future/electrolysis electrolysis future/moon','tools','/tools/composition','組成の換算（at.%・wt.%）','Composition Converter'],
-  ['nobel/crystals-and-quasicrystals products/writing products/temple products/cover-glass','notes','/exp/xrd','X線回折（XRD）の原理と測定法','Principles and Methods of X-ray Diffraction'],
+  ['nobel/crystals-and-quasicrystals products/pencil products/temple products/cover-glass','notes','/exp/xrd','X線回折（XRD）の原理と測定法','Principles and Methods of X-ray Diffraction'],
   ['nobel/semiconductor-heterostructures','notes','/calc/bloch','ブロッホの定理','Bloch’s Theorem and Electronic Bands']
 ]
 const feature=n=>['特集 第'+n+'回','Feature '+n]

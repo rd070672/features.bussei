@@ -1,0 +1,62 @@
+{
+  "1": {
+    "ja": [
+      "冷え始めた板の断面",
+      "<div class=\"lab-drawing\"><svg viewBox=\"0 0 360 220\" aria-hidden=\"true\"><defs><marker id=\"r\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerWidth=\"5\" markerHeight=\"5\"><path fill=\"#b64223\" d=\"M0 0L8 4L0 8Z\"></path></marker></defs><defs><linearGradient id=\"grad\" x2=\"0\" y2=\"1\"><stop stop-color=\"#70bccf\"></stop><stop offset=\".5\" stop-color=\"#ffa052\"></stop><stop offset=\"1\" stop-color=\"#70bccf\"></stop></linearGradient></defs><rect x=\"26\" y=\"54\" width=\"308\" height=\"116\" rx=\"4\" fill=\"url(#grad)\"></rect><path d=\"M179 54L183 84L190 54\" fill=\"#1f384c\"></path><g fill=\"none\" stroke=\"#b64223\" stroke-width=\"3.5\" marker-end=\"url(#r)\"><path d=\"M157 46H36\"></path><path d=\"M203 46H324\"></path><path d=\"M157 178H36\"></path><path d=\"M203 178H324\"></path></g><text x=\"180\" y=\"21\" fill=\"currentColor\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">冷えた表面は引張り</text><text x=\"180\" y=\"118\" fill=\"#4a2909\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">熱い中心は圧縮</text><text x=\"180\" y=\"207\" fill=\"currentColor\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">両面から冷却</text></svg></div>",
+      "両側を対称に冷やした板。青は冷えた表面、橙は高温の中心。矢印は表面の引張りを示す。[2]"
+    ],
+    "en": [
+      "A plate just after cooling begins",
+      "<div class=\"lab-drawing\"><svg viewBox=\"0 0 360 220\" aria-hidden=\"true\"><defs><marker id=\"r\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerWidth=\"5\" markerHeight=\"5\"><path fill=\"#b64223\" d=\"M0 0L8 4L0 8Z\"></path></marker></defs><defs><linearGradient id=\"grad\" x2=\"0\" y2=\"1\"><stop stop-color=\"#70bccf\"></stop><stop offset=\".5\" stop-color=\"#ffa052\"></stop><stop offset=\"1\" stop-color=\"#70bccf\"></stop></linearGradient></defs><rect x=\"26\" y=\"54\" width=\"308\" height=\"116\" rx=\"4\" fill=\"url(#grad)\"></rect><path d=\"M179 54L183 84L190 54\" fill=\"#1f384c\"></path><g fill=\"none\" stroke=\"#b64223\" stroke-width=\"3.5\" marker-end=\"url(#r)\"><path d=\"M157 46H36\"></path><path d=\"M203 46H324\"></path><path d=\"M157 178H36\"></path><path d=\"M203 178H324\"></path></g><text x=\"180\" y=\"21\" fill=\"currentColor\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">Cool surface in tension</text><text x=\"180\" y=\"118\" fill=\"#4a2909\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">Warm core in compression</text><text x=\"180\" y=\"207\" fill=\"currentColor\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">Cooled on both sides</text></svg></div>",
+      "Symmetric cooling. Blue marks cooled skins, orange the warm core. Arrows indicate tension at each face.[2]"
+    ]
+  },
+  "2": {
+    "ja": [
+      "100 mmの棒が自由に縮む量",
+      "<div class=\"kBars\"><div><span>BOROFLOAT</span><span class=\"track\"><i style=\"width:32.5%\"></i></span><strong>32.5 µm</strong></div><div><span>AR-GLAS</span><span class=\"track\"><i style=\"width:91%\"></i></span><strong>91 µm</strong></div></div>",
+      "100 Kの一様な冷却を仮定。20〜300 ℃での平均線膨張係数から計算。[3][4]"
+    ],
+    "en": [
+      "Free contraction over 100 mm",
+      "<div class=\"kBars\"><div><span>BOROFLOAT</span><span class=\"track\"><i style=\"width:32.5%\"></i></span><strong>32.5 µm</strong></div><div><span>AR-GLAS</span><span class=\"track\"><i style=\"width:91%\"></i></span><strong>91 µm</strong></div></div>",
+      "Uniform cooling by 100 K. Calculated from mean expansion coefficients at 20–300 °C.[3][4]"
+    ]
+  },
+  "3": {
+    "ja": [
+      "厚さと冷え方の時間尺度",
+      "<div data-model=\"plate\"><label class=\"slider\">板の全厚<input aria-label=\"板の全厚\" type=\"range\" min=\"1\" max=\"8\" step=\"0.5\" value=\"4\"><b></b></label><output aria-live=\"polite\"></output></div>",
+      "両面冷却。半分の厚さを L に取り、代表時間を計算。破壊までの時間ではない。[3]"
+    ],
+    "en": [
+      "Thickness and diffusion time",
+      "<div data-model=\"plate\"><label class=\"slider\">Full thickness<input aria-label=\"Full thickness\" type=\"range\" min=\"1\" max=\"8\" step=\"0.5\" value=\"4\"><b></b></label><output aria-live=\"polite\"></output></div>",
+      "Both faces cooled, with L equal to half the thickness. This estimates diffusion time, not time to failure.[3]"
+    ]
+  },
+  "4": {
+    "ja": [
+      "冷却条件だけを変える",
+      "<table><tr><th scope=\"col\">h [W/(m²·K)]</th><th scope=\"col\">Bi</th><th scope=\"col\">主な抵抗</th></tr><tr><td>12</td><td>0.02</td><td>表面から流体へ</td></tr><tr><td>1,200</td><td>2</td><td>板の内部</td></tr></table>",
+      "計算例。全厚4 mm、熱伝導率1.2 W/(m·K)。[2][3]"
+    ],
+    "en": [
+      "Changing only external heat transfer",
+      "<table><tr><th scope=\"col\">h [W/(m²·K)]</th><th scope=\"col\">Bi</th><th scope=\"col\">Larger resistance</th></tr><tr><td>12</td><td>0.02</td><td>At surface</td></tr><tr><td>1,200</td><td>2</td><td>Inside plate</td></tr></table>",
+      "Example for a 4 mm sheet with conductivity 1.2 W/(m·K).[2][3]"
+    ]
+  },
+  "5": {
+    "ja": [
+      "同じ破壊靱性で、傷の深さを変える",
+      "<table><tr><th scope=\"col\">深さ b</th><th scope=\"col\">限界応力の試算</th></tr><tr><td>25 µm</td><td>79.0 MPa</td></tr><tr><td>100 µm</td><td>39.5 MPa</td></tr><tr><td>400 µm</td><td>19.7 MPa</td></tr></table>",
+      "Y = 1、破壊靱性0.70 MPa√mを仮定。製品の強度保証値ではない。[7]"
+    ],
+    "en": [
+      "Changing flaw depth at fixed toughness",
+      "<table><tr><th scope=\"col\">Depth b</th><th scope=\"col\">Illustrative critical stress</th></tr><tr><td>25 µm</td><td>79.0 MPa</td></tr><tr><td>100 µm</td><td>39.5 MPa</td></tr><tr><td>400 µm</td><td>19.7 MPa</td></tr></table>",
+      "Y = 1 and toughness 0.70 MPa√m assumed. These are not product strength ratings.[7]"
+    ]
+  }
+}

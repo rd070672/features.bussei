@@ -100,3 +100,11 @@ tbody th{min-width:4.5em}
  .product-detail .column .kBars{font-size:13px}
  .product-detail .slider{gap:8px;font-size:14px}
 }
+
+.product-detail .lab-drawing {color-scheme:light;background:#f4f9fc;color:#17364c;padding:10px 4px;border-radius:4px}
+.product-detail .lab-drawing svg text{fill:#18374c}
+.product-detail .swatches {display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-width:340px;margin:0 auto 18px}
+.product-detail .swatches:has(:nth-child(35):last-child) {grid-template-columns:repeat(7,1fr)}
+.product-detail .swatches i {height:21px;border:1px solid currentColor;border-radius:2px;opacity:.55}
+.product-detail .swatches .filled {background:var(--teal);opacity:1}
+.product-detail .column figure table{overflow-wrap:anywhere}

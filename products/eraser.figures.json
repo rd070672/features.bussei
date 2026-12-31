@@ -1,0 +1,62 @@
+{
+  "1": {
+    "ja": [
+      "横棒にあった黒い粒を追う",
+      "<div class=\"lab-drawing\"><svg viewBox=\"0 0 600 142\" role=\"img\" aria-label=\"紙の上にある黒鉛の粒が消しゴムの下面に移り、消しゴムの一部とともにかすになって離れる三段階\" style=\"width:100%;display:block\"><defs><g id=\"strip\"><path d=\"M0 104L15 99 32 105 48 99 65 103 80 100 99 104 113 99 129 102 145 100 160 104 180 100V127H0Z\" fill=\"#d9c9a9\"></path><path d=\"M5 111l43 7 27-8 53 8 43-8M10 122l19-6m57 5 25-10m22 1 22 9\" fill=\"none\" stroke=\"#ad9878\" stroke-width=\"2\"></path></g><g id=\"crumb\"><path d=\"M0 0l14-4 2 7-14 2ZM22 1l8-5 9 5-14 4ZM48-4l13 1-4 8-11-2ZM68 1l12-5 6 6-16 2Z\" fill=\"#25394c\" stroke=\"#0d1724\"></path></g><g id=\"rub\"><rect width=\"115\" height=\"48\" rx=\"8\" fill=\"#fff\" stroke=\"#709098\" stroke-width=\"1.5\"></rect><path d=\"M46 0H107Q115 0 115 8V40Q115 48 107 48H46Z\" fill=\"#258f89\"></path><path d=\"M58 0V48\" stroke=\"#a2e3d7\" stroke-width=\"4\"></path></g></defs><g font-size=\"18\" font-weight=\"600\" text-anchor=\"middle\" fill=\"currentColor\"><text x=\"90\" y=\"21\">紙に残る</text><text x=\"300\" y=\"21\">表面に移る</text><text x=\"510\" y=\"21\">かすに巻き込む</text></g><use href=\"#strip\" x=\"0\"></use><use href=\"#strip\" x=\"210\"></use><use href=\"#strip\" x=\"420\"></use><use href=\"#crumb\" x=\"46\" y=\"97\"></use><use href=\"#rub\" x=\"31\" y=\"35\"></use><use href=\"#rub\" x=\"245\" y=\"48\"></use><use href=\"#crumb\" x=\"253\" y=\"95\"></use><use href=\"#rub\" x=\"478\" y=\"39\"></use><path d=\"M477 85Q444 57 438 83T464 93Q476 79 455 78T451 89\" stroke=\"#799396\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"></path><path d=\"M477 85Q444 57 438 83T464 93Q476 79 455 78T451 89\" stroke=\"#fff\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"></path><path d=\"M477 85Q444 57 438 83T464 93Q476 79 455 78T451 89\" stroke=\"#25394c\" stroke-dasharray=\"8 7\" stroke-width=\"5\" fill=\"none\"></path><path d=\"M177 70h35l-9-8m9 8-9 8M387 70h35l-9-8m9 8-9 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"></path></svg></div>",
+      "紙の繊維に付いた芯の粒子が消しゴムに移り、表面の一部と一緒に離れる。新谷の解説とトンボ鉛筆の資料から作図。粒やかすの大きさは説明用。[2][3]"
+    ],
+    "en": [
+      "Where the dark grains go",
+      "<div class=\"lab-drawing\"><svg viewBox=\"0 0 600 142\" role=\"img\" aria-label=\"Where the dark grains go\" style=\"width:100%;display:block\"><defs><g id=\"strip\"><path d=\"M0 104L15 99 32 105 48 99 65 103 80 100 99 104 113 99 129 102 145 100 160 104 180 100V127H0Z\" fill=\"#d9c9a9\"></path><path d=\"M5 111l43 7 27-8 53 8 43-8M10 122l19-6m57 5 25-10m22 1 22 9\" fill=\"none\" stroke=\"#ad9878\" stroke-width=\"2\"></path></g><g id=\"crumb\"><path d=\"M0 0l14-4 2 7-14 2ZM22 1l8-5 9 5-14 4ZM48-4l13 1-4 8-11-2ZM68 1l12-5 6 6-16 2Z\" fill=\"#25394c\" stroke=\"#0d1724\"></path></g><g id=\"rub\"><rect width=\"115\" height=\"48\" rx=\"8\" fill=\"#fff\" stroke=\"#709098\" stroke-width=\"1.5\"></rect><path d=\"M46 0H107Q115 0 115 8V40Q115 48 107 48H46Z\" fill=\"#258f89\"></path><path d=\"M58 0V48\" stroke=\"#a2e3d7\" stroke-width=\"4\"></path></g></defs><g font-size=\"18\" font-weight=\"600\" text-anchor=\"middle\" fill=\"currentColor\"><text x=\"90\" y=\"21\">On paper</text><text x=\"300\" y=\"21\">On the eraser</text><text x=\"510\" y=\"21\">In the debris</text></g><use href=\"#strip\" x=\"0\"></use><use href=\"#strip\" x=\"210\"></use><use href=\"#strip\" x=\"420\"></use><use href=\"#crumb\" x=\"46\" y=\"97\"></use><use href=\"#rub\" x=\"31\" y=\"35\"></use><use href=\"#rub\" x=\"245\" y=\"48\"></use><use href=\"#crumb\" x=\"253\" y=\"95\"></use><use href=\"#rub\" x=\"478\" y=\"39\"></use><path d=\"M477 85Q444 57 438 83T464 93Q476 79 455 78T451 89\" stroke=\"#799396\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"></path><path d=\"M477 85Q444 57 438 83T464 93Q476 79 455 78T451 89\" stroke=\"#fff\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\"></path><path d=\"M477 85Q444 57 438 83T464 93Q476 79 455 78T451 89\" stroke=\"#25394c\" stroke-dasharray=\"8 7\" stroke-width=\"5\" fill=\"none\"></path><path d=\"M177 70h35l-9-8m9 8-9 8M387 70h35l-9-8m9 8-9 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\"></path></svg></div>",
+      "Particles leave the fibres and ride away on a layer of eraser. Schematic based on the mechanism described by the two sources.[2][3]"
+    ]
+  },
+  "2": {
+    "ja": [
+      "粒が残った場所から、どこが離れたかを考える",
+      "<table class=\"\"><tr><th scope=\"col\">こすった直後</th><th scope=\"col\">粒の行き先</th><th scope=\"col\">次に見る場所</th></tr><tr><th scope=\"row\">線が残る</th><td>紙の上</td><td>くぼみの中の粒</td></tr><tr><th scope=\"row\">角が黒くなる</th><td>消しゴムの表面</td><td>黒い部分の広がり</td></tr><tr><th scope=\"row\">黒いかすが出る</th><td>脱落した小片</td><td>本体に現れた新しい面</td></tr></table>",
+      "新谷の第4節に基づく観察案。実際には三つが同時に起こりうる。紙の変形や粒の砕け方は省略した。[2][3]"
+    ],
+    "en": [
+      "Locating the interface that separated",
+      "<table><tr><th scope=\"col\">Observation</th><th scope=\"col\">Grain location</th><th scope=\"col\">Next check</th></tr><tr><th scope=\"row\">Line remains</th><td>Paper</td><td>Surface hollows</td></tr><tr><th scope=\"row\">Dark corner</th><td>Eraser</td><td>Area of the stain</td></tr><tr><th scope=\"row\">Dark crumb</th><td>Debris</td><td>New surface</td></tr></table>",
+      "Proposed observations based on §4. All three outcomes can coexist. Deformation and fragmentation are omitted.[2][3]"
+    ]
+  },
+  "3": {
+    "ja": [
+      "35製品で、同じ可塑剤が見つかったのは何製品か",
+      "<div class=\"swatches\" aria-hidden=\"true\"><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>DEHP検出 17製品 その他 18製品</strong>",
+      "1個が1製品。桒原らの調査を龍谷大学の発表①②から集計。18製品は35−17。ほかの可塑剤の有無や市場シェアを示す図ではない。[5][6]"
+    ],
+    "en": [
+      "DEHP in 35 commercial erasers",
+      "<div class=\"swatches\" aria-hidden=\"true\"><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i class=\"filled\"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><strong>DEHP detected in 17 of 35 products. 18 other products.</strong>",
+      "One square per product. The remaining count is 35 minus 17. The study does not establish market shares or absence of other plasticizers.[5][6]"
+    ]
+  },
+  "4": {
+    "ja": [
+      "同じ薄さまで消しても、最初の濃さで値が変わる",
+      "<div data-model=\"erasing\"><label class=\"slider\">最初の濃度 C<input aria-label=\"最初の濃度 C\" type=\"range\" min=\"0.4\" max=\"1.2\" step=\"0.1\" value=\"0.8\"><b></b></label><output aria-live=\"polite\"></output></div>",
+      "JIS S 6050の6.4に基づく計算例。消した後の濃度 M は0.08に固定。実測値ではなく、白紙には適用しない。[7]"
+    ],
+    "en": [
+      "The starting density changes the result",
+      "<div data-model=\"erasing\"><label class=\"slider\">Initial density C<input aria-label=\"Initial density C\" type=\"range\" min=\"0.4\" max=\"1.2\" step=\"0.1\" value=\"0.8\"><b></b></label><output aria-live=\"polite\"></output></div>",
+      "Illustrative use of JIS S 6050 §6.4 with final density M fixed at 0.08. The formula requires a positive starting density.[7]"
+    ]
+  },
+  "5": {
+    "ja": [
+      "回収したかすの方が軽い例もある",
+      "<table><tr><th scope=\"col\">試料</th><th scope=\"col\">減量</th><th scope=\"col\">かす</th><th scope=\"col\">差</th></tr><tr><th scope=\"row\">MONO</th><td>0.12</td><td>0.12</td><td>0.00</td></tr><tr><th scope=\"row\">まとまるくん</th><td>0.10</td><td>0.09</td><td>−0.01</td></tr><tr><th scope=\"row\">IPPO</th><td>0.07</td><td>0.09</td><td>+0.02</td></tr><tr><th scope=\"row\">学習用</th><td>0.05</td><td>0.13</td><td>+0.08</td></tr></table>",
+      "単位はg。差はかすの質量から本体の減量を引いた値。相模原高校の表1から4例を抜粋。2026年発表の製品との同一性は未確認。[9]"
+    ],
+    "en": [
+      "Why recovered crumbs may weigh less",
+      "<table><tr><th scope=\"col\">Sample</th><th scope=\"col\">Loss</th><th scope=\"col\">Crumbs</th><th scope=\"col\">Excess</th></tr><tr><th scope=\"row\">MONO</th><td>0.12</td><td>0.12</td><td>0.00</td></tr><tr><th scope=\"row\">Matomaru-kun</th><td>0.10</td><td>0.09</td><td>−0.01</td></tr><tr><th scope=\"row\">IPPO</th><td>0.07</td><td>0.09</td><td>+0.02</td></tr><tr><th scope=\"row\">School</th><td>0.05</td><td>0.13</td><td>+0.08</td></tr></table>",
+      "Masses in grams. Excess equals recovered crumbs minus eraser loss. Grams. Four of the fourteen examples in Table 1 of the school report, chosen to show different signs and magnitudes. The product names do not establish identity with the 2026 release.[9]"
+    ]
+  }
+}

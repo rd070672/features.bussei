@@ -1,0 +1,8 @@
+https://doi.org/10.3390/colloids7020029|Lee・Murad・Nikolov（2023）Ballpoint/Rollerball Pens, §2.1・図1～3、5、6、付録A。|Lee, Murad & Nikolov (2023) · Ballpoint/Rollerball Pens, §2.1, Figs. 1–3, 5–6 and Appendix A
+https://www.pilot.co.jp/support/ballpen/1120630707879.html|パイロット「一般的なボールペンの仕組み」チップの動作。|Pilot · How a ballpoint tip works
+https://www.pilot.co.jp/support/ballpen/post_21.html|パイロット「ペン先や紙が汚れてしまうのはなぜですか？」インキだまり。|Pilot · Ink buildup at the tip
+https://www.pilot.co.jp/press_release/2026/03/06/eterlink.html|パイロット（2026年3月6日）油性ボールペン「eterlink」発売、採用インキ。|Pilot · eterlink, 6 March 2026
+https://www.pilot.co.jp/library/021/|パイロット「アクロボールなめらか油性インキの実力」粘度と潤滑剤。|Pilot · Acro ink viscosity and lubricants
+https://www.pilot.co.jp/support/ballpen/1120630707937.html|パイロット「ボールペンの種類とその特長」ゲルインキ。|Pilot · Types of ballpoint ink, gel inks
+https://doi.org/10.1039/D2AN01818G|Analyst 148（2023）1175–1188、Lucas–Washburn式、浸透速度の項。|Analyst 148 (2023), 1175–1188 · Lucas–Washburn equation and penetration
+https://sit.repo.nii.ac.jp/record/366/files/06_kenkyu-hase.pdf|長谷亜蘭（2021）「AEセンシングによるインキ別ボールペン書き味評価」埼玉工業大学工学部紀要31、図2–5。|A. Hase (2021) · Acoustic emission during writing, Saitama Institute of Technology 31, Figs. 2–5

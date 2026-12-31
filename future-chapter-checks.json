@@ -1,0 +1,554 @@
+{
+  "pipeline": {
+    "title": [
+      "ゆっくり引くほど、き裂は速く進むか",
+      "Does slower cycling always accelerate a crack?"
+    ],
+    "rows": [
+      [
+        [
+          "水素圧",
+          "H₂ pressure"
+        ],
+        [
+          "周波数を下げたとき",
+          "As frequency falls"
+        ],
+        [
+          "進展速度の変化",
+          "Crack growth per cycle"
+        ]
+      ],
+      [
+        [
+          "0.1、0.7、10 MPa",
+          "0.1, 0.7, 10 MPa"
+        ],
+        [
+          "途中で最大になる",
+          "Passes a peak"
+        ],
+        [
+          "さらに下げると大気中の値に近づく",
+          "Returns towards the rate in air"
+        ]
+      ],
+      [
+        [
+          "45 MPa",
+          "45 MPa"
+        ],
+        [
+          "0.01〜0.001 Hz付近",
+          "Around 0.01–0.001 Hz"
+        ],
+        [
+          "加速が頭打ちになる",
+          "Acceleration levels off"
+        ]
+      ],
+      [
+        [
+          "90 MPa",
+          "90 MPa"
+        ],
+        [
+          "0.001 Hzまで",
+          "Down to 0.001 Hz"
+        ],
+        [
+          "加速し続け、上限は見えない",
+          "Still rising at the lowest frequency"
+        ]
+      ]
+    ],
+    "note": [
+      "山部らの室温試験。焼きなましたSM490B鋼の結果であり、X52やX70の寿命を示す値ではない。",
+      "Room-temperature tests by Yamabe et al. on annealed SM490B. These trends do not predict the service life of X52 or X70 pipe."
+    ],
+    "keys": "freqSteel"
+  },
+  "tandem": {
+    "title": [
+      "影を外してから、同じ場所を追う",
+      "Revisit the same spot after removing the shade"
+    ],
+    "rows": [
+      [
+        [
+          "観察の組み合わせ",
+          "Observations"
+        ],
+        [
+          "考えられる変化",
+          "Possible change"
+        ],
+        [
+          "次に確かめること",
+          "Next check"
+        ]
+      ],
+      [
+        [
+          "出力が戻り、発熱も消える",
+          "Power recovers and the hot spot fades"
+        ],
+        [
+          "可逆的な電荷の偏り",
+          "Reversible charge redistribution"
+        ],
+        [
+          "暗所で待つ時間を変える",
+          "Vary the time in the dark"
+        ]
+      ],
+      [
+        [
+          "出力は戻るが発熱が残る",
+          "Power recovers but heating persists"
+        ],
+        [
+          "局所的な漏れ電流",
+          "Local leakage"
+        ],
+        [
+          "暗所で電流の分布を測る",
+          "Map current in the dark"
+        ]
+      ],
+      [
+        [
+          "短絡が残り、銅が膜を貫く",
+          "Persistent short and copper spanning the film"
+        ],
+        [
+          "金属の導電路",
+          "A metallic path"
+        ],
+        [
+          "銅の拡散を抑えた試料と比べる",
+          "Test a copper diffusion barrier"
+        ]
+      ]
+    ],
+    "note": [
+      "二つの報告を踏まえた追試案。84%は単接合での最大値で、積層セルの回復率は未定。",
+      "Proposed tests based on two studies. The 84% maximum applies to single junctions. Recovery in tandems remains to be measured."
+    ],
+    "keys": "barrier,nickel"
+  },
+  "electrolysis": {
+    "title": [
+      "電圧を測った点と、運転を続けた点",
+      "A voltage reading and an endurance run answer different questions"
+    ],
+    "rows": [
+      [
+        [
+          "Ir担持量",
+          "Ir loading"
+        ],
+        [
+          "測定条件",
+          "Test conditions"
+        ],
+        [
+          "Ir 1 mg当たりの電流",
+          "Current per mg Ir"
+        ]
+      ],
+      [
+        [
+          "0.50 mg/cm²",
+          "0.50 mg/cm²"
+        ],
+        [
+          "2 A/cm²、1.79 V",
+          "2 A/cm² at 1.79 V"
+        ],
+        [
+          "4.0 A",
+          "4.0 A"
+        ]
+      ],
+      [
+        [
+          "0.28 mg/cm²",
+          "0.28 mg/cm²"
+        ],
+        [
+          "2 A/cm²、1.71 V",
+          "2 A/cm² at 1.71 V"
+        ],
+        [
+          "約7.1 A",
+          "≈7.1 A"
+        ]
+      ],
+      [
+        [
+          "0.28 mg/cm²",
+          "0.28 mg/cm²"
+        ],
+        [
+          "1 A/cm²、5,500時間超",
+          "1 A/cm² for over 5,500 h"
+        ],
+        [
+          "約3.6 A",
+          "≈3.6 A"
+        ]
+      ]
+    ],
+    "note": [
+      "電流密度をIr担持量で割った。下の2行は同じ報告の異なる運転点。各条件の溶出量を知るには別途、金属の分析が要る。",
+      "Current density divided by Ir loading. The last two rows are different operating points in one study. Dissolution requires a separate chemical measurement."
+    ],
+    "keys": "porous,twinned,irPath"
+  },
+  "cable": {
+    "title": [
+      "磁場の向きが5度変わると",
+      "What a five-degree tilt changes"
+    ],
+    "rows": [
+      [
+        [
+          "テープ面からの角度",
+          "Angle to the tape plane"
+        ],
+        [
+          "垂直成分",
+          "Normal field"
+        ],
+        [
+          "全磁場に占める割合",
+          "Fraction of total"
+        ]
+      ],
+      [
+        [
+          "0°",
+          "0°"
+        ],
+        [
+          "0 mT",
+          "0 mT"
+        ],
+        [
+          "0%",
+          "0%"
+        ]
+      ],
+      [
+        [
+          "5°",
+          "5°"
+        ],
+        [
+          "8.72 mT",
+          "8.72 mT"
+        ],
+        [
+          "8.72%",
+          "8.72%"
+        ]
+      ],
+      [
+        [
+          "10°",
+          "10°"
+        ],
+        [
+          "17.36 mT",
+          "17.36 mT"
+        ],
+        [
+          "17.36%",
+          "17.36%"
+        ]
+      ]
+    ],
+    "note": [
+      "振幅100 mTの一様な外部磁場を仮定し、角度の正弦を掛けた計算例。導体自身がつくる磁場は除いた。0度でも導体全体の交流損失は残りうる。",
+      "Calculated from the sine of the angle for a uniform 100 mT applied field, excluding self-field. The conductor can still dissipate energy at 0°."
+    ],
+    "keys": "stackLoss,acAngle"
+  },
+  "cooling": {
+    "title": [
+      "流れを逆にして残る温度差は何か",
+      "Which temperature differences survive flow reversal?"
+    ],
+    "rows": [
+      [
+        [
+          "左温度 − 右温度",
+          "Left minus right"
+        ],
+        [
+          "順方向",
+          "Forward"
+        ],
+        [
+          "逆方向",
+          "Reverse"
+        ]
+      ],
+      [
+        [
+          "流れとともに反転する分",
+          "Changes sign with flow"
+        ],
+        [
+          "−8 K",
+          "−8 K"
+        ],
+        [
+          "＋8 K",
+          "+8 K"
+        ]
+      ],
+      [
+        [
+          "位置に固有の分",
+          "Fixed in space"
+        ],
+        [
+          "＋2 K",
+          "+2 K"
+        ],
+        [
+          "＋2 K",
+          "+2 K"
+        ]
+      ],
+      [
+        [
+          "温度計で読む差",
+          "Measured difference"
+        ],
+        [
+          "−6 K",
+          "−6 K"
+        ],
+        [
+          "＋10 K",
+          "+10 K"
+        ]
+      ]
+    ],
+    "note": [
+      "単相の対称流路を想定した計算例。噴流の入口と出口が非対称な試料での実測値ではない。",
+      "Illustrative calculation for a symmetric single-phase channel. The numbers do not come from the asymmetric jet array."
+    ],
+    "keys": "gradient,steam,wu"
+  },
+  "quantum": {
+    "title": [
+      "100 µsの寿命はどこまで伸びるか",
+      "How far can a 100 µs lifetime stretch?"
+    ],
+    "rows": [
+      [
+        [
+          "半減させる損失",
+          "Loss halved"
+        ],
+        [
+          "元の緩和率に対する比",
+          "Relative relaxation rate"
+        ],
+        [
+          "緩和時間",
+          "Lifetime"
+        ]
+      ],
+      [
+        [
+          "表面のみ",
+          "Surface only"
+        ],
+        [
+          "0.30 ＋ 0.40",
+          "0.30 + 0.40"
+        ],
+        [
+          "約143 µs",
+          "≈143 µs"
+        ]
+      ],
+      [
+        [
+          "基板内部のみ",
+          "Bulk only"
+        ],
+        [
+          "0.60 ＋ 0.20",
+          "0.60 + 0.20"
+        ],
+        [
+          "125 µs",
+          "125 µs"
+        ]
+      ],
+      [
+        [
+          "両方",
+          "Both"
+        ],
+        [
+          "0.30 ＋ 0.20",
+          "0.30 + 0.20"
+        ],
+        [
+          "200 µs",
+          "200 µs"
+        ]
+      ]
+    ],
+    "note": [
+      "独立な二経路だけを仮定した例。6対4の内訳と初期寿命は計算用に置いた。",
+      "Example with two independent channels. The 60/40 split and the starting lifetime are assumptions."
+    ],
+    "keys": "taLoss,oxide,boron"
+  },
+  "orion": {
+    "title": [
+      "表面の後退と内部の温度上昇",
+      "Surface recession and internal temperature rise"
+    ],
+    "rows": [
+      [
+        [
+          "平面試料",
+          "Flat specimen"
+        ],
+        [
+          "表面後退量",
+          "Recession"
+        ],
+        [
+          "熱電対TC1の温度上昇",
+          "Temperature rise at TC1"
+        ]
+      ],
+      [
+        [
+          "Flat-20-2",
+          "Flat-20-2"
+        ],
+        [
+          "6.73 mm",
+          "6.73 mm"
+        ],
+        [
+          "約74 K",
+          "≈74 K"
+        ]
+      ],
+      [
+        [
+          "Flat-15-2",
+          "Flat-15-2"
+        ],
+        [
+          "7.66 mm",
+          "7.66 mm"
+        ],
+        [
+          "約130 K",
+          "≈130 K"
+        ]
+      ],
+      [
+        [
+          "Flat-10-2",
+          "Flat-10-2"
+        ],
+        [
+          "7.55 mm",
+          "7.55 mm"
+        ],
+        [
+          "約260 K",
+          "≈260 K"
+        ]
+      ]
+    ],
+    "note": [
+      "非定常加熱106〜109秒。外層の厚さと測温深さが異なる。原著の図10と表5を試料番号で対応させた。オリオンの飛行値とは区別する。",
+      "Transient heating for 106–109 s. Outer thickness and sensor depth varied. Paired by sample ID from Fig. 10 and Table 5. These are ground tests on a different material."
+    ],
+    "keys": "twoLayer"
+  },
+  "moon": {
+    "title": [
+      "砂を止めた布は長持ちするか",
+      "Does blocking dust extend fabric life?"
+    ],
+    "rows": [
+      [
+        [
+          "調べる場所",
+          "Where to look"
+        ],
+        [
+          "測る量",
+          "Measurement"
+        ],
+        [
+          "そこからは分からないこと",
+          "What remains unknown"
+        ]
+      ],
+      [
+        [
+          "アポロ12号の外布",
+          "Apollo 12 outer fabric"
+        ],
+        [
+          "繊維に残った粒の位置",
+          "Locations of retained grains"
+        ],
+        [
+          "着用中に落ちた粒の数",
+          "Grains lost during use"
+        ]
+      ],
+      [
+        [
+          "模擬砂を当てた布の裏",
+          "Back of a test swatch"
+        ],
+        [
+          "通過した砂の質量",
+          "Mass that passed through"
+        ],
+        [
+          "織り目に残った粒の動き",
+          "Motion of trapped grains"
+        ]
+      ],
+      [
+        [
+          "試験後の糸と布",
+          "Exposed yarn and fabric"
+        ],
+        [
+          "破断位置と引張強さの残存率",
+          "Break locations and retained tensile strength"
+        ],
+        [
+          "砂と屈曲がそれぞれ与えた損傷",
+          "Separate effects of grit and flexing"
+        ]
+      ]
+    ],
+    "note": [
+      "帰還服の観察と地上試験の対応。破断位置を重ねるのは次の試験案。回収後の付着量から月面での摩耗速度は求められない。",
+      "Returned samples and laboratory tests address different questions. Mapping breaks is a proposed follow-up. Residual dust alone cannot yield a lunar wear rate."
+    ],
+    "keys": "apollo,cloth,cal"
+  }
+}

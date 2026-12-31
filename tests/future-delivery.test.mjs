@@ -31,7 +31,7 @@ for(const base of ['/','/en/'])test('第2章の通し番号・親子リンク・
     assert.ok(html.includes((base==='/'?'第2章':'Chapter 2')+' '))
     assert.ok(html.includes('#source-future-'+name))
     assert.equal(html.match(/class="energy-calc"/g).length,1)
-    assert.equal(html.match(/<figure /g).length,4)
+    assert.equal(html.match(/<figure /g).length,name==='solid-cell'?4:5)
     for(const link of html.split('<article>')[1].split('</article>')[0].matchAll(/href="(\/[^"#]+)(?:#[^"]+)?"/g)){
       assert.ok(link[1].startsWith(base))
       assert.ok(read(link[1].split('?')[0].slice(base.length)).includes('<main'))

@@ -1,0 +1,65 @@
+Why can thinner steel keep tea hot? We trace the heat and convert a six-hour rating to watts.
+
+#The warm spot under the lid
+At lunchtime, you pick up your tea flask. Its body feels no warmer than the room. As you reach for the lid, you notice a warm band just below the rim. How did heat from the tea find its way out?
+A cross section reveals two walls. The inner vessel touches the tea and the outer shell touches your hand. A gap separates them at the base and along the sides. Even after the air has been pumped out, the two walls still meet at the mouth.[1]
+@1
+How would you slow the heat passing through this joint? A thicker wall might seem the obvious choice. Zojirushi made the stainless steel thinner near the rim. In 2024 the company reported that water in the redesigned flask was about 6 °C warmer after six hours than in the previous model. Why should taking metal away help?[2]
+
+#Which way does heat travel?
+Trace the vacuum gap up the side of the flask. It ends at the rim. Trace the metal instead and you can go up the inner wall, round the lip and down the outside. Heat can follow that continuous path along the sheet.
+Cut across the path. A slice through the thin cylinder gives a narrow ring. For mean diameter D and wall thickness d, the metal occupies an area πDd. At fixed diameter, halving the thickness halves the cross section available to conduct heat.
+Take a length L with temperature difference ΔT between the ends. Assume constant thermal conductivity k, steady flow and no heat loss through the sides. Fourier’s law gives the heat transfer rate P.
+=neck
+Use W/(m·K) for k and metres for all lengths. Here P is positive for heat flowing from hot to cold. For heat crossing a sheet, thickness is in the denominator. For heat travelling along it, thickness is in the numerator. Direction changes the effect of thinning the wall.
+The real neck curves and touches polymer components, so the visible height alone cannot determine L. A 2025 technology survey by Japan’s National Museum of Nature and Science describes the trade-off. Lengthening the neck makes the flask taller. A narrow band of thinner steel increases resistance without adding height.[3]
+
+#How much can a narrow band do?
+Imagine cutting the neck lengthwise and unrolling it. A thin strip runs between two thicker sections. If no heat accumulates or escapes sideways, the same power crosses each section.
+The temperature drop divided by power is the thermal resistance R in K/W. As heat passes through successive sections, their temperature drops add. The same is true of their resistances.
+=neckR
+Suppose a 3 mm band along a 12 mm neck is reduced to half its thickness. The unchanged part contributes the resistance of 9 mm of the original neck. The thin band contributes the equivalent of 6 mm. The total is equivalent to 15 mm, so resistance rises by 25% and power at fixed end temperatures falls to 80%. A quarter of the length now accounts for 40% of the temperature drop.
+@2
+A row of temperature sensors should locate the thin band by its steep temperature gradient. The same heat rate must cross a smaller section, so the temperature changes faster with distance there.
+The 20% saving applies to this one path. If it originally carried half the total and the other paths were unchanged, the overall saving would be 10%. How could we measure that share?
+
+#What can cross the vacuum?
+Gas molecules carry energy away from the warm wall through repeated collisions. Circulating gas can also carry energy by convection. Pumping out air affects the two processes differently.
+While the mean free path between molecular collisions is much shorter than the gap, fewer gas molecules are offset by longer flights between collisions. In this regime the thermal conductivity of an ideal gas varies little with pressure. Halving pressure need not halve gas conduction.[4]
+At much lower pressure, molecules can cross the gap without meeting another molecule. The number of molecules travelling between the walls now matters, and gas conduction falls with pressure. Infrared radiation still crosses the gap.[1][3]
+Approximate the walls as large parallel surfaces with emissivities independent of wavelength and direction. Let T₁ and T₂ be absolute temperatures and ε the effective emissivity including multiple reflections. The net radiative heat flux q is
+=emit
+The Stefan–Boltzmann constant σ is about 5.67 × 10⁻⁸ W/(m²·K⁴). At 95 and 20 °C, or 368.15 and 293.15 K, ideal black surfaces would exchange a net 623 W/m². This is a reference calculation.[5]
+
+#Where should the reflective layer end?
+Take an area of 0.03 m². Reducing effective emissivity from 0.10 to 0.03 at those fixed temperatures cuts radiative power from about 1.87 W to 0.56 W. Over a morning, a watt can change the temperature of a drink by several degrees.
+@3
+Mobile electrons respond collectively to the electric field of incoming infrared light. A metal surface can therefore reflect much of it. For an opaque metal, strong reflection means weak absorption. At thermal equilibrium, emissivity equals absorptivity at the same wavelength and direction. Reflective foil also emits little radiation.
+But a conductive coating can make another escape route wider. A Japanese utility model describes continuous nickel plating on the vacuum-facing surfaces. It reduced radiation but increased heat conduction round the neck, giving only a small gain overall. The proposed solution interrupted the coating near the joint.[6]
+The same metal layer acts as a reflector on the body and a thermal bridge at the rim. Establishing whether a current product uses this particular design would require a section or manufacturing details.
+
+#What does a six-hour rating mean in watts?
+The 0.5 L Thermos JOU-500 is rated to retain at least 68 °C after six hours. Japanese labelling rules and the manufacturer’s test conditions specify a room at 20 ± 2 °C. The filled flask is closed when the water is at 95 ± 1 °C and left upright.[7][8]
+Set room and starting temperatures to 20 and 95 °C. Suppose the final temperature is exactly 68 °C. Taking 0.50 kg of water with a specific heat of 4,180 J/(kg·K), the 27 K drop corresponds to about 56,400 J. Dividing by 21,600 seconds gives 2.61 W on average.
+This estimate counts only the water. It ignores evaporation and heat stored in the liner and lid. The rating is a lower bound on temperature. A unit finishing at 70 °C under the same starting conditions would have lost less energy from the water.
+@4
+A 2005 Hong Kong Consumer Council test of ten insulated flasks found six-hour temperatures from 66.9 to 79.9 °C. Those are observed extremes for a different set of products. They cannot establish the ranking of a current flask from its minimum rating.[10]
+The 0.5 L Thermos JPB-500 has a mouth about 4.9 cm across and a minimum rating of 65 °C. The JOU-500 opening is about 4.0 cm. At equal wall thickness the larger diameter increases the metal cross section by about 23%, while the circular area of the stopper increases by about 50%.[9]
+The flasks also differ in mass, about 0.2 and 0.3 kg. The three-degree difference in ratings cannot isolate conduction through the neck. We would need prototypes with independently adjustable neck dimensions and stopper insulation.
+
+#Predicting the halfway temperature
+A straight line from 95 to 68 °C gives 81.5 °C at three hours. But as the water cools, the driving temperature difference falls. More heat should leave in the first hour than in the last.
+Let G be the heat loss rate per kelvin of temperature difference and C the heat capacity of everything cooling together. Assume uniform water temperature T, constant room temperature Tₐ and constant G. Balancing heat loss against cooling gives
+=cooling
+=curve
+T₀ is the initial temperature. The excess above room temperature falls from 75 to 48 K, a ratio of 0.64. Over each three-hour interval the ratio is the square root of 0.64, or 0.8. That puts the midpoint at 80 °C, 1.5 °C below the linear prediction.
+@5
+A 2026 comparison of five commercial tumblers measured temperature every ten minutes for two hours from 90 °C in a room at 28 °C. The researchers fitted exponential curves. Divide rates per minute by 60 to compare them with rates per second. The fitted rate G/C includes the capacity of the contents. A good fit over two hours need not hold for six if airflow or radiation changes.[11]
+Halving the amount of water while keeping G fixed would square the six-hour ratio of 0.64 if water alone supplied the heat capacity. In a real flask, lowering the liquid level also changes heat exchange through the headspace.
+
+#Does the warmest spot lose the most heat?
+Total loss depends on both heat flux and area. A slightly warm body can lose more heat overall than a hot narrow rim.
+Polished steel also reflects infrared light from its surroundings, sometimes including the camera operator. In a laboratory, compare contact sensors with thermal images of small reference patches of equal emissivity. Measure flux through the lid, neck and body separately and compare their sum with water cooling.
+Another test uses a heater inside a laboratory vessel to maintain constant water temperature. Once temperatures stabilise, the difference in required power measures the difference in loss. Match lead lengths and diameters because the wires conduct heat too.
+A thinner neck should concentrate the temperature drop in the thin band and reduce flow along the metal at equal water and room temperatures. Improving the stopper alone could yield the same water temperature with a different spatial pattern. The warmth under your fingers tells you where to put the first sensor.
+A flask benefits from a narrow path along metal. In a frying pan we deliberately widen that path to carry heat beyond the burner.

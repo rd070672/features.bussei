@@ -6,8 +6,8 @@ import {measurements} from '../product-models.mjs'
 
 const read=path=>readFileSync(new URL('../'+path,import.meta.url),'utf8')
 const details=productPages.filter(p=>p.chapter)
-test('第4回の第3〜5章は各3記事。日英で掲載順・前後の記事・図表・式・原典が一致する',()=>{
-  assert.deepEqual(details.map(p=>p.chapter),['movement','surfaces','smartphone'].flatMap(k=>[k,k,k]))
+test('第4回の全5章は各3記事。日英で掲載順・前後の記事・図表・式・原典が一致する',()=>{
+  assert.deepEqual(details.map(p=>p.chapter),['writing','kitchen','movement','surfaces','smartphone'].flatMap(k=>[k,k,k]))
   for(const page of details){
     const at=productPages.indexOf(page)
     const {id,chapter}=page
@@ -23,7 +23,7 @@ test('第4回の第3〜5章は各3記事。日英で掲載順・前後の記事�
         assert.equal(target,adjacent?base+adjacent.id+'/':undefined,id+' '+rel)
       }
       assert.ok(html.includes('href="'+base+'#'+chapter+'"'))
-      assert.equal(html.match(/<section id="section-\d+">/g)?.length,8)
+      assert.equal(html.match(/<section id="section-\d+">/g)?.length,id==='pan'?9:8)
       const figs=[...html.matchAll(/<figure>(.*?)<\/figure>/gs)]
       assert.equal(figs.length,5)
       for(const [,body] of figs)assert.match(body,/<figcaption>.*?href="#ref-\d+"/s,id)

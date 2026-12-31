@@ -43,7 +43,7 @@ export function productStory({t,c,href,shareOnX,en},page){
    }else sections.at(-1).push(refs(line,'div'))
  }
  const title=t(page.title)
- const heading=en?title:title.replace(/(牛乳パックは|なぜ片側だけ|靴底の泡は|着地の衝撃を|自転車のタイヤに|繊維を入れるのは|眼鏡のつるは|曲げてもなぜ|傘の上で水滴が|タオルは糸の間に|どう水を|スマホの画面から|指紋を拭き取れる|カバーガラスは|イオン交換で|なぜ割れにくく|タッチパネルの|透明電極は|どうやって指の|グラファイトシートは|なぜ厚さ方向より|面内に熱を)/g,'$1<wbr>')
+ const heading=en?title:title.replace(/(ボールペンの先で、|インクはどう|鉛筆の芯の硬さと|線の濃さは|消しゴムのかすに|黒鉛が集まるのは|真空断熱の|水筒から、|熱はどこを通って|フライパンの底に|異なる金属を|耐熱ガラスは|急な温度変化に|牛乳パックは|なぜ片側だけ|靴底の泡は|着地の衝撃を|自転車のタイヤに|繊維を入れるのは|眼鏡のつるは|曲げてもなぜ|傘の上で水滴が|タオルは糸の間に|どう水を|スマホの画面から|指紋を拭き取れる|カバーガラスは|イオン交換で|なぜ割れにくく|タッチパネルの|透明電極は|どうやって指の|グラファイトシートは|なぜ厚さ方向より|面内に熱を)/g,'$1<wbr>')
  const label=t('身近な製品の材料科学')
  const toc=c('この記事の目次','In this article')
  const html=`<main class="bussei-frame story products-reader product-detail reader">

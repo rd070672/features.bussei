@@ -1,0 +1,66 @@
+What does a 120 °C rating measure? Follow the first seconds of cooling from the surface to the core.
+
+#A difference of 120 °C between what?
+A Japanese glass container carries a thermal shock rating of 120 °C. Does that tell you how hot the contents can be when the dish comes out of the fridge? Does it put a limit on the oven setting?
+The Japanese Consumer Affairs Agency describes a test on the glass alone. The sample spends 30 minutes in a chamber at a controlled temperature and is then immediately immersed in cold water for one minute. The rating is the difference between chamber and water temperatures that the sample withstands under the prescribed conditions.[1]
+@1
+To estimate stress, we need another pair of temperatures. One is at the surface just after contact with cold water. The other is only millimetres inside. Changing the wall thickness alters this difference even if chamber and bath temperatures stay the same.
+We will follow those few millimetres using laboratory results and calculations. Leave the thermal shock test to the laboratory. Follow the instructions for the specific product, including permitted heat sources, uses and precautions against sudden cooling.
+
+#Free contraction takes no force
+Imagine two marks 100 mm apart on a warm glass rod. Cool the rod slowly and evenly, leaving both ends free. The marks move closer together. A homogeneous, initially stress-free rod develops no thermal stress from this free contraction alone.
+The change in length ΔL divided by initial length L is strain. Use the mean linear expansion coefficient α over the temperature interval and take ΔT as negative for cooling.
+=contraction
+Two SCHOTT data sheets give mean coefficients from 20 to 300 °C. BOROFLOAT 33 borosilicate sheet has a value of 3.25 × 10⁻⁶ per kelvin. AR-GLAS soda-lime glass has a value of 9.1 × 10⁻⁶. These examples illustrate material differences without assuming a particular composition for a kitchen container.[3][4]
+@2
+Over a 100 K drop the marks move closer by 32.5 µm in one glass and 91 µm in the other, a factor of about 2.8. Both changes would be hard to see with a ruler.
+The repulsion between atoms pushed too close together is asymmetric with the attraction that pulls them back together. Larger vibrations can shift average separations. In glass, bond angles can change too. Boron and other constituents alter the connectivity and flexibility of the silicon–oxygen network. These changes help explain why composition affects the motion of the marks.[5]
+
+#A cold surface and a warm centre
+Now cool both faces of a hot sheet. Its surfaces cool first. In glass, which lacks long-range crystalline order, energy carried by atomic vibrations spreads differently from the way it does through an ordered crystal.
+To estimate how far cooling has penetrated, compare conductivity k with the heat capacity of a unit volume. Density ρ and specific heat c give the thermal diffusivity a. It has different units and a different function from the expansion coefficient α.
+=diffusivityA
+For BOROFLOAT 33 the data sheet gives 1.2 W/(m·K) at 90 °C, 0.83 kJ/(kg·K) over 20–100 °C and 2.23 g/cm³ at 25 °C. Converting to 830 J/(kg·K) and 2,230 kg/m³ gives approximately 6.5 × 10⁻⁷ m²/s. This estimate combines representative properties measured at different temperatures.[3]
+The characteristic distance grows with the square root of diffusivity times time. Conversely, the characteristic time for heat to diffuse a distance L scales with its square.
+=glassTime
+@3
+In a 2 mm sheet cooled on both sides the centre is 1 mm from a surface, giving about 1.5 seconds. In a 6 mm sheet the distance is 3 mm and the time about 14 seconds. Tripling thickness multiplies the time by nine. These are scales for the persistence of gradients. Cooling at the centre has no sharp starting time.
+
+#Why the cooling medium matters
+Even at the same fluid temperature, cold air and a liquid can remove very different amounts of heat in the first second.
+The heat transfer coefficient h gives the heat rate per square metre per kelvin of surface-to-fluid temperature difference. Flow, wetting and bubbles can change it. Assuming the surface instantly reaches the water temperature imposes a demanding boundary condition.
+Compare resistance within the glass with resistance between surface and fluid. Using half-thickness L for a plane sheet gives the dimensionless Biot number.
+=biot
+Take L = 2 mm and k = 1.2 W/(m·K). For h = 12 W/(m²·K), Bi is 0.02. Heat transfer to the fluid limits cooling and internal temperatures tend to stay close together. At h = 1,200 W/(m²·K), Bi is 2. Heat may leave the surface faster than the interior can replenish it.
+@4
+The two coefficients are illustrative. Neither is a fixed property of a fluid. A study of BK-7 borosilicate optical glass used deionised water and more viscous silicone oil. Strength after cooling depended on both the finish and the medium. Matching two thermometer readings alone does not match thermal shock severity.[6]
+
+#Why is the contracting surface in tension?
+Think of the sheet as two thin skins and a thick core. If detached, the cold skins would be shorter than the warm core. Bonded together in a flat plate, they must share a common in-plane length.
+Each skin is held longer than its free length and is therefore in tension. The core is squeezed by the contracting skins. Tensile stress at the surface balances compression in the core without an external load. Sudden heating reverses the initial pattern, putting the expanding surface in compression.
+Consider a broad homogeneous plate cooled symmetrically, remaining flat and elastic. Far from edges, the same stress σ acts along both in-plane directions. Let E be Young’s modulus, ν Poisson’s ratio, T̄ the mean temperature through the thickness and Tₛ the surface temperature.
+=restraint
+Stretching a material in one direction tends to contract it at right angles. Here tension acts in both directions, giving the denominator. The mean temperature enters because the net in-plane force over the section must vanish.[2]
+For BOROFLOAT 33, E is 64 GPa and ν is 0.2. With its expansion coefficient, each kelvin between the mean and surface produces about 0.26 MPa. A 50 K difference gives about 13 MPa. The 120 °C on the box refers to a different pair of temperatures.[3]
+
+#Where will the first crack start?
+Even if tensile stress is uniform, a small edge flaw can decide where failure begins. Load is diverted around the flaw and the material near the tip deforms more as the crack gets deeper.
+The mode I stress intensity factor KⅠ describes loading at a crack that opens under tension. Let b be flaw depth, σ the tensile stress normal to the crack and Y a geometric factor. For stress approximately uniform over the depth of the flaw,
+=stressI
+Quadrupling depth doubles KⅠ at fixed load. Under appropriate plane-strain conditions, the critical value at rapid crack growth is the fracture toughness. Corning gives a typical range of 0.6–0.8 MPa√m for many glasses. It is not a permissible load for any particular dish.[7]
+@5
+With the assumed 0.70 MPa√m, a 100 µm flaw needs half the stress of a 25 µm flaw. Surface condition can therefore produce scatter even at fixed expansion coefficient. Real flaws have different orientations and stress changes with depth. The table cannot predict whether a particular dish will break.
+Fracture surfaces also preserve evidence. A NIST guide illustrates mirror-like regions around fracture origins and markings farther out. In a laboratory, match the origin to the original flaw and temperature maps rather than looking only for the hottest spot.[8]
+
+#Cooling can leave a surface in compression
+Rapid cooling initially produces surface tension. So why do manufacturers also use air jets to strengthen glass? The answer depends on the time available for the hot material to relax.
+At sufficiently high temperatures glass can rearrange under load and relieve stress. The relaxation time grows rapidly during cooling. When the surface first becomes rigid, the hotter core can still relax.
+Later the core stiffens and contracts further as it cools. It pulls the already cold skins inwards, leaving them compressed and the interior in tension. This residual stress persists even at uniform room temperature. A later tensile load must overcome the compression to open a surface crack.
+A 2026 study by An and colleagues coupled airflow, temperature and deformation in low-borosilicate glassware. For an elliptical baking dish the authors reported residual stresses of 35.35 MPa at the bottom centre and 41.56 MPa at the rim, a difference of about 6.2 MPa. Maximum relative error between simulation and experiment was below 6%. This describes model agreement under the test conditions. It does not quantify strength variation across manufactured dishes. Geometry changes airflow and when each region stiffens.[9]
+During cooling the surface may still pass through a period of tension. Cooling more aggressively to leave greater final compression can risk fracture during production. Peak tensile stress during manufacture and residual compression in a finished part occur at different times.
+Subtracting the earlier 13 MPa from these results cannot give a safety margin. The composition, geometry and thermal history differ. We need the depth of the compressed layer, its stress and the flaw depth at the same point on the same vessel.
+
+#Trace the temperature history back to the origin
+If two containers of the same material behave differently, start with chamber and water temperatures. Then measure how the surfaces of the base and walls cool and estimate internal profiles. Finally locate the fracture origin. A crack starting on the thin wall, thick base or machined rim suggests different changes to production.
+Where a thick base retains gradients for longer, check whether a flaw coincides with a rapidly cooled spot. If failures repeatedly start at the same edge under similar temperature histories, inspect edge finishing and residual compression. Building glazing presents a related problem involving the temperature difference between a shaded edge and sunlit centre, together with edge strength.[10]
+The 120 °C label tells us what the whole container withstood in a prescribed test. Behind it are three questions. How far apart in time do the surface and centre cool? How differently would they contract? What flaws lie in regions under tension? Following the heat through those last few millimetres shows how a temperature reading becomes a force within glass.

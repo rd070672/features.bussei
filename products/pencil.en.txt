@@ -1,0 +1,68 @@
+A darker pencil can resist a diamond tip more strongly. Follow graphite from the solid core to the tiny patches that make a line look dark.
+
+#Which resists the indenter, B or 2B?
+Picking pencils for a child's first day at school, you might expect a 2B to give a dark line with a light touch. Would a diamond tip pressed into the two cores also sink deeper into the 2B?
+A table in a 2026 study gives an intriguing answer. The hardness of the B was 262 MPa and that of the 2B was 332 MPa. In this pair the 2B resisted indentation more strongly. Compare the two orange bars below.[1]
+@1
+Across the full range, the 4H was 22 times as hard as the 6B. The broad trend is clear. Does one reversal between neighbours mean the labels are wrong?
+All these measurements could be made before anyone wrote a word. The question at the shop was how dark each line would look in a child's notebook. Tiny fragments detached from the core connect those two questions.
+
+#How a pencil gets its grade
+Japan's JIS S 6006 standard calls for both instruments and human judgement. HB serves as the reference for optical density. A machine draws on paper conditioned at controlled temperature and humidity. The test averages light readings at four positions for the record-type apparatus or three for the spiral type.[2]
+For the other grades in a range, an examiner writes on the same paper at nearly the same pressure and checks the order of darkness and perceived hardness against HB. The hand senses the entire process of sliding across the page.[2]
+@2
+In the spectrophotometer method the line reflects a fraction ρ of the light returned by blank paper. The reflection density D is the base-ten logarithm of the reciprocal reflectance. Half the light gives about 0.30 and one quarter gives 0.60. A change of one pencil grade need not halve the reflectance.[2]
+=density
+For Fig. 1 the researchers removed the wood, secured the core and pressed a three-sided diamond pyramid into it. Hardness is the force supported per unit contact area. One MPa equals one newton per square millimetre. A tiny contact area can sustain high pressure under a modest force.[1]
+Where exactly did the tip land? Packing could vary between centre and edge or across a group of grains. Sixteen indents on a grade tell us little about variation among sixteen pencils.
+In another study Kim and colleagues measured 338 ± 47 MPa for F and 504 ± 93 MPa for 2H. The spreads are standard deviations. Local microstructure may contribute to scatter in hard cores. Borrowing those spreads for the first experiment would give no valid significance test for B against 2B.[3]
+Test several cores of each grade and separate within-core variation from differences between the mean values for individual pencils. Then draw with the very cores that went under the indenter.
+
+#Where does a fragment break away?
+A cut end may look uniformly black. In a wood-cased pencil factory graphite and clay are mixed, shaped into thin rods, dried, fired above 1,000 °C and impregnated with oil. Tombow gives 65% graphite and 35% clay as one HB recipe. The composition of the HB in Fig. 1 remains unknown.[4][5]
+In graphite, carbon atoms form stacked hexagonal networks. Strong covalent bonds within a sheet and weaker attractions between sheets help explain why graphite can separate into flakes.[6]
+@3
+Wang and colleagues measured the energy required to extend a crack between graphite crystals rotated relative to one another in the plane. Their value was 0.37 ± 0.01 J/m² of crack area. Opening one square millimetre would take about 0.37 microjoules.[6]
+Hardness is force per area. Cleavage energy is work per area. Relating them requires a length scale. A projecting fibre may drive a crack through a grain or around its boundary with the surrounding material.
+The idea that a pencil peels off one perfect carbon sheet at a time misses a central feature. The lead is a fired composite designed to hold its grains together while letting a few escape at the tip.
+
+#Does a blunt tip wear faster?
+Lay a sharp pencil on its side to shade an area. As the tip rounds off, the stroke widens. Will twice the contact width release twice as many fragments?
+Archambault and colleagues slid cores over ground glass of controlled roughness. Tips with contact diameters near 0.5 mm when sharp and 1 mm after wear lost similar volumes under matched conditions. Increasing the load or sliding distance increased the volume roughly in proportion.[1]
+Here F is the normal load, L the sliding distance, H the indentation hardness K a dimensionless wear coefficient and V the volume lost.
+=wear
+@4
+A computer moved the pencil at 2 cm/s along successive fresh tracks, typically covering 4–100 m in total. Shading a drawing by going over existing graphite is a different experiment.[1]
+Only the tallest asperities carry the load initially. If material yields at a local pressure near the hardness H, the sum of the load-bearing areas is approximately F/H for a normal force F. A wider tip can share the same load over a similar total microscopic area.[1]
+Changing the underlying surface made a dramatic difference. Even at comparable height variation, wear per unit load and distance on ground glass was roughly 20 to 100 times that on paper. Glass results cannot be applied directly to a notebook.[1]
+A gently rounded hill and a sharp peak of equal height penetrate a core differently. Paper fibres can move as well. One height statistic cannot capture everything hidden in the wear coefficient K.
+
+#When does hardness predict wear?
+Run the B and 2B pencils at equal load over equal distances. Their indentation hardnesses were 262 and 332 MPa. If the wear coefficients match, the ratio of lost volumes for 2B and B is 262 divided by 332, about 0.79.[1]
+The wear coefficient incorporates how often a contact releases debris. Hardness alone cannot tell us that. Keep both coefficients in the equation, with V denoting lost volume and subscripts denoting grades.
+=grades
+The ranking reverses once the 2B coefficient exceeds about 1.27 times the B value. At a ratio of 1.5 the 2B loses about 18% more material. The next evidence we need is the shape of each worn tip.
+Measure the tip in three dimensions before and after writing. Comparing only the lengths lost would bias the result for sharp and blunt tips. Measuring how much of that missing volume reaches the sheet reveals another step between wear and colour.
+
+#How much paper can the same mass cover?
+Imagine 24 black paper squares. Spread them out and they hide 24 cells of a white grid. Stack them three deep and the same weight hides only eight cells. Seen from a distance, the stacks leave a lighter field. Pencil fragments behave similarly.
+@5
+The researchers scanned a drawing and made two maps. One used 256 grey levels. The other classified each pixel as covered or bare, then measured the covered fraction in squares 1.5 mm on a side.[1]
+The second map discarded the darkness of each grain yet captured the major contrasts in the picture. White paper visible between fragments contributes strongly to the perceived shading.[1]
+The covered area exceeded the instantaneous load-bearing area estimated from F/H. A guide line in the authors' Fig. 4c comparing the area fractions has a slope of 6.6. Fragments can move away from a contact or spread over adjacent areas.[1]
+The 2H and 4H grades departed more readily from this relation. Unresolved grains can disappear into the white background. Check whether the departure survives changes in magnification and threshold before attributing it to a different fracture process.[1]
+
+#Two ways to make the same grey
+A line can consist of sparse, very dark spots or paler flakes covering a broad area. How far can a single density measurement take us towards distinguishing them?
+Set the light returned by blank paper to one. Let r be the relative reflectance of a covered patch and f the fraction covered. Neglecting light scattered between regions, add the contributions to obtain the overall relative reflectance R.
+=shade
+Perfectly black fragments covering half the sheet give R = 0.5. Covering two thirds with fragments that reflect one quarter as much as paper gives exactly the same result. Density alone cannot determine both coverage and fragment brightness.
+Under magnification, record reflected light in small patches and plot the area at each brightness. Equal populations near white and black would favour the first example. Intermediate shades invite a closer look at overlaps and scattering along fibres.
+Pass an eraser once over two lines that looked equally grey. If grains on high points come off first, those lodged in valleys may remain. The residue can reveal how the pencil deposited its fragments.
+Cameras often lift shadows. Include blank paper and a calibrated grey reference in the frame. Convert pixel values to reflected intensity before averaging over area and calculating density. Averaging densities directly would give disproportionate weight to a few dark regions.
+
+#Choose by the mark in the notebook
+What about mechanical pencils? Shimadzu measured penetration at 49 mN. Martens hardness calculated from depth rose from 207 MPa for 2B to 216 for B and 232 for HB. Both specimens and hardness methods differ from Fig. 1, so even the two HB values belong to separate comparisons.[7]
+The penetration depths for 2B and HB were 2.906 and 2.730 µm. Resolving a 0.176 µm difference and sensing drag over several centimetres of writing answer different questions.[7]
+In August 2026 Tombow described a school pencil that adds another demand. Fragments should cover enough of the page to make a dark mark, yet come away easily when the writer corrects a mistake.[8]
+Try writing the character for sun, a rectangle with a horizontal stroke inside, at the same size with both pencils. Is the outline clear under light pressure? Do white gaps remain above and below the inner stroke? Now erase only that stroke. The boundary between the parts you want dark and those you want white tells you which pencil suits the page.
