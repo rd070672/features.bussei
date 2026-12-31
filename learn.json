@@ -483,5 +483,15 @@
     ["section-1","同じ抵抗になる銅線とアルミ線の直径を求めます。","Compare the diameters of copper and aluminium wires with equal resistance."],
     ["section-2","アルミ線が重さと材料費の両方で有利になる条件を求めます。","When does the lighter wire also cost less in raw materials?"],
     ["section-3","電池の接合抵抗を測るための端子の位置を確かめます。","Where should voltage probes sit to measure a battery joint’s resistance?"]
+  ],
+  "ai-discovery/introduction": [
+    ["section-2","組成が同じでも原子の並びは変わります。","Crystals of the same composition can have different atomic arrangements."],
+    ["section-5","同じ回折データから組成が違って見える理由を探ります。","We examine why the same diffraction data can yield different compositions."],
+    ["section-6","目標の200 GPaと実験値の差を読み解きます。","We compare the 200 GPa target with estimates from indentation."]
+  ],
+  "industry/introduction": [
+    ["section-3","一層の厚さが容量と電場に及ぼす影響を比べます。","We compare how one thin layer affects capacitance and electric field."],
+    ["section-4","内部電極の金属を変えると寿命はどう変わるでしょうか。","How does changing the electrode metal affect lifetime?"],
+    ["section-6","故障ゼロから分かる範囲は試験個数で変わります。","What we can infer from zero failures depends on the sample size."]
   ]
 }

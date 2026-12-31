@@ -4,7 +4,11 @@
 
 総合トップから、日英それぞれの目次を選べます。原表の取得先、再計算手順、対象範囲は [SOURCES.md](SOURCES.md) を参照してください。
 
-第4回 [身近な製品の材料科学](https://features.bussei.jp/products/) は[序章　牛乳パックはなぜ片側だけ開けやすいのか](https://features.bussei.jp/products/introduction/) と第1章 [書く、消す。線はどこへ行くのか](https://features.bussei.jp/products/writing/) と第2章 [台所でたどる熱の通り道](https://features.bussei.jp/products/kitchen/) を章ごとに公開しています。[第3章](https://features.bussei.jp/products/#movement)・[第4章](https://features.bussei.jp/products/#surfaces)・[第5章](https://features.bussei.jp/products/#smartphone) は各3題を独立した日英の記事として公開。各記事の本文、図、出典は [products](products/) に、スマホの図表は [phone-figures.mjs](phone-figures.mjs) に、計算式は [product-models.mjs](product-models.mjs) にあります。第5・6回は[AIは新材料を発見できるのか](https://features.bussei.jp/ai-discovery/)、[日本の産業を支える材料技術](https://features.bussei.jp/industry/)の予告です。構成と題目は [preview-plan.json](preview-plan.json)、目次の英訳は en.json で管理します。第5・6回の序章と各記事のURLは本文公開時に追加します。
+第4回 [身近な製品の材料科学](https://features.bussei.jp/products/) は[序章　牛乳パックはなぜ片側だけ開けやすいのか](https://features.bussei.jp/products/introduction/) と第1章 [書く、消す。線はどこへ行くのか](https://features.bussei.jp/products/writing/) と第2章 [台所でたどる熱の通り道](https://features.bussei.jp/products/kitchen/) を章ごとに公開しています。[第3章](https://features.bussei.jp/products/#movement)・[第4章](https://features.bussei.jp/products/#surfaces)・[第5章](https://features.bussei.jp/products/#smartphone) は各3題を独立した日英の記事として公開。各記事の本文、図、出典は [products](products/) に、スマホの図表は [phone-figures.mjs](phone-figures.mjs) に、計算式は [product-models.mjs](product-models.mjs) にあります。
+
+第5回 [AIは新材料を発見できるのか](https://features.bussei.jp/ai-discovery/) は[序章　新しい結晶構造と、新しい材料は同じか](https://features.bussei.jp/ai-discovery/introduction/)、第6回 [日本の産業を支える材料技術](https://features.bussei.jp/industry/) は[序章　試作で得た性能を、量産でどうそろえるのか](https://features.bussei.jp/industry/introduction/)を日英で公開しています。各章の各論は準備中です。回別の目次と序章は [preview-plan.json](preview-plan.json)、日英の本文と書誌情報は [introductions](introductions/)、図表と数式は [introduction.mjs](introduction.mjs) で管理します。
+
+本文の引用は文末記号の直前に上付きで置き、本文と番号、番号同士の間に空白や横の余白を入れません。日英とも独立した式の右端には半角括弧付きの番号だけを表示します。
 
 各記事の「この記事でわかること」は [learn.json](learn.json) に公開パスごとに登録します。節見出しとは別に、読んでわかることを3文で具体的に示します。各行はリンク先ID、日本語1文（空白を除き10〜30字）、対応する英語1文の順です。公開前に日英で移動先と説明が一致することを確認します。数式と添字には記号を使い、変数の意味や単位は式の前後で説明します。第4回は [product-equations.mjs](product-equations.mjs) の数式を日英で共有します。
 

@@ -112,6 +112,9 @@
       "terms": "https://creativecommons.org/licenses/by/4.0/"
     },
     "intro": "新しい結晶構造と、新しい材料は同じか",
+    "introArticle": "ai-discovery-introduction",
+    "introDate": "2026-12-31",
+    "introSummary": ["同じ粉末の分析から、タンタルの割合が二通り報告されました。AIが描いた結晶と実際にできた材料を、回折データと弾性率から照合します。", "Two analyses of one powder gave different tantalum contents. Diffraction and elasticity help us compare the crystal an AI proposed with the material the researchers made."],
     "chapters": [
       {
         "id": "data",
@@ -172,6 +175,9 @@
       "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
     "intro": "試作で得た性能を、量産でどうそろえるのか",
+    "introArticle": "industry-introduction",
+    "introDate": "2026-12-31",
+    "introSummary": ["百層のうち一層だけが薄いとき、部品全体の検査で気づけるでしょうか。コンデンサの断面から、鋼板やウエハー、航空機の材料に共通する課題をたどります。", "Would a test on a whole capacitor reveal one thin layer in a hundred? A cross section helps us ask similar questions about steel, silicon wafers and aircraft materials."],
     "chapters": [
       {
         "id": "steel",

@@ -945,3 +945,65 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 - 図1・5・6は[Tiwariらの表1](https://doi.org/10.3390/nano16140895)のウルツ鉱型CdSe四試料。閃亜鉛鉱型の表2は混ぜていない。TEMと質量分析・NMR由来の直径は表の±も保持し、同種の誤差とはみなしていない。2.04 eVの行にあるピーク位置268,528 Daと本文中の平均質量248 kDaは別に記載し、粒径は原表から採った。エネルギーと波長の換算にhc＝1,239.841984 eV nmを用いた。図2は[受賞の科学的背景](https://www.nobelprize.org/uploads/2023/10/advanced-chemistryprize2023-2.pdf)と原著に基づく。
 - 図3〜5は[Brusの理論](https://doi.org/10.1063/1.447218)と[球形の近似式](https://doi.org/10.1002/advs.201901345)に[有効質量とギャップ](https://doi.org/10.1021/acs.jpcc.8b12228)、[比誘電率](https://doi.org/10.1039/D4NA00795F)を代入した。直径の半分を半径に使う。図6・7の経験式は[Yuらの図2に対応する多項式](https://doi.org/10.1021/cm034081k)。表1の吸収エネルギーを波長に換算し、丸める前に代入した。発光波長や異なる材料には適用しない。
 - 図8は[発光寿命と量子収率](https://doi.org/10.1038/s41467-025-60848-5)の関係を使った二経路の仮想例。図9は[Baiらの2026年の報告](https://doi.org/10.1038/s41566-026-02041-8)の基板側発光素子。高輝度での効率維持率と時間経過による劣化を区別した。
+
+<a id="source-ai-discovery-introduction"></a>
+
+## 第5回　序章　新しい結晶構造と、新しい材料は同じか
+
+| 箇所 | 再現方法と制約 |
+|---|---|
+| 図1・(1) | 金属サイトの総数を分母にする。三つの単位胞にTa 2個とCr 4個、比は1/3。上段は任意の規則配列。下段の記号は平均占有率であり、一個の原子を分割したものではない。 |
+| 図2・(2) | 4 × 8,192＝32,768。75、4、1は段階の違う件数。単純な確率に換算しない。TaCrO₄とCrO₂の原子数を6対3で重み付けする。0 Kの閉じた系での下限を使い、0.02 eV/atomは仮定とした。 |
+| 図3・(3) | 中性原子、散乱角ゼロの近似で24＋49x。x＝1/3なら40.33、0.43なら45.07。再解析0.43(2)の2は0.02で、0.50との差0.07にモデル選択の不確かさは含まれない。Cr₂O₃の約10％は質量分率。 |
+| 図4・(4) | 等方・線形弾性。BとYの単位はGPa、νは無次元。158 × 3 × (1−2 × 0.30)＝189.6。Yを固定してνを0.25、0.30、0.33、0.35とするとBは126.4、158.0、185.9、210.7 GPa。平均と最大の目標差は21％と15.5％。 |
+| 最終節 | 2026年の原著は1,024件を分母とし、2 eVを狙った計算上の成功率の差をポイントで示す。12月の後続モデルはプレプリント。 |
+
+確認日は2026年12月31日。原典の数値・事実と自作の説明図を使用し、原図や論文本文は転載していない。版・年が明示されないウェブ資料はこの日に確認した内容を対象とする。同じ研究の資料は独立の根拠として重ねて数えない。
+
+| 番号 | 資料と確認箇所 | 解釈と制約 |
+|---|---|---|
+| 1 | [C. Zeni et al. · A generative model for inorganic materials design · Nature 639 (2025), 624–632, Experimental validation, Fig. 6, Supplementary D.10](https://www.nature.com/articles/s41586-025-08628-5) | 生成数・合成判定は原著者の報告。圧子による測定からの換算を静水圧での実測と区別。 |
+| 2 | [M. Juelsholt · Continued challenges in high-throughput materials predictions: MatterGen predicts compounds from the training dataset · Mater. Horiz. 13 (2026), 5672–5679, Figs. 1–3, Table 1](https://doi.org/10.1039/D6MH00268D) | 初報と同じ回折データの再解析。独立の追加試料はない。Ta 比と相の同一性を区別。 |
+| 3 | [P. Massard, J. C. Bernier & A. Michel · Effet Jahn-Teller dans le système Ta₂CrO₆–TaCrO₄ · J. Solid State Chem. 4 (1972), 269–274, abstract](https://www.sciencedirect.com/science/article/abs/pii/0022459672901168) | 既知相の独立記録。TaCrO₄端でルチル型となる。組成の異なる再解析試料の単相域には外挿しない。 |
+| 4 | [Materials Project · Phase Diagrams (PDs), 0 K convex hull, Fig. 2](https://docs.materialsproject.org/methodology/materials-methodology/thermodynamic-stability/phase-diagrams-pds) | 閉じた系で競合相の組み合わせを比較。0.02 eV は仮定。 |
+| 5 | [C. J. Bartel · Review of computational approaches to predict the thermodynamic stability of inorganic solids · J. Mater. Sci. (2022), PDF p. 7](https://bartel.cems.umn.edu/sites/bartel.cems.umn.edu/files/2022-07/bartel.bartel_2022-j.mater_.sci_.pdf#page=7) | 有限温度ではエントロピーの寄与も必要。実試料の規則化温度は求めない。 |
+| 6 | [Microsoft Technology Licensing · US 2025/0156692 A1 (2025), Conditional generative model for generating inorganic material candidates, §2.3 and discussion of energy above hull](https://patents.google.com/patent/US20250156692A1/en) | 公開特許出願。モデルの条件設定と安定性の解釈に限って使用。独立検証として数えない。 |
+| 7 | [IUCr · Online Dictionary of Crystallography, Structure factor, definition and discussion](https://dictionary.iucr.org/Structure_factor) | 構造因子は各席の散乱波の和。模式図は結晶構造の投影ではない。 |
+| 8 | [L. B. McCusker et al. · Rietveld refinement guidelines · J. Appl. Cryst. 32 (1999), 36–50, occupancy and thermal parameters](https://journals.iucr.org/j/issues/1999/01/00/gl0561/) | 占有率と変位、尺度の相関。個別の相分率には再解析を用いる。 |
+| 9 | [R. Dinnebier & P. Scardi · X-ray powder diffraction in education. Part II. Intensity of a powder pattern · J. Appl. Cryst. (2023), §2](https://journals.iucr.org/j/issues/2023/03/00/dv5004/) | 散乱角ゼロでの中性原子近似。有限角での実測強度に換算しない。 |
+| 10 | [R. Lakes · What is Poisson’s ratio? University of Wisconsin–Madison, p. 2, relation to elastic moduli in isotropic solids](https://silver.neep.wisc.edu/~lakes/PoissonIntro2.html) | 等方・線形弾性での関係を B について解く。原資料は記号 K、番号なし。 |
+| 11 | [I. Okuda et al. · Inverse materials design via joint generation of crystal structures and local electronic descriptors · npj Comput. Mater. 12, 332 (2026), Fig. 2c, Table 1](https://www.nature.com/articles/s41524-026-02322-4) | 2 eV、1024件、前後0.5 eV、原子ごとの状態密度を併用するモデルの差。合成率とは異なる。 |
+| 12 | [D. Zügner et al. · MatterGen2: Inverse design of inorganic materials with up to 100 atoms · arXiv:2612.17224 (10 Dec 2026), abstract, preprint](https://arxiv.org/abs/2612.17224) | 査読前。既知構造の合金を数えすぎないための基準の変更に限定。 |
+
+**表紙**　[A-Labの試料回収・評価用ロボットアーム（図c）](https://commons.wikimedia.org/wiki/File:Robotic_installations_for_sample_transfer_in_the_A-Lab_%28inorganic_chemistry_autonomous_laboratory%29.webp)、N. J. Szymanski et al.（2023）、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。既存の予告用画像を部分表示。A-Labの装置写真を研究設備の例として使い、MatterGenの実験装置とは区別した。
+
+<a id="source-industry-introduction"></a>
+
+## 第6回　序章　試作で得た性能を、量産でどうそろえるのか
+
+| 箇所 | 再現方法と制約 |
+|---|---|
+| 図1・(1) | 電極5枚、対向間隙4か所。並列で各層は同電圧。F/m × m² ÷ m＝F。実測の小信号容量には直流重畳、周波数、温度が効く。 |
+| 図2・(2) | 厚さdはµmで入力。基準1.00 µm、電圧1.00 V。1層だけ変えると全体容量の比は(99＋1/d)/100、電場の比は1/d。d＝0.50、0.75、0.80、1.00で増加率は各々1.000、0.333、0.250、0％と100、33.3、25.0、0％。 |
+| 図3 | 原著表1の18個の平均値。電場10 V/µmを固定し厚さに応じて8、13、18、23、40、80 V。6.7÷2.3＝2.91、144÷138＝1.043、198÷138≒1.435。各条件20個。電極数が異なるため膜厚だけに因果を帰さない。 |
+| 図4・(3) | 原報図5とその本文の平均と±幅に基づき再作図。丸め後の平均差は1、18、12 Np/m。1.5 mmの往復を仮定して exp(−18 × 0.003)＝0.94743。論文の測定系の校正式を直接適用した値とは区別した。 |
+| 図5・(4) | 試験時間固定、独立・同率。全数合格は0.99のn乗、片側95％上限は1−(0.05)^(1/n)。100、300、1,500、3,000個で上限は約2.951、0.994、0.200、0.100％。同じシート内の相関が強い場合には適用しない。 |
+
+確認日は2026年12月31日。原典の数値・事実と自作の説明図を使用し、原図や論文本文は転載していない。版・年が明示されないウェブ資料はこの日に確認した内容を対象とする。同じ研究の資料は独立の根拠として重ねて数えない。
+
+| 番号 | 資料と確認箇所 | 解釈と制約 |
+|---|---|---|
+| 1 | [Murata · Integrated Package Solution (iPaS), laser vias and flat copper electrodes](https://corporate.murata.com/ja-jp/technology/technology-applications/integrated-package-solution) | レーザービアを用いる構造の一例。太陽誘電の個別製品の接合方法は特定しない。 |
+| 2 | [Taiyo Yuden · Embedded 1005 MLCC, 22 µF, for AI servers (4 Sep 2025), product announcement and notes 1–2](https://www.yuden.co.jp/jp/news/category/ai100522f.html) | 公称寸法・容量、玉村工場での量産開始と用途。市販品の内部寸法は推定しない。 |
+| 3 | [Murata · コンデンサの基礎 第3回　チップ積層セラミックコンデンサができるまで (2011, updated 20 Aug 2026), Fig. 1 and manufacturing steps](https://article.murata.com/ja-jp/article/basics-of-capacitors-3) | 電極の並列接続と工程。断面は独自に単純化。 |
+| 4 | [H. N. Jones et al. · Detection of Degraded Formulated BaTiO₃ Induced by Oxygen Vacancy Migration Using Ultrasonic Attenuation · Adv. Sci. 13 (2026), e77083, Figs. 1, 4–6, §§5.1–5.3, original Eq. 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC13474181/) | 定格100 V・560 nF、処理前後の減衰係数。図では論文本文で丸めた端点の差を使用。振幅比は別途の理想計算。 |
+| 5 | [Murata Manufacturing · JP 2021-150300 A (2021), 積層セラミックコンデンサ, 課題と解決手段](https://patents.google.com/patent/JP2021150300A/ja) | 側面と中央での元素分析を区別した公報。量産品への適用は主張しない。 |
+| 6 | [Murata · Ceramic capacitor FAQ, DC bias characteristics, Q 0005, BaTiO₃ polarisation](https://www.murata.com/ja-jp/support/faqs/capacitor/ceramiccapacitor/char/0005) | 直流重畳で変化する小信号の容量。温度補償型まで一般化しない。 |
+| 7 | [M. Wu et al. · Reliability improvement in BaTiO₃-based multilayer ceramic capacitors by incorporating alloying of nickel internal electrodes · Int. J. Appl. Ceram. Technol. 23 (2026), e70092, Table 1, Fig. 1, online 2025](https://doi.org/10.1111/ijac.70092) | 140 ℃・10 V/µm、1 mA で故障、各20個。別の実験品。電極数も変化し、使用時の寿命には換算できない。 |
+| 8 | [Murata · 積層セラミックコンデンサに関する今後の生産能力拡大について (30 Oct 2026), production sites](https://corporate.murata.com/ja-jp/newsroom/news/company/general/2026/1030c) | 事業計画。達成済みの能力や市場占有率としては使わない。 |
+| 9 | [NIST/SEMATECH · e-Handbook of Statistical Methods, Ch. 6, Process or Product Monitoring and Control, PDF p. 80, assumptions of the binomial model](https://www.itl.nist.gov/div898/handbook/toolaids/pff/pmc.pdf#page=80) | 独立・同率の二項モデル。故障数ゼロの確率を反転。実績不良率ではない。 |
+| 10 | [Nippon Steel · ハイブリッド／電気自動車駆動モータ用電磁鋼板の最近の動向 · 新日鉄技報 393 (2012), Fig. 6](https://www.nipponsteel.com/tech/report/nsc/pdf/393-18.pdf#page=3) | 50H290、直径22 mm の打ち抜き例。磁区の変化の幅を一般則としない。 |
+| 11 | [SUMCO · シリコンウェーハの製造方法, polishing and inspection](https://www.sumcosi.com/products/process/) | 研磨・洗浄・平坦度とパーティクルの検査。具体的な量産規格は推測しない。 |
+| 12 | [Toray · Carbon Fiber Prepreg for Aircraft Primary Structure, p. 22, thermoplastic particles at ply interfaces](https://www.toray.com/ir/pdf/lib/lib_a067.pdf#page=22) | 航空機向けプリプレグの例。繊維単体と層間の性能を分ける。 |
+
+**表紙**　[川崎市扇島のJFEスチール製鉄所](https://commons.wikimedia.org/wiki/File:JFE_Keihin_Steel_works_%2C_Ohgishima_%2C_Kawasaki_-_panoramio.jpg)、Kaz Ish（2011）、[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。既存の予告用画像を部分表示。製鉄所は特集全体の表紙。コンデンサの製造拠点とは区別した。

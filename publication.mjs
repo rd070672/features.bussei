@@ -14,7 +14,8 @@ const resources=[
   ['steel aluminium-energy','tools','/tools/ellingham','エリンガム図','Ellingham Diagram'],
   ['metals/rare-metal-scarcity metals/tellurium-supply metals/metal-reserve-life future/cooling products/flask products/pan products/glass products/graphite-sheet products/touch-panel','tools','/tools/elements','元素周期表と物性データ','Periodic Table and Material Properties'],
   ['future/electrolysis electrolysis future/moon','tools','/tools/composition','組成の換算（at.%・wt.%）','Composition Converter'],
-  ['nobel/crystals-and-quasicrystals products/pencil products/temple products/cover-glass','notes','/exp/xrd','X線回折（XRD）の原理と測定法','Principles and Methods of X-ray Diffraction'],
+  ['industry/introduction','ai','/dielectric','無機結晶の誘電特性','Dielectric properties'],
+  ['ai-discovery/introduction nobel/crystals-and-quasicrystals products/pencil products/temple products/cover-glass','notes','/exp/xrd','X線回折（XRD）の原理と測定法','Principles and Methods of X-ray Diffraction'],
   ['nobel/semiconductor-heterostructures','notes','/calc/bloch','ブロッホの定理','Bloch’s Theorem and Electronic Bands']
 ]
 const feature=n=>['特集 第'+n+'回','Feature '+n]
@@ -167,7 +168,8 @@ function article(a,list,opts){
 export function publish(pending,opts){
   const articles=catalog(pending,opts)
   const list=[...articles.values()]
-  const priority=a=>a.group===0?opts.collections.length+1:a.group
+  // New series introductions precede back-catalogue additions on a shared publication date.
+  const priority=a=>a.section.introArticle===a.id&&a.section.introDate?opts.collections.length+2:a.group===0?opts.collections.length+1:a.group
   const byDate=[...list].reverse().sort((a,b)=>b.date.localeCompare(a.date)||priority(b)-priority(a)||
     (a.group===0?a.order-b.order:0))
   const hub=pending.get('')

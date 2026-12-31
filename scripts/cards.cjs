@@ -28,11 +28,11 @@ const read=f=>fs.readFileSync(f,'utf8')
       const title=slug?html.match(/<h1>(.*?)<\/h1>/)[1]:(en?'Materials science in data and diagrams':'データと図解で読む<br>物質と社会')
       if(!title||!n)throw Error('Missing title or label for '+url.pathname)
       const west=slug==='future'||slug==='future-introduction'
-      const preview=previews.find(s=>s.id===slug)
+      const preview=previews.find(s=>s.id===slug||s.id!=='products'&&s.introArticle===slug)
       const heading=preview?title.replace('<wbr>','<br>'):title
       const energy=futureStories.find(t=>t.article===slug)
       const photo=preview?.art||(west?'west-cover.jpg':slug==='nobel-materials'?'nobel-cover.webp':!slug||slug==='materials'?'chuquicamata.webp':null)
-      const focus={'nobel-materials':'50% 4%',products:'36% 40%','ai-discovery':'46% 95%',industry:'58% 60%'}[slug]||'center'
+      const focus={'nobel-materials':'50% 4%',products:'36% 40%','ai-discovery':'46% 95%',industry:'58% 60%'}[preview?.id||slug]||'center'
       const graphic=photo?`<img style="width:530px;height:345px;opacity:.9;filter:saturate(.88);object-fit:cover;object-position:${focus};mask-image:linear-gradient(90deg,transparent,#000 40%)" src="data:image/${west?'jpeg':'webp'};base64,${fs.readFileSync(photo).toString('base64')}">`:
         productPages.some(c=>c.article===slug)?productArt(slug):energy?energyArt(energy.id):slug==='atlas'?read('cover.svg'):illustration(slug==='numbers'?'alloy-space':slug)
       const credit=preview?`${preview.photo.author} · Wikimedia Commons · ${preview.photo.license} · cropped and toned`:

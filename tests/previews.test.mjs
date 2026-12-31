@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import previews from '../preview-plan.json' with {type:'json'}
 
 const read=file=>readFileSync('dist/'+file,'utf8')
-for(const prefix of ['','en/'])test('第4回は全5章を公開、第5・6回は予告 /'+prefix,()=>{
+for(const prefix of ['','en/'])test('第4回は全5章を公開、第5・6回は序章を公開 /'+prefix,()=>{
   const hub=read(prefix+'index.html')
   const paths=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
   assert.deepEqual(previews.map(p=>p.id),['products','ai-discovery','industry'])
@@ -12,7 +12,7 @@ for(const prefix of ['','en/'])test('第4回は全5章を公開、第5・6回は
     const url='/'+prefix+id+'/'
     const live=chapters.flatMap(c=>c.article?[c]:c.articles?.map(article=>({id:article.slice(9)}))??[])
     assert.equal(live.length,id==='products'?15:0)
-    assert.deepEqual(paths.filter(p=>p.startsWith(url)).sort(),[url,...(id==='products'?[url+'introduction/']:[]),...live.map(c=>url+c.id+'/')].sort())
+    assert.deepEqual(paths.filter(p=>p.startsWith(url)).sort(),[url,url+'introduction/',...live.map(c=>url+c.id+'/')].sort())
     assert.doesNotMatch(hub,/class="shortcuts|章から探す|Browse by chapter/)
     const main=read(prefix+id+'/index.html').split('<main ')[1].split('</main>')[0]
     assert.equal(readFileSync('dist/'+art).toString('ascii',8,12),'WEBP')
@@ -22,10 +22,10 @@ for(const prefix of ['','en/'])test('第4回は全5章を公開、第5・6回は
       assert.ok(html.includes(label)&&html.includes('src="/'+art+'"'))
     }
     assert.ok(hub.includes('href="'+url+'"'))
-    assert.equal(main.includes(prefix?'in preparation':'準備中'),id!=='products')
-    if(id==='products')assert.ok(main.includes('href="'+url+'introduction/"'))
+    assert.equal(main.includes(prefix?'In preparation':'準備中'),id!=='products')
+    assert.ok(main.includes('href="'+url+'introduction/"'))
     assert.doesNotMatch(main,/undefined|NaN|<article/)
-    assert.equal(main.includes('<time'),id==='products')
+    assert.ok(main.includes('<time'))
     if(prefix)assert.doesNotMatch(main,/[ぁ-んァ-ヶ一-龥]/)
     const count=id==='products'?5:4
     assert.deepEqual(chapters.map(c=>c.topics.length),Array(count).fill(3))
@@ -51,6 +51,30 @@ for(const prefix of ['','en/'])test('第4回は全5章を公開、第5・6回は
         for(const article of c.articles)assert.ok(main.includes('href="'+url+article.slice(9)+'/"'))
       }else assert.ok(!main.includes('href="'+url+c.id+'/'))
       assert.ok(main.includes('id="'+c.id+'"'))
+    }
+  }
+})
+
+test('第5・6回の各序章は日英同じ構成で、章案内と操作図から独立して参照できる',()=>{
+  for(const issue of previews.slice(1)){
+    const {id,chapters}=issue
+    const spec=JSON.parse(readFileSync('introductions/'+id+'.json','utf8'))
+    assert.deepEqual(spec.ja.map(s=>s.match(/^[@=].*$/)?.[0]),spec.en.map(s=>s.match(/^[@=].*$/)?.[0]))
+    assert.deepEqual(spec.ja.map(s=>s.match(/\{.+?\}$/)?.[0]),spec.en.map(s=>s.match(/\{.+?\}$/)?.[0]))
+    for(const prefix of ['','en/']){
+      const path=prefix+id+'/introduction/'
+      const page=read(path+'index.html')
+      const article=page.split('<article>')[1].split('</article>')[0]
+      assert.equal(article.match(/<section id="section-/g).length,7)
+      assert.equal(article.match(/<figure id="fig-/g).length,id==='industry'?5:4)
+      assert.equal(article.match(/<input type="range"/g).length,id==='industry'?2:1)
+      assert.equal(article.match(/<li id="ref-/g).length,12)
+      assert.equal(article.match(/class="numbered-eq"/g).length,4)
+      assert.match(page,/src="\/introduction-ui\.mjs\?v=/)
+      assert.doesNotMatch(page,/確認稿|Unpublished draft|noindex|proof56|editorial\//)
+      for(const ch of chapters)assert.ok(page.includes('href="/'+prefix+id+'/#'+ch.id+'"'))
+      const meta=JSON.parse(page.match(/<script type="application\/ld\+json">(.*)<\/script>/)[1])
+      assert.equal(meta.isPartOf[0].url,'https://features.bussei.jp/'+prefix+id+'/')
     }
   }
 })

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import {productArticle} from './products.mjs'
-import {productPages} from './routes.mjs'
+import {introduction} from './introduction.mjs'
+import {introductions,productPages} from './routes.mjs'
 import {productStory} from './product-story.mjs'
 import {interpretation} from './physical-interpretation.mjs'
 import {energyArticle} from './future-energy.mjs'
@@ -21,7 +22,7 @@ import {illustration} from './art.mjs'
 
 const read = file => readFileSync(new URL(file,import.meta.url),'utf8')
 // Version the theme and both logo references together, including cached favicons.
-const themeFiles = ['shared/brand.css','shared/bussei.svg','style.css','collections.css','article.css','atlas.css','future-intro.css','products.css','numbers.css','publication.css','site.js','numbers-models.mjs']
+const themeFiles = ['shared/brand.css','shared/bussei.svg','style.css','collections.css','article.css','atlas.css','future-intro.css','products.css','numbers.css','publication.css','site.js','numbers-models.mjs','introduction.css','introduction-ui.mjs']
 const themeVersion = createHash('sha256').update(themeFiles.map(read).join('\n')).digest('hex').slice(0,12)
 const dist = new URL('dist/',import.meta.url)
 const write = (file,html) => writeFileSync(new URL(file,dist),html)
@@ -62,7 +63,7 @@ if(new Set(published.map(row=>row[2])).size!==published.length || new Set(minera
 mkdirSync(new URL('en/',dist),{recursive:true})
 mkdirSync(new URL('cards/',dist),{recursive:true})
 for(const {art} of collections)copyFileSync(new URL(art,import.meta.url),new URL(art,dist))
-for (const file of ['publication.css','numbers.css','numbers-models.mjs','products.css','products-ui.mjs','product-models.mjs','ink-on-paper.svg','CNAME','shared/brand.css','shared/bussei.svg','cover.svg','atlas.css','nobel-intro.css','future-energy.css','future-energy-ui.mjs','future-intro.css','future-calc.mjs','style.css','collections.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css','archive-views.mjs','archive-data.mjs','archive.css']) {
+for (const file of ['introduction.css','introduction-ui.mjs','publication.css','numbers.css','numbers-models.mjs','products.css','products-ui.mjs','product-models.mjs','ink-on-paper.svg','CNAME','shared/brand.css','shared/bussei.svg','cover.svg','atlas.css','nobel-intro.css','future-energy.css','future-energy-ui.mjs','future-intro.css','future-calc.mjs','style.css','collections.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css','archive-views.mjs','archive-data.mjs','archive.css']) {
   copyFileSync(new URL(file,import.meta.url),new URL(file.split('/').at(-1),dist))
 }
 write('solar-notice.txt',solarNotice+'\n')
@@ -184,6 +185,10 @@ for (const lang of ['ja','en']) {
     const report=energyArticle({t,choose,href,shareOnX},i)
     page(article,report.title+' | Bussei Features',escape(report.description),formatReferences(report.html,en))
   })
+  for(const issue of introductions){
+    const story=introduction(issue,{t,c:choose,href,shareOnX,en})
+    page(issue.introArticle,t(issue.intro)+' | Bussei Features',escape(story.description),formatReferences(story.html,en))
+  }
   for(const chapter of productPages){
     if(chapter.chapter||chapter.intro){
       const story=productStory({t,c:choose,href,shareOnX,en},chapter)
@@ -237,9 +242,11 @@ followOldArticle()
   const isArticle=!!path&&!directories.some(c=>c.id===slug)
   const sectionRef=c=>({'@type':'CollectionPage',name:plain(t(c.title)),url:root+prefix+pagePath(c.id)})
   const energy=futureStories.some(t=>t.article===slug)
+  const lead=introductions.find(s=>s.introArticle===slug)
   const product=productPages.some(c=>c.article===slug)
   const parents=[]
-  if(product)parents.push(collections.find(c=>c.id==='products'))
+  if(lead)parents.push(lead)
+  else if(product)parents.push(collections.find(c=>c.id==='products'))
   else if(energy||slug===futureIntro)parents.push(collections.find(c=>c.id==='future'))
   else if(sharedTopics.has(slug))parents.push(second)
   else if(series.includes(slug))parents.push(first)
@@ -290,7 +297,8 @@ ${slug===futureIntro?`<link rel="stylesheet" href="/atlas.css?v=${themeVersion}"
 ${slug===introId?'<link rel="stylesheet" href="/nobel-intro.css">':''}
 ${product?`<link rel="stylesheet" href="/products.css?v=${themeVersion}"><script type="module" src="/products-ui.mjs"></script>`:''}
 ${numberStories.includes(slug)?`<link rel="stylesheet" href="/numbers.css?v=${themeVersion}"><script type="module" src="/numbers-models.mjs?v=${themeVersion}"></script>`:''}
-${isArticle&&!numberStories.includes(slug)&&!product&&!energy&&slug!==futureIntro&&slug!==introId&&!standalone.includes(slug)&&!features.some(f=>f.slug===slug)?'<script type="module" src="/interactive.mjs"></script>':''}
+${isArticle&&!numberStories.includes(slug)&&!product&&!lead&&!energy&&slug!==futureIntro&&slug!==introId&&!standalone.includes(slug)&&!features.some(f=>f.slug===slug)?'<script type="module" src="/interactive.mjs"></script>':''}
+${lead?`<link rel="stylesheet" href="/introduction.css?v=${themeVersion}"><script type="module" src="/introduction-ui.mjs?v=${themeVersion}"></script>`:''}
 <link rel="stylesheet" href="/publication.css?v=${themeVersion}">
 <script defer src="/site.js?v=${themeVersion}"></script>
 <script>${analyticsScript('https://features.bussei.jp')}</script></head>

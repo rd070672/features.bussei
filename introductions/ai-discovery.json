@@ -1,0 +1,158 @@
+{
+  "sources": {
+    "zeni": [
+      "https://www.nature.com/articles/s41586-025-08628-5",
+      "C. Zeni et al. · A generative model for inorganic materials design · Nature 639 (2025), 624–632, Experimental validation, Fig. 6, Supplementary D.10"
+    ],
+    "re": [
+      "https://doi.org/10.1039/D6MH00268D",
+      "M. Juelsholt · Continued challenges in high-throughput materials predictions: MatterGen predicts compounds from the training dataset · Mater. Horiz. 13 (2026), 5672–5679, Figs. 1–3, Table 1"
+    ],
+    "old": [
+      "https://www.sciencedirect.com/science/article/abs/pii/0022459672901168",
+      "P. Massard, J. C. Bernier & A. Michel · Effet Jahn-Teller dans le système Ta₂CrO₆–TaCrO₄ · J. Solid State Chem. 4 (1972), 269–274, abstract"
+    ],
+    "hull": [
+      "https://docs.materialsproject.org/methodology/materials-methodology/thermodynamic-stability/phase-diagrams-pds",
+      "Materials Project · Phase Diagrams (PDs), 0 K convex hull, Fig. 2"
+    ],
+    "thermo": [
+      "https://bartel.cems.umn.edu/sites/bartel.cems.umn.edu/files/2022-07/bartel.bartel_2022-j.mater_.sci_.pdf#page=7",
+      "C. J. Bartel · Review of computational approaches to predict the thermodynamic stability of inorganic solids · J. Mater. Sci. (2022), PDF p. 7"
+    ],
+    "pat": [
+      "https://patents.google.com/patent/US20250156692A1/en",
+      "Microsoft Technology Licensing · US 2025/0156692 A1 (2025), Conditional generative model for generating inorganic material candidates, §2.3 and discussion of energy above hull"
+    ],
+    "iu": [
+      "https://dictionary.iucr.org/Structure_factor",
+      "IUCr · Online Dictionary of Crystallography, Structure factor, definition and discussion"
+    ],
+    "ri": [
+      "https://journals.iucr.org/j/issues/1999/01/00/gl0561/",
+      "L. B. McCusker et al. · Rietveld refinement guidelines · J. Appl. Cryst. 32 (1999), 36–50, occupancy and thermal parameters"
+    ],
+    "form": [
+      "https://journals.iucr.org/j/issues/2023/03/00/dv5004/",
+      "R. Dinnebier & P. Scardi · X-ray powder diffraction in education. Part II. Intensity of a powder pattern · J. Appl. Cryst. (2023), §2"
+    ],
+    "elastic": [
+      "https://silver.neep.wisc.edu/~lakes/PoissonIntro2.html",
+      "R. Lakes · What is Poisson’s ratio? University of Wisconsin–Madison, p. 2, relation to elastic moduli in isotropic solids"
+    ],
+    "ok": [
+      "https://www.nature.com/articles/s41524-026-02322-4",
+      "I. Okuda et al. · Inverse materials design via joint generation of crystal structures and local electronic descriptors · npj Comput. Mater. 12, 332 (2026), Fig. 2c, Table 1"
+    ],
+    "two": [
+      "https://arxiv.org/abs/2612.17224",
+      "D. Zügner et al. · MatterGen2: Inverse design of inorganic materials with up to 100 atoms · arXiv:2612.17224 (10 Dec 2026), abstract, preprint"
+    ]
+  },
+  "ja": [
+    "## 同じ粉末に、二つの組成式",
+    "タンタル、クロム、酸素からできた粉末がある。結晶の中で、金属原子を100個数えたら、タンタルは何個あるだろう。生成AIを使った研究で最初に発表された構造なら約33個。翌年、別の研究者が同じ粉末のX線回折データを解析し直すと、答えは43個になった。試料を焼き直したわけでも、別の装置で測り直したわけでもない。{zeni re}",
+    "わずか十個の違いが、「AIが新材料を発見した」という言葉の意味を変える。タンタルが50個、残りがクロムという酸化物なら、半世紀以上前に報告がある。しかも、古い結晶と新しい粉末では、金属原子を置く場所も、周囲を取り囲む酸素の並び方もよく似ていた。{re old}",
+    "それでも、この粉末にたどり着いた道筋には、材料を探す人にとって見逃せない点がある。研究者が最初にAIに与えた注文は、タンタルの割合ではなかった。四方から圧力をかけても体積が変わりにくい結晶が欲しい。その変わりにくさを示す体積弾性率に、200 GPaという目標を置いたのだ。{zeni}",
+    "欲しい性質を入力して、作る価値のある試料を選び出せるか。手にした試料のどこに、これまで知られていなかった性質や構造があるのか。この二つの問いに答えるには、計算機が出力した原子の座標から、実験台に残った粉末まで、比較の基準をそろえておく必要がある。",
+    "## 単位胞を三つつなぐ",
+    "2025年にZeniらが報告した生成モデル「MatterGen」が提案した結晶の組成式はTaCr₂O₆だった。タンタルをTa、クロムをCr、酸素をOと書く。金属原子三個に酸素六個。金属一個当たりにそろえると、TaとCrが合わせて一個、酸素が二個になる。ここで、金属原子のうちTaが占める割合をxとし、それぞれの原子数をNで表そう。{zeni}",
+    "=x",
+    "提案された構造では、TaとCrにそれぞれ決まった席がある。原子が入るこうした場所を結晶学ではサイトと呼ぶ。実験で報告された構造では、結晶の同じ種類の席にTaとCrが混在する。どちらもxが3分の1なら化学分析だけで両者を見分けるのは難しい。何個入ったかを変えずに、座る順番だけを変えられるからだ。{zeni re}",
+    "金属原子の周りに酸素が六個ある。酸素の位置を結ぶと八面体ができ、その辺を隣同士で共有して鎖をつくる。鎖と鎖は頂点でつながる。酸化チタンにも見られるルチル型と呼ばれる骨格だ。図ではその骨格のうち、金属原子が入る席だけを抜き出した。{re}",
+    "@seats",
+    "結晶の繰り返しを表す箱を単位胞という。ルチル型で通常使う単位胞には金属の席が二つある。積み重ねる向きに単位胞を三つつなげば六つ。Ta二個とCr四個を整数で割り振れるようになる。計算には便利だが、計算者が三倍の箱を用意しただけでも座標の行数は三倍になる。箱の長さを読んだだけでは、試料の中で初めて三倍の周期が生じたとは言えない。{re}",
+    "試しに、図の上段で左から二つ分だけずらして、元の列と重ねてみよう。骨格が重なっても元素の印はずれる。下段のように各席を平均の占有率で描くと、二つ分ずらすだけで元に戻る。結晶構造のどこまでを同じと見なすかは、学習データを一件、二件と数え始めた時点ですでに問題になる。",
+    "## 学習済みの結晶はどこに隠れるか",
+    "古い論文ではTaとCrが同数の結晶をTaCrO₄と書ける。金属一個にそろえるとTa₀.₅Cr₀.₅O₂だ。組成式を文字列で検索するだけでは、片方を取りこぼす。さらに、正方形の底面を九十度回して二つの軸を取り替えれば、酸素の座標を表す数字も入れ替わる。どこを原点にするかにも自由がある。{old re}",
+    "2026年、Juelsholtは既報の構造の向きをそろえ、原子の位置を一つずつ比べた。TaとCrが半々のルチル型は、研究で照合に使った結晶データにすでに載っていた。学習用のデータにも同じ組成と骨格を持つ三つの構造があった。座標表には、対称性を最も低く記したものまであったという。{re}",
+    "ここで「AIは答えを覚えていた」と断定すると、やはり早計だ。学習した半々の組成から、割合を変えた規則配列を提案することと、訓練例をそのまま取り出すことの間には違いがある。モデルが何を学んだかを調べる実験なら、半々の結晶だけを抜く場合と、近縁の組成と骨格をまとめて抜く場合に分け、同じ数の候補を生成させたい。",
+    "前者でだけ成績が高ければ、既知の系列の中で組成を選ぶ力が効いていそうだ。工場で使う材料の改良には、それだけでも十分役に立つ場面がある。一方、未知の骨格を探す研究者にとっては、系列ごと外した後にも残る候補が知りたい。何を学習から隠すかは、誰のための探索かで変わる。これが第1章の出発点だ。",
+    "## どの粉末に炉を使うか",
+    "一度の焼成に使える炉の数は限られている。候補を描く計算がいくら速くても、すべてを焼くわけにはいかない。MatterGenの研究では体積弾性率の目標を四通りに変え、それぞれ8,192件の候補を生成した。実験室に渡るまでに、候補はどこで減ったのか。{zeni}",
+    "@funnel",
+    "合成に進んだ四件のうち、研究チームが目的に対応する相を得たと報告したのは一件だった。残る三万件余りは、合成を試す前に選考から外れた。これらを合成の失敗に数えると、候補を絞るための計算が何をしたのか見失ってしまう。四件についてさえ専門家が選んだ理由があり、無作為に四回くじを引いたときの当たりやすさには読み替えられない。{zeni}",
+    "選別で大きな役割を果たす計算に、別の相に分かれたほうがエネルギーが下がるかという比較がある。例えば、TaCr₂O₆一個分の原子を用意すれば、TaCrO₄一個分とCrO₂一個分にも分けられる。原子の出入りを許さず、全体の組成を合わせたまま比べられる相の組み合わせが一つできた。これは収支の例で、実際に起きた分解反応を指すものではない。{hull}",
+    "圧力をほぼゼロとし、温度の効果を省く。候補の原子一個当たりのエネルギーをE、候補自身も含めて同じ組成を作る組み合わせの最低値をE₀とすると、安定な状態からの隔たりは次の差で表せる。単位には一原子当たりの電子ボルトを使う。{hull}",
+    "=hull",
+    "先ほどの二相なら、九個の原子のうち六個がTaCrO₄側、三個がCrO₂側に入る。各相の一原子当たりのエネルギーを、三分の二と三分の一の重みで足す。仮にその値が候補より一原子当たり0.02 eV低ければ、隔たりは少なくとも0.02 eVある。ほかにさらに低い組み合わせがあれば、この差は広がる。{hull}",
+    "差がゼロでも、原料の粒の中を金属原子が移動して規則正しく並ぶまでの時間は分からない。加熱すると、原子の席を入れ替える組み合わせの多さが、無秩序な相の自由エネルギーを下げる方向に働く。冷やしたときにその配置が残ることもある。生成モデルの特許出願でも、計算での安定性を合成可能性の判定に使う限界が論じられている。第2章では、この差を実験の優先順位にどう生かすかを考える。{thermo pat}",
+    "## X線で数えるのは原子か、電子か",
+    "粉末にX線を当てると、特定の角度で散乱波が強め合い、幾つものピークが現れる。ピークの位置から原子面の間隔が分かる。長い周期で初めて強め合う角度に弱いピークがあれば、規則配列の手がかりになる。ところが、粉末の中に別の結晶が少し混じっていても、余分なピークは現れる。{iu re}",
+    "そこで一つの線に頼らず、結晶構造を仮定して計算した回折パターンが、測った曲線全体に合うように、原子の位置や占有率などを調整する。これをリートベルト解析という。冒頭の十個の差は、この解析で何を固定し、何を動かすかに深く関わっている。{ri re}",
+    "X線を散乱するのは主に電子で、TaはCrより電子が多い。ある角度でのTaとCrの原子散乱因子をそれぞれfの添字で区別すると、二種類の原子が一つの席を分け合うとき、その席からの平均の散乱振幅は占有率で重みを付けた和になる。ここでは両者の位置と熱振動の効果を同じとした。{iu ri}",
+    "=f",
+    "散乱角がゼロに近い極限で、中性原子の電子数を目安にすると、Taは73、Crは24だ。xが3分の1なら一席当たり約40個分、0.43なら約45個分の電子に相当する。これなら差は簡単に見つかりそうだ。ところが、検出器に届く強度は、酸素も含むすべての席から来た波を位相まで考えて足し、その絶対値を二乗したものに比例する。{form iu re}",
+    "しかも、原子が平均の位置から大きく揺らぐほど、高い角度に出るピークは弱くなる。原子の変位を大きく見積もって弱くした信号を、重い原子の割合を増やすことで部分的に補えてしまう。試料の量に対応する倍率にも同様の問題がある。図の三つの数字は、この事情を踏まえて読み分けたい。{ri re}",
+    "@fraction",
+    "再解析では、最初の解析で使われた原子変位の値に物理的な疑問があると指摘された。主な相でTaが占める割合は0.43(2)と報告され、粉末には質量で約10％の酸化クロムも含まれていた。Crの一部がそちらに入れば、主な相の中でTaの割合は仕込みより高くなりうる。粉末全部を溶かして元素を分析しても、どの結晶に入ったかという情報は消えてしまう。{re}",
+    "0.43の後の括弧内の2は末尾の桁で見た不確かさで、ここでは0.02に当たる。0.50との差は0.07ある。骨格が既知だという指摘には重みがあるが、両者の組成まで厳密に一致したと読む根拠にはならない。どの範囲まで一つの相として組成を変えられるかを知るには、仕込みを少しずつ変え、個々の結晶粒を調べる必要がある。第3章では、そうして合成と構造解析を行き来する。{re old}",
+    "## 200 GPaにどこまで近づいたか",
+    "最初の注文に戻ろう。圧力を少し増やしたとき、体積が何割減るか。圧力の増分をその割合で割った値が、小さな変化の極限での体積弾性率だ。仮に200 GPaなら、圧力を0.2 GPa増やしたとき、体積の減少は約0.1％と見込める。{elastic}",
+    "提案された規則配列に対する密度汎関数理論による計算値は222 GPaだった。別の二つの配列を仮定した計算でも219 GPaと近い。弾性率をかなり正確に予測できたとしても、その値だけを頼りに金属原子の並びを言い当てるのは難しい。{zeni}",
+    "一方、実験では小さな圧子を試料に押し込み、荷重を抜いたときの戻り方からヤング率を評価した。引っ張った向きにどれほど伸びにくいかを示すヤング率Yと、横に縮む割合を縦に伸びる割合で割ったポアソン比νが分かれば、等方的な線形弾性体の体積弾性率Bを計算できる。YとBは同じ圧力の単位、νは無次元だ。{zeni elastic}",
+    "=bulk",
+    "三方向から同じ圧力を加えると、一方向の縮みは横二方向から受ける圧力による膨らみで一部打ち消される。分母にある二倍のνはその分だ。原報は計算で得た0.30を使った。この仮定が換算にどれほど効くか、図でνを動かしてみよう。{zeni elastic}",
+    "@bulk",
+    "四回の測定から換算した値は158 ± 11 GPa。研究チームは、粉末が十分に締め固められていない可能性を考え、最大の169 GPaを最も妥当な推定値とした。目標の200 GPaを基準にすると、平均値は21％、最大値は約16％低い。最大値を選ぶ理由と、四回の測定のばらつきは、別々に判断する必要がある。{zeni}",
+    "例えばνを0.33に変えるだけで、図の換算値は約186 GPaまで上がる。これは新しい測定結果ではない。Yを固定して、仮定が結論をどれだけ動かすかを調べたものだ。空隙が多くて軟らかく見えたのか、結晶自体が予想より縮みやすかったのか。次の実験では、その二つを切り分けたい。{zeni elastic}",
+    "## 発見を確かめる次の測定",
+    "2026年、奥田らは、原子の並びと一緒に、電子がどのエネルギーにどれだけの状態を持つかを原子ごとに生成する方法を報告した。例えばバンドギャップを2 eVに指定すると、安定性や新規性などの判定を通り、計算値が目標の前後0.5 eVに入る割合は、構造だけを生成した場合より3.1ポイント上がった。分母は生成した1,024件。炉に入れる前の段階での進歩をこうして測れる。{ok}",
+    "同年12月のMatterGen2のプレプリントでも、既知の構造の組成を少し変えた候補を新規と数えすぎない工夫が報告された。候補を作る方法と、何を一件の発見と数えるかの両方が変わっている。第4章では、別の研究室でも同じ判断にたどり着ける証拠を考える。{two}",
+    "新しい結晶構造の提案と、新しい材料の発見は、いつ重なるのか。少なくともこの粉末については、AIが実際に合成を試す価値のある候補を示した。未知の規則配列が試料に実現し、その配列が狙った弾性率を生んだと結論するには、まだ隔たりがある。既知の骨格でも、これまで作れなかった組成域に届き、そこで特有の応答を再現できれば、それも材料の発見になりうる。{zeni re}",
+    "この粉末をもう一度測れるなら、圧力を変えながらX線回折をとりたい。比較相としてTaとCrが半々の結晶も同じ条件で測る。粉末全体の隙間が潰れても、一粒の結晶の格子が同じ割合で縮むとは限らない。主な相のピークがどれだけ移動するかを追えば、その格子の体積変化が分かる。最初に注文した「縮みにくさ」を、ようやくその結晶自身に尋ねられる。"
+  ],
+  "en": [
+    "## One powder, two compositions",
+    "Take a powder made of tantalum, chromium and oxygen. For every hundred metal atoms in its crystals, how many are tantalum? About 33, according to the structure first reported in a study using generative AI. A year later, another researcher put the figure at 43, using the same X-ray diffraction data. Nobody had fired a new batch or measured the powder on another instrument.{zeni re}",
+    "Those ten atoms matter to the claim that AI has discovered a material. An oxide with fifty tantalum atoms for every fifty chromium atoms was reported over half a century ago. The old crystal and the new powder also appeared to share a distinctive arrangement of metal sites and the oxygen atoms around them.{re old}",
+    "What makes the route to this powder intriguing is the question that started the search. The researchers asked for a crystal that would resist a change in volume under pressure from all sides. They set a target of 200 GPa for that resistance, the bulk modulus. They left the tantalum content open.{zeni}",
+    "Can a model start with a desired property and lead us to a sample worth making? Once we have that sample, what can we establish about its structure or properties that we did not know before? Answering both questions calls for a consistent way to compare the atomic coordinates on a screen with the powder on the bench.",
+    "## Joining three cells",
+    "In 2025, Zeni and colleagues reported a crystal proposed by their generative model, MatterGen. Its formula was TaCr₂O₆, with one tantalum atom (Ta), two chromium atoms (Cr) and six oxygen atoms (O). That works out to two oxygen atoms per metal atom. Let N denote a count of atoms and x the fraction of metal atoms that are tantalum.{zeni}",
+    "=x",
+    "The proposed structure assigns specific positions, or sites, to Ta and Cr. In the reported experimental structure, either element can occupy a given type of site. Chemical analysis alone would struggle to tell the two apart at the same x of one third. We can change the sequence of the atoms while keeping the counts fixed.{zeni re}",
+    "Each metal atom has six oxygen neighbours at the vertices of an octahedron. The octahedra share edges to form chains, and neighbouring chains share corners. This framework is called rutile, after a form of titanium dioxide. The diagram picks out just the metal sites.{re}",
+    "@seats",
+    "A unit cell is a repeating box that describes the crystal. The conventional rutile cell contains two metal sites. Three cells stacked along one axis give us six sites, enough for exactly two Ta atoms and four Cr atoms. This is handy for a calculation. But tripling the box on a computer triples the number of entries in the coordinate list even if the structure repeats exactly as before. The size of the box alone tells us little about any new periodicity in the sample.{re}",
+    "Shift the upper row by two sites. The framework lines up, but the element symbols do not. In the lower row, which shows the average occupancy of each site, a shift of just two sites restores the pattern. We have to decide what counts as the same crystal even to count the examples in a training set.",
+    "## Where a familiar structure can hide",
+    "The oxide with equal amounts of Ta and Cr can be written as TaCrO₄. Normalising to one metal atom gives Ta₀.₅Cr₀.₅O₂. A text search for one formula can miss the other. Rotate the square base of the cell through 90 degrees and exchange the axes, and the numbers describing the oxygen positions change too. There is even a choice of origin.{old re}",
+    "In 2026, Mikkel Juelsholt aligned the structures and compared their atomic positions. The reference data used in the original study already included the rutile structure with equal amounts of Ta and Cr. The training data also contained three structures with this composition and framework, described using the lowest possible symmetry.{re}",
+    "It would be premature to conclude that the model simply recalled an answer. Changing the proportions in a familiar compound and proposing an ordered arrangement takes us beyond retrieving an entry. To find out what the model learnt, we could train it twice, withholding the equiatomic compound in one run and its entire family of related compositions and structures in the other. Both runs should generate the same number of candidates.",
+    "If performance holds up only in the first run, the model may be particularly good at choosing compositions within a known family. That could be valuable to a manufacturer improving an existing material. Someone looking for a new framework will want to see what survives the second test. Chapter 1 asks how the intended use should shape the choice of data to hold out.",
+    "## Which candidates get furnace time?",
+    "Furnace space is limited, however quickly a computer draws new structures. The MatterGen team generated 8,192 candidates for each of four target bulk moduli. How did the list shrink on the way to the laboratory?{zeni}",
+    "@funnel",
+    "Of the four candidates taken to the laboratory, the team reported obtaining a corresponding phase for one. The remaining thirty thousand or so candidates dropped out before synthesis. Counting these as failed experiments would obscure the purpose of computational screening. Even the four that did go forward were handpicked by experts, so their outcomes tell us little about the odds for a random draw.{zeni}",
+    "An important screening question is whether the energy would fall if a candidate separated into other phases. The atoms in one formula unit of TaCr₂O₆ could also make one unit each of TaCrO₄ and CrO₂. This gives us a possible comparison at fixed overall composition. It is an exercise in balancing atoms, without any suggestion that the powder actually decomposed this way.{hull}",
+    "Take the pressure to be negligible and set aside temperature effects. Let E be the energy per atom of the candidate. Let E₀ be the lowest energy per atom among all phase combinations at the same composition, including the candidate itself. Their difference measures the distance above the convex hull in electronvolts per atom.{hull}",
+    "=hull",
+    "Of the nine atoms in our example, six go into TaCrO₄ and three into CrO₂. We therefore weight their respective energies per atom by two thirds and one third. If that weighted average lies 0.02 eV per atom below the candidate, the candidate lies at least 0.02 eV per atom above the hull. Finding a still lower combination would increase the gap.{hull}",
+    "Even a zero gap tells us little about how long the metal atoms will take to diffuse into position. At elevated temperatures, the many ways of distributing atoms among sites can lower the free energy of a disordered phase. Cooling can trap that arrangement. A patent application on conditional generation also discusses the limits of using computed stability to predict synthesis. Chapter 2 asks how we might use this energy gap to prioritise experiments.{thermo pat}",
+    "## What do X-rays count?",
+    "When X-rays strike a powder, scattered waves reinforce one another at certain angles. The resulting peak positions tell us the spacing between planes of atoms. A weak peak at an angle that requires a longer repeat distance could signal atomic order. A small amount of a second crystalline phase could also produce an extra peak.{iu re}",
+    "In a Rietveld refinement we take a trial crystal structure and adjust parameters such as positions and site occupancies to fit the whole diffraction pattern. Our ten-atom discrepancy depends in part on which parameters we allow to vary and which we hold fixed.{ri re}",
+    "X-rays scatter primarily from electrons, and Ta has more electrons than Cr. At a given angle, let the subscripts on f identify the atomic scattering factors of the two elements. If the two species share a site, with the same position and thermal motion, the average scattering amplitude from the site is a weighted sum.{iu ri}",
+    "=f",
+    "At very small scattering angles, the electron counts of neutral atoms are a useful guide. Ta has 73 and Cr has 24. The site contributes roughly 40 electrons at x equal to one third and 45 at x equal to 0.43. That difference might sound easy to spot. In fact, the intensity at the detector is proportional to the squared magnitude of the waves added with their phases intact, from all sites, including oxygen.{form iu re}",
+    "Increasing the atomic displacements about the mean positions also weakens high-angle peaks. Raising the fraction of the heavier element can partly offset that loss in a fit. The scale factor associated with the amount of material can trade off against occupancy too. This is why the three numbers in the chart deserve different interpretations.{ri re}",
+    "@fraction",
+    "The reanalysis questioned the physical plausibility of the original atomic displacement parameters. It gave a tantalum fraction of 0.43(2) in the main phase and indicated about 10% chromium oxide by mass in the powder. If some Cr enters that second phase, the main phase can be richer in Ta than the starting mixture. Dissolving the whole powder for chemical analysis would erase the evidence of which crystal took up which atoms.{re}",
+    "The 2 in parentheses denotes an uncertainty in the last digit, or 0.02 here. The difference from 0.50 is 0.07. The evidence for a familiar framework is compelling. Exact identity of composition is a separate claim. To find out how far we can vary the composition within a single phase, we should vary the starting mixture in small steps and analyse individual grains. Chapter 3 follows this exchange between synthesis and structure determination.{re old}",
+    "## How close did we get to 200 GPa?",
+    "Return to the initial design request. Divide a small increase in pressure by the fractional decrease in volume. In the limit of a vanishingly small change, the result is the bulk modulus. A modulus of 200 GPa implies a volume decrease of about 0.1% for a pressure increase of 0.2 GPa.{elastic}",
+    "Density functional theory gave 222 GPa for the proposed ordered arrangement and 219 GPa for two other arrangements. Even a precise measurement of the modulus would tell us little about which arrangement was present.{zeni}",
+    "In the experiment, a small indenter pressed into the sample. The researchers used the unloading response to estimate Young’s modulus Y, a measure of resistance to stretching. For an isotropic, linearly elastic solid, we can convert Y to a bulk modulus B if we know Poisson’s ratio ν, the ratio of transverse contraction to longitudinal extension under uniaxial tension. Y and B have units of pressure. The ratio is dimensionless.{zeni elastic}",
+    "=bulk",
+    "Under equal pressure in three directions, the contraction along any one axis is partly offset by expansion due to the loads on the other two. That accounts for the factor of two multiplying ν. The study used a calculated value of 0.30. Move the slider to see how much that assumption matters.{zeni elastic}",
+    "@bulk",
+    "The four estimates gave 158 ± 11 GPa. The team thought the powder might be poorly compacted and took the highest value, 169 GPa, as its best estimate. The shortfall from the 200 GPa target is 21% for the mean and about 16% for the maximum. The rationale for choosing the maximum merits consideration separately from the spread of the measurements.{zeni}",
+    "Raising ν to 0.33 takes the estimate to about 186 GPa. This calculation holds Y fixed to isolate the effect of an assumption. It adds no new experimental evidence. Did pores make the sample appear more compliant, or was the crystal itself more compressible than predicted?{zeni elastic}",
+    "## The next measurement",
+    "In 2026, Okuda and colleagues reported generating atomic arrangements alongside the local electronic density of states, which describes the electronic states available at each energy at each atom. For a target band gap of 2 eV, they counted structures that passed checks for stability, uniqueness and novelty and had a calculated gap within 0.5 eV of the target. Generating the local density of states raised that fraction by 3.1 percentage points relative to generating structures alone. The denominator was 1,024 generated structures. This measures progress before a furnace is switched on.{ok}",
+    "A December 2026 preprint on MatterGen2 also describes steps to reduce overcounting small compositional variations on known structures as novel. The rules for counting discoveries are evolving alongside the methods for making suggestions. Chapter 4 asks what evidence would let another laboratory reach the same conclusion.{two}",
+    "When does a structural proposal coincide with a materials discovery? In this case AI did identify a candidate worth trying to make. The evidence leaves open whether the powder exhibits the proposed new order and whether that order accounts for the desired modulus. Even a familiar framework could yield a discovery if we reached a previously inaccessible composition and reproducibly found a distinctive response there.{zeni re}",
+    "Given another chance to measure the powder, I would collect X-ray diffraction patterns under varying pressure, alongside the oxide with equal amounts of Ta and Cr. The spaces between grains can close without a comparable contraction of the crystal lattice inside each grain. Tracking the peak shifts of the main phase would reveal the change in its unit-cell volume. We could finally ask the crystal itself how well it resists compression."
+  ]
+}

@@ -113,6 +113,8 @@ products/smudge daily interfaces light
 products/cover-glass daily mechanics failure
 products/touch-panel daily transport light
 products/graphite-sheet daily carbon heat cooling
+ai-discovery/introduction ai structure mechanics
+industry/introduction interfaces failure data
 `
 export const articleTags=new Map(assignments.trim().split('\n').map(line=>{
   const [key,...tags]=line.trim().split(' ')

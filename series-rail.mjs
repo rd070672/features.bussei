@@ -1,4 +1,4 @@
-import {metals,discoveries,introId,introTitle,futureIntro,futureTitle,productIntro,productChapters} from './routes.mjs'
+import {metals,discoveries,introId,introTitle,futureIntro,futureTitle,productIntro,productChapters,introductions} from './routes.mjs'
 import plan from './plan.json' with {type:'json'}
 import {futureChapters} from './future.mjs'
 
@@ -20,7 +20,13 @@ export const series={
     chapters:productChapters.map(({id,name,article,articles,topics,anchors})=>({
       id,name,article,topics:topics.map((title,i)=>({title,article:article??articles[i],anchor:anchors?.[i]}))
     }))
-  }
+  },
+  ...Object.fromEntries(introductions.map(s=>[s.id,{
+    intro:[s.introArticle,s.intro],
+    chapters:s.chapters.map(({id,name,topics,articles})=>({
+      id,name,topics:topics.map((title,i)=>({title,article:articles?.[i]}))
+    }))
+  }]))
 }
 
 export function seriesRail(key,current,t,choose,href){

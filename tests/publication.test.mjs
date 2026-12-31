@@ -67,7 +67,7 @@ test('検索用の本文・新着・タグ目次は日英の全記事に対応�
     assert.equal(hub.match(/<li data-tags=/g).length,paths.size)
     assert.doesNotMatch(hub,/class="new-stories"|catalog-archive|copper-archive/)
     assert.ok(hub.indexOf('id="catalog"')<hub.indexOf('id="past-features"'))
-    assert.equal((hub.match(/<details class="catalog-group [^"]+" open>/g)||[]).length,5)
+    assert.equal((hub.match(/<details class="catalog-group [^"]+" open>/g)||[]).length,7)
     assert.ok(hub.includes(prefix?'Feature 2 Discoveries That Changed How We See Matter':'特集 第2回 物質の常識を変えた発見'))
     assert.doesNotMatch(hub,/type="search"/)
     const lang=prefix?'en':'ja'
@@ -88,7 +88,7 @@ test('表紙に回名と掲載日を示し、記事一覧は件数を付けず�
     const hub=read(prefix+'index.html')
     const jump=hub.split('<nav class="catalog-jump"')[1].split('</nav>')[0]
     assert.deepEqual([...jump.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),[
-      '#articles-1','#articles-2','#articles-3','#articles-4','/'+prefix+'ai-discovery/','/'+prefix+'industry/','#past-features'
+      '#articles-1','#articles-2','#articles-3','#articles-4','#articles-5','#articles-6','#past-features'
     ])
     const directory=hub.split('<section id="catalog">')[1].split('</main>')[0]
     assert.doesNotMatch(directory,/<small|\d+本/)

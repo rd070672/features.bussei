@@ -26,7 +26,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
   const groups=[minerals,chapters,futureChapters,...previews.map(p=>p.chapters)]
   const mark=collections.map(({id},i)=>{
     const label=choose(`特集 第${i+1}回`,`Feature ${i+1}`)
-    const date=issueDates[id]
+    const date=issueDates[id]??collections[i].introDate
     const stamp=date?`<span class="issue-date">${choose('掲載日','Published')} <time datetime="${date}">${date.replaceAll('-','.')}</time></span>`:''
     return `<div class="series-mark"><strong>${label}</strong>${stamp}</div>`
   })
@@ -97,7 +97,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
       <p><a href="${photo.source}">${choose(photo.ja,photo.en)}</a> · ${photo.author} (${photo.year}) · Wikimedia Commons · <a href="${photo.terms}">${photo.license}</a>
       ${choose('（写真の一部を切り出し、紺色を重ねて表示）','(cropped and displayed with a navy overlay)')}</p></aside>`
     const intro=section.introArticle?
-      `<a class="prize-intro" id="introduction" href="${href(section.introArticle)}"><small>${choose('序章','Introduction')}</small><strong>${t(section.intro)}${arrow}</strong><span>${choose('牛乳パックを開く二つの動作から、全5章の見どころを紹介します。','Two movements open a milk carton and introduce the questions behind all five chapters.')}</span></a>`:
+      `<a class="prize-intro" id="introduction" href="${href(section.introArticle)}"><small>${choose('序章','Introduction')}</small><strong>${t(section.intro)}${arrow}</strong><span>${section.introSummary?choose(...section.introSummary):choose('牛乳パックを開く二つの動作から、全5章の見どころを紹介します。','Two movements open a milk carton and introduce the questions behind all five chapters.')}</span></a>`:
       `<div class="prize-intro"><small>${choose('序章','Introduction')}</small><strong>${t(section.intro)}</strong>
       <span>${choose('序章と各章の記事は準備中です。','The introduction and articles are in preparation.')}</span></div>`
     return intro+'<div class="chapters planned">'+section.chapters.map((group,i)=>
