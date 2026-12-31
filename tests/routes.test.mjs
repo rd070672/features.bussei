@@ -87,13 +87,16 @@ test('量子トンネル効果は段落ごとに出典を示す。分量から�
       assert.match(more,/href="https:\/\//,title)
     }
     assert.equal(story.match(/<figure\b/g).length,9)
-    assert.equal(story.match(/<math\b/g).length,19)
+    assert.equal(story.match(/<math\b/g).length,15)
+    if(!en)assert.ok(plain.length<=5500,'Japanese body exceeds 5,500 characters')
+    assert.equal(story.match(/<li id="ref-\d+"/g).length,22)
     for(const item of ['PhysRevLett.55.1543','PhysRevLett.55.1908','s41598-026-46352-w','nano16100569','s41598-026-70944-1','PMC13260367','4.39 kΩ','3.92 kΩ'])assert.ok(story.includes(item),item)
   }
 })
 
 test('障壁、光子、ジョセフソン周波数、トランズモンの単位換算と原著の表1を照合',()=>{
   const close=(v,ref)=>assert.ok(Math.abs(v-ref)<1e-5,[v,ref].join(' ≈ '))
+  close(Math.log(.50)/Math.log(.90),6.57881348)
   close(attenuation(.1),.128829315)
   close(acGHz(10),4.835978484)
   const [energy,temperature]=photon(2)

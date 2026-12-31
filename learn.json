@@ -326,8 +326,8 @@
   ],
   "nobel/quantum-tunneling": [
     ["section-1","電子と位相差がそれぞれ通り抜ける障壁を区別します。","Distinguish the barrier for electrons from the barrier for the phase difference across a junction."],
-    ["section-8","10万回の電流測定から脱出確率を調べます。","What do 100,000 measurements of switching current reveal about escape?"],
-    ["section-16","電子を一個ずつ送り出す周期から、電流の大きさを求めます。","Use the rate of single-electron transfer to calculate current."]
+    ["section-8","約10万回の測定から、回路の脱出率を求めます。","Estimate the escape rate from about 100,000 switching events."],
+    ["section-16","接合の数とマイクロ波の周波数から電流を求めます。","Calculate the current from the number of synchronised junctions and the microwave frequency."]
   ],
   "nobel/semiconductor-heterostructures": [
     ["section-1","ゲルマニウムと2本の針で信号を増幅する仕組みを追います。","How did two contacts on germanium amplify a signal?"],
