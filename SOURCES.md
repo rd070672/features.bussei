@@ -22,17 +22,364 @@
 
 2026-12-30 確認。図は独自に作図した。表の値は出典が示す推定や丸めを含み、表示桁は精度を保証しない。誤差の分布を仮定せず、信頼区間は付けていない。
 
-[日本語版の目次](https://features.bussei.jp/metals/)と[英語版の目次](https://features.bussei.jp/en/metals/)は [plan.json](plan.json) の既刊番号を維持する。新特集は [mineral-plan.json](mineral-plan.json) で管理し、[序章](#source-atlas)を各章と分けた。記事ごとに根拠と式をまとめ、複数記事に共通する確認手順は巻末に収録した。
+[数字で読む物質・材料研究](https://features.bussei.jp/materials/)と[英語版](https://features.bussei.jp/en/materials/)は [plan.json](plan.json) の章順に掲載する。以下の番号は章順の照合用。金属資源の[序章](#source-atlas)と[量子トンネル](#source-nobel)は各特集にのみ収録する。記事ごとに根拠と式をまとめ、複数記事に共通する確認手順は巻末に収録した。
 
 Node.js 24 で `node build.mjs`、`node --test tests/*.test.mjs` を実行する。本文は articles.mjs から読み込み、企画のIDと公開パスの対応は [routes.mjs](routes.mjs) で管理する。
 
-## 元素・資源・経済
+## 第1章　鉱物資源と供給
+
+<a name="source-ore-to-port"></a>
+
+### 01　[銅はなぜ精鉱のまま海を渡るのか？](https://features.bussei.jp/materials/ore-to-port/)
+
+2026年12月31日照合。[本文](ore-to-port.json)・[図表・式・段落別資料](ore-to-port.mjs)・[再計算](numbers-models.mjs)。三菱マテリアルの入港発表と操業者の鉱種別処理を対照。上陸した船荷の実重量や同じ工場の操業条件を推定する目的では用いない。
+
+図1はUSGSの2025年推計。銅純分千tを鉱山と精製で別々に読み、記号の定義も確認した。精製には二次原料が入る。図2は乾鉱1,000 tで銅量6.5 t、回収量5.7005 t、乾燥精鉱量5.7005/0.285 t。原料品位と実収率は2026年第3四半期の公表値、精鉱品位のみ2024年の事業計画の仮定。32,975 t/日を92日分に直し、丸めた品位と実収率の積を公表銅量と照合した。
+
+図3はSunらの図12から代表角3点を読み、底面幅を統一して円弧を計算した。原著の写真や誤差棒は複製していない。図4は同表4の合算実収率と品位から原料銅10 tに換算。普朗鉱石の試験値をチリの実績に混ぜない。特許は請求項1と実施例の違いを照合し、現場採用の根拠にしない。図5は滴径をm、動粘度ではなく粘度をPa·sにそろえ、密度差×重力加速度×直径の二乗÷(18×粘度)に3,600 sを掛けてcmに直した。仮定は図注に記載。
+
+資料の扱い　原典へのリンク、書誌、事実と数値のみを参照した。企業発表、報告書、規格、特許、論文の図版やデータファイルを配布しない。計算・本文・図表は独自作成。再利用には各発行元の利用条件が適用される。
+
+- [Mitsubishi Materials · First shipment from Mantoverde to Naoshima, 28 Oct 2024, opening paragraphs](https://www.mmc.co.jp/corporate/en/news/2024/news20241028.html)
+- [Capstone Copper · Mantoverde, Operations, ore types and process routes](https://capstonecopper.com/operations/mantoverde/)
+- [USGS · Mineral Commodity Summaries 2026, v1.2, Copper, pp. 72–73, world production table and symbols](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page=77)
+- [V. Quezada et al. · Metals 11 (2021) 873, §§2.3, 3.3, Fig. 15a](https://doi.org/10.3390/met11060873)
+- [Capstone Copper · Q3 2026 Results, Production Summary and Mantoverde Mine (100% basis)](https://capstonecopper.com/news/capstone-copper-reports-third-quarter-2026-results/)
+- [Capstone Copper · Mantoverde Optimized Feasibility Study (2024), Exhibit 1, Cu Concentrate Grade, 2026 column](https://capstonecopper.com/news/capstone-announces-mantoverde-optimized-feasibility-study/)
+- [A. Marmur · Colloids and Interfaces 6 (2022) 39, Fig. 1 and Young’s equation](https://doi.org/10.3390/colloids6030039)
+- [L. Sun et al. · Minerals 16 (2026) 689, §§2.3–2.8, 3.1–3.8, Figs. 6, 11, 12, 15, Tables 2 and 4](https://doi.org/10.3390/min16070689)
+- [L. M. Faustino et al. · Minerals 14 (2024) 609, abstract and induction time measurements](https://doi.org/10.3390/min14060609)
+- [JX · JP7707099B2 (2025), claim 1 and examples, Figs. 2–5](https://patents.google.com/patent/JP7707099B2/ja)
+- [Mitsubishi Materials · Naoshima Smelter, copper smelting plant, feedstocks and product streams](https://www.mmc.co.jp/naoshima/process/smelting_plant.html)
+- [J. Isaksson et al. · Metals 11 (2021) 1098, Eq. 1, Tables 1 and 3, Figs. 3–5](https://doi.org/10.3390/met11071098)
+- [Mitsubishi Materials · Production plan for the second half of FY2026, 1 Oct 2026, copper row and comparison table](https://news.mmc.co.jp/corporate/ja/newsroom/press/news20261001.html)
+
+<a name="source-self-sufficiency"></a>
+
+### 02　[輸入鉱石も金属の自給率に入るのか？](https://features.bussei.jp/self-sufficiency/)
+
+- 経済産業省の地方税制改正要望の「政策目標の達成状況」から鉱物資源（ベースメタル）欄のみを採録。[令和8年度分、PDF p. 60](https://www.meti.go.jp/main/zeisei/zeisei_fy2026/zeisei_r/chihouzei.pdf#page=60) の2019〜2023年度と [令和7年度分、PDF p. 31](https://www.meti.go.jp/main/zeisei/zeisei_fy2025/zeisei_k/chihozei.pdf#page=31) の2018〜2022年度を別々に表示。隣接する石油・天然ガスの自主開発比率は別指標。目標下限との差は 80 − 各版の最終年度値、期間中の変化は最終年度値 − 初年度値（いずれもポイント）。目標年の値は予測していない。
+- 2022年度には [エネルギー白書2025、第3部第1章第1節](https://www.enecho.meti.go.jp/about/whitepaper/2025/pdf/2_1.pdf#page=3) の37.7%と [2025年政策評価、PDF p. 8](https://www.meti.go.jp/policy/policy_management/seisaku_hyoka/2025/tax/04-kaigaitoshi2.pdf#page=8) の37.0%が併存。後者の2023年度値も34.2%。[審議会資料3、p. 19](https://www.meti.go.jp/shingikai/sankoshin/seizo_sangyo/mining/pdf/001_03_00.pdf#page=19) の4鉱種・価格加重・権益按分を参照。同資料の分母は国内地金生産量、令和8年度要望では金属需要と記載。原料別の再集計は行わず、資料間の差の原因は保留。[令和7年度国税関係、PDF p. 63](https://www.meti.go.jp/main/zeisei/zeisei_fy2025/zeisei_k/kokuzei.pdf#page=63) の統計終了と代替データの記述にも留意した。国の公表統計と資料名・掲載箇所を明記し、比較・注記は本サイトで行った。
+- 鉱業小委員会資料は[2024年10月28日の第1回](https://www.meti.go.jp/shingikai/sankoshin/seizo_sangyo/mining/pdf/001_gijiyoshi.pdf#page=1)。[ICA 2026, p. 5](https://internationalcopper.org/wp-content/uploads/2026/10/ICA-LCA-Global-Summary-2026.pdf#page=5) を参考に乾燥精鉱1,000 t × 銅品位0.25 × 回収率0.96 × 持分0.20 = 48 t。全て仮定した一鉱種の計算で、全国統計への寄与の推定には使わない。経産省資料は公開ページからの直接取得に制限があり、検索で閲覧できた該当表と脚注を照合した。
+
+<a name="source-rarity"></a>
+
+### 03　[地殻に多い金属ほど多く採れるか？](https://features.bussei.jp/rarity/)
+
+- 散布図の両軸は常用対数。資源地図で個別に集計した15元素が対象で、全元素を代表する標本ではない。
+- [Teixeira et al., Nature Communications 17 (2026), 6696](https://doi.org/10.1038/s41467-026-73294-8) の補足表2「Abundance」欄を使用。表の値は既報値の集成であり、2026年に測定した値ではない。15元素すべてを同じ資料で統一し、EUの輸入依存度やリサイクル率は使用しない。スズとタンタルの生産量比は 290,000 / 2,500。1 kgの回収に必要な原料量は回収率80%で品位2 ppmなら625 t、200 ppmなら6.25 t。
+- [JOGMEC、2025年5月15日](https://www.jogmec.go.jp/about/publish/jogmec-news-plus/plus_vol29.html) の日本での定義。[Wang et al., Materials Today Communications 47 (2025), 112980](https://doi.org/10.1016/j.mtcomm.2025.112980) の抄録の化成電圧100 V、面積当たり静電容量243.6 / 21.3 ≈ 11.4。質量当たり容量や製品寿命への換算はしていない。
+
+<a name="source-reserves"></a>
+
+### 04　[銅の埋蔵量は本当に42.6年分か？](https://features.bussei.jp/reserves/)
+
+- R/Pは世界計の対象が整合し、双方とも有限の確定した数値表記である8元素に限定した。生産計画が初期埋蔵量に届く最初の年は、g>0 で log(1+gR/P) / log(1+g) を切り上げ、g=0 で R/P を切り上げる。価格・回収率の変化や追加埋蔵量はモデルに入らない。
+- USGS 2026、pp. 73・217。初年2,300万t、年増加率2%、埋蔵量9億8,000万tの例で31年末99.46%、32年末103.80%。付録Cの概数から得られる在庫変化と累計生産の和は (980 − 280 + 712) 百万t。新規発見の単独推計には使えない。
+- [BHP、2024年11月18日、スライド57](https://www.bhp.com/-/media/documents/media/reports-and-presentations/2024/241118_chilecoppersitetour_presentation.pdf#page=57) のエスコンディーダの硝酸塩浸出試験。1〜10 mは試験カラムの高さ。報告時点の試験項目と実証設備の状況を扱い、経済性や埋蔵量の増加を実績に含めない。
+
+<a name="source-byproducts"></a>
+
+### 05　[銅の精製でテルルはどこに集まる？](https://features.bussei.jp/byproducts/)
+
+- 副産物の関係は USGS 2026 印刷ページ 60, 82, 88, 99, 168, 173, 188–189。例示した経路の比率は仮定しない。仮想原料1,000 tの含有量（kg）は濃度（質量ppm）と数値が等しい。
+- [Ibrahim et al., Resources 15 (2026), 104](https://doi.org/10.3390/resources15080104) と[米国DOE、Cadmium Telluride Photovoltaics Perspective Paper、2025年、`3.2.1](https://www.energy.gov/sites/default/files/2025-01/DOE%20SETO%20CdTe%20Photovoltaics%20Perspective%20Paper.pdf#page=14) で回収工程を照合。USGS 2026「Tellurium」p. 189の90%超は過去の生産、p. 188の70%は2025年の世界消費。期間も対象も異なる。
+- [CIAAW 2024の簡略標準原子量](https://ciaaw.org/abridged-atomic-weights.htm) はCd 112.41、Te 127.60。銅を選択したとき、原料中のTeの回収量に (112.41 + 127.60) / 127.60 を掛けた理想組成CdTeの質量を表示。Te 8 kgなら15.05 kg。Cdは十分で、反応・製膜時の損失は考慮していない。
+
+<a name="source-prices"></a>
+
+### 06　[白金族の価格順位はどう変わった？](https://features.bussei.jp/prices/)
+
+- [USGS MCS 2026 v1.2](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page=148) pp.144–145 の白金族5金属の年平均価格。脚注6にある Engelhard 未加工金属の系列に限定し、2025年推計の前年比を本文と照合した。印刷ページ91の換算係数32,150.7トロイオンス/tを使用。前年比は前年との差を前年の価格で割り、100倍した値。初年の2021年は前年比を表示しない。第三者の価格配信サービスから取得した日次データは含めていない。
+- [Tang et al., Nano Today 62 (2025), 102707](https://doi.org/10.1016/j.nantod.2025.102707) と[名古屋大学の実験解説、pp. 2–3、図2–3](https://www.nagoya-u.ac.jp/researchinfo/result/upload_images/20250318_imass.pdf#page=2)。ZrO₂担持RhのNO雰囲気での観察温度を市販触媒の作動温度に一般化しない。
+- 使用量0.10 gを仮定。1個のRh代（米ドル）＝トロイオンス単価 × 32,150.7 / 1,000,000 × 0.10。2024年14.9836…、2025年18.6474…。丸め前の差額は約3.66ドル。
+
+<a name="source-urban"></a>
+
+### 07　[都市鉱山の価値は重さで決まるか？](https://features.bussei.jp/urban/)
+
+- 環境省・経済産業省 [小型家電リサイクル制度の施行状況について（令和6年度）](https://www.env.go.jp/council/content/03recycle03/000383080.pdf#page=23)（2026年3月10日）印刷ページ21–22、認定事業者の実績。2024年度の処理量84,761 t、再資源化した金属43,760 t。金、銀、パラジウムは原表のkg、その他はtを1,000倍してkgに統一。金額は2025年6月1日価格による原表の換算額（億円）を用いた。7区分の重量と総量の差45,623 kgは未配賦。合金区分の金額比は公表額1.9/93.8から約2.0%と再計算し原表の2.1%も明示。[合同会議の資料](https://www.meti.go.jp/shingikai/sankoshin/sangyo_gijutsu/resource_circulation/small_appliance_recycling_wg/pdf/003_04_00.pdf#page=5)の約4.4万tとも照合した。同じ制度の集計であり独立した測定ではない。官公庁資料の個別の統計値を引用元明記の上で加工した。
+- 原資料の表示値を直接掛けると、鉄 36,502,000 × 35 ÷ 10⁸ ≈ 12.78 億円、金 254 × 15,627,000 ÷ 10⁸ ≈ 39.69 億円。公表換算額12.6億円・39.8億円との差の理由は未確定。金の再資源化量は処理1 t当たり254,000 / 84,761 ≈ 3.00 g。金品位や回収率と区別。
+- [三菱マテリアル、サステナビリティレポート2025、p. 66](https://ir.mmc.co.jp/ja/sustainability/library/main/02/teaserItems1/0/linkList/0/link/Sustainability_Report_2024_japanese_compressed.pdf#page=67) の手解体、破砕・選別と銅製錬。URLに2024とあるが、取得したPDF表紙は2025。金の段階別歩留まりは仮定値。0.80 × 0.90 = 0.72 と0.85 × 0.90 = 0.765。
+
+## 第2章　物性の測り方
+
+2026年12月30日確認。以下の論文と資料の数値をもとに独自の説明、計算と図解を作成。MDPI各論文は[CC BY](https://creativecommons.org/licenses/by/4.0/)、Tu、Li各論文は[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)。CryoHeatFlowの配布物はGPLv3。原著の図版やコードの転載はせず、公開された物性値・係数と測定条件を参照した。メーカー資料、技術報告書、論文、配布データは各リンク先の利用条件に従う。
+
+<a name="source-carbon-fiber"></a>
+
+### 08　[炭素繊維の強度と弾性率はどう違う？](https://features.bussei.jp/carbon-fiber/)
+
+- [Toray Carbon Fibers Europe, Typical Fiber Properties, AQ. 863, 2024年7月、p. 1](https://toray-cfe.com/wp-content/uploads/2025/02/Torayca-Typical-Fibers-Properties.pdf#page=1)。URLの年と資料の発行年は異なる。T300、T700SC、T800H、T1000G、M40J、M60Jの引張強度（MPa）、引張弾性率（GPa）、密度（g/cm³）を抽出。樹脂含浸ストランドの代表値。強度、弾性率をそれぞれ密度で割ると、数値の単位は kN·m/kg、MN·m/kg。100 MPaでの弾性ひずみ（%）は 10/E（EはGPa単位）。
+- 長さ L、質量 m、密度 ρ の一様な束で F = (σ/ρ)m/L、ばね定数 k = (E/ρ)m/L²。荷重の均等分担を仮定。1 m、1 gでのT1000GとM60Jの破断荷重比は1.79、逆順の剛性比は1.87。樹脂や織り方を含む積層板の値には外挿しない。
+- [Yuほか、Nanomaterials 15 (2025) 1335](https://doi.org/10.3390/nano15171335)、§§2–3、表1と図4–5。0GF、10GF、15GFの面内結晶子サイズと10GFの単繊維引張試験。実験の延伸率を市販品の製法には対応付けない。
+
+<a name="source-hardness"></a>
+
+### 09　[ダイヤモンドの硬さは荷重で変わる？](https://features.bussei.jp/hardness/)
+
+- [Tuほか、Nature Communications 16 (2025) 11303](https://doi.org/10.1038/s41467-025-66456-7) の [Source Data（XLSX）](https://pmc-oa-opendata.s3.amazonaws.com/PMC12722708.1/41467_2025_66456_MOESM5_ESM.xlsx)。Fig.2aはHSD-1の5荷重、Fig.2bは9.8 Nでの6試料。各行は試験力または試料名、硬さの平均、標準偏差。図2の注記では各7回。9.8 NにおけるHSD-1の標準偏差は表示桁の短いFig.2bを使用。表中のGPaは小数第1位に丸めた。
+- Methodsの式(1)を用い、2方向の平均対角線 d（µm）を √(1854.4 F/H) で逆算。FはN、HはGPa。HSD-1で9.34 µm。平均硬さの逆算値は生の圧痕寸法とは区別。仮定した読みの変化率 δ に対する硬さの変化率は (1+δ)⁻²−1。図はこの関係を描いた独自の模式図。
+- [Jaworska、Materials 18 (2025) 634](https://doi.org/10.3390/ma18030634) 表3のTiC結合相を用いたダイヤモンド複合材料。焼結体の試験値は上の荷重別系列に加えていない。
+
+<a name="source-wire"></a>
+
+### 10　[等抵抗の銅線とアルミ線はどちらが軽い？](https://features.bussei.jp/wire/)
+
+- [Stamoulisほか、Energies 19 (2026) 6019](https://doi.org/10.3390/en19246019) 表5。20℃における銅、アルミの代表抵抗率 1.68×10⁻⁸、約2.82×10⁻⁸ Ω·m を10⁶倍して Ω·mm²/m に、密度 8,960、約2,700 kg/m³ を1,000で割り g/cm³ に換算した。特定の電線規格の保証値ではない。
+- 断面積 A（mm²）、長さ L（m）で抵抗 ρL/A（Ω）、質量 DAL/1000（kg）、直径 2√(A/π)（mm）。アルミの断面積は、同一抵抗なら銅の断面積に抵抗率比 Al/Cu、同一質量なら密度比 Cu/Al を掛ける。等金属費での単価比は質量比の逆数。100 m・銅10 mm²・等抵抗でアルミは16.79 mm²、4.532 kg。
+- [Qiuほか、Materials 19 (2026) 5465](https://doi.org/10.3390/ma19245465) のAl/Cu超音波接合に関する整理（文献152の箇所）。25℃から200 Aで5分。荷重0、750 Nに対する終点での20 mm区間の概算抵抗に電流の二乗を掛けた。平均電力や接触抵抗単体と混同しない。
+
+<a name="source-thermal"></a>
+
+### 11　[低温で銅の熱伝導率はどう変わる？](https://features.bussei.jp/thermal/)
+
+- [CryoHeatFlow 1.1.0、2026年5月1日](https://pypi.org/project/cryoheatflow/1.1.0/) のソース配布版、cryoheatflow/conductivity.py 内の k_cu_rrr50、k_cu_rrr100、k_al6061、k_ss の係数と関数形。既存のNIST近似式を収録した版であり、2026年の新規実測値ではない。共通の4〜300 Kに限定し、鋼種間の差を推定しない。アルミと鋼はlog₁₀(T)の多項式、銅は√Tの有理式からlog₁₀(k)を求める。
+- 断面積10⁻⁶ m²、長さ0.1 m。側面での熱交換・内部発熱・接触熱抵抗を省き、低温端から300 Kまで k(T) を0.25 K間隔の台形則で積分して10⁻⁵ mを掛けた。低温端10 Kのとき、RRR 100、50、6061-T6、鋼の順に1.8781、1.5795、0.3227、0.0303 W。300 Kのとき全て0 W。
+- [Neumann・Brchnelova、Aerospace 11 (2024) 177](https://doi.org/10.3390/aerospace11030177) の冷却板とRRR、[Zhuほか、cMat、2026年12月5日オンライン公開](https://doi.org/10.1002/cmt2.70061) の銅の熱輸送・散乱の解説。[Monchau、THEMACS、2025年5月、pp. 1–3](https://themacs-engineering.com/wp-content/uploads/2025/05/Mesure-de-la-conductivite-thermique-du-cuivre-en-condition-cryogeniques-en-GB.pdf) の測定系と50 K未満の制限。近似式の校正には用いていない。
+
+<a name="source-magnets"></a>
+
+### 12　[保磁力が増せば磁石は小さくできる？](https://features.bussei.jp/magnets/)
+
+- [Zhangほか、Metals 16 (2026) 1119](https://doi.org/10.3390/met16101119) §2、表1、図1、微細組織の観察と考察。室温、最大印加磁場7 T、配向と平行。3試料ずつ、各試料で3測定の中央値を採用。元の磁石、900℃・10時間の拡散後、さらに500℃・2時間の焼鈍後の順。原表の kOe、kGs、MGOe と±表記を使用し、誤差の定義は推定しない。
+- 変化率は 100×(新しい値−基準値)/基準値。固有保磁力は初期値8.95 kOeを基準に+170.84%、拡散後23.20 kOeを基準に+4.48%。いずれも終点は24.24 kOe。[Wangほか、Materials 18 (2025) 736](https://doi.org/10.3390/ma18040736) の温度別試験は別の拡散源を用いた例。温度特性の代入には使わない。
+
+<a name="source-melting"></a>
+
+### 13　[融点が高い材料ほど熱に強いのか？](https://features.bussei.jp/melting/)
+
+- [Quほか、Nanomaterials 16 (2026) 693](https://doi.org/10.3390/nano16110693) 表1、Carbidesの融点（℃）4件。ケルビンへの換算は273.15を加算し、整数に丸めた。個々の融点の誤差範囲は補わない。
+- [Zhengほか、Metals 15 (2025) 925](https://doi.org/10.3390/met15080925) §2、表1、§§3–4。HfCの割合は質量%。線損耗速度を厚さ（mm）/貫通時間（s）で再計算。15%材は5.1/241 ≈ 0.02116 mm/sで、報告値0.0211と公表桁からの再計算値0.0212を併記した。10%材と20%材の比には丸める前の商を用いた。
+- 同じ論文の抄録は酸素・アセチレン炎、方法欄はArとH₂の直流プラズマ。どちらかを確定したとせず、組成・相対密度が異なる4試料の比較に限定。使用上限温度、長時間の耐久性や試験雰囲気に外挿しない。
+
+<a name="source-superconductivity"></a>
+
+### 14　[超伝導の臨界温度はどう決める？](https://features.bussei.jp/superconductivity/)
+
+- [Qiほか、Materials 17 (2024) 1903](https://doi.org/10.3390/ma17081903) 表2、無添加MgB₂（S5）の報告値38.0 Kと幅0.8 K。[Jukna、Materials 18 (2025) 3890](https://doi.org/10.3390/ma18163890) の四端子測定法と加工前のYBCO薄膜。10 µAで抵抗低下の10〜90%を結ぶ直線と常伝導部分の外挿線の交点。
+- [Liほか、Nature Communications 17 (2026) 3276](https://doi.org/10.1038/s41467-026-69660-1) 図1〜3。LSP327は (La,Pr)₃Ni₂O₇/(La,Sr)₃Ni₂O₇ 積層膜。S3の常圧、5、7 GPaについて著者の定義に従った開始温度を採用。5 GPaで開始47.1 Kとゼロ5.3 Kの差は41.8 K。常圧では1.5 Kにも残留抵抗率あり。ゼロ抵抗の未観測を0 Kとして扱わない。
+- [Songほか、Nature、2026年12月16日オンライン公開](https://doi.org/10.1038/s41586-026-11438-y) の[公開抄録](https://pubmed.ncbi.nlm.nih.gov/43199571/)。La–Sc–Hの圧力範囲195〜268 GPa、開始270 K超、ゼロ抵抗の最高温度は冷却262 K、昇温287 K。グラフは冷却側を使用。圧力範囲の端を当該測定点とみなさず、単一試料の履歴とも解釈しない。
+
+## 第3章　製品と材料選択
+
+<a name="source-phone"></a>
+
+### 15　[スマホの画面にもスズを使うのはなぜ？](https://features.bussei.jp/phone/)
+
+- [USGS General Information Product 167](https://pubs.usgs.gov/gip/0167/gip167.pdf#page=1)（2016年9月）の部位と材料の用途を独自の模式図にまとめた。電極と基板の材料は製品構成の例。[Vats & Singh (2015)](https://doi.org/10.1016/j.wasman.2015.06.002) の抄録で確認した携帯電話基板の分析値を使用。質量g × 質量百分率 ÷ 100 × 1,000 で含有量mgを得る。試料間の範囲を信頼区間と解釈しない。
+
+<a name="source-high-k"></a>
+
+### 16　[トランジスタになぜハフニウムを使う？](https://features.bussei.jp/high-k/)
+
+- [Mistry ほか、IEDM 2007](https://doi.org/10.1109/IEDM.2007.4418914) の抄録と製造工程、[Intelの2007年1月28日の発表](https://www.intel.com/pressroom/archive/releases/2007/20070128comp.htm) と [高誘電率膜の解説](https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm) を照合。漏れ電流の比較は1月の発表値を採用し、異なる構造・条件の倍率と混ぜない。図は機能別に再構成し、配線は9層中1層のみ。ゲート電極の元素や絶縁膜の詳細組成は特定していない。
+- 独立した測定例 [Dorvel ほか、ACS Nano (2012)、図1DとEOTの式](https://libna.mntl.illinois.edu/pdf/publications/141_dorvel.pdf#page=4)。平行板で EOT = Σ(3.9 tᵢ/kᵢ)。EOT = 1.0 nmを固定し、図では単層の比誘電率を仮定。本文の界面層0.4 nmも試算であり、実製品の仕様ではない。電流のモデルは含めていない。
+
+<a name="source-rack-power"></a>
+
+### 17　[直流800 Vで配線の発熱は減るか？](https://features.bussei.jp/rack-power/)
+
+- [NVIDIA、2025年5月20日発表](https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/) の54 V、1 MW時の銅母線最大200 kgという仮想例と [配電方式](https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories/) を参照。[TI SSZTD83B、p. 1](https://www.ti.com/lit/ta/ssztd83b/ssztd83b.pdf#page=1) はGaNの用途を参照し、同資料の48 Vの例は54 Vの銅量として使わない。[Zhang & Feng (2026) §§2.1–2.3](https://doi.org/10.3390/electronics15235508) の電流値との比較も行った。
+- [OpenStax Physics 第19章](https://openstax.org/books/physics/pages/19-key-equations) の式を用い、I [A] = 1000 × P [kW] / V [V]、発熱 [W] = I² × 往復抵抗 [µΩ] × 10⁻⁶。損失率の分母は負荷端電力。800 Vと54 Vで抵抗と負荷が同じなら発熱比は (54/800)²。100〜1000 kW、1〜30 µΩは可視化用の独自の仮定で、装置仕様・設計値ではない。電力変換・冷却・接触抵抗の内訳は推計しない。
+
+<a name="source-ev-minerals"></a>
+
+### 18　[EVの鉱物使用量は本当に6倍か？](https://features.bussei.jp/ev-minerals/)
+
+- IEA (2021), [Minerals used in electric cars compared to conventional cars](https://www.iea.org/data-and-statistics/charts/minerals-used-in-electric-cars-compared-to-conventional-cars), IEA, Paris, 5 May, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。75 kWh、NMC622正極、黒鉛負極で鉄鋼・アルミを除く車両全体。[報告書の要旨](https://www.iea.org/reports/the-role-of-critical-minerals-in-clean-energy-transitions/executive-summary) と [pp. 90–91](https://www.iea.org/files/ffd2a83b-8c30-4e9d-980a-52b6d9a86fdc/TheRoleofCriticalMineralsinCleanEnergyTransitions.pdf#page=91) を参照。
+- 品目別の小数第1位の値は [Pencea (2023) 表4、p. 65](https://www.globeco.ro/wp-content/uploads/vol/split/vol_11_no_1/geo_2023_vol11_no1_art_007.pdf#page=5) から取得し、[Minerals Council of Australia (2023) 図20、p. 31](https://minerals.org.au/wp-content/uploads/2023/10/Future-Critical_Meeting-the-minerals-investment-challenge_2023.pdf#page=31) の品目別数値と照合。両方ともIEAに由来し、独立した車両調査2件ではない。単位はIEAと表4のkg/台を採用。表4のダッシュは null とし、掲載された値だけを0.1 kg単位で足す。両車に同じ品目選択を適用。206.7/33.6、140.4/33.6、77.8/33.6の3通り。用途例と再集計は本サイトの作図で、電池設計の変更や現在の平均車両を表さない。
+- [米国DOE、Critical Materials Assessment (2023)、§2.1.3.1](https://www.energy.gov/sites/default/files/2023-07/doe-critical-material-assessment_07312023.pdf#page=41) と [IEAのモーター解説、p. 132](https://www.iea.org/files/0b32e014-f1c6-43f6-9c9f-ee9bfc8c2e65/Whatnextfortheglobalcarindustry.pdf#page=132) により用途を確認。[Global EV Outlook 2026](https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries) では2025年の容量ベースのシェアと注記を参照した。
+
+<a name="source-motor-core"></a>
+
+### 19　[モーターの鉄損は回転数だけで決まる？](https://features.bussei.jp/motor-core/)
+
+[Kimball · Synchronous Machines (2026), Eq. 1](https://ece.mst.edu/media/academic/ece/documents/coursenotes/ee3501electromechanics-new/EE3501_5_6__EE3541_7_8__Synchronous_Machines.pdf#page=1) ／ [JFE Steel · Super Core F1E-002, product specifications, 10JNEX900, PDF p. 10](https://www.jfe-steel.co.jp/en/products/electrical/catalog/f1e-002.pdf#page=10) ／ [Yoshizaki et al. · JFE Giho 52 (2023), pp. 41–46, Evaluation Techniques for Motor Characteristics](https://www.jfe-steel.co.jp/research/giho/052/pdf/052-08.pdf#page=1)
+
+P極・N rpmで f = PN/120 Hz。400 HzならN = 48,000/P。10JNEX900（0.10 mm）の正弦波1 T、400 Hzでの上限を確認。加工試験に用いた20JNEH1500と10JNHF600は別の鋼種。磁極の配置は模式図で、鉄損の周波数内挿は行わない。
+
+<a name="source-airframes"></a>
+
+### 20　[ボーイング787の複合材50％とは？](https://features.bussei.jp/airframes/)
+
+[Boeing · 787 ARFF, Composite structure trends, slide 4](https://www.boeing.com/content/dam/boeing/v2/airports/arff/787_composite_arff_data_2025.pdf#page=4) ／ [US GAO · Aviation and Climate Change (2009), GAO-09-554, p. 25](https://www.gao.gov/assets/gao-09-554.pdf#page=30) ／ [US GAO · Aviation Safety (2011), GAO-11-849, pp. 4–7, Figs. 1–2](https://www.gao.gov/assets/gao-11-849.pdf#page=10)
+
+Boeingのスライド4の複合材比率は747、757/767、777、787の順に1、3、11、50％。GAO-09-554本文p.25は777で12％、787で50％。GAO-11-849のp.6でエンジンを除外することを確認。777と787の差を別々に計算。二つの原資料の777を平均したり機種別の空虚重量に掛けたりしない。
+
+## 第4章　発見と技術の歩み
+
+<a name="source-materials-timeline"></a>
+
+### 21　[鉄器時代の長さと発明の間隔は比べられる？](https://features.bussei.jp/materials-timeline/)
+
+[UNESCO · Neolithic Site of Çatalhöyük, no. 1405, East Mound](https://whc.unesco.org/en/list/1405/) ／ [ICOMOS · WHC-12/36.COM/INF.8B1 (2012), Çatalhöyük, description](https://whc.unesco.org/document/152590#page=2) ／ [Historic England · England’s Historic Periods, Bronze and Iron Ages](https://historicengland.org.uk/listing/the-list/historic-periods) ／ [Computer History Museum · The Silicon Engine, 1947, point-contact transistor](https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/) ／ [Computer History Museum · The Silicon Engine, 1954, silicon transistors](https://www.computerhistory.org/siliconengine/silicon-transistors-offer-superior-operating-characteristics/)
+
+東丘の期間はUNESCO記載の7400〜6200 BCE、イングランドの区分はHistoric Englandのページで指定された境界を使用。1947年と1954年は出来事。BCEは負数、CEは年数から1を引いた通し座標に変換し、紀元0年を挟まない。端年を厳密な物質移行年とはみなさない。
+
+<a name="source-element-history"></a>
+
+### 22　[ニホニウムの発見はいつ決まった？](https://features.bussei.jp/element-history/)
+
+- NCBI [PubChem Periodic Table CSV](https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/CSV) から原子番号、記号、英名、YearDiscovered の事実情報のみ抽出。原子番号順で118行。Ancient の13件は null で保持し、残り105件を数値年以下で集計した。現在の周期表と日本語名を用いた。過去の周期表やその年に単離できた元素数を再現するものではない。
+- [英国王立化学会の Al の歴史](https://periodic-table.rsc.org/element/13/) と対照。Nh の観測と同定は理研の [2015年発表](https://www.riken.jp/en/news_pubs/research_news/pr/2015/20151231_1/) と [2016年発表](https://www.riken.jp/pr/news/2016/20161130_1/)、[IUPACの認定](https://iupac.org/discovery-and-assignment-of-elements-with-atomic-numbers-113-115-117-and-118/) と [名称・記号の発表](https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/) を区別。年の差は暦年の引き算。
+
+<a name="source-energy-product"></a>
+
+### 23　[ネオジム磁石はどれだけ強くなった？](https://features.bussei.jp/energy-product/)
+
+- [Sagawa ほか (1984) 抄録](https://doi.org/10.1063/1.333572)、[Kaneko ほか (2000) 図12](https://www.jstage.jst.go.jp/article/jjspm1947/47/2/47_2_139/_pdf#page=5)、[Rodewald ほか (2002) 抄録](https://doi.org/10.1109/TMAG.2002.803075)、[Kuniyoshi ほか (2004) §4、図7](https://www.jstage.jst.go.jp/article/jjspm1947/51/9/51_9_698/_pdf#page=4) から焼結体の例を抽出。2000年の量産材と研究試料は区別し、研究試料の444 kJ/m³を [同年のIEEE論文](https://doi.org/10.1109/20.908767) と照合。2002年の残留磁気分極は H = 0 での値として Bᵣ に使用した。発表年で整理し、年次最高値・市場平均・温度補正済み比較とはしていない。
+- [日本磁気学会「永久磁石と応用」第1回、図1-13](https://www.magnetics.jp/wp-content/uploads/PermanentMagnets_1.pdf#page=8) を参考に磁気分極一定の独自モデルを作図。B = Bᵣ × スライダーの割合、|H| = (Bᵣ − B)/μ₀。μ₀ ≈ 4π × 10⁻⁷ H/m。T × kA/m は kJ/m³。直線モデルの最大値 Bᵣ²/(4μ₀) は J/m³ なので1000で割る。論文値を曲線から逆算したものではない。
+
+<a name="source-chip-scaling"></a>
+
+### 24　[微細化だけでトランジスタは増えるか？](https://features.bussei.jp/chip-scaling/)
+
+[Intel · History of Intel Chips (2012), 327635-001US, entries 1, 4–8](https://www.thailand.intel.com/content/dam/www/public/us/en/documents/corporate-information/history-intel-chips-timeline-poster.pdf#page=1) ／ [Bohr & Mistry · Intel’s 22 nm Transistor Technology (2011), slides 5, 14](https://www.intel.com/content/dam/www/public/us/en/documents/presentation/revolutionary-22nm-transistor-technology-presentation.pdf#page=14)
+
+Intel年表の番号1、4〜8。暦年順を明示。トランジスタ数は4004の2,300で割り、製造寸法からは同じ面積を仮定して(10 µm / d)²を求める。286と386は公称寸法が等しい。22 nmの立体構造は別資料で説明し、倍率の計算対象外。
+
+<a name="source-bit-density"></a>
+
+### 25　[ハードディスクの1ビットは何nm角？](https://features.bussei.jp/bit-density/)
+
+[Computer History Museum · The Storage Engine, 2014, areal density](https://www.computerhistory.org/storageengine/hdd-areal-density-reaches-1-terabit-sq-in/) ／ [Seagate · One Terabit per Square Inch (2012), HAMR demonstration](https://investors.seagate.com/news/news-details/2012/Seagate-reaches-One-Terabit-per-Square-Inch-Milestone-in-Hard-Drive-Storage-with-New-Technology-Demonstration/default.aspx) ／ [Seagate · TP707-1-1712US (2017), From PMR to SMR to HAMR](https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/ti-dm/tech-insights/en-us/docs/TP707-1-1712US_HAMR.pdf#page=3)
+
+IBM 350の100 × 20、IBM 3330の4,040 × 192 ≈ 78万を博物館資料と照合。Seagateの実証値が超えた1 Tb/in²を10¹²とする。1 in = 25,400,000 nm。長さへの換算はDの平方根で割り、棒の長さをlog₁₀（一辺/nm）÷ 6で表示。2012年は実証年で、製品化を示す点ではない。
+
+<a name="source-light-loss"></a>
+
+### 26　[光ファイバーの中心をなぜ空洞にするのか？](https://features.bussei.jp/materials/light-loss/)
+
+2026年12月31日照合。[本文](light-loss.json)・[図表・式・段落別資料](light-loss.mjs)・[再計算](numbers-models.mjs)。1966年の目標はKao講演資料、製法と保存試料はNTT、技術史とラマン校正は住友電工の技術報告、設計は特許請求項を参照した。
+
+図1の割合は100×10^(−α/10) ％。図2でSatoらの公開抄録と発表資料を対照した。1,566 nmの最小値を1,550 nmに転用しない。図3は壁の厚さを強調した独自の断面模式図。一次共鳴は厚さ500 nmと550 nmでそれぞれ1,050 nmと1,155 nm。図4の15 kmは試料HCF2。元論文の本文と2025年10月17日の訂正図2cで波長範囲を照合した。信頼帯は原著の値に従う。
+
+図5は1,550 nmに統一。受光率は100×10^(-(αL+追加損失)/10) ％。損失差は(0.1406−0.091)L−追加損失。延長100 kmは外挿で、15 kmの試料を用いた測定結果と区別した。Geらの敷設結果は公開抄録の範囲で扱い、Azureの導入延長を一回線の距離に換算しない。
+
+資料の扱い　原典へのリンク、書誌、事実と数値のみを参照した。企業発表、報告書、規格、特許、論文の図版やデータファイルを配布しない。計算・本文・図表は独自作成。再利用には各発行元の利用条件が適用される。
+
+- [S. Sato et al. · Journal of Lightwave Technology 43 (2025), 1837–1842, abstract, measured loss at both wavelengths](https://opg.optica.org/jlt/abstract.cfm?uri=jlt-43-4-1837)
+- [M. Petrovich et al. · Nature Photonics (2025), Figs. 1–3, HCF1 and HCF2, cutbacks and OTDR](https://doi.org/10.1038/s41566-025-01747-5)
+- [C. K. Kao · Nobel Lecture (2009), slides 18–22, conclusions of the 1966 paper with G. A. Hockham](https://www.nobelprize.org/uploads/2018/06/kao-lecture-slides.pdf#page=22)
+- [T. Hasegawa et al. · SEI Technical Review 192 (2018, Japanese), Figs. 1, 5, 6 and 8, Raman calibration](https://sumitomoelectric.com/jp/sites/japan/files/2021-10/download_documents/J192-04.pdf)
+- [ITU-T G.650.1 (01/2024), §6.4.1, Fig. 13, cut-back technique](https://www.itu.int/epublications/publication/itu-t-g-650-1-2024-01-definitions-and-test-methods-for-linear-deterministic-attributes-of-single-mode-fibre-and-cable)
+- [R. D. Maurer and P. C. Schultz · US3659915A (1972), Fused silica optical waveguide, claims 1–2](https://patents.google.com/patent/US3659915A/en)
+- [NTT · 100 km VAD single-mode fibre (1 Sep 2021), §1 and notes on vapour-phase axial deposition](https://group.ntt/jp/newsrelease/2021/09/01/210901b.html)
+- [ITU-T G Supplement 47 (03/2025) · General aspects of optical fibres and cables, attenuation spectrum and Rayleigh scattering](https://www.itu.int/epublications/en/publication/itu-t-g-suppl-47-2025-03-general-aspects-of-optical-fibres-and-cables)
+- [Sumitomo Electric · OFC 2024 announcement, loss at 1,566 nm](https://sumitomoelectric.com/press/2024/03/prs013)
+- [E. Numkam Fokoua et al. · Advances in Optics and Photonics 15 (2023), Eq. 1 and Fig. 6](https://doi.org/10.1364/AOP.470592)
+- [ITU-T G.650.3 (08/2017), Appendix I, bidirectional OTDR traces, Figs. I.1–I.2](https://www.itu.int/rec/dologin_pub.asp?id=T-REC-G.650.3-201708-I%21%21PDF-E&lang=e&type=items#page=14)
+- [M. Petrovich et al. · Author Correction (17 Oct 2025), Fig. 2c, wavelength axis](https://doi.org/10.1038/s41566-025-01803-0)
+- [D. Ge et al. · Journal of Lightwave Technology 44 (2026), 1094–1112, abstract, four field deployments](https://opg.optica.org/jlt/abstract.cfm?uri=jlt-44-3-1094)
+- [Microsoft Azure Networking · Hollow Core Fiber in Azure’s network (15 Dec 2026), deployment update](https://techcommunity.microsoft.com/blog/AzureNetworkingBlog/hollow-core-fiber-in-azure%E2%80%99s-network-delivering-in-2026-and-scaling-what%E2%80%99s-next/4582365)
+
+## 第5章　エネルギーと資源循環
+
+<a name="source-solar"></a>
+
+### 27　[面積が違う太陽電池の効率を比べられる？](https://features.bussei.jp/solar/)
+
+- DOE/NLR/ALLIANCE [Best Research-Cell Efficiency Chart](https://www.nlr.gov/pv/cell-efficiency) の掲載ページ更新日2026年12月15日。[XLSX](https://www.nlr.gov/docs/libraries/pv/cell-efficiency-data-table.xlsx) の PIP & NREL data から、Eff. Chart Cell Type が Perovskite cells または Perovskite/Si、Suns が1の行を抽出。全567件から各26、18件。図本体への採否とは独立に抽出し、年・区分が同じ行も残した。Year は測定年、効率は Combined efficiency (%) を小数第2位まで保持。欠測年の補間なし。区分ごとに指定年までの最大値を取り、同率なら元表で先の行を示す。片方が空なら差は表示しない。
+- [ガイド PDF pp. 4–5](https://www.nlr.gov/docs/libraries/pv/nrel-record-cell-efficiency-data-table-guide.pdf#page=4) に従い ap と da を区別。DA は da に統一、面積区分の空欄3件は全記録のみに含めた。#397 の面積「0. 0955」は内部空白を除去。IDは先頭のゼロを省略。0.95〜1.05 cm² は本記事で設けた範囲で規格値ではない。標準的な測定条件は 1000 W/m²、25 ℃、AM1.5G。各試験所の不確かさを一律の絶対誤差には換算しない。出力 [mW] = 放射照度 [W/m²] × 面積 [cm²] × 10⁻⁴ × 効率 [%] / 100 × 1000。
+- #491 は [Al-Ashouri ほか、Science (2020)](https://pubmed.ncbi.nlm.nih.gov/33303611/)、#560 は [Solar cell efficiency tables 第68版 表2](https://doi.org/10.1016/j.joule.2026.102494)、#567 は [LONGiのESTI認証発表](https://www.longi.com/en/news/crystalline-silicon-perovskite-tandem-solar-cell-new-world-efficiency-2026/) と照合。吸収層の役割は [米国エネルギー省](https://www.energy.gov/cmei/systems/perovskite-research-directions) を参照。データの利用条件は元ブックの Disclaimer 全文を records.mjs、日英の該当HTML、[公開用原文](https://features.bussei.jp/solar-notice.txt) に収録。二次集計と図の作成は本サイトによる。
+
+<a name="source-electrolysis"></a>
+
+### 28　[水電解に白金族は何kg必要か？](https://features.bussei.jp/electrolysis/)
+
+[US DOE · Technical Targets for PEM Electrolyzer Stacks and Systems, status and targets, notes c–g](https://www.energy.gov/cmei/fuels/technical-targets-proton-exchange-membrane-electrolysis) ／ [US DOE · Hydrogen Production: Electrolysis, polymer electrolyte membrane](https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis)
+
+DOEの両電極合計とシステム消費電力量の2行を使用。2022年の現状値、2026年の目標、最終目標の組はそれぞれ(0.8, 55)、(0.1, 51)、(0.03, 46)。MW × g/kW = kg、MW × 1,000 ÷ (kWh/kg) = kg/h。スタック定格とシステム入力を独立に仮定。元素別の装填量、年間更新需要、実プラントの稼働率は求めていない。
+
+<a name="source-steel"></a>
+
+### 29　[水素製鉄のCO₂排出量は電源次第か？](https://features.bussei.jp/steel/)
+
+[worldsteel · Sustainability Indicators 2026, pp. 5, 12, indicator 1b](https://worldsteel.org/wp-content/uploads/Sustainability-Indicators-2026.pdf#page=5) ／ [worldsteel · Raw materials, iron ore and steel scrap](https://worldsteel.org/about-steel/raw-materials/) ／ [Vogl, Åhman & Nilsson · J. Cleaner Prod. 203 (2018), 736–745, base case, DOI 10.1016/j.jclepro.2018.08.279](https://doi.org/10.1016/j.jclepro.2018.08.279)
+
+worldsteelの2026年版pp.5,12のCO₂指標1b（2023〜2025年）を採用し、温室効果ガスのCO₂換算量を表す1aと区別。水素直接還元は別枠で、原著の3.48 MWh/t溶鋼 × 電力排出係数（g CO₂/kWh）÷ 1,000 = t CO₂/t溶鋼。製造工程全体の原単位と引き算しない。
+
+<a name="source-batteries"></a>
+
+### 30　[正極のコバルトを減らすと何が増える？](https://features.bussei.jp/batteries/)
+
+- [CIAAW 2024](https://ciaaw.org/abridged-atomic-weights.htm) の簡略標準原子量から計算に使う7つの代表値を手入力した。Li 6.94、O 15.999、P 30.974、Mn 54.938、Fe 55.845、Co 58.933、Ni 58.693。理想組成と命名は [米国DOE 2022 §1.1.1](https://www.energy.gov/sites/default/files/2022-02/Energy%20Storage%20Supply%20Chain%20Report%20-%20final_0.pdf#page=17)、[Liほか](https://www.osti.gov/pages/servlets/purl/1579926#page=3)、[Padhiほか](https://doi.org/10.1149/1.1837571)。[IEA 2025](https://www.iea.org/reports/global-ev-outlook-2025/electric-vehicle-batteries) の比較はパック単位。活物質の質量比からエネルギー密度を算出していない。
+
+<a name="source-aluminium-energy"></a>
+
+### 31　[再生アルミの省エネ率95％とは？](https://features.bussei.jp/aluminium-energy/)
+
+[International Aluminium Institute · Aluminium recycling saves 95% of the energy, 2019 basis and data sources](https://international-aluminium.org/landing/aluminium-recycling-saves-95-of-the-energy-needed-for-primary-aluminium-production/) ／ [US DOE · Energy Requirements for the U.S. Aluminum Industry, secondary aluminium, §8.3.1](https://www1.eere.energy.gov/manufacturing/resources/aluminum/pdfs/al_theoretical.pdf#page=84)
+
+IAIが比較した2019年の世界の新地金186 GJ/tと再生地金8.3 GJ/t。再生地金の調査地域、年、対象合金の違いは原資料のデータ源を参照。1 GJ/t = 1 MJ/kg、kWh換算は3.6で割る。質量分率rで線形補間。削減率100 × (186 − 8.3) / 186 ≈ 95.5％。追加的な混合作業や組成補正は考慮しない。
+
+<a name="source-scrap"></a>
+
+### 32　[鉄スクラップの銅をどう減らすか？](https://features.bussei.jp/scrap/)
+
+[Daehn, Serrenho & Allwood · Metall. Mater. Trans. B 50 (2019), introduction, DOI 10.1007/s11663-019-01537-9](https://link.springer.com/article/10.1007/s11663-019-01537-9) ／ [worldsteel · Raw materials, iron ore and steel scrap](https://worldsteel.org/about-steel/raw-materials/) ／ [Graedel et al. · What Do We Know About Metal Recycling Rates? (2011), abstract](https://pubs.usgs.gov/publication/70034205)
+
+初期質量1,000 kg、銅4 kg。分離率r、残る銅c = 4(1 − r) kg、残る金属m = 996 + c kg、追加する鉄中のCu質量分率b、目標上限a = 0.001。追加量は max(0, (c − am)/(a − b)) kg。bは0、0.0002、0.0005の仮定。銅以外の損失なし。実製品の合否は鋼種別の規格で別途確認する。金属の使用済み製品からのリサイクル率は2011年の推定。
+
+## 第6章　研究データの読み方
+
+<a name="source-research-map"></a>
+
+### 33　[国別の論文数を足すとなぜ世界計を超す？](https://features.bussei.jp/research-map/)
+
+[OpenAlex Works · 3104, 2024, affiliations](https://api.openalex.org/works?filter=primary_topic.subfield.id:3104,publication_year:2024,type:article&group_by=authorships.countries) ／ [OpenAlex Works · 3104, 2019, affiliations](https://api.openalex.org/works?filter=primary_topic.subfield.id:3104,publication_year:2019,type:article&group_by=authorships.countries) ／ [OpenAlex Works · 2505, 2024, affiliations](https://api.openalex.org/works?filter=primary_topic.subfield.id:2505,publication_year:2024,type:article&group_by=authorships.countries) ／ [OpenAlex · Group, how work counts are grouped](https://help.openalex.org/api/grouping/) ／ [OpenAlex · Topics and primary topics](https://help.openalex.org/data/topics/) ／ [Natural Earth · Admin 0, 1:110m](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/)
+
+OpenAlex Worksで主題の下位分野を[3104](https://api.openalex.org/subfields/3104)、[2505](https://api.openalex.org/subfields/2505)と確認。上記3つの集計URLの応答を順に `.cache/oa38.json`、`.cache/oa19.json`、`.cache/oaChem.json` として保存した。分母はmeta.count。全group_byの合計を別に表示し、上位10件を地図と表に掲載。共著国へはそれぞれ1件。所属不明を総数から引いていない。地図は第1回と同じNatural Earthのパブリックドメインの境界。国籍や研究実施地を推定しない。
+
+<a name="source-title-trends"></a>
+
+### 34　[論文の増え方は件数と倍率でどう違う？](https://features.bussei.jp/title-trends/)
+
+[OpenAlex · graphene, 2015–2025](https://api.openalex.org/works?filter=title.search:graphene,from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article&group_by=publication_year) ／ [OpenAlex · perovskite, 2015–2025](https://api.openalex.org/works?filter=title.search:perovskite,from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article&group_by=publication_year) ／ [OpenAlex · mxene, 2015–2025](https://api.openalex.org/works?filter=title.search:mxene,from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article&group_by=publication_year) ／ [OpenAlex · Search, stemming and exact search](https://help.openalex.org/api/searching/) ／ [Naguib et al. · Adv. Mater. 23 (2011), 4248–4253, DOI 10.1002/adma.201102306](https://pubmed.ncbi.nlm.nih.gov/21861270/)
+
+上記3語のAPI結果を順に `.cache/graphene.json`、`.cache/oa38b.json`、`.cache/mxene.json` として保存。2015-01-01〜2025-12-31のtype:articleを年別集計。title.searchはAPIの応答でdisplay_name.searchに正規化。語幹処理があり、論文は検索語間で重なり得る。各語の11年の合計は154,573、74,156、18,267件。比較は2025年÷基準年と差の両方で示す。
+
+両記事は[OpenAlex](https://openalex.org/)の公開書誌データ（CC0）の集計で、照会先は更新される。件数は取得日現在のスナップショットを `archive-data.mjs` に保持した。後日取得した件数との差があれば、収録の変化、分類、検索仕様を先に確認する。
+
+<a name="source-alloy-space"></a>
+
+### 35　[合金のデータ53件で組成は何通り？](https://features.bussei.jp/alloy-space/)
+
+[Borg et al. · Scientific Data (2020), 10.1038/s41597-020-00768-9, Methods and Data Records](https://www.nature.com/articles/s41597-020-00768-9) ／ [Citrine Informatics · MPEA_dataset.csv, d31e251, FORMULA](https://github.com/CitrineInformatics/MPEA_dataset/blob/d31e2510cccc3fb9e79d43ad62652f64ef8c2c5e/MPEA_dataset.csv)
+
+[固定版CSV](https://raw.githubusercontent.com/CitrineInformatics/MPEA_dataset/d31e2510cccc3fb9e79d43ad62652f64ef8c2c5e/MPEA_dataset.csv)を `.cache/mpea38c.csv` に保存。[リポジトリのライセンス](https://github.com/CitrineInformatics/MPEA_dataset/blob/d31e2510cccc3fb9e79d43ad62652f64ef8c2c5e/LICENSE) はApache 2.0。原著・データに帰属を明記し、集計値を公開。1,545行のFORMULA列を分解し、指定の5元素だけの行を抽出。分数で原子比を規格化し、処理履歴・試験回数の違いをまとめる。d = max |100 xᵢ − 20|（xᵢは原子分率）を求める。同じdでも組成が異なれば別に数える。値の丸めによる見かけの差があり得る。
+
+<a name="source-lattice"></a>
+
+### 36　[格子定数の平均誤差がゼロなら正確か？](https://features.bussei.jp/lattice/)
+
+[Csonka et al. · Assessing the Performance of Recent Density Functionals for Bulk Solids (2009), Table II](https://arxiv.org/pdf/0903.4037#page=22) ／ [Ullrich & Yang · arXiv:1305.1388v2 (2014), Table II](https://arxiv.org/pdf/1305.1388#page=6)
+
+Csonkaら表IIのBAND/LCAO計算のうちLDA、PBE、PBEsolおよびExpt.−ZPAE列を使用。UllrichとYang表IIと同じ6物質を照合した。二つの表は同じ計算系列であり、独立した二つの実験とは扱わない。計算値から補正済み実験値を引き、符号付き平均と絶対値の平均を取る。原論文の全24物質の統計ではない。
+
+<a name="source-data-bias"></a>
+
+### 37　[体積弾性率の平均が二つあるのはなぜ？](https://features.bussei.jp/data-bias/)
+
+[Elastic Tensor Data · Figshare v2, elastic_tensor_2015.json.gz, file 13220603](https://doi.org/10.6084/m9.figshare.7108787.v2) ／ [de Jong et al. · Scientific Data 2 (2015), 150009, Methods and Technical Validation](https://pmc.ncbi.nlm.nih.gov/articles/PMC4432655/) ／ [pymatgen v2025.6.14 · SpacegroupAnalyzer.get_crystal_system, space groups 1–230](https://github.com/materialsproject/pymatgen/blob/v2025.6.14/src/pymatgen/symmetry/analyzer.py#L202-L232) ／ [IUCr · J. Appl. Cryst. (2026), yr5160, crystal system key on first page](https://journals.iucr.org/j/issues/2026/01/00/yr5160/yr5160.pdf#page=1)
+
+[Dryad原データ](https://doi.org/10.5061/dryad.h505v)に由来する[Figshareのファイル13220603](https://ndownloader.figshare.com/files/13220603)を `.cache/el38.gz` に保存。再配布するのは独自に集計した件数・平均のみ。Figshareの版情報には明示的なライセンス名がなかったため原ファイルの再配布許可は仮定しない。1,181件のmaterial_idの一意性を確認し、space_groupを1–2、3–15、16–74、75–142、143–167、168–194、195–230で分類。K_VRH、G_VRHの平均を各結晶系で求め、件数重みと6群等重みで比較。未収録はnull。
+
+<a name="source-discovery"></a>
+
+### 38　[材料合成の成功率は63％か90％か？](https://features.bussei.jp/discovery/)
+
+- [Szymanski ほか (2023), Fig. 2 と本文](https://www.nature.com/articles/s41586-023-06734-w) の訂正後の数値と [2026年1月19日の著者訂正](https://www.nature.com/articles/s41586-025-09992-y) を照合。17日間の353試行と、対象57物質は別の集計単位。再解析で確認36、XRDだけでは判定保留4、自動的には成功と判定されなかったもの17。36/57と36/40では答える問いが異なる。後続の手作業による追加実験を含めていない。
+- [Merchant ほか (2023), Fig. 1](https://www.nature.com/articles/s41586-023-06735-9)、[Google DeepMindの照合方法の説明](https://deepmind.google/blog/millions-of-new-materials-discovered-with-deep-learning/)、[Berkeley Lab の発表](https://newscenter.lbl.gov/2023/11/29/google-deepmind-new-compounds-materials-project/) を確認。計算安定性、文献との一致、合成を試した割合を混同しない。
+
+## 個別特集の資料
 
 <a name="source-atlas"></a>
 
-### 01　[元素資源の世界地図](https://features.bussei.jp/metals/atlas/)
+### 金属資源の科学　序章　[元素資源の世界地図](https://features.bussei.jp/metals/atlas/)
 
-序章と旧版の識別番号01は同じURLを使用する。[本文](atlas-article.mjs)、[地図](views.mjs)、[比較図](atlas-panels.mjs)、[計算](atlas-metrics.mjs)、[照合テスト](tests/atlas.test.mjs)。図の数値は表示直前に丸めた。
+[本文](atlas-article.mjs)、[地図](views.mjs)、[比較図](atlas-panels.mjs)、[計算](atlas-metrics.mjs)、[照合テスト](tests/atlas.test.mjs)。図の数値は表示直前に丸めた。
 
 - **図1、図2　国別の採掘・精製**　[USGS, Mineral Commodity Summaries 2026 v1.2](https://doi.org/10.3133/mcs2026)。2025年推計。銅はpp.72–73の純分千tをtに直す。チリの鉱山530万t、中国の鉱山180万tを世界計2,300万tで、中国の精製1,400万tと日本の精製140万tを世界計2,900万tで割る。米国の精製量の内訳は鉱石由来79万tとスクラップ由来6万t。地図の色境界は1%、5%、20%。世界計が不明または下限のみなら最大公表値を100%とし、境界は10%、30%、60%。この場合、世界シェアは表示しない。
 - **図3　黄銅鉱の浮選**　[Geng, Han & Wen (2024), Figs. 4–5, 11、Table 5](https://doi.org/10.3390/min14101026)。普洱の硫化鉱で行った粒度試験と閉回路試験は別。乾燥原鉱1,000 kgは表示用の基準量。定常状態の回路の内側で循環する中間産物は出入りに含めない。乾燥質量を原鉱 F、精鉱 C、尾鉱 T、銅の質量分率を f、c、t とすると、F = C + T、Ff = Cc + Tt から C/F = (f−t)/(c−t)、実収率は Cc/(Ff)。[Iveson & Galvin, Minerals Engineering 212 (2024), 108729](https://doi.org/10.1016/j.mineng.2024.108729) は品位の不確かさの伝播を検討している。
@@ -47,204 +394,11 @@ Node.js 24 で `node build.mjs`、`node --test tests/*.test.mjs` を実行する
 
 序章の地球儀は地図と共通のNatural Earthの輪郭を使い、[描画スクリプト](scripts/globe.mjs)で正射図に投影した装飾図。定量データは本文の図1〜7に示す。
 
-<a name="source-prices"></a>
-
-### 02　[白金族の価格はどう動いたか](https://features.bussei.jp/prices/)
-
-- [USGS MCS 2026 v1.2](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page=148) pp.144–145 の白金族5金属の年平均価格。脚注6にある Engelhard 未加工金属の系列に限定し、2025年推計の前年比を本文と照合した。印刷ページ91の換算係数32,150.7トロイオンス/tを使用。前年比は前年との差を前年の価格で割り、100倍した値。初年の2021年は前年比を表示しない。第三者の価格配信サービスから取得した日次データは含めていない。
-- [Tang et al., Nano Today 62 (2025), 102707](https://doi.org/10.1016/j.nantod.2025.102707) と[名古屋大学の実験解説、pp. 2–3、図2–3](https://www.nagoya-u.ac.jp/researchinfo/result/upload_images/20250318_imass.pdf#page=2)。ZrO₂担持RhのNO雰囲気での観察温度を市販触媒の作動温度に一般化しない。
-- 使用量0.10 gを仮定。1個のRh代（米ドル）＝トロイオンス単価 × 32,150.7 / 1,000,000 × 0.10。2024年14.9836…、2025年18.6474…。丸め前の差額は約3.66ドル。
-
-<a name="source-rarity"></a>
-
-### 03　[レアメタルは本当にレアなのか？](https://features.bussei.jp/rarity/)
-
-- 散布図の両軸は常用対数。資源地図で個別に集計した15元素が対象で、全元素を代表する標本ではない。
-- [Teixeira et al., Nature Communications 17 (2026), 6696](https://doi.org/10.1038/s41467-026-73294-8) の補足表2「Abundance」欄を使用。表の値は既報値の集成であり、2026年に測定した値ではない。15元素すべてを同じ資料で統一し、EUの輸入依存度やリサイクル率は使用しない。スズとタンタルの生産量比は 290,000 / 2,500。1 kgの回収に必要な原料量は回収率80%で品位2 ppmなら625 t、200 ppmなら6.25 t。
-- [JOGMEC、2025年5月15日](https://www.jogmec.go.jp/about/publish/jogmec-news-plus/plus_vol29.html) の日本での定義。[Wang et al., Materials Today Communications 47 (2025), 112980](https://doi.org/10.1016/j.mtcomm.2025.112980) の抄録の化成電圧100 V、面積当たり静電容量243.6 / 21.3 ≈ 11.4。質量当たり容量や製品寿命への換算はしていない。
-
-<a name="source-urban"></a>
-
-### 04　[都市鉱山を重さと金額で比べる](https://features.bussei.jp/urban/)
-
-- 環境省・経済産業省 [小型家電リサイクル制度の施行状況について（令和6年度）](https://www.env.go.jp/council/content/03recycle03/000383080.pdf#page=23)（2026年3月10日）印刷ページ21–22、認定事業者の実績。2024年度の処理量84,761 t、再資源化した金属43,760 t。金、銀、パラジウムは原表のkg、その他はtを1,000倍してkgに統一。金額は2025年6月1日価格による原表の換算額（億円）を用いた。7区分の重量と総量の差45,623 kgは未配賦。合金区分の金額比は公表額1.9/93.8から約2.0%と再計算し原表の2.1%も明示。[合同会議の資料](https://www.meti.go.jp/shingikai/sankoshin/sangyo_gijutsu/resource_circulation/small_appliance_recycling_wg/pdf/003_04_00.pdf#page=5)の約4.4万tとも照合した。同じ制度の集計であり独立した測定ではない。官公庁資料の個別の統計値を引用元明記の上で加工した。
-- 原資料の表示値を直接掛けると、鉄 36,502,000 × 35 ÷ 10⁸ ≈ 12.78 億円、金 254 × 15,627,000 ÷ 10⁸ ≈ 39.69 億円。公表換算額12.6億円・39.8億円との差の理由は未確定。金の再資源化量は処理1 t当たり254,000 / 84,761 ≈ 3.00 g。金品位や回収率と区別。
-- [三菱マテリアル、サステナビリティレポート2025、p. 66](https://ir.mmc.co.jp/ja/sustainability/library/main/02/teaserItems1/0/linkList/0/link/Sustainability_Report_2024_japanese_compressed.pdf#page=67) の手解体、破砕・選別と銅製錬。URLに2024とあるが、取得したPDF表紙は2025。金の段階別歩留まりは仮定値。0.80 × 0.90 = 0.72 と0.85 × 0.90 = 0.765。
-
-<a name="source-self-sufficiency"></a>
-
-### 05　[日本の金属資源の自給率とは？](https://features.bussei.jp/self-sufficiency/)
-
-- 経済産業省の地方税制改正要望の「政策目標の達成状況」から鉱物資源（ベースメタル）欄のみを採録。[令和8年度分、PDF p. 60](https://www.meti.go.jp/main/zeisei/zeisei_fy2026/zeisei_r/chihouzei.pdf#page=60) の2019〜2023年度と [令和7年度分、PDF p. 31](https://www.meti.go.jp/main/zeisei/zeisei_fy2025/zeisei_k/chihozei.pdf#page=31) の2018〜2022年度を別々に表示。隣接する石油・天然ガスの自主開発比率は別指標。目標下限との差は 80 − 各版の最終年度値、期間中の変化は最終年度値 − 初年度値（いずれもポイント）。目標年の値は予測していない。
-- 2022年度には [エネルギー白書2025、第3部第1章第1節](https://www.enecho.meti.go.jp/about/whitepaper/2025/pdf/2_1.pdf#page=3) の37.7%と [2025年政策評価、PDF p. 8](https://www.meti.go.jp/policy/policy_management/seisaku_hyoka/2025/tax/04-kaigaitoshi2.pdf#page=8) の37.0%が併存。後者の2023年度値も34.2%。[審議会資料3、p. 19](https://www.meti.go.jp/shingikai/sankoshin/seizo_sangyo/mining/pdf/001_03_00.pdf#page=19) の4鉱種・価格加重・権益按分を参照。同資料の分母は国内地金生産量、令和8年度要望では金属需要と記載。原料別の再集計は行わず、資料間の差の原因は保留。[令和7年度国税関係、PDF p. 63](https://www.meti.go.jp/main/zeisei/zeisei_fy2025/zeisei_k/kokuzei.pdf#page=63) の統計終了と代替データの記述にも留意した。国の公表統計と資料名・掲載箇所を明記し、比較・注記は本サイトで行った。
-- 鉱業小委員会資料は[2024年10月28日の第1回](https://www.meti.go.jp/shingikai/sankoshin/seizo_sangyo/mining/pdf/001_gijiyoshi.pdf#page=1)。[ICA 2026, p. 5](https://internationalcopper.org/wp-content/uploads/2026/10/ICA-LCA-Global-Summary-2026.pdf#page=5) を参考に乾燥精鉱1,000 t × 銅品位0.25 × 回収率0.96 × 持分0.20 = 48 t。全て仮定した一鉱種の計算で、全国統計への寄与の推定には使わない。経産省資料は公開ページからの直接取得に制限があり、検索で閲覧できた該当表と脚注を照合した。
-
-<a name="source-byproducts"></a>
-
-### 06　[副産物として生まれる金属たち](https://features.bussei.jp/byproducts/)
-
-- 副産物の関係は USGS 2026 印刷ページ 60, 82, 88, 99, 168, 173, 188–189。例示した経路の比率は仮定しない。仮想原料1,000 tの含有量（kg）は濃度（質量ppm）と数値が等しい。
-- [Ibrahim et al., Resources 15 (2026), 104](https://doi.org/10.3390/resources15080104) と[米国DOE、Cadmium Telluride Photovoltaics Perspective Paper、2025年、`3.2.1](https://www.energy.gov/sites/default/files/2025-01/DOE%20SETO%20CdTe%20Photovoltaics%20Perspective%20Paper.pdf#page=14) で回収工程を照合。USGS 2026「Tellurium」p. 189の90%超は過去の生産、p. 188の70%は2025年の世界消費。期間も対象も異なる。
-- [CIAAW 2024の簡略標準原子量](https://ciaaw.org/abridged-atomic-weights.htm) はCd 112.41、Te 127.60。銅を選択したとき、原料中のTeの回収量に (112.41 + 127.60) / 127.60 を掛けた理想組成CdTeの質量を表示。Te 8 kgなら15.05 kg。Cdは十分で、反応・製膜時の損失は考慮していない。
-
-<a name="source-reserves"></a>
-
-### 07　[元素はあと何年使えるのか？](https://features.bussei.jp/reserves/)
-
-- R/Pは世界計の対象が整合し、双方とも有限の確定した数値表記である8元素に限定した。生産計画が初期埋蔵量に届く最初の年は、g>0 で log(1+gR/P) / log(1+g) を切り上げ、g=0 で R/P を切り上げる。価格・回収率の変化や追加埋蔵量はモデルに入らない。
-- USGS 2026、pp. 73・217。初年2,300万t、年増加率2%、埋蔵量9億8,000万tの例で31年末99.46%、32年末103.80%。付録Cの概数から得られる在庫変化と累計生産の和は (980 − 280 + 712) 百万t。新規発見の単独推計には使えない。
-- [BHP、2024年11月18日、スライド57](https://www.bhp.com/-/media/documents/media/reports-and-presentations/2024/241118_chilecoppersitetour_presentation.pdf#page=57) のエスコンディーダの硝酸塩浸出試験。1〜10 mは試験カラムの高さ。報告時点の試験項目と実証設備の状況を扱い、経済性や埋蔵量の増加を実績に含めない。
-
-## 材料の性能と限界
-
-2026年12月30日確認。以下の論文と資料の数値をもとに独自の説明、計算と図解を作成。MDPI各論文は[CC BY](https://creativecommons.org/licenses/by/4.0/)、Tu、Li各論文は[CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)。CryoHeatFlowの配布物はGPLv3。原著の図版やコードの転載はせず、公開された物性値・係数と測定条件を参照した。メーカー資料、技術報告書、論文、配布データは各リンク先の利用条件に従う。
-
-<a name="source-carbon-fiber"></a>
-
-### 08　[炭素繊維の強度と弾性率はどう違う？](https://features.bussei.jp/carbon-fiber/)
-
-- [Toray Carbon Fibers Europe, Typical Fiber Properties, AQ. 863, 2024年7月、p. 1](https://toray-cfe.com/wp-content/uploads/2025/02/Torayca-Typical-Fibers-Properties.pdf#page=1)。URLの年と資料の発行年は異なる。T300、T700SC、T800H、T1000G、M40J、M60Jの引張強度（MPa）、引張弾性率（GPa）、密度（g/cm³）を抽出。樹脂含浸ストランドの代表値。強度、弾性率をそれぞれ密度で割ると、数値の単位は kN·m/kg、MN·m/kg。100 MPaでの弾性ひずみ（%）は 10/E（EはGPa単位）。
-- 長さ L、質量 m、密度 ρ の一様な束で F = (σ/ρ)m/L、ばね定数 k = (E/ρ)m/L²。荷重の均等分担を仮定。1 m、1 gでのT1000GとM60Jの破断荷重比は1.79、逆順の剛性比は1.87。樹脂や織り方を含む積層板の値には外挿しない。
-- [Yuほか、Nanomaterials 15 (2025) 1335](https://doi.org/10.3390/nano15171335)、§§2–3、表1と図4–5。0GF、10GF、15GFの面内結晶子サイズと10GFの単繊維引張試験。実験の延伸率を市販品の製法には対応付けない。
-
-<a name="source-hardness"></a>
-
-### 09　[ダイヤモンドの硬さはどう測る？](https://features.bussei.jp/hardness/)
-
-- [Tuほか、Nature Communications 16 (2025) 11303](https://doi.org/10.1038/s41467-025-66456-7) の [Source Data（XLSX）](https://pmc-oa-opendata.s3.amazonaws.com/PMC12722708.1/41467_2025_66456_MOESM5_ESM.xlsx)。Fig.2aはHSD-1の5荷重、Fig.2bは9.8 Nでの6試料。各行は試験力または試料名、硬さの平均、標準偏差。図2の注記では各7回。9.8 NにおけるHSD-1の標準偏差は表示桁の短いFig.2bを使用。表中のGPaは小数第1位に丸めた。
-- Methodsの式(1)を用い、2方向の平均対角線 d（µm）を √(1854.4 F/H) で逆算。FはN、HはGPa。HSD-1で9.34 µm。平均硬さの逆算値は生の圧痕寸法とは区別。仮定した読みの変化率 δ に対する硬さの変化率は (1+δ)⁻²−1。図はこの関係を描いた独自の模式図。
-- [Jaworska、Materials 18 (2025) 634](https://doi.org/10.3390/ma18030634) 表3のTiC結合相を用いたダイヤモンド複合材料。焼結体の試験値は上の荷重別系列に加えていない。
-
-<a name="source-wire"></a>
-
-### 10　[銅線とアルミ線、同じ抵抗ならどちらが軽い？](https://features.bussei.jp/wire/)
-
-- [Stamoulisほか、Energies 19 (2026) 6019](https://doi.org/10.3390/en19246019) 表5。20℃における銅、アルミの代表抵抗率 1.68×10⁻⁸、約2.82×10⁻⁸ Ω·m を10⁶倍して Ω·mm²/m に、密度 8,960、約2,700 kg/m³ を1,000で割り g/cm³ に換算した。特定の電線規格の保証値ではない。
-- 断面積 A（mm²）、長さ L（m）で抵抗 ρL/A（Ω）、質量 DAL/1000（kg）、直径 2√(A/π)（mm）。アルミの断面積は、同一抵抗なら銅の断面積に抵抗率比 Al/Cu、同一質量なら密度比 Cu/Al を掛ける。等金属費での単価比は質量比の逆数。100 m・銅10 mm²・等抵抗でアルミは16.79 mm²、4.532 kg。
-- [Qiuほか、Materials 19 (2026) 5465](https://doi.org/10.3390/ma19245465) のAl/Cu超音波接合に関する整理（文献152の箇所）。25℃から200 Aで5分。荷重0、750 Nに対する終点での20 mm区間の概算抵抗に電流の二乗を掛けた。平均電力や接触抵抗単体と混同しない。
-
-<a name="source-thermal"></a>
-
-### 11　[銅の熱伝導率は低温でどう変わる？](https://features.bussei.jp/thermal/)
-
-- [CryoHeatFlow 1.1.0、2026年5月1日](https://pypi.org/project/cryoheatflow/1.1.0/) のソース配布版、cryoheatflow/conductivity.py 内の k_cu_rrr50、k_cu_rrr100、k_al6061、k_ss の係数と関数形。既存のNIST近似式を収録した版であり、2026年の新規実測値ではない。共通の4〜300 Kに限定し、鋼種間の差を推定しない。アルミと鋼はlog₁₀(T)の多項式、銅は√Tの有理式からlog₁₀(k)を求める。
-- 断面積10⁻⁶ m²、長さ0.1 m。側面での熱交換・内部発熱・接触熱抵抗を省き、低温端から300 Kまで k(T) を0.25 K間隔の台形則で積分して10⁻⁵ mを掛けた。低温端10 Kのとき、RRR 100、50、6061-T6、鋼の順に1.8781、1.5795、0.3227、0.0303 W。300 Kのとき全て0 W。
-- [Neumann・Brchnelova、Aerospace 11 (2024) 177](https://doi.org/10.3390/aerospace11030177) の冷却板とRRR、[Zhuほか、cMat、2026年12月5日オンライン公開](https://doi.org/10.1002/cmt2.70061) の銅の熱輸送・散乱の解説。[Monchau、THEMACS、2025年5月、pp. 1–3](https://themacs-engineering.com/wp-content/uploads/2025/05/Mesure-de-la-conductivite-thermique-du-cuivre-en-condition-cryogeniques-en-GB.pdf) の測定系と50 K未満の制限。近似式の校正には用いていない。
-
-<a name="source-magnets"></a>
-
-### 12　[ネオジム磁石の「強さ」とは？](https://features.bussei.jp/magnets/)
-
-- [Zhangほか、Metals 16 (2026) 1119](https://doi.org/10.3390/met16101119) §2、表1、図1、微細組織の観察と考察。室温、最大印加磁場7 T、配向と平行。3試料ずつ、各試料で3測定の中央値を採用。元の磁石、900℃・10時間の拡散後、さらに500℃・2時間の焼鈍後の順。原表の kOe、kGs、MGOe と±表記を使用し、誤差の定義は推定しない。
-- 変化率は 100×(新しい値−基準値)/基準値。固有保磁力は初期値8.95 kOeを基準に+170.84%、拡散後23.20 kOeを基準に+4.48%。いずれも終点は24.24 kOe。[Wangほか、Materials 18 (2025) 736](https://doi.org/10.3390/ma18040736) の温度別試験は別の拡散源を用いた例。温度特性の代入には使わない。
-
-<a name="source-melting"></a>
-
-### 13　[融点が約4,000℃なら何度まで使える？](https://features.bussei.jp/melting/)
-
-- [Quほか、Nanomaterials 16 (2026) 693](https://doi.org/10.3390/nano16110693) 表1、Carbidesの融点（℃）4件。ケルビンへの換算は273.15を加算し、整数に丸めた。個々の融点の誤差範囲は補わない。
-- [Zhengほか、Metals 15 (2025) 925](https://doi.org/10.3390/met15080925) §2、表1、§§3–4。HfCの割合は質量%。線損耗速度を厚さ（mm）/貫通時間（s）で再計算。15%材は5.1/241 ≈ 0.02116 mm/sで、報告値0.0211と公表桁からの再計算値0.0212を併記した。10%材と20%材の比には丸める前の商を用いた。
-- 同じ論文の抄録は酸素・アセチレン炎、方法欄はArとH₂の直流プラズマ。どちらかを確定したとせず、組成・相対密度が異なる4試料の比較に限定。使用上限温度、長時間の耐久性や試験雰囲気に外挿しない。
-
-<a name="source-superconductivity"></a>
-
-### 14　[超伝導の臨界温度、常圧と高圧で何が違う？](https://features.bussei.jp/superconductivity/)
-
-- [Qiほか、Materials 17 (2024) 1903](https://doi.org/10.3390/ma17081903) 表2、無添加MgB₂（S5）の報告値38.0 Kと幅0.8 K。[Jukna、Materials 18 (2025) 3890](https://doi.org/10.3390/ma18163890) の四端子測定法と加工前のYBCO薄膜。10 µAで抵抗低下の10〜90%を結ぶ直線と常伝導部分の外挿線の交点。
-- [Liほか、Nature Communications 17 (2026) 3276](https://doi.org/10.1038/s41467-026-69660-1) 図1〜3。LSP327は (La,Pr)₃Ni₂O₇/(La,Sr)₃Ni₂O₇ 積層膜。S3の常圧、5、7 GPaについて著者の定義に従った開始温度を採用。5 GPaで開始47.1 Kとゼロ5.3 Kの差は41.8 K。常圧では1.5 Kにも残留抵抗率あり。ゼロ抵抗の未観測を0 Kとして扱わない。
-- [Songほか、Nature、2026年12月16日オンライン公開](https://doi.org/10.1038/s41586-026-11438-y) の[公開抄録](https://pubmed.ncbi.nlm.nih.gov/43199571/)。La–Sc–Hの圧力範囲195〜268 GPa、開始270 K超、ゼロ抵抗の最高温度は冷却262 K、昇温287 K。グラフは冷却側を使用。圧力範囲の端を当該測定点とみなさず、単一試料の履歴とも解釈しない。
-
-## 製品から読み解く材料科学
-
-<a name="source-phone"></a>
-
-### 15　[スマホの中で元素は何をしているか](https://features.bussei.jp/phone/)
-
-- [USGS General Information Product 167](https://pubs.usgs.gov/gip/0167/gip167.pdf#page=1)（2016年9月）の部位と材料の用途を独自の模式図にまとめた。電極と基板の材料は製品構成の例。[Vats & Singh (2015)](https://doi.org/10.1016/j.wasman.2015.06.002) の抄録で確認した携帯電話基板の分析値を使用。質量g × 質量百分率 ÷ 100 × 1,000 で含有量mgを得る。試料間の範囲を信頼区間と解釈しない。
-
-<a name="source-ev-minerals"></a>
-
-### 16　[電気自動車に必要な鉱物は本当に6倍？](https://features.bussei.jp/ev-minerals/)
-
-- IEA (2021), [Minerals used in electric cars compared to conventional cars](https://www.iea.org/data-and-statistics/charts/minerals-used-in-electric-cars-compared-to-conventional-cars), IEA, Paris, 5 May, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。75 kWh、NMC622正極、黒鉛負極で鉄鋼・アルミを除く車両全体。[報告書の要旨](https://www.iea.org/reports/the-role-of-critical-minerals-in-clean-energy-transitions/executive-summary) と [pp. 90–91](https://www.iea.org/files/ffd2a83b-8c30-4e9d-980a-52b6d9a86fdc/TheRoleofCriticalMineralsinCleanEnergyTransitions.pdf#page=91) を参照。
-- 品目別の小数第1位の値は [Pencea (2023) 表4、p. 65](https://www.globeco.ro/wp-content/uploads/vol/split/vol_11_no_1/geo_2023_vol11_no1_art_007.pdf#page=5) から取得し、[Minerals Council of Australia (2023) 図20、p. 31](https://minerals.org.au/wp-content/uploads/2023/10/Future-Critical_Meeting-the-minerals-investment-challenge_2023.pdf#page=31) の品目別数値と照合。両方ともIEAに由来し、独立した車両調査2件ではない。単位はIEAと表4のkg/台を採用。表4のダッシュは null とし、掲載された値だけを0.1 kg単位で足す。両車に同じ品目選択を適用。206.7/33.6、140.4/33.6、77.8/33.6の3通り。用途例と再集計は本サイトの作図で、電池設計の変更や現在の平均車両を表さない。
-- [米国DOE、Critical Materials Assessment (2023)、§2.1.3.1](https://www.energy.gov/sites/default/files/2023-07/doe-critical-material-assessment_07312023.pdf#page=41) と [IEAのモーター解説、p. 132](https://www.iea.org/files/0b32e014-f1c6-43f6-9c9f-ee9bfc8c2e65/Whatnextfortheglobalcarindustry.pdf#page=132) により用途を確認。[Global EV Outlook 2026](https://www.iea.org/reports/global-ev-outlook-2026/electric-vehicle-batteries) では2025年の容量ベースのシェアと注記を参照した。
-
-<a name="source-high-k"></a>
-
-### 17　[半導体にハフニウムを使う理由](https://features.bussei.jp/high-k/)
-
-- [Mistry ほか、IEDM 2007](https://doi.org/10.1109/IEDM.2007.4418914) の抄録と製造工程、[Intelの2007年1月28日の発表](https://www.intel.com/pressroom/archive/releases/2007/20070128comp.htm) と [高誘電率膜の解説](https://www.intel.com/pressroom/kits/advancedtech/doodle/ref_HiK-MG/high-k.htm) を照合。漏れ電流の比較は1月の発表値を採用し、異なる構造・条件の倍率と混ぜない。図は機能別に再構成し、配線は9層中1層のみ。ゲート電極の元素や絶縁膜の詳細組成は特定していない。
-- 独立した測定例 [Dorvel ほか、ACS Nano (2012)、図1DとEOTの式](https://libna.mntl.illinois.edu/pdf/publications/141_dorvel.pdf#page=4)。平行板で EOT = Σ(3.9 tᵢ/kᵢ)。EOT = 1.0 nmを固定し、図では単層の比誘電率を仮定。本文の界面層0.4 nmも試算であり、実製品の仕様ではない。電流のモデルは含めていない。
-
-<a name="source-rack-power"></a>
-
-### 18　[AIデータセンターでなぜ直流800 Vを使うのか？](https://features.bussei.jp/rack-power/)
-
-- [NVIDIA、2025年5月20日発表](https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/) の54 V、1 MW時の銅母線最大200 kgという仮想例と [配電方式](https://developer.nvidia.com/blog/building-the-800-vdc-ecosystem-for-efficient-scalable-ai-factories/) を参照。[TI SSZTD83B、p. 1](https://www.ti.com/lit/ta/ssztd83b/ssztd83b.pdf#page=1) はGaNの用途を参照し、同資料の48 Vの例は54 Vの銅量として使わない。[Zhang & Feng (2026) §§2.1–2.3](https://doi.org/10.3390/electronics15235508) の電流値との比較も行った。
-- [OpenStax Physics 第19章](https://openstax.org/books/physics/pages/19-key-equations) の式を用い、I [A] = 1000 × P [kW] / V [V]、発熱 [W] = I² × 往復抵抗 [µΩ] × 10⁻⁶。損失率の分母は負荷端電力。800 Vと54 Vで抵抗と負荷が同じなら発熱比は (54/800)²。100〜1000 kW、1〜30 µΩは可視化用の独自の仮定で、装置仕様・設計値ではない。電力変換・冷却・接触抵抗の内訳は推計しない。
-
-<a name="source-airframes"></a>
-
-### 19　[ボーイング787の複合材は機体の何％？](https://features.bussei.jp/airframes/)
-
-[Boeing · 787 ARFF, Composite structure trends, slide 4](https://www.boeing.com/content/dam/boeing/v2/airports/arff/787_composite_arff_data_2025.pdf#page=4) ／ [US GAO · Aviation and Climate Change (2009), GAO-09-554, p. 25](https://www.gao.gov/assets/gao-09-554.pdf#page=30) ／ [US GAO · Aviation Safety (2011), GAO-11-849, pp. 4–7, Figs. 1–2](https://www.gao.gov/assets/gao-11-849.pdf#page=10)
-
-Boeingのスライド4の複合材比率は747、757/767、777、787の順に1、3、11、50％。GAO-09-554本文p.25は777で12％、787で50％。GAO-11-849のp.6でエンジンを除外することを確認。777と787の差を別々に計算。二つの原資料の777を平均したり機種別の空虚重量に掛けたりしない。
-
-<a name="source-motor-core"></a>
-
-### 20　[モーターの鉄損は回転数だけで決まる？](https://features.bussei.jp/motor-core/)
-
-[Kimball · Synchronous Machines (2026), Eq. 1](https://ece.mst.edu/media/academic/ece/documents/coursenotes/ee3501electromechanics-new/EE3501_5_6__EE3541_7_8__Synchronous_Machines.pdf#page=1) ／ [JFE Steel · Super Core F1E-002, product specifications, 10JNEX900, PDF p. 10](https://www.jfe-steel.co.jp/en/products/electrical/catalog/f1e-002.pdf#page=10) ／ [Yoshizaki et al. · JFE Giho 52 (2023), pp. 41–46, Evaluation Techniques for Motor Characteristics](https://www.jfe-steel.co.jp/research/giho/052/pdf/052-08.pdf#page=1)
-
-P極・N rpmで f = PN/120 Hz。400 HzならN = 48,000/P。10JNEX900（0.10 mm）の正弦波1 T、400 Hzでの上限を確認。加工試験に用いた20JNEH1500と10JNHF600は別の鋼種。磁極の配置は模式図で、鉄損の周波数内挿は行わない。
-
-## 科学史・技術史
-
-<a name="source-element-history"></a>
-
-### 21　[元素の発見年はどう決まる？](https://features.bussei.jp/element-history/)
-
-- NCBI [PubChem Periodic Table CSV](https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/CSV) から原子番号、記号、英名、YearDiscovered の事実情報のみ抽出。原子番号順で118行。Ancient の13件は null で保持し、残り105件を数値年以下で集計した。現在の周期表と日本語名を用いた。過去の周期表やその年に単離できた元素数を再現するものではない。
-- [英国王立化学会の Al の歴史](https://periodic-table.rsc.org/element/13/) と対照。Nh の観測と同定は理研の [2015年発表](https://www.riken.jp/en/news_pubs/research_news/pr/2015/20151231_1/) と [2016年発表](https://www.riken.jp/pr/news/2016/20161130_1/)、[IUPACの認定](https://iupac.org/discovery-and-assignment-of-elements-with-atomic-numbers-113-115-117-and-118/) と [名称・記号の発表](https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/) を区別。年の差は暦年の引き算。
-
-<a name="source-materials-timeline"></a>
-
-### 22　[石器から半導体まで、材料の歴史をどう区切る？](https://features.bussei.jp/materials-timeline/)
-
-[UNESCO · Neolithic Site of Çatalhöyük, no. 1405, East Mound](https://whc.unesco.org/en/list/1405/) ／ [ICOMOS · WHC-12/36.COM/INF.8B1 (2012), Çatalhöyük, description](https://whc.unesco.org/document/152590#page=2) ／ [Historic England · England’s Historic Periods, Bronze and Iron Ages](https://historicengland.org.uk/listing/the-list/historic-periods) ／ [Computer History Museum · The Silicon Engine, 1947, point-contact transistor](https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/) ／ [Computer History Museum · The Silicon Engine, 1954, silicon transistors](https://www.computerhistory.org/siliconengine/silicon-transistors-offer-superior-operating-characteristics/)
-
-東丘の期間はUNESCO記載の7400〜6200 BCE、イングランドの区分はHistoric Englandのページで指定された境界を使用。1947年と1954年は出来事。BCEは負数、CEは年数から1を引いた通し座標に変換し、紀元0年を挟まない。端年を厳密な物質移行年とはみなさない。
-
-<a name="source-energy-product"></a>
-
-### 23　[ネオジム磁石はどう強くなった？](https://features.bussei.jp/energy-product/)
-
-- [Sagawa ほか (1984) 抄録](https://doi.org/10.1063/1.333572)、[Kaneko ほか (2000) 図12](https://www.jstage.jst.go.jp/article/jjspm1947/47/2/47_2_139/_pdf#page=5)、[Rodewald ほか (2002) 抄録](https://doi.org/10.1109/TMAG.2002.803075)、[Kuniyoshi ほか (2004) §4、図7](https://www.jstage.jst.go.jp/article/jjspm1947/51/9/51_9_698/_pdf#page=4) から焼結体の例を抽出。2000年の量産材と研究試料は区別し、研究試料の444 kJ/m³を [同年のIEEE論文](https://doi.org/10.1109/20.908767) と照合。2002年の残留磁気分極は H = 0 での値として Bᵣ に使用した。発表年で整理し、年次最高値・市場平均・温度補正済み比較とはしていない。
-- [日本磁気学会「永久磁石と応用」第1回、図1-13](https://www.magnetics.jp/wp-content/uploads/PermanentMagnets_1.pdf#page=8) を参考に磁気分極一定の独自モデルを作図。B = Bᵣ × スライダーの割合、|H| = (Bᵣ − B)/μ₀。μ₀ ≈ 4π × 10⁻⁷ H/m。T × kA/m は kJ/m³。直線モデルの最大値 Bᵣ²/(4μ₀) は J/m³ なので1000で割る。論文値を曲線から逆算したものではない。
-
-<a name="source-bit-density"></a>
-
-### 24　[ハードディスクの1ビットはどれほど小さい？](https://features.bussei.jp/bit-density/)
-
-[Computer History Museum · The Storage Engine, 2014, areal density](https://www.computerhistory.org/storageengine/hdd-areal-density-reaches-1-terabit-sq-in/) ／ [Seagate · One Terabit per Square Inch (2012), HAMR demonstration](https://investors.seagate.com/news/news-details/2012/Seagate-reaches-One-Terabit-per-Square-Inch-Milestone-in-Hard-Drive-Storage-with-New-Technology-Demonstration/default.aspx) ／ [Seagate · TP707-1-1712US (2017), From PMR to SMR to HAMR](https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/ti-dm/tech-insights/en-us/docs/TP707-1-1712US_HAMR.pdf#page=3)
-
-IBM 350の100 × 20、IBM 3330の4,040 × 192 ≈ 78万を博物館資料と照合。Seagateの実証値が超えた1 Tb/in²を10¹²とする。1 in = 25,400,000 nm。長さへの換算はDの平方根で割り、棒の長さをlog₁₀（一辺/nm）÷ 6で表示。2012年は実証年で、製品化を示す点ではない。
-
-<a name="source-chip-scaling"></a>
-
-### 25　[トランジスタは微細化で何倍に増えた？](https://features.bussei.jp/chip-scaling/)
-
-[Intel · History of Intel Chips (2012), 327635-001US, entries 1, 4–8](https://www.thailand.intel.com/content/dam/www/public/us/en/documents/corporate-information/history-intel-chips-timeline-poster.pdf#page=1) ／ [Bohr & Mistry · Intel’s 22 nm Transistor Technology (2011), slides 5, 14](https://www.intel.com/content/dam/www/public/us/en/documents/presentation/revolutionary-22nm-transistor-technology-presentation.pdf#page=14)
-
-Intel年表の番号1、4〜8。暦年順を明示。トランジスタ数は4004の2,300で割り、製造寸法からは同じ面積を仮定して(10 µm / d)²を求める。286と386は公称寸法が等しい。22 nmの立体構造は別資料で説明し、倍率の計算対象外。
-
 <a name="source-nobel"></a>
 
-### 26　[ノーベル物理学賞でたどる量子トンネル効果](https://features.bussei.jp/nobel/quantum-tunneling/)
+### 物質の常識を変えた発見　第2章　[ノーベル物理学賞でたどる量子トンネル効果](https://features.bussei.jp/nobel/quantum-tunneling/)
 
-2026年12月31日確認。[第2章 2-2](https://features.bussei.jp/nobel/quantum-tunneling/)と資料一覧26は同じ記事。[計算と段落別の出典](quantum-tunneling.mjs)・[検算](tests/routes.test.mjs)。以下の論文から数値と条件を読み、式、図表、説明は独自に作成した。論文や講演録の画像・原図・本文は再配布しない。
+2026年12月31日確認。[計算と段落別の出典](quantum-tunneling.mjs)・[検算](tests/routes.test.mjs)。以下の論文から数値と条件を読み、式、図表、説明は独自に作成した。論文や講演録の画像・原図・本文は再配布しない。
 
 - 図1は[公式API](https://api.nobelprize.org/2.1/nobelPrizes?nobelPrizeYear=1956&yearTo=2025&nobelPrizeCategory=phy&limit=100) と各年の授賞理由で照合。物理学賞1956、1972、1973、1985、1986、2000、2007、2014、2025年の9件で受賞者は延べ24名、実人数23名。Bardeenは1956、1972年に受賞した。分類は編集部による。1973年は複数テーマに属する。
 - 図2は探針と試料の距離に対する矩形障壁近似。[BinnigとRohrerの講演](https://www.nobelprize.org/uploads/2018/06/binnig-lecture.pdf)、[NIST SP 959](https://physics.nist.gov/cuu/pdf/wallet_2022.pdf) を参照。nmからm、eVからJに換算し、距離を増す前との電流比で比較する。
@@ -252,105 +406,6 @@ Intel年表の番号1、4〜8。暦年順を明示。トランジスタ数は400
 - 図7は [Kimら (2026)](https://doi.org/10.1038/s41598-026-46352-w) の[表1](https://pmc.ncbi.nlm.nih.gov/articles/PMC13260367/)。乾式加工の平均抵抗は表1の4.39 kΩと本文の3.92 kΩが一致しない。3条件を同じ表から採り、本文中に相違を明記。膜厚と容量の比較は [Langら (2026) 図3](https://doi.org/10.3390/nano16100569) を参照。
 - 図8は [Kwonら (2026) 図3、4と表1](https://doi.org/10.1038/s41598-026-70944-1)。Δ = 0.158 meV、E_C/h = 240 MHz。200 MHzは仮定。室温抵抗を用いた推定で、各素子の分光実測値ではない。抵抗調整と緩和時間の測定では試料を区別した。
 - 図9は [Djordjevicら (2025) Fig. 1 と Methods の Quantum devices](https://doi.org/10.1038/s41467-025-56413-9)。1系統の第1シャピロステップに接合N個を設定し、V = Nhf/(2e)、Rʜ = h/(2e²)、I = V/Rʜ とした独自の計算。70 GHzとN=128、512、1024は例示。原報の電流比較器による変換と区別する。2026年12月31日に書誌と原著照合。図3の筆頭著者名をLangに訂正した。
-
-## 環境・エネルギー
-
-<a name="source-aluminium-energy"></a>
-
-### 27　[アルミ1 kgの再生でエネルギーはどれだけ減る？](https://features.bussei.jp/aluminium-energy/)
-
-[International Aluminium Institute · Aluminium recycling saves 95% of the energy, 2019 basis and data sources](https://international-aluminium.org/landing/aluminium-recycling-saves-95-of-the-energy-needed-for-primary-aluminium-production/) ／ [US DOE · Energy Requirements for the U.S. Aluminum Industry, secondary aluminium, §8.3.1](https://www1.eere.energy.gov/manufacturing/resources/aluminum/pdfs/al_theoretical.pdf#page=84)
-
-IAIが比較した2019年の世界の新地金186 GJ/tと再生地金8.3 GJ/t。再生地金の調査地域、年、対象合金の違いは原資料のデータ源を参照。1 GJ/t = 1 MJ/kg、kWh換算は3.6で割る。質量分率rで線形補間。削減率100 × (186 − 8.3) / 186 ≈ 95.5％。追加的な混合作業や組成補正は考慮しない。
-
-<a name="source-steel"></a>
-
-### 28　[水素で鉄をつくるとCO₂はどこで出る？](https://features.bussei.jp/steel/)
-
-[worldsteel · Sustainability Indicators 2026, pp. 5, 12, indicator 1b](https://worldsteel.org/wp-content/uploads/Sustainability-Indicators-2026.pdf#page=5) ／ [worldsteel · Raw materials, iron ore and steel scrap](https://worldsteel.org/about-steel/raw-materials/) ／ [Vogl, Åhman & Nilsson · J. Cleaner Prod. 203 (2018), 736–745, base case, DOI 10.1016/j.jclepro.2018.08.279](https://doi.org/10.1016/j.jclepro.2018.08.279)
-
-worldsteelの2026年版pp.5,12のCO₂指標1b（2023〜2025年）を採用し、温室効果ガスのCO₂換算量を表す1aと区別。水素直接還元は別枠で、原著の3.48 MWh/t溶鋼 × 電力排出係数（g CO₂/kWh）÷ 1,000 = t CO₂/t溶鋼。製造工程全体の原単位と引き算しない。
-
-<a name="source-batteries"></a>
-
-### 29　[電池材料の性能と資源制約](https://features.bussei.jp/batteries/)
-
-- [CIAAW 2024](https://ciaaw.org/abridged-atomic-weights.htm) の簡略標準原子量から計算に使う7つの代表値を手入力した。Li 6.94、O 15.999、P 30.974、Mn 54.938、Fe 55.845、Co 58.933、Ni 58.693。理想組成と命名は [米国DOE 2022 §1.1.1](https://www.energy.gov/sites/default/files/2022-02/Energy%20Storage%20Supply%20Chain%20Report%20-%20final_0.pdf#page=17)、[Liほか](https://www.osti.gov/pages/servlets/purl/1579926#page=3)、[Padhiほか](https://doi.org/10.1149/1.1837571)。[IEA 2025](https://www.iea.org/reports/global-ev-outlook-2025/electric-vehicle-batteries) の比較はパック単位。活物質の質量比からエネルギー密度を算出していない。
-
-<a name="source-solar"></a>
-
-### 30　[ペロブスカイト太陽電池の変換効率はどこまで伸びた？](https://features.bussei.jp/solar/)
-
-- DOE/NLR/ALLIANCE [Best Research-Cell Efficiency Chart](https://www.nlr.gov/pv/cell-efficiency) の掲載ページ更新日2026年12月15日。[XLSX](https://www.nlr.gov/docs/libraries/pv/cell-efficiency-data-table.xlsx) の PIP & NREL data から、Eff. Chart Cell Type が Perovskite cells または Perovskite/Si、Suns が1の行を抽出。全567件から各26、18件。図本体への採否とは独立に抽出し、年・区分が同じ行も残した。Year は測定年、効率は Combined efficiency (%) を小数第2位まで保持。欠測年の補間なし。区分ごとに指定年までの最大値を取り、同率なら元表で先の行を示す。片方が空なら差は表示しない。
-- [ガイド PDF pp. 4–5](https://www.nlr.gov/docs/libraries/pv/nrel-record-cell-efficiency-data-table-guide.pdf#page=4) に従い ap と da を区別。DA は da に統一、面積区分の空欄3件は全記録のみに含めた。#397 の面積「0. 0955」は内部空白を除去。IDは先頭のゼロを省略。0.95〜1.05 cm² は本記事で設けた範囲で規格値ではない。標準的な測定条件は 1000 W/m²、25 ℃、AM1.5G。各試験所の不確かさを一律の絶対誤差には換算しない。出力 [mW] = 放射照度 [W/m²] × 面積 [cm²] × 10⁻⁴ × 効率 [%] / 100 × 1000。
-- #491 は [Al-Ashouri ほか、Science (2020)](https://pubmed.ncbi.nlm.nih.gov/33303611/)、#560 は [Solar cell efficiency tables 第68版 表2](https://doi.org/10.1016/j.joule.2026.102494)、#567 は [LONGiのESTI認証発表](https://www.longi.com/en/news/crystalline-silicon-perovskite-tandem-solar-cell-new-world-efficiency-2026/) と照合。吸収層の役割は [米国エネルギー省](https://www.energy.gov/cmei/systems/perovskite-research-directions) を参照。データの利用条件は元ブックの Disclaimer 全文を records.mjs、日英の該当HTML、[公開用原文](https://features.bussei.jp/solar-notice.txt) に収録。二次集計と図の作成は本サイトによる。
-
-<a name="source-electrolysis"></a>
-
-### 31　[水電解に白金族は何kg必要か？](https://features.bussei.jp/electrolysis/)
-
-[US DOE · Technical Targets for PEM Electrolyzer Stacks and Systems, status and targets, notes c–g](https://www.energy.gov/cmei/fuels/technical-targets-proton-exchange-membrane-electrolysis) ／ [US DOE · Hydrogen Production: Electrolysis, polymer electrolyte membrane](https://www.energy.gov/cmei/fuels/hydrogen-production-electrolysis)
-
-DOEの両電極合計とシステム消費電力量の2行を使用。2022年の現状値、2026年の目標、最終目標の組はそれぞれ(0.8, 55)、(0.1, 51)、(0.03, 46)。MW × g/kW = kg、MW × 1,000 ÷ (kWh/kg) = kg/h。スタック定格とシステム入力を独立に仮定。元素別の装填量、年間更新需要、実プラントの稼働率は求めていない。
-
-<a name="source-scrap"></a>
-
-### 32　[鉄スクラップに銅が混じると何が困る？](https://features.bussei.jp/scrap/)
-
-[Daehn, Serrenho & Allwood · Metall. Mater. Trans. B 50 (2019), introduction, DOI 10.1007/s11663-019-01537-9](https://link.springer.com/article/10.1007/s11663-019-01537-9) ／ [worldsteel · Raw materials, iron ore and steel scrap](https://worldsteel.org/about-steel/raw-materials/) ／ [Graedel et al. · What Do We Know About Metal Recycling Rates? (2011), abstract](https://pubs.usgs.gov/publication/70034205)
-
-初期質量1,000 kg、銅4 kg。分離率r、残る銅c = 4(1 − r) kg、残る金属m = 996 + c kg、追加する鉄中のCu質量分率b、目標上限a = 0.001。追加量は max(0, (c − am)/(a − b)) kg。bは0、0.0002、0.0005の仮定。銅以外の損失なし。実製品の合否は鋼種別の規格で別途確認する。金属の使用済み製品からのリサイクル率は2011年の推定。
-
-## 研究者向けのデータ特集
-
-<a name="source-research-map"></a>
-
-### 33　[物性物理の論文は世界のどこから？](https://features.bussei.jp/research-map/)
-
-[OpenAlex Works · 3104, 2024, affiliations](https://api.openalex.org/works?filter=primary_topic.subfield.id:3104,publication_year:2024,type:article&group_by=authorships.countries) ／ [OpenAlex Works · 3104, 2019, affiliations](https://api.openalex.org/works?filter=primary_topic.subfield.id:3104,publication_year:2019,type:article&group_by=authorships.countries) ／ [OpenAlex Works · 2505, 2024, affiliations](https://api.openalex.org/works?filter=primary_topic.subfield.id:2505,publication_year:2024,type:article&group_by=authorships.countries) ／ [OpenAlex · Group, how work counts are grouped](https://help.openalex.org/api/grouping/) ／ [OpenAlex · Topics and primary topics](https://help.openalex.org/data/topics/) ／ [Natural Earth · Admin 0, 1:110m](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/)
-
-OpenAlex Worksで主題の下位分野を[3104](https://api.openalex.org/subfields/3104)、[2505](https://api.openalex.org/subfields/2505)と確認。上記3つの集計URLの応答を順に `.cache/oa38.json`、`.cache/oa19.json`、`.cache/oaChem.json` として保存した。分母はmeta.count。全group_byの合計を別に表示し、上位10件を地図と表に掲載。共著国へはそれぞれ1件。所属不明を総数から引いていない。地図は第1回と同じNatural Earthのパブリックドメインの境界。国籍や研究実施地を推定しない。
-
-<a name="source-title-trends"></a>
-
-### 34　[グラフェンとMXene、論文数の伸びは？](https://features.bussei.jp/title-trends/)
-
-[OpenAlex · graphene, 2015–2025](https://api.openalex.org/works?filter=title.search:graphene,from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article&group_by=publication_year) ／ [OpenAlex · perovskite, 2015–2025](https://api.openalex.org/works?filter=title.search:perovskite,from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article&group_by=publication_year) ／ [OpenAlex · mxene, 2015–2025](https://api.openalex.org/works?filter=title.search:mxene,from_publication_date:2015-01-01,to_publication_date:2025-12-31,type:article&group_by=publication_year) ／ [OpenAlex · Search, stemming and exact search](https://help.openalex.org/api/searching/) ／ [Naguib et al. · Adv. Mater. 23 (2011), 4248–4253, DOI 10.1002/adma.201102306](https://pubmed.ncbi.nlm.nih.gov/21861270/)
-
-上記3語のAPI結果を順に `.cache/graphene.json`、`.cache/oa38b.json`、`.cache/mxene.json` として保存。2015-01-01〜2025-12-31のtype:articleを年別集計。title.searchはAPIの応答でdisplay_name.searchに正規化。語幹処理があり、論文は検索語間で重なり得る。各語の11年の合計は154,573、74,156、18,267件。比較は2025年÷基準年と差の両方で示す。
-
-両記事は[OpenAlex](https://openalex.org/)の公開書誌データ（CC0）の集計で、照会先は更新される。件数は取得日現在のスナップショットを `archive-data.mjs` に保持した。後日取得した件数との差があれば、収録の変化、分類、検索仕様を先に確認する。
-
-<a name="source-alloy-space"></a>
-
-### 35　[合金の「未探索」はどう見分ける？](https://features.bussei.jp/alloy-space/)
-
-[Borg et al. · Scientific Data (2020), 10.1038/s41597-020-00768-9, Methods and Data Records](https://www.nature.com/articles/s41597-020-00768-9) ／ [Citrine Informatics · MPEA_dataset.csv, d31e251, FORMULA](https://github.com/CitrineInformatics/MPEA_dataset/blob/d31e2510cccc3fb9e79d43ad62652f64ef8c2c5e/MPEA_dataset.csv)
-
-[固定版CSV](https://raw.githubusercontent.com/CitrineInformatics/MPEA_dataset/d31e2510cccc3fb9e79d43ad62652f64ef8c2c5e/MPEA_dataset.csv)を `.cache/mpea38c.csv` に保存。[リポジトリのライセンス](https://github.com/CitrineInformatics/MPEA_dataset/blob/d31e2510cccc3fb9e79d43ad62652f64ef8c2c5e/LICENSE) はApache 2.0。原著・データに帰属を明記し、集計値を公開。1,545行のFORMULA列を分解し、指定の5元素だけの行を抽出。分数で原子比を規格化し、処理履歴・試験回数の違いをまとめる。d = max |100 xᵢ − 20|（xᵢは原子分率）を求める。同じdでも組成が異なれば別に数える。値の丸めによる見かけの差があり得る。
-
-<a name="source-lattice"></a>
-
-### 36　[第一原理計算で格子定数はどこまで合う？](https://features.bussei.jp/lattice/)
-
-[Csonka et al. · Assessing the Performance of Recent Density Functionals for Bulk Solids (2009), Table II](https://arxiv.org/pdf/0903.4037#page=22) ／ [Ullrich & Yang · arXiv:1305.1388v2 (2014), Table II](https://arxiv.org/pdf/1305.1388#page=6)
-
-Csonkaら表IIのBAND/LCAO計算のうちLDA、PBE、PBEsolおよびExpt.−ZPAE列を使用。UllrichとYang表IIと同じ6物質を照合した。二つの表は同じ計算系列であり、独立した二つの実験とは扱わない。計算値から補正済み実験値を引き、符号付き平均と絶対値の平均を取る。原論文の全24物質の統計ではない。
-
-<a name="source-data-bias"></a>
-
-### 37　[材料データベースの平均は何を表す？](https://features.bussei.jp/data-bias/)
-
-[Elastic Tensor Data · Figshare v2, elastic_tensor_2015.json.gz, file 13220603](https://doi.org/10.6084/m9.figshare.7108787.v2) ／ [de Jong et al. · Scientific Data 2 (2015), 150009, Methods and Technical Validation](https://pmc.ncbi.nlm.nih.gov/articles/PMC4432655/) ／ [pymatgen v2025.6.14 · SpacegroupAnalyzer.get_crystal_system, space groups 1–230](https://github.com/materialsproject/pymatgen/blob/v2025.6.14/src/pymatgen/symmetry/analyzer.py#L202-L232) ／ [IUCr · J. Appl. Cryst. (2026), yr5160, crystal system key on first page](https://journals.iucr.org/j/issues/2026/01/00/yr5160/yr5160.pdf#page=1)
-
-[Dryad原データ](https://doi.org/10.5061/dryad.h505v)に由来する[Figshareのファイル13220603](https://ndownloader.figshare.com/files/13220603)を `.cache/el38.gz` に保存。再配布するのは独自に集計した件数・平均のみ。Figshareの版情報には明示的なライセンス名がなかったため原ファイルの再配布許可は仮定しない。1,181件のmaterial_idの一意性を確認し、space_groupを1–2、3–15、16–74、75–142、143–167、168–194、195–230で分類。K_VRH、G_VRHの平均を各結晶系で求め、件数重みと6群等重みで比較。未収録はnull。
-
-<a name="source-discovery"></a>
-
-### 38　[材料探索AIの合成成功率は何を表す？](https://features.bussei.jp/discovery/)
-
-- [Szymanski ほか (2023), Fig. 2 と本文](https://www.nature.com/articles/s41586-023-06734-w) の訂正後の数値と [2026年1月19日の著者訂正](https://www.nature.com/articles/s41586-025-09992-y) を照合。17日間の353試行と、対象57物質は別の集計単位。再解析で確認36、XRDだけでは判定保留4、自動的には成功と判定されなかったもの17。36/57と36/40では答える問いが異なる。後続の手作業による追加実験を含めていない。
-- [Merchant ほか (2023), Fig. 1](https://www.nature.com/articles/s41586-023-06735-9)、[Google DeepMindの照合方法の説明](https://deepmind.google/blog/millions-of-new-materials-discovered-with-deep-learning/)、[Berkeley Lab の発表](https://newscenter.lbl.gov/2023/11/29/google-deepmind-new-compounds-materials-project/) を確認。計算安定性、文献との一致、合成を試した割合を混同しない。
 
 ## 旧版の銅の計算記録
 
@@ -413,7 +468,7 @@ minerals.json の page はPDF通し番号、ppm は質量ppm。rows は鉱山生
 
 2026-12-30 確認。数値と用途の対応は materials.mjs、図の生成は panels.mjs、本文と参照先は more.mjs にある。図版は独自に作成し、資料の写真や既存のグラフは転載していない。
 
-第04回のPDFを .cache/urban.pdf、年報を上記の .cache/year.pdf に保存。上記と同じ Python 環境で以下を実行すると、2資料の版と金属7区分の重量・換算額、総量、価格25点を照合する。Python の最適化オプションは使わない。
+都市鉱山のPDFを .cache/urban.pdf、年報を上記の .cache/year.pdf に保存。上記と同じ Python 環境で以下を実行すると、2資料の版と金属7区分の重量・換算額、総量、価格25点を照合する。Python の最適化オプションは使わない。
 
 ```sh
 node --input-type=module -e "import * as x from './materials.mjs'; console.log(JSON.stringify(x))" | python scripts/verify_tables.py
@@ -423,7 +478,7 @@ node --input-type=module -e "import * as x from './materials.mjs'; console.log(J
 
 2026-12-30 確認。数値と計算は physics.mjs、図表は study-plots.mjs、日英の本文と参照先は studies.mjs に収録した。数値は比較のための丸め値で、最後の桁まで測定できたことを意味しない。比較用の図案と図表は独自に作成した。
 
-第11回で参照した [CryoHeatFlow 1.1.0のソース配布版](https://files.pythonhosted.org/packages/f7/c7/73049181cb18659d26a11d9831f6e7e7cd60c4b23638bfa94255fbad4100/cryoheatflow-1.1.0.tar.gz) から cryoheatflow-1.1.0/cryoheatflow/conductivity.py を `.cache/conductivity.py` に、第26回のAPI応答を `.cache/awards.json` に保存する。`node scripts/verify_studies.mjs` はソースを実行せずに係数36個を読み取り、独立な式と比較して4〜300 Kの全整数温度で1,188点を照合する。一般公開のビルドに取得物は含めない。
+第11回で参照した [CryoHeatFlow 1.1.0のソース配布版](https://files.pythonhosted.org/packages/f7/c7/73049181cb18659d26a11d9831f6e7e7cd60c4b23638bfa94255fbad4100/cryoheatflow-1.1.0.tar.gz) から cryoheatflow-1.1.0/cryoheatflow/conductivity.py を `.cache/conductivity.py` に、量子トンネルのAPI応答を `.cache/awards.json` に保存する。`node scripts/verify_studies.mjs` はソースを実行せずに係数36個を読み取り、独立な式と比較して4〜300 Kの全整数温度で1,188点を照合する。一般公開のビルドに取得物は含めない。
 
 米国政府の刊行物については掲載元・版・欄を明記し、数値と式から独自に再計算した。第三者に権利がある資料の全文・図表や規格本文は配布しない。論文と受賞資料からは個別の事実・数値・氏名を使用し、解説・図・分類を独自に作成した。各資料はリンク先の利用条件に従う。
 
@@ -431,7 +486,7 @@ node --input-type=module -e "import * as x from './materials.mjs'; console.log(J
 
 原資料は2026年12月30日に確認。表示用の文章は evidence-articles.mjs、数値と計算は evidence.mjs と records.mjs、図の描画は evidence-views.mjs、再計算の検査は tests/evidence.test.mjs に収録。画像は独自に描画した。日英は同じ数値から生成する。
 
-第21回のCSVを `.cache/pc-elements.csv`、第30回のブックを `.cache/solar.xlsx` に保存し、Python 3.10以降と openpyxl で `python scripts/extract-records.py` を実行する。取得版のSHA-256を照合し、版が異なる場合は書き換えず停止する。通常ビルドにはPythonや原資料の再取得は不要。数値の再現と日英表示の検証は `node build.mjs`、`node --test tests/*.test.mjs` を使用する。
+元素発見史のCSVを `.cache/pc-elements.csv`、太陽電池のブックを `.cache/solar.xlsx` に保存し、Python 3.10以降と openpyxl で `python scripts/extract-records.py` を実行する。取得版のSHA-256を照合し、版が異なる場合は書き換えず停止する。通常ビルドにはPythonや原資料の再取得は不要。数値の再現と日英表示の検証は `node build.mjs`、`node --test tests/*.test.mjs` を使用する。
 
 ### 金属自給率、炭化物、電気自動車、データセンター、磁石のエネルギー積
 
@@ -817,7 +872,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 ### 2-2　[量子トンネル効果](https://features.bussei.jp/nobel/quantum-tunneling/)
 
-2026年12月31日改訂。既刊の[資料一覧第26回の出典と図1〜9](#source-nobel)を共用。[Langら (2026) 図3](https://doi.org/10.3390/nano16100569) の著者名と接合容量を再照合。[Djordjevicら (2025)](https://doi.org/10.1038/s41467-025-56413-9) の実験から電圧・抵抗の量子標準を結ぶ節を追加。図9の電流は比較器で倍率を掛ける前の計算値。
+2026年12月31日改訂。[量子トンネルの出典と図1〜9](#source-nobel)を参照。[Langら (2026) 図3](https://doi.org/10.3390/nano16100569) の著者名と接合容量を再照合。[Djordjevicら (2025)](https://doi.org/10.1038/s41467-025-56413-9) の実験から電圧・抵抗の量子標準を結ぶ節を追加。図9の電流は比較器で倍率を掛ける前の計算値。
 
 <a name="source-cuprate-superconductivity"></a>
 ### 2-3　[銅酸化物の超伝導をどう確かめるか？](https://features.bussei.jp/nobel/cuprate-superconductivity/)

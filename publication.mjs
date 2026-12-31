@@ -1,4 +1,5 @@
 import overviews from './learn.json' with {type:'json'}
+import archive from './copper-archive.json' with {type:'json'}
 import {series} from './series-rail.mjs'
 import {pagePath,productPages} from './routes.mjs'
 import {keywords,articleTags} from './keywords.mjs'
@@ -22,39 +23,53 @@ const chapter=n=>['第'+n+'章','Chapter '+n]
 
 const productDates=Object.fromEntries(productPages.map(({id})=>['products/'+id,'2026.12.31']))
 
-function catalog(pending,{t,choose,href}){
+function catalog(pending,{t,choose,href,collections}){
   const articles=new Map()
-  const add=(id,group,heading,part='')=>{
+  const add=(id,group,heading)=>{
     const key=pagePath(id).slice(0,-1)
+    if(articles.has(id))throw Error('Article belongs to two chapters: '+id)
     const [,title,,html]=pending.get(id)
     const date=html.match(/<b>(\d{4}\.\d\d\.\d\d)<\/b>/)?.[1]||productDates[key]
     if(!date)throw Error('Missing publication date for '+key)
     const tags=articleTags.get(key)
     if(!tags)throw Error('Assign keywords to '+key)
-    articles.set(id,{id,key,group,heading,part,tags,date,url:href(id),title:title.split(' | ')[0],html})
+    articles.set(id,{id,key,group,heading,tags,date,order:articles.size,url:href(id),title:title.split(' | ')[0],html})
   }
-  Object.values(series).forEach(({intro,chapters},i)=>{
-    if(intro)add(intro[0],i+1,choose('序章','Introduction'))
+  for(const [key,{intro,chapters}] of Object.entries(series)){
+    const group=key==='numbers'?0:collections.findIndex(c=>c.id===key)+1
+    if(!group&&key!=='numbers')throw Error('Unknown feature '+key)
+    if(intro)add(intro[0],group,choose('序章','Introduction'))
     chapters.forEach(({name,topics,article},j)=>{
-      const part=choose(...chapter(j+1))+' '+t(name)
-      for(const id of article?[article]:topics.map(x=>x.article))if(id)add(id,i+1,part,j+1)
+      const heading=choose(...chapter(j+1))+' '+t(name)
+      for(const id of article?[article]:topics.map(x=>x.article))if(id)add(id,group,heading)
     })
-  })
-  for(const [id,[,,,html]] of pending)if(html.includes('<article>')&&!articles.has(id))add(id,0,choose('材料データ','Materials archive'))
+  }
+  for(const {slug} of archive)add(slug,-1,choose('旧版','Archive'))
+  for(const [id,[,,,html]] of pending)
+    if(html.includes('<article>')&&!articles.has(id))throw Error('Missing chapter for '+id)
   return articles
 }
 
-function directory(list,recent,{en,choose,href,t,collections}){
+function groupTitle(n,{choose,t,collections,numbers}){
+  if(n===0)return t(numbers.title)
+  if(n===-1)return choose('銅の計算例（旧版）','Copper calculations (archive)')
+  return choose(...feature(n))+'　'+t(collections[n-1].title)
+}
+
+function directory(list,recent,opts){
+  const {en,choose,href,collections}=opts
   const tags=new Set(list.flatMap(a=>a.tags))
-  const title=n=>n?choose(...feature(n))+'　'+t(collections[n-1].title):choose('材料データ記事一覧','Materials archive')
-  const card=a=>`<li><a href="${a.url}"><small>${a.date}　${a.group?choose(...feature(a.group)):a.heading}</small>${a.title}</a></li>`
-  const groups=[1,2,3,4,0].map(n=>{
+  const title=n=>groupTitle(n,opts)
+  const card=a=>`<li><a href="${a.url}" class="${a.group>0?collections[a.group-1].id:'numbers'}"><small>${a.date}　${a.group>0?choose(...feature(a.group)):title(a.group)}</small>${a.title}</a></li>`
+  const groups=[...collections.map((_,i)=>i+1),0,-1].map(n=>{
     const items=list.filter(a=>a.group===n)
+    if(!items.length)return ''
     const parts=[...new Set(items.map(a=>a.heading))]
-    const rows=parts.map(h=>`<div class="catalog-chapter">${n?'<h3>'+h+'</h3>':''}<ul>`+
+    const rows=parts.map(h=>`<div class="catalog-chapter">${n>=0?'<h3>'+h+'</h3>':''}<ul>`+
       items.filter(a=>a.heading===h).map(a=>`<li data-tags="${a.tags.join(' ')}"><a href="${a.url}">${a.title}</a></li>`).join('')+'</ul></div>').join('')
-    const group=n?'catalog-group '+collections[n-1].id:'catalog-archive'
-    return `<details class="${group}"><summary>${title(n)} <small>${items.length}</small></summary><div class="catalog-columns">${rows}</div></details>`
+    const group=n>0?'catalog-group '+collections[n-1].id:n===0?'catalog-group numbers':'catalog-archive'
+    const count=n===0?'':' <small>'+items.length+'</small>'
+    return `<details class="${group}"><summary>${title(n)}${count}</summary><div class="catalog-columns">${rows}</div></details>`
   }).join('')
   return `<section class="new-stories"><h2>${choose('新着記事','Latest articles')}</h2><ul>${recent.slice(0,6).map(card).join('')}</ul></section>
   <section id="catalog"><h2>${choose('全記事一覧','All articles')} <small aria-live="polite">${list.length}</small></h2>
@@ -97,8 +112,8 @@ function learn(html,a,opts){
 function article(a,list,opts){
   const {en,choose}=opts
   let html=a.html
-  const heading=(a.group?choose(...feature(a.group))+choose(' ｜ ',' · '):'')+a.heading
-  html=html.replace(/(<div class="kicker"[^>]*>).*?<\/div>/s,`$1<span>${heading}</span><b>${a.date}</b></div>`)
+  const heading=(a.group>0?choose(...feature(a.group))+choose(' ｜ ',' · '):'')+a.heading
+  if(a.group>0)html=html.replace(/(<div class="kicker"[^>]*>).*?<\/div>/s,`$1<span>${heading}</span><b>${a.date}</b></div>`)
     .replace(/(<a rel="(prev|next)"[^>]*><small>).*?<\/small>/g,(_,open,rel)=>open+
       (rel==='prev'?choose('← 前の記事','← Previous article'):choose('次の記事 →','Next article →'))+'</small>')
     .replace(/(<a href="#section-\d+">)\d-\d　/g,'$1')
@@ -125,19 +140,21 @@ function article(a,list,opts){
 export function publish(pending,opts){
   const articles=catalog(pending,opts)
   const list=[...articles.values()]
-  const byDate=[...list].reverse().sort((a,b)=>b.date.localeCompare(a.date)||b.group-a.group)
+  const priority=a=>a.group===0?opts.collections.length+1:a.group
+  const byDate=[...list].reverse().sort((a,b)=>b.date.localeCompare(a.date)||priority(b)-priority(a)||
+    (a.group===0?a.order-b.order:0))
   const hub=pending.get('')
   hub[3]=hub[3].replace('</main>',()=>directory(list,byDate,opts)+'</main>')
   const docs=byDate.map(a=>{
     const rendered=article(a,list,opts)
+    pending.get(a.id)[3]=rendered
     const body=rendered.split('<article>')[1].split('<aside>')[0]
       .replace(/<div class="feature-cover">[\s\S]*?<div class="column[^"]*"[^>]*>/,'')
       .replace(/<div class="learn">.*?<\/div><\/div>/gs,'')
       .replace(/<sup class="data-cite">.*?<\/sup>|<span class="refs figure-sources">.*?<\/span>/gs,' ')
       .replace(/<(svg|script|style|noscript|button|select)\b[^>]*>.*?<\/\1>/gs,' ')
     const terms=a.tags.map(tag=>opts.choose(...keywords[tag])).join(' ')
-    pending.get(a.id)[3]=rendered
-    return {path:'/'+a.key+'/',date:a.date,section:a.group?opts.t(opts.collections[a.group-1].title):a.heading,
+    return {path:'/'+a.key+'/',date:a.date,section:a.group>0?opts.t(opts.collections[a.group-1].title):groupTitle(a.group,opts),
       title:text(a.title),content:terms+' '+text(body)}
   })
   return docs

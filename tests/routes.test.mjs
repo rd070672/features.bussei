@@ -18,6 +18,8 @@ test('一覧のタイトルは個別の特集名に依存せず、目次は各�
   assert.equal(pagePath('nobel'),quantum)
   assert.equal(pagePath('nobel-materials'),'nobel/')
   assert.equal(pagePath('materials'),'metals/')
+  assert.equal(pagePath('numbers'),'materials/')
+  assert.ok(!moved.includes('materials'))
   for(const prefix of ['/','/en/']){
     const title=prefix==='/'?'特集一覧':'All features'
     const hub=pages.get(prefix)
@@ -62,7 +64,7 @@ test('サイトマップ、正規URL、構造化データ、言語別リンク�
 test('旧URLはクエリ・アンカーを維持し、サイトマップには載せない。旧記事のパスには目次を置く',()=>{
   assert.equal(new Set(routes.values()).size,routes.size)
   assert.ok(!moved.includes('nobel'))
-  for(const id of ['materials','nobel-materials',...metalIds])assert.ok(moved.includes(id),id)
+  for(const id of ['nobel-materials',...metalIds])assert.ok(moved.includes(id),id)
   for(const id of moved)for(const prefix of ['/','/en/']){
     const source=prefix+id+'/',dest=prefix+pagePath(id),body=html(source)
     assert.ok(pages.has(dest)&&!pages.has(source),source)

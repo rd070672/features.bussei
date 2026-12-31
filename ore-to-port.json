@@ -1,0 +1,190 @@
+[
+  [
+    [
+      "2024年10月24日、瀬戸内海の直島で、チリのマントベルデ鉱山から届いた最初の船荷を迎える式典が開かれた。船に積まれていたのは、銅を含む鉱物を集めた粉末、銅精鉱だ。ところがこの鉱山は、すでに金属の銅を板状に取り出す設備を持っていた。純度の高い銅板にしてから船に載せれば、余分な荷物は減る。それでも新しく粉をつくる工場を建て、日本で溶かす経路を選んだのはなぜだろう。",
+      "On 24 October 2024 a ceremony on Naoshima, an island in Japan’s Seto Inland Sea, marked the arrival of a first shipment from the Mantoverde mine in Chile. The cargo was a powder rich in copper minerals, known as copper concentrate. Yet the mine already had equipment to produce sheets of metallic copper. Shipping the sheets would have meant carrying less weight. Why build a new plant to produce powder and send it to Japan for smelting?"
+    ]
+  ],
+  [
+    [
+      "同じ鉱山から、銅板と粉が出ていく",
+      "Two products from one mine"
+    ],
+    [
+      "この船を追う前に、図1のチリの棒を見比べてほしい。2025年に鉱山から取り出した銅は推計530万t、国内で精製した銅は170万t。日本では鉱山の欄がゼロでも、精製の欄には140万tが並ぶ。どちらも銅の重さに換算してある。チリの差360万tのうち140万tが日本に来た、と読んでよいだろうか。ここで一度、世界計の行に戻ると、その読み方には無理があると分かる。",
+      "Start with the bars for Chile in Figure 1. In 2025 its mines produced an estimated 5.30 million tonnes of copper and its refineries 1.70 million. Japan recorded zero mine production and 1.40 million tonnes of refinery production. The units in both columns refer to the mass of copper. Did Japan take 1.40 million tonnes of the 3.60 million tonne difference in Chile? A look at the world totals reveals a problem with that inference."
+    ],
+    [
+      "世界全体で精製量が鉱山生産量より600万t多い。鉱山で採れたばかりの銅に加えて、過去に使われた銅が再び炉に入る。鉱山を出た年と製品になる年がずれることもある。二つの列を引いても、再生分も貿易量も単独では求まらない。そこで国の集計から、二つの製品を同じ期間に計上している一つの鉱山へと視点を移そう。",
+      "Worldwide, refinery production exceeded mine production by six million tonnes. Copper from goods used years ago can enter a furnace alongside newly mined copper. Copper can also leave a mine in one year and emerge as metal in another. Subtracting the columns cannot isolate either recycling or trade. We can get closer to the question by looking at a single mine that reports two types of output over the same period."
+    ]
+  ],
+  [
+    [
+      "酸に溶かすか、鉱物の粒を選ぶか",
+      "Dissolving copper or separating grains"
+    ],
+    [
+      "マントベルデでは同じ露天掘りの鉱区に、酸化鉱と硫化鉱がある。酸化鉱の処理では、鉱石を積み上げ、そこに浸出液を通す。溶け出した銅イオンを溶媒抽出で他のイオンから選り分け、電解液に移し、電極で電子を与える。金属になった銅は陰極に析出する。山元で銅板が得られるのは、岩石の中から銅を溶液へと移せるからだ。",
+      "Mantoverde mines oxide and sulphide ores in the same open pits. Its oxide route involves passing a leach solution through heaps of ore. Solvent extraction separates dissolved copper ions from other ions and transfers them to an electrolyte. At the cathode the ions accept electrons and deposit as metal. The ability to transfer copper from rock into solution makes it possible to produce copper sheets on site."
+    ],
+    [
+      "一方、深部の硫化鉱を処理する設備が選び出すのは、結晶の中に銅を抱えた粒だ。例えば黄銅鉱の化学式はCuFeS₂である。式量のうち銅の占める割合は約35％。黄銅鉱だけを完璧に選り分けても、鉄と硫黄が同じ結晶の中に残る。濃縮には粉を分ける技術が使えるが、ここから金属を得るには結合を組み替える反応が要る。この違いが、同じ山から二種類の荷が出る理由を考える出発点になる。Quezadaらが黄銅鉱を含む試料2 gを硫酸と塩化物の溶液100 mLに入れて48時間撹拌した実験では、前処理なしで銅が溶け出した割合は25℃で30％、90℃で90％だった。硫化鉱でも溶かす道はある。ただし、常温で積み上げた鉱石を処理する設備に、加熱した小さな槽の成績を期待することはできない。",
+      "The new plant for deeper sulphide ore selects grains that still hold copper in their crystal lattices. In chalcopyrite, CuFeS₂, copper accounts for about 35% of the formula mass. Even a perfect separation of chalcopyrite leaves iron and sulphur in each crystal. Recovering metal takes a chemical reaction. Leaching is possible, but conditions matter. Quezada and colleagues stirred 2 g of a chalcopyrite-bearing sample in 100 mL of sulphuric acid solution containing chloride for 48 hours. Without pretreatment, extraction rose from 30% at 25°C to 90% at 90°C. A heap at ambient temperature cannot be assumed to give the yield of a heated laboratory vessel."
+    ]
+  ],
+  [
+    [
+      "岩石1,000 tが貨物20 tになるまで",
+      "From 1,000 tonnes of rock to 20 tonnes of cargo"
+    ],
+    [
+      "どれだけ軽くなると、粉を運ぶ選択に意味が出るのか。2026年7〜9月、同鉱山の硫化鉱処理設備に入った原料の銅品位は平均0.65％、銅の実収率は87.7％だった。乾いた原料を1,000 tとすると銅は6.50 t。そのうち精鉱に入る銅は5.70 tで、残る約0.80 tは回収されない。ここで実収率の分母は原料中の銅量である。精鉱そのものが何tできたかを知るには、もう一つ数字が要る。",
+      "How much lighter can the cargo become? In the third quarter of 2026 the feed at Mantoverde’s sulphide plant averaged 0.65% copper and the plant recovered 87.7% of that copper. Start with 1,000 dry tonnes of feed containing 6.50 tonnes of copper. Some 5.70 tonnes of copper reach the concentrate and about 0.80 tonnes are lost. Recovery is expressed relative to copper in the feed. We need one more number to calculate the weight of the concentrate itself."
+    ],
+    [
+      "原料と精鉱の乾燥質量をFとC、両者の銅の質量分率をfとc、銅実収率をRと置く。精鉱に入った銅量はCcであり、原料から回収できた銅量FfRと等しい。両辺をFcで割ると、船荷の乾燥質量が原料の何割になるかを式（1）で求められる。図2の初期値には、同社が2024年に公表した事業化調査で2026年に見込んだ精鉱品位28.5％を使った。この四半期の出荷分析値は公表表から分からないため、ここだけは計画値を借りた試算である。",
+      "Let F and C be the dry masses of feed and concentrate, f and c their copper mass fractions and R the copper recovery. Copper in the concentrate, Cc, equals copper recovered from the feed, FfR. Dividing by Fc gives the fraction of feed that becomes dry cargo in Equation (1). Figure 2 starts at a concentrate grade of 28.5%, the assumption for 2026 in the company’s 2024 feasibility study. This is a scenario. The quarterly figures used here give no assay for that particular cargo."
+    ]
+  ],
+  [
+    [
+      "荷が軽いほど優秀な選鉱場か",
+      "Is a lighter shipment always better?"
+    ],
+    [
+      "図2で実収率を固定し、品位を28.5％から20％に下げてみよう。精鉱は20.0 tから28.5 tに増える。両方の荷に同じ5.70 tの銅が入っているので、増えた分はすべて銅以外の成分だ。品位を戻し、今度は実収率だけを80％まで下げる。荷は18.2 tと一層軽くなるが、売れる銅も約0.50 t減る。荷物の軽さを目標にすると、捨てた銅が多い工場ほど優秀に見えてしまう。",
+      "Hold recovery fixed in Figure 2 and reduce concentrate grade from 28.5% to 20%. Dry concentrate mass increases from 20.0 to 28.5 tonnes. Both shipments contain the same 5.70 tonnes of copper. All the extra weight comes from other constituents. Restore the original grade and lower recovery to 80%. The shipment gets lighter still at 18.2 tonnes, but the plant now loses roughly half a tonne more copper. Minimising cargo weight alone could reward a plant for discarding copper."
+    ],
+    [
+      "四半期全体で計算が合うかも確かめておこう。日量32,975 tを92日分、品位と実収率は先ほどのままとすると、精鉱中の銅は17,294 tとなる。会社が報告した17,376 tより約82 t少ない。公表値から逆算した原料品位は0.6531％で、小数第2位までなら0.65％に戻る。丸めだけでも説明できる大きさだ。差をすべて工程の損失に帰す前に、まず原表が何桁まで示しているかを見る理由がここにある。",
+      "We can check the balance against the quarterly report. At 32,975 tonnes a day over 92 days, the published grade and recovery imply 17,294 tonnes of copper in concentrate. This falls about 82 tonnes short of the reported 17,376 tonnes. Working back from the reported output gives a feed grade of 0.6531%, which rounds to the published 0.65%. Rounding alone could account for the gap. Before attributing a discrepancy to process losses, check the number of digits in the original table."
+    ]
+  ],
+  [
+    [
+      "水滴が広がると、なぜ銅が浮きにくいのか",
+      "Why spreading water can hinder flotation"
+    ],
+    [
+      "岩石の約98％を山元に残すには、銅を含む粒を周囲の岩石から切り離し、さらに選り分ける必要がある。後者の鍵は粒の表面にある。水中に気泡を送り込み、気泡に付いた粒を泡の層へ運ぶ操作を浮選という。気泡と粒がぶつかった瞬間には、間にまだ薄い水の膜がある。離れるまでに膜が薄くなり、破れて、空気と鉱物が直接触れる領域が広がれば、粒が気泡と一緒に浮く機会が生まれる。水になじみやすい表面では、この接触が生じにくい。",
+      "Leaving about 98% of the rock at the mine takes two steps. Grinding must free copper minerals from the surrounding rock, then the plant has to sort the grains. The second step exploits surface properties. In flotation, bubbles carry attached particles into a froth. When a grain collides with a bubble, a thin film of water still separates them. If the film drains and ruptures before they separate, a patch of direct contact between gas and mineral can grow. A surface with a strong affinity for water tends to resist this process."
+    ],
+    [
+      "表面が水をどれほど好むかを調べる一つの方法が、研磨した鉱物に水滴を置く実験だ。固体と液体と気体が出会う線で、固体面と水滴に引いた接線とが水側につくる角をθとする。滑らかで化学的に均一な平面上で接触線が平衡にあれば、面に沿う界面張力の釣り合いから式（2）が得られる。γは単位長さ当たりの力で、添字のSは固体、Lは水、Vは気相を示す。角度が小さいほど水は広がり、固体が水に覆われる方がエネルギーの面で有利になる。",
+      "One way to assess the affinity is to place a water drop on a polished mineral. At the three-phase line, measure the angle θ through the water between the solid surface and the tangent to the drop. On a smooth, chemically uniform plane at equilibrium, balancing interfacial tensions parallel to the surface gives Equation (2). Each γ is a force per unit length. S, L and V denote solid, water and vapour. A smaller angle corresponds to greater spreading and a stronger energetic preference for contact with water."
+    ]
+  ],
+  [
+    [
+      "黄銅鉱の表面を覆う薄い層",
+      "A thin film on chalcopyrite"
+    ],
+    [
+      "Sunらが2026年に報告した黄銅鉱の接触角は、研磨直後の60.2°から電気化学的に酸化した後の25.3°へ下がった。式（2）で界面張力の差を水の表面張力で割った値に換算すると、0.50から0.90へ動く。ところが、酸化生成物をピンセットで取り除くと、接触角は54.0°まで戻る。結晶内部の銅の濃さを変えずに、水が接する最表面を変えるだけで、ぬれやすさの大部分を元に戻せた。",
+      "In 2026 Sun and colleagues reported a drop in contact angle from 60.2° on freshly polished chalcopyrite to 25.3° after electrochemical oxidation. In Equation (2), the difference between the two solid interfacial tensions divided by the surface tension of water goes from 0.50 to 0.90. Removing the oxidation products with tweezers brought the angle back to 54.0°. Altering just the outermost layer restored much of the original wetting behaviour without changing the copper content of the underlying crystal."
+    ],
+    [
+      "この実験には、もう一つの読み方がある。膜を削った場所には傷も付く。表面の凹凸に水滴の縁が引っ掛かれば、見かけの角度は水滴を大きくしたときと小さくしたときで異なる。図3の角度から表面の化学状態を一意に決めるのは危うい。そこで同じ研究の粉末試験に注目する。酸化した黄銅鉱を粒径10 µm未満の石英と撹拌すると、X線光電子分光で鉄の信号に占めるFe–O成分の割合が92.2％から89.1％へ下がった。表面の酸化物が減るという解釈に、角度とは独立した根拠が加わる。",
+      "There is another possible contribution. Scraping leaves scratches that can pin the edge of a drop. The apparent angle can then depend on whether the drop grows or shrinks. Surface chemistry cannot be inferred from the angles in Figure 3 alone. In a separate powder experiment in the same study, stirring oxidised chalcopyrite with quartz finer than 10 µm reduced the Fe–O share of the iron signal in X-ray photoelectron spectra from 92.2% to 89.1%. This supports partial removal of surface oxidation products independently of the contact angle measurement."
+    ]
+  ],
+  [
+    [
+      "気泡に付くまでの時間を測る",
+      "Timing attachment to a bubble"
+    ],
+    [
+      "では、接触角を測れば精鉱に入る銅の割合を予測できるだろうか。ここで役に立つのが、別の鉱物で接触角と付着に要する時間を同時に測った実験だ。FaustinoらはpH 5の条件で、生成履歴が違う二つの赤鉄鉱を比較した。接触角が39°の試料では、気泡と接触してから付着するまでの誘導時間は47ミリ秒。13°の試料では128ミリ秒だった。浮選で回収された割合も、前者が21％、後者が12％と異なった。",
+      "Can the contact angle predict copper recovery? A study of a different mineral illustrates what else to measure. Faustino and colleagues compared two hematites of different geological origins at pH 5. For the sample with a contact angle of 39°, the induction time between contact and attachment to a bubble was 47 milliseconds. For the sample at 13° it was 128 milliseconds. Flotation recoveries were 21% and 12%, respectively."
+    ],
+    [
+      "仮に気泡が粒に触れていられる時間が毎回80ミリ秒なら、二つの代表値はその時間を挟んで反対側に来る。実際には衝突の速さや位置が毎回異なり、いったん付いた粒も流れの中で外れる。しかも赤鉄鉱の値を黄銅鉱に代入する根拠はない。ここから借りられるのは、気泡に触れていられる時間と、水膜が破れて付着するまでの時間を、同じ粒径と流れの下で比べるという測定の考え方だ。",
+      "Imagine a bubble remaining in contact with a grain for exactly 80 milliseconds. The two representative times fall on opposite sides of that window. In practice, collision speeds and positions vary, and the flow can detach grains even after attachment. The times measured on hematite cannot simply be assigned to chalcopyrite. The transferable idea is to compare the available contact time with the time needed for film rupture and attachment at matched particle size and flow conditions."
+    ]
+  ],
+  [
+    [
+      "銅を多く回収しながら、精鉱を軽くできるか",
+      "Can more copper travel in a lighter load?"
+    ],
+    [
+      "表面の効果が、船荷の質量まで届く例を見よう。Sunらは中国の普朗鉱床の鉱石を使い、通常の浮選と、その前にもう一段、浮選を加えた工程を比較した。追加の段では、泡をつくりやすくする起泡剤を使う一方、鉱物表面を水にぬれにくくする捕収剤を加えない。ここで浮く粒を先に集め、混入した微細な泥を減らす処理も施す。後段から得られる精鉱まで合わせた結果が図4である。",
+      "Sun and colleagues tested ore from the Pulang deposit in China. They compared conventional flotation with a circuit that added an upstream step. The extra stage used a frother to help form bubbles but omitted the collector normally used to make a mineral surface less wettable. Grains that floated readily were recovered first, and another treatment reduced entrained fine mud. Figure 4 combines the concentrates recovered from the early and later stages."
+    ],
+    [
+      "原料中に銅が10 tあったとすると、通常の工程では銅8.319 tを含む精鉱が38.68 tできる。前処理を加えた工程では、銅8.732 tを含む精鉱が35.93 tできる。銅は413 kg多く、丸める前の値で引くと運ぶ乾燥質量は約2.74 t少ない。回収した銅1 t当たりで比べても、精鉱の重さは4.65 tから4.12 tに減る。この試験では、銅を泡に乗せることと、銅以外を泡から外すことの両方が進んだ。どちらの変化も確かめて初めて、輸送にとっての改善と言える。",
+      "On a common basis of ten tonnes of copper in the feed, the conventional circuit would yield 38.68 tonnes of concentrate containing 8.319 tonnes of copper. The modified circuit would give 35.93 tonnes containing 8.732 tonnes of copper. That is 413 kg more copper and, using the unrounded values, about 2.74 tonnes less dry cargo. Concentrate mass per tonne of recovered copper falls from 4.65 to 4.12 tonnes. The tests show both improved copper capture and greater rejection of other material. Together these measurements establish the transport advantage."
+    ]
+  ],
+  [
+    [
+      "石英は浮かせる助けにも、荷物にもなる",
+      "Quartz can help separation or add weight"
+    ],
+    [
+      "石英が黄銅鉱の表面をこすってくれれば、混ぜるほど有利に思える。しかし石英の粒自体が水とともに泡の隙間に入り込めば、精鉱の銅品位が下がる。先の実鉱石試験では、表面の変化に加えて、浮く順番と細かい泥の除き方も変わった。品位と実収率の上昇のうち、どれだけが酸化膜の除去に由来するかは二つの工程の比較だけでは決まらない。",
+      "If quartz scours chalcopyrite, more quartz might sound useful. But quartz grains can also travel up with water between bubbles, lowering the copper grade of the concentrate. The real-ore test changed the order of flotation and the removal of fine mud as well as surface conditions. A comparison of just two circuits cannot tell us what fraction of the improvement in grade and recovery came from removing oxidation products."
+    ],
+    [
+      "逆に銅以外の鉱物を沈める側から課題を捉えたのが、2025年に登録された特許第7707099号だ。請求項1では、黄鉄鉱やシリカ鉱物の少なくとも一方を含む鉱石に対し、ヨウ化カリウムの形でヨウ素を添加する。実施例の図4、5では、二つの鉱石で鉄とケイ素が浮鉱へ移る割合が下がり、銅品位が上がった。鉄の一部は黄銅鉱の結晶そのものに含まれる。黄鉄鉱を選んで除けたかを確かめるには、粒ごとの鉱物組成も調べる必要がある。この特許をマントベルデが使っているかどうかは資料からは分からない。",
+      "Japanese patent 7707099, granted in 2025, approaches separation by keeping unwanted minerals out of the froth. Claim 1 specifies iodine added as potassium iodide to ore containing pyrite, silica minerals or both along with copper minerals. In Figures 4 and 5 of the examples, less iron and silicon reported to the froth and copper grade rose for two ores. Some iron is part of chalcopyrite itself. Identifying selective rejection of pyrite would require mineral identification grain by grain. The patent does not establish that Mantoverde uses this method."
+    ]
+  ],
+  [
+    [
+      "直島では、今度は銅の滴を沈める",
+      "At Naoshima, copper-rich droplets must sink"
+    ],
+    [
+      "船が直島に着くと、山元で一緒に浮かせた銅と鉄と硫黄を別々に取り出す工程が始まる。三菱連続製銅法では、熔錬炉、分離を担うCL炉、製銅炉を樋でつないでいる。硫黄の一部は酸化されて二酸化硫黄となり、硫酸工場へ送られる。鉄は酸化物となってケイ酸塩を主成分とするスラグに移る。その下に、銅を多く含む硫化物の融体、マットが集まる。二つの液相が分かれても、スラグに細かい滴が残ったまま外へ流れれば銅を失う。",
+      "On Naoshima, the copper, iron and sulphur floated together at the mine take different paths. In the Mitsubishi continuous process, launders connect a smelting furnace, a slag-cleaning furnace and a converting furnace. Some sulphur oxidises to sulphur dioxide, which goes to an acid plant. Iron oxides enter a silicate-rich slag. A copper-rich sulphide melt called matte collects underneath. Even when two liquid phases form, copper is lost if fine droplets leave with the slag."
+    ],
+    [
+      "滴がどれほどの時間で沈むか、最も単純なモデルで見積もろう。直径dの球が粘度ηの静かな液体中をゆっくり落ちるとき、重力から浮力を引いた力は体積に、粘性抵抗は直径と速さの積に比例する。両者が釣り合った終端速度vが式（3）だ。Δρは滴と周囲の液体の密度差、gは重力加速度である。滴を剛体球で近似し、慣性の影響が小さく、壁や他の滴から十分に離れている場合を考える。",
+      "Consider the simplest estimate of the settling time. For a sphere of diameter d moving slowly through a quiescent liquid of viscosity η, weight less buoyancy scales with volume, while viscous drag scales with diameter times speed. Balancing the forces gives the terminal speed v in Equation (3). Δρ is the density of the droplet minus that of the liquid, and g is gravitational acceleration. The approximation treats each drop as a rigid sphere with negligible inertia far from walls and neighbouring drops."
+    ]
+  ],
+  [
+    [
+      "炉を通り抜ける前に間に合うか",
+      "Will a droplet settle before it leaves?"
+    ],
+    [
+      "密度差を2,000 kg/m³、粘度を0.50 Pa·sと仮定する。直径100 µmの滴は1時間で約7.8 cmしか沈まない。200 µmなら約31 cm進む。液面から20 cm下にある界面に1時間で届くか、という問いなら、二つの滴の行方は分かれる。直島の実測条件を再現した値ではない。実炉で測るべき量を絞るために、滴径が2倍になれば沈む速さが4倍になることを利用した試算だ。",
+      "Assume a density difference of 2,000 kg/m³ and a viscosity of 0.50 Pa·s. A 100 µm drop sinks about 7.8 cm in an hour. At 200 µm it travels about 31 cm. Only the larger drop reaches an interface 20 cm below its starting point within an hour. These are illustrative conditions, not measurements at Naoshima. Doubling the diameter quadruples the speed, suggesting a priority for measurements in a working furnace."
+    ],
+    [
+      "スウェーデンの製錬所でIsakssonらが行った試験では、スラグ中の酸化カルシウムが3.1質量％から7.2質量％へ増えたとき、沈降炉での銅回収率は42％から59％へ上がった。粘度が下がれば沈みやすくなるという予想に沿う。ただし試験ごとに入ってくるスラグの銅濃度も違う。化学的に溶けている銅には、そもそも沈むべき滴がない。急冷した断面で滴の大きさと個数を調べ、滴のない部分の銅濃度を別に測れば、滞留時間を延ばす価値がある損失を区別できる。",
+      "In industrial trials at a Swedish smelter, Isaksson and colleagues reported that copper recovery in a settling furnace rose from 42% to 59% as slag CaO increased from 3.1 to 7.2% by mass. This is consistent with easier settling at lower viscosity. But incoming copper concentrations varied too. Chemically dissolved copper has no droplet to settle. Measuring droplet sizes and counts in quenched sections, then separately measuring copper in droplet-free regions, would identify losses that might respond to longer residence times."
+    ]
+  ],
+  [
+    [
+      "船に載せる前の最後の判断",
+      "The decision before loading"
+    ],
+    [
+      "質量だけを比べると、28.5％の精鉱は銅1 tにつき約3.51 t。銅板ならほぼ1 tで済む。そこで仮に、同じ航路を乾燥質量1 t当たり同じ運賃で運べるとしよう。運賃が1 t当たり10ドル上がれば、精鉱で運ぶ経路の負担は銅1 t当たり約25ドル余計に増す。これは二つの経路を比較する際、山元で金属にするために追加で支払える金額が、運賃によってどれだけ動くかを示している。実際の運賃や製錬費を見積もった数字ではない。",
+      "At a grade of 28.5%, each tonne of copper requires roughly 3.51 tonnes of dry concentrate. As cathode it weighs close to one tonne. Assume for a moment that the same freight rate per dry tonne applies on the same route. An increase of ten dollars per tonne would raise the cost of shipping concentrate by about 25 dollars more per tonne of copper. That difference measures the change in what the shipper could afford to spend on producing metal at the mine. It is a sensitivity calculation, not an estimate of actual freight or smelting charges."
+    ],
+    [
+      "山元にある酸化鉱用の設備に、硫化鉱も同じ費用で通せるとは限らない。炭酸カルシウムが硫酸と反応すれば、銅を含まない鉱物にも酸が使われる。マントベルデでは2026年7〜9月、炭酸カルシウムを多く含む鉱石が酸を余分に消費し、硫酸価格も高かったため、鉱石の浸出処理量を抑えた。前年同期に8,550 tだった銅板の生産は3,429 tへ減った。同じ期間に精鉱中の銅は15,219 tから17,376 tへ増えた。同社は精鉱中の銅が増えた要因に、選鉱場の処理量と実収率の上昇を挙げている。",
+      "An oxide plant cannot necessarily handle sulphides at the same cost. Calcium carbonate consumes sulphuric acid even though it contributes no copper. In the third quarter of 2026, high acid consumption by carbonate-rich ore and high acid prices led Mantoverde to cut heap throughput. Cathode output fell from 8,550 tonnes a year earlier to 3,429 tonnes. Over the same period, copper in concentrate rose from 15,219 to 17,376 tonnes. The company attributed the increase to higher mill throughput and recovery."
+    ]
+  ],
+  [
+    [
+      "一隻の荷から、次に何を測るか",
+      "What would we measure on the next shipment?"
+    ],
+    [
+      "受け入れる側にも固有の条件がある。直島では銅精鉱とともにスクラップやリサイクル残渣を処理している。三菱マテリアルは2026年度下期、直島と小名浜の定期修繕を織り込み、銅の月産を前年同期実績より18％少ない23,714 tと計画した。この鉱山の銅が粉の形で海を渡るのは、山元で岩石の大半を除き、残る硫化物を処理できる炉へ引き渡せるからだ。どの港を選ぶかは、原料と設備の組合せ、炉が空く時期、輸送と処理の費用に左右される。",
+      "Receiving plants have their own constraints. Naoshima processes scrap and recycling residues alongside copper concentrate. Allowing for scheduled maintenance at Naoshima and Onahama, Mitsubishi Materials planned monthly copper production of 23,714 tonnes for the second half of fiscal 2026, 18% below actual production a year earlier. Shipping sulphides as powder is possible because the mine can reject most of the rock and hand the remaining material to a suitable smelter. Plant compatibility, maintenance schedules, freight and processing costs help decide which port receives it."
+    ],
+    [
+      "最初の一隻についてさらに知りたいのは、出港時の重量と水分、乾燥後の銅品位、そして同じ期間に選鉱場で処理した原料の記録だ。港の在庫と積み合わせの記録まで照合して、同じ銅量で運ぶ質量が小さくなったロットを選ぶ。そこで初めて、鉱物表面の変化と輸送を結ぶ仮説を試せる。原料を二分し、石英との撹拌の有無と微細な泥を除く操作の有無を組み合わせる。粒度と水の回収量をそろえても、付着までの時間が短くなり銅の実収率が上がるのか。それとも主に泥の混入が減って荷が軽くなるのか。小さな水滴の観察と港の計量票が、ここで同じ問いに答え始める。",
+      "For the first ship, we would want its loaded mass, moisture and dry copper assay, together with feed records from the concentrator. Port inventories and blending records would help identify lots that carried less weight for the same copper. To test the proposed link between surfaces and cargo, split a common feed and cross stirring with or without quartz with fine mud removal on or off. At matched particle size and water recovery, does induction time fall and copper recovery rise? Or is the cargo lighter mainly because it carries less mud? The drop on a polished surface and the weight recorded at the port could then answer the same question."
+    ]
+  ]
+]

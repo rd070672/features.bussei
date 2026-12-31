@@ -4,7 +4,9 @@ import test from 'node:test'
 import {metals,discoveries,introId,futureIntro,productIntro,productChapters,pagePath} from '../routes.mjs'
 import {futureChapters} from '../future.mjs'
 
+const plan=JSON.parse(readFileSync('plan.json','utf8'))
 const series=[
+  ['numbers',null,plan.map(g=>({...g,articles:g.topics.map(row=>row[2])}))],
   ['materials','atlas',metals],
   ['nobel-materials',introId,discoveries],
   ['future',futureIntro,futureChapters],

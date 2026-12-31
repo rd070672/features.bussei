@@ -1,4 +1,14 @@
 {
+  "materials/ore-to-port": [
+    ["section-3","原鉱1,000 tのうち何tを船に載せるのでしょうか。","How much of 1,000 tonnes of ore goes on a ship?"],
+    ["section-6","黄銅鉱を酸化すると水滴が広がる理由を探ります。","Find out why water spreads on oxidised chalcopyrite."],
+    ["section-12","鉱山で銅板にする場合と精鉱で運ぶ場合を比べます。","Compare producing copper at the mine with shipping concentrate."]
+  ],
+  "materials/light-loss": [
+    ["section-4","透明なガラスの中で光が散るのはなぜでしょうか。","Why does even clear glass scatter light?"],
+    ["section-8","ガラス管の厚さから光が漏れる波長を求めます。","See how wall thickness determines the wavelengths that leak."],
+    ["section-12","中空にする利点が接続損失を上回る距離を求めます。","How far must light travel for the lower loss to offset the extra loss at the joints?"]
+  ],
   "airframes": [
     ["figure","機体の構造重量を基準に、複合材が占める割合を読み取ります。","Read the composite fraction as a share of structural weight."],
     ["section-1","同じ機種で複合材の割合が資料ごとに違う理由を探ります。","Why can two sources give different composite shares for one aircraft?"],

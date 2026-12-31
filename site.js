@@ -12,7 +12,7 @@ function followSubject(){
   target.search=location.search
   location.replace(target)
 }
-if(document.querySelector('.hub,.cu-library')){
+if(document.querySelector('[data-subject],.cu-library')){
   followSubject()
   window.addEventListener('hashchange',followSubject)
 }
@@ -112,7 +112,8 @@ if(catalog){
     }
     group.hidden=!count
     group.open=!!tag&&count>0
-    group.querySelector('summary small').textContent=count
+    const badge=group.querySelector('summary small')
+    if(badge)badge.textContent=count
     total+=count
   }
   catalog.querySelector('h2 small').textContent=total

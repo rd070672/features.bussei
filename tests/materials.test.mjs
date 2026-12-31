@@ -33,26 +33,20 @@ test('粒界拡散と焼鈍の順に処理前と直前を区別',()=>{
   assert.deepEqual(Object.values(properties).map(v=>v[7]),[.03,.01,.16])
 })
 test('表示の言語、公開番号、記事内リンクと新図表',()=>{
-  const ids=JSON.parse(readFileSync('plan.json','utf8')).flatMap(g=>g.topics.map(row=>row[2]))
-  assert.deepEqual([0,6,7,13,14,19,20,25,26,31,32,37].map(i=>ids[i]),['atlas','reserves','carbon-fiber','superconductivity','phone','motor-core','element-history','nobel','aluminium-energy','scrap','research-map','discovery'])
+  const plan=JSON.parse(readFileSync('plan.json','utf8'))
+  const ids=plan.flatMap(g=>g.topics.map(row=>row[2]))
+  assert.equal(ids[0],'ore-to-port')
+  assert.equal(plan.find(g=>g.id==='history').topics.at(-1)[2],'light-loss')
   for(const en of [true,false]){
     const base=en?'/en/':'/'
     for(const [i,id] of ids.entries()){
       const text=readFileSync('dist'+base+route(id)+'/index.html','utf8').split('<article>')[1].split('</article>')[0]
       assert.ok(text.includes('data-number="'+String(i+1).padStart(2,'0')+'"'))
-      if(id==='nobel'){
-        assert.ok(text.includes('href="'+base+'nobel/#N05"'))
-        assert.ok(text.includes('rel="prev" href="'+base+route('semiconductor-heterostructures')+'/"'))
-        assert.ok(text.includes('rel="next" href="'+base+route('cuprate-superconductivity')+'/"'))
-        continue
-      }
-      assert.ok(text.includes('href="'+base+'metals/#'+(id==='atlas'?'prologue':'article-'+id)+'"'))
+      assert.ok(text.includes('href="'+base+'materials/#article-'+id+'"'))
       const pager=text.split('<nav class="trail"')[1].split('</nav>')[0]
       for(const [rel,j] of [['prev',i-1],['next',i+1]]){
-        if(id==='atlas'&&rel==='next')assert.ok(pager.includes('href="'+base+'metals/copper-mine-output/"'))
-        else if(id==='atlas')assert.ok(!pager.includes('rel="prev"'))
-        else if(!ids[j])assert.ok(!pager.includes('rel="'+rel+'"'))
-        else assert.ok(pager.includes('rel="'+rel+'" href="'+base+route(ids[j])+'/"><small>')&&pager.includes(en?'article':'記事'))
+        if(!ids[j])assert.ok(!pager.includes('rel="'+rel+'"'))
+        else assert.ok(pager.includes('rel="'+rel+'" href="'+base+route(ids[j])+'/"><small>')&&pager.includes((en?'Chapter ':'第')+(plan.findIndex(g=>g.topics.some(r=>r[2]===ids[j]))+1)+(en?'':'章')))
       }
       for(const [,link] of text.matchAll(/href="(\/[^"]*)"/g)){
         const url=new URL(link,'https://features.bussei.jp')
@@ -60,6 +54,11 @@ test('表示の言語、公開番号、記事内リンクと新図表',()=>{
         const target=readFileSync('dist'+url.pathname+'index.html','utf8')
         if(url.hash)assert.ok(target.includes('id="'+url.hash.slice(1)+'"'),link)
       }
+      for(const link of text.matchAll(/href="(\/[^"]*)"/g))assert.ok(link[1]===base||link[1].startsWith(base+'?tag=')&&link[1].endsWith('#catalog')||ids.some(k=>link[1]===base+route(k)+'/')||link[1]===base+'materials/#article-'+id||
+        (text.split('class="related-links">')[1].split('</div>')[0].includes(link[0]))||
+        (['superconductivity','high-k'].includes(id)&&link[1]===base+route('nobel')+'/')||
+        (id==='bit-density'&&link[1]===base+route('giant-magnetoresistance')+'/')||
+        (id==='light-loss'&&link[1]===base+'future/photonics/'),link[1])
       if(id in extraDefaults){
         const body=panel(id,extraDefaults[id],en,(ja,eng)=>en?eng:ja)
         assert.ok(text.includes(body))

@@ -17,5 +17,5 @@ export function copperRail(rows,id,t,choose,href){
   return `<div class="cu-rail">${rows.map((r,i)=>{
     const label=`<small>${choose('旧版','Archive')}　${t(r.name)}</small>${t(r.title)}`
     return r.slug===id?`<strong aria-current="page">${label}</strong>`:`<a href="${href(r.slug)}">${label}</a>`
-  }).join('')}<a href="${href('materials')}#library">${choose('材料データ記事一覧','Materials archive')} →</a></div>`
+  }).join('')}<a href="${href('materials')}#copper-archive">${choose('銅の計算例（旧版）','Copper calculations (archive)')} →</a></div>`
 }

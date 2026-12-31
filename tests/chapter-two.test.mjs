@@ -94,7 +94,9 @@ for(const en of [false,true])test('第2章の本文、出典、図表と順路 '
     const plain=body.replace(/<math.*?<\/math>/gs,'').replace(/<[^>]+>|\s/g,'')
     assert.ok(plain.length>=(en?8000:5000),id+' '+plain.length)
     assert.equal((html.match(/<figure\b/g)||[]).length,[8,9,9][i])
-    assert.ok((body.match(/<math /g)||[]).length>=[9,15,9][i])
+    const equations=(body.match(/<math /g)||[]).length
+    if(i===1)assert.equal(equations,15, "Keep the tunnelling derivation focused on phase escape")
+    else assert.ok(equations>=9)
     assert.match(a.sources,/2026/)
     assert.match(a.sources,/nobelprize\.org/)
     assert.ok((a.sources.match(/href=/g)||[]).length>=[20,22,18][i])

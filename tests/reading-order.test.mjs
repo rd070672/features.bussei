@@ -16,7 +16,7 @@ const methods=read('SOURCES.md')
 test('資料と再現方法は分野順。各記事の照合先に同じ番号・題名・URLを付ける',()=>{
   const anchors=[...methods.matchAll(/<a name="source-([a-z-]+)"/g)].map(m=>m[1])
   const added=JSON.parse(read('copper-archive.json')).map(c=>c.slug).filter(id=>!slugs.includes(id))
-  assert.deepEqual(anchors,[...slugs,...added,...JSON.parse(read('mineral-plan.json')).flatMap(g=>g.articles||[]),'nobel-introduction','future-introduction','future-fusion','future-tandem','future-electrolysis','future-solid-cell','future-pipeline','future-cable','future-cooling','future-quantum','future-photonics','future-orion','future-moon','future-venus',...standalone])
+  assert.deepEqual(anchors,[...slugs,'atlas','nobel',...added,...JSON.parse(read('mineral-plan.json')).flatMap(g=>g.articles||[]),'nobel-introduction','future-introduction','future-fusion','future-tandem','future-electrolysis','future-solid-cell','future-pipeline','future-cable','future-cooling','future-quantum','future-photonics','future-orion','future-moon','future-venus',...standalone])
   for(const group of plan)for(const [title,,slug] of group.topics){
     assert.ok(methods.includes('### '+number(slug)+'　['+title+'](https://features.bussei.jp/'+route(slug)+'/)'))
   }
@@ -32,39 +32,31 @@ for(const en of [false,true]){
       assert.ok(hub.includes('<h2>'+titles[i]+'</h2>'))
       assert.ok(collection.includes('<title>'+titles[i]+' | Bussei Features</title>'))
       assert.ok(collection.includes('<h1>'+titles[i]+'</h1>'))
-      assert.ok(collection.includes((en?'Feature '+(2-i):'第'+(2-i)+'回')+' '+titles[1-i]))
+      const sibling=prefix+route(i?'materials':'nobel-materials')+'/'
+      const link=collection.split('<nav class="collection-nav"')[1].split('</nav>')[0].split('href="'+sibling+'">')[1]
+      assert.ok(link.split('</a>')[0].includes(titles[1-i]))
       assert.ok(collection.includes(en?'Feature '+(i+1)+' · Introduction':'特集 第'+(i+1)+'回　序章＋全4章'))
     }
     for(const group of plan)for(const [,,slug] of group.topics){
       const story=html(slug)
-      if(slug==='nobel'){
-        assert.ok(story.includes('data-number="26"><span>'+(en?'Feature 2 · Chapter 2':'特集 第2回 ｜ 第2章')))
-        assert.ok(story.includes('class="atlas-rail"'))
-        continue
-      }
-      if(slug==='atlas'){
-        assert.ok(story.includes('data-number="01"><span>'+(en?'Feature 1 · Introduction':'特集 第1回 ｜ 序章')))
-        assert.ok(story.includes('SOURCES.md#source-atlas"'))
-        assert.ok(story.includes('class="atlas-rail"'))
-        continue // The prologue has its own outline tests in atlas.test.mjs.
-      }
-      const reader=plan.indexOf(group)<2
-      const menu=story.split(reader?'<details class="rail-group" open>':'<details class="field-index">')[1].split('</details>')[0]
-      if(reader){
-        const index=story.split('<details class="series-index">')[1].split('<details class="outline">')[0]
-        assert.equal(index.match(/class="rail-group"/g).length,6)
-        assert.equal(index.match(/aria-current="page"/g).length,1)
-        const toc=story.split('<details class="outline">')[1].split('</details>')[0]
-        const anchors=[...toc.matchAll(/href="#([^"]+)"/g)].map(m=>m[1])
-        assert.deepEqual(anchors,['figure',...articles(en,data)[slug].sections.map((_,i)=>'section-'+(i+1)),'related','sources'])
-        for(const id of anchors)assert.equal(story.split(' id="'+id+'"').length,2)
-      }else assert.ok(!story.includes('reader-tools'))
+      const parents=JSON.parse(story.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]).isPartOf
+      assert.equal(parents.at(-1).url,'https://features.bussei.jp'+prefix+'materials/')
+      assert.equal(parents.length,1)
+      assert.ok(story.includes('href="'+prefix+'materials/#article-'+slug+'"'))
+      const index=story.split('<details class="series-index">')[1].split('<details class="outline">')[0]
+      assert.equal(index.match(/class="rail-chapter"/g).length,plan.length)
+      assert.equal(index.match(/aria-current="page"/g).length,1)
+      const menu=index.split('<ul aria-labelledby="rail-'+group.id+'">')[1].split('</ul>')[0]
+      const toc=story.split('<details class="outline">')[1].split('</details>')[0]
+      const anchors=[...toc.matchAll(/href="#([^"]+)"/g)].map(m=>m[1])
+      assert.deepEqual(anchors,['figure',...articles(en,data)[slug].sections.map((_,i)=>'section-'+(i+1)),'related','sources'])
+      for(const id of anchors)assert.equal(story.split(' id="'+id+'"').length,2)
       const links=[...menu.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1])
       assert.deepEqual(links,group.topics.filter(r=>r[2]!==slug).map(r=>prefix+route(r[2])+'/'))
       assert.equal((menu.match(/aria-current="page"/g)||[]).length,1)
-      assert.ok(menu.includes('aria-current="page"><span>'))
+      assert.ok(menu.includes('<strong aria-current="page">'))
       assert.doesNotMatch(menu,/<small>\d+<\/small>/)
-      assert.ok(story.includes('data-number="'+number(slug)+'"><span>'+(en?'Materials archive':'材料データ')+'</span>'))
+      assert.ok(story.includes('data-number="'+number(slug)+'"><span>'+(en?'Materials Research in Numbers':'数字で読む物質・材料研究')+' / '))
       assert.ok(story.includes('SOURCES.md#source-'+slug+'"'))
       assert.doesNotMatch(story,/特集[１２12]|Series [12]\b|Browse Feature [12]\b/)
     }
@@ -83,7 +75,9 @@ for(const en of [false,true]){
           assert.doesNotMatch(row[j],/<a href=/)
         }
       }
-      for(const [,ref] of JSON.stringify(story).matchAll(/<a href=\\"https:.*?\\">(.*?) ↗<\/a>/g)){
+      // New insights may cite earlier work. Each empirical claim must retain its locator.
+      if(slug==='ore-to-port')assert.match(story.sources,/Q3 2026 Results/)
+      for(const [,ref] of JSON.stringify(story).matchAll(/<a href=\\"https:[^<]*?\\">([^<]*) ↗<\/a>/g)){
         // A four-digit article number (e.g. Materials Art. 1903) is not a publication year.
         assert.doesNotMatch(ref.replace(/Art\. \d+\b/g,''),/\b(19\d\d|20[01]\d|202[0-3])\b/)
       }

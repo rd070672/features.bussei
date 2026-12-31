@@ -17,7 +17,7 @@ export function writing({t,c,citations}){
 <h2><b>1-1</b>${t("ボールペンの先で、インクはどう紙に移るのか")}</h2>
 <p>${c("ボールペンを右へ走らせると、横から見た先端の球は時計回りに回る。軸の中でインクに触れた面が、薄い液膜をまとって紙へ降りてくる。インクは球と紙の繊維の両方に触れ、球が離れると液膜が分かれる。紙の側に残った分が、いま引いた線だ。","Move the pen to the right. Seen from the side, the ball turns clockwise. The surface that touched the ink inside the tip carries a thin film down to the paper. For an instant the film touches both the ball and the fibres. As the ball rolls away the film splits. The part left on the paper is the line you see.")}</p>${refs("1 2")}
 <figure>
-<h3><span class="tag">${c("図1　模式図と顕微鏡写真","Fig. 1 · Diagram and micrograph")}</span>${c("ひと続きの線にも、紙の地がのぞく","Paper shows through even a continuous line")}</h3>
+<h3><span class="tag">${c("図1　模式図","Fig. 1 · Schematics")}</span>${c("回る球から紙へ、青い線が残るまで","From the rolling ball to a blue line on paper")}</h3>
 <div class="pair">
 <svg viewBox="0 0 390 206" role="img" aria-label="${c("右へ動くペン先の球が時計回りに回り、右側のインク膜を紙に運ぶ。左には筆跡が残る。","A ball rolls clockwise to the right, carrying a film of ink down to the paper and leaving a trace to the left.")}">
 <defs>
@@ -35,10 +35,10 @@ export function writing({t,c,citations}){
 <g font-size="15" fill="#fff" font-weight="600"><text x="165" y="25">${c("インク","Ink")}</text><text x="299" y="30">${c("進む向き","Motion")}</text><text x="306" y="107">${c("液膜","Film")}</text><text x="30" y="136">${c("筆跡","Trace")}</text><text x="321" y="198" fill="#14324b">${c("紙","Paper")}</text></g>
 <path d="M297 43H366M303 112L263 125M52 144V162" fill="none" stroke="#ffd38c" stroke-width="2.5" marker-end="url(#tip)"/>
 </svg>
-<img src="/ink-fig2.jpg" alt="${c("紙の繊維に沿って濃い部分と明るい部分が混在するインクの筆跡","Bright gaps among patches of ink along the paper fibres")}"></div>
-<figcaption>${c("筆跡の写真はLee、Murad、Nikolov（2023）の図2から転載（CC BY 4.0）。写真に長さの目盛りはない。","Micrograph reproduced from Lee, Murad and Nikolov (2023), Fig. 2, CC BY 4.0. The original has no scale bar.")}${refs("1 2")}</figcaption>
+<img src="/ink-on-paper.svg" alt="${c("白いノートに青い線を引くボールペン","A ballpoint pen drawing a blue line on ruled paper")}"></div>
+<figcaption>${c("断面図の水色は球を覆うインクの膜。ノートの青い線は、球が通ったあとに紙に残るインクを表す。どちらも模式図で、実際の縮尺とは異なる。","Light blue marks the ink film on the ball in cross section. The blue line on the notebook shows the ink left behind. Neither illustration is to scale.")}${refs("1 2")}</figcaption>
 </figure>
-<p>${c("写真の明るい隙間に注目したい。Leeらは、球を覆う膜の厚さにむらがあり、筆跡にも濃淡がある様子を撮影した。どの繊維までインクが広がったかは、インクのぬれやすさや紙の凹凸に左右される。写真から隙間の原因を一つに絞ることはできない。","Look at the bright gaps. Lee and colleagues photographed an uneven film on the ball and a speckled trace on the paper. Wetting and the uneven surface of the paper influence how far the ink spreads along each fibre. The picture alone cannot tell us what caused any one gap.")}</p>${refs("1")}
+<p>${c("肉眼ではひと続きに見える青い線も、拡大すると紙の地がのぞく。Leeらが撮影した映像と顕微鏡写真には、球を覆う膜の厚さのむらと、筆跡の濃淡が写っている。インクのぬれやすさや紙の凹凸がどう影響したかは、写真だけでは決められない。","At higher magnification, gaps appear in a seemingly continuous stroke. Lee and colleagues recorded an uneven film on the ball and a mottled trace on paper. The images alone cannot isolate the effects of wetting and paper texture.")}</p>${refs("1")}
 <figure class="calc">
 <h3><span class="tag">${c("図2　計算","Fig. 2 · Calculation")}</span>${c("15 mmの線を引く間に、球は何回転するか","How many turns does it take to draw a 15 mm line?")}</h3>
 <div class="line"><label for="diam">${c("球の直径　","Ball diameter ")}<output id="d">1.6</output> mm</label><span>${c("約 ","About ")}<output id="n">2.98</output>${c(" 回転"," turns")}</span></div>

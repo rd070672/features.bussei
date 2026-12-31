@@ -1,8 +1,12 @@
 import {metals,discoveries,introId,introTitle,futureIntro,futureTitle,productIntro,productChapters} from './routes.mjs'
+import plan from './plan.json' with {type:'json'}
 import {futureChapters} from './future.mjs'
 
 // One outline per series, shared by its introduction and all published articles.
 export const series={
+  numbers:{chapters:plan.map(({id,name,topics})=>({
+    id,name,topics:topics.map(([title,,article])=>({title,article}))
+  }))},
   materials:{
     intro:['atlas','元素資源の世界地図'],
     chapters:metals.map(({id,name,topics,articles=[]})=>({

@@ -1,0 +1,64 @@
+.story{--m-water:#08757a;--m-accent:#a55710}
+.dark .story{--m-water:#71d8d4;--m-accent:#ffcd83}
+.story .measure-fig{max-width:var(--reading-width);margin:24px auto;padding:16px 0;font-size:15px;line-height:1.6;border-bottom:1px solid var(--line)}
+.measure-fig h3{font-size:clamp(17px,1.8vw,20px);font-weight:650;margin-bottom:14px}
+.measure-fig h3 span{font-size:14px;color:var(--sea);margin-right:.5em;white-space:nowrap}
+.measure-fig figcaption{border:none;padding:0;margin-top:12px;font-size:14px}
+.numbered-eq{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:14px 0 6px;font-size:15px}
+.numbered-eq math{font-size:1.32em;min-width:0;line-height:normal}
+.measure-table{width:100%;border-collapse:collapse;line-height:1.5;overflow-wrap:normal}
+.measure-table :is(td,th){padding:8px;text-align:end;border-bottom:1px solid var(--line);font-weight:500}
+.measure-table th:first-child{text-align:start}
+.measure-table thead{background:var(--vp-c-bg-soft);color:var(--sea)}
+.measure-table td{white-space:nowrap}
+.measure-table td:last-child{font-weight:650;color:var(--m-water)}
+.measure-row,.measure-readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.measure-row svg{display:block;width:100%;max-width:184px;margin:auto}
+.measure-row strong,.measure-readout output{display:block;font-size:clamp(16px,2vw,22px);font-weight:630;color:var(--m-water)}
+.measure-row.fibre-pair{grid-template-columns:1fr 1fr;padding:6px 0}
+.fibre-pair strong{margin-top:8px}
+.measure-fig fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:6px 24px;min-width:0;border:0;margin:0;padding:0}
+.measure-fig legend{color:var(--dim);font-size:13px;padding:0 0 8px}
+.measure-fig label b{float:right;color:var(--m-water);white-space:nowrap}
+.measure-fig input{display:block;width:100%;height:30px;margin:0;accent-color:var(--m-water);cursor:pointer}
+.measure-fig button{justify-self:end;grid-column:1/-1;color:var(--sea);border:1px solid var(--edge);border-radius:4px;padding:4px 12px;font-size:14px}
+.measure-fig button:hover{background:var(--vp-c-bg-soft)}
+.measure-readout{margin-top:12px;background:var(--vp-c-bg-soft);padding:12px 4px;align-items:end}
+.measure-readout output{white-space:nowrap}
+.cu-feed{font-weight:550;margin-bottom:10px}
+.cu-mine>div{display:grid;grid-template-columns:4em 1fr;align-items:center;border-bottom:1px solid var(--line);padding-block:6px}
+.cu-mass{display:grid;grid-template-columns:4.3em minmax(0,1fr) 4em;align-items:center;gap:8px;font-size:14px}
+.cu-mass i{height:12px;width:var(--amount);background:var(--m-water)}
+.cu-mass .mass-2{background:var(--m-accent)}
+.cu-mass b{text-align:right}
+.cu-world{margin-top:12px;font-weight:550;text-align:end}
+.cu-settle{position:relative;height:148px;background:linear-gradient(var(--vp-c-bg-soft),color-mix(in srgb,var(--m-water) 16%,transparent));margin:10px 0}
+.cu-settle:before{content:"";position:absolute;top:57.143%;left:0;width:100%;border-top:1px dashed var(--dim)}
+.cu-settle i{position:absolute;top:var(--depth);left:50%;width:var(--dia);height:var(--dia);border-radius:50%;transform:translate(-50%,-50%);background:var(--m-accent)}
+.story .source-list li{grid-template-columns:2.3em minmax(0,1fr) auto}
+.story :is(.figure-sources,.data-cite) a:target{outline:2px solid var(--m-accent);outline-offset:2px}
+@media(max-width:650px){
+ .story .measure-fig{font-size:14px}
+ .measure-fig fieldset{grid-template-columns:1fr}
+ .measure-fig button{min-height:40px}
+ .measure-readout,.measure-row{font-size:13px;gap:4px}
+ .measure-table :is(th,td){font-size:13px;padding:7px 3px;overflow-wrap:anywhere}
+ .numbered-eq math{font-size:1.12em}
+ .cu-mine>div{grid-template-columns:3.4em 1fr}
+ .cu-mass{gap:4px;font-size:13px}
+}
+@media(max-width:380px){
+ .measure-table :is(th,td){font-size:12px}
+ .measure-readout output{font-size:14px}
+}
+
+.story .section-part,.story .outline-part{display:block;font:650 14px/1.55 var(--vp-font-family-base);color:var(--sea);margin-bottom:4px}
+.story .outline-part{margin:10px 0 2px}
+.story .outline-part~a{font-size:14px;line-height:1.5;padding-block:4px;text-wrap:balance}
+.story .numbered-eq small{white-space:nowrap;color:var(--dim);font-size:14px}
+.story .intro p{text-wrap:pretty}
+.story .measure-fig h3{text-wrap:balance}
+@media(max-width:660px){
+ .story .feature-cover svg{width:38%;right:0;top:64%}
+ .story .outline-part~a{padding-block:8px}
+}

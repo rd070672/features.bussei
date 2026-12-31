@@ -41,7 +41,7 @@ export function productArticle({t,c,href,home,shareOnX},chapter){
  <div class="column">
  ${render[id]({t,c,citations,chapter})}
  <aside><h2 id="sources">${c('出典','Sources')}</h2><!--bibliography-->
- <p>${c('資料確認　2026年12月31日。','Checked 31 December 2026. ')}${id==='writing'?c('図1の写真は','Photo in Fig. 1 under ')+'<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Lee et al. (2023). ':''}${c('模式図とグラフは独自作成。','Original diagrams and charts.')}</p>
+ <p>${c('資料確認　2026年12月31日。','Checked 31 December 2026. ')}${c('模式図とグラフは独自作成。','Original diagrams and charts.')}</p>
  <p>${c('関連記事','Related reading')}　<a href="${href(related[0])}">${related[1]} →</a></p></aside>
  <nav class="trail">${adjacent(productPages[at-1],'prev')}<a class="back-index" href="${href(series.id)}#${id}">${t('特集の目次')}</a>${adjacent(productPages[at+1],'next')}</nav>
  </div></article></div></main>`

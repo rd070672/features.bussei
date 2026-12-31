@@ -29,7 +29,7 @@ for(const prefix of ['','en/'])test('第3特集の序章、目次、原典と日
   const page=read(prefix+'future/index.html')
   const main=page.split('<main ')[1].split('</main>')[0]
   assert.ok(hub.includes('href="/'+prefix+'future/"'))
-  assert.equal(JSON.parse(hub.match(/<script type="application\/ld\+json">(.*)<\/script>/)[1]).hasPart.length,6)
+  assert.equal(JSON.parse(hub.match(/<script type="application\/ld\+json">(.*)<\/script>/)[1]).hasPart.length,7)
   assert.ok(page.includes('id="locale" href="'+(prefix?'/':'/en/')+'future/"'))
   assert.ok(main.includes('id="overview"')&&main.includes('id="topics"'))
   assert.ok(main.includes('src="/'+future.art+'"'))

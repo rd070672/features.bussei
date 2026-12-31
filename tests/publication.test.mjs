@@ -8,6 +8,26 @@ const overviews=JSON.parse(readFileSync('learn.json','utf8'))
 const search=JSON.parse(read('search-content.json'))
 const digest=JSON.parse(read('digest.json'))
 
+test('日英の全記事一覧は第4回の独立記事と再編した過去の特集を併記する',()=>{
+  const products=JSON.parse(readFileSync('preview-plan.json','utf8')).find(p=>p.id==='products')
+  const published=[products.introArticle,...products.chapters.flatMap(ch=>ch.articles??[ch.article])]
+  for(const prefix of ['','en/']){
+    const hub=read(prefix+'index.html')
+    const group=name=>hub.split('<details class="catalog-group '+name+'">')[1].split('</details>')[0]
+    const current=group('products')
+    for(const slug of published){
+      const path=prefix+'products/'+slug.replace(/^products-/,'')+'/'
+      assert.ok(current.includes('href="/'+path+'"'),path)
+      assert.ok(read(path+'index.html').includes('<article>'),path)
+    }
+    const past=group('numbers')
+    assert.doesNotMatch(past.split('</summary>')[0],/<small>/)
+    assert.ok(past.includes('href="/'+prefix+'materials/ore-to-port/"'))
+    assert.ok(past.includes('href="/'+prefix+'materials/light-loss/"'))
+    assert.equal(past.match(/class="catalog-chapter"/g).length,JSON.parse(readFileSync('plan.json','utf8')).length)
+  }
+})
+
 test('数式と添字に日本語を入れず、日英で記号と式の順序を統一する',()=>{
   const extract=(url)=>{
     const body=read(url+'index.html').split('<article>')[1].split('</article>')[0]

@@ -1,0 +1,190 @@
+[
+  [
+    [
+      "光ファイバーに1 mWの光を入れ、100 km先で何mW受け取れるか。2025年に発表された二つの研究から伝送損失を一つずつ借りると、片方は約0.039 mW、もう片方は約0.123 mWになる。途中に増幅器も継ぎ目もないとした計算だ。3倍を超える差をつけた方は、光が最も強い中心部から、長年かけて透明にしてきたガラスを取り去っていた。空気の通り道をガラスで囲むと、なぜここまで光が残るのか。",
+      "Launch 1 mW of light into an optical fibre. How much will reach a receiver 100 km away? Using attenuation coefficients from two studies published in 2025 gives about 0.039 mW in one case and 0.123 mW in the other. The calculation assumes no amplifiers or joints. The fibre that delivers more than three times as much power has dispensed with the glass that researchers spent decades making transparent, right where the light is strongest. How can a passage of air surrounded by glass retain so much light?"
+    ]
+  ],
+  [
+    [
+      "1 kmで光の99％を失ってもよかった時代",
+      "When losing 99% in a kilometre was acceptable"
+    ],
+    [
+      "1966年、KaoとHockhamはガラスの繊維で光を伝えるために必要な材料の条件を論じた。Kaoが後にノーベル賞の講演で振り返った目安は、1 km当たり約20 dB。この値がどのくらいの透明さを意味するかは、光の出力を比べると実感できる。1 kmの入口で1 mWあった光は、出口で0.01 mWに減る。今なら極めて大きな損失だが、当時の問いは、ガラスそのものに由来する損失の限界が、この目安より十分に低いかどうかだった。",
+      "In 1966 Kao and Hockham discussed what a material would need to do to guide light in a glass fibre. In his Nobel lecture Kao recalled a target of around 20 dB per kilometre. To appreciate what that meant, compare power at either end. A kilometre of such fibre would reduce an input of 1 mW to 0.01 mW. That looks like a huge loss today. At the time the question was whether the intrinsic loss of the glass could be substantially lower than this target."
+    ],
+    [
+      "距離Lを進む前後の光パワーをP₀、Pとする。両者の比の常用対数を取り、符号を反転して10倍すると、区間全体の損失がdBで得られる。これを距離で割ったものが、図1で比べる減衰係数αである。式（1）は受け取る光の割合を求める形に直したものだ。等しい長さごとに同じ割合で光が失われるとき、残る割合は掛け算で減り、dBで表した損失は足し算で増えていく。",
+      "Let P₀ and P be the powers entering and leaving a length L. Take the base-ten logarithm of their ratio P/P₀ and multiply by minus ten to get the loss in decibels. Dividing by distance gives the attenuation coefficient α used in Figure 1. Equation (1) rearranges the definition to give the fraction of power received. When equal lengths each remove the same fraction of power, transmission fractions multiply while losses in decibels add."
+    ]
+  ],
+  [
+    [
+      "ガラスのどこに何を混ぜるか",
+      "Where to put the dopant"
+    ],
+    [
+      "透明な棒に光を入れるだけでは、曲がる道に沿って光が進む保証はない。中心のコアを、わずかに屈折率の低いクラッドで囲む。光線で考えれば、境界面に浅い角度で当たった光が全反射を繰り返す。波としては、コアに強度が集中し、周囲では急速に弱まる電磁場の分布をつくる。断面の形を保って進むこうした分布の一つ一つが、導波モードである。屈折率の差を精密に作り込む必要がある。",
+      "A transparent rod alone offers no guarantee that light will follow a bend. Surround the central core with a cladding of slightly lower refractive index. In a ray picture, light grazing the boundary undergoes repeated total internal reflection. In a wave picture, the electromagnetic field is concentrated in the core and decays rapidly outside it. Each field pattern that retains its transverse shape as it travels is a guided mode. Making the index difference reproducibly is essential."
+    ],
+    [
+      "1972年に米国で特許となったMaurerとSchultzの光導波路を読むと、石英ガラスのコアにクラッドより多くの添加物を入れて屈折率を高める考え方が、請求項1に記されている。ところが相対的な高低だけが必要なら、中心に手を加えず、外側の屈折率を下げることもできる。フッ素をクラッドに加える設計なら、光が強く通る中心を純粋な石英に近づけられる。何を混ぜるかと同じくらい、どこに混ぜるかが重要になった。",
+      "Claim 1 of a US patent granted to Maurer and Schultz in 1972 specifies more dopant in the fused silica core than in the cladding to raise the core index. But a relative difference can also be obtained by leaving the centre alone and lowering the index outside. Adding fluorine to the cladding allows the region of strongest light to remain close to pure silica. Where to put a dopant became as important as which one to choose."
+    ]
+  ],
+  [
+    [
+      "百キロの一本をつくる",
+      "Making a continuous hundred kilometres"
+    ],
+    [
+      "住友電工の技術報告がたどった初期の成果は、1970年に17 dB/km、1979年には0.20 dB/km。測定波長も材料の組成も異なるので、二つの数値から一つの改良の効果を求めることはできない。だが、遠くまで光を届けるという目的に照らすと違いが分かる。損失を合計20 dBまで許す場合、17 dB/kmでは約1.2 kmで尽きた余裕が、0.20 dB/kmでは100 kmまで持つ。",
+      "A Sumitomo Electric technical review traces two early demonstrations, 17 dB/km in 1970 and 0.20 dB/km in 1979. The compositions and measurement wavelengths differed. We cannot assign the entire improvement to a single change in fabrication. But the effect on reach is easy to picture. With a total allowance of 20 dB, a fibre losing 17 dB/km would exhaust that allowance in about 1.2 km. At 0.20 dB/km the light could travel 100 km."
+    ],
+    [
+      "次に問題になるのは、短い良品を得たときの透明さを何十kmも保てるかである。1977年に日本から発表されたVAD法では、原料ガスから生じたガラスの微粒子を堆積させ、コアとクラッドになる多孔質の母材を軸方向へ成長させる。加熱して透明にした太い母材を細く引き延ばす。NTTが保存する長さ100 kmの試料は途中で接続していない。細い糸の断面で決めた屈折率の分布を、長さ方向にもつくり続けた成果である。",
+      "The next challenge was to sustain the transparency of a good short specimen over tens of kilometres. Vapour-phase axial deposition, introduced by Japanese researchers in 1977, builds up a porous preform axially from glass particles produced from precursor gases. Its layers become the core and cladding. Heating consolidates the porous material into transparent glass, which is drawn into a fine fibre. A 100 km specimen preserved by NTT has no joints. Its makers succeeded in reproducing a precise transverse index profile along a remarkable length."
+    ]
+  ],
+  [
+    [
+      "純度を高めた後に残る光の散乱",
+      "The scattering that remains in pure glass"
+    ],
+    [
+      "組成が同じ場所でも、原子がどこに何個並ぶかにはわずかな揺らぎがある。石英ガラスでは、ケイ素と酸素の網目がつくる環の大きさや結合角がそろっていない。原子の詰まり方に差があれば、電場に応じて分極する量も場所ごとに変わる。光は平均の屈折率を持つ透明な物質の中で、微小な屈折率のむらに出会い、進行方向の外にも散っていく。外へ散った光は、ガラスに吸収されていなくても受信器には届かない。",
+      "Even at uniform composition, the number of atoms in a small volume fluctuates. In silica glass the silicon and oxygen network contains rings of different sizes and a range of bond angles. Variations in packing change the local polarisation response to an electric field. Light travelling through a medium of a given mean refractive index encounters small index fluctuations and scatters away from the propagation direction. Light that escapes can be lost to the receiver without being absorbed."
+    ],
+    [
+      "このむらが光の波長に比べて十分小さいとき、レイリー散乱による減衰係数αᵣは、近似的に波長λの4乗に反比例する。式（2）のAは密度や組成の揺らぎに依存する係数だ。Aを同じとすると、1,310 nmでの散乱は1,550 nmでの約1.96倍になる。では波長をさらに長くすればよいか。長波長側ではガラスを構成する原子の振動による赤外吸収が増してくる。散乱が減る方向と全損失が減る方向は、いつまでも一致しない。",
+      "When the inhomogeneities are much smaller than the wavelength λ, the Rayleigh contribution αᵣ to attenuation varies approximately as the inverse fourth power of wavelength. A in Equation (2) depends on density and composition fluctuations. At constant A the scattering at 1,310 nm would be about 1.96 times that at 1,550 nm. Why not keep moving to longer wavelengths? Infrared absorption associated with atomic vibrations increases there. A fall in scattering need not bring a fall in total loss."
+    ]
+  ],
+  [
+    [
+      "線を引いたときの温度が残る",
+      "The temperature history frozen into the fibre"
+    ],
+    [
+      "石英を高温で軟らかくして糸に引いた後、急いで冷やせば、高温で生じた不規則な網目が並び替わる時間は短い。冷却中に構造が緩和できれば、同じ組成でも密度のむらが小さくなる。ここでいう仮想温度は、室温のファイバーに温度計を当てて読む値ではない。そのガラスが残している構造の乱れが、平衡状態の融液の何度に相当するかを表す。",
+      "Rapid cooling after a hot draw leaves little time for the disordered network to rearrange. If the structure relaxes during cooling, glass of the same composition can retain smaller density fluctuations. The fictive temperature describes this history. It is the temperature at which an equilibrium melt would exhibit a comparable degree of structural disorder, even though the fibre itself may now be at room temperature."
+    ],
+    [
+      "長谷川らはコアの端面に波長532 nmのレーザーを当て、散乱光のうち、原子の振動との間でエネルギーをやり取りしたラマン散乱光を測った。着目したのは、波数605 cm⁻¹付近の三員環に由来するピークと、800 cm⁻¹付近のSi–O–Siの変角振動に由来する幅広いピークだ。高さの比ではなく、二つの面積の比を取り、仮想温度が既知の試料で校正する。受信端で光の減衰を測る方法とは別に、冷却の履歴を調べる手段ができた。",
+      "Hasegawa and colleagues focused a 532 nm laser on the end face of the core. They collected Raman light that had exchanged energy with atomic vibrations. A peak near 605 cm⁻¹ is associated with three-membered rings, while a broad peak near 800 cm⁻¹ arises from Si–O–Si bending vibrations. They used the ratio of the integrated peak areas and calibrated it with samples of known fictive temperature. This provided a way of examining thermal history independently of the transmission measurement."
+    ]
+  ],
+  [
+    [
+      "最小値を記録した波長はどこか",
+      "At which wavelength was the minimum recorded?"
+    ],
+    [
+      "この試料系列では、仮想温度が100℃低いと伝送損失も約0.006 dB/km小さい傾向があった。100 kmなら0.6 dBの差で、他の条件が同じなら受け取るパワーは約15％増える。一方、図2で同じ試料の二つの波長を見比べると、損失の値が少しずれる。小数第4位を論じる段階では、光源の波長をそろえること自体が実験条件になる。",
+      "In that series of specimens, a 100°C decrease in fictive temperature was associated with about 0.006 dB/km lower transmission loss. Over 100 km, a 0.6 dB difference would deliver about 15% more power with other conditions fixed. Figure 2 also shows that even the same fibre gives slightly different results at two wavelengths. By the fourth decimal place, matching the source wavelength becomes critical."
+    ],
+    [
+      "2024年の住友電工の発表は、波長1,566 nmで0.1397 dB/kmを報じた。続くSatoらの原著で同じファイバーの1,550 nmでの値を読むと0.1406 dB/kmである。差は0.0009 dB/km。100 kmの出力なら約2.1％違う。後に中空ファイバーを報告した論文の比較説明には、0.1397という値を1,550 nmに対応させた箇所がある。ここでは石英側の測定者が波長を分けて示した値を採った。",
+      "Sumitomo Electric announced 0.1397 dB/km at 1,566 nm in 2024. The subsequent paper by Sato and colleagues gives 0.1406 dB/km for the same fibre at 1,550 nm. The 0.0009 dB/km difference corresponds to roughly 2.1% in output power over 100 km. A later hollow-core paper associates 0.1397 with 1,550 nm in its comparison text. Here we use the wavelength-specific pair reported by the team that measured the silica fibre."
+    ]
+  ],
+  [
+    [
+      "中心を空気にしても光が逃げない理由",
+      "How does an air core keep light in?"
+    ],
+    [
+      "屈折率のむらで光が散るなら、光の大半が通る部分からガラスを取り除いてはどうか。すぐに困るのは、空気の屈折率が石英より低いことだ。空気の側から一枚の厚いガラスに光を当てても、先ほどの全反射の条件は満たせない。中空ファイバーの断面で見るべきところは、中心に開いた穴と、それを取り囲む細いガラス管の壁の厚さである。",
+      "If index fluctuations scatter light, why not remove the glass where most of the light travels? The immediate difficulty is that air has a lower refractive index than silica. Light incident from air on a thick glass slab cannot meet the condition for total internal reflection discussed earlier. On the cross section of a hollow-core fibre, look at the central opening and at the wall thickness of the small glass tubes around it."
+    ],
+    [
+      "薄いガラスの壁には内側と外側の二つの面がある。そこで反射してきた光は、ガラスの中を一往復する間に生じた位相差に応じて強め合ったり弱め合ったりする。ある波長では反射する波が打ち消し合い、壁の向こうへよく光が抜ける。これが壁の共鳴で、光を閉じ込めたい側から見ると損失が大きい波長に当たる。そこを外して反射が強まる波長域を使う仕組みを反共鳴という。",
+      "Each thin wall has two faces. Waves reflected from them reinforce or cancel each other depending on the phase accumulated during a round trip through the glass. At certain wavelengths the reflected waves cancel and light passes readily through the wall. These resonances are regions of high loss for a guide trying to keep light inside. Antiresonant guidance uses wavelength bands away from these resonances where reflection becomes stronger."
+    ]
+  ],
+  [
+    [
+      "厚さを50 nm変えると何が動くか",
+      "What moves when a wall gets 50 nm thicker?"
+    ],
+    [
+      "空気の屈折率を1とし、光がファイバーの軸にほぼ沿って進む場合を考える。光の波数のうち、壁に平行な成分は境界を越えても変わらない。ガラス中の全波数の二乗から平行成分の二乗を引くと、壁を横切る成分の二乗が残る。厚さtの壁を往復した位相が2πの整数倍になる条件を解くと、式（3）の共鳴波長λₘが得られる。nは壁の屈折率、mは1から始まる整数である。",
+      "Take the index of air as one and assume propagation nearly parallel to the fibre axis. The component of the wavevector parallel to a wall is conserved across the boundary. Subtracting its square from the squared wavenumber in glass gives the square of the transverse component. Requiring the round-trip phase across a wall of thickness t to be an integer multiple of 2π gives the resonant wavelengths in Equation (3). Here n is the wall index and m is a positive integer."
+    ],
+    [
+      "nを1.45と置くと、厚さ500 nmの壁の一次共鳴は1,050 nm。壁を550 nmに厚くすれば1,155 nmへ動く。この105 nmの変化は、損失が大きくなる帯域の位置を設計する手がかりになる。ただし、式には管同士の隙間も曲率も入っていない。1,550 nmで損失が何dBになるかを、この式だけから求めることはできない。実際の設計では細い管をさらに管の中に入れ、中心から外へ漏れる光を減らす。",
+      "For n = 1.45, a wall 500 nm thick has its first resonance at 1,050 nm. Increasing the thickness to 550 nm shifts it to 1,155 nm. The shift of 105 nm gives a handle on the location of a high-loss band. But the equation contains neither the curvature of the tubes nor their spacing. It cannot predict the loss in decibels at 1,550 nm. Designers also nest tubes inside one another to suppress leakage from the core."
+    ]
+  ],
+  [
+    [
+      "4 kmでは判定が難しかった",
+      "Why four kilometres left room for doubt"
+    ],
+    [
+      "Petrovichらが最初に作った中空ファイバーは長さ4.12 kmで、中心の直径が約29 µm、管の壁が約500 nmだった。波長1,550 nmでの損失を、ファイバーを切り戻す方法で測ると0.055と0.065 dB/km。別の方法で全体を挿入したときの損失から求めると0.09±0.01 dB/km、戻ってくる光を時間ごとに測る方法では0.11±0.01 dB/kmとなった。同じ試料なのに最大と最小で2倍開いた。",
+      "The first hollow-core fibre in the study by Petrovich and colleagues was 4.12 km long, with a core about 29 µm across and walls about 500 nm thick. At 1,550 nm two cutback measurements gave 0.055 and 0.065 dB/km. An insertion loss measurement gave 0.09 ± 0.01 dB/km, and a time-resolved measurement of returning light gave 0.11 ± 0.01 dB/km. The largest central value was twice the smallest on the same specimen."
+    ],
+    [
+      "切り戻し法では、長い試料の出力を測った後、光源と入射側の位置関係を変えず、その近くで切って残った短い部分の出力を測る。式（4）のP短とP長はそれぞれの出力、ΔLは取り除いた長さである。二つの出力に共通する入射条件は比を取ると消える。ところが切った端面で受光の効率が変われば、その差は残る。比較するパワーの比に0.02 dBのずれがあると仮定すると、4 kmで割れば0.005 dB/km、15 kmなら約0.0013 dB/kmのずれになる。",
+      "In a cutback, measure power at the far end, then cut the fibre near the launch end without disturbing the input coupling and measure power from the short remaining piece. In Equation (4), Pshort and Plong denote the two output powers and ΔL the length removed. Common launch factors cancel in the ratio. Any change in collection efficiency at the cut face remains. A hypothetical offset of 0.02 dB in the power ratio would contribute 0.005 dB/km over 4 km but only about 0.0013 dB/km over 15 km."
+    ]
+  ],
+  [
+    [
+      "同じ糸を二つの方法で測る",
+      "Measuring one fibre in two ways"
+    ],
+    [
+      "研究チームが次に作ったのは長さ15 kmの試料だった。光パルスを入れ、戻り光が届くまでの時間を往復距離に換算すると、ファイバーのどこで信号が急に弱くなったかが分かる。これが光時間領域反射測定、OTDRである。戻り光は往路と復路で減衰するため、後方へ散乱する割合が一定の区間では、往復分の減衰を片道に換算する。切り戻し法が区間の両端を見るのに対して、こちらは長さ方向のむらを調べられる。ただし、散乱する光の割合が途中で変わると、戻り光の段差をそのまま接続損失と読めない。両端から測って段差の向きと大きさを比べると、片側からの測定で光が増えたように見える継ぎ目にも対処できる。",
+      "The team next produced a 15 km fibre. Launching a pulse and converting the delay of returning light to round-trip distance reveals where the signal drops abruptly. This is optical time-domain reflectometry, or OTDR. In a region of uniform backscatter, the slope accounts for loss on both the outward and return paths and is converted to one-way loss. Cutback compares the ends, while OTDR can locate variations along the fibre. A change in backscatter at a splice can even mimic gain in one direction. Comparing traces from both ends helps separate this effect from splice loss."
+    ],
+    [
+      "図4で1,550 nmの行を読むと、4回の切り戻し測定の平均は0.091 dB/km、OTDRでは0.095 dB/kmだった。1,310 nmでは大小関係が逆になる。いずれもOTDRの値は切り戻し測定の95％信頼帯に入った。測定法の違いによって一方が常に小さく見えるとは言えない。なお原著の図2cは、2025年10月の著者訂正で横軸が1,200〜1,500 nmから1,200〜1,900 nmに改められた。訂正図と本文を突き合わせ、0.1 dB/kmを下回った範囲を1,481〜1,625 nmと読んだ。",
+      "At 1,550 nm in Figure 4 the mean of four cutbacks was 0.091 dB/km, compared with 0.095 dB/km by OTDR. The order reverses at 1,310 nm. Both OTDR values fell within the 95% confidence band of the cutbacks. Neither method consistently gave the lower value. An author correction in October 2025 changed the horizontal axis of the original Figure 2c from 1,200–1,500 nm to 1,200–1,900 nm. The corrected plot and text put the band below 0.1 dB/km at 1,481–1,625 nm."
+    ]
+  ],
+  [
+    [
+      "散乱の式に戻って予想を外してみる",
+      "A test of the scattering law"
+    ],
+    [
+      "もしこの糸でも石英内部のレイリー散乱だけで損失が決まるとしたら、1,550 nmの0.091 dB/kmから、1,310 nmでは約0.178 dB/kmと予測する。実測は0.128 dB/km。この約0.050 dB/kmの開きは、図4の同じ波長での二つの測定法の差0.005 dB/kmより一桁大きい。4乗則だけで二点を説明する仮説はここでつまずく。これは石英の散乱が消えたことの証明ではない。",
+      "Suppose scattering within the silica alone governed the loss here too. Starting from 0.091 dB/km at 1,550 nm, the inverse fourth-power law predicts about 0.178 dB/km at 1,310 nm. The measurement is 0.128 dB/km. This gap of about 0.050 dB/km is an order of magnitude larger than the 0.005 dB/km difference between the two methods at that wavelength. A single fourth-power term cannot explain both points. This comparison does not establish that all scattering in silica has vanished."
+    ],
+    [
+      "中空部に光を集めても、ガラスの壁に電磁場の一部が届く。表面の微小な凹凸による散乱、管の間からの漏れ、外力で軸がわずかに蛇行して他のモードへ光が移る損失が残る。原著の計算では、中心の穴を広げるにつれて、表面での散乱から微小な曲げによる損失へと主役が入れ替わった。ガラスから光を遠ざければ遠ざけるほどよい、という期待にも限界がある。",
+      "Even when the light is concentrated in air, part of the electromagnetic field reaches the glass walls. Surface roughness scatters light, gaps between tubes allow leakage, and small distortions of the axis can transfer power into other modes. In the authors’ model, as the central hole grew, the dominant loss shifted from surface scattering to microbending. Increasing the distance between the light and the glass has diminishing returns."
+    ]
+  ],
+  [
+    [
+      "接続で失ってよい光はどれだけか",
+      "How much extra loss can a joint cost?"
+    ],
+    [
+      "冒頭の100 kmに戻ろう。図5は1,550 nmでの実測値を使い、長さだけを変えて計算する。石英コアでの損失は14.06 dB、中空コアは9.10 dB。この差4.96 dBが、中空側だけに余分な接続損失や曲げ損失が生じても、受光パワーで石英側に劣らずに済む追加損失の上限だ。これは15 kmの試料から100 kmまで同じ減衰係数を外挿した条件付きの比較である。",
+      "Back to the opening 100 km. Figure 5 starts from measurements at 1,550 nm and scales the length. The silica core loses 14.06 dB against 9.10 dB for the hollow core. The 4.96 dB difference is the maximum additional loss in joints and bends the hollow-core route could sustain while still matching the received power of the silica route. This comparison assumes that the attenuation of the 15 km specimen can be sustained for 100 km."
+    ],
+    [
+      "追加損失を合計1 dBに設定して、距離を20 kmと21 kmで切り替えてほしい。1 km当たりの差が0.0496 dBなので、余分な1 dBを距離で取り戻すには約20.16 km要る。短い配線では、伝送路の途中で失う光を減らすより、違う種類のファイバーに移るときに電磁場の分布を合わせる方が効く場合がある。逆に距離とともに継ぎ目も増えるなら、追加損失を一定としたこの見積もりを改める必要がある。",
+      "Set total extra loss to 1 dB and switch the distance between 20 and 21 km. With a difference of 0.0496 dB/km it takes about 20.16 km to recover that extra decibel. On a short link, matching the electromagnetic field patterns at an interface between dissimilar fibres can matter more than reducing the distributed loss. If longer routes require more splices, the assumption of a fixed extra loss also needs revisiting."
+    ]
+  ],
+  [
+    [
+      "ケーブルになった後の透明さ",
+      "After the fibre becomes a cable"
+    ],
+    [
+      "2026年の論文でGeらは、構造の異なる4種類の中空ファイバーケーブルを10〜42.7 kmの区間に敷設した結果を報告した。平均の回線損失として示された値の一つは0.113 dB/kmで、最も損失の小さい区間は0.065 dB/kmだった。さらに同年12月、マイクロソフトは中空ファイバーの導入延長が15,000 kmに達したと発表した。短い区間を何本も含む導入延長を、一つの信号が無増幅で進んだ距離と取り違えてはいけない。中空部にある水蒸気や二酸化炭素による吸収も、使う波長によっては無視できない。",
+      "In a 2026 paper Ge and colleagues reported field deployments of four different hollow-core cable designs over spans of 10–42.7 km. One reported average link loss was 0.113 dB/km, while the lowest individual span loss was 0.065 dB/km. In December 2026 Microsoft reported meeting its goal of deploying 15,000 km of hollow-core fibre. An aggregate length across a network is quite different from the distance a single unamplified signal has travelled. Absorption by water vapour and carbon dioxide inside the core can also matter at particular wavelengths."
+    ],
+    [
+      "次に試すなら、同じ母材から続けて引いた糸に距離の印を付け、ケーブルに収める前後で同じ場所の戻り光と波長別の損失を測りたい。曲げを緩めると広い波長域で減衰が戻るか。曲げを変えても鋭い吸収線が残り、内部の気体を替えると消えるか。光が遠くまで届くようになったのは、ガラスの中の密度のむらを小さくし、さらに光がガラスを通る割合そのものを減らしたからだ。その成果が線路の端まで届くかどうかを決めるのは、ガラスを取り去った後に何が光を奪うかである。",
+      "A useful next experiment would mark lengths drawn consecutively from one preform and compare backscatter and spectral loss at the same positions before and after cabling. Does relaxing a bend restore transmission over a broad band? Do sharp absorption lines survive the bend change but disappear when the gas is exchanged? Researchers extended optical reach first by reducing density fluctuations in glass and then by reducing the fraction of light travelling in it. The benefit at the far end depends on what still removes light once the glass has left the core."
+    ]
+  ]
+]

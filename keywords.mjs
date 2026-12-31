@@ -16,6 +16,8 @@ export const keywords={
 }
 
 const assignments=`
+materials/ore-to-port copper mining interfaces supply
+materials/light-loss light interfaces history
 metals/atlas resources mining elements
 prices rare catalysts data
 rarity rare resources elements

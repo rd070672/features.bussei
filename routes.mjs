@@ -4,16 +4,19 @@ import {readFileSync} from 'node:fs'
 const read=f=>JSON.parse(readFileSync(new URL(f,import.meta.url),'utf8'))
 export const metals=read('mineral-plan.json')
 export const discoveries=read('nobel-plan.json')
-export const routes=new Map([['materials','metals'],['nobel-materials','nobel']])
+// "materials" is the original internal key for the metals feature.
+export const routes=new Map([['materials','metals'],['nobel-materials','nobel'],['numbers','materials']])
 const add=(id,path)=>{
   if(routes.has(id)||!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(path)||[...routes.values()].includes(path))
     throw Error('Invalid or duplicate feature route '+id+' '+path)
   routes.set(id,path)
 }
+export const numberStories=['ore-to-port','light-loss']
+for(const id of numberStories)add(id,'materials/'+id)
 for(const id of ['atlas',...metals.flatMap(c=>c.articles||[])])add(id,'metals/'+id)
 const prizeTopics=discoveries.flatMap(c=>c.topics).filter(t=>t.article)
 for(const {article,slug} of prizeTopics)add(article,'nobel/'+(slug||article))
-// The tunnelling feature is also a numbered item in the original data archive.
+// The tunnelling article still uses the original interactive data renderer.
 export const standalone=prizeTopics.filter(r=>r.article!=='nobel').map(r=>r.article)
 
 export const introId='nobel-introduction'
@@ -37,7 +40,7 @@ export const route=id=>routes.get(id)??id
 export const pagePath=id=>id?route(id)+'/':''
 // A path now occupied by an index must never be emitted as a redirect.
 const occupied=new Set(routes.values())
-export const moved=[...routes.keys()].filter(id=>!productPages.some(c=>c.article===id)&&id!==introId&&id!==futureIntro&&!futureStories.some(t=>t.article===id)&&!standalone.includes(id)&&!occupied.has(id))
+export const moved=[...routes.keys()].filter(id=>id!=='numbers'&&!numberStories.includes(id)&&!productPages.some(c=>c.article===id)&&id!==introId&&id!==futureIntro&&!futureStories.some(t=>t.article===id)&&!standalone.includes(id)&&!occupied.has(id))
 
 export function redirectPage(lang,dest){
   const title=lang==='ja'?'移動先を開く':'Continue to the new address'
