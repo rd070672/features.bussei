@@ -14,6 +14,11 @@ export const collections=[
 ]
 // First article date. Leave issues with only a prospective contents page undated.
 const issueDates={materials:'2026-12-30','nobel-materials':'2026-12-31',future:'2026-12-31',products:'2026-12-31'}
+// Weekly dates on the hub only. Each contents page keeps its first article date.
+const hubDates={
+  materials:'2026-11-27','nobel-materials':'2026-12-04',future:'2026-12-11',
+  products:'2026-12-18','ai-discovery':'2026-12-25',industry:'2027-01-01'
+}
 export const numbers={
   id:'numbers',title:'数字で読む物質・材料研究',
   description:'銅はなぜ精鉱のまま海を渡るのか。光ファイバーの中心を空洞にすると、なぜ光が遠くまで届くのか。実験と統計から、材料の性質と使い方を読み解きます。'
@@ -24,12 +29,13 @@ const arrow='<span aria-hidden="true"> →</span>'
 export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,headline}){
   const [first,second]=collections
   const groups=[minerals,chapters,futureChapters,...previews.map(p=>p.chapters)]
-  const mark=collections.map(({id},i)=>{
+  function mark({id,introDate},i,index){
     const label=choose(`特集 第${i+1}回`,`Feature ${i+1}`)
-    const date=issueDates[id]??collections[i].introDate
+    const firstDate=issueDates[id]??introDate
+    const date=index?(hubDates[id]??firstDate):firstDate
     const stamp=date?`<span class="issue-date">${choose('掲載日','Published')} <time datetime="${date}">${date.replaceAll('-','.')}</time></span>`:''
     return `<div class="series-mark"><strong>${label}</strong>${stamp}</div>`
-  })
+  }
   const chapter=i=>choose(`第${i+1}章`,`Chapter ${i+1}`)
   const archiveTitle=t(numbers.title)
   const wrap=s=>choose(s.replace(/(鉱山から|先端材料、|そして|資源循環へ。|金属の供給を|左右する|技術と経済を、|実験と統計から|ノーベル物理学賞・|化学賞に|輝いた研究は、|物質の見方を|どう変えたのか。|原著論文の|図と実験から|つながりを、|元素の産地や|材料の性能、|研究の動向を|物理学賞と|化学賞の|受賞研究を、|原著論文から)/g,'$1<wbr>'),s)
@@ -40,7 +46,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
       const {photo}=section
       return `<${tag} class="series-cover upcoming ${section.id}"${open}>
         <div class="series-title">
-          ${mark[i]}
+          ${mark(section,i,index)}
           <${h}>${t(section.title).replace(/(身近な製品の|AIは新材料を|日本の産業を)/,'$1<wbr>')}</${h}>
           <p>${t(section.description)}</p>
           ${index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:''}
@@ -51,7 +57,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
     const action=index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:''
     return `<${tag} class="series-cover ${section.id}"${open}>
       <div class="series-title">
-        ${mark[i]}
+        ${mark(section,i,index)}
         <${h}>${index&&i===2?wrap(t(section.title)).replace('阻む','阻む<wbr>'):wrap(t(section.title))}</${h}>
         <p>${wrap(t(section.description))}</p>
         ${action}

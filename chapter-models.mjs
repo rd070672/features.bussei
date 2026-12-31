@@ -9,6 +9,18 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'wcpress':{
+   const prism=v/29,basal=v/53
+   return [[v+' mN',prism.toFixed(3)+' µm²',basal.toFixed(3)+' µm²'],[100*prism/.6,100*basal/.6]]
+  }
+  case 'coflaw':{
+   const geometry=Math.sqrt(Math.PI*v*1e-6),intensity=1000*geometry,threshold=10/geometry
+   return [[v+' µm',intensity.toFixed(2)+' MPa√m',threshold.toFixed(0)+' MPa'],[100*intensity/13,threshold/26]]
+  }
+  case 'coatpower':{
+   const energy=.75*1e18*v*1e-6/400e9
+   return [[v+' µm',energy.toFixed(2)+' J/m²',(4*energy).toFixed(2)+' J/m²'],[100*energy/75,400*energy/75]]
+  }
   case 'dryrace':{
    const adv=v,diff=v*v/100
    return [[v+' µm',adv+' s',diff+' s'],[adv/4,diff/4]]

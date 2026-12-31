@@ -1,0 +1,271 @@
+{
+  "summary": [
+    "鋼を削った刃先のどこが最も熱くなったのか。切りくずが通った跡にX線を当て、膜の厚さと結晶の変化が工具の寿命にどう関わるかを探ります。",
+    "Where did a cutting tool get hottest? X-rays reveal changes in the crystal beneath a passing chip. Follow how coating thickness and structure shape tool life."
+  ],
+  "sources": {
+    "rog": [
+      "https://www.sciencedirect.com/science/article/pii/S0169433222034353",
+      "Rogström et al., Structural changes in Ti₁₋ₓAlₓN coatings during turning, Applied Surface Science 612 (2023), §2.1, Fig. 5 and analysis of feature F"
+    ],
+    "kash": [
+      "https://www.sciencedirect.com/science/article/pii/S0257897226009175",
+      "Kashyap et al., Linking model tribological tests and milling wear via a specific wear rate descriptor for PVD TiN and TiAlN model coatings, Surf. Coat. Technol. 541 (2026), Table 1, Figs. 4 and 16, §2.3"
+    ],
+    "steel": [
+      "https://sumitomoelectric.com/jp/sites/japan/files/2021-07/download_documents/J199-09.pdf#page=1",
+      "山西ら「鋼旋削用CVD新材種 AC8020P」住友電工テクニカルレビュー199号（2021年）、51頁、膜構成と表面処理",
+      "Yamanishi et al., New Coated-Carbide Grade AC8020P for Steel Turning, Sumitomo Electric Technical Review 199 (2021), p. 51 (in Japanese)"
+    ],
+    "en24": [
+      "https://journals.sagepub.com/doi/10.1177/09544089221080029",
+      "Calaph et al., Experimental tool life and wear analysis of different thickness PECVD TiAlSiN nanocoated cutting tool inserts, Proc. IMechE Part E, online 2022, abstract"
+    ],
+    "cgi": [
+      "https://www.sciencedirect.com/science/article/pii/S0043164818314686",
+      "Abdoos et al., Effect of coating thickness on the tool wear performance of low stress TiAlN PVD coating, Wear (2019), abstract and introduction, CGI turning"
+    ],
+    "mill": [
+      "https://www.sciencedirect.com/science/article/abs/pii/S0257897224011277",
+      "Upadhyay et al., Influence of TiAlN coating thickness in dry machining of AISI 1045 steel, Surf. Coat. Technol. (2025), 131496, abstract and introduction"
+    ],
+    "yu": [
+      "https://groups.seas.harvard.edu/hutchinson/papers/thinfilmstrips.pdf#page=2",
+      "Yu & Hutchinson, Delamination of thin film strips, Thin Solid Films (2003), Eqs. 2 and 4, energy density and edge relaxation"
+    ],
+    "cast": [
+      "https://sumitomoelectric.com/jp/press/2023/11/prs143",
+      "住友電工「鋳鉄旋削用コーティング材種 AC4125Kを開発、発売開始」（2023年）、鋳鉄断続加工と圧縮応力",
+      "Sumitomo Electric, launch of AC4125K (2023), interrupted turning of cast iron and compressive stress (in Japanese)"
+    ],
+    "drill": [
+      "https://www.sumitool.com/products/cutting-tools/drills/mdh.html",
+      "住友電工ハードメタル「鋼・鋳鉄加工用超硬コーティングドリル マルチドリル MDH型」、多層膜と母材側の膜",
+      "Sumitomo Electric Hardmetal, MDH drill for steel and cast iron, multilayer coating and substrate-side layer (in Japanese)"
+    ]
+  },
+  "ja": [
+    "## 刃の先から0.3ミリ離れた場所に熱の跡が残る",
+    "ステンレス鋼を一分間だけ削った工具を取り外す。先ほどまで熱い切りくずが流れていた面は、もう冷めている。刃のどこがいちばん熱かったのか、今からでも調べられるだろうか。手掛かりは、超硬合金の上に付けた薄い膜の中にある。{rog}",
+    "ログストレムらが調べた刃では、膜の中の原子の並びに、熱を受けたときの変化が残っていた。変化がとくに進んだと考えられる場所は、鋼に切り込んだ先端から約300〜350 µmも奥だった。表面を数µm覆うだけの膜が、刃の先からその百倍ほど離れたところまで、切削中に起こったことを記録していた。{rog}",
+    "そもそも刃先が硬い超硬合金でできているのに、なぜもう一枚、違う材料で覆うのか。摩耗した分を補うのが目的なら、厚く付けるほど長持ちしそうだ。ところが、同じ種類の膜でも、厚くしたらかえって早く寿命が来たという報告がある。まず、膜が傷む二つの場所を見分けよう。{cgi mill en24}",
+    "@coatrake",
+    "切りくずが滑っていく斜面をすくい面と呼ぶ。鋼が変形する際に発した熱が切りくずと一緒に運ばれ、さらに切りくずと斜面の間でも熱が生じる。強く押しつけられた高温の金属が通った跡に、すり鉢のようなくぼみができる。これがクレーター摩耗だ。鋼の成分が工具に付いて残ることもある。{rog mill}",
+    "もう一方は、削ったばかりの表面と向かい合う逃げ面だ。刃の角を過ぎた材料が少し弾性的に戻ると、ここをこする。摩耗した帯の幅が広がれば、工具の位置を変えていないのに、仕上がる寸法が変わりうる。同じ工具の寿命でも、すくい面のくぼみの深さで判断するか、逃げ面の帯の幅で判断するかを決めてから比べたい。{kash mill}",
+    "## 厚さを三倍にしても、寿命が三倍にならない理由",
+    "刃を覆う材料の一つに、チタンとアルミニウムと窒素を組み合わせた窒化チタンアルミニウムがある。以下ではTiAlNと略す。窒化チタンの立方晶の骨格を保ったまま、金属が入る位置の一部をアルミニウムで置き換えることができる。その割合を変えれば、高温に置いたときに結晶がどれだけ変わるかも違ってくる。{rog}",
+    "この膜で超硬工具を覆い、炭素鋼を削った2025年の研究がある。工具が回りながら平らな面を削り出す正面フライス加工で、切削液は使わない。Upadhyayらは膜厚を1〜4 µmの範囲で変え、刃先にどれだけの力がかかるか、温度がどこまで上がるかを計算し、実験と比べた。{mill}",
+    "@coatdepth",
+    "膜厚を1 µmから3 µmに変えると、計算で得たくぼみの深さは2.100 µmから1.602 µmになった。差は0.498 µm、初めの値の約24％だ。一方、実験で報告された仕上げ面の粗さの低下は約18％だった。いずれも加工の途中で見た違いで、交換までの時間が24％や18％延びたことを意味しない。{mill}",
+    "薄い方の膜では、計算したくぼみが膜そのものより深い。成膜直後の表面を基準に、深さ方向に均一に削れたと仮定すれば、すでに母材まで達したことになる。厚い方では、くぼみの底にもまだ膜が残る計算だ。現実の刃でそれを確かめるには、鋼の付着物で表面が盛り上がったところと、膜が欠けたところを区別し、くぼみの底を横切る断面を観察する必要がある。{mill rog}",
+    "では、さらに厚くすればよいのか。チタン、アルミニウムにケイ素も含む窒化物の多層膜を、厚さ1.5〜12 µmの七通りに変えて合金鋼EN24を削った実験では、寿命が長かったのは5、6.5、8 µmの三つだった。10、12 µmにしても有利にならなかった。膜の組成も削った鋼も違うので、先ほどのフライス加工の表にそのまま二行を足すことはできない。{en24 mill}",
+    "刃先を横から見ると、どんなに鋭く研いでも先には丸みがある。そこにほぼ一様な厚さで膜を付ければ、丸みの半径も増す。切り取る厚さがこの半径に近づけば、材料を切り離す前に、丸い先端で押しのける力が無視できなくなる。鋳鉄を削った別の研究でも、約5、11、17 µmの膜のうち、最も厚い膜で早期の損傷が報告された。摩耗に耐える厚さを確保すると、切れ刃の形も変わるのだ。{cgi mill}",
+    "## 冷えた膜にはどれだけの力が残るか",
+    "膜厚を増やすと、外からは見えない変化も起きる。工場で膜を付けた直後の高温の工具を、ゆっくり室温へ戻す場面を考えよう。薄い膜と厚い母材が別々に置いてあれば、それぞれの熱膨張率に応じて自由に縮む。ところが、しっかり接合した面では、どちらも同じ長さにならなければならない。{steel yu}",
+    "例として、母材より膜の方が冷えたときに大きく縮むとする。厚い母材に合わせると、膜は自由に縮んだときよりも引き伸ばされる。膜と母材の線膨張係数を、それぞれ添字fとsの付いたαで表そう。温度が下がった幅を正の数ΔTで表し、成膜時には応力がなく、厚い母材の縮み方は変わらないと仮定すると、膜に残る面内の弾性ひずみは次のように近似できる。{yu steel}",
+    "=coatstrain",
+    "膜を等方的な弾性体とみなし、膜の表面に垂直な応力はゼロ、面内の直交二方向の応力は同じとする。膜のヤング率をE、ポアソン比をνと書けば、面内の応力σが求まる。横に縮もうとするのをもう一方向からも引き留めるため、一方向だけ引いたときよりも同じひずみを与えるのに大きな応力が要る。{yu}",
+    "=coatstress",
+    "膨張係数の差を1 Kあたり100万分の2、温度の低下を500 Kと仮定すると、ひずみは0.001になる。ヤング率400 GPa、ポアソン比0.25なら、引張応力は約0.53 GPaだ。この試算では、気体から膜が成長する途中に生じる応力や、高温で原子が移動してひずみを緩める効果を省いている。{yu}",
+    "ここまでの式に膜厚は出てこない。厚さが効くのは、力が緩むときにどれだけのエネルギーを放出できるかを数えるときだ。面内の一方向について、応力をゼロから直線的に増やすと、単位体積あたりの仕事は応力とひずみの積の半分。二方向の分を足して厚さhを掛けると、単位面積あたりに蓄えられた弾性エネルギーUになる。{yu}",
+    "=coatenergy",
+    "@coatpower",
+    "厚さ3 µmで応力の大きさを1 GPaから2 GPaにすると、エネルギーは1 m²あたり約5.6 Jから22.5 Jへ四倍になる。対して応力を一定に保ち、厚さだけを二倍にすればエネルギーも二倍だ。界面の一部がはがれると、このうちひずみが緩んだ分が、はがれを広げるために使われうる。どれだけ緩むかは、欠陥の形や周囲に膜が残っているかで変わる。{yu}",
+    "この式では応力を二乗する。引張りと圧縮で同じ値になるのに、なぜ工具メーカーは圧縮の力を残そうとするのか。表面から膜を縦に割るき裂には、引張りは口を開き、圧縮は閉じる向きに働く。反対に、すでに界面ではがれた場所があれば、強い圧縮で膜がたわんで浮き上がることもある。蓄えたエネルギーが同じでも、動き出せる傷の種類が違う。{yu steel cgi}",
+    "住友電工は、鋼を削る工具の超硬合金に、炭窒化チタンとアルミナを重ねた例を報告している。高温で気体を反応させて膜をつくる化学気相成長法を使い、成膜後に表面を処理して、引張りを弱めたり、圧縮に転じさせたりする。さらに、切りくずがこする方向の力に耐えられるよう、アルミナ結晶の向きをそろえている。{steel}",
+    "## 切りくずが通った後の原子を調べる",
+    "一方、冒頭で紹介したのは、金属を蒸発させ、窒素と反応させながら付けたTiAlNの膜だ。316Lステンレス鋼を毎分220 mで旋削し、一回転あたりの送りを0.2 mm、切り込みを2 mmとした。工具のすくい面のどこにどんな変化が残ったか、一分間使った刃で調べた。{rog}",
+    "@coatmix",
+    "温度が高くなると、最初は同じ立方晶の中に混じっていたチタンとアルミニウムが、場所によって少しずつ偏り始めることがある。その偏りが大きくなった方が自由エネルギーが下がる組成と温度の範囲では、ごく小さな濃度のむらが自発的に育つ。スピノーダル分解と呼ぶ現象だ。{rog}",
+    "分かれ始めた二つの領域で原子面の間隔が近いと、X線回折でピークを二つに分けるのは難しい。そこでチタンの内側の電子を励起するのに必要なエネルギーの近くで、X線の吸収がどう変わるかを調べる。チタンから飛び出した電子の波は周りの原子で散乱される。近くにいるのがチタンかアルミニウムかによって、吸収のスペクトルにも違いが現れる。{rog}",
+    "この吸収端の近くを調べる方法をXANESという。金属原子のうちアルミニウムが53％と62％を占める二つの膜では、刃先から離れながら測ると、スペクトルの一つの山が約300〜350 µmのところで最も低いエネルギー側に移った。研究チームは、窒化チタンに富む領域の成長がここで進み、とくに高温になった可能性を指摘した。{rog}",
+    "ただし、原子が移動した距離は、温度だけでなく、その温度にとどまった時間にもよる。たった一度の高温と、少し低い温度が長く続いた場合とで、似た構造が残る可能性がある。山の位置を読み取るだけで切削中の最高温度を何度と断定することはできない。同じ組成の膜を既知の温度で時間を変えて加熱した試料があれば、温度と時間を切り分ける手掛かりになる。{rog}",
+    "## 試験機の上で、切削の何を再現するか",
+    "こうして一枚の工具の中でも膜の状態が違うと分かると、平らな試験片をこすって測った摩耗量で、実際の工具の寿命を比べられるのかが気になってくる。工場で膜を付ける条件を少し変えるたびに、何本もの工具で最後まで鋼を削り続けるのは時間がかかる。{kash}",
+    "2026年にKashyapらが試したのは、同じ膜を切削工具と超硬合金の円柱に付け、二通りの試験を対応させる方法だ。一方では回転する工具で炭素鋼C45を乾式で削る。もう一方では円柱の側面を、同じ鋼種でつくった回転円板に押し当て、線に近い細長い範囲で接触させる。{kash}",
+    "円柱を押す力を15 N、温度を100 ℃、滑り速度を毎秒0.25 mにすると、2,000秒間で滑る距離は500 mになる。ここでいったん試験を止めて、摩耗した跡の一番深いところが、最初の膜厚にどれだけ近づいたかを見た。{kash}",
+    "@coatwear",
+    "窒化チタンは膜厚4.9 µmに対して最大摩耗深さが4.8 µm。差は0.1 µmしかなく、深さに付いた幅はその差より大きい。論文でも、この膜については母材の影響がわずかに入った可能性を残している。母材まで削った後に測った量には、膜をつくり分けた効果と、下の超硬合金が耐えた分とが混ざってしまう。{kash}",
+    "チタンとアルミニウムが同数の二つの膜にも注目したい。厚さ5.5 µmの膜より、2.1 µmの薄い膜の方が、摩耗した跡は浅かった。後者では、原料に短時間だけ大きな電力を繰り返し加える方法で膜を付けている。金属がイオンになって届く割合や、膜の育ち方も変わる。薄くしたから長持ちしたと結論するには、成膜方法をそろえた実験がさらに要る。{kash}",
+    "試験片に細く深い溝が一本できたときと、広く浅く削れたときとでは、失った量の大小は深さだけからは決まらない。そこで、もとの円柱の曲がりを差し引いた表面の高さを測り、失われた体積Vを求める。それを押す力Fと滑った距離sの積で割った量が比摩耗量だ。{kash}",
+    "=coatrate",
+    "体積をmm³で測れば単位はmm³/(N·m)となる。今回の分母は7,500 N·mだ。こするときの摩擦力と押す力とは違うので、この分母をそのまま熱に変わったエネルギーと読んではいけない。研究チームは、比摩耗量で膜を順位付けすると、切削条件を変えたフライス加工での摩耗の進み方と順番が合うことを確かめた。{kash}",
+    "## 次の千枚にも同じ膜が付いたか",
+    "同じ厚さを指定しても、工具に求める働きによって、どの層に何をさせたいかは変わる。住友電工ハードメタルのドリルには、熱と摩耗に耐える多層膜と、母材側で欠けにくさを受け持つ膜を組み合わせた例がある。刃が繰り返し材料に出入りする鋳鉄の断続加工では、膜に圧縮応力を残すことを重視した別の製品もある。{drill cast}",
+    "数µmの膜で何時間長く使えるかは、膜厚だけでは決められない。量産で確かめるなら、成膜装置の中で工具を置いた位置を記録し、同じ厚さに仕上がった刃を何枚かずつ選ぶ。加工前の残留応力と、加工後の逃げ面の摩耗幅、すくい面のくぼみ、欠けた刃の数を対応させる。寿命が短かった刃で、冒頭の熱の跡はどこに残るだろう。厚さを増やす前に、その場所で失われたのが膜の表面か、母材とのつながりかを見届けたい。{steel rog kash}"
+  ],
+  "en": [
+    "## A thermal trace 0.3 millimetres behind the edge",
+    "Take a tool out of a lathe after a minute of turning stainless steel. The face over which hot chips slid has already cooled. Can we still tell where the tool got hottest? A thin film on the cemented carbide holds a clue.{rog}",
+    "On inserts studied by L. Rogström and colleagues, the arrangement of atoms retained evidence of heating. The signal suggested that decomposition was most advanced some 300–350 µm back from the edge. A film only micrometres thick recorded a history extending hundreds of micrometres across the tool.{rog}",
+    "Why cover an already hard carbide with another material? If the film simply supplied extra material to wear away, a thicker one should last longer. Yet in some tests the thickest coating failed early. Start by distinguishing the two surfaces on which wear develops.{cgi mill en24}",
+    "@coatrake",
+    "The chip travels up the rake face. It carries heat generated as the steel deforms, and contact with the tool generates more heat. Where hot metal slides under pressure, a hollow can develop. This is crater wear. Some steel may also stick to the tool.{rog mill}",
+    "The flank faces the newly cut workpiece. A small elastic recovery of the steel can bring it into rubbing contact. As the wear land widens, the finished dimension may drift even if the tool setting stays fixed. A life comparison needs a stated end point, such as crater depth on the rake face or wear-land width on the flank.{kash mill}",
+    "## Why tripling the thickness need not triple life",
+    "One family of coatings contains titanium, aluminium and nitrogen, abbreviated TiAlN. Aluminium can replace titanium on some of the metal sites while the crystal retains the cubic structure of titanium nitride. Its fraction influences how the structure evolves at high temperature.{rog}",
+    "In a 2025 study, Upadhyay and colleagues varied TiAlN thickness from 1 to 4 µm on carbide inserts for dry face milling of AISI 1045 carbon steel. They modelled forces and temperatures as the rotating cutter swept a flat surface and compared the predictions with cutting tests.{mill}",
+    "@coatdepth",
+    "Increasing thickness from 1 to 3 µm reduced the predicted crater depth from 2.100 to 1.602 µm. The difference is 0.498 µm, about 24% of the first value. The measured workpiece roughness fell by about 18%. Neither percentage measures extra time to tool replacement.{mill}",
+    "On the thinner insert, the model crater is deeper than the original film. If wear receded uniformly from the original surface, it would already have exposed the substrate. The thicker insert would still have film beneath the crater. On a real edge one would section the crater, distinguishing deposits of steel from areas where the film broke away.{mill rog}",
+    "Would more thickness help? A turning experiment on EN24 alloy steel compared seven thicknesses of a multilayer nitride containing silicon as well as titanium and aluminium. The longer lives came at 5, 6.5 and 8 µm. Neither 10 nor 12 µm improved the result. The steel, film and cutting operation all differ from those in the milling table.{en24 mill}",
+    "Even a sharp edge has a finite radius. A conformal film increases that radius. When the uncut chip thickness approaches the radius, pushing material aside takes an appreciable force before a chip separates. In another study of cast iron, the thickest of roughly 5, 11 and 17 µm films failed early. Adding wear allowance changes the geometry doing the cutting.{cgi mill}",
+    "## What stress remains after cooling?",
+    "Thickness has another consequence. Imagine cooling a freshly coated tool to room temperature. If the film and substrate were separate, each would contract according to its own expansion coefficient. At a bonded interface they must share the same length.{steel yu}",
+    "Suppose the film would contract more than the substrate. Held to the substrate length, it ends up stretched relative to its free state. Denote the linear expansion coefficients of film and substrate by α with subscripts f and s. Take ΔT as a positive temperature drop, assume an initially stress-free film and let a thick substrate dictate contraction. The resulting in-plane elastic strain is approximately as follows.{yu steel}",
+    "=coatstrain",
+    "For an isotropic film, take the normal stress at the free surface to be zero and the two in-plane stresses to be equal. Write E for Young’s modulus and ν for Poisson’s ratio. Restraint in the second direction limits lateral contraction, so the same strain takes more stress than under uniaxial tension.{yu}",
+    "=coatstress",
+    "For an illustrative expansion mismatch of two parts per million per kelvin and a 500 K drop, strain is 0.001. With a modulus of 400 GPa and a Poisson ratio of 0.25, the tensile stress is about 0.53 GPa. This estimate omits stresses generated during growth and relaxation by atomic motion at high temperature.{yu}",
+    "Thickness has yet to appear. It enters when we count the energy available as stress relaxes. For linear elastic loading the work per volume in each direction is half the product of stress and strain. Adding both in-plane directions and multiplying by thickness h gives the stored elastic energy per area U.{yu}",
+    "=coatenergy",
+    "@coatpower",
+    "At 3 µm, raising stress magnitude from 1 to 2 GPa quadruples the energy from about 5.6 to 22.5 J/m². Doubling thickness alone doubles it. If part of the interface separates, relaxation can supply energy to extend the separation. How much is available depends on the defect geometry and the surrounding bonded film.{yu}",
+    "Stress is squared. If tension and compression store the same energy, why aim for compression? Tension opens a crack running down from the surface. Compression tends to close it. Yet a patch that has already debonded can buckle under compression. Equal stored energy can drive different kinds of damage.{yu steel cgi}",
+    "Sumitomo Electric describes a steel-turning grade with titanium carbonitride and alumina on cemented carbide. The layers grow by chemical vapour deposition, a reaction of gases at high temperature. A surface treatment then reduces tensile stress or introduces compression. Control of alumina texture helps the film withstand shear from passing chips.{steel}",
+    "## Reading the atomic changes beneath a chip",
+    "The opening experiment used a different process. An arc vaporised metal in nitrogen to deposit TiAlN. The researchers turned 316L stainless steel at 220 m/min with a feed of 0.2 mm per revolution and a 2 mm depth of cut. They selected edges that had cut for one minute for a closer look across the rake face.{rog}",
+    "@coatmix",
+    "At elevated temperatures titanium and aluminium can begin to segregate within the original cubic lattice. In a range where amplifying small fluctuations lowers the free energy, tiny composition variations grow spontaneously. This is spinodal decomposition.{rog}",
+    "The young domains have similar lattice spacings, so diffraction peaks are difficult to resolve. Instead, look at X-ray absorption near the energy required to excite a titanium core electron. The outgoing electron wave scatters from neighbouring atoms. The spectrum changes with the local arrangement of titanium and aluminium.{rog}",
+    "This near-edge method is XANES. In two coatings containing 53% and 62% aluminium among the metal atoms, a spectral feature reached its lowest energy about 300–350 µm behind the edge. The team interpreted the shift as evidence for greater growth of TiN-rich regions and hence a likely temperature maximum there.{rog}",
+    "Atomic rearrangement depends on exposure time as well as temperature. A brief hot episode could leave a structure resembling a longer, cooler treatment. The peak position alone cannot assign an absolute maximum temperature. Reference coatings of the same composition heated for different times at known temperatures would help constrain the two variables.{rog}",
+    "## What must a laboratory wear test reproduce?",
+    "With so much variation across a single tool, can rubbing a test piece tell us anything about how long the tool will last? Cutting steel to failure on multiple edges every time a coating recipe changes would take considerable time.{kash}",
+    "In 2026 Kashyap and colleagues put the same coatings on cutting inserts and cemented carbide cylinders. In one test a rotating cutter dry-milled normalised C45 steel. In the other, the side of a coated cylinder pressed against a rotating disc of the same steel, forming a narrow line contact.{kash}",
+    "At a normal force of 15 N, a temperature of 100 °C and a sliding speed of 0.25 m/s, the surfaces travelled 500 m relative to one another in 2,000 seconds. The team compared the deepest point on each wear track with the starting film thickness.{kash}",
+    "@coatwear",
+    "The TiN coating was 4.9 µm thick and the deepest wear measured 4.8 µm. The 0.1 µm margin is smaller than the reported spread in depth. The authors leave open a small substrate contribution for TiN. Once wear reaches the substrate, the measurement combines the behaviour of the film and the underlying carbide.{kash}",
+    "Compare the two TiAlN coatings with equal numbers of titanium and aluminium atoms. The 2.1 µm film wore less deeply than the 5.5 µm film. The thinner one was deposited by high-power impulse magnetron sputtering, which changes ionisation of the arriving material and film growth. A thickness comparison would have to hold the deposition method fixed.{kash}",
+    "One narrow scratch can be deeper than a broad worn patch while removing less material. The team subtracted the original cylinder curvature and integrated the missing volume V. Dividing by normal force F and sliding distance s gives the specific wear rate.{kash}",
+    "=coatrate",
+    "With volume in mm³ the rate has units of mm³/(N·m). The denominator is 7,500 N·m here. It uses normal force, so it does not measure heat generated by friction. The ranking by specific wear rate matched the order of wear progression across the milling conditions studied.{kash}",
+    "## Will the next thousand inserts have the same coating?",
+    "Tools with similar thickness targets may need very different layers. A Sumitomo Electric Hardmetal drill combines a heat- and wear-resistant multilayer with a tougher layer next to the carbide. A separate grade for interrupted cast iron turning emphasises residual compression because the edge repeatedly enters and leaves the workpiece.{drill cast}",
+    "Thickness alone cannot tell us how many hours a film will buy. For a production test, record each insert’s position in the coating chamber and select several equally thick films from each location. Compare initial stress with flank wear, crater depth and the number of chipped edges. Where does the thermal trace appear on the shortest-lived edges? Before adding thickness, check whether they lost the film from the top or the bond underneath.{steel rog kash}"
+  ],
+  "figures": {
+    "coatrake": {
+      "kind": "diagram",
+      "title": [
+        "切りくずの通り道と、削った面に近い側",
+        "The chip path and the freshly cut surface"
+      ],
+      "caption": [
+        "刃の断面。すくい面の色帯は、316Lを削った二つのTiAlN膜で構造変化がとくに進んだとされた位置。距離と膜厚は模式的。",
+        "Cross section. The band on the rake face marks the inferred region of advanced decomposition for two TiAlN films after turning 316L. Not to scale."
+      ],
+      "refs": "rog mill kash",
+      "args": []
+    },
+    "coatdepth": {
+      "kind": "table",
+      "title": [
+        "膜厚とクレーターの深さを比べる",
+        "Crater depth relative to film thickness"
+      ],
+      "caption": [
+        "AISI 1045の乾式正面フライス加工。Upadhyayらの有限要素計算による深さを用いた差し引き。負号は膜厚を超えた分。残膜の実測値ではない。",
+        "Dry face milling of AISI 1045. Subtraction based on finite-element depths from Upadhyay et al. A negative difference indicates model depth beyond the film."
+      ],
+      "refs": "mill",
+      "args": [
+        [
+          "膜厚|Film",
+          "計算深さ|Model depth",
+          "膜厚との差¹|Film minus depth"
+        ],
+        [
+          [
+            "1 µm",
+            "2.100 µm",
+            "−1.100 µm"
+          ],
+          [
+            "3 µm",
+            "1.602 µm",
+            "+1.398 µm"
+          ]
+        ]
+      ]
+    },
+    "coatpower": {
+      "kind": "trial",
+      "title": [
+        "厚さと応力で蓄積エネルギーはどう変わるか",
+        "Energy stored at two stress levels"
+      ],
+      "caption": [
+        "平らな等方弾性膜を仮定。ヤング率400 GPa、ポアソン比0.25。棒の上限はともに75 J/m²。はがれに必要なエネルギーとは区別する。",
+        "Flat isotropic film, E of 400 GPa and Poisson ratio of 0.25. Both scales end at 75 J/m². Stored energy differs from adhesion energy."
+      ],
+      "refs": "yu",
+      "args": [
+        "膜厚|Thickness",
+        1,
+        10,
+        1,
+        3
+      ]
+    },
+    "coatmix": {
+      "kind": "diagram",
+      "title": [
+        "同じ結晶の中に、組成の違う領域が育つ",
+        "Domains grow within the same crystal"
+      ],
+      "caption": [
+        "TiAlNの金属原子の位置だけを示した模式図。左右でTiとAlの数は同じ。窒素は省略。",
+        "Metal sites in a schematic TiAlN crystal. Both panels contain the same numbers of Ti and Al atoms. Nitrogen omitted."
+      ],
+      "refs": "rog",
+      "args": []
+    },
+    "coatwear": {
+      "kind": "table",
+      "title": [
+        "厚さと成膜法の異なる五つの膜をこする",
+        "A sliding test on five coatings"
+      ],
+      "caption": [
+        "Kashyapらの表1。15 N、100 ℃、2,000秒。摩擦試験は各6回、±は原報の表記。TiとAlは金属原子数の比。パルスはHiPIMS、他の試作膜は直流。",
+        "Kashyap et al., Table 1. Six sliding tests each at 15 N, 100 °C for 2,000 s. Spread as reported. Ti/Al atomic ratios. Pulsed denotes HiPIMS, other model films used DC."
+      ],
+      "refs": "kash",
+      "args": [
+        [
+          "膜の種類|Film",
+          "膜厚|Thickness",
+          "最大摩耗深さ|Max. wear depth"
+        ],
+        [
+          [
+            "TiN",
+            "4.9 µm",
+            "4.8 ± 0.2 µm"
+          ],
+          [
+            "TiAlN 75/25",
+            "4.4 µm",
+            "2.8 ± 0.3 µm"
+          ],
+          [
+            "TiAlN 50/50",
+            "5.5 µm",
+            "1.9 ± 0.2 µm"
+          ],
+          [
+            "TiAlN 50/50（パルス）|TiAlN 50/50 (pulsed)",
+            "2.1 µm",
+            "1.2 ± 0.1 µm"
+          ],
+          [
+            "市販の比較膜|Commercial reference",
+            "2.0 µm",
+            "0.8 ± 0.1 µm"
+          ]
+        ]
+      ]
+    }
+  }
+}

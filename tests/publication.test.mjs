@@ -99,14 +99,19 @@ test('表紙に回名と掲載日を示し、記事一覧は件数を付けず�
       const mark=marks[i],label=prefix?'Feature '+(i+1):'特集 第'+(i+1)+'回'
       assert.ok(mark.startsWith('<strong>'+label+'</strong>'))
       assert.doesNotMatch(mark,/テーマ|topics|予告|Preview|公開/)
-      assert.ok(read(prefix+path+'/index.html').includes('<div class="series-mark">'+mark+'</div>'))
+      const contentsMark=read(prefix+path+'/index.html').match(/<div class="series-mark">(.*?)<\/div>/)[1]
+      assert.ok(contentsMark.startsWith('<strong>'+label+'</strong>'))
       const articles=catalog.filter(([url])=>url.startsWith('/'+path+'/'))
       if(!articles.length){
         assert.doesNotMatch(mark,/<time/)
+        assert.doesNotMatch(contentsMark,/<time/)
         continue
       }
+      const stamp=date=>(prefix?'Published':'掲載日')+' <time datetime="'+date.replaceAll('.','-')+'">'+date+'</time>'
+      const weeklyDates=['2026.11.27','2026.12.04','2026.12.11','2026.12.18','2026.12.25','2027.01.01']
+      assert.ok(mark.includes(stamp(weeklyDates[i])))
       const earliest=articles.map(([url])=>read(prefix+url.slice(1)+'index.html').match(/class="kicker"[^>]*>.*?<b>([^<]+)<\/b>/)[1]).sort()[0]
-      assert.ok(mark.includes((prefix?'Published':'掲載日')+' <time datetime="'+earliest.replaceAll('.','-')+'">'+earliest+'</time>'))
+      assert.ok(contentsMark.includes(stamp(earliest)))
     }
   }
 })

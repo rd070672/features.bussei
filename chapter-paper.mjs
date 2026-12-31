@@ -22,6 +22,18 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ wcfraction:sub('w','C')+eq+frac(sub('M','C'),sub('M','W')+plus+sub('M','C')),
+ wchard:i('H')+eq+frac(i('P'),i('A')),
+ wcstress:sigma+eq+frac(i('F'),i('A')),
+ wctau:i('τ')+eq+sigma+i('cos')+i('φ')+i('cos')+i('λ'),
+ cosurf:frac(d+i('U'),d+i('V'))+eq+frac(two+i('γ'),i('r')),
+ cok:sub('K','I')+eq+i('Y')+sigma+sqrt(i('π')+a),
+ cotip:sub('K','tip')+eq+sub('K','I')+minus+sub('K','b'),
+ colimit:sub('σ','c')+eq+frac(sub('K','c'),i('Y')+sqrt(i('π')+a)),
+ coatstrain:eps+o('≈')+br(sub('α','f')+minus+sub('α','s'))+i('Δ')+T,
+ coatstress:sigma+eq+frac(i('E')+eps,one+minus+i('ν')),
+ coatenergy:i('U')+eq+frac(br(one+minus+i('ν'))+sq(sigma)+i('h'),i('E')),
+ coatrate:sub('W','s')+eq+frac(i('V'),i('F')+s),
  drycap:i('Δ')+p+eq+frac(two+i('γ')+i('cos')+i('θ'),i('r')),
  dryflux:i('J')+eq+i('u')+i('c')+minus+i('D')+frac(o('∂')+i('c'),o('∂')+x),
  drype:i('Pe')+eq+frac(i('u')+i('H'),i('D')),
@@ -137,6 +149,9 @@ export function chapterMath(id){
 }
 
 const labels={
+ wcpress:[['柱面|Prismatic','0','0.60 µm²'],['底面|Basal','0','0.60 µm²']],
+ coflaw:[['応力拡大係数|Stress intensity','0','13 MPa√m'],['進展開始応力|Onset stress','0','2,600 MPa']],
+ coatpower:[['1 GPa','0','75 J/m²'],['2 GPa','0','75 J/m²']],
  dryrace:[['流れで運ぶ時間|Advection','0','400 s'],['拡散にかかる時間|Diffusion','0','400 s']],
  calturn:[['面積抵抗|Areal resistance','0','20 Ω·cm²'],['電圧降下|Voltage drop','0','100 mV']],
  formpulse:[['残量5%|5% SOC','0','10 mV'],['残量90%|90% SOC','0','10 mV']],

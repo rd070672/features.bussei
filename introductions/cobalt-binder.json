@@ -1,0 +1,259 @@
+{
+  "summary": [
+    "同じ形、同じ被膜の細いドリルが、母材を替えると平均で200穴長持ちしました。割れ目の両岸をつなぐコバルトの働きと、製造の工夫を追います。",
+    "With the same geometry and coating, a small drill cut 200 more holes on average after a change in the underlying material. Follow the cobalt bridges that hold a crack together and the processing that shapes them."
+  ],
+  "sources": {
+    "nach": [
+      "https://www.nachi-fujikoshi.co.jp/dcms_media/other/40B3.pdf",
+      "竹村真人「アクアREVOドリルマイクロ専用超硬合金の開発」不二越 NACHI Technical Report 40 B3、図3〜6・表1",
+      "M. Takemura, NACHI Technical Report 40 B3, hardmetal development for the Aqua REVO Drill Micro, Figs. 3–6 and Table 1 (in Japanese)"
+    ],
+    "ju": [
+      "https://www.mdpi.com/2075-4701/15/9/930",
+      "Ju et al., Effects of Sintering Pressure and Co Content on the Microstructure and Mechanical Performance of WC–Co Cemented Carbides, Metals 15, 930 (2025), method, Eq. 1 and Figs. 12–14"
+    ],
+    "lig": [
+      "https://www.sciencedirect.com/science/article/abs/pii/S0921509315302422",
+      "Tarragó et al., FIB/FESEM experimental and analytical assessment of R-curve behavior of WC–Co cemented carbides, Materials Science and Engineering A (2015), abstract and introduction"
+    ],
+    "tough": [
+      "https://www.mdpi.com/2073-4352/15/3/279",
+      "Serra et al., Evaluation of fracture toughness of γ-phase containing cemented carbides by using through-thickness micronotches, Crystals 15, 279 (2025), notch and indentation methods"
+    ],
+    "fat": [
+      "https://www.mdpi.com/2075-4701/7/7/254",
+      "Mikado et al., On the short surface fatigue crack growth behavior in a fine-grained WC-Co cemented carbide, Metals 7, 254 (2017), stress intensity and Figs. 8–12"
+    ],
+    "bend": [
+      "https://www.mdpi.com/1996-1944/14/13/3441",
+      "Samborski et al., Adaptation of Fracture Mechanics Methods for Quality Assessment of Tungsten Carbide Cutting Inserts, Materials 14, 3441 (2021), specimen geometry and bending"
+    ],
+    "fine": [
+      "https://www.sciencedirect.com/science/article/abs/pii/S0263436825006146",
+      "High-hardness and toughness-retaining ultrafine WC-Co cemented carbides, Int. J. Refract. Met. Hard Mater. 136, 107648 (2026), abstract and materials"
+    ],
+    "sat": [
+      "https://www.sciencedirect.com/science/article/abs/pii/S0263436826001290",
+      "Limits of hardness enhancement in ultrafine-grained and nanostructured WC–Co cemented carbides, Int. J. Refract. Met. Hard Mater. 139, 107779 (2026), threshold model"
+    ],
+    "luca": [
+      "https://strathprints.strath.ac.uk/73784/1/DeLuca_etal_Materialia_2020_Nanomechanical_behaviour_of_individual_phases_in_WC_Co_cemented_carbides.pdf#page=1",
+      "De Luca et al., Nanomechanical behaviour of individual phases in WC-Co cemented carbides, Materialia (2020), Fig. 2, constrained binder"
+    ],
+    "review": [
+      "https://www.mdpi.com/2075-4701/9/5/502",
+      "Small-Scale Mechanical Testing of Cemented Carbides from the Micro- to the Nano-Level, Metals 9, 502 (2019), binder plasticity and fracture"
+    ]
+  },
+  "ja": [
+    "## 直径1.1ミリのドリルで、あと何個の穴があくか",
+    "鋼にあけた穴を真上から見ても、底が見えにくい。穴の直径は1.1 mm、深さはその五倍の5.5 mmだ。この小さな穴を繰り返し加工した不二越の試験で、あるドリルは平均500穴、別のドリルは平均700穴で交換の目安に達した。刃先の形も表面のコーティングも同じ。替えたのは、その下にある超硬合金だった。{nach}",
+    "超硬合金の断面には、硬い炭化タングステンの粒が並ぶ。以下では化学式でWCと書く。粒と粒の間に入り込んでいるのが、コバルトを主成分とする金属だ。この部分を結合相という。金属の記号はCo。WCの粒を押すよりも、結合相を押すほうがずっと簡単にくぼみをつくれる。それなら、刃先から金属をできるだけ減らしたくなる。{luca review}",
+    "ところが、工具を使い終える理由は一つではない。外周が少しずつ擦り減って穴の寸法を保てなくなることもあれば、まだ鋭い刃の一角が突然欠けることもある。前者では一定の距離を削る間に失う量、後者では小さな傷が大きな割れに育つ条件を知りたい。まず金属の量を変えて、二つの性質が違う方向に動くところを見よう。{nach fat}",
+    "## コバルトを3％から8％に増やす",
+    "2025年にJuらが発表した研究では、コバルトの質量分率を変え、粉末を加圧しながら通電して焼き固めた。組成の違いを比べる系列では、温度を1,430 ℃、圧力を20 MPa、保持時間を5分にそろえた。コバルトが少ない端と多い端の二つの試料に、同じダイヤモンドの四角すいを押し込む。{ju}",
+    "試験の荷重は30 kgf、約294 Nで、10秒間保った。四角いくぼみの対角線を測って求めるのがビッカース硬さだ。記号HVに続く30が、この試験での荷重条件を示す。顕微鏡の倍率を少し下げると、四つの角から外へ伸びる細い筋が見える。これが圧子の作ったき裂だ。{ju}",
+    "@cohard",
+    "コバルトを増やすと、硬さは約11％下がったのに、き裂の長さから推定した破壊靱性は約44％上がった。靱性の欄の単位は、応力に長さの平方根を掛けたものだ。長いき裂ほど、小さな応力で成長を始める。そのため、どれだけ力をかけたかと、どれだけの長さの傷があるかを一組にして、割れにくさを比べる。{ju bend}",
+    "ここで用いたのは、くぼみの角から伸びたき裂の長さを足し、硬さと組み合わせるパルムクビスト法だ。表面を磨いたときの残留応力で口が閉じれば、筋は短く見えるかもしれない。あらかじめ鋭いき裂を入れた試験片を曲げ、き裂が伸び始める荷重を測る方法とは条件が異なる。表の二つの値は、この試験法の中で配合の影響を比べるために使う。{ju tough bend}",
+    "## 粉を焼く間に、金属の通り道が決まる",
+    "割れにくさを考える前に、少量の金属がどんな形で粒の間に収まっているかを見たい。硬い粒の隙間を、同じ量の液体で満たす場面を想像しよう。一か所で丸い塊になった場合と、粒の表面をぬらして細く広がった場合とで、つながる粒の数が違う。{nach fine}",
+    "@copool",
+    "WCとコバルトを混ぜて加熱すると、コバルトにタングステンと炭素が溶け込み、液相が現れる。液を介して原子が移動できるようになり、粒が並び替わる。粒の間に残った空隙が小さくなり、冷えると金属が粒をつないだまま固まる。これが液相焼結だ。できあがった結合相は出発時の純粋なコバルト粉とは組成も形も違う。{nach ju}",
+    "液体を通って原子が動けば、粒の大きさも変わる。小さな粒ほど体積に対する表面の割合が大きい。球に近い半径rの粒で、単位面積あたりの界面エネルギーをγとし、粒の体積を少しだけ増やしてみる。表面を新たにつくるのに要するエネルギーを、増やした体積で割ると、次の形になる。{nach ju}",
+    "=cosurf",
+    "ここでUは界面のエネルギーの総量をジュールで、Vは粒の体積を立方メートルで表したものだ。γの単位はJ/m²なので、これを半径で割った右辺は左辺と同じJ/m³になる。{nach ju}",
+    "球の表面積は半径の二乗、体積は三乗に比例する。両方を半径で微分して比を取ると、半径が分母に一つ残る。界面エネルギーが同じなら、半径が半分の粒に同じ体積を足す負担は二倍だ。小さな粒から物質が溶け出し、大きな粒に移ると界面のエネルギーを下げられる。実際の角張ったWCでは、結晶面ごとのぬれやすさも成長速度を左右する。{nach fine}",
+    "そこで、焼結中の粗大化を抑えるために別の炭化物をごく少量加える工夫がある。2026年の研究では、炭化バナジウムを質量で0.2％加え、1,280 ℃で急速に焼結したとき、相対密度は99.2％を超え、WCの粒の大きさは約280 nmに収まった。ところが、添加量が0.5％を超えると、さらに細かい粒にできても、液の広がりが遅れて空隙が残り、靱性は損なわれた。{fine}",
+    "同じ量のコバルトを、細かな粒の広い表面に配れば、一か所に残る金属の厚みは薄くなる。組織写真に多数の直線を引き、金属を横切った区間の長さを平均したものを、結合相の平均自由行程という。金属の中を転位が動いて硬い粒に行き当たるまでの距離の目安になる。{review fine}",
+    "金属が狭い隙間に挟まれるほど、周りの粒が変形を拘束し、押してもへこみにくくなる。一方で、どこまでも硬くなると考えるのは危うい。2026年に報告された硬さのモデルでは、コバルトの平均自由行程がおよそ0.20 µmを下回ると、結合相の硬さの上昇が頭打ちになるとした。使ったデータに基づくモデル上の境目で、どんな工具でもそこが最適という意味はない。{sat luca}",
+    "## き裂の先端を過ぎても、金属は切れていない",
+    "刃先に小さな傷が生じたとしよう。力を加えて傷が開くと、先端に応力が集中する。ここで、き裂が通った場所は、すべて二つに分かれたと考えてよいだろうか。超硬合金の中を立体的に調べると、き裂の先端よりも後ろに、対岸までつながった細い金属が何本も残っていた。{lig}",
+    "@cobridge",
+    "タラゴらは、き裂を少しずつ伸ばしてから、途中で止めた。集束イオンビームで断面を薄く削るたびに、電子顕微鏡で写真を撮る。この操作を繰り返せば、ある一枚の写真で島のように見えた金属が、奥の断面では向こう岸につながっているかどうかを追跡できる。試験片を最後まで割ってしまうと、切れる前にどれだけの金属がつながっていたかを調べるのは難しい。{lig}",
+    "金属が伸びている間は、引き離そうとする力と反対向きの力が、き裂の両面に働く。傷を開く外力の効果を応力拡大係数Kで表す。き裂の面に垂直な方向へ引き開く場合をモードⅠと呼ぶ。き裂の先端のごく近くを除いて材料は弾性的に振る舞うとし、まず金属の橋がないときの値を見積もる。{bend fat}",
+    "=cok",
+    "σはき裂から遠いところの引張応力、aはき裂の大きさ、Yは形状を補正する無次元の係数だ。広い板の中央に長さが2aの直線状のき裂を置き、それと直角に板を引くなら、板の幅が十分に大きい極限でYは1になる。き裂の長さの平方根が効くので、同じ応力でもき裂が四倍長くなればKは二倍になる。{fat bend}",
+    "ここに金属の橋があると、先端が受ける実効的な応力拡大係数は小さくなる。橋が引き戻す効果を正の量として添字bで表せば、弾性場を重ね合わせる近似で次のように書ける。{lig}",
+    "=cotip",
+    "新しく伸びる部分で橋が増えれば、先端に同じ負担をかけるために、外からもっと強く引かなくてはならない。さらにき裂が進むと、後ろの橋がくびれて切れる。増える本数と切れる本数がつり合う頃には、抵抗の増え方も鈍る。き裂の進んだ長さに対して進展抵抗を描いた曲線をR曲線という。超硬合金では、伸び始めの短い区間で抵抗が急に上がる。{lig}",
+    "この仕組みにはもう一つ利点がある。金属は引き伸ばす力を除いても元の形には戻りきらない。橋が細くなって切れるまでに、塑性変形に仕事を費やすからだ。二つの破面をつくるために外から与えるエネルギーには、この仕事も含まれる。ただし、焼結でできた空隙をき裂が次々にたどると、金属を十分に伸ばさずに進める場所ができてしまう。{lig fine}",
+    "## 傷が四倍長いと、耐えられる応力は半分になるか",
+    "今度は、き裂が伸び出すときの抵抗を仮に一定の値に固定して、傷の大きさだけが異なる二つの工具を考える。先ほどの広い板で近似し、き裂が進み始めるときの応力拡大係数を添字cで表す。式を引張応力について解けば、どのくらい引いたところで進み始めるかを逆算できる。{fat bend}",
+    "=colimit",
+    "@coflaw",
+    "ここでは比較のため、仮想的な材料の抵抗を10 MPa√mと置いた。操作図の上段は遠くから1,000 MPaで引いた場合の応力拡大係数、下段は進展開始に必要な遠方の応力を示す。{bend fat}",
+    "き裂の半長を5 µmから20 µmにすると、計算上の応力は約2,520 MPaから約1,260 MPaに下がる。平均の粒径をどれほど厳しく管理しても、まれに残る粗大な粒の集まりや空隙が、先に折れる一本を決める可能性がある。試験片の数を増やして平均強度を調べるときも、低い側の値が出た試験片を残し、破壊の出発点を観察したい。{fat nach}",
+    "この計算には限界もある。き裂の長さが粒数個に相当するほど短ければ、先端のすぐ前にWCがあるか、金属があるかで結果が変わる。表面の半円状のき裂と、溝を切ったドリル内部の傷とでは、形状係数も異なる。さらに、橋の数が増えつつある段階では進展抵抗を定数に置くこと自体が難しい。操作図の数字を、そのままドリルに加えてよい力に換算することはできない。{lig fat}",
+    "一度押して折れない工具でも、繰り返し力をかけると、短いき裂が少しずつ成長することがある。Mikadoらは、細粒の超硬合金に引張りと圧縮を交互に加える回転曲げ試験を行った。試験片を回すと、同じ場所が一回転ごとに引張側と圧縮側を通る。室温の空気中で毎秒10〜15回繰り返し、表面を進むき裂がどこを通ったかを分類した。{fat}",
+    "一周期のうちで最も大きな応力拡大係数が6.0から7.5 MPa√mになると、観察した経路のうち、WCの粒と粒の境界に沿った部分は約50％から約30％に減った。一方、硬いWCの粒を横切る部分は約20％から約40％に増えた。残りには金属の内部や、金属とWCの境界を進んだ部分がある。き裂が一番軟らかい金属の中ばかりを選んでいるわけではない。{fat}",
+    "この実験が示すのは、組成が同じでも、加わる力によって弱点になりやすい場所が変わることだ。ドリルの折損を調べるときにも、最後に一気に割れた面だけに注目すると、最初の小さなき裂が進んだ場所を見落とす。破面の起点に戻り、粒の間をたどったのか、粒を横切ったのかを分ける必要がある。{fat}",
+    "## 母材だけを替えた比較に戻る",
+    "不二越の竹村真人が報告したマイクロドリルの開発では、曲げて折れるときの強さを高めながら、刃先が摩耗しにくい硬さを残すことが課題だった。曲げ試験で破断したときに表面に生じていた公称応力を抗折力と呼ぶ。同じ材料の試験片を何本も用意しても、最も強く引かれる場所に大きな傷があるかどうかで、この値はばらつく。{nach bend}",
+    "同社は金属の量とWCの細かさを組み合わせて合金を設計した。粒成長を抑える添加剤の少ない初期試作品では粗い粒が残っていた。添加量や製造工程を見直した開発材では、断面に並ぶ粒が細かくなり、組織が緻密になった。ここまでの変化が穴あけに効くかを確かめるため、従来のドリルと刃先形状と被膜をそろえた。{nach}",
+    "@codrill",
+    "削ったのは機械部品に使う炭素鋼S50Cだ。直径1.1 mm、深さ5.5 mmの止まり穴を、切削速度毎分60 m、ドリル一回転あたりの送り0.020 mmで加工した。寿命としたのは、刃先の外側の角が200 µm摩耗した時点である。500穴なら深さの合計が2.75 m、700穴なら3.85 m。一本で余分に加工できた深さは1.10 mになる。{nach}",
+    "同じ報告には、完成品で従来品の五倍以上という数字もある。こちらは溝の形を変え、専用の被膜を施し、表面を滑らかに仕上げた結果を含む。また、どちらの比較も平均で何穴あけられたかを示す。母材を替えるだけで折れる確率が何分の一になったかは、この試験からは分からない。{nach}",
+    "金属が硬い粒をつなぐと欠けにくくなるのは、き裂の後ろで伸びながら、割れ目を引き戻す力を出せるからだ。その効果を量産品で確かめるなら、焼結した複数のロットからドリルを取り、同じ穴数までに欠けた割合と、欠けずに残った刃の摩耗量を別々に記録したい。角が丸くなって交換した一本と、角が欠けた一本を区別してこそ、次に変えるべきものが母材の組織か、表面を守る膜かを考えられる。{lig nach}"
+  ],
+  "en": [
+    "## How many more holes can a 1.1 mm drill make?",
+    "Peer into a hole drilled in steel, 1.1 mm across and five times as deep. In a test by the Japanese toolmaker Nachi-Fujikoshi, one drill grade reached a wear limit after an average of 500 such holes. Another made 700. Edge geometry and coating were the same. What changed was the cemented carbide underneath.{nach}",
+    "A cross section reveals hard grains of tungsten carbide, or WC. A cobalt-rich metal threads between them. This region is the binder phase, named after its main element, Co. A tip sinks more readily into the binder than into WC. Why keep this softer constituent at a cutting edge?{luca review}",
+    "A tool can wear gradually until it loses dimensional accuracy, or a sharp corner can chip away abruptly. In the first case we want material loss over a given cutting distance. In the second we want to know when a small flaw will grow. Changing the binder content illustrates why these two concerns can pull in different directions.{nach fat}",
+    "## Raising cobalt from 3 to 8 percent",
+    "In a 2025 study, Ju and colleagues varied the cobalt mass fraction in spark plasma sintering. The composition series shared a temperature of 1,430 °C, a pressure of 20 MPa and a five-minute hold. We will compare the two ends of that series under the same diamond pyramid.{ju}",
+    "The team held 30 kgf, about 294 N, for ten seconds. The diagonals of the square impression give the Vickers hardness. The 30 in HV30 identifies the test force in kgf. At a slightly lower magnification, thin cracks can be seen extending from the corners.{ju}",
+    "@cohard",
+    "Adding cobalt reduced hardness by about 11% while the toughness estimated from indentation cracks rose about 44%. The unit of toughness is stress times the square root of length. Longer cracks can grow under lower stress. Comparing resistance to fracture therefore requires both the applied stress and the size of the flaw.{ju bend}",
+    "The Palmqvist estimate combines hardness with the summed lengths of cracks extending from the indent. Residual stress from surface finishing could close a crack and obscure part of its length. Bending a specimen with a sharp precrack probes crack extension under different conditions. Use the two estimates here to compare compositions within one method.{ju tough bend}",
+    "## The binder network takes shape in the furnace",
+    "Before following a crack, consider the shape of a little metal between hard grains. Imagine a fixed volume of liquid in a powder compact. One rounded pool and a thin network wetting many surfaces connect very different numbers of grains.{nach fine}",
+    "@copool",
+    "On heating a WC and cobalt mixture, tungsten and carbon dissolve in cobalt and a liquid phase develops. Atoms can travel through the liquid and the grains rearrange. Pores shrink. On cooling, the metal solidifies between the grains. This is liquid-phase sintering. The final binder differs from the starting cobalt powder in composition and shape.{nach ju}",
+    "Transport through liquid also changes grain size. Smaller grains have more surface per unit volume. Take a nearly spherical grain of radius r with an isotropic interfacial energy γ per unit area. Add a small volume. The additional energy needed to create surface per unit of added volume takes a simple form.{nach ju}",
+    "=cosurf",
+    "Here U is the total interfacial energy in joules and V the grain volume in cubic metres. Dividing γ in J/m² by the radius gives J/m³ on both sides.{nach ju}",
+    "Surface area scales as radius squared and volume as radius cubed. Dividing their derivatives leaves one power of radius in the denominator. At half the radius the surface cost of adding a unit of volume doubles. Dissolution from small grains and growth of larger ones can therefore lower the interfacial energy. In faceted WC, wetting also varies from face to face.{nach fine}",
+    "A small amount of a second carbide can restrain coarsening. A 2026 study reported relative density above 99.2% and WC grains around 280 nm with 0.2% vanadium carbide by mass and rapid sintering at 1,280 °C. Above 0.5% additive the grains became finer still, but delayed wetting left pores and reduced toughness.{fine}",
+    "Distributing the same volume of cobalt across more grain surface leaves thinner metal regions. On a micrograph, draw many test lines and average the lengths of their segments inside the binder. This binder mean free path gives a scale for the distance a dislocation can travel before meeting a hard grain.{review fine}",
+    "Closely spaced grains constrain the metal and increase its resistance to indentation. A 2026 hardness model limits this strengthening. Below a cobalt mean free path of about 0.20 µm the predicted binder hardness saturates. This is a threshold fitted to a dataset, with no claim that it gives the optimum spacing in every tool.{sat luca}",
+    "## Metal can stay intact behind a crack tip",
+    "Suppose a small flaw opens under load. Stress concentrates at its tip. Has everything the tip passed already separated? Three-dimensional observations of hardmetals reveal several slender metal ligaments still connecting the faces behind an advancing crack.{lig}",
+    "@cobridge",
+    "Tarragó and colleagues arrested cracks after a period of stable growth. They removed thin slices with a focused ion beam and imaged each new section in a scanning electron microscope. A patch of metal that looks isolated in one slice may connect to the opposite face farther in. Breaking the sample completely would erase much of this evidence.{lig}",
+    "As the metal stretches it pulls the two crack faces together. The stress intensity factor K characterises the opening load. Separation normal to the crack faces is mode I. Assume elastic behaviour outside a small region near the tip and first estimate the applied intensity without bridges.{bend fat}",
+    "=cok",
+    "Here σ is the remote tensile stress, a the characteristic crack size and Y a dimensionless geometry factor. For a central straight crack of length 2a in a very wide plate under perpendicular tension, Y approaches one. At the same stress, quadrupling crack length doubles K because length enters through its square root.{fat bend}",
+    "Bridges reduce the effective stress intensity at the tip. Denote the magnitude of their closing contribution with the subscript b. Superposing the elastic fields gives the following approximation.{lig}",
+    "=cotip",
+    "As new ligaments form, a higher applied load is needed to maintain the same intensity at the tip. Farther behind, older ligaments neck and break. Resistance rises more slowly once creation and loss balance. A plot of resistance against crack extension is an R-curve. In these hardmetals it climbs steeply over a short distance.{lig}",
+    "The metal retains part of its elongation after unloading. Work goes into plastic deformation before the ligament finally ruptures. That work adds to the energy required to separate the faces. A string of residual pores, however, can offer a path along which little metal needs to stretch.{lig fine}",
+    "## Can a fourfold increase in flaw size halve the stress limit?",
+    "Now hold the resistance at crack initiation fixed and vary only the initial flaw size. Use the wide-plate geometry and the subscript c for a critical intensity. Solving for tensile stress gives the stress at the onset of growth.{fat bend}",
+    "=colimit",
+    "@coflaw",
+    "For illustration take a resistance of 10 MPa√m. The top bar shows the intensity at 1,000 MPa remote tension and the lower bar shows the remote stress at crack initiation.{bend fat}",
+    "As the half-length grows from 5 to 20 µm, the calculated stress falls from about 2,520 to 1,260 MPa. Even tight control of mean grain size can leave a rare cluster of coarse grains or a pore that determines which drill breaks first. In a large strength test it pays to keep the weakest specimens and inspect the fracture origins.{fat nach}",
+    "There are limits. For a crack only a few grains long, the next obstacle may be a carbide or the binder. Surface cracks and internal flaws in fluted tools have different geometry factors. Resistance can also evolve while bridges accumulate. The calculation cannot set an allowable load for a drill.{lig fat}",
+    "Short cracks can advance under repeated loads well below the force that breaks a specimen in a single test. In rotating bending, a point on the surface alternates between tension and compression once every revolution. Hiroko Mikado and colleagues ran a fine-grained hardmetal at 10–15 cycles per second in room-temperature air and classified the paths taken by surface cracks.{fat}",
+    "As the maximum intensity in a cycle rose from 6.0 to 7.5 MPa√m, the fraction of the path along WC–WC boundaries fell from about 50% to 30%. The fraction cutting through WC grains rose from about 20% to 40%. Other segments ran through metal or along metal–carbide interfaces. The softest constituent was far from the only route.{fat}",
+    "Where the crack prefers to go changes with loading even at fixed composition. Studying only the region of rapid final fracture on a broken drill can hide the route taken by the first small crack. Return to the origin and distinguish paths through the grains from those between them.{fat}",
+    "## Return to the test that changed only the substrate",
+    "Makoto Takemura’s report at Nachi-Fujikoshi describes the challenge of raising bending strength while retaining hardness for wear resistance. Transverse rupture strength is the nominal surface stress at failure in bending. Specimens of one material can give a spread of values depending on whether a large flaw lies in the region under greatest tension.{nach bend}",
+    "The team designed the binder content and WC size together. Coarse grains remained in an early prototype with little growth inhibitor. Revising the additive level and processing gave a finer, denser structure. To isolate the practical contribution of the substrate, the team retained the conventional drill geometry and coating.{nach}",
+    "@codrill",
+    "The workpiece was S50C carbon steel. The test used 1.1 mm drills, 5.5 mm blind holes, a cutting speed of 60 m/min and a feed of 0.020 mm per revolution. The end point was 200 µm of corner wear. Summing the hole depths gives 2.75 m for 500 holes and 3.85 m for 700, an extra 1.10 m per drill.{nach}",
+    "The same report describes a greater than fivefold gain for the finished drill in S50C. That comparison also includes a new flute, a dedicated coating and a smoother finish. Both comparisons concern average life. Neither gives a reduction in breakage probability attributable to the substrate alone.{nach}",
+    "Metal can resist chipping because it stretches behind the crack tip and pulls the faces together. Across several production lots, record both the fraction chipped by a fixed hole count and wear on surviving edges. Separating a rounded corner from a broken one is the first step towards deciding whether to change the substrate or the film protecting it.{lig nach}"
+  ],
+  "figures": {
+    "cohard": {
+      "kind": "table",
+      "title": [
+        "押した跡の大きさと、角から伸びるき裂",
+        "An impression and its corner cracks"
+      ],
+      "caption": [
+        "Juらの図13・14と本文。1,430 ℃、20 MPa、5分。硬さは各5点の平均、靱性は圧痕からの推定値。組成系列の両端を抜粋。",
+        "End points from Ju et al., Figs. 13–14. 1,430 °C, 20 MPa, 5 min. Mean hardness over five indents. Toughness estimated from indentation cracks."
+      ],
+      "refs": "ju",
+      "args": [
+        [
+          "Co（質量％）|Co (wt%)",
+          "硬さ HV30|Hardness HV30",
+          "靱性（MPa√m）|Toughness (MPa√m)"
+        ],
+        [
+          [
+            "3",
+            "2,114.3",
+            "9.57"
+          ],
+          [
+            "8",
+            "1,874.2",
+            "13.77"
+          ]
+        ]
+      ]
+    },
+    "copool": {
+      "kind": "diagram",
+      "title": [
+        "粉の隙間に金属が広がる",
+        "How the binder fills the gaps"
+      ],
+      "caption": [
+        "液相焼結の前と後を模式的に比較。粒の並び替えや溶解・再析出を伴う。明るい部分は空隙。",
+        "Schematic stages of liquid-phase sintering. Grains rearrange and material dissolves and reprecipitates. Light regions are pores."
+      ],
+      "refs": "nach ju",
+      "args": []
+    },
+    "cobridge": {
+      "kind": "diagram",
+      "title": [
+        "き裂の後ろで伸びる金属の橋",
+        "Metal bridges stretch in the wake of a crack"
+      ],
+      "caption": [
+        "き裂は左から右へ進む。先端の後ろに残った金属が、両面を引き寄せる。連続断面観察に基づく模式図。",
+        "The crack advances to the right. Intact ligaments pull the faces together behind the tip. Schematic informed by serial sections."
+      ],
+      "refs": "lig",
+      "args": []
+    },
+    "coflaw": {
+      "kind": "trial",
+      "title": [
+        "傷の大きさで進展条件はどう変わるか",
+        "How does crack size change the onset of growth?"
+      ],
+      "caption": [
+        "広い板の中央き裂、形状係数1。上段は外力に対応する値、下段は抵抗を10 MPa√mに固定した試算。",
+        "Central crack in a wide plate, geometry factor 1. Applied intensity at fixed tension and calculated stress at fixed resistance, 10 MPa√m."
+      ],
+      "refs": "fat bend",
+      "args": [
+        "き裂の半長|Crack half-length",
+        5,
+        50,
+        5,
+        20
+      ]
+    },
+    "codrill": {
+      "kind": "bars",
+      "title": [
+        "同じ形と被膜で比べたドリルの寿命",
+        "Drill life at fixed geometry and coating"
+      ],
+      "caption": [
+        "不二越の図6。S50C、外周の摩耗が200 µmに達するまでの平均穴数。試験本数や標準偏差は同図に記載なし。",
+        "Nachi-Fujikoshi, Fig. 6. Mean holes in S50C to 200 µm corner wear. The figure does not specify sample counts or standard deviations."
+      ],
+      "refs": "nach",
+      "args": [
+        800,
+        "穴| holes",
+        [
+          [
+            "従来材|Original",
+            500
+          ],
+          [
+            "初期試作品|Prototype",
+            500
+          ],
+          [
+            "開発材|New grade",
+            700
+          ]
+        ]
+      ]
+    }
+  }
+}
