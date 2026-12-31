@@ -97,6 +97,7 @@ function article(a,list,opts){
   html=html.replace(/(<div class="kicker"[^>]*>).*?<\/div>/s,`$1<span>${heading}</span><b>${a.date}</b></div>`)
     .replace(/(<a rel="(prev|next)"[^>]*><small>).*?<\/small>/g,(_,open,rel)=>open+
       (rel==='prev'?choose('← 前の記事','← Previous article'):choose('次の記事 →','Next article →'))+'</small>')
+    .replace(/(<a href="#section-\d+">)\d-\d　/g,'$1')
     .replace(/<h2><b>\d-\d<\/b>|<h2>\d-\d　/g,'<h2>')
   const overview=learn(html,a,opts)
   html=html.replace(/(<div class="column(?: intro)?"[^>]*>[\s\S]*?<\/p>)/,match=>match+overview)

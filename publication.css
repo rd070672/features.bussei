@@ -1,4 +1,5 @@
 /* Shared Features directory, article furniture and labels. */
+.features.hub .series-cover.future h2:lang(ja){word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .features .collection-nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
 .features .collection-nav a:first-child{white-space:normal}
 .features .collection-nav a:nth-child(2){color:var(--link)}

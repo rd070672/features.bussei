@@ -53,7 +53,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     return `<${tag} class="series-cover ${section.id}"${open}>
       <div class="series-title">
         <div class="series-mark"><strong>${summary[i]}</strong></div>
-        <${h}>${wrap(t(section.title))}</${h}>
+        <${h}>${index&&i===2?wrap(t(section.title)).replace('阻む','阻む<wbr>'):wrap(t(section.title))}</${h}>
         <p>${wrap(t(section.description))}</p>
         ${action}
       </div>
