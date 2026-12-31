@@ -88,8 +88,8 @@ export function formatReferences(html,en,bibliography=''){
     const sources=captions[fig++]
     return caption.replace(block,(_,tag,refs)=>{
       const other=[noteText(refs),...(refs.match(/<a href="#sources">.*?<\/a>/g)||[])]
-      other.push((en?(sources.length===1?'Source ':'Sources '):'出典 ')+markers(sources))
-      return `<span class="refs figure-sources">${other.filter(Boolean).join(' · ')}</span>`
+      other.push((en?(sources.length===1?'Source':'Sources'):'出典')+'&nbsp;'+markers(sources))
+      return ` <span class="refs figure-sources">${other.filter(Boolean).join(' · ')}</span>`
     })
   })
   const content=withFigures.replace(/<p>((?:(?!<\/p>).)*)<\/p><div class="refs">(.*?)<\/div>/gs,(_,paragraph,refs)=>{

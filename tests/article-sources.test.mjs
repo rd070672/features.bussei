@@ -32,7 +32,10 @@ test('日英全記事で本文・各図・出典一覧の表示番号と移動�
     const paragraphs=[...body.matchAll(/<sup class="data-cite">(.*?)<\/sup>/g)]
     assert.ok(paragraphs.length,path)
     for(const [,marks] of paragraphs)numbers(marks)
-    const figures=[...body.matchAll(/<figcaption>(.*?)<\/figcaption>/gs)].map(m=>numbers(m[1]))
+    const figures=[...body.matchAll(/<figcaption>(.*?)<\/figcaption>/gs)].map(([,caption])=>{
+      assert.match(caption,/ <span class="refs figure-sources">.*(?:出典|Sources?)&nbsp;<a href="#ref-/s,path)
+      return numbers(caption)
+    })
     const expected=figures.map(()=>[])
     entries.forEach(([,id,entry],i)=>{
       assert.equal(+id,i+1,path)

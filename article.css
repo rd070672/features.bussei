@@ -197,7 +197,7 @@ figcaption{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .story .column h2{line-height:1.55;text-wrap:balance}
 .story .refs a,.story .source{text-decoration-color:var(--edge)}
 .story .refs a:hover,.story .source:hover{text-decoration-color:currentColor}
-.story .figure-sources{display:block;line-height:1.9}
+.story figcaption .figure-sources{display:inline;margin:0;font:inherit}
 .story .data-cite{font-size:.72em;line-height:0;margin-inline-start:.24em}
 .story :is(.figure-sources,.data-cite) a{white-space:nowrap;font-weight:550;text-decoration:none}
 .story :is(.figure-sources,.data-cite) a:hover{text-decoration:underline}

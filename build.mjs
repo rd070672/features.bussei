@@ -254,7 +254,7 @@ followOldArticle()
 <link rel="icon" href="/bussei.svg">
 <link rel="stylesheet" href="/brand.css">
 <link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/article.css?v=numbered-sources">
+<link rel="stylesheet" href="/article.css?v=inline-figure-sources">
 <link rel="stylesheet" href="/study.css">
 <link rel="stylesheet" href="/evidence.css">
 <link rel="stylesheet" href="/comparison.css">
