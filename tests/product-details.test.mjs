@@ -25,7 +25,7 @@ test('第4回の全5章は各3記事。日英で掲載順・前後の記事・�
       assert.ok(html.includes('href="'+base+'#'+chapter+'"'))
       assert.equal(html.match(/<section id="section-\d+">/g)?.length,id==='pan'?9:8)
       const figs=[...html.matchAll(/<figure>(.*?)<\/figure>/gs)]
-      assert.equal(figs.length,5)
+      assert.equal(figs.length,id==='touch-panel'?6:5,id)
       for(const [,body] of figs)assert.match(body,/<figcaption>.*?href="#ref-\d+"/s,id)
       const eq=html.match(/class="numbered-eq"/g).length
       const sliders=[...html.matchAll(/data-model="([^"]+)"/g)].map(m=>m[1])

@@ -32,3 +32,42 @@ test('同じ視野での電流設定と接触抵抗を含む板の温度差',()=
   const drop=mm=>Math.round(1000*1e4*(mm*1e-3/100+2e-6))
   check('future/introduction',[drop(1)+' K',drop(0.1)+' K','2076-3417/16/9/4411'])
 })
+
+// Compare the independently calculated examples to both language editions.
+test('凝固層の熱収支、ラックの銅と電池の放電量',()=>{
+  check('metals/aluminium-electricity',[(10/8).toFixed(2),'ad778f'])
+  const R=60*1050**2/((700**2+1400**2)/2)
+  check('metals/data-centre-copper',[R+' µΩ',(60/R).toFixed(2),Math.round(100*((60-20)/(R-20)-1))+'%'])
+  const slow=150*3.6,fast=135*3.3
+  check('metals/battery-mineral-demand',[fast.toFixed(1)+' Wh',(slow/fast).toFixed(2)])
+})
+
+test('光子の回収率、側壁、電圧反転と吸着熱',()=>{
+  const absorption=1-Math.sqrt(0.04)
+  check('metals/tellurium-supply',[Math.round(100*0.48/absorption)+'%', '4πκ/λ'])
+  check('nobel/blue-led',[((2*(5+20))/(4*10)).toFixed(2)])
+  check('nobel/giant-magnetoresistance',[(102+98)/2+' µV',(102-98)/2+' µV'])
+  const heat=ratio=>(8.314462618*Math.log(ratio)/(1/300-1/320)/1000).toFixed(1)
+  check('nobel/mof-adsorption',[heat(2)+' kJ/mol',heat(1.8)+' kJ/mol'])
+  check('nobel/semiconductor-heterostructures',['n₀','nᵢ','<msubsup><mi>n</mi><mn>0</mn><mn>2</mn>'])
+})
+
+test('試料数と待機電力を考慮した比較',()=>{
+  check('future/fusion',[Math.round(100*0.8**4)+'%'])
+  const power=128*0.1+8*0.9
+  check('future/photonics',[power+' mW',(power/6).toFixed(2)+' pJ/bit',(128/60).toFixed(2)+' pJ/bit'])
+})
+
+test('油膜の換算と、同じ200例から求めた二つの判定条件',()=>{
+  check('products/smudge',[Math.round(9e-6/0.9*1e7)+' nm'])
+  const drops=[88,10,2], fingers=[3,12,85]
+  for(const prefix of ['', 'en/']){
+    const page=readFileSync('dist/'+prefix+'products/touch-panel/index.html','utf8')
+    const figure=page.split('<figure>').at(-1).split('</figure>')[0]
+    for(const [i,cutoff] of [30,50].entries()){
+      const falseTouches=drops.slice(i+1).reduce((a,b)=>a+b)
+      const missed=fingers.slice(0,i+1).reduce((a,b)=>a+b)
+      assert.ok(figure.includes('>'+cutoff+'</th><td>'+falseTouches+'%</td><td>'+missed+'%</td>'))
+    }
+  }
+})

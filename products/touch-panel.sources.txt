@@ -8,3 +8,4 @@ https://www.mdpi.com/2079-6412/15/11/1352|Coatings 15（2025）1352、透明ポ�
 https://www.mdpi.com/1424-8220/18/11/3637|Sensors 18（2018）3637、表示回路との結合、図12・式5|Sensors 18 (2018) 3637, display coupling, Fig. 12 and Eq. 5
 https://mc.spacejournal.cn/cn/article/pdf/preview/10.19304/J.ISSN1000-7180.2025.0263.pdf|杜小雷・肖金球（2026）フレキシブルAMOLED用タッチIC、図17・性能比較表|Du and Xiao (2026), Touch IC for flexible AMOLED displays, Fig. 17 and performance comparison
 https://www.ti.com/lit/ug/tidue90/tidue90.pdf|Texas Instruments、耐水タッチキーの設計、2.2.3.2節|Texas Instruments, Liquid Tolerant Capacitive Touch Keypad Reference Design, §2.2.3.2
+https://faculty.washington.edu/wobbrock/pubs/icmi-18.01.pdf#page=4|Tung ほか、RainCheck（2018年）、図3とぬれた画面でのジェスチャー判定、PDF 4〜5頁|Tung et al. · RainCheck (2018), Fig. 3 and wet-screen gesture errors, pp. 4–5 of PDF

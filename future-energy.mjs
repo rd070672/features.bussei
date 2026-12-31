@@ -8,6 +8,9 @@ const chapters=['one','two','three','four'].map(key=>JSON.parse(readFileSync(new
 const checks=JSON.parse(readFileSync(new URL('./future-chapter-checks.json',import.meta.url),'utf8'))
 const stories=futureChapters.flatMap(c=>c.topics.filter(t=>t.article))
 const sources={
+ burstSlide:["ISSCC 2018 · Paper 16.3, slides 17–18, receiver power and start-up", "https://picture.iczhiku.com/resource/eetop/wykTJeHORAFEiNxX.pdf#page=27"],
+ burstRx:["IBM · ISSCC 2018, paper 16.3, burst-mode optical receiver", "https://research.ibm.com/publications/a-56gbs-burst-mode-nrz-optical-receiver-with-68ns-power-on-and-cdr-lock-time-for-adaptive-optical-links-in-14nm-finfet-cmos"],
+ recoveryFilm:["Operando visualization of void formation and recovery at lithium-solid electrolyte interfaces · Matter (2026), video microscopy and cross sections", "https://www.sciencedirect.com/science/article/pii/S2590238526003127"],
  twoLayer:["Thermal Behavior of Carbon-Phenolic/Silica Phenolic Dual-Layer Ablator Specimens · Materials 16 (2023), §3.2, Fig. 10 and Table 5", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10488554/"],
  stackLoss:["Evaluation of AC losses in stacked REBCO tapes · Plasma and Fusion Research 16 (2021), 2405071, abstract", "https://doi.org/10.1585/pfr.16.2405071"],
  freqSteel:["Yamabe et al. · Procedia Structural Integrity 2 (2016), abstract, room-temperature SM490B tests", "https://doi.org/10.1016/j.prostr.2016.06.068"],

@@ -11,3 +11,4 @@ https://www.toraysee.toray/general/product/tv/phone_cloth.html|東レ「トレ�
 https://www.jstage.jst.go.jp/article/kobunshi1952/53/5/53_5_337/_pdf#page=1|天野（2004）極細繊維の特徴と用途、図1|Amano (2004) · The characteristics and use of microfibre fabrics, Fig. 1
 https://doi.org/10.1021/acsomega.6c08467|Im・Park（2026）車載画面フィルムの拭き取り、図13|Im & Park (2026) · Hard coatings for automotive displays, Fig. 13
 https://doi.org/10.1016/j.forsciint.2023.111804|Forensic Science International（2023）人工指紋の印刷、第2報・2.3〜2.4節|Forensic Science International (2023) · Artificial fingermarks, part II, §§2.3–2.4
+https://patents.google.com/patent/US20250076188A1/en|米国公開特許出願 US 2025/0076188 A1、耐指紋性の評価と明度差の角度依存性|US 2025/0076188 A1 · Method for evaluating fingerprint resistance, angular dependence of ΔL*
