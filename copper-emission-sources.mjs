@@ -47,8 +47,8 @@ export function emissionsArticle({t,link,notes,en}){
        [t('銅1 t当たり','Per t Cu'),bars(oreRatio.map((q,i)=>[2023+i,q,!!i]),170,1,' t')]
       ]),t('ペルーのケジャベコ鉱山。硫化鉱の処理量を報告銅生産量で割った。採掘した岩石の総量や電気銅生産量を用いていない。表示ごとに横軸の単位が変わる。','Quellaveco, Peru. Sulphide ore processed divided by reported mine copper production. Units change by panel. Total rock moved and refined output are outside this ratio.'),peru),
     5:figure(6,t('電源が変わると、どれだけの処理量増を吸収できるか','How far can lower grid emissions offset extra milling?'),
-      modes('mill-carbon',t('鉱石処理量の仮定','Assumed ore throughput per tonne Cu'),[1,1.2,1.3].map(q=>[t('処理量','Feed')+' × '+digits(q,1),bars([['2023',100],['2024',100+gridChange(q),true]],120,1)])),
-      t('銅1 t当たりの選鉱電力由来の排出を2023年＝100とした試算。チリの系統係数と、鉱石1 t当たりの消費電力一定を仮定。図5の鉱山の排出量ではない。','Modelled milling emissions per tonne Cu, 2023 = 100. Chilean grid factors with constant electricity per tonne of ore. Independent of the Peruvian operation in Figure 5.'),factor+' · '+mill),
+      modes('mill-carbon',t('鉱石処理量の仮定','Assumed ore throughput per tonne Cu'),[1,1.2,1.3].map(q=>[t('処理量 '+digits(q,1)+'倍','Feed factor '+digits(q,1)),bars([['2023',100],['2024',100+gridChange(q),true]],120,1)])),
+      t('銅1 t当たりの選鉱電力由来の排出量について、2023年の値を100として試算した。チリの系統係数と、鉱石1 t当たりの消費電力一定を仮定。図5の鉱山の排出量ではない。','Modelled milling emissions per tonne Cu, 2023 = 100. Chilean grid factors with constant electricity per tonne of ore. Independent of the Peruvian operation in Figure 5.'),factor+' · '+mill),
     8:figure(7,t('電気銅1 tにそろえて二つの製法を追う','Following two routes to one tonne of cathode'),
       modes('pathway-gwp',t('製造経路','Production route'),[0,1].map(j=>[j?t('湿式','Hydro'):t('乾式','Pyro'),bars(pathways.map((v,k)=>[t(['基準','AEL・管路','PEM・車両'],['Base','AEL · pipe','PEM · road'])[k],v[j],k===0]),6800)])),
       t('チリを対象にした研究のkg CO₂e/t。基準と、再エネ・水素・淡水化を組み合わせた4条件のうち最小・最大の2条件を表示。各技術の効果を個別に測った結果ではない。','kg CO₂e/t from a Chilean model. Baseline and the two extremes of four combined renewable power, hydrogen and desalination scenarios. These comparisons do not isolate individual interventions.'),study),

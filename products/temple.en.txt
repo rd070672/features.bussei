@@ -8,21 +8,21 @@ Two clues are how rapidly the force rises as the arms spread and whether it foll
 Clamp one end of a thin ruler to a table and push sideways on the other end. The tip travels a long way, yet the ruler near it stays almost straight. The strongest curvature is near the clamp. The farther a cross section is from the point of application, the greater the turning effect of the force, or bending moment.
 Look more closely at a curved segment. Metal on the outside stretches and metal on the inside compresses. Between them lies a surface that keeps its length, the neutral surface. In a uniform rectangular strip with equal tensile and compressive moduli it runs through the middle.
 @1
-Consider a short arc of radius R at the neutral surface. The outer arc subtends the same angle at a radius larger by half the thickness t. Divide the difference in arc lengths by the length of the neutral arc to obtain the outer tensile strain.
-=εsurface ≈ t / (2R)
+Consider a short arc of radius R at the neutral surface. The outer arc subtends the same angle at a radius larger by half the thickness t. Divide the difference in arc lengths by the length of the neutral arc to obtain the outer tensile strain ε<sub>s</sub>.
+=bend
 A strip 1 mm thick bent to a radius of 200 mm stretches by 0.25% at the surface. Tighten the radius to 50 mm and the strain reaches 1%. The same change in angle can place very different demands on the metal depending on whether it bends gradually or turns in a short stretch. A sharp change in section or the bottom of a scratch can see a much larger strain than the overall outline suggests.
 #What happens if we shave off a tenth?
 A slight stretch moves atoms away from their lowest-energy spacing. Near equilibrium a quadratic approximation to the energy gives a restoring force proportional to displacement. At the scale of a metal strip, Young’s modulus E relates tensile stress to strain and reflects crystal orientation and microstructure.
 Model a straight temple as a cantilever of length L. Its rectangular section has thickness t in the direction of opening and height b perpendicular to it. Material farther from the neutral surface both strains more and acts through a longer lever arm. That is why the second moment of area I weights each element of area by the square of its distance from the neutral surface.
-=I = bt³ / 12　　 F = 3EIδ / L³
+=cantilever
 The root is fixed, the transverse force F acts at the free end and deflection δ is small relative to length.[3] At a given opening the force scales with thickness cubed. Reduce thickness by 10% and the force falls to 0.9 cubed, about 73% of its original value. Reduce height b by 10% and the force falls by just 10%.
 @2
 Take E = 80 GPa, L = 100 mm and b = 3 mm. With a thickness of 1 mm, moving one tip out by 5 mm takes 0.30 N. At 1.2 mm it takes about 0.52 N. Two tenths of a millimetre change the predicted force by over 70%. Comparing frame weights in grams would miss that difference.
 #When does a bend become permanent?
 Knowing how easily metal bends leaves open the question of recovery. Crystals contain line defects called dislocations where the atomic arrangement is locally out of registry. When the stress becomes large enough for dislocations to glide and leave permanent slip, atomic spacings can recover on unloading while the strip remains bent.
 Take care with the 0.2% proof stress listed in material tables. It uses an offset corresponding to a permanent strain of 0.2% on elastic unloading. Where even a slight asymmetry matters, raise the maximum load in small steps and measure the displacement left after each unloading.
-Call the largest recoverable tensile stress σlim. Assuming a linear relationship up to that point, divide by E to estimate the limiting strain. The root moment in our cantilever is FL, which gives the surface strain at the clamp.
-=εlim ≈ σlim / E　　 εroot = 3tδ / (2L²)
+Call the largest recoverable tensile stress σ<sub>e</sub>. Assuming a linear relationship up to that point, divide by E to estimate the limiting strain. The root moment in our cantilever is FL, which gives the surface strain ε<sub>r</sub> at the clamp. We denote the elastic strain limit by ε<sub>e</sub>.
+=limit
 In the 1 mm example, the strain at the root is 0.075% and the stress is 60 MPa. Suppose only the 50 mm nearest the hinge can flex. At the same opening, root strain quadruples and force rises eightfold. If bending is spread over enough length, a large movement of the tip can require very little local strain.
 @3
 Beta titanium takes its name from the body-centred cubic beta phase. Alloying and heat treatment can change both its stability and the stress needed for slip. In annealed titanium alloys with 18% niobium by mass, increasing aluminium from 4% to 7% reduced the beta fraction measured by X-ray diffraction from about 45% to about 30%.[4] A low modulus combined with a high elastic limit is useful, but the beta label alone tells us neither value.
@@ -34,8 +34,8 @@ The new crystal has several possible orientations relative to its parent, called
 Pulling a wire and bending a temple differ in an important way. When transformation starts at the outer surface, material near the neutral surface has barely stretched. Further bending draws more of the interior into the transformation. A flat stretch in a tensile curve need not translate into a constant force as the glasses open.
 #Why temperature changes the way a frame recovers
 How can a crystal change shape and still remember its starting configuration? If the parent phase is more stable at the temperature of unloading, the boundaries can move back and restore it. At a lower temperature where the transformed phase is stable, deformation may persist until heating. This distinction helps separate the shape-memory effect from superelasticity.[5]
-Let Δg₀ be the zero-load free energy per unit volume of martensite minus that of the parent phase. Under tensile stress σ, the work done through transformation strain εtr favours the elongated state. A simple comparison at constant stress gives
-=Δg ≈ Δg₀(T) − σεtr
+Let Δg₀ be the zero-load free energy per unit volume of martensite minus that of the parent phase. Under tensile stress σ, the work done through transformation strain ε<sub>tr</sub> favours the elongated state. A simple comparison at constant stress gives
+=transform
 Suppose the difference is 12 MJ/m³ at a given temperature and the transformation strain is 4%. The two states balance at 300 MPa. Stabilising the parent phase further raises that balance stress. Measuring the onset of transformation at different temperatures probes the relative stability of the phases.[7]
 Actual boundaries must negotiate defects and constraints from neighbouring grains. Forward and reverse transformations occur at different stresses. The wire can regain its length by a different route, leaving a difference in work over a cycle. We also saw hysteresis in shoe foam. Here, moving phase boundaries contribute to it.
 #What did five million cycles establish?

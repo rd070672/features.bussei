@@ -43,8 +43,8 @@ export function writing({t,c,citations}){
 <h3><span class="tag">${c("図2　計算","Fig. 2 · Calculation")}</span>${c("15 mmの線を引く間に、球は何回転するか","How many turns does it take to draw a 15 mm line?")}</h3>
 <div class="line"><label for="diam">${c("球の直径　","Ball diameter ")}<output id="d">1.6</output> mm</label><span>${c("約 ","About ")}<output id="n">2.98</output>${c(" 回転"," turns")}</span></div>
 <input type="range" id="diam" min="0.3" max="1.6" value="1.6" step="0.1">
-<div class="lineout"><span>${c("回転数 ＝ 15 ÷（π × 直径）","Turns = 15 ÷ (π × diameter in mm)")}</span><span>${c("0.62秒で引くと ","In 0.62 s, ")}<output id="freq">4.81</output>${c(" 回転/秒"," turns/s")}</span></div>
-<figcaption>${c("球が滑らずに転がると仮定。初期値はLeeらの図5・6と本文の条件。直径を変えた値は試算。","Assume rolling without slip. The initial diameter, time and distance come from Lee et al., Figs. 5–6 and accompanying text. Other diameters are hypothetical.")}${refs("1")}</figcaption>
+<div class="lineout"><span>N = 15 / (πd)</span><span>${c("0.62秒で引くと ","In 0.62 s, ")}<output id="freq">4.81</output>${c(" 回転/秒"," turns/s")}</span></div>
+<figcaption>${c("Nは15 mm進む間の回転数、dは球の直径（mm）。球が滑らずに転がると仮定した。初期値はLeeらの図5・6と本文の条件。直径を変えた値は試算。","N counts turns over 15 mm and d is the ball diameter in mm, assuming no slip. The initial diameter, time and distance come from Lee et al., Figs. 5–6 and accompanying text. Other diameters are hypothetical.")}${refs("1")}</figcaption>
 </figure>
 <p>${c("球が小さいほど、同じ距離でも多く回る。では、インクも多く出るのか。球の端に残ったインクが、あとで紙に落ちて点になることがある。一回転ごとに紙に渡す量が分からないと、回転数から線の濃さは決まらない。","A smaller ball turns more often over the same distance. Does it deliver more ink? Some ink can stay around the rim of the tip and drop onto the paper later as a blot. Without the volume delivered per turn we cannot infer darkness from the number of turns.")}</p>${refs("2")}
 </section>
@@ -108,7 +108,7 @@ export function writing({t,c,citations}){
 <input type="range" min="0" max="80" value="8" step="1" id="after">
 <div class="barline"><i id="gone" style="width:90%"></i></div>
 <div class="lineout"><span>${c("緑　低下した濃度の割合","Green · decrease in density")}</span><span>${c("灰　残った割合 ","Grey · fraction left ")}<output id="left">10</output>%</span></div>
-<figcaption>${c("消字率 ＝（1 − M / C）× 100。式はJIS S 6050の6.4による。数字は計算用の仮定で、上の製品の測定値とは別。","Erasability = (1 − M / C) × 100%. Formula from JIS S 6050 §6.4. The numbers illustrate the calculation and do not describe the product above.")}${refs("9")}</figcaption>
+<figcaption>${c("消字率をE（%）とする。E = 100 (1 − M / C)。JIS S 6050の6.4による。数字は計算用の仮定で、上の製品の測定値とは別。","Erasability E (%). E = 100 (1 − M / C). Formula from JIS S 6050 §6.4. The numbers illustrate the calculation and do not describe the product above.")}${refs("9")}</figcaption>
 </figure>
 <p>${c("濃度が0.80から0.08に下がれば、消字率は90%。では、黒鉛の質量も90%減ったのか。先ほどの紙片を思い出そう。残った粒の広がり方や重なり方で見え方は変わる。","A drop from 0.80 to 0.08 gives 90% erasability. Did 90% of the graphite mass leave too? Think of the paper squares. Overlap changes what we see. ")}<strong>${c("濃度計が見ているのは紙の上の濃淡だ。","The meter measures darkness on paper.")}</strong>${c(" 消しかすの中身は、別に調べる必要がある。"," The contents of the crumbs require a separate measurement.")}</p>
 </section>

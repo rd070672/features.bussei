@@ -9,26 +9,26 @@ Imagine taking a short length of the tyre and straightening it into a cylinder. 
 Air presses against the inside of the upper half. At the crown the force points straight up. Towards either edge it points increasingly sideways. Add all the upward components and the result is the pressure difference p across the wall multiplied by the area projected onto a horizontal plane. For a length ℓ, the projected rectangle is one diameter, 2r, across.
 @1
 The two cut edges pull the upper half down. Call the tensile force per metre along either edge N. Balance the vertical forces and the length ℓ cancels.
-=2Nℓ = 2prℓ　　 N = pr
+=tension
 At a gauge pressure of 400 kPa and a cross-sectional radius of 15 mm, the tension is 6,000 N per metre. Each side of a strip just 1 cm wide carries 60 N, roughly the weight of 6 kg. Nobody has climbed on yet. Road loads act on a skin already under tension.
 A real tyre curves around the wheel too, and the rim closes its inner side. This calculation estimates the tension away from contact. It cannot give the load on an individual cord at the rim or on the ground. It does show why a larger cross section puts more tension in the skin at the same pressure.
 #Cords take tension and rubber accommodates shear
 Stretch a rubber band and chains that were coiled by thermal motion become more aligned with the pull. The number of configurations available between crosslinks drops. Let go and the chains tend to return to a shorter state with many more possible configurations. This is a major source of rubber elasticity.[2] The ability to stretch and recover is useful, but excessive extension would be a problem under continuous air pressure.
 Fibres offer an alternative. Their chains are already oriented along their length. In nylon, for instance, oriented crystalline regions and the chains connecting them carry axial loads. Pulling along the fibre loads molecular backbones that are already aligned.[3] Even a fine cord can take substantial tension.[1][4]
 Why divide the material into fine strands? Take a round filament of diameter d and Young’s modulus E. Its axial rigidity, force divided by small axial strain, scales with area. Its bending rigidity, bending moment divided by curvature, scales with the second moment of area I.
-=EA = Eπd² / 4　　 EI = Eπd⁴ / 64
+=cord
 Halve the diameter and use four times as many filaments of the same length. Total area and axial rigidity stay the same. If the filaments can bend independently, each has a sixteenth of the original bending rigidity and the bundle has a quarter. That difference between the second and fourth powers gives fine strands their advantage. In practice the extent to which the intervening rubber can shear and allow relative motion determines how closely a casing approaches this limit.
 #Why do the threads cross at an angle?
 During manufacture, fabric coated on both sides with rubber is cut diagonally and folded back around the beads. In the conventional construction described by Schwalbe, cords running at about 45° to the direction of travel cross cords inclined the other way.[1] A patent for a two-ply bicycle tyre also specifies the angles of the reinforcing cords.[5]
 Picture a diamond bounded by four cords. Its angles can change with almost no change in side length. Make a long diamond wider and it gets shorter. This exchange between length and width can help a rounded cross section flatten against the road.
-Measure cord angle θ from the circumferential direction. Let εc and εw denote small strains around the circumference and across the width. In the absence of in-plane shear, projecting those strains onto the cord gives its axial strain.
-=εcord ≈ εc cos²θ + εw sin²θ
+Measure cord angle θ from the circumferential direction. Let ε<sub>c</sub> and ε<sub>w</sub> denote small strains around the circumference and across the width. In the absence of in-plane shear, projecting those strains onto the cord gives its axial strain ε<sub>f</sub>.
+=bias
 With 1% extension around the circumference and 1% contraction across the width, a 45° cord keeps its length to first order. At 30° it stretches by 0.5%. Changing the angle alone changes the response. The rubber between plies still takes work to deform, and the cords are already under tension. Unchanged cord length does not mean zero resistance.
 @2
 Fibres have distinct jobs elsewhere. The bead holds its circumference at the rim, while a belt under the tread obstructs sharp objects.[1][6] Flexible bundles of aramid fibres in the bead are one reason the entire tyre can fold into a box.
 #What pressure tells us about the footprint
 Roll a wet tyre onto a dry floor and it leaves a stripe. Only a short length of that stripe supported the wheel at any one instant. The integral of local contact pressure q over the footprint equals the vertical wheel load F. If mean contact pressure is close to gauge pressure p, we can estimate the area A.
-=F = ∫ q dA　　 A ≈ F / p
+=footprint
 Supporting 400 N at 400 kPa takes about 10 cm². A rectangle 2 cm wide and 5 cm long has that area, as does one 2.5 cm wide and 4 cm long. For a measured pressure map, multiply each pixel’s pressure by its area and add the products. If the sum falls short of 400 N even with the faint edges included, check the sensor threshold and coverage. An independent load reading can reveal gaps in a colourful map.
 Higher inflation pressure shrinks the estimated patch while increasing tension in the skin. Move the slider to see the two quantities change in opposite directions.
 @3
@@ -43,7 +43,7 @@ This was a low-speed test on a smooth surface. The wheel was inclined 3° and 35
 #The cost of flexing once per revolution
 Every cord passes through the contact patch once per revolution. On entry the angle changes and the rubber between cords shears. On exit the angle recovers. If molecular motion lags behind deformation, some of the work done on entry is lost. Viscoelastic losses also occur in the tread and inner tube.
 The rolling resistance coefficient Cᵣᵣ is the opposing force divided by the vertical load F. The power P in watts needed to overcome rolling resistance alone at speed v is
-=P = Cᵣᵣ F v
+=rolling
 A drum test of a nominally 40 mm tyre at 29 km/h, a load equivalent to 42.5 kg and a pressure of 4 bar reported 21.9 W for one tyre.[10][11] With a speed of 8.06 m/s and a load of 417 N, that gives a resisting force of about 2.7 N and a coefficient of about 0.0065.
 @5
 The published coefficient is 0.00656, less than 1% above our calculation of 0.00652. We used rounded speed and load figures. Agreement to the last digit would be surprising. This is why a comparison should specify how watts were converted into coefficients.

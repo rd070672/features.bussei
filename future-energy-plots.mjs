@@ -73,7 +73,7 @@ export function plots(id,L,ref){
      calc(L('熱流束','Heat flux'),1,25,1,20,'MW/m²',L('1 cm²に入る熱','Power on 1 cm²'),2000,'W'),
      L('20 MW/m²は当初300回と追加700回の合計。棒は試験回数。下の計算は面積換算で、寿命は予測しない。','The 20 MW/m² bar combines 300 and 700 cycles. The calculator converts flux to power, without predicting life.'),'q'),
    cracks:()=>figure(L('断面で最も深かったき裂','Deepest observed crack'),
-     bars(L('熱流束（MW/m²）× 回数　｜　最大深さ（µm）','Flux (MW/m²) × cycles · Maximum depth (µm)'),depths.map(([flux,n,d])=>[flux+' × '+n,d,d===null?L('未検出','N.D.'):d.toFixed(2),flux===25]),80),
+     bars(L('熱流束（MW/m²）と加熱回数　｜　最大深さ（µm）','Flux (MW/m²) and cycles · Maximum depth (µm)'),depths.map(([flux,n,d])=>[flux+' × '+n,d,d===null?L('未検出','N.D.'):d.toFixed(2),flux===25]),80),
      L('圧延W–K、各行は別のブロック。未検出は原表の「/」。各条件1個の断面最大値で、ばらつきは評価できない。','Rolled W–K, a different block in each row. N.D. denotes no detected crack. One sectional maximum per condition gives no estimate of variability.'),'fan'),
    split:()=>figure(L('外から見えない電圧の分担','Sharing the terminal voltage'),
      bars(L('逆電圧の大きさ（V）｜ 計算例','Magnitude of reverse voltage (V) · Example'),[[L('端子間','Terminals'),1,'1.0'],[L('上の層','Top cell'),1.5,'1.5',true]],1.5)+

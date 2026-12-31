@@ -18,13 +18,13 @@ Why not make both ends easy to open? The dairy company Megmilk Snow Brand explai
 At molecular scale, polyethylene consists of long chains with a carbon backbone. In the films on the two faces of the board, some chain segments pack into ordered crystals. Others occupy less ordered regions. As the crystals melt, segments previously locked in place gain freedom to move.
 If the two films are in close contact, parts of chains on one side can diffuse among those on the other. Once chains are entangled across the original interface, separating the films requires pulling chains out or deforming the surrounding material. Contact time and temperature history affect the strength of the cooled seal.[4]
 The temperature at a buried interface can lag behind the temperature on a machine display. Consider heating through the board from the outside. With thermal diffusivity α, the characteristic time for heat to diffuse a distance L scales as
-=t ≈ L² / α
+=diffusionTime
 This estimate assumes one-dimensional heat flow through a material with constant properties. Thermal diffusivity tells us how quickly a temperature disturbance spreads. If L is in metres and α in square metres per second, t is in seconds. Doubling the distance through the same material makes the time roughly four times as long. A process can also heat the plastic surfaces directly, so the number of folds alone cannot tell us how strong the seal will be.[4][5]
 Another approach is to change the area of direct contact. A published Japanese patent application describes applying a release agent to selected regions of the spout. That lets the designer choose where separation begins without thinning the entire film. The force readings alone do not identify the process used on the tested cartons.[6]
 #Does less force mean less effort?
 Some desk drawers resist the first tug and then glide. Others drag a little all the way out. To distinguish a short, sharp resistance from a sustained pull on a carton, we need one more measurement alongside force. How far did the point of application move?
 Let x be the distance travelled in the direction of pull and F the component of force in that direction. Multiply force by distance over a short interval to get the work your hand does there. Summing the intervals gives the area under a graph of force against displacement.
-=W = ∫₀ˣ F(u) du
+=work
 Imagine a carton where the force rises linearly from zero to 12 newtons and falls linearly to zero again over a total travel of 4 mm. The triangular area is half the base times the height, giving 24 millijoules. One newton acting over one millimetre does one millijoule of work.
 @work
 A second carton calls for a steady 6 newtons. After 4 mm the work matches the first example. After 8 mm it reaches 48 millijoules. Half the peak force, twice the work. A person who struggles to exert a high fingertip force and someone who cannot open their fingers very far while holding a grip might prefer different cartons.
@@ -39,9 +39,9 @@ Why would separating layers make bending easier? Open a paperback and bend a sta
 #Four times the bending stiffness with the same paper
 Let two sheets project a little way over the edge of a table. Each has thickness h and width b. In bending, the outside stretches and the inside contracts. At small curvatures, material further from the neutral surface stretches or contracts more. The resulting force also has a longer lever arm about that surface.
 Together these effects give a dependence on the square of the distance from the neutral surface. Summing through the thickness gives the bending stiffness of a homogeneous strip with a rectangular cross section. E is Young’s modulus along the strip.
-=B₁ = Ebh³ / 12
-Bond the two sheets over their entire area to prevent slip. Doubling the thickness raises the bending stiffness to eight times that of one sheet. If they can slide without friction and each retains its own neutral surface, the stiffnesses simply add.
-=B<sub>bonded</sub> / B<sub>sliding</sub> = 2³ / 2 = 4
+=strip
+Bond the two sheets over their entire area to prevent slip. Doubling the thickness raises the bending stiffness to eight times that of one sheet. If they can slide without friction and each retains its own neutral surface, the stiffnesses simply add. Call the bonded stiffness B<sub>b</sub> and the sliding stiffness B<sub>s</sub>.
+=bond
 For the same overhang and the same small tip deflection, the bonded pair takes four times as much force. Even where folded board looks thicker, slip between layers can allow it to bend more easily than a solid board of that thickness.
 @beam
 Real creases retain some connections between fibres. Some deformation also remains when the load comes off. Beex and Peerlings compared experiments and calculations for creasing and folding to investigate the roles of layer separation and plastic deformation. The two-sheet model cannot predict that the opening force of an actual carton will fall to a quarter.[8]

@@ -14,11 +14,11 @@ Distinguish the direction of atomic displacement from the direction of travel. A
 #What makes a vibration carry heat well?
 A solid supports many wavelengths and patterns of vibration. Energy in each collective mode is exchanged in units called phonons. Graphite also has mobile electrons, but here we focus on lattice vibrations, major contributors to heat transport near room temperature.[2][4]
 Change the wavevector in small steps and measure the angular frequency each time. Plotting frequency against wavevector gives a dispersion curve. Superimpose waves with similar wavevectors and a packet of reinforcing waves moves through the crystal. Its group velocity follows from the slope of the curve.
-=vᵢ = ∂ω / ∂qᵢ
+=velocity
 Here ω is angular frequency and qᵢ is the wavevector component in the direction of interest. Their units are inverse seconds and inverse metres, so the slope has units of metres per second. Even at high frequency a flat part of the curve gives a low group velocity.
 Apply a small temperature gradient to a nearly uniform crystal. Vibrations arriving from the warmer side carry more energy than those arriving from the cooler side. Let τ be the time over which scattering relaxes this imbalance and λ label each combination of branch and wavevector. Approximating each mode as relaxing independently gives the following lattice thermal conductivity along direction i.[3][4]
-=κᵢ ≈ Σλ Cλ vλ,ᵢ² τλ
-Cλ is the contribution of a mode to heat capacity per unit volume. Velocity enters twice. In the same time before scattering, a faster packet arrives from farther away, where the temperature differs more. It also transports more energy across a section per unit time for a given energy density. Halving the speed reduces the contribution to a quarter, all else equal.
+=phonons
+C<sub>λ</sub> is the contribution of a mode to heat capacity per unit volume. Velocity enters twice. In the same time before scattering, a faster packet arrives from farther away, where the temperature differs more. It also transports more energy across a section per unit time for a given energy density. Halving the speed reduces the contribution to a quarter, all else equal.
 Weak interlayer coupling leaves many frequencies relatively insensitive to the wavevector component across the layers. Their through-plane group velocities are small. Scattering at crystallite boundaries adds another influence. A ratio of bond strengths alone cannot predict the conductivity ratio.
 #How the layers line up matters
 One route to a graphite heat spreader starts by heating a polymer film in the absence of oxygen. Panasonic describes this route for its PGS sheets. The polymer decomposes, leaving a carbon-rich structure. Further heat treatment promotes the growth of regions with regularly arranged carbon hexagons.[5]
@@ -35,20 +35,20 @@ A 2026 molecular dynamics study approached the problem from a different angle. I
 These calculated gains compare different structures from the irradiation experiment. The more revealing result was a narrowing of spectral lines for long-wavelength flexural vibrations. A vibration that persists longer has a narrower frequency spread. The spectrum gives us a way to examine lifetimes behind a single conductivity value.
 #Just 25 micrometres from front to back
 Graphite conducts poorly through its thickness relative to its plane. How much temperature difference does that short path actually require? Consider a uniform material of length L along the heat flow with perpendicular cross section A. Assume steady flow, insulated sides and constant thermal conductivity κ. The temperature difference ΔT required for a heat flow rate P depends on geometry.
-=R = ΔT / P = L / (κA)
-Thermal resistance in kelvins per watt tells us how much temperature difference it takes to pass one watt. For heat moving along a strip of length L, width w and thickness t, the cross section is width times thickness. For heat travelling through the sheet, the contact area A is available.
-=R∥ = L / (κ∥ wt)　　 R⊥ = t / (κ⊥ A)
+=resistance
+Thermal resistance R in kelvins per watt tells us how much temperature difference it takes to pass one watt. For heat moving along a strip of length L, width w and thickness t, the cross section is width times thickness. For heat travelling through the sheet, the contact area A is available. The subscripts ∥ and ⊥ on R and κ denote the in-plane and through-plane directions, respectively.
+=directions
 @flow
 Choose 1600 W/(m·K) along the plane and 12 through the thickness from the ranges for the 25 μm grade. Travelling 10 mm along a 10 mm wide strip gives a resistance of 25 K/W. Crossing a square 10 mm on a side from front to back gives just 0.021 K/W. The less conductive direction offers much less resistance in this geometry.
 The lateral path is 400 times as long and has only one four-hundredth of the cross section. Together these give a factor of 160,000, overwhelming the conductivity ratio of about 133.
 Increase thickness and resistance falls along the strip but rises through it. In practice the opening table shows that conductivity can also change with the grade. Heat spreads in several directions from a source, so a single strip cannot directly predict the temperature rise of a phone.
 #Timing the spread of heat
 Immediately after the camera starts, heat input and output have yet to balance. If a neighbouring region takes a lot of energy to warm by one degree, its temperature changes slowly even as heat reaches it. Thermal diffusivity α relates conductivity to heat capacity per unit volume.[7]
-=α = κ / (ρcₚ)
+=diffusivity
 Here ρ is density and cₚ is specific heat capacity at constant pressure. The units of α are square metres per second. A short heat pulse and a measurement of temperature rise some distance away can reveal the diffusivity.
 @flash
 For a graphite film 25 μm thick, the mean in-plane diffusivity in this experiment was about 892 mm²/s. Imagine a pulse deposited at a point on a large uniform sheet. Neglect heat loss. The standard deviation of the resulting temperature profile along one in-plane direction grows as the square root of time.
-=ℓ = √(2αt)
+=spread
 Here t denotes elapsed time. The width measure reaches about 4.2 mm after 0.01 seconds and 13 mm after 0.1 seconds. A tenfold increase in distance takes a hundred times as long. This measures how a smooth temperature peak broadens. There is no sharply defined front.
 Directionality also affects the measurement. In an instrument maker’s study of a different foil, fitting the same temperature response with an isotropic model gave an in-plane diffusivity about 18% lower than a model accounting for directional properties. The inversion model matters alongside the positions of the heating and detection spots.[8]
 #Where does the heat go when the hot spot fades?

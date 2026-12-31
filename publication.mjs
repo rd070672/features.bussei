@@ -86,7 +86,7 @@ function learn(html,a,opts){
     throw Error('Expected three distinct learning links for '+a.key)
   const links=rows.map(([id,ja,en])=>{
     const length=Array.from(ja.replace(/\s/gu,'')).length
-    if(length<15||length>35||!en?.trim()||!html.includes('id="'+id+'"'))
+    if(length<10||length>30||!en?.trim()||!html.includes('id="'+id+'"'))
       throw Error('Check learning link '+a.key+'#'+id+' ('+length+' characters)')
     const summary=choose(ja,en).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
     return '<li><a href="#'+id+'">'+summary+'</a></li>'

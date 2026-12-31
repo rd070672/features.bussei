@@ -8,10 +8,10 @@ As the plate bends, the face under the loading point shortens and the opposite f
 #A crack concentrates the load at its tip
 The testing machine measures force. Bending strength is reported in pascals, the units of pressure. Which stress are we calculating, and where in the specimen does it act?
 Model the plate as a slender beam with a rectangular cross section. Call the central load F, the span L, the width b and the thickness h. The bending moment peaks at midspan. The greatest tensile stress occurs there, on the face that stretches.[1]
-=σ = 3FL / (2bh²)
+=flexure
 Enter lengths in millimetres and force in newtons. The result is in newtons per square millimetre, or megapascals. Using the load at fracture gives the bending strength. This calculation uses the external load and the dimensions of the cross section. It tells us little about the local stress at the tip of any one scratch.
 Around a sharp crack the load is concentrated in a very small region. In the elastic field close to the tip, halving the distance to it increases the stress by about a factor of √2. The stress intensity factor measures the amplitude of that field. For a crack opening in tension, known as mode I, the following expression relates the stress intensity to crack depth a and a uniform remote tensile stress σ.[2]
-=KⅠ = Y σ √(πa)
+=intensity
 The dimensionless factor Y accounts for crack shape, plate thickness and loading. We use the convention that places π inside the square root. With geometry otherwise similar, a fourfold increase in depth doubles the stress intensity at the same load. The critical value for rapid crack growth is the fracture toughness. Different scratch depths can give different breaking loads even in identical glass compositions.
 #What crosses from the bath into the glass?
 In glass, silicon sits inside a tetrahedron of oxygen atoms. Neighbouring tetrahedra share oxygen atoms to form a network. Aluminium can also occupy these sites in aluminosilicate glass. A tetrahedral aluminium ion has one less positive charge than the silicon ion it replaces. Sodium ions help balance that charge.[3]
@@ -21,17 +21,17 @@ With similar oxygen coordination, potassium ions are larger than sodium ions. Su
 In the real plate the surface remains attached to the interior. Glass beyond the reach of the exchange restrains the expanding layer. Relative to the length it would adopt if free, the layer is now too short. This is why compression parallel to the surface persists without anything pressing down on it.
 #What balances the compression?
 Stack several sheets of paper and replace the top and bottom sheets with slightly longer ones. Try to align all the ends and the outer sheets buckle. In glass, the bond to the interior prevents an outer layer from buckling independently. The outer layers shorten relative to their free lengths while the interior stretches slightly.
-Assume small strains and isotropic elasticity. A surface layer would expand by a strain ε₀ if free but can reach only ε. Take tension as positive and neglect stress normal to the surface. The equal stresses in the two in-plane directions are then
-=σᵣ = E (ε − ε₀) / (1 − ν)
+Assume small strains and isotropic elasticity. A surface layer would expand by a strain ε₀ if free but can reach only ε. Take tension as positive and neglect stress normal to the surface. The residual stress σ<sub>r</sub> is then the same in both in-plane directions.
+=residual
 Here E is Young’s modulus and ν is Poisson’s ratio. Pulling in one direction tends to cause contraction across it. Constraining both directions therefore requires more stress than constraining one alone. The denominator accounts for this coupling. For illustration, take 68 GPa and 0.22 from Corning’s data for large cover glass. A strain difference of −0.5% gives about −436 MPa.[4]
 Imagine cutting the unloaded plate across its width. On the cut face, the compressive forces in both skins must balance the tensile force in the core. With identical treatments on both faces, the bending moments also cancel. A stronger treatment on just one side can leave a plate curved.
 @balance
 Let d be the thickness of each compressed layer, C the magnitude of its mean compressive stress and T the mean tension in the core. The common width cancels from the force balance.
-=T = 2Cd / (h − 2d)
+=coreStress
 For a 700 μm plate with 40 μm skins and an assumed mean compression of 350 MPa, the core tension is about 45 MPa. Halve the plate thickness while keeping the skins unchanged and the tension rises to about 104 MPa. The remaining core is less than half as thick. That balance matters when engineers try to strengthen thinner covers.
 #Four times as long in the bath, how much deeper?
 The fraction of ions exchanged decreases with distance from the salt bath. Hold the bath composition and temperature steady to maintain a fixed surface concentration. Assume transport only in the depth direction z, and take the interdiffusion coefficient D to be constant. The potassium concentration c then changes with time t according to the diffusion equation.[3]
-=∂c/∂t = D ∂²c/∂z²
+=fick
 Concentration changes wherever influx and outflow differ. A concentration gradient drives the flux. The second derivative on the right describes how that gradient varies with position. D has units of square metres per second. Before diffusion from opposite faces overlaps appreciably, profiles at different times coincide when depth is divided by √(Dt).
 Reaching a specified concentration twice as deep takes four times as long. Going from one hour to three hours increases that depth by a factor of about 1.73. This predicts the penetration of ions. The depth where compression gives way to tension also depends on force balance across the plate.
 As the hot bath continues to supply ions, the network can slowly rearrange and release some stored stress. This is stress relaxation. The authors of the opening experiment suggested a loss of surface compression as one possible explanation for the falling mean strength. Different batches were broken at each time, so differences in their flaw populations remain an alternative.[1][3]

@@ -3,7 +3,7 @@ Two towels reach the same peak rate but take up different amounts in ten seconds
 Touch a corner of a towel to a splash on the basin. The first drop vanishes on contact. Use the same corner again and this time it leaves a streak. There is plenty of dry cloth left. Why does the water fail to reach it?
 Consider two towels in a 2024 report by the Ehime Institute of Industrial Technology. Both took up water at a peak rate of 0.19 mL per second. Both reached that peak 2.20 seconds after first contact.[1]
 One used ordinary cotton yarn. The other used yarn treated with size, a temporary stiffener, before some of its twist was removed. After ten seconds the first towel had taken up 1.00 mL and the second 1.33 mL. Equal peak rates, yet a third more water in one towel. Picture a graph of uptake rate q against time t. Its height tells us how many millilitres enter the fabric each second. The volume V taken up by time T is the area under the graph.
-=V(T) = ∫₀ᵀ q(t) dt
+=volume
 Two peaks can coincide in height and time, yet the curve with the longer tail can enclose more area. What keeps water flowing into a towel?
 Each time water reaches the part touching your skin, the towel has to move it farther in and make room for more. Pick one loop on the surface and follow the first drop to touch its tip. Along the way we will encounter a peculiarity of narrow spaces. They pull water in more strongly as they get narrower, but can also slow its progress.
 #Water between yarns, inside yarns and inside fibres
@@ -21,18 +21,18 @@ These were woven cotton samples. Their wetting times cannot simply be assigned t
 #Narrower pores pull harder
 Replace one accessible passage with a circular tube of radius r. When water wets its walls well, the surface curves up at the edges and dips in the centre. Surface tension tends to contract this curved interface. Pressure on the water side falls below that in the air and water at the entrance is pushed in. This is capillary suction.
 The inner circumference is 2πr. Let γ be surface tension and θ the angle between the wall and the liquid surface, measured through the water. The axial force per unit length of contact line is γ cos θ. Add it around the rim and divide by the cross-sectional area πr² to get the capillary pressure Δp, defined here as air pressure minus water pressure.[6]
-=Δp = 2γ cos θ / r
+=laplace
 Assume γ = 0.073 N/m and θ = 30°.[7] At a radius of 10 μm the pressure difference is about 12.6 kPa. Double the radius and it halves. As the bore narrows, the cross section of the water column shrinks faster than the circumference supplying the pull.
-For density ρ and gravitational acceleration g, a water column of height h produces a pressure ρgh. Its balance with capillary pressure sets the final height in a vertical tube without evaporation.
-=h<sub>eq</sub> = 2γ cos θ / (ρgr)
+For density ρ and gravitational acceleration g, a water column of height h produces a pressure ρgh. Its balance with capillary pressure sets the equilibrium height h<sub>eq</sub> in a vertical tube without evaporation.
+=rise
 At a water density of 1,000 kg/m³, a 10 μm radius gives a height of about 1.3 m. That is far beyond the height reached by the cotton strip in ten minutes. We have calculated where water would eventually stop. How far can it get in the few seconds it takes to dry your hands?
 #The wider tube takes the lead
 Draw a drink through a narrower straw at the same pressure difference and it takes longer to rise. Liquid near the wall moves slowly and the centre moves faster. Viscosity resists this difference in speed. As a capillary fills, the length of the liquid column increases and so does its resistance.
 Even a liquid that wets the wall as readily as water will take longer to rise if it is more viscous. Viscosity drops out of the final height once flow stops. That separates how far a pressure difference can lift a liquid from the energy dissipated on the way.
 Lay the tube horizontally to remove the effect of gravity. Let L be the distance travelled and η the viscosity. After a brief initial stage in which inertia matters, approximate the flow at each instant as fully developed laminar pipe flow. The speed of the front equals the mean velocity, which depends on the pressure gradient and tube size.[6]
-=dL/dt = r² Δp / (8ηL)
+=capillaryRate
 Capillary pressure varies inversely with radius, but the mobility term contains the radius squared. One power of radius survives. Multiply both sides by L and integrate, approximating the initial distance as zero at time zero. This gives the Lucas–Washburn law.
-=L² = (rγ cos θ / 2η) t
+=washburn
 @3
 For a viscosity of 1 mPa·s, the front travels about 18 mm in one second at a radius of 10 μm and about 25 mm at 20 μm. The wider tube takes water farther in the same short interval despite having half the suction. We also have a testable prediction. Plot distance squared against time and we should see a straight line.
 #Waiting for the next passage

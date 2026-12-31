@@ -45,7 +45,7 @@ export function catalystArticle({t,link,notes,page,en}){
   const panels={
     0:figure(2,t('白金族3元素を同じ質量で比べる','Three metals at equal mass'),
       columns([t('元素','Metal'),'2024',t('2025推計','2025 est.')],Object.keys(pgm).map(m=>[m,...pgm[m].map((_,i)=>digits(metalUSD(m,1,i),2))])),
-      t('1 g当たり米ドル。USGS掲載のEngelhardの未加工金属の年平均価格を、1トロイオンス＝31.103 gで換算。調達契約の単価とは異なる。','US dollars per gram. Engelhard annual averages for unfabricated metals reported by USGS, using 31.103 g per troy ounce. Contract prices can differ.'),us+' · '+prices+' · '+unit),
+      t('1 g当たり米ドル。1トロイオンスを31.103 gとして、USGS掲載のEngelhardの未加工金属の年平均価格を換算した。調達契約の単価とは異なる。','US dollars per gram. Engelhard annual averages for unfabricated metals reported by USGS, using 31.103 g per troy ounce. Contract prices can differ.'),us+' · '+prices+' · '+unit),
     1:figure(3,t('酸素を消費する反応と、NOから酸素を取り去る反応','Using oxygen and removing it from NO'),
       columns([t('対象','Species'),t('代表的な総括反応','Representative net reaction')],[
         ['CO','2CO + O₂ → 2CO₂'],['C₃H₆','2C₃H₆ + 9O₂ → 6CO₂ + 6H₂O'],['NO','2NO + 2CO → N₂ + 2CO₂']]),

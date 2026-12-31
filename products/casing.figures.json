@@ -50,13 +50,13 @@
   "5": {
     "ja": [
       "一つの試験を三つの単位で読む",
-      "<table><tr><th scope=\"col\">量</th><th scope=\"col\">タイヤ1本</th><th scope=\"col\">求め方</th></tr><tr><td>仕事率</td><td>21.9 W</td><td>公表値</td></tr><tr><td>抵抗力</td><td>2.72 N</td><td>仕事率 ÷ 速さ</td></tr><tr><td>一周の仕事</td><td>5.98 J</td><td>抵抗力 × 仮の外周</td></tr></table>",
-      "Pure Contact、4 bar。公表値から速さ8.06 m/s、外周は仮に2.2 mとして再計算。[10][11]"
+      "<table><tr><th scope=\"col\">量</th><th scope=\"col\">タイヤ1本</th><th scope=\"col\">求め方</th></tr><tr><td>仕事率</td><td>21.9 W</td><td>公表値</td></tr><tr><td>抵抗力</td><td>2.72 N</td><td>P / v</td></tr><tr><td>一周の仕事</td><td>5.98 J</td><td>F<sub>r</sub> ℓ</td></tr></table>",
+      "Pure Contact、4 bar。公表された仕事率Pと速さv（8.06 m/s）から抵抗力F<sub>r</sub>を計算。外周ℓは2.2 mと仮定。[10][11]"
     ],
     "en": [
       "One drum test in three units",
-      "<table><tr><th scope=\"col\">Quantity</th><th scope=\"col\">One tyre</th><th scope=\"col\">Method</th></tr><tr><td>Power</td><td>21.9 W</td><td>Reported</td></tr><tr><td>Drag</td><td>2.72 N</td><td>Power / speed</td></tr><tr><td>Per turn</td><td>5.98 J</td><td>Force × assumed circumference</td></tr></table>",
-      "Pure Contact at 4 bar. Calculated at 8.06 m/s with assumed circumference 2.2 m.[10][11]"
+      "<table><tr><th scope=\"col\">Quantity</th><th scope=\"col\">One tyre</th><th scope=\"col\">Method</th></tr><tr><td>Power</td><td>21.9 W</td><td>Reported</td></tr><tr><td>Drag</td><td>2.72 N</td><td>P / v</td></tr><tr><td>Per turn</td><td>5.98 J</td><td>F<sub>r</sub> ℓ</td></tr></table>",
+      "Pure Contact at 4 bar. Drag F<sub>r</sub> follows from power P and speed v (8.06 m/s). Assumed circumference ℓ of 2.2 m.[10][11]"
     ]
   }
 }

@@ -8,6 +8,26 @@ const overviews=JSON.parse(readFileSync('learn.json','utf8'))
 const search=JSON.parse(read('search-content.json'))
 const digest=JSON.parse(read('digest.json'))
 
+test('数式と添字に日本語を入れず、日英で記号と式の順序を統一する',()=>{
+  const extract=(url)=>{
+    const body=read(url+'index.html').split('<article>')[1].split('</article>')[0]
+    const formulas=Array.from(body.matchAll(/<math\b[^>]*>.*?<\/math>|<span class="cu-eq">.*?<\/span>/gs),m=>m[0])
+    assert.equal(formulas.length,(body.match(/class="numbered-eq"/g)||[]).length,url)
+    // MathML is checked above. The surrounding figure may also contain an equation number and explanatory prose.
+    const inFigures=Array.from(body.matchAll(/<(div|span) class="(?:energy-formula|formula)">(.*?)<\/\1>/gs),m=>m[2])
+      .filter(content=>!content.includes('<math'))
+    for(const formula of [...formulas,...inFigures]){
+      assert.doesNotMatch(formula,/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u,url)
+      assert.doesNotMatch(formula,/\\(?:text|mathrm|frac)\b/,url)
+    }
+    return formulas
+  }
+  for(const [path] of catalog){
+    const ja=extract(path.slice(1))
+    assert.deepEqual(extract('en'+path),ja,path)
+  }
+})
+
 test('検索用の本文・新着・タグ目次は日英の全記事に対応する',()=>{
   const paths=new Set(catalog.map(([url])=>url))
   assert.equal(paths.size,catalog.length)
@@ -64,7 +84,7 @@ test('冒頭の3項目・タグ・図と式の通し番号・出典の順序と�
   }
 })
 
-test('全記事の案内は節見出しとは別の3文。各15〜35字で日英のリンク先もそろう',()=>{
+test('全記事の案内は節見出しとは別の3文。各10〜30字で日英のリンク先もそろう',()=>{
   assert.deepEqual(Object.keys(overviews).sort(),catalog.map(([url])=>url.slice(1,-1)).sort())
   for(const [url] of catalog){
     const key=url.slice(1,-1),rows=overviews[key]
@@ -77,7 +97,7 @@ test('全記事の案内は節見出しとは別の3文。各15〜35字で日英
       for(const row of rows){
         const id=row[0],s=row[col],length=Array.from(s.replace(/\s/g,'')).length
         if(col===1){
-          assert.ok(length>=15&&length<=35,key+' '+length+' '+s)
+          assert.ok(length>=10&&length<=30,key+' '+length+' '+s)
           assert.match(s,/^[^。！？]+[。！？]$/,key)
         }else assert.doesNotMatch(s,/[ぁ-んァ-ヶ一-龥]/,key)
         assert.ok(learn.includes('href="#'+id+'">'+s+'</a>'),key+' '+s)

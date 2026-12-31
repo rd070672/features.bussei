@@ -6,16 +6,16 @@ The experiment distinguishes two angles. One is the angle the water surface make
 What connects the two? A drop may suddenly move as it leaves the almost horizontal crown and reaches a steeper part of the same cloth. At some point the force pulling it downhill overcomes what holds it in place. Look closely at the foot of the drop.
 #Three interfaces shape the drop
 Follow the outline of a drop down to the fabric. Seen from above, the point where the two meet is part of a closed loop where water, air and solid come together. This is the three-phase contact line. For a drop to move, it must wet dry material at the front and release wet material at the back.
-Start with a smooth, uniform plate with the same surface chemistry as a fibre. An advancing contact line replaces some solid–air interface with solid–water interface. The area of the water surface changes too. Denote the free energy per unit area of these three interfaces by γSV, γSL and γ respectively. The last quantity is also the surface tension of water.
+Start with a smooth, uniform plate with the same surface chemistry as a fibre. An advancing contact line replaces some solid–air interface with solid–water interface. The area of the water surface changes too. Denote the free energy per unit area of these three interfaces by γ<sub>SV</sub>, γ<sub>SL</sub> and γ respectively. The last quantity is also the surface tension of water.
 At equilibrium a small shift of the line produces no first-order change in energy. Young’s equation relates the equilibrium contact angle θ₀, measured through the water, to the three interfacial energies.[3]
-=γ cos θ₀ = γ<sub>SV</sub> − γ<sub>SL</sub>
+=young
 A negative right-hand side means that covering the solid with water costs energy. A negative cosine puts θ₀ above 90° and water gathers over a relatively small area. Changing the molecules exposed at the surface changes that cost. This is one role of a water-repellent finish.
 The angle on a plate alone cannot predict the profile on cloth. Each fibre is curved and air separates neighbouring fibres. Imagine looking up at the underside of a drop. How much of that area is actually solid?
 #Letting air support part of the drop
 Magnify a cross section of cloth. Its yarns form ridges and valleys. In the Wenzel state, water wets the entire relief down to the valley floors. In the Cassie–Baxter state the interface bridges the peaks, leaving air below. Reflections from submerged samples of the experimental umbrella fabric provided evidence that air remained at the surface.[1][3]
 @1
 Let f be the fraction of the projected footprint in contact with solid. Water meets air over the remaining fraction, 1 − f. Assuming flat tops and negligible sag between them, the cosine of the apparent angle θ is an area-weighted average. The contribution from air uses the limiting angle of 180°, with cosine −1, corresponding to no solid contact.[3]
-=cos θ = f cos θ₀ − (1 − f)
+=cassie
 Assume a contact angle of 110° on the flat material. Reduce the solid fraction to 15% and the apparent angle reaches about 154°. Geometry alone has added over 40° without changing the chemistry.
 An umbrella called SAKASANANO, announced in May 2026, uses variations in fibre thickness and cross section to create fine surface relief.[4] The 15% above is illustrative. It was not measured on this product.
 There is a design trade-off here. Spreading the peaks apart reduces solid contact, but a wider gap allows the water surface to sag further towards the valley floor. Smaller, more numerous peaks can shorten the span at the same solid fraction. Spacing is absent from the equation, so two fabrics with the same apparent angle can respond differently under pressure.
@@ -27,15 +27,15 @@ One laboratory method uses a fine needle to add water to a drop on a horizontal 
 @2
 Laroche and colleagues tilted an array of 30 μm diameter pillars at 0.5° per second. Even with volume fixed at 30 μL, the angle at which both front and rear moved ranged from 43° to 49° across trials.[6] Those are results for a model surface. Even on regular pillars, how a drop was deposited and the shape in which its edge came to rest affected the next movement. On an umbrella it would be worth testing yarn crossings separately from places where a single yarn is exposed over a long stretch.
 #The pull of gravity against the edge
-How small is the force holding a drop in place? Let α be the tilt from horizontal, ρ the density of water, V the drop volume and g gravitational acceleration. The component of weight pulling the drop downhill is
-=F<sub>down</sub> = ρVg sin α
+How small is the force holding a drop in place? Let α be the tilt from horizontal, ρ the density of water, V the drop volume and g gravitational acceleration. The component of weight pulling the drop downhill is F<sub>g</sub>.
+=downhill
 A 10 μL drop has a mass of about 10 mg. It weighs about 98 μN, but only about 10 μN acts downhill at 6°. If it starts moving at this angle under slow tilting, free of wind and vibration, this is the force its edge was supporting.
-At every point on the perimeter, surface tension pulls tangentially to the water surface and perpendicular to the contact line. With perfect front-to-back symmetry, the components along the slope cancel around the closed loop. A larger front angle θf and a smaller rear angle θr leave a net resistance. The Furmidge relation estimates this force at the onset of motion.[6]
-=F<sub>hold</sub> ≈ k γ w (cos θ<sub>r</sub> − cos θ<sub>f</sub>)
+At every point on the perimeter, surface tension pulls tangentially to the water surface and perpendicular to the contact line. With perfect front-to-back symmetry, the components along the slope cancel around the closed loop. A larger front angle θ<sub>f</sub> and a smaller rear angle θ<sub>r</sub> leave a net resistance. The Furmidge relation estimates the retention force F<sub>r</sub> at the onset of motion.[6]
+=retention
 Here w is the contact width across the slope. The dimensionless factor k accounts for footprint shape and the distribution of angles around the edge. Surface tension in newtons per metre multiplied by width gives a force. Suppose γ = 0.073 N/m, w = 1 mm and k = 1.[7] A front angle of 160° and a rear angle of 145° give a holding force of about 8.8 μN. Add 5° to both angles and the force falls to about 7.3 μN even though the angular difference stays at 15°. The difference in cosines matters. A small change at the edge can decide whether a drop stays or goes.
 Shrink a drop to half its size in every direction. Its weight falls to one eighth because it scales with volume. Its contact width only halves. If k and the two angles stay the same, half the holding force remains. Relative to weight, the edge is now four times as effective.
 Test this prediction against the umbrella experiment. Start at 6° for 10 μL and assume each length scales with the cube root of volume. Equating the two forces gives the following scaling for the sliding angle α. Enter V as a number in microlitres.
-=sin α(V) ≈ sin 6° × (10 / V)<sup>2/3</sup>
+=tilt
 #How steep a slope does a tiny drop need?
 Try reducing the volume from 10 μL to 3 μL in Fig. 3. How steep must the slope become before gravity overcomes the resistance at the edge?
 @3
@@ -49,7 +49,7 @@ How much does measurement variability matter? Return to the original scaling wit
 Rewind to the instant a drop strikes. It changes direction abruptly and spreads sideways into a thin sheet. Whether that sheet recoils immediately or drives water into the valleys affects how the edge moves later.
 Tian’s team dropped 10 μL of water from 1 cm above the sample. Contact ended after about 28 ms and the drop rebounded to about 4 mm.[1] Both the timescale and the direction of loading differ from a slow tilt.
 Let D and U be the diameter and speed just before impact. Divide the inertial pressure scale ρU² by the scale γ/D associated with surface tension to get the dimensionless Weber number.[8]
-=We = ρU²D / γ
+=weber
 For a 2 mm water drop, We is about 27 at 1 m/s and 247 at 3 m/s. Tripling the speed multiplies the relative influence of inertia by nine. No single value predicts leakage. The expression omits both the openings between fibres and any route for air to escape behind the fabric.
 In a separate test with a 50 kPa water jet, the silicone-reinforced sample remained superhydrophobic after 60 s, whereas the unreinforced sample lost that property in under 10 s.[1] Keeping a gently deposited drop round and preserving that ability under impact pose distinct challenges.
 In a 2026 paper, Iqbal and colleagues filmed eight commercial textiles at 30,000–50,000 frames per second. Spreading differed between satin and plain weaves, and satin showed directional splashing.[8] The textiles were fixed to glass. The arrangement gave a clear view of the surface but could not directly measure flow through a free-standing canopy.

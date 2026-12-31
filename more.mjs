@@ -21,7 +21,7 @@ export function more(en,t,link,notes,app){
       refs:survey,
       figure:t('回収した金属の重量と換算額','Recovered metals by mass and estimated value'),
       guide:t('金属を選ぶと、重量と換算額のグラフで同じ金属が強調される。2024年度に再資源化した量を、2025年6月1日の価格で評価した。','Select a material to highlight it in both charts. The quantities recovered in fiscal 2024 are valued at prices on 1 June 2025.'),
-      caption:t('割合は公表総量43,760 tと換算総額93.8億円を分母に計算した。掲載7区分の重量は合計43,714.377 tで、差の約45.6 tの内訳は示されていない。ステンレス・真鍮の金額の割合は、公表額から計算すると約2.0%（1.9億円÷93.8億円）、原表の記載は2.1%だ。','Shares use the reported totals of 43,760 t and ¥9.38 billion. The seven listed categories add up to 43,714.377 t. The source gives no breakdown for the remaining 45.6 t. For stainless steel and brass, the published amounts give about 2.0% (¥190 million divided by ¥9.38 billion). The table reports 2.1%.'),
+      caption:t('割合は公表総量43,760 tと換算総額93.8億円を分母に計算した。掲載7区分の重量は合計43,714.377 tで、差の約45.6 tの内訳は示されていない。ステンレス・真鍮の公表額1.9億円を総額93.8億円で割ると約2.0%になる。原表の記載は2.1%だ。','Shares use the reported totals of 43,760 t and ¥9.38 billion. The seven listed categories add up to 43,714.377 t. The source gives no breakdown for the remaining 45.6 t. For stainless steel and brass, the published amounts give about 2.0% (¥190 million divided by ¥9.38 billion). The table reports 2.1%.'),
       credit:survey,
       sections:[
         [t('金254 kgの換算額は鉄36,502 tの約3.2倍','Why did 254 kg of gold outweigh 36,502 tonnes of iron in value?'),

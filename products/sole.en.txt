@@ -6,21 +6,21 @@ Between the thin rubber that meets the road and the sole of your foot lies a muc
 Why not make the foam as soft as possible? A thumb test misses two constraints. There is only so much thickness to use up, and the sole has very little time to recover before the same foot lands again.
 #How cells collapse under nearly steady force
 Squeeze a sample between two flat plates. Divide the applied force F by the original area A₀ to get engineering stress σ. Divide the loss of thickness x by the original thickness h₀ to get engineering strain ε. Take compression as positive in both cases. These scales let us compare specimens of different thicknesses.
-=σ = F / A₀　　 ε = x / h₀
+=compression
 At first the struts around the edges of the cells and the thin membranes flex a little. The force rises as the plates close. Eventually slender struts buckle sideways and cell after cell folds in. A column that has already bowed can bend much further for a small extra load. The stress–strain curve develops a long, gently rising stretch, the plateau.[2]
 @1
 The cells vary in shape and orientation. While one is collapsing, its neighbour may still be carrying a load. Gas inside a shrinking cell pushes back more strongly as its pressure rises. That helps explain why the plateau of a closed-cell foam is rarely flat. Eventually opposing walls touch and the space between them runs out. Further compression has to displace the polymer itself. The stress climbs sharply. This stage, densification, is what a runner may feel as the sole bottoms out.
 #How much work can a few millimetres do?
 Take two slabs with the same area, one twice as thick as the other. Given identical material and cell structure and negligible lateral constraint, they take about the same force to reach a given strain. But the plate travels twice as far into the thicker slab. It can do twice as much work without increasing the force.
 The work W done on the foam is the sum of the force over small increments of displacement. Equivalently, multiply the initial volume by the area under the stress–strain curve. A pascal is a joule per cubic metre, which explains how an area on this graph can tell us about energy.
-=W = ∫₀ˣ F(u) du = A₀h₀ ∫₀ᵋ σ(e) de
+=foamWork
 Suppose the loaded area is 50 cm² and the usable compressive strain is 40%, with a mean stress of 0.20 MPa over that interval. The average force is 1,000 N. A 20 mm layer takes up 8 J over 8 mm. A 30 mm layer takes up 12 J over 12 mm. Use the slider to change thickness alone.
 @2
 That estimate assumes uniform compression. Imagine landing on the outer edge of the heel. Halve the loaded area and the work to reach the same strain halves too. One corner can already feel hard while the rest of the sole has room to spare. When measuring thickness, also ask how widely the shape of the heel spreads the load.
 #Can a shoe be both soft and springy?
 Let the plate rise and record the force with which the foam pushes back. At any given thickness, the force can differ on the way in and out. Plot both paths and they enclose a loop. This is hysteresis. The enclosed area measures the work that did not go into pushing the plate back.[3]
-Let Wᵢₙ be the work put in and Wₒᵤₜ the magnitude of the work recovered on unloading. The energy return fraction η and the energy shortfall ΔW follow directly.
-=η = Wₒᵤₜ / Wᵢₙ　　 ΔW = Wᵢₙ − Wₒᵤₜ
+Let W<sub>in</sub> be the work put in and W<sub>out</sub> the magnitude of the work recovered on unloading. The energy return fraction η and the energy shortfall ΔW follow directly.
+=rebound
 @3
 If the sole takes up 8 J and gives back 6 J, its energy return is 75%. Where did the other 2 J go? Polymer chains bend and rearrange as neighbouring chains impede their motion. Some mechanical energy becomes heat. If the foam is still recovering at the end of the test, some energy may be released later. The entire shortfall need not appear immediately as heat.
 Comfort adds another complication. In a running study with 19 participants, the insole with the highest mechanically measured impact peak was rated the most comfortable for cushioning. An insole differs from a midsole in thickness and position, but the result cautions against ranking comfort by impact peaks alone.[4]
@@ -35,14 +35,14 @@ The foams were ethylene–vinyl acetate (EVA) and polyether block amide (PEBA). 
 #The same depth can hide a different slope
 The groups look surprisingly similar if we consider maximum compression. For each additional hertz, peak displacement fell by 0.90 mm in EVA and 0.95 mm in PEBA. The evidence for a difference between those slopes was weak (p = 0.206). The stiffness slopes in Fig. 4 did differ (p = 0.001).[3]
 Where we lay the ruler matters. Join the origin and the end of a force–displacement curve and the slope describes the whole loading path in a single number. Place a short ruler near the end and it tells us how much extra force buys a little more compression. Call this interval stiffness k, in N/mm.
-=k = (F₂ − F₁) / (x₂ − x₁)
+=stiffness
 Scherrer and colleagues used the loading interval from 70% to 90% of peak force. At a nominal peak of 1,500 N this is 1,050 to 1,350 N. It probes how much further the foam can move under a substantial load.[3]
 If that 300 N compresses one shoe by 2 mm and another by 1.5 mm, their stiffnesses are 150 and 200 N/mm. The second shoe could have compressed an extra 0.5 mm earlier on and reached the same endpoint. Shifting the onset of cell collapse and wall contact could produce such curves. The two measurements alone cannot locate the cells involved.
 Energy return fell by 0.76 percentage points per hertz for EVA and 0.17 for PEBA.[3] Both changes were under one percentage point even as the stiffness slopes diverged. The shoes also differed in thickness and formulation. PEBA combines hard and mobile segments in the same chain, but its name specifies neither cell density nor wall thickness. The 1.6 ratio is no universal polymer constant.
 #What changes when a runner lands?
 In a 2024 study, 12 rearfoot runners ran on rubber and concrete in shoes with four levels of midsole hardness. Combinations of shoe and surface affected the time to the vertical impact peak and the proportion of steps with a distinct peak. The study detected no significant effect on the peak magnitude itself.[5]
 Let R denote the upward force from the ground, m body mass and g gravitational acceleration. Take upward as positive and let Δv be the change in vertical centre-of-mass velocity. Neglecting air resistance, integrate the equation of motion over the contact time T.
-=∫₀ᵀ (R − mg) dt = m Δv
+=impulse
 The same change in velocity for the same runner requires the same net impulse. A slower early rise can be offset by greater force later or longer contact. The integral constrains the area under the entire net force curve and leaves the first peak free to vary. When comparing loading rates, specify the two points used to divide force change by elapsed time.
 @5
 Local pressure is yet another quantity. The same total force can be shared differently between heel and forefoot. Combine a force plate with an in-shoe pressure map to locate the first region to take the load. Claims about injury rates would require follow-up that also tracks factors such as mileage and injury history.

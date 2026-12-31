@@ -167,7 +167,7 @@ function batteries({key,kg},en){
   const t=txt(en), {mass,parts}=composition(key,kg)
   const keys=Object.keys(formulas)
   const formula=Object.entries(formulas[key]).map(([symbol,n])=>symbol+(n===1?'':'<sub>'+(n===1/3?'⅓':n)+'</sub>')).join('')
-  return `<div class="readout"><strong>${key} · ${kg} kg</strong><span class="formula">${formula}</span><span>${t('モル質量','Molar mass')} ≈ ${num(mass,2)} g/mol</span></div>
+  return `<div class="readout"><strong>${key} · ${kg} kg</strong><span class="formula">${formula}</span><span>${t('モル質量','Molar mass')}　M ≈ ${num(mass,2)} g/mol</span></div>
   <div class="two"><div><h3>${t('元素別の質量（kg）','Mass per element (kg)')}</h3>${Object.entries(parts).map(([k,x])=>bar(k,x,kg,num(x,2),k==='Co')).join('')}</div>
   <div><h3>${t('同じ質量の活物質に含まれるCo（kg）','Cobalt in '+kg+' kg of each active material (kg)')}</h3>${keys.map(k=>{const v=composition(k,kg).parts.Co||0;return bar(k,v,kg*.22,num(v,2),key===k)}).join('')}<p class="minor">${t('棒の全幅は、元素別の図では活物質の全質量、Coの比較図ではその22%に相当する。','The full bar width represents 100% of the active material’s mass in the element chart and 22% in the cobalt chart.')}</p></div></div>`
 }

@@ -93,7 +93,7 @@ export function archivePlot(id,{key,setting:n},t,land={}){
     for(let i=0;i<24;i++)body+=`<g transform="rotate(${i*15})">${rect(-5,-100,10,24,sea)}</g>`
     for(let i=0;i<p;i++)body+=`<g transform="rotate(${360*i/p})">${rect(-10,-69,20,24,i%2?sea:sun)}</g>`+'<g class="pole-label">'+text(57*Math.sin(2*Math.PI*i/p),4-57*Math.cos(2*Math.PI*i/p),i%2?'S':'N')+'</g>'
     body+='</g>'+text(180,109,key+t('極',' poles'),'middle',18)+text(180,129,n+' rpm')
-    return read(fmt(f,1)+' Hz',t('基本周波数','Fundamental frequency')+' = '+key+' × '+n+' / 120')+
+    return read(fmt(f,1)+' Hz','f = '+key+' × '+n+' / 120')+
       pair(plot(t('極数を変えた回転子と固定子の模式図','Schematic rotor and stator with alternating poles'),body+text(180,242,t('内側が回転子、外側が固定子（模式図）','Rotor inside stator · schematic')),255),
         table([t('極数','Poles'),t('基本波','Fundamental'),t('400 Hzの回転数','Speed at 400 Hz')],Object.keys(opts).map(k=>row([k,fmt(k*n/120,1)+' Hz',fmt(48000/k)+' rpm'],k,key)))+
         note(f===400?t('周波数は試験と同じ。磁束密度や波形も一致するかを確認しよう。','Frequency matches the test. Check the flux density and waveform too.'):t('400 Hzの試験値をこの周波数には適用できない。','The 400 Hz rating does not apply at this frequency.')))
@@ -122,7 +122,7 @@ export function archivePlot(id,{key,setting:n},t,land={}){
   }
   if(id==='chip-scaling'){
     const [,size,count]=chips[key], series=chipOrder(), values=series.map(([,r])=>r)
-    return read('× '+fmt(count/2300,1),t('4004比の素子数。寸法比の二乗は','Count vs 4004. Squared size ratio')+' × '+fmt((10/size)**2,1))+
+    return read('× '+fmt(count/2300,1),t('4004比の素子数。寸法比の二乗は'+fmt((10/size)**2,1)+'倍。','Count vs 4004. Squared size ratio × '+fmt((10/size)**2,1)))+
       pair(slope(t('4004比の素子数（倍率、対数軸）','Count relative to the 4004 (log scale)'),values.map(r=>r[0]),values.map(r=>r[2]/2300),series.findIndex(([k])=>k===key),' ×',true),
         table(['CPU',t('年','Year'),'µm',t('素子数','Count')],series.map(([k,[y,s,n]])=>row([k,y,s,fmt(n)],k,key)))+note(t('線は選んだ6製品を年代順に結んだもの。','The line connects six selected processors in release order.')))
   }

@@ -112,7 +112,7 @@ export function articles(en,data){
          t('スズの推計生産量は29万t、タンタルは2,500 t。横軸でほぼ重なる二つの点は、縦軸で2目盛り以上離れる。反対に、スズとリチウムの公表値はどちらも29万tだが、地殻存在度はリチウムが20 ppmと約9倍だ。リチウムの生産量には非開示の米国分を含まない。','Tin output was 290,000 tonnes and tantalum output was 2,500 tonnes. Their points are close horizontally but more than two grid intervals apart vertically. Tin and lithium both have reported output of 290,000 tonnes, yet lithium is about nine times as abundant at 20 ppm. The lithium total omits withheld US output.'),
          tables(['Sn','Ta','Li'])+' · '+crust,
          t('採掘する鉱石中の濃度を品位と呼ぶ。仮にタンタルの品位が2 ppm、回収率が80%なら、岩石1 tから回収できるのは1.6 gだ。1 kgの回収に必要な岩石は625 t。品位が200 ppmなら、同じ回収率で6.25 tまで減る。','Grade measures the metal concentration in the ore being mined. At an assumed 2 ppm and 80% recovery, a tonne yields 1.6 g of tantalum. Recovering 1 kg requires 625 tonnes of rock. At 200 ppm and the same recovery, it takes 6.25 tonnes. Neither grade describes a particular mine.'),
-         t('仮定に基づく試算。必要量（t）＝1,000 g ÷［品位（g/t）× 回収率］','Illustration. Tonnes required = 1,000 g ÷ [grade in g/t × recovery fraction]')],
+         t('M = 1,000 / (cη)。Mは必要な鉱石量（t）、cは品位（g/t）、ηは回収率。金属1 kgを得る試算。','M = 1,000 / (cη). Ore mass M (t) for 1 kg of metal at grade c (g/t) and recovery fraction η.')],
         [t('何をレアメタルと呼ぶのか','What does Japan call a rare metal?'),
          t('米国地質調査所（USGS）は、米国のタンタル資源は低品位で、一部は鉱物組成が複雑だと報告している。実際の生産量を説明するには、鉱山ごとに処理量と品位、回収率を調べる必要がある。地殻全体の平均から個々の鉱床の採算は分からない。','USGS describes US tantalum resources as low grade and some as mineralogically complex. Relating geology to production requires ore throughput, grade and recovery for each mine. A crustal average cannot tell us whether a deposit pays to mine.'),
          page(190,'USGS 2026 · Tantalum'),
@@ -131,7 +131,7 @@ export function articles(en,data){
       refs:page(193,'USGS 2026 · Tellurium'),
       figure:t('副産物はどこから、どれだけ回収できるか','Which metals can be recovered together, and how much can the feed yield?'),
       guide:t('主産物を選ぶと、回収できる副産物の例と出典が表示される。銅を選んでテルルの濃度と回収率を変え、テルル化カドミウム（CdTe）への換算量を比べよう。','Select a host to see examples and sources. For copper, vary the assumed tellurium concentration and recovery to compare theoretical yields of cadmium telluride (CdTe).'),
-      caption:t('線は回収経路の例。回収量（kg）＝原料の質量（t）× 濃度（質量ppm）× 0.001 × 回収率（60%なら0.60）。銅を選んだときだけ、回収したテルルに十分なカドミウムを加え、全量を原子数比1対1のCdTeにできた場合の質量を併記。','Lines show routes. Recovered kg = feed tonnes × ppm by mass × 0.001 × recovery fraction. For copper we also show the theoretical mass of CdTe assuming all recovered tellurium reacts with sufficient cadmium in a 1:1 atomic ratio.'),
+      caption:t('線は回収経路の例。m = 0.001 Mcη。mは回収量（kg）、Mは原料の質量（t）、cは濃度（質量ppm）、ηは回収率（60%なら0.60）。銅を選んだときだけ、回収したテルルに十分なカドミウムを加え、全量を原子数比1対1のCdTeにできた場合の質量を併記。','Lines show routes. m = 0.001 Mcη, with recovered mass m (kg), feed mass M (t), concentration c (ppm by mass) and recovery fraction η. For copper we also show the theoretical mass of CdTe assuming all recovered tellurium reacts with sufficient cadmium in a 1:1 atomic ratio.'),
       credit:annual+' · '+coproduct+' · '+atomic,
       sections:[
         [t('銅を増産すれば、テルルも増えるか','Does more copper mean more tellurium?'),

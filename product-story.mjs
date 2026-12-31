@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs'
 import {productPages} from './routes.mjs'
 import {productArt} from './product-art.mjs'
 import {seriesRail} from './series-rail.mjs'
+import {productEquation} from './product-equations.mjs'
 import {phoneFigures} from './phone-figures.mjs'
 
 const read=file=>readFileSync(new URL('products/'+file,import.meta.url),'utf8').trim()
@@ -39,7 +40,7 @@ export function productStory({t,c,href,home,shareOnX,en},page){
      const [title,body,cap]=chapter==='smartphone'?figures[key]:figures[key][lang]
      sections.at(-1).push('<figure><h3>'+title+'</h3>'+body+'<figcaption>'+refs(cap,'span')+'</figcaption></figure>')
    }else if(line.startsWith('=')){
-     sections.at(-1).push('<span class="cu-eq">'+line.slice(1)+'</span>')
+     sections.at(-1).push(productEquation(line.slice(1)))
    }else sections.at(-1).push(refs(line,'div'))
  }
  const title=t(page.title)
