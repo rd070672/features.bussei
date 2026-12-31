@@ -1,14 +1,4 @@
 {
-  "materials/ore-to-port": [
-    ["section-3","原鉱1,000 tのうち何tを船に載せるのでしょうか。","How much of 1,000 tonnes of ore goes on a ship?"],
-    ["section-6","黄銅鉱を酸化すると水滴が広がる理由を探ります。","Find out why water spreads on oxidised chalcopyrite."],
-    ["section-12","鉱山で銅板にする場合と精鉱で運ぶ場合を比べます。","Compare producing copper at the mine with shipping concentrate."]
-  ],
-  "materials/light-loss": [
-    ["section-4","透明なガラスの中で光が散るのはなぜでしょうか。","Why does even clear glass scatter light?"],
-    ["section-8","ガラス管の厚さから光が漏れる波長を求めます。","See how wall thickness determines the wavelengths that leak."],
-    ["section-12","中空にする利点が接続損失を上回る距離を求めます。","How far must light travel for the lower loss to offset the extra loss at the joints?"]
-  ],
   "airframes": [
     ["figure","機体の構造重量を基準に、複合材が占める割合を読み取ります。","Read the composite fraction as a share of structural weight."],
     ["section-1","同じ機種で複合材の割合が資料ごとに違う理由を探ります。","Why can two sources give different composite shares for one aircraft?"],
@@ -168,6 +158,16 @@
     ["figure","約1万年の時間軸に、材料が使われ始めた時期を並べます。","Place the earliest uses of materials on a ten-thousand-year timeline."],
     ["section-1","一つの集落で石と土がどのように使い分けられたかを探ります。","How did one settlement use stone and clay for different purposes?"],
     ["section-2","材料を発明した時期と、社会に広く普及した時期を区別します。","Distinguish the date of invention from the start of widespread use."]
+  ],
+  "materials/light-loss": [
+    ["section-4","透明なガラスの中で光が散るのはなぜでしょうか。","Why does even clear glass scatter light?"],
+    ["section-8","ガラス管の厚さから光が漏れる波長を求めます。","See how wall thickness determines the wavelengths that leak."],
+    ["section-12","中空にする利点が接続損失を上回る距離を求めます。","How far must light travel for the lower loss to offset the extra loss at the joints?"]
+  ],
+  "materials/ore-to-port": [
+    ["section-3","原鉱1,000 tのうち何tを船に載せるのでしょうか。","How much of 1,000 tonnes of ore goes on a ship?"],
+    ["section-6","黄銅鉱を酸化すると水滴が広がる理由を探ります。","Find out why water spreads on oxidised chalcopyrite."],
+    ["section-12","鉱山で銅板にする場合と精鉱で運ぶ場合を比べます。","Compare producing copper at the mine with shipping concentrate."]
   ],
   "melting": [
     ["section-1","部品が融点に達する前に機能を失う理由を探ります。","Why can a component fail well below its melting point?"],
@@ -339,6 +339,11 @@
     ["section-2","ロジウムの相場を触媒一個当たりの材料費に換算します。","Convert the market price of rhodium into a metal cost per catalyst."],
     ["section-3","ロジウムを減らしても触媒性能を保てるでしょうか。","Which tests show whether a catalyst still works with less precious metal?"]
   ],
+  "products/ballpoint": [
+    ["section-2","球と紙の間で液膜が分かれる様子を追います。","Follow the ink bridge as it splits between the ball and a paper fibre."],
+    ["section-4","線の幅と体積からインクの厚さを求めます。","Calculate the equivalent ink thickness from the line width and volume."],
+    ["section-7","ペンを止めた後も点が広がる理由を探ります。","See how a dot can grow after the ball stops."]
+  ],
   "products/casing": [
     ["section-2","空気圧と断面の半径から、タイヤの外皮に働く張力を求めます。","Estimate casing tension from inflation pressure and the radius of the tyre cross section."],
     ["section-4","繊維を斜めに重ねて抑えられる伸びの向きを調べます。","Which directions do crossed fibres reinforce?"],
@@ -348,6 +353,21 @@
     ["section-1","塩に浸す時間とガラスの曲げ強度の関係を調べます。","How does the bending strength of glass change with time in a salt bath?"],
     ["section-3","大きなイオンが入ると、ガラスの表面に圧縮応力が残ります。","Larger ions leave the surface of the glass in compression."],
     ["section-7","傷の深さを変えて、割れ始めるときの応力を比べます。","Compare the stress needed to start a crack at different flaw depths."]
+  ],
+  "products/eraser": [
+    ["section-2","黒鉛が紙からかすに移る経路を追います。","Track graphite from the paper to the crumbs."],
+    ["section-4","こする速さと表面が戻る時間を比べます。","Compare the time between surface contacts with recovery time."],
+    ["section-7","かすの質量差をどこまで読めるか確かめます。","Check whether a balance can resolve a small mass difference."]
+  ],
+  "products/flask": [
+    ["section-2","飲み口の金属を薄くすると熱の流れが変わります。","Trace how a thinner neck changes heat flow."],
+    ["section-4","真空を隔てた壁の間でも熱は移ります。","See how energy crosses the evacuated gap."],
+    ["section-6","６時間後の保温表示をワットに換算します。","Convert a six-hour temperature rating to watts."]
+  ],
+  "products/glass": [
+    ["section-2","温度が同じだけ下がるときの縮みを比べます。","Compare free contraction under the same cooling step."],
+    ["section-4","水と空気で冷え方が変わる理由を考えます。","Find why cooling in water differs from cooling in air."],
+    ["section-6","傷の深さと割れ始める応力を結びつけます。","Relate flaw depth to the stress needed to start a crack."]
   ],
   "products/graphite-sheet": [
     ["section-3","黒鉛の層に沿って、どんな格子振動が熱を運ぶのでしょうか。","Which lattice vibrations carry heat along graphite layers?"],
@@ -359,10 +379,15 @@
     ["section-5","折り筋をつけた板紙が、曲げると厚くなる理由を探ります。","Why can a creased board grow thicker when folded?"],
     ["section-7","製品の使い心地をどう測るか、全5章の例で考えます。","Explore how five chapters connect everyday experiences with measurable properties."]
   ],
-  "products/kitchen": [
-    ["flask","真空の層を設けても、水筒の中の熱が逃げる経路は残ります。","Where can heat escape from a vacuum flask?"],
-    ["pan","フライパンの底を横切る熱と上下に通る熱を比べます。","Compare heat flow across a pan base and through its thickness."],
-    ["glass","ガラスを急に冷やすと、表面と内部の温度差で応力が生じます。","Sudden cooling creates stress as the glass surface cools faster than its core."]
+  "products/pan": [
+    ["section-3","重ねた金属のうち熱を横へ運ぶ層を探します。","Find which layer spreads heat sideways."],
+    ["section-4","底を貫く熱の流れを妨げる層を比べます。","Compare resistance to heat crossing the base."],
+    ["section-7","薄焼き卵の焼け方を加熱条件から読み解きます。","Connect cooking conditions to the way a thin omelette sets."]
+  ],
+  "products/pencil": [
+    ["section-2","芯の硬さと筆跡の濃さの測り方を比べます。","Compare hardness testing with optical density measurements."],
+    ["section-5","芯が硬くても多く削れる条件を求めます。","Find when a harder core can lose more material."],
+    ["section-7","同じ濃さに見える二本の線を見分けます。","Distinguish two marks that look equally dark."]
   ],
   "products/smudge": [
     ["section-2","透明な油が黒い画面で白く見える仕組みを探ります。","Why does transparent oil look white on a dark screen?"],
@@ -393,11 +418,6 @@
     ["section-3","生地の凹凸に残った空気が水滴を支える仕組みを探ります。","How does air trapped in the fabric support a bead of water?"],
     ["section-5","水滴を引き留める力は、前後の接触角から見積もれます。","Estimate the force holding a drop from its front and rear contact angles."],
     ["section-6","小さな水滴ほど傘を傾けても残りやすいのはなぜでしょうか。","Why do smaller drops need a steeper tilt to move?"]
-  ],
-  "products/writing": [
-    ["ink","回転する小さな球がインクを紙に運ぶ様子を追います。","Follow ink from the rotating ball to the paper."],
-    ["pencil","鉛筆の芯の配合と、紙に残る線の濃さの関係を調べます。","How does pencil composition affect the darkness of a line?"],
-    ["rubber","消しゴムでこすると、紙の黒鉛はどこへ移るのでしょうか。","Where does graphite go when an eraser rubs across paper?"]
   ],
   "rack-power": [
     ["section-1","同じ電力を高い電圧で送ると、母線の電流が減ります。","A higher voltage delivers the same power with less current in the busbars."],

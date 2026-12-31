@@ -1,0 +1,64 @@
+Watch a white corner darken and then turn white again. Three measurements trace graphite from the page to the eraser and into the crumbs.
+
+#Why does a break-resistant eraser shed crumbs?
+To turn the Japanese character for sun into the one for mouth, rub out the horizontal line inside the rectangle. The first pass blackens the white corner of your eraser. After a few more strokes a crumb rolls off and white reappears on the corner.
+In July 2026 Tombow announced a school eraser whose material the company reports has about eight times the breaking strength of its MONO PE and an erasing efficiency of at least 90%. Even a strong eraser produces crumbs.[1]
+@1
+The block needs to withstand bending in your hand while a very thin layer detaches from the soiled corner at just the right moment. The desired failure mode changes from one part of the same piece to another.
+Stop as soon as the first dark particles stick. The line has already faded a little but there may be no crumbs on the desk. Between the fading mark and the loose crumb lies another surface worth examining.
+
+#Graphite pauses at the corner
+Pencil fragments containing graphite rest on and between paper fibres. A fingertip can shift some grains and blur a letter, yet the margin may still look dirty.[2][3]
+Follow one grain through the mechanism described in the Journal of the Society of Rubber Science and Technology, Japan. It first touches the paper. The eraser adds a second contact. If the paper interface releases first, the eraser takes the grain. If the other interface opens first, it stays on the page.[2]
+@2
+What happens to the darkened corner? Friction peels away a thin layer carrying graphite. Small pieces gather into streaked crumbs. The exposed surface can collect more grains, a useful renewal process over a large area.[2][3][10]
+Would an eraser that sheds profusely always clean better? A surface that crumbles too soon leaves white debris. One that collects graphite but holds on to it may smear the next patch. The pile of crumbs alone cannot reconstruct the sequence.
+Press a used corner lightly against fresh paper. Does it leave a dark mark? That transfer gives a clue to how long grains remain on the corner after leaving the original line.
+
+#What changes when you rub faster?
+An eraser dents under a finger and then recovers. What happens on the much shorter time scale of crossing one fibre? In a common plastic eraser, plasticizer helps a polymer such as PVC conform to the relief of the paper.[10]
+A 2026 survey of products sold in Japan found the plasticizer bis(2-ethylhexyl) phthalate, or DEHP, in 17 of 35 erasers. Concentrations in those products ranged from 23% to 46%. The team also reported other plasticizers.[5][6]
+@3
+To connect formulation with performance, specify rubbing speed. Polymers have spring-like responses as well as slower rearrangements. When deformation lags behind loading, some of the work done on the material becomes heat.[4]
+For hypothetical peaks 0.1 mm apart, travelling at 25 mm/s leaves four milliseconds before the next peak. Double the speed and the interval falls to two milliseconds. Two materials that feel equally soft to a finger may respond differently in that time.
+For spacing λ and speed v, the time Δt between contacts is
+=delay
+A 2025 study compared lubricated and dry sliding of hard steel features over rubber to separate internal deformation from interfacial friction. The same distinction matters here, although neither that study nor the composition survey measured it for these erasers on paper.[4][5]
+
+#Time to recover before the next fibre
+Picture a shallow dent just after a ridge passes. If the surface recovers before the next ridge it can conform anew. How should we compare that recovery with the time between ridges?
+Let d₀ be the depth immediately after unloading. For small deformations, take the restoring force as proportional to depth and the resisting force as proportional to recovery speed. The depth then decays exponentially. At time τ about 37% remains.
+=rebound
+Assume τ is one millisecond. After half a millisecond about 61% of the indentation remains, compared with 14% after two milliseconds. These times illustrate the model and are not measurements on a commercial eraser.
+Make a shallow indentation and track its depth immediately after withdrawing the tip. The logarithm of the depth ratio should fall linearly with time. Curvature suggests several recovery times. A persistent depression may also indicate wear or permanent deformation.
+
+#What is the denominator in 90% erasure?
+Even two people sharing the same eraser can shade the paper differently, press with different force and stop at different times. A reproducible comparison begins with drawing the original mark.
+Japan's standard for plastic erasers specifies a band 8 ± 1 mm wide made with an HB pencil on a designated fine paper. Position the specimen across the band at right angles. The holder and weight together have a mass of 0.5 kg. Run four round trips at 150 ± 10 cm per minute.[7][8]
+Waiting for a line to vanish would let the observer's eyesight determine the duration. Instead, measure residual optical density after a fixed number of strokes. Zero the instrument on unmarked paper. Let C be the initial density and M the density after rubbing. The erasing efficiency E is expressed as a percentage.[7]
+=erase
+@4
+A fall from 0.80 to 0.08 leaves one tenth of the original density, giving 90% erasure. Start at 0.40 and the same final 0.08 gives 80%. The original shading accounts for a ten-point difference despite matching final marks.
+The announcement identifies the reference product for the manufacturer's bending comparison. Its quoted efficiency alone does not establish whether every condition matches the standard. Check the test method before comparing percentages.[1][7]
+The instrument measures light. Removing upper layers from a stack of graphite may expose equally dark material underneath. Removing a thin but widespread deposit can brighten a large area. A tenfold drop in optical density cannot tell us how much graphite remains by mass.
+
+#Do the crumbs balance the loss in mass?
+Team B406 at Sagamihara High School in Kanagawa wanted to reduce the mess on desks. The students used 5 mm of mechanical pencil lead to shade paper. Their table records the mass lost by each eraser alongside the mass of crumbs collected.[9]
+If an eraser loses 0.10 g, all of it becomes recoverable crumbs and the crumbs pick up graphite too, they should weigh a little more than 0.10 g. Try subtracting the reported quantities.
+@5
+Would zero prove that no graphite moved? Would −0.01 g mean graphite travelled back to the page? First account for white residue on the paper, escaped dust and paper fibres caught in the crumbs.
+With complete recovery and constant moisture the excess measures material added from outside. Missed fragments reduce that difference. If their mass exceeds the added material, the result turns negative. Exact cancellation gives zero.
+The balance displayed two decimal places in grams. A difference of 0.01 g occupies its last digit. Display resolution alone gives no guarantee of accuracy, and the table does not establish the variation between repeats. Improving collection matters more than ranking the products here.[9]
+
+#Can the balance resolve 0.01 g?
+Write the balance in the order of the three weighings. Let m₀ and m₁ be the initial and final eraser masses and m<sub>c</sub> the mass of collected crumbs, all in grams. The difference Δm is the mass recovered in excess of the loss.[9]
+=debris
+An eraser going from 10.00 to 9.90 g with 0.11 g of crumbs gives +0.01 g. Each reading rounded to the nearest 0.01 g can differ by 0.005 g. In the worst case the three rounding errors add to 0.015 g in either direction, so the interval includes zero.
+Repeat the operation ten times. Weigh the eraser only at the beginning and end, then all the crumbs together. For the same excess per trial, the signal grows to 0.10 g while three readings retain the same rounding bound. Count any separate tare reading too.
+A grain that stays on the eraser increases its final mass just as a grain in a crumb increases the collected mass. Both terms enter with the same sign. Even a perfect balance cannot distinguish these destinations. Photograph the corner and the crumbs separately to recover the missing information.
+Pooling trials will not remove systematic losses of dust or moisture exchange. Leave matching paper and erasers untouched for the same interval to track drift. Establish when the sign of the difference can be trusted.
+
+#Rub a blank strip as a control
+Prepare adjacent strips on the same paper and shade only one with HB. Rub both with fresh surfaces at matched load, speed and stroke count, collecting debris in a tray. Start with five trials of each condition and vary their order.
+Even blank paper wears the eraser and may contribute fibres. Comparing the mass balances reveals the background variation without graphite. Since shading can also change friction, subtracting the two results cannot by itself isolate the graphite mass.
+Photograph the page, corner and crumbs under the same light after each round trip. Does the line fade first, the corner darken next and a black crumb detach last? Beside the corrected character, the newly white corner may have just handed those grains on.

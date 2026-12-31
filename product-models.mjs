@@ -3,6 +3,12 @@ export function measurements(model,x,en=false){
  const c=(ja,english)=>en?english:ja
  const rad=Math.PI/180
  switch(model){
+  case 'ball':return [[c('回転数','Turns'),15/(Math.PI*x),'',16,2],[c('半周','Half-turn'),620*Math.PI*x/30,' ms',105,1]]
+  case 'stacked':return [[c('一枚ずつ','Single'),60,'%',60,0],[c('重ねたとき','Stacked'),60/x,'%',60,0]]
+  case 'erasing':return [[c('残る濃度','Remaining'),8/x,'%',100,1],[c('消字率','Erased'),100-8/x,'%',100,1]]
+  case 'bottle':return [[c('指数関数','Exponential'),20+75*.64**(x/6),' °C',100,1],[c('直線','Linear'),95-4.5*x,' °C',100,1]]
+  case 'pan':return [[c('面内','In plane'),(205*x+16*(3-x))/3,'',205,1],[c('厚さ方向','Through'),3/(x/205+(3-x)/16),'',205,1]]
+  case 'plate':return [[c('代表時間','Time scale'),(x*.0005)**2*2230*830/1.2,' s',25,1]]
   case 'pull':return [[c('三角形','Peak'),24,' mJ',60,0],[c('一定の力','Constant'),6*x,' mJ',60,0]]
   case 'foam':return [[c('沈み込み','Travel'),x*.4,' mm',16,1],[c('仕事','Work'),x*.4,' J',16,1]]
   case 'air':return [[c('接地面積','Contact area'),4000/x,' cm²',20,1],[c('帯の張力','Strip force'),.15*x,' N',90,1]]
@@ -25,7 +31,7 @@ export function measurements(model,x,en=false){
   default:throw Error('Unknown product model '+model)
  }
 }
-const units={pull:' mm',foam:' mm',air:' kPa',arm:' mm',rain:' μL',yarn:' μm',edge:'°',glass:' μm',centre:'',flow:' μm'}
+const units={ball:' mm',stacked:'',erasing:'',bottle:' h',pan:' mm',plate:' mm',pull:' mm',foam:' mm',air:' kPa',arm:' mm',rain:' μL',yarn:' μm',edge:'°',glass:' μm',centre:'',flow:' μm'}
 export function mountModels(){
  for(const box of document.querySelectorAll('.product-detail [data-model]')){
   const en=document.documentElement.lang==='en',input=box.querySelector('input'),model=box.dataset.model
@@ -33,6 +39,9 @@ export function mountModels(){
    const x=Number(input.value),label=x+units[model]
    box.querySelector('b').textContent=label
    input.setAttribute('aria-valuetext',label)
+   if(model==='stacked'){
+    box.closest('figure').querySelectorAll('.swatches i').forEach((cell,index)=>cell.classList.toggle('filled',index<24/x))
+   }
    if(model==='pull'){
     const fig=box.closest('figure')
     for(const area of fig.querySelectorAll('.pull-area'))area.style.transform='scaleX('+(x/8)+')'

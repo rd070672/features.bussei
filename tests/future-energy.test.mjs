@@ -35,7 +35,13 @@ for(const base of ['/','/en/'])test('第1〜4章は /future/ 内の個別記事�
     assert.ok(html.includes('rel="prev" href="'+page(ids[i-1])+'"'))
     if(i<ids.length-1)assert.ok(html.includes('rel="next" href="'+page(ids[i+1])+'"'))
     assert.ok(html.includes('data-balance="'+id+'"'))
-    assert.equal((html.match(/<figure /g)||[]).length,i>=3?4:3)
+    const comparison=['pipeline','tandem','electrolysis','cable','cooling','quantum','orion','moon'].includes(id)
+    assert.equal((html.match(/<figure /g)||[]).length,(i>=3?4:3)+Number(comparison))
+    if(comparison){
+      assert.match(html,/<table aria-labelledby="comparison-title">/)
+      assert.match(html,/<th scope="row">/)
+      assert.ok((html.match(/id="ref-\d+"/g)||[]).length>=8)
+    }
     assert.ok((html.match(/<math /g)||[]).length>=2)
     assert.match(html,/<figcaption>.*href="#ref-/)
     for(const anchor of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+anchor[1]+'"'),anchor[1])

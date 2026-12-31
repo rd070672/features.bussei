@@ -1,0 +1,10 @@
+https://www.caa.go.jp/policies/policy/representation/household_goods/guide/zakka/zakka_22.html|消費者庁「ほうけい酸ガラス又はガラスセラミックス製器具」第1・3・4項|Consumer Affairs Agency, Japan · Glassware, §§1, 3 and 4
+https://www.lehigh.edu/imi/teched/GlassProp/Slides/GlassProp_Lecture7_Brow_Part2.pdf#page=40|Lehigh IMI、Brow講義第7回、熱衝撃と応力の分布|Lehigh IMI · Brow, Lecture 7, thermal shock and stress profiles
+https://www.schott.com/-/media/project/onex/products/b/borofloat/downloads/schott-borofloat-technical-data-sheet-english-26032019.pdf?rev=aa66d15af04a4ce7994f5e7699350364#page=1|SCHOTT BOROFLOAT 33 技術資料、熱・機械物性表|SCHOTT · BOROFLOAT 33, thermal and mechanical properties
+https://media.schott.com/api/public/content/4966c6052bc9459a82b302461c3521c3#page=1|SCHOTT AR-GLAS 技術資料、20〜300 ℃の平均線膨張係数|SCHOTT · AR-GLAS, mean expansion from 20 to 300 °C
+https://www.lehigh.edu/imi/teched/GlassProcess/Lectures/Lecture01_Hubert_Comm_glasses_and%20Raw_Matls.pdf#page=42|Lehigh IMI、Hubert講義資料、ホウ素を含むガラスの組成と熱膨張|Lehigh IMI · Hubert, commercial glasses and raw materials
+https://opg.optica.org/abstract.cfm?uri=OFT-2010-OMC3|Optica OMC3（2010）光学ガラスの急冷と表面仕上げ、要旨|Optica OMC3 (2010) · Thermal shock during cooling of optical glass
+https://www.corning.com/media/worldwide/cdt/documents/5_TIP_203.pdf#page=1|Corning「Fracture Behavior」ガラスの破壊靱性|Corning · Fracture Behavior, typical toughness of glass
+https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.960-16e2.pdf#page=155|NIST SP 960-16e2、破壊起点とミラー領域、第5章|NIST SP 960-16e2 · Fracture mirrors, Ch. 5
+https://www.mdpi.com/1996-1944/19/13/2794|Anら（2026）Materials 19, 2794、空冷による強化工程、要旨・結論|An et al. · Materials 19 (2026), 2794, abstract and conclusions
+https://www.glass.org/sites/default/files/2021-08/FB62-19_Thermal_Stress_in_Heat-Treated_Spandrel_Glass_0521.pdf#page=7|National Glass Association FB62-19、建築用板ガラスの熱応力|National Glass Association · FB62-19, thermal stress in glazing

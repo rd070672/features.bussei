@@ -1,3 +1,4 @@
+import {formula} from './chapter-figures.mjs'
 // The section number follows the public #section-N anchor in both languages.
 const readings = {
   'atlas': [3,
@@ -13,23 +14,39 @@ const readings = {
     '膜厚を半分にしたら、発電に使える光も半分になるだろうか。反射を無視し、ある波長で元の透過率が4%なら、半分の厚さでの透過率はその平方根の20%だ。吸収率は96%から80%に下がる。ここで薄膜化の前後に同じ波長で、入射光子一個当たりに回路へ届く電子数も測る。吸収の減少を超える落ち込みがあれば、生成した電子と正孔が電極に届く前に再結合する経路を疑える。',
     'If transmission at one wavelength is 4%, halving thickness raises it to the square root, 20%, assuming exponential attenuation and negligible reflection. Absorption falls from 96% to 80%. Measure collected electrons per incident photon at that wavelength. A larger relative decline calls for checking recombination before collection.'],
   'metal-reserve-life': [6,
-    '酸が通る距離を半分にすると、待ち時間はどれだけ縮むか。球状粒子の表面から反応面が一定の速さで内側へ進むなら、同じ割合まで溶かす時間は半分になる。反応後に残る層の拡散が支配し、有効拡散係数が同じなら、時間は距離の二乗に応じて4分の1になる。鉱物組成をそろえて粒径別の浸出曲線を重ねると、追加の粉砕費に見合う時間短縮を見積もれる。',
-    'Halve the radius of a spherical particle. A front moving inward at constant speed then takes half as long to reach the same conversion. Diffusion through a residual layer at fixed effective diffusivity predicts a quarter of the time. Compare leaching curves by size at matched mineralogy to value the time saved by extra crushing.'],
+    "では、表面での反応と、反応後の層を通る拡散をどう見分けるか。鉱物組成と空隙率が近い粒を半径 R ごとに分け、同じ回収率に達する時間 t を測る。半径を半分にした試料との時間比を考えよう。反応面が一定の速さで進むときは指数 n が1、有効拡散係数が一定で生成物層内の拡散が支配するときは2になる。",
+    "How can we tell a slow surface reaction from slow diffusion through the reacted shell? Sort particles of similar mineralogy and porosity by radius R. Measure the time t to the same recovery and compare it with the time for particles half that size. A front moving at constant speed gives an exponent n of one. Diffusion through a product layer with constant effective diffusivity gives two.",
+    ["t(R/2) / t(R) = 2⁻ⁿ", "<mfrac><mrow><mi>t</mi><mo>(</mo><mi>R</mi><mo>/</mo><mn>2</mn><mo>)</mo></mrow><mrow><mi>t</mi><mo>(</mo><mi>R</mi><mo>)</mo></mrow></mfrac><mo>=</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>n</mi></mrow></msup>"],
+    "例えば半径4 mmで80日を要したとすれば、2 mmでは反応律速なら40日、拡散律速なら20日だ。酸の濃度と温度をそろえ、さらに1 mmでも測れば、時間が20日と5日のどちらに近いかを確かめられる。ただし、細粒が積み重なると液が通りにくくなる。粒子単独では速くても鉱石の層で遅ければ、散水量と排液量を照合したい。処理期間内に余分に回収できる銅の価値が粉砕費と通液の費用を上回って初めて、より低い品位の鉱石を採算に乗せる余地が生まれる。",
+    "If a 4 mm radius takes 80 days, the predictions at 2 mm are 40 days for reaction control and 20 for diffusion control. Keep acid concentration and temperature fixed. At 1 mm, the predictions diverge to 20 and 5 days. Fines can impede flow through a heap. If isolated particles dissolve faster but the bed does not, compare irrigation and drainage. Finer crushing can lower the economic cut-off grade only if extra copper recovered during the operating window pays for the extra comminution and solution handling.",
+    [["The kinetics of the dissolution of malachite in acid solutions · Hydrometallurgy, shrinking particle model", "https://www.sciencedirect.com/science/article/pii/S0304386X17310356"], ["Heap Leaching: Modelling and Forecasting Using CFD Technology · Minerals 8 (2018), kinetics and flow", "https://www.mdpi.com/2075-163X/8/1/9"]]],
   'copper-cost-price': [8,
-    '精鉱の品位を上げたときには、水の行方も収支に入れたい。仮に浮選槽から泡とともに運び出す水1 Lに、親水性の脈石が2 gずつ巻き込まれるとする。泡から戻す水を毎分100 L増やせば、単純計算で毎時12 kgの脈石を精鉱から除ける。水量を変えた前後で銅の実収率まで下がるなら、銅鉱物を含む粒も泡から落ちている。精鉱の運賃の節約と引き換えに失う銅を量れる。',
-    'Track water as well as solids in flotation. If entrainment carries 2 g of hydrophilic gangue per litre, draining an extra 100 litres per minute would keep 12 kg of gangue per hour out of the concentrate. A simultaneous drop in copper recovery would reveal loss of copper-bearing particles, a cost to weigh against freight savings.'],
+    "水と一緒に泡へ運ばれる細かな脈石は、銅鉱物に付着していなくても精鉱に入る。どれだけ巻き込まれたかを確かめるため、泡から戻す水を毎分100 L増やしてみよう。水1 Lが運ぶ脈石を2 gと仮定すると、精鉱から減る脈石の質量流量 ΔG は、濃度 c と戻し水の増加分 ΔQ の積になる。",
+    "Water travelling with the froth can carry fine gangue into the concentrate even when the grains are separate from copper minerals. Suppose an extra 100 litres per minute of water drains back from the froth. At an assumed 2 g of gangue per litre, the fall in gangue mass flow ΔG equals the concentration c times the extra drainage ΔQ.",
+    ["ΔG = c ΔQ", "<mi>Δ</mi><mi>G</mi><mo>=</mo><mi>c</mi><mi>Δ</mi><mi>Q</mi>"],
+    "毎分200 g、毎時12 kgだ。もとの乾燥精鉱が毎時100 kgで銅を25 kg含み、脈石だけが減れば、品位は25%から約28.4%へ上がる。一方、銅鉱物も一緒に落ちて乾燥精鉱が毎時84 kg、銅が24 kgになっても、品位は約28.6%に上がる。供給する銅が毎時30 kgなら、実収率は83.3%から80.0%へ下がる。後者を見抜くには、精鉱の品位に加えて尾鉱中の銅を量る。Hassanらのように、水に巻き込まれる鉱物を粒径別に追えば、最初に置いた濃度一定の仮定も検証できる。",
+    "That is 200 g per minute or 12 kg per hour. Start with 100 kg of dry concentrate containing 25 kg of copper each hour. Losing only gangue raises the grade from 25% to 28.4%. But losing copper-bearing grains as well could leave 84 kg of concentrate with 24 kg of copper, a slightly higher grade of 28.6%. For 30 kg of copper in the feed, recovery would fall from 83.3% to 80.0%. Assay the tailings to distinguish the two cases. Tracking natural entrainment tracers by size, as Hassan and colleagues did, also tests the constant-concentration assumption.",
+    [["Hassan et al. · International Journal of Mining Science and Technology, Fig. 9, solids and water recovery", "https://doi.org/10.1016/j.ijmst.2025.06.012"]]],
   'three-way-catalyst': [7,
     '酸素を蓄える量は、排気の切り替え直後に測れる。酸素が乏しい状態から一定の酸素濃度に切り替え、入口と出口の酸素のモル流量差を時間で積分する。還元性ガスを除き、空の管で測った遅れを引いて初めて、触媒が受け取った酸素量になる。積分値が同じでも、最初の一秒に取り込める量が違えば、細かく変動する排気をならす力に差がつく。',
     'Step from oxygen-poor gas to a fixed oxygen concentration. Integrate the difference between inlet and outlet molar oxygen flows after excluding reductants and correcting for transit in a blank tube. Two catalysts with equal integrated uptake can take up different amounts in the first second and thus buffer rapid exhaust fluctuations differently.'],
   'japan-metal-supply': [9,
-    '銅の量をそろえても、炉に入る硫黄の量はそろわない。組成式だけで比べると、黄銅鉱CuFeS₂は銅原子一個に硫黄が二個、輝銅鉱Cu₂Sは銅二個に硫黄が一個ある。純鉱物同士なら同じ銅量に伴う硫黄に4倍の開きがある。実際の精鉱には黄鉄鉱なども混じる。全硫黄の分析値と鉱物別の割合を照合すれば、輸入先を替えたときの酸素需要や硫酸設備への負荷を絞り込める。',
-    'At equal copper content, pure chalcopyrite (CuFeS₂) carries four times as much sulfur as chalcocite (Cu₂S). Actual concentrates also contain minerals such as pyrite. Matching bulk sulfur assays to mineral fractions helps constrain the oxygen demand and acid-plant load following a change of supplier.'],
+    "ヒ素の少ない鉱物同士なら、銅量をそろえるだけでよいだろうか。黄銅鉱 CuFeS₂ と輝銅鉱 Cu₂S からそれぞれ銅1 tを得るとする。元素の質量を m、化学式中の原子数を n、モル質量を M とすれば、精鉱に伴う硫黄の量を見積もれる。",
+    "Would matching the copper content suffice for minerals low in arsenic? Consider one tonne of contained copper in chalcopyrite, CuFeS₂, and in chalcocite, Cu₂S. Let m denote elemental mass, n the number of atoms in the formula unit and M the elemental molar mass. The accompanying sulfur follows from stoichiometry.",
+    ["mS / mCu = nS MS / (nCu MCu)", "<mfrac><msub><mi>m</mi><mtext>S</mtext></msub><msub><mi>m</mi><mtext>Cu</mtext></msub></mfrac><mo>=</mo><mfrac><mrow><msub><mi>n</mi><mtext>S</mtext></msub><msub><mi>M</mi><mtext>S</mtext></msub></mrow><mrow><msub><mi>n</mi><mtext>Cu</mtext></msub><msub><mi>M</mi><mtext>Cu</mtext></msub></mrow></mfrac>"],
+    "硫黄と銅のモル質量をそれぞれ32.06、63.546 g/molとすると、黄銅鉱には約1,009 kg、輝銅鉱には約252 kgの硫黄が伴う。全量が二酸化硫黄になると仮定すると、硫黄の酸化だけに要する酸素はそれぞれ約1,007 kg、252 kg。差は銅1 t当たり約755 kgだ。実炉では鉄も酸素を消費し、マットに硫黄が残る。受け入れ時の全硫黄と鉄の分析値を、排ガスの流量、二酸化硫黄濃度、マットの組成と突き合わせたい。調達先を替えたとき、酸素供給と硫酸製造のどちらが先に限界に近づくかを判断できる。",
+    "With molar masses of 32.06 and 63.546 g/mol for sulfur and copper, the two minerals carry about 1,009 and 252 kg of sulfur, respectively. Converting it all to sulfur dioxide would consume about 1,007 and 252 kg of oxygen for sulfur alone, a difference of 755 kg per tonne of copper. Iron also consumes oxygen, and some sulfur remains in the matte. Compare feed assays for sulfur and iron with gas flow, sulfur dioxide concentration and matte composition. Those measurements help predict whether oxygen supply or acid plant capacity will constrain a change of supplier.",
+    [["CIAAW · Abridged Standard Atomic Weights, O, S and Cu", "https://ciaaw.org/abridged-atomic-weights.htm"], ["Sensors and Process Control in Copper Smelters · Minerals 11 (2021), Fig. 1 and Table 1", "https://www.mdpi.com/2075-163X/11/1/1"]]],
   'copper-aluminium-joints': [7,
     '接触面を磨いても、電流はごく小さな突起に集中する。厚い導体同士が半径aの円一つで接し、酸化膜の抵抗を無視できる極限では、電流が狭まって再び広がる範囲もaに比例する。抵抗を長さと断面積の比で見積もると、aを2倍にしたときの抵抗は半分だ。一様な厚さの膜だけが電流を妨げるなら4分の1になる。荷重を変えながら接触痕と電圧降下を対応させる意味がここにある。',
     'For thick conductors touching over one circular spot of radius a, current spreads over a distance proportional to a. With negligible oxide resistance, doubling a halves the spreading resistance by length-to-area scaling. A uniform resistive film alone predicts a quarter. Pair contact imprints with voltage drops as load varies.'],
   'copper-emission-sources': [8,
-    '炉の熱収支には精鉱と一緒に入る水も効く。例えば、すでに100 ℃に達した水を常圧で蒸発させるだけで、1 kg当たり約2.26 MJの潜熱が要る。乾いた精鉱1 t当たり水が10 kg余分なら約23 MJだ。実際には入口から沸点までの加熱と蒸気の昇温も加わる。乾燥機と炉の燃料計を同時に読めば、炉で節約した熱のうち何割を前工程で支払ったのかが分かる。',
-    'At atmospheric pressure, evaporating water already at 100 °C takes about 2.26 MJ per kg. Ten extra kilograms per dry tonne of concentrate cost about 23 MJ, before heating the feed and superheating the vapour. Read dryer and furnace fuel meters together to see how much heat use has shifted upstream.'],
+    "自溶炉で反応熱をどこまで使えるかは、精鉱と一緒に運び込む水にも左右される。湿った精鉱全体の質量に占める水の割合を w とする。乾いた精鉱の質量を m、蒸発潜熱を L とすれば、水を蒸発させるための熱量 Q は次のように求められる。",
+    "Water arriving with the concentrate takes up some of the heat released by oxidation. Let w be the mass fraction of water in the wet feed, m the dry concentrate mass and L the latent heat per kilogram of water. The heat Q required for evaporation alone is then",
+    ["Q = m L w / (1 − w)", "<mi>Q</mi><mo>=</mo><mi>m</mi><mi>L</mi><mfrac><mi>w</mi><mrow><mn>1</mn><mo>−</mo><mi>w</mi></mrow></mfrac>"],
+    "乾いた精鉱1 tに対して、含水率10%なら水は111.1 kg、8%なら87.0 kgだ。100 ℃の飽和水の蒸発潜熱は1 kg当たり2.2564 MJなので、必要な熱は約251 MJと196 MJになる。仮に乾いた精鉱1 tの酸化で炉内に利用できる熱が1,000 MJなら、蒸発だけでその25%と20%を使う計算だ。差の約55 MJをそのまま燃料削減とは数えられない。乾燥機で水を除けば熱の需要が炉の手前に移る。鉱物組成と処理量をそろえ、乾燥機の排熱利用量、炉の燃料、送風機の電力を合わせて比較しよう。",
+    "At 10% moisture, one tonne of dry solids carries 111.1 kg of water. At 8% it carries 87.0 kg. Evaporating saturated water at 100 °C takes 2.2564 MJ/kg, giving about 251 and 196 MJ. If oxidation supplied 1,000 MJ of usable heat per dry tonne, evaporation alone would take 25% and 20%, respectively. The 55 MJ difference is not automatically a fuel saving. A dryer moves heat demand upstream. At matched throughput and mineral composition, account for waste heat used in drying, furnace fuel and blower electricity together.",
+    [["NIST · NISTIR 5078, Table 1, saturated water at 100 °C", "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf"], ["Sensors and Process Control in Copper Smelters · Minerals 11 (2021), Fig. 1 and Table 1", "https://www.mdpi.com/2075-163X/11/1/1"]]],
   'urban-mine-grades': [5,
     '表面だけに金がある部品では、厚さが品位を左右する。金めっきの面積と厚さが同じなら、下地の厚さを半分にしても金の質量は変わらない。下地が質量のほとんどを占める場合、品位はそれだけでほぼ2倍になる。そこで、部品一個当たりの金量と、めっき面積当たりの金量を並べたい。前者だけが減れば小型化、後者も減れば膜の薄肉化や被覆率の低下を検討できる。',
     'At fixed plated area and gold thickness, halving substrate thickness leaves the mass of gold unchanged. Grade nearly doubles if the substrate dominates mass. Compare gold per part and per nominal plating area. A fall in the former alone suggests miniaturisation, while a fall in both suggests a thinner film or reduced coverage.'],
@@ -91,5 +108,10 @@ const readings = {
 
 export function interpretation(id, section, choose) {
   const entry = readings[id]
-  return entry?.[0] === section ? '<p>' + choose(entry[1], entry[2]) + '</p>' : ''
+  if(entry?.[0] !== section)return ''
+  const [,ja,en,eq,afterJa,afterEn,links]=entry
+  const first='<p>'+choose(ja,en)+'</p>'
+  if(!eq)return first
+  const sources=links.map(([name,url])=>'<a href="'+url+'">'+name+'</a>').join(' · ')
+  return first+formula(...eq)+'<p>'+choose(afterJa,afterEn)+'</p><div class="refs">'+sources+'</div>'
 }

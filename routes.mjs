@@ -42,7 +42,10 @@ export const pagePath=id=>id?route(id)+'/':''
 const occupied=new Set(routes.values())
 export const moved=[...routes.keys()].filter(id=>id!=='numbers'&&!numberStories.includes(id)&&!productPages.some(c=>c.article===id)&&id!==introId&&id!==futureIntro&&!futureStories.some(t=>t.article===id)&&!standalone.includes(id)&&!occupied.has(id))
 
-export function redirectPage(lang,dest){
+export function redirectPage(lang,dest,targets=null){
+  const redirect=targets
+    ? 'const target=new Map('+JSON.stringify(targets)+').get(location.hash);location.replace((target||"'+dest.split('#')[0]+'")+location.search+(target?"":"#'+dest.split('#')[1]+'"))'
+    : 'location.replace("'+dest+'"+location.search+location.hash)'
   const title=lang==='ja'?'移動先を開く':'Continue to the new address'
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8">
@@ -50,7 +53,7 @@ export function redirectPage(lang,dest){
 <title>${title} | Bussei Features</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://features.bussei.jp${dest}">
-<script>location.replace("${dest}"+location.search+location.hash)</script>
+<script>${redirect}</script>
 <meta http-equiv="refresh" content="0;url=${dest}">
 </head><body><a href="${dest}">${title}</a></body></html>`
 }

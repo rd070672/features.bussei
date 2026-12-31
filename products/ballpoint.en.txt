@@ -1,0 +1,67 @@
+A film of ink travels halfway around a ball before it splits. Follow that film from a missing first stroke to a stray blue dot.
+
+#Why does the first stroke skip?
+You start signing a form at a counter. The first stroke appears only halfway across the page. Two or three loops in the margin get the pen going. Then the last stroke leaves a bead of blue ink that smears under the side of your hand.
+The same pen has delivered too little ink and then too much, with plenty left in the refill. Where did the supply fall short, and where did the excess collect?
+@1
+Imagine a mark on top of the ball, initially immersed in ink. Draw the pen to the right. The mark emerges on the right, touches the paper and comes back up on the side where the line has just formed. How much of the ink covering that mark stayed on the sheet?[2]
+A clean stroke makes two demands of the same liquid within half a turn. The film must hold together until it reaches the paper, then break cleanly as the ball rolls away.
+
+#A film that holds together and then splits
+Lee, Murad and Nikolov brought a lens on an optical fibre close enough to film a ball as it rolled. The videos in the appendix show the part that the socket and your fingers normally hide.[1]
+In their ideal picture a uniform film a few micrometres thick coats the ball all the way to the paper. When it touches a fibre, the liquid stretches between the retreating ball and the fibre until the bridge splits.[1]
+@2
+In the video, though, film thickness varies from place to place. Magnify the line and even its centre contains pale patches with little ink. Repeated turns of a ball need not deliver identical films.[1]
+The team did not disclose the pen or ink brands. To compare another pen, measure the spacing of pale spots. If that spacing persists across different papers, surface texture alone would struggle to account for it.[1]
+Water on glass can bead up or spread into a thin layer. Wetting describes how readily a liquid covers a solid. The ball and the paper fibre present different surfaces to the ink. Testing the ink on just one of them tells us little about transfer.
+A hollow the ball never touched and a patch the ink failed to wet can both look white. The authors suggest partial wetting as one explanation. Aligning a map of white spots with the paper height measured before writing would help separate these possibilities.[1]
+
+#How many turns in a stroke of your signature?
+Look for the diameter marked on the pen. A smaller ball turns more often over the same distance. Our mark takes half a turn to reach the paper and another half to return. Some of the ink that missed the paper can travel back inside.[2][3]
+In one recording by Lee and colleagues, a 1.6 mm ball travelled 15 mm in 0.62 seconds. If it rolls without slipping, its 5.03 mm circumference gives nearly three turns per stroke. The mark comes back roughly every 0.21 seconds.[1]
+For a ball of diameter d rolling without slip, the number of turns N depends on the stroke length ℓ.
+=turns
+@3
+A 0.5 mm ball covering the same distance in the same time would make 9.55 turns. Half a turn now takes about 32 milliseconds. Writing speed also alters the time available for the exposed film to reach the sheet. Record both variables when investigating skips at speed.
+There is a trap in reading the experiment. A piezoelectric element beneath the paper turned changes in load into an electrical signal. The team did not count marks on the ball. The discussion of Fig. 6 gives both 6.7 ± 0.5 Hz and 4.8 revolutions per second. The authors associate both numbers with rotation. Only the latter follows from the reported geometry and no-slip assumption. The description leaves the correspondence between signal peaks and complete turns unresolved.[1]
+The signal also reflects changes in pressure and pen motion. The difference alone cannot establish the slip fraction. Synchronize high-speed footage of the mark with the peaks to identify which ones count actual turns.
+
+#Does each turn deliver the same volume?
+Only a narrow band of the wetted ball passes close to the paper. Some of the liquid drawn into a thread between them returns to the socket when the thread breaks.[1]
+Replace the outline of the line with a rectangle of length ℓ and width w. Let V be the transferred volume. Spread it evenly across the rectangle, including whatever has soaked in, to define an equivalent thickness h.
+=film
+Suppose a line 0.30 mm wide and 100 mm long receives 0.030 µL. One microlitre equals one cubic millimetre, so 0.030 mm³ spread over 30 mm² gives 0.001 mm, or 1 µm. Spreading to 0.45 mm along the fibres lowers that to about 0.67 µm. A wider, paler line could contain just as much ink.
+At 50 mm/s the stroke takes two seconds and delivers 0.015 µL/s. With supply rate and width unchanged, doubling the writing speed halves the thickness. Keeping the thickness constant would require twice the flow.
+The equivalent thickness differs from the coating on the ball and from the tallest ridge of dry ink. If half the area stays white, the average over the coloured patches doubles. Measure the white fraction inside the outline of the first stroke to distinguish a thin coating from missing patches.
+
+#How much faster does a thinner ink travel?
+In March 2026 Pilot announced the eterlink pen with its low-viscosity oil-based Acro ink. A separate technical note cites a viscosity about one fifth of its conventional counterpart and a lubricant that lets the ball turn more easily. Fluid resistance and friction in the socket are separate design choices.[4][5]
+Picture liquid between two plates. Move the upper plate sideways and hold the lower one fixed. Liquid near the moving plate travels faster. Viscosity governs the force needed to maintain that velocity gradient. The moving ball and stationary socket shear the ink in much the same way.
+Would a fivefold reduction in viscosity carry the front five times as far? Model a gap between fibres as a single wettable tube of radius r. With an ample supply of liquid at the entrance, the penetration distance L grows as follows.[7]
+=washburn
+@4
+The distance increases only about 2.24 times. As the front advances, the entire lengthening column must move. Even four times the duration only doubles the distance. The brisk initial advance soon slows.
+In paper, pores branch and the film holds a finite supply. A gel ink can have different viscosities at rest and during writing. A manufacturer's viscosity ratio cannot directly predict bleeding or drying time. Penetration into the sheet and contrast at its surface require different measurements.[5][6]
+
+#Measuring the glide you feel
+As you draw loops, the pen can suddenly feel lighter. Is that when the ink begins to flow? A change you could feel with your eyes closed suggests another measurement alongside the image.
+A. Hase at Saitama Institute of Technology measured drag and the tiny elastic waves travelling through solids from the contact. An acoustic emission sensor converts these fast vibrations into electrical signals. It picks up a different part of the event from the scratch you hear.[8]
+Hase drew 30 mm lines on 0.12 mm fine paper at a normal load of 1.0–1.5 N and an average speed of 15 mm/s. Two oil-based inks showed different, fairly steady drag forces. The acoustic records also differed in mean amplitude and in the timing of individual bursts.[8]
+@5
+Hase compared successful continuous strokes. To investigate the first skip, retain the interrupted trials as well. Start the clock when the tip moves and measure the delay until colour appears. At 15 mm/s, a delay of 0.1 seconds leaves 1.5 mm blank.[8]
+Do strong bursts occur just before a gap, or even when the line stays dark? The first pattern would point to an interruption in supply. In the second case, consider vibration in the socket or the ball crossing a fibre ridge. Use the images to interpret each acoustic event.
+One brief catch can spoil a signature even when the average drag over many centimetres is low. Short strokes just a few millimetres long are precisely where a time-resolved measurement earns its keep.
+
+#What happens when the pen stops?
+At the end of a letter the ball almost stops turning, yet ink touching the paper can keep advancing between fibres. Comparing the middle and end of a line gives us a way to separate transport by the ball from absorption by the paper.
+Draw strokes of equal length at equal speed. Keep the tip down for either 0.1 or 0.4 seconds and film the pause. If the clock started when the liquid entered a dry tube, quadrupling the time would double the distance for the same liquid and radius.[7]
+In a fibre that is already wet, let L₀ be the penetration at the start of the pause and L the value a time t later. The capillary law tracks the increment in squared distance. Call its coefficient of time C.
+=advance
+Suppose the front starts at 100 µm and reaches 150 µm after 0.1 seconds. The squared distance has increased by 12,500 µm². At 0.4 seconds the increment would be 50,000 µm², giving about 245 µm, well short of twice 150 µm.
+Follow the front along an individual fibre under magnification. The diameter of a spreading dot need not equal a single flow path. If the front advances after lift-off, a surface pool might keep feeding it. Film at an angle to see when the reflecting pool disappears.
+
+#Test the first gap and the last dot separately
+Keep the first line before drawing any loops. Measure how many millimetres stay white and where the stroke becomes steady. Mark beads along its edge. Pilot describes how ink left at the rim of the ball can collect outside the socket and drop onto the page later.[3]
+Control paper, pen angle, load and speed while varying only the idle time. If the gap grows but the rest of the stroke stays unchanged, investigate the resting tip. Then hold idle time fixed and extend the stroke. If dots multiply, film the rim for accumulating ink.
+These tests need separate starts. Every practice loop turns the ball and deposits liquid. By the time the pen writes smoothly, the film that could explain the first skip has already been replaced.
+A test of total writing distance and a series of short signatures reveal different qualities of the same pen. A clean signature on the first try depends on ink arriving and splitting at just the right place, even before the first full turn.

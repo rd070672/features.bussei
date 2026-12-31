@@ -1,0 +1,62 @@
+{
+  "1": {
+    "ja": [
+      "真空を回る道、横切る道",
+      "<div class=\"lab-drawing\"><svg viewBox=\"0 0 360 220\" aria-hidden=\"true\"><defs><marker id=\"r\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerWidth=\"5\" markerHeight=\"5\"><path fill=\"#b64223\" d=\"M0 0L8 4L0 8Z\"></path></marker></defs><g fill=\"none\" stroke-linejoin=\"round\"><path d=\"M93 43V170Q93 189 113 189H243Q263 189 263 170V43H246V159Q246 173 230 173H126Q110 173 110 159V43Z\" fill=\"#aeddd7\" stroke=\"#477582\" stroke-width=\"3\"></path><path d=\"M112 71H244V155Q244 171 225 171H131Q112 171 112 155Z\" fill=\"#ffb96f\"></path><rect x=\"86\" y=\"20\" width=\"184\" height=\"24\" rx=\"7\" fill=\"#13796c\"></rect><g stroke=\"#b64223\" stroke-width=\"3.4\" marker-end=\"url(#r)\"><path d=\"M137 94H119V52H100V91H74\"></path><path d=\"M224 84V10\"></path><path d=\"M229 113l8 6 -8 6 9 6H281\"></path></g></g><text x=\"178\" y=\"36\" fill=\"white\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">栓</text><text x=\"43\" y=\"76\" fill=\"currentColor\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">口の金属</text><text x=\"309\" y=\"117\" fill=\"currentColor\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">赤外線</text><text x=\"178\" y=\"137\" fill=\"#582613\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">湯</text><text x=\"178\" y=\"209\" fill=\"currentColor\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">内外の間は真空</text></svg></div>",
+      "模式図。栓と口の金属を通る伝導、すき間を渡る放射を示す。矢印の長さは熱量を示さない。[1]"
+    ],
+    "en": [
+      "Heat paths around and across a vacuum",
+      "<div class=\"lab-drawing\"><svg viewBox=\"0 0 360 220\" aria-hidden=\"true\"><defs><marker id=\"r\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerWidth=\"5\" markerHeight=\"5\"><path fill=\"#b64223\" d=\"M0 0L8 4L0 8Z\"></path></marker></defs><g fill=\"none\" stroke-linejoin=\"round\"><path d=\"M93 43V170Q93 189 113 189H243Q263 189 263 170V43H246V159Q246 173 230 173H126Q110 173 110 159V43Z\" fill=\"#aeddd7\" stroke=\"#477582\" stroke-width=\"3\"></path><path d=\"M112 71H244V155Q244 171 225 171H131Q112 171 112 155Z\" fill=\"#ffb96f\"></path><rect x=\"86\" y=\"20\" width=\"184\" height=\"24\" rx=\"7\" fill=\"#13796c\"></rect><g stroke=\"#b64223\" stroke-width=\"3.4\" marker-end=\"url(#r)\"><path d=\"M137 94H119V52H100V91H74\"></path><path d=\"M224 84V10\"></path><path d=\"M229 113l8 6 -8 6 9 6H281\"></path></g></g><text x=\"178\" y=\"36\" fill=\"white\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">Stopper</text><text x=\"43\" y=\"76\" fill=\"currentColor\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">Rim</text><text x=\"309\" y=\"117\" fill=\"currentColor\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">Infrared</text><text x=\"178\" y=\"137\" fill=\"#582613\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">Water</text><text x=\"178\" y=\"209\" fill=\"currentColor\" font-size=\"14.5\" text-anchor=\"middle\" font-weight=\"650\">Vacuum gap</text></svg></div>",
+      "Schematic of conduction through the stopper and rim and radiation across the gap. Arrow lengths do not encode power.[1]"
+    ]
+  },
+  "2": {
+    "ja": [
+      "長さ3 mmの帯で生じる温度差",
+      "<div class=\"kBars\"><div><span>加工前</span><span class=\"track\"><i style=\"width:25%\"></i></span><strong>25%</strong></div><div><span>半分の厚さ</span><span class=\"track\"><i style=\"width:40%\"></i></span><strong>40%</strong></div></div>",
+      "全長12 mm、両端の温度差は固定。加工後の抵抗の比は薄い帯と残りで6対9になる。計算例。[2][3]"
+    ],
+    "en": [
+      "Share of the temperature drop across a 3 mm band",
+      "<div class=\"kBars\"><div><span>Original</span><span class=\"track\"><i style=\"width:25%\"></i></span><strong>25%</strong></div><div><span>Half gauge</span><span class=\"track\"><i style=\"width:40%\"></i></span><strong>40%</strong></div></div>",
+      "Calculated for a 12 mm neck at fixed end temperatures. The band and the rest contribute resistance in a 6:9 ratio after thinning.[2][3]"
+    ]
+  },
+  "3": {
+    "ja": [
+      "反射面で変わる熱の流れ",
+      "<table><tr><th scope=\"col\">実効放射率</th><th scope=\"col\">熱流束</th><th scope=\"col\">面積0.03 m²</th></tr><tr><td>0.10</td><td>62.3 W/m²</td><td>1.87 W</td></tr><tr><td>0.03</td><td>18.7 W/m²</td><td>0.56 W</td></tr></table>",
+      "両面95 ℃・20 ℃の平板モデル。放射率は仮定。[5]"
+    ],
+    "en": [
+      "Net radiative power",
+      "<table><tr><th scope=\"col\">Effective ε</th><th scope=\"col\">Flux</th><th scope=\"col\">For 0.03 m²</th></tr><tr><td>0.10</td><td>62.3 W/m²</td><td>1.87 W</td></tr><tr><td>0.03</td><td>18.7 W/m²</td><td>0.56 W</td></tr></table>",
+      "Parallel surfaces at 95 and 20 °C. Assumed emissivities.[5]"
+    ]
+  },
+  "4": {
+    "ja": [
+      "同じ0.5 Lの仕様を比べる",
+      "<table><tr><th scope=\"col\">品番</th><th scope=\"col\">口径</th><th scope=\"col\">6時間後</th></tr><tr><td>JOU-500</td><td>約4.0 cm</td><td>68 ℃以上</td></tr><tr><td>JPB-500</td><td>約4.9 cm</td><td>65 ℃以上</td></tr></table>",
+      "公称値。温度は試験条件で保証する下限。[8][9]"
+    ],
+    "en": [
+      "Two nominal 0.5 L flasks",
+      "<table><tr><th scope=\"col\">Model</th><th scope=\"col\">Opening</th><th scope=\"col\">After 6 h</th></tr><tr><td>JOU-500</td><td>≈4.0 cm</td><td>≥68 °C</td></tr><tr><td>JPB-500</td><td>≈4.9 cm</td><td>≥65 °C</td></tr></table>",
+      "Rated lower bounds under the stated test conditions.[8][9]"
+    ]
+  },
+  "5": {
+    "ja": [
+      "何時間後に飲む？",
+      "<div data-model=\"bottle\"><label class=\"slider\">経過時間<input aria-label=\"経過時間\" type=\"range\" min=\"0\" max=\"6\" step=\"0.5\" value=\"3\"><b></b></label><output aria-live=\"polite\"></output></div>",
+      "仮定した6時間後68 ℃からの補間。下の値は一定の速さで冷める場合。[7][8]"
+    ],
+    "en": [
+      "When will you have your tea?",
+      "<div data-model=\"bottle\"><label class=\"slider\">Time<input aria-label=\"Time\" type=\"range\" min=\"0\" max=\"6\" step=\"0.5\" value=\"3\"><b></b></label><output aria-live=\"polite\"></output></div>",
+      "Interpolation assuming 68 °C after six hours. The second value assumes linear cooling.[7][8]"
+    ]
+  }
+}

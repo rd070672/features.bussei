@@ -98,8 +98,12 @@ future/orion space heat failure
 future/moon space mechanics failure
 future/venus space semiconductors failure
 products/introduction daily polymers interfaces mechanics
-products/writing daily carbon polymers
-products/kitchen daily heat mechanics
+products/ballpoint daily interfaces
+products/pencil daily carbon mechanics
+products/eraser daily polymers mechanics
+products/flask daily heat
+products/pan daily heat interfaces
+products/glass daily heat mechanics failure
 products/sole daily polymers mechanics
 products/casing daily mechanics polymers
 products/temple daily mechanics structure failure

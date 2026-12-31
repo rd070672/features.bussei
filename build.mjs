@@ -183,6 +183,15 @@ for (const lang of ['ja','en']) {
     const html=productArticle({t,c:choose,href,shareOnX},chapter)
     page(chapter.article,t(chapter.title)+' | Bussei Features',t(chapter.focus),formatReferences(html,en))
   }
+  for(const [id,hashes] of Object.entries({
+    writing:{ink:'ballpoint',pencil:'pencil',rubber:'eraser'},
+    kitchen:{flask:'flask',pan:'pan',glass:'glass'}
+  })){
+    const dir=prefix+'products/'+id+'/'
+    mkdirSync(new URL(dir,dist),{recursive:true})
+    const targets=Object.entries(hashes).map(([anchor,slug])=>['#'+anchor,href('products-'+slug)])
+    write(dir+'index.html',redirectPage(lang,href('products')+'#'+id,targets))
+  }
   for(const id of moved){
     const dir=prefix+id+'/'
     mkdirSync(new URL(dir,dist),{recursive:true})
