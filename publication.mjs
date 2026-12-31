@@ -7,9 +7,10 @@ const clean=s=>s.replace(/<wbr>|<\/?s(?:ub|up)>/g,'').replace(/<[^>]+>/g,' ').re
 const text=s=>clean(s).replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"')
 // Selected bilingual reading and calculators from the portal catalogue.
 const resources=[
+  ['industry/cell-formation','review','/topic/2605/2026-05-09_battery-formation-bayesian','多目的ベイズ最適化による電池フォーメーション設計','Designing Battery Formation with Multi-Objective Bayesian Optimization'],
   ['ai-discovery/phase-origin','notes','/exp/low-noise','低雑音電圧計測と前置増幅器','Low-noise Voltage Measurements and Preamplifiers'],
-  ['ai-discovery/replication','review','/topic/2605/2026-05_EIS-RL-AutoREC','強化学習が解く電気化学インピーダンス分光の逆問題','Reinforcement Learning for Electrochemical Impedance Spectroscopy'],
-  ['industry/carbonisation','notes','/exp/xps','X線光電子分光法（XPS）の基礎','X-ray Photoelectron Spectroscopy'],
+  ['ai-discovery/replication industry/calendering','review','/topic/2605/2026-05_EIS-RL-AutoREC','強化学習が解く電気化学インピーダンス分光の逆問題','Reinforcement Learning for Electrochemical Impedance Spectroscopy'],
+  ['industry/carbonisation industry/electrode-drying','notes','/exp/xps','X線光電子分光法（XPS）の基礎','X-ray Photoelectron Spectroscopy'],
   ['industry/fibre-interface industry/delamination','notes','/data/fracture-mechanics','破壊力学　亀裂の力学から構造健全性評価まで','Fracture Mechanics and Structural Integrity'],
   ['ai-discovery/phase-mixtures','notes','/exp/xrd-rietveld','粉末回折データのリートベルト解析','Rietveld Refinement of Powder Diffraction Data'],
   ['ai-discovery/atomic-order','tools','/tools/mae','結晶磁気異方性の計算','Calculating Magnetocrystalline Anisotropy'],

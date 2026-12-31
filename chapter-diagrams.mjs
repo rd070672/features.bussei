@@ -480,7 +480,89 @@ function utshadow(c){
   '<ellipse cx="347" cy="154" rx="50" ry="57" stroke="white" stroke-width="2" fill="none" '+guide+'/>'+
   keyDot(51,268,warm,c('浅い剝離','Shallow'))+keyDot(245,268,purple,c('深い剝離','Deep'))
 }
+// Electrode manufacturing. The particle positions illustrate the mechanisms only.
+const cu='#c8723c',carbon='#304b66',water='#cae9fb',flow='#17659a'
+function dryweb(c){
+ const roll=(x,y)=>dot(x,y,23,cu)+dot(x,y,16,'#ffe4cd')+dot(x,y,8,warm)
+ const clump=(x,y)=>oval(x,y,24,17,carbon)+path('M'+(x-13)+' '+(y-4)+'l19 -4m-17 11l27 -6','#799ab5',2)
+ return label(112,25,c('ペースト','Slurry'))+label(263,25,c('乾燥炉','Dryer'),warm)+
+  box(42,83,338,6,cu,1)+box(102,74,276,9,carbon,1)+roll(43,107)+roll(381,107)+
+  path('M85 33H139L120 63H104Z',navy,3)+box(106,59,12,19,carbon,2)+
+  path('M185 96V39H341V96',warm,4)+series(5,j=>arrow(207+28*j,47,207+28*j,66,warm,2.5))+
+  arrow(149,109,298,109,navy)+label(216,131,c('搬送方向','Web travel'))+
+  box(18,147,394,99,'#e9eff5')+box(18,239,394,14,cu,2)+
+  series(6,j=>path('M'+(37+61*j)+' 231l11 -48 30 37 18 13',sea,10))+
+  series(6,j=>clump(46+62*j,219)+clump(77+61*j,177)+dot(74+61*j,206,5,'#071928')+dot(85+61*j,215,5,'#071928'))+
+  series(6,j=>line(43+61*j,232,55+61*j,238,sea,7))+
+  keyDot(35,282,carbon,c('黒鉛','Graphite'))+keyDot(182,282,sea,c('結着剤','Binder'))+keyDot(313,282,cu,c('銅箔','Cu foil'))
+}
+function dryfront(c){
+ const fixed=(x,y)=>box(x-6,y-5,12,10,purple,2)
+ const mobile=(x,y)=>dot(x,y,6,warm)+dot(x-1,y-1,2,'#ffcf9f')
+ return label(210,23,c('水が蒸発する','Water evaporates'),flow)+
+  series(3,j=>arrow(72+j*125,67,72+j*125,35,flow))+
+  '<path fill="'+water+'" d="M16 62Q70 100 124 62Q195 96 262 62Q345 100 414 62V227H16Z"/>'+
+  oval(44,104,24,29,carbon)+oval(82,183,25,32,carbon)+oval(180,103,21,25,carbon)+
+  oval(200,165,28,29,carbon)+oval(305,205,32,17,carbon)+oval(329,118,27,25,carbon)+oval(388,180,23,32,carbon)+
+  fixed(67,104)+fixed(107,179)+fixed(172,163)+fixed(317,139)+fixed(365,178)+
+  mobile(92,99)+mobile(120,93)+mobile(145,114)+mobile(216,95)+mobile(237,110)+mobile(286,93)+
+  mobile(146,154)+mobile(240,152)+mobile(352,201)+
+  arrow(127,208,127,114,flow,4)+arrow(262,96,262,204,warm,4)+
+  label(170,218,c('流れ','Flow'),flow)+label(312,173,c('拡散','Diffusion'),warm)+
+  box(16,227,398,10,cu,1)+mobile(45,262)+label(66,268,c('動ける結着剤','Mobile binder'),navy,16,'start')+
+  fixed(231,262)+label(249,268,c('固定された結着剤','Bound binder'),navy,16,'start')
+}
+function calroll(c){
+ const bed=(x,step)=>box(x,221-step*3,166,step*3,water,2)+box(x,221,166,10,cu,2)+
+  series(12,j=>oval(x+20+(j%4)*39+5*(Math.floor(j/4)%2),220-step*(Math.floor(j/4)+.5),18,10,carbon))
+ const mill=y=>dot(215,y,31,navy)+dot(215,y,26,'#89a5bd')+dot(215,y,10,pale)
+ return mill(46)+mill(124)+box(30,88,370,5,cu,1)+
+  '<path fill="'+carbon+'" d="M30 60H187Q199 77 215 77H400V88H30Z"/>'+
+  arrow(49,42,154,42,sea)+arrow(267,53,373,53,sea)+
+  label(96,122,c('プレス前','Before'))+label(335,122,c('プレス後','After'))+
+  bed(15,32)+bed(249,22)+
+  label(98,262,c('空隙が多い','More pore space'),flow)+label(332,262,c('空隙が少ない','Less pore space'),flow)
+}
+function calstage(c){
+ const layer=(left,complete)=>box(left,48,181,165,complete?'#fff1c7':'#fae7df')+
+  series(5,j=>line(left+11,64+j*33,left+170,64+j*33,carbon,5)+
+   series(8,t=>dot(left+16+21*t,64+j*33,4.6,navy)))+
+  series(4,j=>j%2&&!complete?'':series(5,k=>dot(left+25+k*33,80.5+33*j,7,'#bd4326')))
+ return label(107,32,c('ステージ2','Stage 2'))+label(322,32,c('ステージ1','Stage 1'))+
+  layer(16,false)+layer(232,true)+arrow(201,130,228,130,sea)+
+  label(107,241,'LiC₁₂',navy,21)+label(322,241,'LiC₆',navy,21)+
+  label(107,269,c('一層おき','Alternate gaps'),warm)+label(322,269,c('全ての層間','Every gap'),warm)
+}
+function formfilm(c){
+ return label(81,31,c('電解液','Electrolyte'),flow)+label(178,31,'SEI',sea)+label(315,31,c('黒鉛','Graphite'))+
+  box(14,48,136,182,water,2)+box(150,48,55,182,grainFill,2)+
+  series(4,j=>line(157+11*j,59,157+11*j,222,sea,1.1,guide))+
+  series(5,j=>line(208,59+40*j,410,59+40*j,carbon,6)+series(9,k=>dot(211+24*k,59+40*j,5,carbon)))+
+  series(3,j=>dot(54+22*(j%2),79+60*j,13,'#fff')+label(54+22*(j%2),85+60*j,'Li⁺',flow))+
+  arrow(79,79,283,79,flow,3)+dot(305,79,9,flow)+dot(351,79,9,flow)+
+  arrow(286,159,207,159,warm,3)+label(311,165,'e⁻',warm,20)+line(203,147,203,170,warm,5)+
+  dot(257,199,9,flow)+dot(355,199,9,flow)+
+  label(214,259,c('イオンは通り、電子は通りにくい','Ions cross the film. Electrons are blocked.'),navy,17)
+}
+function formwindow(c){
+ const ring=(x,y)=>dot(x,y,10,sea)+dot(x,y,7.5,'white')
+ const grid=(x,vacancies)=>box(x,93,183,131,'#d6edea')+
+  series(4,j=>line(x+15,111+j*31,x+168,111+j*31,'#9ec7c5',2))+
+  series(5,j=>line(x+20+j*36,111,x+20+j*36,204,'#9ec7c5',2))+
+  series(20,j=>{
+   const a=x+20+(j%5)*36,b=111+31*Math.floor(j/5)
+   return vacancies.includes(j)?ring(a,b):dot(a,b,10,navy)+dot(a-2,b-2,3,'#80adca')
+  })
+ return label(107,29,c('空きが少ない','Fewer vacancies'))+label(323,29,c('空きが多い','More vacancies'))+
+  grid(16,[14])+grid(232,[1,3,8,10,14,17])+
+  series(2,j=>dot(71+216*j,56,14,water)+label(71+216*j,62,'Li⁺',flow)+arrow(71+216*j,73,71+216*j,96,j?sea:warm))+
+  line(60,97,82,97,warm,4)+dot(75,253,10,navy)+label(93,259,c('リチウム','Lithium'),navy,16,'start')+
+  ring(247,253)+label(265,259,c('空き','Vacancy'),navy,16,'start')
+}
+
 const views={
+ dryweb:[dryweb,300],dryfront:[dryfront,289],calroll:[calroll,288],calstage:[calstage,288],
+ formfilm:[formfilm,279],formwindow:[formwindow,278],
  zntetra:[zntetra,295],znpile:[znpile,314],fourpins:[fourpins,292],currentpath:[currentpath,288],
  rrtransfer:[rrtransfer,329],rrpellet:[rrpellet,288],cfline:[cfline,319],cflayers:[cflayers,314],
  ifpull:[ifpull,285],ifrecover:[ifrecover,300],utecho:[utecho,296],utshadow:[utshadow,288],

@@ -22,6 +22,19 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ drycap:i('Δ')+p+eq+frac(two+i('γ')+i('cos')+i('θ'),i('r')),
+ dryflux:i('J')+eq+i('u')+i('c')+minus+i('D')+frac(o('∂')+i('c'),o('∂')+x),
+ drype:i('Pe')+eq+frac(i('u')+i('H'),i('D')),
+ drypeel:i('P')+eq+frac(i('F'),b),
+ calrho:i('ρ')+eq+frac(i('m'),i('L')),
+ calpor:eps+eq+one+minus+i('ρ')+sum('i',frac(sub('w','i'),sub('ρ','i'))),
+ calkappa:sub('κ','e')+eq+frac(i('κ')+eps,i('τ')),
+ calra:sub('R','A')+eq+frac(i('L'),sub('κ','e')),
+ formloss:i('Δ')+i('Q')+eq+sub('Q','c')+minus+sub('Q','d'),
+ formce:sub('η','f')+eq+frac(sub('Q','d'),sub('Q','c')),
+ formv:i('U')+eq+sub('U','p')+minus+sub('U','n'),
+ formj:sub('j',0)+eq+i('k')+sqrt(x+br(one+minus+x)),
+ formr:sub('R',10)+eq+frac(abs(i('Δ')+sub('V',10)),abs(i('Δ')+i('I'))),
  znlength:d+eq+frac(sqrt(n(3))+a,n(4)),
  znvolume:i('V')+eq+abs(o('det')+vec('A'))+eq+frac(cube(a),n(4)),
  znwrap:d+eq+'<munder>'+o('min')+row(vec('n')+o('∈')+cube(i('ℤ')))+'</munder>'+o('‖')+vec('A')+br(vec('x')+minus+vec('y')+plus+vec('n'))+o('‖'),
@@ -124,6 +137,9 @@ export function chapterMath(id){
 }
 
 const labels={
+ dryrace:[['流れで運ぶ時間|Advection','0','400 s'],['拡散にかかる時間|Diffusion','0','400 s']],
+ calturn:[['面積抵抗|Areal resistance','0','20 Ω·cm²'],['電圧降下|Voltage drop','0','100 mV']],
+ formpulse:[['残量5%|5% SOC','0','10 mV'],['残量90%|90% SOC','0','10 mV']],
  znstretch:[['結合の伸び|Bond extension','0','0.10 Å'],['体積の増加率|Volume gain','0','13%']],
  bypass:[['第二相の電流比|Current share','0','100%'],['相対抵抗率|Relative resistivity','0','100%']],
  rrtemp:[['298 Kとの比|Ratio to 298 K','0','1.5']],

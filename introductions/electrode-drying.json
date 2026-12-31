@@ -1,0 +1,259 @@
+{
+  "summary": [
+    "電池の負極を速く乾かしたら、銅箔からはがれやすくなりました。黒い粉の間を移動する結着剤を追い、乾燥を急げるのはどの時間帯かを考えます。",
+    "A graphite coating peels more easily when dried quickly. Tracking the binder between dark particles reveals when a production line can afford to hurry."
+  ],
+  "sources": {
+    "alt": [
+      "https://publikationen.bibliothek.kit.edu/1000169977/152665334#page=5",
+      "Altvater et al., Application of Multistage Drying Profiles for Accelerated Production of Li-Ion Battery Anodes Using Infrared Radiation. Energy Technology (2024), 2301272, Figs. 3–5, Table 1 and adhesion tests, pp. 4–6, 12."
+    ],
+    "line": [
+      "https://www.hitachi-hightech.com/jp/ja/products/manufacturing-related/lithium-battery-solutions/kb/kb_jnl01.html",
+      "日立ハイテク「リチウムイオン電池製造工程と最新技術」、電極製造工程と検査。",
+      "Hitachi High-Tech, Lithium-ion battery manufacturing, electrode processing and testing (in Japanese)."
+    ],
+    "pat": [
+      "https://patents.google.com/patent/JP2015173035A/ja",
+      "トヨタ自動車、特開2015-173035「非水電解質二次電池用の電極の製造方法および製造装置」、図2・5〜7、例1〜3。",
+      "Toyota Motor, JP2015173035A (2015), electrode manufacturing, Figs. 2 and 5–7, examples 1–3 (in Japanese)."
+    ],
+    "cmc": [
+      "https://pubmed.ncbi.nlm.nih.gov/31613086/",
+      "Direct Observation of Carboxymethyl Cellulose and Styrene-Butadiene Rubber Binder Distribution in Practical Graphite Anodes for Li-Ion Batteries (2019), PMID 31613086, adsorption and migration."
+    ],
+    "dunne": [
+      "https://www.mdpi.com/2313-0105/12/11/479",
+      "Dunne et al., From Experimental Characterisation to Prediction Models of LIB Anode Drying Processes. Batteries 12 (2026), 479, drying rate and critical moisture ratio, Table 3."
+    ],
+    "font": [
+      "https://pure.port.ac.uk/ws/portalfiles/portal/10322778/Paper_batteries.pdf#page=1",
+      "Font et al., Binder migration during drying of lithium-ion battery electrodes. Journal of Power Sources 393 (2018), 177–185, transport model and Péclet number."
+    ],
+    "burger": [
+      "https://onlinelibrary.wiley.com/doi/full/10.1002/ente.202400057",
+      "Burger et al., Additive Influence on Binder Migration in Electrode Drying. Energy Technology (2024), 2400057, Fig. 8 and discussion of rate capability."
+    ],
+    "zank": [
+      "https://www.nature.com/articles/s41467-026-69002-1",
+      "Zankowski et al., Chemical staining for fundamental studies and optimization of binders in Li-ion battery negative electrodes. Nature Communications (2026), binder mapping, phase inversion and impedance."
+    ],
+    "flip": [
+      "https://doi.org/10.1149/2.1021814jes",
+      "Morasch et al., Detection of Binder Gradients Using Impedance Spectroscopy and Their Influence on the Tortuosity of Li-Ion Battery Graphite Electrodes. Journal of The Electrochemical Society 165 (2018), A3459, reversed electrodes and Fig. 6."
+    ]
+  },
+  "ja": [
+    "## 幅28ミリの帯を引きはがす",
+    "銅箔に黒鉛を塗って乾かし、幅28 mmの帯に切り出す。塗った層と銅箔を直角に引きはがすのに、一方の帯では約0.35 Nの力が要った。もう一方はわずか0.067 Nではがれた。使った材料も、塗った量も同じだ。二本の違いは、水をどれだけの速さで蒸発させたかにあった。{alt}",
+    "リチウムイオン電池の負極をつくる工場では、巻き出した銅箔に黒いペーストを塗り、長い乾燥炉に通す。炉の長さが同じなら、箔を送る速さを二倍にすれば生産量を二倍にできる計算だ。ただし、箔が炉を通過する時間は半分になる。出口で同じ重さまで乾かせても、その先で電極を巻いたり切ったりしたとき、黒い粉がはがれ落ちては困る。{line pat}",
+    "冒頭の数字は、ドイツのカールスルーエ工科大学のAltvaterらが近赤外線で乾かした負極の試験値を、帯一本あたりの力に直したものだ。速く乾かした方で、接着剤の量が減ったのだろうか。水が抜ける前の塗膜に戻ってみよう。{alt}",
+    "## 黒いペーストに二種類の高分子を混ぜる",
+    "黒鉛の粒は、充電のときにリチウムイオンを層の間に受け入れる。銅箔は外部回路と粒の間で電子を受け渡す集電体だ。黒鉛の粒が互いに触れ、小さな導電性の炭素粒子も加わって、箔まで電気の通り道がつながる。ここで粒を束ね、銅箔に固定する材料が、電池の接着剤に当たる結着剤、すなわちバインダーだ。{line alt pat}",
+    "@dryweb",
+    "水を使って黒鉛を塗るとき、よく組み合わせるのが、カルボキシメチルセルロースとスチレンブタジエンゴムだ。以後、それぞれをCMC、SBRと呼ぶ。水に溶けたCMCの長い分子鎖はペーストに粘りを与え、一部は黒鉛の表面に吸着する。SBRは小さなゴムの粒として水に分散し、乾いた後に柔軟な結び目を残す。{pat cmc zank}",
+    "液体に固体の粒子を分散させたものをスラリーという。瓶の中で静かに置いたときには粒が沈みにくく、塗工機の狭い出口では薄く広がってほしい。分子鎖や粒子がつくる緩いつながりは、流れによってほどけたり並び直したりする。粘度を比べるには、液体の隣り合う層をどのくらいの速さでずらしたかをそろえる必要がある。このずれの速さをせん断速度という。{burger cmc}",
+    "同じ量のCMCを入れても、黒鉛に捕まった分と水の中で動ける分では、乾燥中の行き先が違う。二種類の高分子を別々に調べた研究では、CMCと黒鉛が混合時につくる網目の発達具合によって、乾燥中にCMCが表面へ移る程度が変わった。炉に入る前に、すでに移動のしやすさに差がついている。{cmc}",
+    "## 上へ流れる水と、拡散で戻る結着剤",
+    "塗膜から水だけが蒸発するなら、乾いた後に残る結着剤の総量は変わらない。ところが、乾き始めるのは銅箔と反対の、空気に開いた面だ。初めのうちは水の減少につれて膜全体が薄くなり、黒鉛の粒どうしが近づいていく。やがて粒が互いに支え合うようになり、膜はそれ以上縮みにくくなる。{font alt}",
+    "粒の隙間に水が残っていると、空気との境目に曲がった液面ができる。水が壁をぬらす細い隙間では、液面のすぐ下の圧力は空気の圧力より低い。半径rの円管に見立て、表面張力をγ、水の側から測った接触角をθとすると、空気の圧力から液体の圧力を引いた差は次のようになる。{alt font}",
+    "=drycap",
+    "同じぬれ方なら、半径が半分になると圧力差は二倍になる。表面近くから水が蒸発し続け、奥まで水の通り道がつながっていれば、液面の曲がり方の差によって奥の水が表面へ供給される。その流れに、まだ黒鉛に固定されていない結着剤が乗る。水は外へ出られるが、高分子は表面に取り残される。{alt font}",
+    "@dryfront",
+    "たとえば、銅箔に接した側に結着剤の少ない層ができれば、そこが引きはがすときの弱点になる。反対側の表面には結着剤の多い層が残るだろう。電池を組み立てると、この面には正極と負極を隔てるセパレーターが接する。充電時にリチウムイオンが電解液を通って負極に入る、ちょうどその入り口だ。{flip zank}",
+    "ただし、流れに乗った結着剤がすべて表面まで行くわけではない。濃度の違いができると、分子や微粒子の熱運動によって、濃い方から薄い方へ正味の移動が起こる。拡散だ。銅箔から表面に向かう方向をxの正の向きとし、液体中で動ける結着剤の濃度をc、流れの速さをu、拡散係数をDと書こう。{font}",
+    "=dryflux",
+    "Jは単位面積を単位時間に横切る結着剤の量だ。右辺の第一項が水に運ばれる分で、第二項が拡散で移動する分になる。表面に近づくほど濃度が高ければ、濃度の傾きは正になる。そこで第二項の負号が効き、拡散は銅箔の方を向く。この式では水がつながった部分だけを考え、粒子への吸着や隙間の形の違いをいったん省いた。{font}",
+    "厚さHの膜を流れで横切る時間の目安はHをuで割った値、拡散で同じ距離を進む時間の目安はHの二乗をDで割った値だ。後者を前者で割った無次元の数をペクレ数と呼ぶ。{font}",
+    "=drype",
+    "仮に膜厚100 µm、流速1 µm/s、拡散係数を100 µm²/sとすると、どちらも100秒で、ペクレ数は1だ。厚さを二倍にしても流れで渡るのは200秒だが、拡散だと400秒かかる。厚い電極では同じ流速でも、表面に集まり始めた結着剤が戻るための時間が足りなくなる。{font}",
+    "@dryrace",
+    "ここでいう流速は粒の隙間の水の速さだ。炉の中の風速でも、箔の走る速さでもない。膜が乾くにつれ、水が通れる断面も、濃くなった液中を高分子が拡散する速さも変わる。ペクレ数が1を超えたら必ずはがれるという判定には使えない。どの段階で流れが拡散を上回りそうか、観察する時間を絞る手掛かりになる。{font burger}",
+    "## 乾燥の途中だけ速度を変える",
+    "工程のどの時点で結着剤が移るのか。トヨタ自動車が2015年に公開した特許では、黒鉛にSBRとCMCを加えた水系の塗膜で、重さと表面温度を追っている。塗膜が温まった後、水の重さがほぼ一定の速さで減る時期がある。外から入る熱の多くが水の蒸発に使われるため、熱を加え続けても表面温度はあまり上がらない。{pat dunne}",
+    "水の供給が蒸発に追いつかなくなると、重さの減り方が緩み、表面温度が上がり始める。この前後を定率乾燥と減率乾燥に分ける。2026年にDunneらが示した乾燥曲線でも、初めの水の量に対して毎秒何割が抜けたかを、残っている水の割合に対して描くと、横ばいの部分と速度の落ちる部分が見える。{dunne pat}",
+    "トヨタの実施例では、乾いた層を厚み方向に五か所選び、顕微ラマン分光でSBRの分布を調べた。分子振動に応じて入射光と少し違う色で戻る光を使い、黒鉛とゴムを区別する。定率乾燥の後半を速くした例では、この時期に速度を落とした例よりも、表面側にSBRが偏った。{pat}",
+    "一方、Altvaterらは、近赤外線の強さを途中で切り替え、乾いた電極がどれだけの力ではがれるかを測った。溶媒が単位面積から一秒間に何グラム抜けるかを乾燥速度とする。塗膜1 m²から毎秒蒸発する水は、遅い条件で0.75 g、速い条件で6 gと、八倍の開きがある。{alt}",
+    "試験片は銅箔が進む方向に対して直角に切り出した。帯の幅をb、引きはがす力をFとすると、単位幅あたりの力Pで幅の違う帯を比べられる。同じ角度と速さで引くのが前提だ。幅だけを二倍にしたときに必要な力も二倍になれば、Pは変わらない。{alt}",
+    "=drypeel",
+    "遅い条件で通すと12.6 ± 0.3 N/m、速い条件では2.4 ± 0.1 N/mだった。幅0.028 mを掛けたのが冒頭の二つの力だ。ばらつきは一枚の電極から取った三本の標準偏差で、異なる日に製造した電極どうしの差は含まない。また、この力には、はがすときに粒の集まりを崩したり、ゴムを引き伸ばしたりする分も入る。{alt}",
+    "@drypeels",
+    "初めを速くし、途中から遅くする。切り替えを少しずつ後ろへずらすと、はがす力が大きく落ちる時間帯が見つかった。曲線の傾きから著者らが見積もった境目は、高速で乾燥を始めてから11.6秒と19.9秒だ。そこで中ほどの速度を落としてから、終盤にもう一度速くする三段階の乾燥が候補になる。{alt}",
+    "@drywindow",
+    "遅い条件で通したときと同程度以上の密着性が得られた範囲で、平均の乾燥速度は二段階で1.04、三段階で1.86まで上がった。後者は0.75の約2.5倍だ。同じ量の水を除くのに要する時間は逆数の約四割で済む。遅くする区間を見極めることが、全体を速くすることにつながった。{alt}",
+    "11.6秒と19.9秒の差だけ低速にすればよいのだろうか。低速に切り替えた瞬間から、水の減り方が変わる。高速のままなら19.9秒で到達した含水量まで、低速ならもっと時間がかかる。異なる炉へ条件を移すときは、二つの時刻を写すよりも、最初の水のうちどれだけ残っているかを測って比べる方が、同じ状態を探しやすい。{alt dunne}",
+    "## 黒い粉の中でゴムだけを見つける",
+    "はがれにくくなった理由を調べるには、結着剤がどこに残ったかを知りたい。ところが電子顕微鏡の下では、黒鉛も導電性の粉も高分子も炭素を多く含む。電子線を当てて出る特性X線で炭素の分布を描いても、どの炭素がゴムの一部だったかは分からない。{zank cmc}",
+    "2026年、ZankowskiらはCMCに銀、SBRに臭素を目印として付け、二つの高分子を別々に追った。原子番号の大きな元素を含む場所からは、入射した電子が後ろに散乱されて戻りやすい。その明暗と、元素ごとにエネルギーが違う特性X線とを組み合わせると、粒の周りを覆う薄い膜と、粒どうしの間に集まった塊を見分けられる。{zank}",
+    "研究チームは、塗った直後のぬれた電極を別の液体に浸し、高分子が溶媒中で動きにくくなるようにしてから乾かす方法も調べた。相転換と呼ぶ処理を加えた試料と、省いた試料を同じ120 ℃で乾燥した。結着剤の偏りを抑えた結果、電解液中のイオンが電極の細孔を通るときの抵抗が約四割低下したと報告している。{zank}",
+    "この四割を、電池を充電する時間が四割短くなったと受け取ることはできない。電子が黒鉛や導電材の間を通る抵抗、電解液から黒鉛にリチウムイオンが移る過程、黒鉛の内部を進む過程にも時間がかかる。今回取り出したのは、そのうち電解液の通り道に関わる部分だ。{zank flip}",
+    "## 電極の表と裏を入れ替えると何が変わるか",
+    "結着剤の総量が同じなら、入り口が狭くても奥が狭くても、イオンが通る経路全体の抵抗は同じになりそうだ。ところが、電極に入ったイオンがすべて突き当たりの銅箔まで行くわけではない。入り口近くの黒鉛にも途中の黒鉛にも、電荷を受け取る場所がある。{flip}",
+    "仮に表面近くと奥とで、流れ込んだ電流をちょうど半分ずつ引き受けるとしよう。入り口には全電流が通り、途中から先は半分しか通らない。同じ大きさの抵抗を置いても、そこで熱に変わる電力は電流の二乗に比例するから、入り口に置いた場合には奥の四倍になる。これは電流の配分を仮定した例だが、通りにくい部分の位置が効く理由を説明できる。{flip}",
+    "Moraschらは、125 ℃で乾かした電極を集電箔から外し、表と裏を逆にして取り付けた。電極二枚を向かい合わせ、小さな交流を流して、周波数ごとに電圧の応答を調べる。結着剤の多い面をセパレーター側から集電体側に移すと、見かけのイオン抵抗は下がった。全く同じ配合でも、どの面から測るかで違いが現れた。{flip}",
+    "一方、Burgerらが添加剤で結着剤の移動を抑えた負極では、遅く乾かした標準試料よりも、イオンの通り道の曲がりくねりを表す実効的な屈曲度が大きくなった。はがれにくく仕上げても、大きな電流で取り出せる容量まで良くなるとは限らない。{burger}",
+    "長い銅箔のどこで変化が生まれたかを探すなら、まず同じ時刻に炉を出た帯の中央と両端から、隣り合う試験片を二本ずつ取りたい。一方をはがし、もう一方で厚み方向のSBRの分布を測る。乾いた重さが同じでも、片方の端で銅箔に近いSBRが少なく、そこだけはがれやすければ、炉内の風の当たり方を調べる理由ができる。{pat alt}",
+    "冒頭の帯では、乾燥を急ぐと単位幅あたりの力が五分の一ほどに落ちた。接着剤は蒸発したのではない。水と一緒に表面側に偏ると、銅箔と黒鉛をつなぐ分が足りなくなる。次に知りたいのは、同じ場所がロールの間を通った後にも、電解液の通り道を残しているかだ。次の工程では、乾燥炉を出た電極を二本のロールで挟んで押し固める。{line zank}"
+  ],
+  "en": [
+    "## Peeling a strip 28 millimetres wide",
+    "Coat copper foil with graphite, dry it and cut strips 28 mm wide. Peeling the coating and foil apart at a right angle takes about 0.35 N for one strip. The other lets go at just 0.067 N. Both have the same ingredients and coating weight. The difference lies in how fast the water evaporated.{alt}",
+    "On a lithium-ion battery line a moving copper web receives a dark paste and passes through a long dryer. Doubling web speed could double output from the same oven. It also halves the time available. Two strips may reach the same dry weight at the exit, yet one may shed particles when wound or cut.{line pat}",
+    "The opening figures convert peel strength reported by Altvater and colleagues at Karlsruhe Institute of Technology into force per strip. They dried the electrodes with near-infrared radiation. Did the quicker process somehow remove the glue? Look inside the coating while it is still wet.{alt}",
+    "## Two polymers in a dark paste",
+    "Graphite particles take lithium ions between their layers during charging. The copper foil is a current collector that exchanges electrons with the external circuit. Contacts between graphite grains and small conductive carbon particles make paths to the foil. A binder holds this network together and attaches it to the copper.{line alt pat}",
+    "@dryweb",
+    "A common water-based formulation pairs carboxymethyl cellulose, or CMC, with styrene–butadiene rubber, or SBR. Long CMC chains thicken the liquid and some adsorb onto graphite surfaces. SBR travels as small rubber particles dispersed in water and leaves flexible contacts after drying.{pat cmc zank}",
+    "A suspension of solids in a liquid is a slurry. Particles should resist settling at rest yet spread readily in a narrow coating die. Flow can rearrange the loose network of chains and particles. Comparing viscosities therefore requires the shear rate, a measure of how quickly neighbouring fluid layers slide past one another.{burger cmc}",
+    "At fixed CMC content, a chain bound to graphite and a free chain can end up in different places. A study that distinguished both polymers found that migration of CMC towards the surface depended on how extensively CMC and graphite had formed a network during mixing. Mobility can differ even before the coating enters the oven.{cmc}",
+    "## Upward flow competes with diffusion",
+    "If water alone evaporates, the total amount of binder stays fixed. Evaporation takes place at the surface exposed to air, opposite the foil. Early on, the film thins as water leaves and graphite particles draw closer. The particles eventually form a supporting skeleton that resists further shrinkage.{font alt}",
+    "Where water remains in a pore it forms a curved meniscus. In a narrow wetting pore, pressure just below it is lower than the air pressure. Approximate the pore as a tube of radius r. With surface tension γ and contact angle θ measured through the water, the difference between air and liquid pressure is given below.{alt font}",
+    "=drycap",
+    "For the same wetting angle, halving the radius doubles the pressure difference. As evaporation continues, differences in curvature can feed water from deeper pores towards the surface as long as liquid paths remain connected. Mobile binder is carried along. Water escapes while the polymer stays behind.{alt font}",
+    "@dryfront",
+    "A depleted layer near the copper could become the weakest part of a peel test. Extra polymer would remain at the opposite face. In an assembled cell that face touches the separator between electrodes. It is precisely where lithium ions enter the negative electrode through the electrolyte during charge.{flip zank}",
+    "Thermal motion works against this accumulation. Once a concentration gradient develops, molecules or fine particles diffuse from high to low concentration on average. Set the positive x direction from foil to surface. Denote mobile binder concentration in the liquid by c, liquid velocity by u and diffusivity by D.{font}",
+    "=dryflux",
+    "J is the amount crossing a unit area per unit time. The first term represents transport by water. The second describes diffusion. Concentration rising towards the surface gives a positive gradient, so the minus sign makes diffusion point back towards the foil. This local balance considers connected liquid and leaves out adsorption and pore geometry.{font}",
+    "Advection across a thickness H takes roughly H divided by u. Diffusion takes a time of order H squared divided by D. The ratio of the diffusion time to the advection time is the dimensionless Péclet number.{font}",
+    "=drype",
+    "For an illustrative thickness of 100 µm, velocity of 1 µm/s and diffusivity of 100 µm²/s, both times are 100 seconds. The Péclet number is one. At twice the thickness, advection takes 200 seconds and diffusion 400. A thicker film can give the binder too little time to redistribute at the same flow speed.{font}",
+    "@dryrace",
+    "Velocity here refers to water in the pores. Air speed and web speed are separate quantities. Both the area available to liquid and the mobility of polymer in the concentrating solution change during drying. A Péclet number above one cannot predict peeling by itself. It helps identify when to look for redistribution.{font burger}",
+    "## Changing speed partway through",
+    "When does the binder move? A Toyota patent application published in 2015 follows the mass and surface temperature of an aqueous graphite coating with SBR and CMC. After warming up, water leaves at a nearly constant rate. Much of the incoming heat goes into evaporation, and surface temperature changes little despite continued heating.{pat dunne}",
+    "When replenishment falls behind evaporation, mass loss slows and the surface warms. These are the constant-rate and falling-rate regimes. In their 2026 study Dunne and colleagues plotted the fraction of initial water lost per second against the fraction still present. A plateau and a declining rate can be distinguished.{dunne pat}",
+    "In the patent examples, Raman microscopy sampled SBR at five depths in the dry film. Shifts in the colour of scattered light reflect molecular vibrations, helping distinguish rubber from graphite. Keeping the latter part of the constant-rate stage fast produced more surface enrichment than slowing it down during that interval.{pat}",
+    "Altvater and colleagues varied near-infrared heating during drying and measured the resulting peel strength. Drying rate here is grams of solvent removed per square metre per second. The low and high rates were 0.75 and 6 g per square metre per second, a factor of eight apart.{alt}",
+    "Dividing the peeling force F by specimen width b gives P, the force per unit width. Compare strips at the same peel angle and speed. If doubling the width alone doubles the force, P stays unchanged.{alt}",
+    "=drypeel",
+    "The strips were cut across the coating direction. The slow process gave 12.6 ± 0.3 N/m and the fast one 2.4 ± 0.1 N/m. Multiplying by 0.028 m gives our opening forces. The standard deviations describe three strips per electrode, leaving day-to-day manufacturing variation unmeasured. The force can also include disruption of particle clusters and stretching of rubber during peeling.{alt}",
+    "@drypeels",
+    "Starting fast and switching to slow at successively later times revealed an interval in which peel strength dropped steeply. The authors estimated boundaries of 11.6 and 19.9 seconds from the fitted curve for a fast start. This suggested a third stage, speeding up again after a slower middle section.{alt}",
+    "@drywindow",
+    "Among profiles retaining at least comparable adhesion to the slow control, the two-stage process reached an average rate of 1.04 and the three-stage process 1.86 g per square metre per second. The latter is nearly 2.5 times 0.75. The reciprocal gives about 40% of the time for the same water removal. Selective slowing made the whole process faster.{alt}",
+    "Should the low-rate stage simply last the difference between 11.6 and 19.9 seconds? Switching changes the rate of water loss. A moisture level reached after 19.9 seconds on the fast schedule takes longer at the lower rate. Matching remaining moisture is a better starting point for transferring the process to another oven than copying the times.{alt dunne}",
+    "## Finding rubber among dark particles",
+    "To explain better adhesion we need to know where the binder stayed. Graphite, conductive additives and polymers are all rich in carbon. Mapping characteristic carbon X-rays in an electron microscope cannot identify which carbon atoms belong to rubber.{zank cmc}",
+    "In 2026 Zankowski and colleagues used silver to mark CMC and bromine to mark SBR. Regions containing heavier elements return more backscattered electrons. Combining this contrast with element-specific X-ray energies distinguished thin films around particles from clusters in the gaps between them.{zank}",
+    "The team also immersed freshly coated electrodes in a second liquid to immobilise polymer before drying, a process called phase inversion. Treated and untreated coatings were dried at 120 °C. Suppressing redistribution in this study reduced the ionic resistance associated with transport through electrolyte-filled pores by about 40%.{zank}",
+    "A 40% decrease in pore resistance does not imply a 40% reduction in charging time. Electrons must pass through particle contacts, lithium ions cross the interface with graphite, and lithium moves inside the graphite. The reported measurement isolates the liquid pathway within the coating.{zank flip}",
+    "## What changes when the electrode is reversed?",
+    "With the same amount of binder, constricting the entrance or the far end might seem to give the same total resistance. Yet ions entering an electrode need not travel all the way to the copper foil. Charge can be stored on particles near the entrance and at every depth along the way.{flip}",
+    "Imagine the near and far halves each taking up half the current. The entrance carries the full ionic current, while only half continues. Power lost in a resistance scales with the square of the current. The same resistance would dissipate four times as much at the entrance. This assumed split illustrates why the position of a constriction can matter.{flip}",
+    "Morasch and colleagues detached electrodes dried at 125 °C and remounted them with the faces reversed. They paired identical electrodes and measured the voltage response to a small alternating current over a range of frequencies. Moving the binder-rich face from the separator to the collector lowered the apparent ionic resistance for the same formulation.{flip}",
+    "In a different approach Burger and colleagues used an additive to limit binder migration. Effective tortuosity, a measure of how the pore network impedes transport, was higher than in the slowly dried control. Good adhesion did not guarantee more capacity at high current.{burger}",
+    "To locate variation along a wide web, take adjacent strips at the centre and both edges as they leave the oven together. Peel one of each pair and map SBR through the other. If dry weight is uniform but one edge has less SBR near the copper and peels more easily, the airflow across the web deserves a closer look.{pat alt}",
+    "Faster drying cut peel strength to about one fifth in the opening example. Binder stays in the coating, but if water carries it towards the surface, too little may remain to hold graphite to copper. One question remains for the same length of web. Will liquid pathways survive passage between the rollers? The next operation deliberately compresses the pores left by the dryer.{line zank}"
+  ],
+  "figures": {
+    "dryweb": {
+      "kind": "diagram",
+      "title": [
+        "巻き出した銅箔が黒い電極になるまで",
+        "A copper web becomes a coated electrode"
+      ],
+      "caption": [
+        "負極の片面を描いた模式図。乾いた後も黒鉛粒子の間には電解液の入る空間がある。",
+        "Schematic of one coated face. The spaces between dry graphite particles can later hold electrolyte."
+      ],
+      "refs": "line pat",
+      "args": []
+    },
+    "dryfront": {
+      "kind": "diagram",
+      "title": [
+        "表面へ向かう水と、膜の奥へ戻る結着剤",
+        "Water flows out and binder diffuses back"
+      ],
+      "caption": [
+        "水の流れが続く区間の模式図。液中を動ける結着剤と、粒に固定されたものを区別した。",
+        "A connected liquid path. Some binder is mobile and some is bound to graphite."
+      ],
+      "refs": "font cmc alt",
+      "args": []
+    },
+    "dryrace": {
+      "kind": "trial",
+      "title": [
+        "膜を厚くすると拡散は間に合うか",
+        "Can diffusion keep up in a thicker film?"
+      ],
+      "caption": [
+        "流速1 µm/s、拡散係数100 µm²/sと仮定した計算。棒の上限は400秒。乾燥完了時間の予測ではない。",
+        "Illustration at 1 µm/s and 100 µm²/s. Both scales end at 400 s. These are transport times, not time to dryness."
+      ],
+      "refs": "font",
+      "args": [
+        "膜厚|Film thickness",
+        50,
+        200,
+        10,
+        100
+      ]
+    },
+    "drywindow": {
+      "kind": "table",
+      "title": [
+        "密着性を保ちながら乾燥を速める",
+        "Faster drying at comparable adhesion"
+      ],
+      "caption": [
+        "同じ量の水を除くと仮定し、平均乾燥速度の逆比から所要時間を計算。速度の単位はg/(m²·s)。",
+        "Time relative to the slow control for equal water removal, calculated from reported average rates in g/(m²·s)."
+      ],
+      "refs": "alt",
+      "args": [
+        [
+          "乾燥の順序|Stages",
+          "平均速度|Mean rate",
+          "時間の比|Time"
+        ],
+        [
+          [
+            "低速のみ|Slow",
+            "0.75",
+            "100%"
+          ],
+          [
+            "高速→低速|Fast → slow",
+            "1.04",
+            "72%"
+          ],
+          [
+            "高速→低速→高速|Fast → slow → fast",
+            "1.86",
+            "40%"
+          ]
+        ]
+      ]
+    },
+    "drypeels": {
+      "kind": "bars",
+      "title": [
+        "90度に引いたときのはがれにくさ",
+        "Resistance to peeling at 90°"
+      ],
+      "caption": [
+        "近赤外線で一段階乾燥した黒鉛負極。行の数値は乾燥速度をg/(m²·s)で示す。棒は単位幅あたりの平均の力。",
+        "Single-stage near-infrared drying of graphite electrodes. Row labels give drying rates in g/(m²·s). Bars show mean force per unit width."
+      ],
+      "refs": "alt",
+      "args": [
+        14,
+        " N/m",
+        [
+          [
+            "低速 0.75|Slow 0.75",
+            12.6
+          ],
+          [
+            "高速 6|Fast 6",
+            2.4
+          ]
+        ]
+      ]
+    }
+  }
+}

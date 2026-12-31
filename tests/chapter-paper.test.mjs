@@ -6,7 +6,7 @@ import {reading} from '../chapter-models.mjs'
 import learn from '../learn.json' with {type:'json'}
 
 const read=p=>readFileSync(p,'utf8')
-const pages=chapterPages.filter(p=>p.index<=3&&['ai-discovery','industry'].includes(p.series.id))
+const pages=chapterPages.filter(p=>p.index<=4&&['ai-discovery','industry'].includes(p.series.id))
 const paths=index=>pages.filter(p=>p.index===index).map(p=>'/'+pagePath(p.article))
 test('Three standalone articles per chapter, with the final chapters first in the catalogue',()=>{
  assert.deepEqual(paths(0),[
@@ -25,7 +25,10 @@ test('Three standalone articles per chapter, with the final chapters first in th
   '/ai-discovery/structure-match/','/ai-discovery/phase-origin/','/ai-discovery/replication/',
   '/industry/carbonisation/','/industry/fibre-interface/','/industry/delamination/'
  ])
- const published=[...paths(3),...paths(2),...paths(1),...paths(0)]
+ assert.deepEqual(paths(4),[
+  '/industry/electrode-drying/','/industry/calendering/','/industry/cell-formation/'
+ ])
+ const published=[...paths(4),...paths(3),...paths(2),...paths(1),...paths(0)]
  const all=JSON.parse(read('dist/catalog.json')).map(([p])=>p).filter(p=>published.includes(p))
  assert.deepEqual(all,published)
 })
@@ -96,6 +99,15 @@ for(const {article,series,slug,index} of pages)test('Chapter '+(index+1)+' · '+
 
 test('Recalculate published control values independently of the rendered markup',()=>{
  const result=(id,x)=>reading(id,x)[0]
+ assert.deepEqual(result('dryrace',50),['50 µm','50 s','25 s'])
+ assert.deepEqual(result('dryrace',100),['100 µm','100 s','100 s'])
+ assert.deepEqual(result('dryrace',200),['200 µm','200 s','400 s'])
+ assert.deepEqual(result('calturn',1),['1.00','3.75 Ω·cm²','18.75 mV'])
+ assert.deepEqual(result('calturn',4),['4.00','15.00 Ω·cm²','75.00 mV'])
+ assert.deepEqual(result('calturn',5),['5.00','18.75 Ω·cm²','93.75 mV'])
+ assert.deepEqual(result('formpulse',.2),['0.2 A','1.94 mV','0.06 mV'])
+ assert.deepEqual(result('formpulse',.5),['0.5 A','4.85 mV','0.15 mV'])
+ assert.deepEqual(result('formpulse',1),['1.0 A','9.70 mV','0.30 mV'])
  assert.deepEqual(result('znstretch',2),['2.0%','0.047 Å','6.12%'])
  assert.deepEqual(result('znstretch',0).slice(1),['0.000 Å','0.00%'])
  assert.deepEqual(result('bypass',0).slice(1),['0.00%','100.00%'])

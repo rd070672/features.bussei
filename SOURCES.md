@@ -1455,3 +1455,62 @@ PANの耐炎化、炭素化時の昇温と延伸、黒鉛化後の配向を、�
 | 6 | [Ma et al., High Precision Detection Method for Delamination Defects in Carbon Fiber Composite Laminates Based on Ultrasonic Technique and Signal Correlation Analysis. Materials 13 (2020), 3840, velocity calibration and Fig. 16.](<https://www.mdpi.com/1996-1944/13/17/3840>) | §3、図02、§4 |
 | 7 | [Brauner et al., An Experimental Study on the Effects of Electrospun Nanofiber Interleaves on Impact Damage Response and Compression-After-Impact of CFRP Laminates. Journal of Composites Science 10 (2026), 567, Figs. 2–6 and Tables 1–3.](<https://www.mdpi.com/2504-477X/10/11/567>) | §5、§6、図05 |
 | 8 | [ASTM D7137/D7137M-23, Standard Test Method for Compressive Residual Strength Properties of Damaged Polymer Matrix Composite Plates, scope and significance.](<https://store.astm.org/d7137_d7137m-23.html>) | §6 |
+
+## 第6回　第5章の各論
+
+確認日 2027年1月1日。番号は各記事の引用順。原報の数値を抜粋し、代表値を再計算した。模式図や表、操作図は独自に作成し、原図やデータベースを転載していない。公開抄録のみを参照した論文は抄録で確認できる範囲に限り、未査読の数値は暫定的なものとして扱った。資料の利用条件は各原典による。操作図の計算は [chapter-models.mjs](chapter-models.mjs)、検算は [tests/chapter-paper.test.mjs](tests/chapter-paper.test.mjs) を参照。
+
+### 第6回　車載電池と電極製造
+
+表紙は序章と同じ[写真](https://commons.wikimedia.org/wiki/File:JFE_Keihin_Steel_works_%2C_Ohgishima_%2C_Kawasaki_-_panoramio.jpg)を使用。Kaz Ish（2011）、[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。画像を切り抜き、紺色を重ねた。各実験の現場を示すものではない。
+
+#### [電極を速く乾かすと、接着剤はどこへ行くのか](https://features.bussei.jp/industry/electrode-drying/)
+
+乾燥中の黒鉛負極。液の流れと高分子の拡散を、トヨタの特許の厚さ方向の分析、近赤外線による乾燥試験、位置を入れ替えた交流測定と照合した。図1・2は銅箔と結着剤の関係、液の流れと拡散を示す。図3は流速1 µm/s、拡散係数100 µm²/sの仮定。厚さ50、100、200 µmで移流は50、100、200秒、拡散は25、100、400秒。図4は90度剝離で幅0.028 mを12.6、2.4 N/mに掛けて0.3528、0.0672 N。同一電極3本の標準偏差で工程間のばらつきは不明。図5は同じ水量として0.75を0.75、1.04、1.86で割り100、72、40％。11.6秒と19.9秒は高速条件での境目であり、低速区間の長さは差から決められない。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Altvater et al., Application of Multistage Drying Profiles for Accelerated Production of Li-Ion Battery Anodes Using Infrared Radiation. Energy Technology (2024), 2301272, Figs. 3–5, Table 1 and adhesion tests, pp. 4–6, 12.](<https://publikationen.bibliothek.kit.edu/1000169977/152665334#page=5>) | §1、§2、§3、図02、§4、図04、図05、§6 |
+| 2 | [日立ハイテク「リチウムイオン電池製造工程と最新技術」、電極製造工程と検査。](<https://www.hitachi-hightech.com/jp/ja/products/manufacturing-related/lithium-battery-solutions/kb/kb_jnl01.html>) | §1、図01、§6 |
+| 3 | [トヨタ自動車、特開2015-173035「非水電解質二次電池用の電極の製造方法および製造装置」、図2・5〜7、例1〜3。](<https://patents.google.com/patent/JP2015173035A/ja>) | §1、図01、§2、§4、§6 |
+| 4 | [Direct Observation of Carboxymethyl Cellulose and Styrene-Butadiene Rubber Binder Distribution in Practical Graphite Anodes for Li-Ion Batteries (2019), PMID 31613086, adsorption and migration.](<https://pubmed.ncbi.nlm.nih.gov/31613086/>) | §2、図02、§5 |
+| 5 | [Zankowski et al., Chemical staining for fundamental studies and optimization of binders in Li-ion battery negative electrodes. Nature Communications (2026), binder mapping, phase inversion and impedance.](<https://www.nature.com/articles/s41467-026-69002-1>) | §3、§5、§6 |
+| 6 | [Burger et al., Additive Influence on Binder Migration in Electrode Drying. Energy Technology (2024), 2400057, Fig. 8 and discussion of rate capability.](<https://onlinelibrary.wiley.com/doi/full/10.1002/ente.202400057>) | §2、§3、§6 |
+| 7 | [Font et al., Binder migration during drying of lithium-ion battery electrodes. Journal of Power Sources 393 (2018), 177–185, transport model and Péclet number.](<https://pure.port.ac.uk/ws/portalfiles/portal/10322778/Paper_batteries.pdf#page=1>) | §3、図02、図03 |
+| 8 | [Morasch et al., Detection of Binder Gradients Using Impedance Spectroscopy and Their Influence on the Tortuosity of Li-Ion Battery Graphite Electrodes. Journal of The Electrochemical Society 165 (2018), A3459, reversed electrodes and Fig. 6.](<https://doi.org/10.1149/2.1021814jes>) | §3、§5、§6 |
+| 9 | [Dunne et al., From Experimental Characterisation to Prediction Models of LIB Anode Drying Processes. Batteries 12 (2026), 479, drying rate and critical moisture ratio, Table 3.](<https://www.mdpi.com/2313-0105/12/11/479>) | §4 |
+
+#### [電極を押し固めると、急速充電は難しくなるのか](https://features.bussei.jp/industry/calendering/)
+
+ロールプレス後の黒鉛負極を同じ目付け量で比較。電子伝導、イオンの移動、黒鉛のステージ変化と金属析出を別の測定で照合した。図1・2は銅箔を除外。約6 mAh/cm²を0.016240、0.011847 cmで割ると369、506 mAh/cm³。増加は約37％。図3は液の伝導率1 S/m、膜厚75 µm、空隙率0.20、電流密度5 mA/cm²。屈曲度因子1、4、5で面積抵抗3.75、15、18.75 Ω·cm²、電圧降下18.75、75、93.75 mV。図4の色は説明用。図5はBredekampらの図8と本文に従い、同じ密度内で無加工品と比較。電極の密度が異なる行の値を直接割っていない。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Bredekamp et al., The Influence of Calendering on the Fast Charging Performance of a Graphite Anode Structured by Liquid Injection. Energy Technology (2026), Table 1, Figs. 3 and 8–9, rate tests and relaxation.](<https://onlinelibrary.wiley.com/doi/10.1002/ente.70491>) | §1、§2、図01、図02、§3、図03、§4、§5、図05、§6 |
+| 2 | [日立ハイテク「リチウムイオン電池製造工程と最新技術」、電極製造工程の塗工・乾燥とプレス。](<https://www.hitachi-hightech.com/jp/ja/products/manufacturing-related/lithium-battery-solutions/kb/kb_jnl01.html>) | §2、図01、§6 |
+| 3 | [Landesfeind et al., Tortuosity Determination of Battery Electrodes and Separators by Impedance Spectroscopy. Journal of The Electrochemical Society 163 (2016), A1373, effective ionic conductivity and symmetric cells.](<https://mediatum.ub.tum.de/doc/1651487/document.pdf#page=1>) | §3、図03、§6 |
+| 4 | [Morasch et al., Detection of Binder Gradients Using Impedance Spectroscopy and Their Influence on the Tortuosity of Li-Ion Battery Graphite Electrodes. Journal of The Electrochemical Society 165 (2018), A3459, effects of nonuniform pores.](<https://doi.org/10.1149/2.1021814jes>) | §3、§6 |
+| 5 | [「リチウムイオン電池負極用黒鉛材料の電気化学挙動に関する研究」炭素 302（2022）、黒鉛層間への挿入と脱離の電位。](<https://www.jstage.jst.go.jp/article/tanso/2022/302/2022_030205/_article/-char/ja/>) | §4 |
+| 6 | [Choi et al., Depth-to-Areal Staging Heterogeneity Preceding Lithium Plating in Graphite Anodes Revealed by Operando Imaging. Advanced Science (2026), porosity series, diffraction and optical microscopy.](<https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.77918>) | §4、図04 |
+| 7 | [加治ら「ラミネート型リチウムイオン電池のその場XRD測定」SPring-8/SACLA利用研究成果集 5、67、図2〜5。](<https://user.spring8.or.jp/resrep/?p=8129>) | §4、図04 |
+| 8 | [Umegaki et al., Nondestructive High-Sensitivity Detections of Metallic Lithium Deposited on a Battery Anode Using Muonic X-rays. Analytical Chemistry (2020), depth profiling.](<https://doi.org/10.1021/acs.analchem.0c00370>) | §4 |
+| 9 | [KEK・豊田中央研究所・大阪大学ほか「リチウムイオン電池電極に析出した金属リチウムをミュオンで検知」（2020年6月16日）、図1・2。](<https://resou.osaka-u.ac.jp/ja/research/2020/20200616_1>) | §4 |
+| 10 | [Zankowski et al., Chemical staining for fundamental studies and optimization of binders in Li-ion battery negative electrodes. Nature Communications (2026), binder films before and after calendering.](<https://www.nature.com/articles/s41467-026-69002-1>) | §6 |
+| 11 | [「表面被膜存在下における黒鉛電極の反応場に関する研究」炭素 295（2020）、初回充電と界面被膜。](<https://www.jstage.jst.go.jp/article/tanso/2020/295/2020_029510/_article/-char/ja>) | §6 |
+
+#### [電池の寿命は、最初の充電で決まるのか](https://features.bussei.jp/industry/cell-formation/)
+
+NMCと黒鉛の化成。初期の電気量の収支、表面被膜、正極の占有率と残量別のパルス抵抗、製造時と使用時の充電条件を区別した。図1・3は界面と空きの模型。図2はWengらの表1の平均と標準偏差。入れた電気量は2370＋346＝2716、2362＋369＝2731 mAh。損失差23と充電量差15から放電量は8 mAh減少した。図4は室温での抵抗差の絶対値9.7、0.3 mΩに電流の変化幅を掛ける。0.2、0.5、1 Aで差はそれぞれ1.94と0.06、4.85と0.15、9.70と0.30 mV。原論文の図3C、D、G、Hで温度別に残量5％、90％との対応を確認。図5は寿命と化成時間を別々に記載。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Weng et al., Predicting the impact of formation protocols on battery lifetime immediately after manufacturing, Joule 5 (2021), Table 1, Figs. 1–4, S1, S8–S15 and S22](<https://wengandrew.github.io/files/weng2021_formation_lifetime_prediction_joule.pdf>) | §1、§2、図01、§3、図02、§4、図03、§5、図04、§6、図05、§7 |
+| 2 | [神山敦、製品評価技術基盤機構「リチウムイオン電池関連製品の製造と安全性」23頁、初充電とエージング](<https://www.nite.go.jp/data/000101539.pdf#page=23>) | §1 |
+| 3 | [日立ハイテク「リチウムイオン電池製造工程と最新技術」組立工程⑧・⑨、検査工程](<https://www.hitachi-hightech.com/jp/ja/products/manufacturing-related/lithium-battery-solutions/kb/kb_jnl01.html>) | §7 |
+| 4 | [Nedsaengtip et al., Accelerating formation cycle in battery manufacturing, Energy Storage Materials 93, 105613 (2026), abstract and highlights, BMLMP/graphite pouch cells](<https://www.sciencedirect.com/science/article/abs/pii/S2405829726007452>) | §6、図05 |
+| 5 | [稲生朱音「表面被膜存在下における黒鉛電極の反応場に関する研究」炭素 295 (2020)、要旨・エッジサイト](<https://www.jstage.jst.go.jp/article/tanso/2020/295/2020_029510/_article/-char/ja>) | §2、図01 |
+| 6 | [Weng, Siegel & Stefanopoulou, Differential voltage analysis for battery manufacturing process control, Frontiers in Energy Research 11 (2023), electrode alignment and inaccessible lithium](<https://www.frontiersin.org/journals/energy-research/articles/10.3389/fenrg.2023.1087269/full>) | §3、§4、図03、§7 |
+| 7 | [Wood, Li & An, Fast formation cycling for rechargeable batteries, US20210143391A1 (2021), NMC example, shallow charge and discharge steps](<https://patents.google.com/patent/US20210143391A1/en>) | §6 |
+| 8 | [Cui et al., Data-driven analysis of battery formation reveals the role of electrode utilization in extending cycle life, Joule 8 (2024), highlights, summary and experimental design](<https://www.sciencedirect.com/science/article/abs/pii/S2542435124003532>) | §6、図05、§7 |
+| 9 | [SLAC National Accelerator Laboratory, Researchers discover a surprising way to jump-start battery performance, 29 Aug 2024, first charge and lithium inventory](<https://www6.slac.stanford.edu/news/2024-08-29-researchers-discover-surprising-way-jump-start-battery-performance>) | §6 |
+| 10 | [Prakash et al., Cost-aware sequential Bayesian optimal experimental design for lithium-ion battery life testing, Journal of Power Sources 697, 241525 (2027), abstract, five datasets](<https://www.sciencedirect.com/science/article/pii/S0378775326022755>) | §7 |

@@ -9,6 +9,18 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'dryrace':{
+   const adv=v,diff=v*v/100
+   return [[v+' µm',adv+' s',diff+' s'],[adv/4,diff/4]]
+  }
+  case 'calturn':{
+   const resistance=3.75*v,drop=5*resistance
+   return [[v.toFixed(2),resistance.toFixed(2)+' Ω·cm²',drop.toFixed(2)+' mV'],[5*resistance,drop]]
+  }
+  case 'formpulse':{
+   const low=9.7*v,high=0.3*v
+   return [[v.toFixed(1)+' A',low.toFixed(2)+' mV',high.toFixed(2)+' mV'],[10*low,10*high]]
+  }
   case 'znstretch':{
    const dl=Math.sqrt(3)*5.406*v/400,vol=100*((1+v/100)**3-1)
    return [[v.toFixed(1)+'%',dl.toFixed(3)+' Å',vol.toFixed(2)+'%'],[1000*dl,100*vol/13]]

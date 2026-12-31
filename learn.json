@@ -613,5 +613,20 @@
     ["fig-utecho","見えない層の境目で音が返る理由を探ります。","Explain why a hidden interface reflects sound."],
     ["fig-uttime","反射波の遅れから深さを計算します。","Convert echo delay into depth."],
     ["fig-utpanels","損傷面積と圧縮荷重の変化を比べます。","Compare changes in damage area and compression load."]
+  ],
+  "industry/electrode-drying": [
+    ["fig-dryweb","銅箔と黒鉛をつなぐ材料を見てみます。","Identify what holds graphite to copper."],
+    ["fig-dryfront","水の流れに乗る結着剤の行方を追います。","Trace the binder carried by moving water."],
+    ["fig-drywindow","乾燥を途中で緩める効果を比べます。","Compare drying schedules that slow down midway."]
+  ],
+  "industry/calendering": [
+    ["fig-calroll","同じ量の黒鉛を薄くした効果を調べます。","See what changes when the same graphite fits into a thinner layer."],
+    ["fig-calturn","隙間のつながり方で抵抗が変わります。","Vary the resistance of the paths between particles."],
+    ["fig-calholes","電極に穴を設けると必ず有利でしょうか。","Find out when channels help an electrode charge faster."]
+  ],
+  "industry/cell-formation": [
+    ["fig-formfilm","黒鉛を覆う膜は何を通すのでしょうか。","Which particles can cross the film on graphite?"],
+    ["fig-formwindow","正極に残る空きと抵抗の関係を探ります。","See how vacant sites in the positive electrode affect resistance."],
+    ["fig-formpulse","残量を変えて検査で見える差を比べます。","Compare the voltage signals near empty and near full."]
   ]
 }

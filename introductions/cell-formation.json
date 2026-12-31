@@ -1,0 +1,286 @@
+{
+  "summary": [
+    "最初の充電で使えるリチウムが減ったのに、電池は長持ちしました。車載電池の出荷検査を手がかりに、残量が少ないときの電圧から何がわかるかを探ります。",
+    "Cells that lost more lithium during their first charge lasted longer in a cycling test. What could a voltage measurement near empty tell an EV battery maker before shipment?"
+  ],
+  "sources": {
+    "weng": [
+      "https://wengandrew.github.io/files/weng2021_formation_lifetime_prediction_joule.pdf",
+      "Weng et al., Predicting the impact of formation protocols on battery lifetime immediately after manufacturing, Joule 5 (2021), Table 1, Figs. 1–4, S1, S8–S15 and S22"
+    ],
+    "nite": [
+      "https://www.nite.go.jp/data/000101539.pdf#page=23",
+      "神山敦、製品評価技術基盤機構「リチウムイオン電池関連製品の製造と安全性」23頁、初充電とエージング",
+      "NITE, Manufacturing and safety of lithium-ion battery products, slide 23, initial charging and aging (in Japanese)"
+    ],
+    "line": [
+      "https://www.hitachi-hightech.com/jp/ja/products/manufacturing-related/lithium-battery-solutions/kb/kb_jnl01.html",
+      "日立ハイテク「リチウムイオン電池製造工程と最新技術」組立工程⑧・⑨、検査工程",
+      "Hitachi High-Tech, Lithium-ion battery manufacturing, assembly steps 8–9 and inspection (in Japanese)"
+    ],
+    "edge": [
+      "https://www.jstage.jst.go.jp/article/tanso/2020/295/2020_029510/_article/-char/ja",
+      "稲生朱音「表面被膜存在下における黒鉛電極の反応場に関する研究」炭素 295 (2020)、要旨・エッジサイト",
+      "A. Inoo, TANSO 295 (2020), graphite reaction sites under a surface film, abstract, doi:10.7209/tanso.2020.196"
+    ],
+    "dv": [
+      "https://www.frontiersin.org/journals/energy-research/articles/10.3389/fenrg.2023.1087269/full",
+      "Weng, Siegel & Stefanopoulou, Differential voltage analysis for battery manufacturing process control, Frontiers in Energy Research 11 (2023), electrode alignment and inaccessible lithium"
+    ],
+    "cui": [
+      "https://www.sciencedirect.com/science/article/abs/pii/S2542435124003532",
+      "Cui et al., Data-driven analysis of battery formation reveals the role of electrode utilization in extending cycle life, Joule 8 (2024), highlights, summary and experimental design"
+    ],
+    "slac": [
+      "https://www6.slac.stanford.edu/news/2024-08-29-researchers-discover-surprising-way-jump-start-battery-performance",
+      "SLAC National Accelerator Laboratory, Researchers discover a surprising way to jump-start battery performance, 29 Aug 2024, first charge and lithium inventory"
+    ],
+    "wood": [
+      "https://patents.google.com/patent/US20210143391A1/en",
+      "Wood, Li & An, Fast formation cycling for rechargeable batteries, US20210143391A1 (2021), NMC example, shallow charge and discharge steps"
+    ],
+    "raman": [
+      "https://www.sciencedirect.com/science/article/abs/pii/S2405829726007452",
+      "Nedsaengtip et al., Accelerating formation cycle in battery manufacturing, Energy Storage Materials 93, 105613 (2026), abstract and highlights, BMLMP/graphite pouch cells"
+    ],
+    "cost": [
+      "https://www.sciencedirect.com/science/article/pii/S0378775326022755",
+      "Prakash et al., Cost-aware sequential Bayesian optimal experimental design for lithium-ion battery life testing, Journal of Power Sources 697, 241525 (2027), abstract, five datasets"
+    ]
+  },
+  "ja": [
+    "## 取り出せる電気が少ないほうが長持ちした",
+    "電気自動車に積む電池を選ぶとしよう。工場で最初の充放電を終えた二組の電池がある。一方は平均で2,370 mAh、もう一方は2,362 mAhの電気を取り出せた。差はわずか8 mAh。ところが充放電を繰り返し、容量が初めの7割に落ちるまでの回数を比べると、最初に取り出せる量が少なかった組のほうが100回以上も長く使えた。いったい、初めの充電で何が変わったのだろう。{weng}",
+    "この数字は、米ミシガン大学のウェンらが調べた、薄い袋に電極を封じたパウチセル40個の試験から取った。正極はニッケル、マンガン、コバルトを含む層状酸化物のNMC、負極は黒鉛。公称容量は2.36 Ahで、車の床下に並ぶ電池パック全体の値ではない。研究者は、組み立てた直後の電池を慣らす工程を二通りに変えた。{weng}",
+    "この工程を化成、あるいはフォーメーションという。電極の隙間に電解液を行き渡らせたあとで、外から電流を流し、電極と液の境目に薄い膜を育てる。ガスが出て袋が膨らめば、いったんガスを抜いて封じ直す場合もある。初充電、一定時間置くエージング、出荷検査と進む間、メーカーはセルごとに電圧の変化を追うことができる。{nite line raman}",
+    "標準の工程には56時間、短い工程には14時間かかった。その後はどちらも同じ条件で充放電した。室温と45 ℃の二つの環境に各組を分けると、各条件に10個ずつが割り当てられた。初めのうちは容量の落ち方がよく似ていた。劣化が速まる250回あたりまで待たずに、長持ちする組を見分ける手がかりが、すでに検査の記録に残っていた。{weng}",
+    "## 黒鉛の入り口に、電子を通しにくい膜ができる",
+    "最初の充電で、正極からリチウムイオンが抜け、電解液を渡って負極に着く。電子は外の回路を通って負極に届く。黒鉛をつくる炭素の網の端には、網と網の間へイオンが入り込める場所がある。ところが、この場所で電子を受け取る相手は、すぐそばの電解液にもいる。溶媒などが還元され、液に溶けにくい生成物が黒鉛の表面に残る。{edge weng}",
+    "@formfilm",
+    "この生成物を含む層を固体電解質界面層、略してSEIと呼ぶ。電子が膜の外まで届きにくくなれば、新たな電解液の分解は遅くなる。一方、リチウムイオンが膜の中を移動できれば、黒鉛の層間には出入りを続けられる。同じ膜に、電子に対しては絶縁体、イオンに対しては伝導体という二つの性質が要る。{edge}",
+    "膜ができる場所も大切だ。黒鉛の広い面の一部を覆うのと、炭素の網の端をふさぐのとでは、失われる入り口の数が違う。稲生朱音は、電極と電子をやりとりする分子を使い、被膜の下で反応に参加できる場所を調べた。膜の成分を調べた結果に、どれだけの場所で反応できるかという情報を重ねて初めて、次の充電でイオンが入りやすいかどうかが見えてくる。{edge}",
+    "## 23 mAh余分に失っても、容量の差は8 mAh",
+    "膜の材料になったリチウムの多くは、その後の充放電で正極に戻れない。どれだけ戻らないか、電流を時間にわたって積算して見積もってみよう。電気量をQと書き、最初に入れた分には添字c、化成の最後に取り出した分には添字dを付ける。両者をmAhでそろえ、差を損失の目安とする。入れた量に対して取り出せた量の割合が、化成のクーロン効率だ。{weng}",
+    "=formloss",
+    "=formce",
+    "ウェンらは充電の最後に4.2 Vを保ち、電流が十分小さくなるまで待った。放電では、公称容量を10時間で取り出す電流にそろえ、3.0 Vで止めた。途中の操作が違っても、どこからどこまでを測るかはそろえてある。まず表の上から3行を見てほしい。{weng}",
+    "@formdata",
+    "短い工程では、失った電気量が346 mAhから369 mAhに増えた。ではなぜ、取り出す量が23 mAh減らずに済むのか。差し引く前の電気量を足し戻すと、標準では2,370と346の和で2,716 mAh、短い工程では2,362と369の和で2,731 mAhになる。入った電気量が15 mAh多い。そこから余分に失った23 mAhを引くと、確かに8 mAhの減少になる。{weng}",
+    "同じ上限電圧でも、流れ込む電気量は同じとは限らない。また、電流計は膜をつくる反応と、それ以外の副反応を区別できない。決められた電圧の範囲では取り出せなかった電気量も差に含まれうる。この数字だけで膜の厚さを何ナノメートルと割り出すことはできない。{dv weng}",
+    "## 残量が同じでも、正極の空きは違う",
+    "ここで視線を、膜ができた負極から、向かいの正極に移そう。放電が進むと、黒鉛に入っていたリチウムが正極へ帰ってくる。正極の結晶には、リチウムが収まる場所が並んでいる。帰ってくる数が減れば、放電の終わりまで空いたままの場所が増える。このわずかな空きが電圧の下がり方を変える。{weng dv}",
+    "車の残量計に相当する充電率をSOCと呼ぶ。取り出せる量を基準にして、あと何割残っているかを表す。残量5%という表示から、正極の席が95%埋まっていると読んではいけない。二つの電極を組み合わせた電池で残量を定めるためだ。電流を止めて十分に待ち、平衡に近づいた電池の電圧Uは、正極と負極の電位の差になる。{dv}",
+    "=formv",
+    "添字pは正極、nは負極で、それぞれの電位は共通の基準から測る。正極に戻れるリチウムが減れば、同じ電圧差に達したときに各電極が含むリチウムの量も変わりうる。電圧計の読みが一つあっても、未知の電位は二つある。そこで、正極に空きが多い場合と少ない場合で、次のイオンが入る様子を描き分けた。{weng dv}",
+    "@formwindow",
+    "結晶表面で、電解液からイオンを受け取る反応と、液へ戻す反応がつり合っているとする。外へ流れる電流はゼロでも、出入りは続いている。片方向にどれだけの電荷が単位時間に単位面積を横切るかを表すのが交換電流密度だ。この値が小さいと、同じ電流を取り出すのに平衡から大きく電位をずらす必要がある。{weng}",
+    "表面の席をリチウムが占める割合をxとする。イオンが入るには空きが要り、出るにはリチウムが要る。反応の障壁が電位の変化に対して両方向で対称に変わるとし、液の濃度と温度を固定する。単純な反応モデルでは、交換電流密度は埋まった割合と空いた割合の積の平方根に比例する。{weng}",
+    "=formj",
+    "比例係数kと交換電流密度はともにA/m²で表す。仮に占有率が99%から96%に下がると、平方根の値は約0.10から約0.20に増える。占有率の差は3ポイントでも、空きの割合は1%から4%へと4倍に増えたからだ。逆に、半分ほど埋まったところで同じ3ポイントを動かしても、値はほとんど変わらない。{weng}",
+    "実際のNMCでは、粒の中でリチウムが移動する速さも組成に依存する。ウェンらが正極と負極をそれぞれ金属リチウムと組み合わせて測ると、放電末期に相当する組成で抵抗が急増したのは正極のほうだった。先ほどの計算は変化が大きくなる理由を一つ示すもので、測った抵抗が半分になるという予言ではない。{weng}",
+    "## 10秒後の電圧を、残量5%と90%で比べる",
+    "工場で正極の結晶を一個ずつ見るのは難しい。だが、電池の端子に短時間だけ負荷をかけ、電圧の落ち幅を測ることはできる。電流を変える直前の電圧と10秒後の電圧との差を、電流の変化幅で割る。符号は電流の向きの取り方で変わるので、ここでは大きさで比べる。{weng}",
+    "=formr",
+    "電圧をmV、電流をAで入れると、抵抗はmΩで出る。10秒の間に、導体での電圧降下に加え、界面の反応や粒の表面付近での濃度変化も効いてくる。時間を決めて初めて比較できる量だ。表の室温での測定値から、二組の電圧降下にどれだけ差がつくか計算してみよう。{weng}",
+    "@formpulse",
+    "残量5%では、標準の139.7 mΩに対し、短い工程では130.0 mΩだった。仮に1 Aの電流差を与え、抵抗が一定とみなせるなら、電圧の落ち幅には9.7 mVの差がつく。ところが残量90%では23.6 mΩと23.9 mΩ。差は逆向きでわずか0.3 mVになり、原論文でもこの残量では統計的に有意な差を認めていない。{weng}",
+    "同じ短い工程のセルでも、測定温度が45 ℃になると、残量5%の抵抗は平均43.8 mΩだった。室温との差は86.2 mΩに達する。工程を変えた効果を見たいのに、温かいまま検査に来たセルと、順番を待って冷えたセルを混ぜれば、肝心の差を読み違えかねない。{weng}",
+    "## 速くするのは、充電か放電か",
+    "ここまでの比較で分かったのは、化成直後のわずかな違いを拡大して見られる場所が、放電の終わり近くにあることだ。では、短い工程を選べばいつでも寿命を延ばせるのだろうか。そもそも、化成の時間を削る方法は一つではない。{weng raman}",
+    "例えばウッドらの米国公開特許には、シリコンを使う負極の例で、電圧の高い側だけを何度も浅く往復させる操作が記されている。空になるまで放電してから満充電まで戻す時間を省き、特定の電位で反応を進める時間を残せる。公報から読み取れるのは工程の組み立て方で、どの自動車工場で採用されたかまでは分からない。{wood}",
+    "スタンフォード大学やトヨタ・リサーチ・インスティテュートなどのチームは、初めに流す電流と温度の効果を切り分けた。単結晶のNMC532正極と人造黒鉛負極を組み合わせたパウチセル186個を用意し、62通りの条件を調べた。532は、正極のニッケル、マンガン、コバルトの原子数の比が5対3対2であることを示す。{cui slac}",
+    "初回の充電電流を大きくしたとき、サイクル寿命は平均で50%延びた。研究チームは、初めに使えるリチウムが減り、その後に両電極が行き来する組成の範囲がずれたことに注目した。一方、化成時の温度を高めた効果には、保護性の高い膜が関わったと報告している。寿命が延びたという同じ結果に、別の道筋で到達したわけだ。{cui slac}",
+    "@formcases",
+    "表の最後は2026年に報告された別の例だ。リン酸マンガン鉄リチウム系の正極と黒鉛を組み合わせた電池で、研究者は光の散乱から界面の分子の状態を調べ、交流に対する応答から、速さの違う反応の寄与を分けた。充電中の電圧を眺めていては見落とす変化を、二つの方法で追った。{raman}",
+    "電流をC/10に抑えると、約1.5サイクルで、接触と被膜に由来する抵抗の特徴が落ち着いた。そこで、ゆっくり3サイクル充放電させる標準工程を途中で切り上げる方法と、充電はゆっくりのまま放電をC/2に速める方法を試した。後者では放電の電流が5倍になる。二つの方法で標準と同程度の性能を保ち、時間の短縮幅は最大60%に達した。{raman}",
+    "一方の50%は繰り返し使えた回数の増加、もう一方の60%は製造にかかる化成時間の短縮である。どちらも、出荷後の車を急速充電すれば寿命が延びるという試験ではない。新しい表面を液に触れさせ、最初の膜をつくる機会は、工場を出る前に過ぎている。{cui raman}",
+    "## 出荷時の10秒で、どこまで先を読めるか",
+    "冒頭の40個の試験に戻ろう。ウェンらの論文の図3で、温度ごとに20個ずつを比べると、残量5%の抵抗と寿命の相関係数は、室温でも45 ℃でもマイナス0.84だった。同じセルを残量90%で測ると、相関係数はそれぞれプラス0.28とプラス0.38に変わる。残量5%では、抵抗が小さいものほど長く使える傾向がある。ただし、二つの工程の間に明瞭な差があれば、工程ごとに分けたときには順位がばらばらでも、まとめて計算した相関は強くなる。量産で知りたいのは、同じ条件でつくったはずのセルの中から、先に劣化するものを見つけられるかだ。{weng}",
+    "試験の費用を抑える研究も進んでいる。プラカシュらは五つのデータセットを使い、途中で寿命を予測する試料と、最後まで測る試料を選ぶ方法を比較した。ここで心配なのは、予測が外れやすい少数の試料を、早い段階ですべて測定から外してしまうことだ。{cost}",
+    "確かめるには、電極を巻いたロールのどこから切り出したかを記録し、幅の中央と両端から取った試料を二つの化成工程に無作為に振り分ける。温度と休止時間をそろえ、残量5%と90%の抵抗を測る。さらに別の日に塗ったロールを検証用に残し、予測の良し悪しにかかわらず、そこから無作為に選んだセルを寿命まで追う。{dv cost}",
+    "同じ工程の中でも、残量5%の抵抗が大きいほど早く容量が落ちるか。別のロールで関係が消えるなら、この測定は工程の違いを見分けても、個々の寿命を言い当てる検査には使いにくい。車が使える電力量を比べるには、寿命までの各放電で電圧と取り出した電気量の積を積み上げ、何Whを送り出せたかも調べたい。{weng cost}",
+    "電池の寿命が最初の充電だけで決まるわけではない。それでも初めに流す電流は、黒鉛にできる膜の性質も、正極に残る空きの数も変える。その後の何百回もの充放電の出発点がここで決まる。寿命そのものは、塗って乾かしたときの粒の結びつき、押し固めたときに残ったイオンの通り道、そして使われる温度にも左右される。初充電の記録を電極一枚の来歴と結びつけて初めて、長持ちした一個を、次の一万個でもつくれるかを問える。{weng line cui}"
+  ],
+  "en": [
+    "## The cells that delivered less charge lasted longer",
+    "Suppose you are choosing cells for an electric car. One batch delivered an average of 2,370 mAh at the end of its initial factory cycling. A second batch delivered 2,362 mAh. Just 8 mAh separated them. Yet the batch with less charge to spare lasted over 100 cycles longer before its capacity fell to 70% of its starting value. What changed in that first charge?{weng}",
+    "The figures come from a study of 40 pouch cells by Andrew Weng and colleagues at the University of Michigan. Each pouch held a layered nickel manganese cobalt oxide (NMC) positive electrode and a graphite negative electrode. The nominal capacity of 2.36 Ah refers to one cell, a fraction of the pack under a car floor. The researchers varied how they conditioned the cells after assembly.{weng}",
+    "This conditioning step is called formation. Once electrolyte wets the pores, current drives reactions that build a thin film where each electrode meets the liquid. Gas can swell the pouch, in which case the manufacturer may vent and reseal it. From the first charge through a period of rest, or aging, to final inspection, the line can track each cell’s voltage.{nite line raman}",
+    "The baseline procedure took 56 hours and the fast one 14 hours. Both groups then followed the same cycling schedule, with ten cells per procedure at room temperature and ten at 45 °C. Their early capacity curves looked much alike. Capacity loss accelerated around cycle 250, but a clue to the difference was already in the inspection data.{weng}",
+    "## A film at the entrance to graphite blocks electrons",
+    "On the first charge lithium ions leave the positive electrode and travel through the electrolyte to the negative electrode. Electrons arrive through the external circuit. At the edges of the carbon sheets in graphite, ions can slip between layers. Solvent molecules nearby can also accept electrons. Their reduction leaves poorly soluble products on the graphite surface.{edge weng}",
+    "@formfilm",
+    "The layer containing these products is the solid electrolyte interphase, or SEI. Blocking electrons from reaching fresh electrolyte slows further decomposition. Lithium ions still need to cross the film to enter and leave graphite. The same layer must act as an electronic insulator and an ionic conductor.{edge}",
+    "Location matters. Covering part of a broad graphite face and blocking a row of sheet edges remove different numbers of entry sites. Akane Inoo used molecules that exchange electrons with the electrode to probe accessible sites under a surface film. Site availability complements chemical analysis when asking how easily ions will enter on the next charge.{edge}",
+    "## Why 23 mAh of extra loss cost only 8 mAh in capacity",
+    "Much of the lithium bound in the film can no longer return to the positive electrode. Integrating current over time gives an estimate. Let the subscripts c and d denote the first charge and the final discharge of formation, both in mAh. Their difference estimates the loss. Their ratio gives the formation coulombic efficiency.{weng}",
+    "=formloss",
+    "=formce",
+    "Weng’s team held the cells at 4.2 V until the current tapered off. The final discharge ran at the nominal ten-hour rate down to 3.0 V. This gave both procedures comparable endpoints despite different intermediate steps. Start with the first three rows of the table.{weng}",
+    "@formdata",
+    "The loss rose from 346 to 369 mAh. Why did the delivered charge fall by less than 23 mAh? Add each loss back. The baseline cells took in 2,370 plus 346, or 2,716 mAh. The fast group took in 2,362 plus 369, or 2,731 mAh. An extra 15 mAh in and an extra 23 mAh lost leave an 8 mAh deficit.{weng}",
+    "A common voltage ceiling allows different amounts of charge to enter. The current meter also counts side reactions other than film growth. Some charge may simply fall outside the accessible voltage range. The difference alone cannot tell us the thickness of the film in nanometres.{dv weng}",
+    "## The same state of charge can leave different numbers of sites vacant",
+    "Now look across the cell from the film on graphite. During discharge, lithium returns to a lattice of sites in the positive electrode. If less lithium comes back, more sites can remain vacant at the end of discharge. Those few vacancies can change the way the voltage falls.{weng dv}",
+    "State of charge, or SOC, is the fraction of usable charge left in the cell. A gauge reading of 5% does not mean that lithium occupies 95% of the sites in the positive electrode. The gauge describes the two electrodes together. After a long rest, the cell voltage approaches the difference between their equilibrium potentials.{dv}",
+    "=formv",
+    "Here p and n refer to the positive and negative electrodes, with both potentials measured against a common reference. A lower lithium inventory can change the composition of each electrode at the same voltage difference. One voltage reading leaves two potentials unknown. Consider what the next ion encounters in a lattice with few vacancies and one with more.{weng dv}",
+    "@formwindow",
+    "At equilibrium, ions enter and leave the crystal surface at equal rates. The net current vanishes, but charge still crosses in each direction. The current per unit area in either direction is the exchange current density. A small value means that driving a given net current requires a larger departure from equilibrium potential.{weng}",
+    "Let x be the occupied fraction of surface sites. Insertion needs a vacancy and extraction needs an occupied site. For symmetric charge transfer at fixed electrolyte concentration and temperature, a simple model makes the exchange current density proportional to the square root of the product of the two fractions.{weng}",
+    "=formj",
+    "Both the prefactor k and the exchange current density have units of A/m². At illustrative occupancies of 99% and 96%, the square root rises from about 0.10 to about 0.20. The occupied fraction changed by only three percentage points, but vacancies quadrupled from 1% to 4%. Near half occupancy the same shift has little effect.{weng}",
+    "In NMC, lithium mobility inside the particles also depends on composition. Weng and colleagues tested each electrode separately against lithium metal. The steep rise in resistance near the end of discharge appeared on the positive side. Our example illustrates one source of sensitivity. It cannot predict a halving of the measured resistance.{weng}",
+    "## Compare the voltage after ten seconds at 5% and 90% charge",
+    "A production line cannot easily inspect individual crystals. It can briefly draw current and record how far the terminal voltage falls. Divide the change from just before the current step to ten seconds later by the size of the step. Using magnitudes avoids dependence on the current sign convention.{weng}",
+    "=formr",
+    "With voltage in mV and current in A, the result is in mΩ. Ten seconds allow interfacial reactions and concentration gradients near the particle surface to contribute alongside the immediate ohmic drop. The observation time is part of the measurement. Use the room-temperature means in the table to compare the two groups.{weng}",
+    "@formpulse",
+    "At 5% SOC the baseline and fast groups measured 139.7 and 130.0 mΩ. For a hypothetical 1 A step with constant resistance, their voltage drops differ by 9.7 mV. At 90% SOC the means were 23.6 and 23.9 mΩ. The gap reverses sign and shrinks to just 0.3 mV. The authors found no statistically significant difference at that SOC.{weng}",
+    "For fast-formed cells at 45 °C, the mean resistance at 5% SOC was 43.8 mΩ. That is 86.2 mΩ below the room-temperature mean. A factory comparing cells that arrive warm with cells that have cooled in a queue could easily mistake a temperature effect for a process change.{weng}",
+    "## Which step should go faster?",
+    "Near the end of discharge, a small difference left by formation becomes easier to detect. Would choosing a shorter process always extend life? That depends in part on which operation gets shorter.{weng raman}",
+    "A US patent application by Wood and colleagues describes repeated shallow excursions at high cell voltage in an example involving silicon. This saves the time of traversing the entire range while retaining time for reactions at selected potentials. The filing describes a process design. It does not establish its use at any particular automotive plant.{wood}",
+    "A team including Stanford and the Toyota Research Institute separated the effects of current and temperature. They tested 186 pouch cells under 62 formation conditions. Each cell paired single-crystal NMC532 with synthetic graphite. The digits give the atomic ratio of nickel, manganese and cobalt in the positive electrode.{cui slac}",
+    "Higher current on the first charge extended cycle life by 50% on average. The team traced this benefit to a loss of cyclable lithium that shifted the composition range each electrode subsequently traversed. They attributed the benefit of elevated formation temperature to a more protective film. Two routes led to longer life.{cui slac}",
+    "@formcases",
+    "In the 2026 study in the last row, the positive electrode was a derivative of lithium manganese iron phosphate. The researchers probed interfacial molecular environments using Raman scattering and separated processes with different response times using impedance spectroscopy. Together the measurements revealed changes that a voltage trace alone would miss.{raman}",
+    "At C/10, the signatures associated with contact and interphase resistance stabilized after about 1.5 cycles. The team tested stopping the usual three slow cycles early and, separately, keeping the slow charge but discharging at C/2. The latter increased discharge current fivefold. Both gave comparable performance to the baseline, with time savings of up to 60%.{raman}",
+    "The 50% gain counts extra cycles in service tests. The 60% saving concerns time on formation equipment. Neither experiment tested whether routinely fast-charging a car would extend its life. The first film has already formed by the time the car reaches its owner.{cui raman}",
+    "## How far ahead can a ten-second test see?",
+    "In Fig. 3 of Weng and colleagues’ paper, the correlation between resistance at 5% SOC and cycle life was −0.84 at both room temperature and 45 °C, with 20 cells per temperature. At 90% SOC the same cells gave correlations of +0.28 and +0.38, respectively. Near empty, lower resistance tended to accompany longer life. But two well-separated groups can give a strong pooled correlation even if the rankings within each group are poor. A factory would like to identify early failures among cells made to the same specification.{weng}",
+    "Testing resources are limited. Prakash and colleagues compared ways of choosing which cells to follow to failure and which to evaluate using early predictions across five datasets. One concern for a production line is that stopping early could remove precisely the rare cells for which the predictions fail.{cost}",
+    "One way to test the signal would be to trace cells back to the centre and edges of an electrode roll. Randomly assign samples from each position to both formation procedures. Match temperature and rest time and measure resistance at 5% and 90% SOC. Reserve rolls coated on different days for validation and follow a random sample to failure regardless of predicted life.{dv cost}",
+    "Within each procedure, do cells with higher resistance at 5% SOC fade faster? If the relation vanishes on fresh rolls, the test can distinguish processes yet may fail to predict individual lives. To assess the energy available to a car, we would also integrate voltage over delivered charge on every discharge and sum the watt-hours over the cell’s life.{weng cost}",
+    "The first charge alone cannot determine a cell’s lifetime. Its current can shape the film on graphite and change how many vacancies remain in the positive electrode. It sets the starting point for hundreds of cycles. Lifetime also depends on the contacts made during drying, the ion pathways left after pressing and the temperatures in service. Linking the first voltage record to the history of each electrode makes it possible to ask whether the next ten thousand cells can match the one that lasted.{weng line cui}"
+  ],
+  "figures": {
+    "formfilm": {
+      "kind": "diagram",
+      "title": [
+        "黒鉛の端で、イオンと電子の行き先が分かれる",
+        "Ions and electrons take different paths at a graphite edge"
+      ],
+      "caption": [
+        "膜が育ったあとの断面。イオンは膜を通って層間に入り、電子は電解液に届きにくくなる。",
+        "Cross section after passivation. Ions can enter the galleries, while the film limits electron transfer to the liquid."
+      ],
+      "refs": "edge weng",
+      "args": []
+    },
+    "formdata": {
+      "kind": "table",
+      "title": [
+        "化成を短くした電池に残った違い",
+        "What changed after faster formation?"
+      ],
+      "caption": [
+        "Wengらの表1から。平均±標準偏差。抵抗は室温での10秒値。公称2.36 Ah、化成2通り、寿命試験は各温度・各工程10個。",
+        "From Weng et al., Table 1. Mean ± SD. Resistance after 10 s at room temperature. Nominal 2.36 Ah, ten cells per protocol per cycling temperature."
+      ],
+      "refs": "weng",
+      "args": [
+        [
+          "測定量|Metric",
+          "標準 56 h|Baseline, 56 h",
+          "短縮 14 h|Fast, 14 h"
+        ],
+        [
+          [
+            "放電量（mAh）|Discharge (mAh)",
+            "2,370 ± 11",
+            "2,362 ± 7"
+          ],
+          [
+            "損失（mAh）|Loss (mAh)",
+            "346 ± 27",
+            "369 ± 35"
+          ],
+          [
+            "効率（%）|Efficiency (%)",
+            "87.3 ± 0.9",
+            "86.5 ± 1.1"
+          ],
+          [
+            "残量5%（mΩ）|5% SOC (mΩ)",
+            "139.7 ± 2.9",
+            "130.0 ± 2.3"
+          ],
+          [
+            "残量90%（mΩ）|90% SOC (mΩ)",
+            "23.6 ± 0.1",
+            "23.9 ± 1.0"
+          ]
+        ]
+      ]
+    },
+    "formwindow": {
+      "kind": "diagram",
+      "title": [
+        "次のリチウムが入れる場所はどこか",
+        "Where can the next lithium ion go?"
+      ],
+      "caption": [
+        "放電末期の正極を拡大した模式図。丸はリチウムが占める位置、白抜きは空き。個数は説明用で、実測した占有率ではない。",
+        "Positive electrode near the end of discharge. Filled sites contain lithium and open circles denote vacancies. Counts are illustrative."
+      ],
+      "refs": "weng dv",
+      "args": []
+    },
+    "formpulse": {
+      "kind": "trial",
+      "title": [
+        "電圧の落ち幅にどれだけ差がつくか",
+        "How far apart are the voltage drops?"
+      ],
+      "caption": [
+        "標準と短縮の電圧降下の差を絶対値で表示。室温の平均抵抗を固定した試算。棒の上限はともに10 mV。",
+        "Absolute difference between the baseline and fast groups. Calculation holds mean room-temperature resistances fixed. Both scales end at 10 mV."
+      ],
+      "refs": "weng",
+      "args": [
+        "電流の変化幅|Current step",
+        0.2,
+        1,
+        0.1,
+        1
+      ]
+    },
+    "formcases": {
+      "kind": "table",
+      "title": [
+        "三つの研究は何を速めたのか",
+        "What did each study speed up?"
+      ],
+      "caption": [
+        "各研究の対照条件との比較。寿命の基準や正極材料が異なる。時間短縮率と寿命の伸び率は別の量。",
+        "Each comparison uses its own control. Cathodes and endpoints differ. Time saved and gain in cycle life measure different quantities."
+      ],
+      "refs": "weng cui raman",
+      "args": [
+        [
+          "電極・研究|Cell and study",
+          "変えた操作|Protocol change",
+          "比較した結果|Outcome"
+        ],
+        [
+          [
+            "NMC／黒鉛、Wengら|NMC/graphite, Weng et al.",
+            "化成56時間を14時間に|Formation from 56 to 14 h",
+            "容量70%まで100回超延長|Over 100 more cycles to 70% capacity"
+          ],
+          [
+            "NMC532／黒鉛、Cuiら|NMC532/graphite, Cui et al.",
+            "初回の充電電流を増加|Higher first charge current",
+            "寿命が平均50%延長|50% longer cycle life on average"
+          ],
+          [
+            "リン酸塩系／黒鉛、Nedsaengtipら|Phosphate/graphite, Nedsaengtip et al.",
+            "往復を減らす、または放電を速める|Fewer cycles or faster discharge",
+            "化成時間を最大60%短縮|Up to 60% less time in formation"
+          ]
+        ]
+      ]
+    }
+  }
+}

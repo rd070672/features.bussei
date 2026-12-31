@@ -139,6 +139,9 @@ ai-discovery/replication ai batteries electrochemistry
 industry/carbonisation carbon structure mechanics
 industry/fibre-interface carbon interfaces polymers
 industry/delamination carbon failure mechanics
+industry/electrode-drying batteries polymers interfaces
+industry/calendering batteries carbon electrochemistry
+industry/cell-formation batteries interfaces electrochemistry
 `
 export const articleTags=new Map(assignments.trim().split('\n').map(line=>{
   const [key,...tags]=line.trim().split(' ')

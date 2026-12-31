@@ -1,0 +1,285 @@
+{
+  "summary": [
+    "電極を薄くすれば、リチウムイオンが進む距離も短くなるはずです。それでも充電が遅くなることがあるのはなぜでしょうか。黒鉛の粒と粒の間をたどります。",
+    "A thinner coating shortens the distance to the back of an electrode. Why can charging still slow down? Follow the liquid paths between graphite particles."
+  ],
+  "sources": {
+    "bre": [
+      "https://onlinelibrary.wiley.com/doi/10.1002/ente.70491",
+      "Bredekamp et al., The Influence of Calendering on the Fast Charging Performance of a Graphite Anode Structured by Liquid Injection. Energy Technology (2026), Table 1, Figs. 3 and 8–9, rate tests and relaxation."
+    ],
+    "line": [
+      "https://www.hitachi-hightech.com/jp/ja/products/manufacturing-related/lithium-battery-solutions/kb/kb_jnl01.html",
+      "日立ハイテク「リチウムイオン電池製造工程と最新技術」、電極製造工程の塗工・乾燥とプレス。",
+      "Hitachi High-Tech, Lithium-ion battery manufacturing, coating, drying and pressing (in Japanese)."
+    ],
+    "land": [
+      "https://mediatum.ub.tum.de/doc/1651487/document.pdf#page=1",
+      "Landesfeind et al., Tortuosity Determination of Battery Electrodes and Separators by Impedance Spectroscopy. Journal of The Electrochemical Society 163 (2016), A1373, effective ionic conductivity and symmetric cells."
+    ],
+    "flip": [
+      "https://doi.org/10.1149/2.1021814jes",
+      "Morasch et al., Detection of Binder Gradients Using Impedance Spectroscopy and Their Influence on the Tortuosity of Li-Ion Battery Graphite Electrodes. Journal of The Electrochemical Society 165 (2018), A3459, effects of nonuniform pores."
+    ],
+    "choi": [
+      "https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.77918",
+      "Choi et al., Depth-to-Areal Staging Heterogeneity Preceding Lithium Plating in Graphite Anodes Revealed by Operando Imaging. Advanced Science (2026), porosity series, diffraction and optical microscopy."
+    ],
+    "kaji": [
+      "https://user.spring8.or.jp/resrep/?p=8129",
+      "加治ら「ラミネート型リチウムイオン電池のその場XRD測定」SPring-8/SACLA利用研究成果集 5、67、図2〜5。",
+      "Kaji et al., In-Situ XRD Study of Laminated Lithium Ion Batteries. SPring-8/SACLA Research Report 5, 67, Figs. 2–5."
+    ],
+    "tanso": [
+      "https://www.jstage.jst.go.jp/article/tanso/2022/302/2022_030205/_article/-char/ja/",
+      "「リチウムイオン電池負極用黒鉛材料の電気化学挙動に関する研究」炭素 302（2022）、黒鉛層間への挿入と脱離の電位。",
+      "Electrochemical behaviour of graphite as a negative electrode. Tanso 302 (2022), insertion and extraction potentials."
+    ],
+    "mu": [
+      "https://doi.org/10.1021/acs.analchem.0c00370",
+      "Umegaki et al., Nondestructive High-Sensitivity Detections of Metallic Lithium Deposited on a Battery Anode Using Muonic X-rays. Analytical Chemistry (2020), depth profiling."
+    ],
+    "kek": [
+      "https://resou.osaka-u.ac.jp/ja/research/2020/20200616_1",
+      "KEK・豊田中央研究所・大阪大学ほか「リチウムイオン電池電極に析出した金属リチウムをミュオンで検知」（2020年6月16日）、図1・2。",
+      "KEK, Toyota Central R&D Labs, Osaka University et al., Muonic X-ray detection of deposited lithium (16 June 2020), Figs. 1–2."
+    ],
+    "zank": [
+      "https://www.nature.com/articles/s41467-026-69002-1",
+      "Zankowski et al., Chemical staining for fundamental studies and optimization of binders in Li-ion battery negative electrodes. Nature Communications (2026), binder films before and after calendering."
+    ],
+    "sei": [
+      "https://www.jstage.jst.go.jp/article/tanso/2020/295/2020_029510/_article/-char/ja",
+      "「表面被膜存在下における黒鉛電極の反応場に関する研究」炭素 295（2020）、初回充電と界面被膜。",
+      "Tanso 295 (2020), graphite reaction sites and the interphase formed on first charge."
+    ]
+  },
+  "ja": [
+    "## 黒鉛の層を44マイクロメートル薄くする",
+    "電気自動車の電池に使える空間は限られている。同じ量の黒鉛を厚さ162 µmから118 µmまで押し縮めれば、空いた分にもっと材料を詰められる。充電するときにリチウムイオンが負極の奥まで進む距離も短くなる。それなら、できるだけ薄く押し固める方が得だろうか。{bre}",
+    "2026年にBredekampらが発表した実験では、電極を強く押し固めるほど、粒の隙間を満たした電解液の中をイオンが進むときの抵抗が増えた。入り口と出口の直線距離は縮んでいる。変わったのは、粒と粒の間の細い通路の方だった。{bre}",
+    "## ロールの間を通して何をそろえるか",
+    "乾燥炉を出た銅箔の上には、黒鉛の粒を結着剤でつないだ層が載っている。これを向かい合う二本のロールで挟んで送る。表面のでこぼこがならされ、粒が動き、隣同士の接触の仕方が変わる。この工程をロールプレス、あるいはカレンダー加工という。{line bre}",
+    "@calroll",
+    "押し固めた程度を知るには、電極を一定の面積に打ち抜いて重さを量り、銅箔の重さを差し引く。残った塗工層の質量を面積で割った値が目付け量だ。これをm、銅箔を除いた層の厚さをLとすると、空隙を含めた電極のかさ密度ρが分かる。{bre}",
+    "=calrho",
+    "Bredekampらの負極は、乾いた材料の質量の94％が黒鉛だ。黒鉛の粒径の中央値は19 µm。そこにカルボキシメチルセルロースを2％、日本ゼオン製のスチレンブタジエンゴムを3％、導電材を1％加えた。負極の片側で、1 cm²あたりの塗工層の質量を17.6 mg前後にそろえている。{bre}",
+    "@calload",
+    "例えば目付け量17.6 mg/cm²を0.0176 g/cm²、厚さ162.40 µmを0.016240 cmに直して前者を後者で割ると約1.08 g/cm³だ。表の1.10 g/cm³に近い。ただし、目付け量には全条件に共通の代表値を使った。厚さにもばらつきがあり、この計算から各試料の密度を厳密に再現することはできない。幅の広い電極では、厚さを測った場所と重さを量った場所が同じかどうかも効いてくる。{bre}",
+    "この負極の面積あたりの容量として、論文には約6 mAh/cm²とある。これを厚さで割ると、電極の塗工層1 cm³あたりでは、162.40 µmのとき約369 mAh、118.47 µmのとき約506 mAhになる。体積あたりに直すと約37％増えた一方、銅箔の同じ面積に載っている黒鉛の量は増えていない。{bre}",
+    "車の航続距離にもそのまま37％を掛けられるだろうか。実際のセルには正極とセパレーター、電解液、端子、容器も要る。しかもこの実験の正極は1 cm²あたり5 mAhで、負極の方が二割大きく設計されていた。正極から移せるリチウムの量が変わらなければ、負極を小さくしただけで一組の電極に蓄えられる電気量は増えない。{bre line}",
+    "## 隙間の量と、隙間のつながり方",
+    "乾いた塗工層を固体と空隙に分けよう。手掛かりになるのは、材料を混ぜる前の配合表だ。成分ごとに質量をその材料の真密度で割り、合計を塗工層の体積で割れば固体の体積分率になる。残りが空隙率εだ。{bre land}",
+    "=calpor",
+    "ここでwは各成分の質量分率、添字iを付けたρが各成分の真密度である。例えば、すべての固体を空隙なく集めたときの厚さが60 µmになる量を塗ったとしよう。実際の層が100 µmなら空隙率は40％だ。これを75 µmに押し縮めると、空隙の厚さに相当する分は40 µmから15 µmになり、空隙率は20％まで下がる。{bre}",
+    "同じ20％の隙間でも、表から奥まで直線で貫く穴が並ぶ場合と、平たい黒鉛の粒を何枚も回り込む場合とでは違う。黒鉛の平たい面が銅箔に平行になると、面に沿って進める通路が残っても、厚さ方向に進むには粒の縁まで行って次の隙間に入らなければならない。{bre land}",
+    "電解液だけのイオン伝導率をκとする。電極の見かけの断面積を使って同じ量を求め直すと、イオンが通れる部分が限られるため値が小さくなる。液で満たされた平行な直管の束なら、面積の減少分を空隙率で表せる。さらに通路の曲がりやくびれ、行き止まりの影響を、屈曲度因子τにまとめる。{land flip}",
+    "=calkappa",
+    "添字eは厚さ方向の実効値を表す。ここでのτは、顕微鏡で一本の小道をなぞって測った長さの比とは異なる。電解液だけを測ったときと、多孔質の層に染み込ませたときとの伝導率の比から、空隙率で説明できる分を取り除いた値だ。直線の通路なら1で、余分な抵抗が大きいほど増える。{land}",
+    "厚さを実効伝導率で割れば、抵抗に電極面積を掛けた量が求まる。これを面積抵抗と呼び、Rに添字Aを付けて表す。幅の違う電極どうしでも、同じ面積にどれだけ電流を流すかをそろえて比べられる。{land bre}",
+    "=calra",
+    "先ほどの100 µmと75 µmの例に、電解液の伝導率が1 S/m、どちらの屈曲度因子も2という仮定を加える。押す前の面積抵抗は0.0005 Ω·m²、すなわち5 Ω·cm²になる。押した後は7.5 Ω·cm²だ。通る距離が四分の三になっても、使える断面の割合が半分になったため、抵抗は差し引きで1.5倍に増えた。{land}",
+    "@calturn",
+    "実効伝導率を測るには、同じ負極を二枚向かい合わせ、リチウムが黒鉛に出入りする反応を抑えた条件で小さな交流を流す方法がある。周波数が高いと入り口に近い部分が主に応答し、ゆっくり変えると奥まで電荷がたまる。こうして周波数で変わる電圧の振幅と位相を、通路の抵抗と壁面にたまる電荷を細かく分けた回路に当てはめる。二枚の電極と、その間のセパレーターの寄与を分けて初めて、一枚の値になる。{land flip}",
+    "もし屈曲度因子まで2から4に増えれば、押した後は15 Ω·cm²になる。1 cm²に5 mAのイオン電流が層を端から端まで一様に通るとしたら、電位差は75 mVに相当する。実際に充電しているときは、イオンが途中の粒にも入るので、奥へ向かうイオン電流は次第に減る。この計算は抵抗の大きさを電圧で実感するための目安だ。{flip land}",
+    "## 黒鉛のどこから充電が進むのか",
+    "数十mVの差が気になるのは、リチウムが黒鉛の層の間に入る電位が、金属リチウムの電位に近いからだ。黒鉛に出入りするときの電位は、金属リチウムを基準にしておよそ0.25〜0.1 Vの領域にある。電池の両端で測る数Vの電圧に比べて小さく見える差が、負極の内部では意味を持つ。{tanso}",
+    "充電を急ぐと、セパレーターに近い側の粒が先にリチウムを受け取り、銅箔に近い側が取り残されることがある。細い通路に沿って電解液の電位が変わる上、塩の濃度にも勾配がつく。局所的な反応を進めるには平衡のときから電位を余分にずらす必要が生じる。このずれを過電圧という。{choi bre}",
+    "黒鉛の側には、どこまで充電が進んだかを知るための目印がある。炭素の網を重ねた隙間のうち、リチウムが豊富な層が何層おきに入るかで、結晶の繰り返しが変わる。二つの隙間に一つの割合でリチウム層が並ぶのがステージ2、すべての隙間に並ぶのがステージ1だ。理想的に詰まった場合の組成はそれぞれLiC₁₂とLiC₆になる。{kaji choi}",
+    "昭和電工と物質・材料研究機構の加治らは、放射光施設SPring-8でラミネート型の電池にX線を通し、約10秒の露光で回折像を得た。リチウムの出入りで黒鉛層の間隔が変わると、決まった角度で強く散乱するX線の山が移動したり、別の山が現れたりする。天然黒鉛と人造黒鉛では、山の幅にも差があった。{kaji}",
+    "回折では同時にいくつの段階が現れているかを調べられるが、広い範囲を一度に照らすと、どの場所が先に満ちたかは分かりにくい。そこで、充電につれて黒鉛の色が変わる性質を利用し、表面のどの粒から赤や金色が現れたかを顕微鏡で追う。{choi}",
+    "@calstage",
+    "2026年のChoiらの研究では、空隙率40％、30％、20％の負極を比較した。空隙率を小さくし、充電電流を大きくすると、まず電極の厚さ方向で充電の進み方に差が生じ、やがて表面にも斑点のようなむらが現れた。回折、光学像、電極内部の計算を組み合わせてたどった順序だ。{choi}",
+    "先に充電が進んだ場所では、黒鉛がリチウムを受け入れる余地が少なくなる。さらに局所の電位が下がると、リチウムイオンが電子を受け取って金属として表面に析出する反応も競い始める。電極全体の平均ではまだ充電の途中でも、場所によっては別の反応が始まる。Choiらは、充電の進んだ領域が析出の起点になりやすいと報告した。{choi}",
+    "注意したいのは、表面が金色に見えること自体は、金属リチウムの証拠にならないことだ。黒鉛がステージ1まで進めば、層の間にリチウムが入ったままでも金色に見える。元素分析でリチウムがあると分かっても、層の間にいるのか、金属になったのかという区別は残る。{choi mu}",
+    "豊田中央研究所の梅垣らが使ったのは、電子と同じ負の電荷を持ち、電子よりずっと重い粒子、ミュオンだ。負のミュオンが原子に捕らえられ、低いエネルギー状態に移ると、元素に固有のエネルギーのX線が出る。黒鉛に入ったリチウムと金属リチウムでは捕獲の起こりやすさが違い、金属側から強い信号を取り出せる。{mu kek}",
+    "研究チームは、片面に金属リチウムが付いた負極を裏返して別の負極と重ね、あえて析出した面の深さを変えた。茨城県の大強度陽子加速器施設J-PARCでミュオンの止まる深さを調整すると、金属を置いた位置の違いが信号に現れた。見たいものを既知の場所に移せる試料を用意したところに、この実験の工夫がある。{mu kek}",
+    "## イオンの通り道をつくると、かえって不利になる場合",
+    "そこで、はじめから厚み方向にイオンの通り道をつくっておいたらどうだろう。冒頭のBredekampらは、銅箔に塗ったばかりのぬれた負極に液を注入し、粒子を横へ押しのけ、穴の中心が正三角形の頂点に並ぶようにした。乾かしてからロールで押し、同じ平均密度で穴を設けなかった負極と比べた。{bre}",
+    "比較の物差しは、ゆっくり電池をならした後に取り出せた容量に対して、速く充電した後にどれだけの容量を放電で取り出せたかだ。正極の設計容量を一時間で充電する電流を1 Cとする。例えば正極が5 mAh/cm²なら1 Cは5 mA/cm²だ。上限電圧に早く達して充電を終えれば、一時間分の電気量は入らない。{bre}",
+    "@calholes",
+    "平均密度1.10 g/cm³では、穴を設けた方が0.5〜2 Cの範囲で約2〜4％不利だった。ところが、1.30と1.50 g/cm³では1 Cのときに約一割有利になった。違う密度の試料を直接割り算した数字ではない。それぞれ同じ密度の電極どうしで、通路をつくった効果を見ている。{bre}",
+    "粒を取り去らずに穴を開けたので、その分だけ穴と穴の間に粒が集まる。通路をまっすぐ下りられても、そこから横に進んで黒鉛に届くのが難しくなる。初めから隙間が多い電極なら、わざわざ縦の通路を増やす利点は小さい。一方、押し固めた電極では、横に進む負担を引き受けても、奥へ抜ける道を残す価値が出てくる。{bre}",
+    "さらに2 Cを超える領域では、負極を変えてもセル全体で見た差は小さくなった。著者らは、組み合わせた正極での電子の通りにくさを一因に挙げている。この説明を試すなら、同じ負極に対して正極だけの厚さや導電材の分布を変え、どの電流で差が消えるかを見たい。{bre}",
+    "## 工場で測った厚さを、充電の結果に結びつける",
+    "長い電極を量産するとき、ロールから出てきた厚さがどこでも同じなら、合格にしてよいだろうか。同じ厚さでも、乾燥前に塗った量が多かった場所は密度が高い。乾燥時に表面へ結着剤が偏っていた場所では、同じ密度まで押しても入り口が狭いかもしれない。さらに、乾いたときに黒鉛を覆っていた高分子の膜が、ロールを通った後に細かく分断される様子も観察されている。{flip zank}",
+    "プレスで薄くなった場所を見つけたら、まずその場所の目付け量をプレス前の記録で確かめ、プレス後の厚さと対にしたい。次に両方がそろった場所を何か所か選び、電解液を含ませて測った面積抵抗と、一定の電流で充電した後の放電容量を重ねてみる。厚さも重さも同じなのに容量が落ちた場所で抵抗が高ければ、今度は通路の形を調べる理由ができる。{bre land}",
+    "押し固めて電極が薄くなっても、イオンの通る断面がそれ以上に小さくなると、急速充電はかえって難しくなる。イオンが実際に進める道を残せたかどうかは、厚さだけでは分からない。そして、この道ができた電池も、出荷前に初めて電流を流すと、黒鉛の表面にもう一つ、イオンの通り抜ける薄い膜が生まれる。{line sei}"
+  ],
+  "en": [
+    "## Taking 44 micrometres off a graphite coating",
+    "Space in an electric vehicle battery is limited. Compressing the same graphite coating from 162 to 118 µm could free space for more material. Lithium ions also have a shorter distance to travel to the back of the negative electrode during charge. Should we press it as thin as possible?{bre}",
+    "In a study published in 2026, Bredekamp and colleagues found that stronger compaction increased the resistance to ionic transport through the liquid filling the pores. The straight-line distance had shrunk. The connecting passages had changed too.{bre}",
+    "## What the rollers control",
+    "A copper web leaves the dryer carrying a layer of graphite held together by binder. Passing the web between two opposed rollers smooths surface peaks, moves particles and changes their contacts. This operation is known as calendering.{line bre}",
+    "@calroll",
+    "To measure compaction, punch out a known area and subtract the mass of the copper. Divide the remaining coating mass by area to obtain the mass loading m. With coating thickness L, also excluding copper, this gives bulk density ρ including pores.{bre}",
+    "=calrho",
+    "Graphite made up 94% of the dry coating by mass, with a median particle size of 19 µm. The remainder was 2% carboxymethyl cellulose, 3% styrene–butadiene rubber supplied by Zeon in Japan, and 1% conductive additive. Mass loading was about 17.6 mg/cm².{bre}",
+    "@calload",
+    "Divide 0.0176 g/cm² by 0.016240 cm and the result is about 1.08 g/cm³, close to the reported 1.10. We used one representative loading across all conditions. With thickness also varying, this estimate cannot recover individual densities exactly. On a wide sheet it also matters whether mass and thickness were measured at the same location.{bre}",
+    "The reported areal capacity is about 6 mAh/cm². Dividing by thickness gives about 369 mAh per cubic centimetre of coating at 162.40 µm and 506 mAh at 118.47 µm. This is a gain of about 37% per unit volume with no extra graphite per unit area of foil.{bre}",
+    "Would vehicle range rise by the same 37%? The cell also needs a positive electrode, separator, electrolyte, terminals and housing. The test positive electrode provided 5 mAh/cm², giving the negative electrode a 20% capacity margin. Shrinking one coating cannot by itself increase the charge available from the opposite electrode.{bre line}",
+    "## Pore volume and pore connectivity",
+    "Think of the dry coating as solids and voids. Estimate the volume occupied by each solid by dividing its mass by its true density. Add those volumes and divide by total coating volume to get the solid fraction. The rest is the porosity ε.{bre land}",
+    "=calpor",
+    "Here w is the mass fraction of a component and ρ with subscript i is its true density. Suppose the solids alone would occupy 60 µm. A coating 100 µm thick has 40% porosity. Compressing it to 75 µm changes the equivalent void thickness from 40 to 15 µm and brings porosity down to 20%.{bre}",
+    "At 20% porosity, an array of straight channels differs from a maze of flat graphite particles. Where broad particle faces lie parallel to the foil, liquid paths can remain open along the sheet. To advance through its thickness, ions may have to move sideways to an edge before entering the next gap.{bre land}",
+    "Let κ be the ionic conductivity of the liquid alone. The effective value based on the whole electrode area is lower because only part of that area conducts ions. Porosity accounts for the loss of cross-section in a bundle of straight, liquid-filled pores. A tortuosity factor τ captures further effects of detours, constrictions and dead ends.{land flip}",
+    "=calkappa",
+    "The subscript e denotes an effective through-plane value. Here τ is a transport factor. Divide the conductivity of the free liquid by that of the soaked layer and multiply by porosity to remove the area effect. It is one for straight parallel pores and grows with extra resistance. Tracing one path in a micrograph gives a different quantity.{land}",
+    "Divide thickness by effective conductivity to obtain resistance multiplied by electrode area. Denote this area-specific resistance by R with subscript A. It is useful for comparing electrodes of different widths at equal current per unit area.{land bre}",
+    "=calra",
+    "Return to the 100 and 75 µm layers and assume 1 S/m for the electrolyte and a tortuosity factor of two for both. The original area-specific resistance is 0.0005 Ω·m², equivalent to 5 Ω·cm². After pressing it is 7.5 Ω·cm². The path is three quarters as long, but half the fraction of area is available. Resistance rises by a factor of 1.5.{land}",
+    "@calturn",
+    "One measurement uses two identical electrodes facing each other and a small alternating current under conditions suppressing lithium insertion. High frequencies probe mainly the entrance. Slower oscillations allow charge to build up deeper inside. A distributed circuit of pore resistance and wall capacitance is fitted to the frequency-dependent amplitude and phase. The separator and both electrodes must be accounted for to extract the resistance of a single coating.{land flip}",
+    "If compression also raises the tortuosity factor from two to four, the value reaches 15 Ω·cm². A uniform ionic current density of 5 mA/cm² across the entire layer would correspond to 75 mV. During charging, ions enter particles along the way, so less ionic current continues towards the back. The calculation gives a voltage scale.{flip land}",
+    "## Different parts of the graphite charge at different rates",
+    "Tens of millivolts matter because lithium enters graphite at a potential close to that of metallic lithium. Much of the insertion and extraction occurs around 0.25 to 0.1 V versus lithium metal. A shift that looks small beside the several volts across a cell matters locally at the negative electrode.{tanso}",
+    "During rapid charge, particles near the separator can fill first while those near the copper lag behind. Electrolyte potential varies along narrow pathways and a salt concentration gradient develops. Driving a local reaction requires a displacement of the interfacial potential from equilibrium, called overpotential.{choi bre}",
+    "Graphite offers an internal marker of charging. As lithium-rich layers occupy galleries between carbon sheets, their spacing changes the crystal repeat. A lithium layer in every other gallery gives stage 2. Occupying every gallery gives stage 1. The corresponding ideal compositions are LiC₁₂ and LiC₆.{kaji choi}",
+    "Kaji and colleagues at Showa Denko and NIMS passed synchrotron X-rays through laminated cells at SPring-8. Exposures of about ten seconds yielded diffraction patterns. Changes in gallery spacing shifted reflections and produced new peaks. Natural and artificial graphite also differed in peak width.{kaji}",
+    "Diffraction identifies coexisting stages. A large beam, however, averages over many particles. Optical microscopy exploits the colour changes of graphite during charging to locate the first red and gold regions at the surface.{choi}",
+    "@calstage",
+    "In 2026 Choi and colleagues compared electrodes with 40%, 30% and 20% porosity. At lower porosity and higher charging rates, a gradient first developed through the thickness, followed by uneven patches across the surface. The team inferred this sequence by combining diffraction, optical imaging and electrode-scale simulations.{choi}",
+    "The most advanced regions have fewer available insertion sites. As local potential falls, deposition of lithium metal can compete with insertion. A new reaction can thus begin while the average electrode is still partway through charge. Choi and colleagues reported preferential nucleation of metal in the more advanced regions.{choi}",
+    "A gold patch alone cannot identify lithium metal. Stage 1 graphite looks golden even when lithium resides between its sheets. Detecting the element lithium also leaves its chemical state unresolved.{choi mu}",
+    "Umegaki and colleagues at Toyota Central R&D Labs used negative muons, particles with the electron’s charge but much greater mass. A captured muon emits characteristic X-rays as it descends through atomic energy levels. Capture probabilities differ markedly for lithium in graphite and in the metal, making the metallic contribution stand out.{mu kek}",
+    "The team reversed an electrode carrying metal on one face and stacked it with another electrode to change the depth of the deposit. At J-PARC in Ibaraki they varied the muon stopping depth. The signal followed the position of the metal. The crucial control was a sample in which they could deliberately move the feature they wanted to detect.{mu kek}",
+    "## When adding channels costs capacity",
+    "Could we build through-plane paths in advance? Bredekamp and colleagues injected liquid into the wet coating, displacing particles sideways to leave a triangular array of holes. They dried and calendered the electrodes, then compared them with plain electrodes at matched average density.{bre}",
+    "The comparison used discharge capacity after fast charging, normalised to the available capacity after low-rate conditioning. A current that would fill the nominal positive electrode in one hour is 1 C. For 5 mAh/cm² that means 5 mA/cm². Reaching the voltage limit early can end charging before an hour’s worth of charge enters.{bre}",
+    "@calholes",
+    "At 1.10 g/cm³ the patterned electrodes performed about 2–4% worse over 0.5–2 C. At both 1.30 and 1.50 g/cm³ they did about 10% better at 1 C. Each comparison is between designs at the same density. It measures the benefit of adding paths within a density group.{bre}",
+    "No particles were removed. Material displaced from each hole crowded into the neighbouring region. A vertical shortcut can therefore make lateral access harder. Extra channels offer little benefit in an already open network. In dense coatings the advantage of reaching the back can outweigh the new lateral resistance.{bre}",
+    "Above 2 C the two negative electrodes made little difference to full-cell performance. The authors suggested a limit on electronic transport in the positive electrode. One test would vary its thickness or conductive network while keeping the negative electrode fixed, then look for a shift in the current at which the advantage disappears.{bre}",
+    "## Matching thickness on the line to charge tests",
+    "Is constant thickness enough to accept an entire roll? A heavier loading makes a denser spot at the same thickness. Surface enrichment of binder may constrict entrances even at equal density. Microscopy has also shown thin polymer films coating graphite after drying breaking into fragments during calendering.{flip zank}",
+    "At each location where pressing thinned the coating, pair the post-press thickness with mass loading before pressing. Select sites matched on both quantities. Compare wetted area-specific resistance with discharge capacity after a common charge rate. Where capacity falls and resistance rises at equal loading and thickness, pore geometry is worth examining next.{bre land}",
+    "Fast charging can get harder if pressing reduces the cross section available to ions more than it shortens their journey. Thickness alone cannot tell us whether usable paths survived. Even after the pores are in place, the first charge at the factory creates one more thin layer on graphite that ions must cross.{line sei}"
+  ],
+  "figures": {
+    "calroll": {
+      "kind": "diagram",
+      "title": [
+        "乾燥後の電極をロールで挟む",
+        "Pressing the dry coating"
+      ],
+      "caption": [
+        "銅箔を除いた厚さを比較する断面図。粒を減らさずに隙間を狭めた模式図。",
+        "Section through a coating before and after compaction. The same particles occupy less space above the copper."
+      ],
+      "refs": "line bre",
+      "args": []
+    },
+    "calload": {
+      "kind": "table",
+      "title": [
+        "同じ目付け量で厚さを変えた負極",
+        "The same loading at different thicknesses"
+      ],
+      "caption": [
+        "原報の表1。目付け量17.6 ± 0.2 mg/cm²。厚さはµm、かさ密度はg/cm³。±は原表の表記。",
+        "From Table 1, loading 17.6 ± 0.2 mg/cm². Thickness in µm and density in g/cm³. Spreads as reported."
+      ],
+      "refs": "bre",
+      "args": [
+        [
+          "試料|Sample",
+          "厚さ|Thickness",
+          "かさ密度|Density"
+        ],
+        [
+          [
+            "V1",
+            "181.69 ± 4.0",
+            "0.98 ± 0.01"
+          ],
+          [
+            "V2",
+            "162.40 ± 2.1",
+            "1.10 ± 0.02"
+          ],
+          [
+            "V3",
+            "137.61 ± 1.9",
+            "1.30 ± 0.02"
+          ],
+          [
+            "V4",
+            "118.47 ± 1.8",
+            "1.50 ± 0.02"
+          ]
+        ]
+      ]
+    },
+    "calturn": {
+      "kind": "trial",
+      "title": [
+        "同じ空隙率で通りにくさを変える",
+        "Change tortuosity at fixed porosity"
+      ],
+      "caption": [
+        "厚さ75 µm、空隙率20％、電解液1 S/m。5 mA/cm²が全厚を通る仮定。棒の上限は20 Ω·cm²と100 mV。",
+        "75 µm, 20% porosity, electrolyte at 1 S/m. Assume 5 mA/cm² across the full thickness. Scales end at 20 Ω·cm² and 100 mV."
+      ],
+      "refs": "land bre",
+      "args": [
+        "屈曲度因子|Tortuosity factor",
+        1,
+        5,
+        0.25,
+        4
+      ]
+    },
+    "calstage": {
+      "kind": "diagram",
+      "title": [
+        "黒鉛の隙間を一つおきに満たす",
+        "Filling alternate galleries"
+      ],
+      "caption": [
+        "黒鉛層の断面。赤い丸はリチウム層の位置を示す。粒子数と層間隔は模式的。",
+        "Section through graphite. Orange dots mark occupied lithium layers. Counts and spacings are schematic."
+      ],
+      "refs": "kaji choi",
+      "args": []
+    },
+    "calholes": {
+      "kind": "table",
+      "title": [
+        "通路を設けた効果は密度で逆転する",
+        "The benefit of channels changes sign"
+      ],
+      "caption": [
+        "原報の図8と本文。各行は同じ平均密度の無加工品に対する容量の差の概数。測定した電流範囲に注意。",
+        "Approximate capacity differences versus unpatterned controls at matched density, from Fig. 8 and text. Note the rate for each row."
+      ],
+      "refs": "bre",
+      "args": [
+        [
+          "密度 (g/cm³)|Density (g/cm³)",
+          "充電|Rate",
+          "容量差|Difference"
+        ],
+        [
+          [
+            "1.10",
+            "0.5–2 C",
+            "−2〜−4%|−2 to −4%"
+          ],
+          [
+            "1.30",
+            "1 C",
+            "約 +10%|≈ +10%"
+          ],
+          [
+            "1.50",
+            "1 C",
+            "約 +10%|≈ +10%"
+          ]
+        ]
+      ]
+    }
+  }
+}

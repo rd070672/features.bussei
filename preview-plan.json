@@ -266,6 +266,22 @@
           "industry-delamination"
         ],
         "date": "2027-01-01"
+      },
+      {
+        "id": "batteries",
+        "name": "車載電池と電極製造",
+        "focus": "塗って乾かし、押し固め、初めて充電する。製造工程が容量や寿命をどう変えるかを追います。",
+        "topics": [
+          "電極を速く乾かすと、接着剤はどこへ行くのか",
+          "電極を押し固めると、急速充電は難しくなるのか",
+          "電池の寿命は、最初の充電で決まるのか"
+        ],
+        "articles": [
+          "industry-electrode-drying",
+          "industry-calendering",
+          "industry-cell-formation"
+        ],
+        "date": "2027-01-01"
       }
     ]
   }
