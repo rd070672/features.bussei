@@ -24,7 +24,7 @@ test('熱負荷、補機の消費電力、CVケーブルの損失を別々に照
 for(const base of ['/','/en/'])test('第2章の通し番号・親子リンク・旧記事からの導線 '+base,()=>{
   const read=path=>readFileSync('dist'+base+path+'index.html','utf8')
   assert.ok(read('future/electrolysis/').includes('rel="next" href="'+base+'future/solid-cell/"'))
-  assert.ok(read('').includes('href="'+base+'future/solid-cell/"'))
+  assert.ok(read('future/').includes('href="'+base+'future/solid-cell/"'))
   for(const [i,name] of ['solid-cell','pipeline','cable'].entries()){
     const html=read('future/'+name+'/')
     assert.ok(html.includes('data-number="0'+(i+4)+'"'))

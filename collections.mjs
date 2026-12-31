@@ -20,8 +20,6 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
   const topics=chapters.flatMap(c=>c.topics)
   const available=topics.filter(r=>r.article)
   for(const {article,title} of available)if(!bySlug.has(article))bySlug.set(article,{title})
-  const publishedCount=1+minerals.reduce((n,row)=>n+(row.articles?.length||0),0)
-  const progress=choose('序章を含めて'+publishedCount+'本公開中',publishedCount+' articles available')
   const summary=groups.map((group,i)=>{
     const total=group.flatMap(c=>c.topics).length
     return choose(`特集 第${i+1}回　序章＋全${group.length}章・${total}テーマ`,
@@ -39,13 +37,14 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     const open=index?` href="${href(section.id)}"`:''
     if(section.chapters){
       const {photo}=section
-      const label=choose('予告','Preview')
+      const active=section.chapters.some(ch=>ch.article)
+      const label=active?choose('第1・2章公開中','Chapters 1–2 available'):choose('予告','Preview')
       return `<${tag} class="series-cover upcoming ${section.id}"${open}>
         <div class="series-title">
           <div class="series-mark"><strong>${label} · ${summary[i]}</strong></div>
           <${h}>${t(section.title).replace(/(身近な製品の|AIは新材料を|日本の産業を)/,'$1<wbr>')}</${h}>
           <p>${t(section.description)}</p>
-          ${index?`<span class="open-series">${choose('予告を見る','View preview')}${arrow}</span>`:''}
+          ${index?`<span class="open-series">${active?t('目次を見る'):choose('予告を見る','View preview')}${arrow}</span>`:''}
         </div>
         <img src="/${section.art}" width="${photo.width}" height="${photo.height}" alt="${choose(photo.ja,photo.en)} · ${photo.author} · ${photo.license}">
       </${tag}>`
@@ -63,22 +62,13 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     </${tag}>`
   }
   const sources=`<aside><h2>${t('データと出典について')}</h2><p>${t('各記事では、図表と本文に原著論文や公的統計などの出典を示します。実測値、推計値、予測値を区別し、対象年、単位、比較条件、集計方法を明記します。')}</p><p><a href="https://commons.wikimedia.org/wiki/File:Chuquicamata_Mine_Panorama.jpg">${choose('表紙写真　チリのチュキカマタ銅鉱山（2015年）','Cover photograph of the Chuquicamata mine in Chile (2015)')}</a> · Berg2 / Wikimedia Commons · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> ${choose('（トリミング・色調調整）','(cropped and toned)')}</p></aside>`
-  function shortcuts(section,i){
-    const links=groups[i].map((group,j)=>{
-      return `<a href="${href(section.id)}#${group.id}"><span class="chapter-label">${chapter(j)}</span><strong>${t(group.heading??group.name)}</strong>${arrow}</a>`
-    }).join('')
-    const archive=plan.map(g=>`<a hidden id="${g.id}" data-subject href="${href(section.id)}#${g.id}">${t(g.name)}</a>`).join('')
-    const cross=i===2?`<div class="preview"><p>${choose("序章と全4章・12テーマを公開中","Introduction and all twelve articles in four chapters")}</p><a href="${href(futureIntro)}">${t(futureTitle)}${arrow}</a>${futureChapters.map(({topics:[first]})=>`<a href="${href(first.article)}">${t(first.title)}${arrow}</a>`).join('')}</div>`:i===1?`<div class="preview"><p>${status}</p><a href="${href(introId)}"><small>${choose("序章","Intro")}</small> ${t(introTitle)}${arrow}</a>${available.slice(0,1).map(({article})=>`<a href="${href(article)}">${t(bySlug.get(article).title)}${arrow}</a>`).join("")}</div>`:`<div class="preview"><p>${progress}</p><a href="${href('atlas')}">${t(bySlug.get('atlas').title)}${arrow}</a></div>${archive}`
-    return `<section class="shortcuts ${section.id}">
-      <h2><span>${t(section.title)}</span>${t('章から探す')}</h2>
-      <nav aria-label="${t(section.title)}${choose('の目次',' contents')}">${links}</nav>${section.chapters?'':cross}
-    </section>`
-  }
+  // Preserve old archive fragments without duplicating the chapter lists.
+  const legacyLinks=plan.map(g=>`<a hidden id="${g.id}" data-subject href="${href(first.id)}#${g.id}">${t(g.name)}</a>`).join('')
   const hub=`<main class="bussei-frame features hub">
     <header><h1>${choose('Features <span>特集</span>','Features')}</h1><p>${wrap(t('物質と社会のつながりを、データと図解で読み解きます。'))}</p></header>
     <div class="series-grid">${collections.slice(0,3).map((s,i)=>banner(s,i,true)).join('')}</div>
     <div class="series-grid announcements">${previews.map(s=>banner(s,collections.indexOf(s),true)).join('')}</div>
-    <div class="series-grid indices">${collections.map(shortcuts).join('')}</div>
+    ${legacyLinks}
   </main>`
   function collection(section,i,body){
     const sibling=collections[i===0?1:i-1]
@@ -102,13 +92,14 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     const credit=`<aside class="photo-credit"><h2>${choose('表紙写真','Cover photograph')}</h2>
       <p><a href="${photo.source}">${choose(photo.ja,photo.en)}</a> · ${photo.author} (${photo.year}) · Wikimedia Commons · <a href="${photo.terms}">${photo.license}</a>
       ${choose('（写真の一部を切り出し、紺色を重ねて表示）','(cropped and displayed with a navy overlay)')}</p></aside>`
+    const active=section.chapters.some(ch=>ch.article)
     const intro=`<div class="prize-intro"><small>${choose('序章','Introduction')}</small><strong>${t(section.intro)}</strong>
-      <span>${choose('序章と各章の記事は準備中です。','The introduction and articles are in preparation.')}</span></div>`
+      <span>${active?choose('序章と第3〜5章は準備中です。','The introduction and chapters 3–5 are in preparation.'):choose('序章と各章の記事は準備中です。','The introduction and articles are in preparation.')}</span></div>`
     return intro+'<div class="chapters planned">'+section.chapters.map((group,i)=>
       `<section class="chapter" id="${group.id}">
-        <h2><span>${chapter(i)}</span>${t(group.name)}</h2>
+        <h2><span>${chapter(i)}</span>${group.article?`<a href="${href(group.article)}">${t(group.name)}${arrow}</a>`:t(group.name)}</h2>
         <p>${t(group.focus)}</p>
-        <ol>${group.topics.map((title,j)=>`<li><small>${i+1}-${j+1}</small><h3>${t(title)}</h3></li>`).join('')}</ol>
+        <ol>${group.topics.map((title,j)=>`<li><small>${i+1}-${j+1}</small><h3>${group.article?`<a href="${href(group.article)}#${group.anchors[j]}">${t(title)}${arrow}</a>`:t(title)}</h3></li>`).join('')}</ol>
       </section>`).join('')+'</div>'+credit
   }
   function library(group){

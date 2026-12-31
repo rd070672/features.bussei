@@ -15,7 +15,7 @@
     "intro": "一つの製品に、なぜ何種類もの材料を使うのか",
     "chapters": [
       {
-        "id": "writing",
+        "id": "writing", "article": "products-writing", "anchors": ["ink","pencil","rubber"], "title": "書く、消す。線はどこへ行くのか",
         "name": "書く、消す",
         "focus": "紙に残るものと、紙から離れるものを見比べます。",
         "topics": [
@@ -25,7 +25,7 @@
         ]
       },
       {
-        "id": "kitchen",
+        "id": "kitchen", "article": "products-kitchen", "anchors": ["flask","pan","glass"], "title": "台所でたどる熱の通り道",
         "name": "温度を保つ、熱を伝える",
         "focus": "熱の通り道を、容器の断面に沿ってたどります。",
         "topics": [

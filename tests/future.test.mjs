@@ -38,7 +38,7 @@ for(const prefix of ['','en/'])test('第3特集の序章、目次、原典と日
   assert.deepEqual([...article.matchAll(/data-flux="(\d+)"/g)].map(m=>Number(m[1])*100),[1000,2000,3000])
   assert.equal((main.match(/<small>(準備中|In preparation)<\/small>/g)||[]).length,0)
   for(const {id,topics} of futureChapters){
-    assert.ok(hub.includes('href="/'+prefix+'future/#'+id+'"')&&main.includes('id="'+id+'"'))
+    assert.ok(main.includes('href="#'+id+'"')&&main.includes('id="'+id+'"'))
     for(const row of topics){
       const item=main.split('<li id="'+row.id+'"')[1].split('</li>')[0]
       assert.ok(item.includes('href="'+row.url+'"'))

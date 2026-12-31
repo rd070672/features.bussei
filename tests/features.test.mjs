@@ -56,7 +56,7 @@ for(const prefix of ['','en/'])test('特集一覧と二つの目次、既刊・�
   }
   assert.equal((second.match(/<small>(準備中|In preparation)<\/small>/g)||[]).length,prizes.flatMap(c=>c.topics).filter(r=>!r.article).length)
   for(const chapter of prizes){
-    assert.ok(main(html).includes('href="'+base+'nobel/#'+chapter.id+'"'))
+    assert.ok(second.includes('href="#'+chapter.id+'"'))
     for(const item of chapter.topics){
       const block=second.split('<li id="'+item.id+'"')[1].split('</li>')[0]
       if(item.article){

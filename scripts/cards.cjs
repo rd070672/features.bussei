@@ -6,7 +6,8 @@ const read=f=>fs.readFileSync(f,'utf8')
 ;(async()=>{
   const browser=await chromium.launch({channel:'msedge',headless:true})
   const {energyArt}=await import('../future-energy-art.mjs')
-  const {routes,futureStories}=await import('../routes.mjs')
+  const {routes,futureStories,productChapters}=await import('../routes.mjs')
+  const {productArt}=await import('../product-art.mjs')
   const ids=new Map([...routes].map(([id,path])=>[path,id]))
   const {illustration}=await import('../art.mjs')
   const previews=require('../preview-plan.json')
@@ -31,7 +32,7 @@ const read=f=>fs.readFileSync(f,'utf8')
       const photo=preview?.art||(west?'west-cover.jpg':slug==='nobel-materials'?'nobel-cover.webp':!slug||slug==='materials'?'chuquicamata.webp':null)
       const focus={'nobel-materials':'50% 4%',products:'36% 40%','ai-discovery':'46% 95%',industry:'58% 60%'}[slug]||'center'
       const graphic=photo?`<img style="width:530px;height:345px;opacity:.9;filter:saturate(.88);object-fit:cover;object-position:${focus};mask-image:linear-gradient(90deg,transparent,#000 40%)" src="data:image/${west?'jpeg':'webp'};base64,${fs.readFileSync(photo).toString('base64')}">`:
-        energy?energyArt(energy.id):slug==='atlas'?read('cover.svg'):illustration(slug)
+        productChapters.some(c=>c.article===slug)?productArt(slug):energy?energyArt(energy.id):slug==='atlas'?read('cover.svg'):illustration(slug)
       const credit=preview?`${preview.photo.author} · Wikimedia Commons · ${preview.photo.license} · cropped and toned`:
         west?'WEST · Christophe Roux / IRFM · Wikimedia Commons · CC BY 4.0 · cropped and toned':
         !slug||slug==='materials'?'Chuquicamata · Berg2 / Wikimedia Commons · CC BY-SA 4.0 · cropped and toned':''

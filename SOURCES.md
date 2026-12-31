@@ -1,5 +1,15 @@
 # 金属資源の科学と既刊記事　資料と再現方法
 
+## 第4回　身近な製品の材料科学
+
+2026-12-31 確認。原典URLと図表の対応は [第1章](https://features.bussei.jp/products/writing/#sources) と [第2章](https://features.bussei.jp/products/kitchen/#sources) に掲載。各章の citations と図注から日英の出典一覧を生成する。著作物の転載は以下の写真のみ。論文、メーカー資料、規格、報告書は事実と数値を参照し、図、計算例、表は独自に作成した。
+
+- ink-fig2.jpg は [Lee, Murad & Nikolov, 2023, Fig. 2](https://doi.org/10.3390/colloids7020029) を変更せず使用。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。図2の回転数は 15/(πd)、回転速度はさらに0.62秒で割る。滑りのない幾何学的試算で、信号の実測周波数とは区別した。
+- Archambault, Domino & Bertin, Research Square v1（査読前）、表I。著者名は本文による。押込み硬さの両端は1100/50 = 22。消字率はJIS S 6050 §6.4。相模原高校B406班の表1の3例は、かすの質量から本体減量を引き、0.01 g単位で表示。
+- 水筒は室温20℃、湯温95℃の公称条件を固定し、6時間後の温度差を75 Kで割る。層厚 t（mm）の3 mm厚の底板は面内 (205t + 16(3−t))/3、厚さ方向 3/(t/205 + (3−t)/16)。25℃の仮定値を使用。SedighiらのTable 1で温度差の差は37.61687−35.19641 = 2.42046 K。ガラスの自由膨張量は各社資料の線膨張係数を10⁻⁶/K単位の数値で与え、100 mm × α × ΔT / 1000 で μm に換算。試験適合の判定には使わない。
+
+## 既刊記事
+
 2026-12-30 確認。図は独自に作図した。表の値は出典が示す推定や丸めを含み、表示桁は精度を保証しない。誤差の分布を仮定せず、信頼区間は付けていない。
 
 [日本語版の目次](https://features.bussei.jp/metals/)と[英語版の目次](https://features.bussei.jp/en/metals/)は [plan.json](plan.json) の既刊番号を維持する。新特集は [mineral-plan.json](mineral-plan.json) で管理し、[序章](#source-atlas)を各章と分けた。記事ごとに根拠と式をまとめ、複数記事に共通する確認手順は巻末に収録した。

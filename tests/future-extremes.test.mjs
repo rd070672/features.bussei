@@ -18,8 +18,8 @@ test('第4章の積算熱量・透過・強度保持率・遅延と日数を再�
 
 for(const base of ['/','/en/'])test('全12テーマの公開・通し番号・第4章の図と導線 '+base,()=>{
  const read=path=>readFileSync('dist'+path+'index.html','utf8')
- const home=read(base),path=base+'future/',directory=read(path)
- assert.ok(home.includes('href="'+path+'orion/"'))
+ const path=base+'future/',directory=read(path)
+ assert.ok(directory.includes('href="'+path+'orion/"'))
  assert.equal((directory.match(/class="topic" /g)||[]).length,12)
  assert.doesNotMatch(directory,/準備中|In preparation/)
  for(const [i,id] of ['orion','moon','venus'].entries()){

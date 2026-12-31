@@ -20,7 +20,7 @@ for(const base of ['/','/en/'])test('序章は独立した記事。本文と5図
   assert.equal(url,base+'future/introduction/')
   assert.ok(!moved.includes(futureIntro))
   const article=read(url), parent=base+'future/'
-  for(const p of [base,parent])assert.ok(read(p).includes('href="'+url+'"'))
+  assert.ok(read(parent).includes('href="'+url+'"'))
   const data=JSON.parse(article.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
   assert.equal(data['@type'],'Article')
   assert.deepEqual(data.isPartOf.map(c=>c.url),['https://features.bussei.jp'+parent])

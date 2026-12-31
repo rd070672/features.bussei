@@ -38,7 +38,7 @@ for(const en of [false,true])test('目次、年表、12本の原著、関連記�
   const target=base+pagePath(introId)
   const html=read('dist'+target+'index.html')
   const parent=base+'nobel/', next=parent+'quantum-tunneling/'
-  for(const path of [base,parent,next])assert.ok(read('dist'+path+'index.html').includes('href="'+target+'"'),path)
+  for(const path of [parent,next])assert.ok(read('dist'+path+'index.html').includes('href="'+target+'"'),path)
   assert.ok(html.includes('rel="next" href="'+base+route(standalone[0]||'nobel')+'/"'))
   assert.ok(html.includes('href="'+parent+'#introduction"'))
   assert.ok(html.includes('<link rel="stylesheet" href="/nobel-intro.css">'))

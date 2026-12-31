@@ -18,7 +18,7 @@ test('第3章の水力、励起確率、変調電力の単位と数値',()=>{
 for(const prefix of ['/','/en/'])test('第3章の目次・本文・図注・出典・式 '+prefix,()=>{
  const read=path=>readFileSync('dist'+path+'index.html','utf8')
  const path=prefix+'future/'
- assert.ok(read(prefix).includes('href="'+path+'cooling/"'))
+ assert.ok(read(path).includes('href="'+path+'cooling/"'))
  for(const [i,id] of ['cooling','quantum','photonics'].entries()){
   const html=read(path+id+'/')
   assert.ok(html.includes('data-number="0'+(7+i)+'"'))
