@@ -1230,3 +1230,116 @@ EUV露光の光子統計を反応境界の傾きと左右の縁の相関に結�
 | 10 | [Thackeray et al., Understanding the Role of Acid vs. Electron Blur in EUV Resist Materials. Journal of Photopolymer Science and Technology 23 (2010), 631, reaction and diffusion.](<https://doi.org/10.2494/photopolymer.23.631>) | §4、図03 |
 | 11 | [D. De Simone, Engineering the Future of EUV Lithography: A Collaborative Journey in Metal-Oxide Resist Innovation. Journal of Photopolymer Science and Technology 39 (2026), 67, materials and integration.](<https://doi.org/10.2494/photopolymer.39.67>) | §6、§7 |
 | 12 | [Li et al., Enhanced Edge Etching Resistance and EUV Lithographic Performance of a Tin-Oxide Photoresist via a Blend Strategy. ACS Applied Nano Materials 8 (2025), Fig. 4c.](<https://doi.org/10.1021/acsanm.5c03131>) | §6 |
+
+## 第5回・第6回　第3章の各論
+
+確認日 2027年1月1日。番号は各記事の引用順。原報の数値を抜粋し、代表値を再計算した。模式図や表、操作図は独自に作成し、原図やデータベースを転載していない。公開抄録のみを参照した論文は抄録で確認できる範囲に限り、未査読の数値は暫定的なものとして扱った。資料の利用条件は各原典による。操作図の計算は [chapter-models.mjs](chapter-models.mjs)、検算は [tests/chapter-paper.test.mjs](tests/chapter-paper.test.mjs) を参照。
+
+### 第5回　狙った結晶ができたか
+
+表紙は序章と同じ[写真](https://commons.wikimedia.org/wiki/File:Robotic_installations_for_sample_transfer_in_the_A-Lab_%28inorganic_chemistry_autonomous_laboratory%29.webp)を使用。N. J. Szymanski et al.（2023）、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。画像を切り抜き、紺色を重ねた。各実験の現場を示すものではない。
+
+#### [原料と焼成温度をどう決めるか](https://features.bussei.jp/ai-discovery/precursors/)
+
+LiTiOPO₄の合成で、どの原料どうしが先に反応したかを手掛かりに、核生成と温度の選択を考えた。図2はARROWS³の探索中の質量分率。図3は球形核の障壁の比を (0.717/0.938)³ と駆動力比の二乗の商から求め、駆動力比0.50、0.60、1.00で1.79、1.24、0.45。図4はYanらの加熱経路、図5はWaltersらの予稿で26反応に対する誤差。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Szymanski et al., Autonomous and dynamic precursor selection for solid-state materials synthesis. Nature Communications 14, 6956 (2023), Fig. 6, Supplementary Fig. 6 and Methods.](<https://doi.org/10.1038/s41467-023-42329-9>) | §1、§2、§3、図02、§5、§7 |
+| 2 | [Yan et al., Selective formation of metastable polymorphs in solid-state synthesis. Science Advances 10 (2024), Figs. 1–4, Fig. S4 and nucleation model.](<https://doi.org/10.1126/sciadv.adj5431>) | §1、§4、図03、§5、図04、§6、§7 |
+| 3 | [Miura et al., Observing and Modeling the Sequential Pairwise Reactions that Drive Solid-State Ceramic Synthesis. Advanced Materials (2021), Figs. 2–3.](<https://doi.org/10.1002/adma.202100312>) | §1、§2、図01 |
+| 4 | [McDermott et al., Assessing Thermodynamic Selectivity of Solid-State Reactions for the Predictive Synthesis of Inorganic Materials. ACS Central Science (2023), primary and secondary competition.](<https://doi.org/10.1021/acscentsci.3c01051>) | §2 |
+| 5 | [Karan et al., Ion correlations explain kinetic selectivity in diffusion-limited solid state synthesis reactions (2025), transport model for Ba–Ti–O.](<https://arxiv.org/abs/2501.08560>) | 図01、§2、§5、§7 |
+| 6 | [Szymanski et al., Quantifying the regime of thermodynamic control for solid-state reactions during ternary metal oxide synthesis. Science Advances 10 (2024), 37 reactant pairs.](<https://doi.org/10.1126/sciadv.adp3309>) | §2、§7 |
+| 7 | [Huo et al., Machine-learning rationalization and prediction of solid-state synthesis conditions. Chemistry of Materials (2022), temperature and time predictors.](<https://doi.org/10.1021/acs.chemmater.2c01293>) | §6 |
+| 8 | [Walters et al., Predicting solid-state reaction onset temperatures from high-throughput pairwise synthesis. Preprint, 17 November 2026, abstract and validation on 26 reactions.](<https://arxiv.org/abs/2611.23527v1>) | §6、図05 |
+| 9 | [Walters et al., The Precursor Genome: A Pairwise Reaction Dataset for Solid-State Synthesis. Preprint (2026), experimental metadata and diffraction review.](<https://arxiv.org/abs/2607.09903>) | §6 |
+
+#### [粉末回折のピークが重なっても相を識別できるか](https://features.bussei.jp/ai-discovery/phase-mixtures/)
+
+磁鉄鉱の酸化を例に、二相の分離と一相のひずみを識別する手順を示した。図2と図3は立方晶近似、波長1.5406 Å、格子定数8.40と8.35 Åで角度差0.219度と0.417度。シェラー式の係数0.9、結晶子20 nmで半値全幅0.417度と0.465度。図4は18h40系列で空気への曝露・洗浄・加熱乾燥を繰り返した試料と密閉試料の比較。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Tsamos et al., Size-Controlled Magnetite Cores and Hybrid Rietveld Tracking of Oxidation Kinetics. Micromachines 17, 1309 (2026), Figs. 4–5, discussion and conclusions.](<https://doi.org/10.3390/mi17111309>) | §1、§2、§5、図04、図05、§6 |
+| 2 | [Desmau et al., Quantification of Partial Oxidation of Magnetite to Maghemite in Aqueous Solution Using XRD. ACS Omega (2026), experimental section, Fe K-edge and diffraction comparisons.](<https://doi.org/10.1021/acsomega.6c01180>) | §1、§2、図01、§3、図02、§4、§5、図05、§6 |
+| 3 | [Fei et al., Dara: Automated Multiple-Hypothesis Phase Identification and Refinement from Powder X-ray Diffraction. Chemistry of Materials 38 (2026), Fig. 1 and refinement workflow.](<https://doi.org/10.1021/acs.chemmater.5c02820>) | §1、§4、§6 |
+| 4 | [Size dependent microbial oxidation and reduction of magnetite nano- and micro-particles. Scientific Reports (2016), electronic exchange and ferrimagnetic sublattices.](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4974511/>) | §2、図01、§5 |
+| 5 | [IUCr, Online Dictionary of Crystallography, Bragg’s law.](<https://dictionary.iucr.org/Bragg%27s_law>) | §3、図02、図03、§6 |
+| 6 | [Journal of Applied Crystallography (2024), Determination of the average crystallite size and the crystallite size distribution, line broadening.](<https://journals.iucr.org/j/issues/2024/05/00/oc5037/index.html>) | §3、図03 |
+| 7 | [NIST, The Certification of Standard Reference Material 660c for Powder Diffraction, instrument profile and line position.](<https://www.nist.gov/publications/certification-standard-reference-material-660c-powder-diffraction>) | §3 |
+| 8 | [Hill & Howard, Quantitative phase analysis from neutron powder diffraction data using the Rietveld method. Journal of Applied Crystallography 20 (1987), 467–474.](<https://doi.org/10.1107/S0021889887086199>) | §4、§6 |
+| 9 | [International Tables for Crystallography, powder CIF dictionary, quantitative phase analysis and internal standards.](<https://it.iucr.org/Gb/ch4o6v0001/Ipd_qpa_overall.method.html>) | §4 |
+| 10 | [Madsen et al., IUCr quantitative phase analysis round robin. Journal of Applied Crystallography 34 (2001), sample 1, Fig. 1 and sample design.](<https://journals.iucr.org/j/issues/2001/04/00/hw0085/>) | §6 |
+| 11 | [Tong et al., Scalable machine learning framework for multiphase identification from powder X-ray diffraction. Preprint (2026), GALAXI experimental benchmark.](<https://arxiv.org/abs/2609.06908>) | §6 |
+
+#### [原子の並びの違いをどう確かめるか](https://features.bussei.jp/ai-discovery/atomic-order/)
+
+FePtの規則度を、原子の占有率・超格子反射・磁気異方性の順に追った。図1の探索目標と結果は高橋らのFePt–BN–C、小川らのFePt–BNは別系列。図3は等原子比でA面の鉄が50、90、100％ならSは0、0.8、1。規格化強度比は0、0.64、1。実測の面積比に掛かる装置依存の補正は本文で別に示した。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Takahashi et al., Closed-loop optimization of ultra-fine FePt-BN-C granular media via automated data analysis and multi-objective active learning. npj Computational Materials (2026), initial data and Methods, Eq. 1.](<https://www.nature.com/articles/s41524-026-02416-z>) | §1、図01、§2、§3、§4、図03、§7 |
+| 2 | [Ikeda et al., Magnetic anisotropy of L1₀-ordered FePt thin films studied by Fe and Pt L₂,₃-edges X-ray magnetic circular dichroism, 2017.](<https://arxiv.org/abs/1706.08183>) | §1、§6 |
+| 3 | [物質・材料研究機構、データ駆動型材料研究で次世代HDD材料を効率探索（2026年12月3日）。](<https://www.nims.go.jp/press/2026/12/202612030.html>) | §1、図01 |
+| 4 | [Ogawa et al., Machine learning-driven analysis and process optimization of FePt-BN granular films for HAMR applications. Science and Technology of Advanced Materials (2026), 10.1080/14686996.2026.2699076.](<https://mdr.nims.go.jp/datasets/cd54e408-c716-4362-b1f1-19c0dbc82e93>) | §1、§5、§7 |
+| 5 | [Study of reorientation processes in L1₀-ordered FePt thin films. Scientific Reports (2016), domain orientation and thermal treatment.](<https://pmc.ncbi.nlm.nih.gov/articles/PMC4819027/>) | §1、§2、§7 |
+| 6 | [IUCr, Online Dictionary of Crystallography, Structure factor.](<https://dictionary.iucr.org/Structure_factor>) | §2、図02、§3、§4、図03、§5、図04、図05 |
+| 7 | [Zhou et al., Observing crystal nucleation in four dimensions using atomic electron tomography. Nature 570 (2019), particle 2, Fig. 1.](<https://www.nature.com/articles/s41586-019-1317-x>) | §2、図02、図05、§5、§7 |
+| 8 | [Single-Phase L1₀-Ordered High Entropy Thin Films with High Magnetic Anisotropy, integrated intensity ratios for long-range order.](<https://pmc.ncbi.nlm.nih.gov/articles/PMC11426066/>) | §2、§3、§4、§5、図04 |
+| 9 | [物質・材料研究機構、高温で磁化の動きを捉え、次世代HDD材料設計に新指針（2026年11月30日）。](<https://www.nims.go.jp/press/2026/11/202611300.html>) | §7 |
+
+### 第6回　電子部品とセラミックス
+
+表紙は序章と同じ[写真](https://commons.wikimedia.org/wiki/File:JFE_Keihin_Steel_works_%2C_Ohgishima_%2C_Kawasaki_-_panoramio.jpg)を使用。Kaz Ish（2011）、[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。画像を切り抜き、紺色を重ねた。各実験の現場を示すものではない。
+
+#### [積層セラミックコンデンサーの誘電体をどこまで薄くできるか](https://features.bussei.jp/industry/dielectric-layers/)
+
+直流電場での微分容量、分域壁の動きと粒界の電圧分担から薄層化を検討した。図1の公称100 µFと実効90、60 µFは村田製作所の例。電荷1 µCで11、17 mVは概算。図2の誘電体1.00→0.50 µm、電極0.30 µm、比誘電率一定なら容量は3.25倍。図4の境目の分担は(5/50)/(195/2000+5/50)で50.6％。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [村田製作所、静電容量の電圧特性、図1・3。](<https://article.murata.com/ja-jp/article/voltage-characteristics-of-electrostatic-capacitance>) | §1、図01、§2、図02、§3、図03、§6、図05 |
+| 2 | [村田製作所、コンデンサの基礎知識、積層構造と製造工程。](<https://article.murata.com/ja-jp/article/basics-of-capacitors-3>) | §2、図02、§6 |
+| 3 | [An et al., Microstructure Optimization via Grain-Boundary Segregation to Enhance DC Bias Dielectric Performance of BaTiO₃ Multilayer Ceramic Capacitors. Advanced Materials 38, e07233 (2026).](<https://onlinelibrary.wiley.com/doi/10.1002/adma.202507233>) | §2、§3、§4、§5、図04、§6、図05 |
+| 4 | [村田製作所、自動車向けMLCC 7品番の量産開始（2026年4月）、製品一覧。](<https://www.murata.com/ja-jp/news/capacitor/ceramiccapacitor/2026/0408>) | §1 |
+| 5 | [Unfolding grain size effects in barium titanate ferroelectric ceramics. Scientific Reports 5, 9953 (2015), permittivity and domain-wall motion.](<https://www.nature.com/articles/srep09953>) | §3、図03、§4 |
+| 6 | [Effect of grain size on dielectric nonlinearity in model BaTiO₃-based multilayer ceramic capacitors. Journal of the American Ceramic Society, 10.1111/j.1551-2916.2010.04058.x.](<https://ceramics.onlinelibrary.wiley.com/doi/abs/10.1111/j.1551-2916.2010.04058.x>) | §3 |
+| 7 | [Dielectric Properties of BaTiO₃-Based Ceramics under High Electric Field. Japanese Journal of Applied Physics 41, 6929 (2002).](<https://iopscience.iop.org/article/10.1143/JJAP.41.6929>) | §3 |
+| 8 | [特許第4549203号、積層セラミックコンデンサ、課題・解決手段。](<https://patents.google.com/patent/JP4549203B2/ja>) | §4 |
+| 9 | [Jiang et al., Importance of uniformity of grain size to reduce dc degradation and improve reliability of ultra-thin BaTiO₃-based MLCCs. Ceramics International 48 (2022).](<https://www.sciencedirect.com/science/article/abs/pii/S0272884222023057>) | §5、図04、§6、図05 |
+| 10 | [Synergistic grain and interface engineering of nano-BaTiO₃ ceramics for ultra-thin MLCCs with high reliability. Journal of Alloys and Compounds, 188114 (2026), microstructure and breakdown.](<https://www.sciencedirect.com/science/article/pii/S0925838826021833>) | §5、§6 |
+
+#### [内部電極とセラミックスの焼結収縮をどうそろえるか](https://features.bussei.jp/industry/cofiring/)
+
+共焼成で金属だけが先に縮む時間を、原子の移動、収縮速度と電極の連続性から考えた。図2は電子顕微鏡での粒子の観察であり、ペレットの収縮率とは独立。図3の自由収縮速度0.60、0.10％/分、粘性と厚さの積の比4から共通速度は0.20％/分。図4は正四面体配置で半径比約0.225。図5の質量％は2001年の原報に従った。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Effect of Amount of Added BaTiO₃ Powders on Sintering Properties and Electrical Properties of Ni Electrode Films. Journal of the Japan Society of Powder and Powder Metallurgy 48 (2001), 392.](<https://www.jstage.jst.go.jp/article/jjspm1947/48/5/48_5_392/_article/-char/en>) | §1、§2、§4、§5、図05、§6 |
+| 2 | [村田製作所、コンデンサの基礎知識、積層工程。](<https://article.murata.com/ja-jp/article/basics-of-capacitors-3>) | §1、§6 |
+| 3 | [Microstructure evolution during the co-sintering of Ni/BaTiO₃ multilayer ceramic capacitors modeled by discrete element simulations. Journal of the European Ceramic Society (2014), discrete element model and heating rates.](<https://www.sciencedirect.com/science/article/pii/S0955221914002015>) | §1、§3、§4、§5、§6 |
+| 4 | [Bordia, Kang & Olevsky, Current understanding and future research directions at the onset of the next century of sintering science and technology. Journal of the American Ceramic Society (2017), section 3.3.](<https://doi.org/10.1111/jace.14919>) | §1、§2、図01、§3、§4、図03、§6 |
+| 5 | [Enhanced Thermal Stability of Ni@TiO₂ Core-Shell Nanoparticles. Metals 16, 225 (2026), Figs. 2 and 5.](<https://www.mdpi.com/2075-4701/16/2/225>) | §2、§3、図02 |
+| 6 | [Construction of Ni@TiO₂ core-shell structure to address the thermal shrinkage and oxidative susceptibility of Ni ultrafine particles for conductive film applications. Ceramics International (2026), 10.1016/j.ceramint.2026.04.240.](<https://www.sciencedirect.com/science/article/abs/pii/S0272884226018596>) | §3、§6 |
+| 7 | [特開2025-8310、導電性ペースト、電子部品及び積層セラミックコンデンサ、熱収縮率の評価。](<https://patents.google.com/patent/JP2025008310A/ja>) | §3 |
+| 8 | [Zilin Yan, Microstructure evolution during sintering of multilayer ceramic capacitors: nanotomography and discrete simulations. TU Darmstadt (2014), abstract and synchrotron imaging.](<https://tuprints.ulb.tu-darmstadt.de/bitstreams/042658c7-c142-451b-b351-f4f2b26f4d1f/download#page=5>) | §4、§6 |
+| 9 | [Sugimura et al., Effect of a BaTiO₃ nanoparticle additive on the quality of thin-film Ni electrodes. Journal of the Ceramic Society of Japan 117 (2009), Table 1.](<https://www.jstage.jst.go.jp/article/jcersj2/117/1369/117_1369_1039/_article>) | §5、図04 |
+| 10 | [The Effect of Addition Amounts and Particle Sizes of BaTiO₃ on Nickel Electrode Paste. Journal of the Ceramic Society of Japan 115 (2007), 182.](<https://www.jstage.jst.go.jp/article/jcersj/115/1339/115_1339_182/_article>) | 図04、§5 |
+
+#### [窒化アルミニウム基板の放熱を妨げるものは何か](https://features.bussei.jp/industry/aluminium-nitride/)
+
+AlN基板で、粒内の酸素とアルミニウム空孔、粒界相、接合部による熱抵抗を分けた。図1は材料表の25 ℃と300 ℃。図4は1900 ℃で1時間、24時間の焼結試験。図5の仮定は10 W、0.50 mm、4 mm²、180と230 W/(m·K)。温度差は6.94、5.43 K。後者の接合部に0.15 K/Wを加えると6.93 K。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Kyocera, Aluminum Nitride Packages, Substrates and Submounts, thermal resistance model and applications.](<https://global.kyocera.com/prdct/semicon/search_material/detail/ain.html>) | §1、§2、§7、図05 |
+| 2 | [MARUWA、窒化アルミニウム基板、AN-170・AN-200・AN-230の材料特性。](<https://www.maruwa-g.com/products/ceramic/000098.html>) | §1、図01、§2、§7、図05 |
+| 3 | [Xu et al., Thermal conductivity of crystalline AlN and the influence of atomic-scale defects (2019), temperature dependence and mean free path accumulation.](<https://arxiv.org/abs/1904.00345>) | §3、§4 |
+| 4 | [Direct Evidence on Effect of Oxygen Dissolution on Thermal and Electrical Conductivity of AlN Ceramics Using Al Solid-State NMR Analysis. Materials 15, 8125 (2022), Figs. 1, 3–5.](<https://www.mdpi.com/1996-1944/15/22/8125>) | §3、§4、図02、§5、§6、§7 |
+| 5 | [Effect of Microstructure on Thermal Conductivity of AlN Ceramics. Journal of the Ceramic Society of Japan 97 (1989), 1478, time series.](<https://www.jstage.jst.go.jp/article/jcersj1988/97/1132/97_1132_1478/_article>) | §3、図03、§6、図04、§7 |
+| 6 | [Relation between oxygen concentration in AlN lattice and thermal conductivity of AlN ceramics sintered with various sintering additives. Journal of the Ceramic Society of Japan 119 (2011), 291.](<https://www.jstage.jst.go.jp/article/jcersj2/119/1388/119_1388_291/_article>) | §4、§5 |
+| 7 | [The quantitative investigation of the lattice oxygen and grain edge oxygen on the thermal conductivity of aluminum nitride ceramics. Journal of the European Ceramic Society, grain-edge phases.](<https://www.sciencedirect.com/science/article/pii/S0955221922007889>) | §5、§6、図03、§7 |
+| 8 | [Xie et al., Enhancing thermal conductivity in aluminum nitride ceramics via graphite-induced liquid phase migration. Ceramics International 52 (2026), 28166–28177.](<https://www.sciencedirect.com/science/article/pii/S0272884226019917>) | §6 |
+| 9 | [日本原子力研究所、JAERI-Tech 99-032、フラッシュ法のハーフタイム法による熱拡散率。](<https://jopss.jaea.go.jp/pdfdata/JAERI-Tech-99-032.pdf#page=28>) | §7 |
+| 10 | [ISO 18755:2022, Fine ceramics, determination of thermal diffusivity of monolithic ceramics by flash method, preview.](<https://cdn.standards.iteh.ai/samples/81531/dc5d30748031456db650dc01e0f53dd5/ISO-18755-2022.pdf#page=11>) | §7 |

@@ -1,0 +1,259 @@
+{
+  "summary": [
+    "鉄と白金が半々の小さな磁石で、原子が一層ずつ交互に並んだ証拠を探します。ハードディスクの記録材料を題材に、AIが選んだ試料の確かめ方を考えます。",
+    "How do we know whether iron and platinum alternate layer by layer in a tiny magnet? A search for hard-disk materials puts the evidence to the test."
+  ],
+  "sources": {
+    "loop": [
+      "https://www.nature.com/articles/s41524-026-02416-z",
+      "Takahashi et al., Closed-loop optimization of ultra-fine FePt-BN-C granular media via automated data analysis and multi-objective active learning. npj Computational Materials (2026), initial data and Methods, Eq. 1."
+    ],
+    "nims": [
+      "https://www.nims.go.jp/press/2026/12/202612030.html",
+      "物質・材料研究機構、データ駆動型材料研究で次世代HDD材料を効率探索（2026年12月3日）。",
+      "NIMS, Data-driven search for next-generation hard disk media (3 December 2026, in Japanese)."
+    ],
+    "ogawa": [
+      "https://mdr.nims.go.jp/datasets/cd54e408-c716-4362-b1f1-19c0dbc82e93",
+      "Ogawa et al., Machine learning-driven analysis and process optimization of FePt-BN granular films for HAMR applications. Science and Technology of Advanced Materials (2026), 10.1080/14686996.2026.2699076."
+    ],
+    "sf": [
+      "https://dictionary.iucr.org/Structure_factor",
+      "IUCr, Online Dictionary of Crystallography, Structure factor."
+    ],
+    "long": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11426066/",
+      "Single-Phase L1₀-Ordered High Entropy Thin Films with High Magnetic Anisotropy, integrated intensity ratios for long-range order."
+    ],
+    "aet": [
+      "https://www.nature.com/articles/s41586-019-1317-x",
+      "Zhou et al., Observing crystal nucleation in four dimensions using atomic electron tomography. Nature 570 (2019), particle 2, Fig. 1."
+    ],
+    "xmcd": [
+      "https://arxiv.org/abs/1706.08183",
+      "Ikeda et al., Magnetic anisotropy of L1₀-ordered FePt thin films studied by Fe and Pt L₂,₃-edges X-ray magnetic circular dichroism, 2017."
+    ],
+    "reorient": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4819027/",
+      "Study of reorientation processes in L1₀-ordered FePt thin films. Scientific Reports (2016), domain orientation and thermal treatment."
+    ],
+    "hot": [
+      "https://www.nims.go.jp/press/2026/11/202611300.html",
+      "物質・材料研究機構、高温で磁化の動きを捉え、次世代HDD材料設計に新指針（2026年11月30日）。",
+      "NIMS, High-Temperature Magnetization Dynamics Open a New Route to HDD Materials Design (30 November 2026, in Japanese)."
+    ]
+  },
+  "ja": [
+    "## 五ナノメートルの磁石に何が並ぶのか",
+    "ハードディスクに記録した昨日の写真を、今日も同じように読み出せる。記録を担う磁石をどんどん小さくすると、この当たり前のことが難しくなる。熱で磁化の向きがふらつき、やがて逆を向いてしまうからだ。鉄と白金を交互に一層ずつ積んだ結晶には、磁化を特定の方向に向けておく強い性質がある。その一層ずつを、できあがった磁石のどこで確かめられるだろう。{loop xmcd}",
+    "2026年12月、物質・材料研究機構は、平均粒径がおよそ5 nmで、保磁力が磁束密度の単位に換算して2 Tを超える記録媒体を報告した。保磁力とは、いったん一方向に磁化した試料に逆向きの磁場をかけ、全体の磁化をゼロに戻すのに必要な磁場の強さだ。ここでは真空の透磁率を掛けた値で比べる。{nims loop}",
+    "出発点には鉄白金合金と炭素を組み合わせた膜、窒化ホウ素を組み合わせた膜が各30条件あった。どれも平均粒径6 nm未満と保磁力2 T超を同時には満たさなかった。両方の添加材を使えるようにし、AIが次の成膜条件を提案し、研究者が膜を作って測る。この往復を二度行う間に目標へ届いた。二度というのは探索を更新した回数で、試料が二枚で済んだわけではない。{loop nims}",
+    "@searchfilm",
+    "粒径は電子顕微鏡の像で、保磁力は磁場を往復させて測った曲線で確かめられる。そこで、もう一つの問いを立ててみよう。磁化が反転しにくくなったのは鉄と白金がきれいに並んだからか、それとも粒の向きがそろったからか。この二つは、同じ鉄と白金を使っていても別々に変えられる。{ogawa reorient}",
+    "## 同じ間隔で並んでも、繰り返しの長さが変わる",
+    "鉄と白金が同数の結晶を考える。面内の原子が作る正方形を上から見ると、一つ上の層の原子は、下の層のすき間に収まる。横にずれた層を交互に重ね、二層進むともとの横位置に戻る。この二層分の高さをcとし、下半分の面をA、上半分の面をBと呼ぼう。{sf reorient}",
+    "完全に規則化したL1₀型の鉄白金合金なら、Aには鉄だけ、Bには白金だけが並ぶ。これに対し、鉄も白金もどちらの面にも同じ確率で入るのが、不規則なA1型だ。不規則でも原子の座る場所には周期がある。失われるのは、鉄の多い面の次に白金の多い面が来るという、元素の種類の繰り返しだ。{aet reorient}",
+    "@planes",
+    "Aの席に鉄が入る割合をpとする。二つの面に同じ数の席があり、全体で鉄と白金が半々なら、Bの席に鉄が入る割合は1からpを引いた値になる。二つの面で鉄の割合がどれだけ違うかを長範囲規則度Sと呼ぶ。鉄の多い方をAに選べば、値はゼロから一の間だ。{long loop}",
+    "=longorder",
+    "Aの十席のうち九席に鉄が入り、Bの十席のうち一席に鉄が入れば、全体で十個の鉄のうち九個は望んだ面にある。それでも規則度は0.9より小さい。鉄が一個入れ替わるたびに、片方の面で鉄が減り、もう片方で増えるので、両者の差は二席分縮まって0.8になる。{long}",
+    "## 一方の反射は差を、もう一方は和を見る",
+    "面に垂直な方向の並びだけを取り出すには、散乱の前後でX線の波の進む向きが変わる分を、面の法線に沿わせる。すると、同じ面の中のどの原子で散乱されても、波が余分に進む距離は同じになる。上の面と下の面で原子が横にずれていても、今の測定には響かない。{sf}",
+    "二層進むごとに散乱波の山がちょうど一波長分ずれて重なるのが（001）反射だ。半分の距離にあるBからの波は、Aからの波と半波長ずれる。山に谷が重なるので、Bの散乱がAと同じ強さなら、二層分を足した波の振幅はゼロになる。{sf}",
+    "=oddlayer",
+    "ここでFは一組の席からの散乱振幅、二つのfはその角度で鉄原子と白金原子がX線を散乱する振幅だ。Aの平均は鉄の寄与をp倍、白金の寄与を残りの割合だけ足したものになる。Bでは割合が逆になるから、二つの面の差を取ると、元素ごとの散乱の差に規則度を掛けたものが残る。{sf long}",
+    "白金は鉄より多くの電子を持ち、通常の実験室のX線に対して二元素の散乱の差は大きい。両者が交互に並ぶと、強い波と弱い波が交互に来て、打ち消し切れない分が鋭い線として現れる。こうして元素の規則配列によって初めて見えてくる反射を超格子反射という。{sf loop}",
+    "=evenlayer",
+    "一方、（002）反射ではAからBへ一層進むだけで、波が一波長分ずれる。山と山が重なり、鉄と白金の寄与は足し算になる。二つの面を合わせた鉄と白金の数が同じなら、どちらの面に何個ずつ振り分けても和は変わらない。こちらは規則化する前から存在する基本反射で、量を比べるための基準になる。{sf long}",
+    "## 線の面積が四分の一なら、どれだけ並んだか",
+    "検出器で数える光子の数は、波の振幅の絶対値を二乗した量に比例する。AとBの差が半分になると、超格子反射の強度は四分の一になる。そこで二つの反射の下にある背景を差し引き、裾まで含めた面積を求め、（001）の面積を（002）の面積で割った比をRとする。{sf loop}",
+    "=ratios",
+    "分母に置いたR₀は、完全に規則化した同じ組成の膜を、同じ幾何学条件で測ったときに期待する比だ。角度によって原子の散乱の強さは違うし、X線の偏り方や膜を通る間の吸収も効く。二本の面積を割ると試料の量に由来する共通の倍率は消えるが、角度による違いは残る。そこで完全規則の計算値でさらに割る。{loop long}",
+    "@orderratio",
+    "規則度が0.8なら、完全規則を基準にした強度比は0.64だ。逆に強度比が基準の四分の一でも、平方根を取ると規則度は0.5になる。Aの席に鉄がいる割合に戻すと四分の三だ。強度が四分の一という数字から想像するより、多くの原子がすでに並び方を選んでいる。{loop long}",
+    "実験でこの換算を使うところを見よう。高橋らの鉄白金、窒化ホウ素、炭素を組み合わせた膜では、測定した面積比の平方根に0.85を掛けて規則度を見積もった。この係数を借りて仮に面積比が0.64なら、得られる規則度は0.68になる。先ほどと同じ0.64でも、完全規則の比で割る前か後かで答えが変わる。{loop}",
+    "もう一つ、弱い線には独特の落とし穴がある。背景の引き方によって補正後の強度比が0.01にも0.04にもなる場合、規則度は0.10から0.20まで動く。逆に、0.81と0.84の違いなら0.90から約0.92までしか動かない。ゼロに近いほど、同じ面積の読み違いが規則度の大きな違いになる。{loop sf}",
+    "## 一粒の中で並びが途切れるとき",
+    "ここまでの計算には、測っている結晶のどこでもほぼ同じ程度に鉄と白金が混ざっているという仮定がある。この仮定を外して、同じ量の鉄白金合金から、互いに波の位相がそろわない小さな粒の集団を二つ用意してみよう。どの粒も同じ向き、同じ大きさとし、回折線の面積を取りこぼさないものとする。{sf long}",
+    "第一の集団では、どの粒も規則度を0.5にする。第二の集団では、四粒に一粒は完全に規則化し、残りの三粒はまったく不規則にする。各粒からの強度を足し合わせると、第一の集団では0.5の二乗、第二の集団では一の二乗の四分の一になる。どちらも超格子反射には同じ量の光子が届く。{sf long}",
+    "@ordermix",
+    "平均した規則度は一方が0.50、他方は0.25しかない。強度から求めた規則度が表していたのは、この条件では規則度の二乗を平均した後に平方根を取った値だ。粒ごとの磁化の反転しやすさをそろえたいとき、後者の試料に規則度0.50とだけ記しても、四粒のうち三粒が抱える問題が見えない。{sf ogawa}",
+    "@domainflip",
+    "一粒の内部でも、別々の場所から規則化が始まると面白いことが起きる。左端で鉄から始まった積み重ねが、右端では白金から始まる。両者が出会ったところで、同じ種類の面が二枚続く。それぞれの側を短い範囲で見れば、どちらも完全な交互配列だ。ところが、左右の（001）の散乱振幅は符号が逆になる。{sf aet}",
+    "境界をまたいで波が干渉できれば、今度は強度を足す前に振幅が打ち消し合う。ちょうど反射の中心で弱くなった分は、中心から離れた所へ広がりうる。基本反射の幅に比べて超格子反射だけが広いときは、粒の大きさより交互配列の続く距離が短い可能性がある。狭い角度範囲だけで面積を測ると、その分を見落とす。{sf long}",
+    "このような局所的な並びを確かめるため、Zhouらは一個の鉄白金ナノ粒子を傾けながら電子顕微鏡像を集め、鉄と白金の位置を三次元に復元した。論文で二番目と呼ばれる粒子では、520 ℃での加熱時間が通算9分、16分、26分になった時点で、同じ粒子の中を調べている。{aet}",
+    "粒子の外形は最初の二時点でよく似ていた。一方、表面や表面に近い一部の原子は、処理の過程でL1₀型の配列を作った。鉄と白金の粒子には、元素が別の順序で並ぶL1₂型の領域も見つかった。顕微鏡で測った直径があまり変わらない間にも、磁石の中身は変わりうる。{aet}",
+    "## 磁化の向きと原子の層をつなぐ電子",
+    "なぜ鉄と白金を交互に置くと、磁化の向きに好みが生まれるのか。鉄の面の中を進む電子にとって、隣も主に鉄だ。面を横切る方向では、すぐ隣に白金がいる。鉄の3d軌道と白金の5d軌道が重なってできる電子状態は、この二方向で異なる。結晶を九十度回して積層方向と面内方向を入れ替えても、同じ環境には戻らない。{xmcd}",
+    "電子のスピンと軌道運動の結び付きがなければ、結晶を固定したまますべてのスピンを一斉に回しても、スピン同士の相対的な角度は変わらない。ここで効くのが、特に重い白金で強いスピン軌道相互作用だ。磁化を結晶に対して回すと、軌道の向きとスピンの関係が変わり、電子系のエネルギーに差が生まれる。これが結晶磁気異方性の起源になる。{xmcd}",
+    "この説明を検証するには、鉄と白金の電子の応答を別々に調べたい。池田らは、右回りと左回りの円偏光を使い分け、X線の吸収の差を測った。光子のエネルギーを鉄、白金それぞれの内殻電子を励起する値に合わせると、同じ試料の同じ場所でも、どちらの元素の磁性を調べるかを選べる。{xmcd}",
+    "磁場を膜面に平行にかけた場合に比べ、垂直にかけた場合、鉄の軌道磁気モーメントは大きく、白金では逆に小さかった。どちらも規則度が高くなると方向による差が大きくなった。同じ磁石を作っていても、鉄と白金で電子の応答の向きまで同じとは限らない。元素ごとの測定が、磁石全体の保磁力からだけでは見えない違いを捉えた。{xmcd}",
+    "## 次の成膜条件を選ぶ前に",
+    "小川らは2026年、鉄白金と窒化ホウ素から作った膜のデータを機械学習で分析した。調べた範囲では保磁力の予測に規則度が強く効いた一方、主な結晶粒の大きさには窒化ホウ素の量や電子顕微鏡で捉えた組織の特徴が効いた。粒径を6 nm未満に抑えながら保磁力2.4 Tを得た報告で、冒頭の炭素も使う探索とは条件が異なる。{ogawa loop}",
+    "ただし成膜の温度を上げれば、原子の席の入れ替えと粒の成長の両方が進みうる。温度が高い試料に限って規則度も粒径も大きいデータでは、二つの効果を切り分けにくい。学習に使った膜の中で規則度が予測の役に立ったことと、規則度だけを操作して保磁力を変えられることには距離がある。{ogawa reorient}",
+    "もし次の実験を一組だけ選べるなら、粒径と規則度の推定値が近く、保磁力だけが離れた二枚の膜を選びたい。試料を傾けながら基本反射を追えば、積層方向がどれほどばらついているかが分かる。同じ位置で超格子反射の広がりを測り、さらに数十粒の局所像で、並びの途切れが多い膜ほど早く反転し始めるかを調べる。{reorient aet}",
+    "写真を書き換えるときには、保存中は動かなかった磁化を反転させる必要がある。熱アシスト磁気記録では、小さな領域を一瞬加熱し、磁化を反転させやすくする。物質・材料研究機構とWDは、鉄白金薄膜にネオジムを加えると、高温で磁化の揺れが収まる速さに関わるダンピング定数が約40％増えたと報告した。静止した原子の並びを確かめた先には、書き込みの瞬間に磁化がどう動くかという別の測定が待っている。{hot}",
+    "五ナノメートルの磁石を選んだAIに、実験から何を返せばよいだろう。「よく並んだ」という判定と一緒に残したいのは、二本の回折線の面積と幅、膜を傾けた角度、同じ膜の磁化曲線だ。それがあれば、別の研究室が違う装置で同じ膜を測ったときにも、どの違いが結晶に由来し、どれが測り方に由来するかを突き合わせられる。{loop ogawa}"
+  ],
+  "en": [
+    "## Inside a five-nanometre magnet",
+    "A photograph saved to a hard disk yesterday should look the same today. Shrink the magnets that hold the information far enough and thermal fluctuations can reverse their magnetisation. Alternating planes of iron and platinum give a crystal a strong preference for one magnetic axis. How can we tell whether those planes formed inside the finished magnets?{loop xmcd}",
+    "In December 2026, Japan’s National Institute for Materials Science reported a recording medium with grains averaging about 5 nm and a coercivity above 2 T. Coercivity is the reverse field needed to bring the net magnetisation back to zero after saturation. Here it is multiplied by the permeability of free space so we can quote it in tesla.{nims loop}",
+    "The starting data covered 30 conditions for FePt with carbon and 30 for FePt with boron nitride. None combined a mean diameter below 6 nm with coercivity above 2 T. Allowing both additives, the team reached the target in two cycles of machine-guided proposals and experimental deposition and measurement. A cycle could involve several samples.{loop nims}",
+    "@searchfilm",
+    "Images reveal grain diameters and magnetic hysteresis loops give coercivities. But did the magnets become harder to reverse because the iron and platinum atoms ordered more fully, or because the grains lined up better? The two can vary independently at fixed composition.{ogawa reorient}",
+    "## Evenly spaced planes can have different periods",
+    "Consider a crystal with equal numbers of iron and platinum atoms. Viewed from above, atoms in one square array sit over gaps in the array beneath. After two planes the lateral positions repeat. Call this repeat height c and label the two planes A and B.{sf reorient}",
+    "In perfectly ordered L1₀ FePt, A contains iron and B platinum. In the disordered A1 structure either element is equally likely on either plane. Atomic sites still form a periodic lattice. What disappears is the chemical sequence of iron-rich planes alternating with platinum-rich ones.{aet reorient}",
+    "@planes",
+    "Let p be the fraction of A sites occupied by iron. Equal numbers of sites and equal amounts of both elements put the iron fraction on B at one minus p. Their difference defines a long-range order parameter S. Choosing A as the iron-rich plane gives a range from zero to one.{long loop}",
+    "=longorder",
+    "With nine iron atoms on ten A sites and one on ten B sites, nine of every ten iron atoms occupy the intended plane. Yet S is only 0.8. A single exchange removes one iron atom from A and adds one to B, narrowing the contrast by two sites.{long}",
+    "## One reflection takes a difference, another a sum",
+    "To isolate stacking along the normal, align the change in the X-ray wavevector with that normal. All atoms in the same plane then contribute the same path difference. The lateral offset between successive planes drops out of this measurement.{sf}",
+    "For the (001) reflection, waves scattered two planes apart differ in path by one wavelength. The intervening B plane contributes a wave half a wavelength out of step with A. A crest meets a trough. Equal scattering amplitudes from A and B would cancel exactly.{sf}",
+    "=oddlayer",
+    "F denotes the amplitude per pair of sites. The two atomic factors f describe scattering by iron and platinum at this angle. On A the weights are p for iron and the remaining fraction for platinum. On B the weights reverse. Subtraction leaves the difference between the atomic factors multiplied by S.{sf long}",
+    "Platinum has many more electrons than iron, giving substantial contrast at conventional laboratory X-ray energies. With alternating elements a strong wave meets a weaker one. The surviving amplitude produces a sharp line. Such a reflection arising from chemical ordering is called a superlattice reflection.{sf loop}",
+    "=evenlayer",
+    "For (002), even adjacent planes are a whole wavelength apart in path. Crests coincide and the atomic contributions add. Redistributing iron and platinum between planes leaves this sum unchanged at fixed composition. This fundamental reflection is present before ordering and serves as a reference.{sf long}",
+    "## What does a quarter of the intensity mean?",
+    "The detected photon count scales with the squared magnitude of the amplitude. Halving the contrast between A and B cuts the superlattice intensity to a quarter. Subtract the backgrounds, integrate each peak including its tails and divide the area of (001) by that of (002) to obtain R.{sf loop}",
+    "=ratios",
+    "R₀ is the ratio expected for a fully ordered film of the same composition and geometry. Atomic scattering varies with angle, as do polarisation and absorption corrections. The ratio removes the common scale set by the amount of sample. Normalising by a calculation for perfect order takes care of the remaining angular dependence.{loop long}",
+    "@orderratio",
+    "S of 0.8 gives 0.64 of the fully ordered intensity ratio. Conversely, a quarter of the reference ratio yields 0.5 after taking the square root. Three quarters of A sites then hold iron. Considerably more atoms favour the designated plane than the raw quarter might suggest.{loop long}",
+    "Takahashi and colleagues multiplied the square root of the measured area ratio by 0.85 for their FePt–BN–C setup. Applying their coefficient to a hypothetical raw ratio of 0.64 yields S of 0.68. The same number, 0.64, leads to different answers depending on whether it has already been normalised to perfect order.{loop}",
+    "Weak peaks pose a special problem. If different backgrounds give normalised ratios of 0.01 and 0.04, S ranges from 0.10 to 0.20. The same shift from 0.81 to 0.84 moves S only from 0.90 to about 0.92. Near zero the square root amplifies a fixed uncertainty in area.{loop sf}",
+    "## When the sequence slips inside a grain",
+    "So far we have treated the mixing of iron and platinum as fairly uniform. Relax that assumption. Imagine two ensembles of equal amounts of FePt with mutually incoherent grains. Give all grains the same size and orientation and integrate each line completely.{sf long}",
+    "In the first ensemble every grain has S of 0.5. In the second, one grain in four is perfectly ordered and the other three are disordered. Adding intensities gives the square of 0.5 in the first ensemble and one quarter of the square of one in the second. The two superlattice peaks contain the same number of photons.{sf long}",
+    "@ordermix",
+    "The arithmetic means are 0.50 and just 0.25. Under these conditions diffraction gives the root mean square. For a recording medium that needs reproducible switching, labelling the second sample with a single value of 0.50 hides a problem in three quarters of its grains.{sf ogawa}",
+    "@domainflip",
+    "Order can also start independently in two parts of one grain. The sequence on one side begins with iron, the other with platinum. Two planes of the same kind meet at the boundary. Each side is locally well ordered, but the (001) amplitudes have opposite signs.{sf aet}",
+    "If the waves interfere across the boundary, amplitudes can cancel before intensities are formed. Intensity lost at the peak centre can spread to either side. A superlattice line broader than the fundamental may indicate chemical order extending over less than a grain. A narrow integration window can miss the spread.{sf long}",
+    "Zhou and colleagues collected a tilt series of electron micrographs and reconstructed iron and platinum coordinates in three dimensions. For the specimen called particle 2 they revisited the same nanoparticle after cumulative annealing times of 9, 16 and 26 minutes at 520 °C.{aet}",
+    "The outlines looked similar at the first two times. Some surface and subsurface atoms rearranged into L1₀ order during treatment. The nanoparticles also contained regions of a different ordered structure, L1₂. A near-constant diameter leaves considerable room for changes inside a magnet.{aet}",
+    "## The electrons that connect layers to magnetisation",
+    "Why does alternating iron and platinum favour one magnetic axis? Neighbours within an iron plane are mostly iron. Across the plane the next atoms are platinum. Hybridisation of iron 3d and platinum 5d orbitals reflects this difference. Rotating the stacking axis into the plane changes the electronic environment.{xmcd}",
+    "A common rotation of the spins leaves their relative angles intact and costs no isotropic exchange energy. Spin–orbit coupling, strong on heavy platinum, ties the spins to the orbital motion. Rotating the magnetisation relative to the lattice then changes the electronic energy. This gives rise to magnetocrystalline anisotropy.{xmcd}",
+    "Testing this picture requires an element-specific probe. Ikeda and colleagues measured differences in absorption between opposite circular polarisations of X-rays. Tuning the photon energy to excite a core level of iron or platinum selects which element to probe in the same film.{xmcd}",
+    "With the field normal to the film, iron’s orbital magnetic moment was larger than with the field in the plane. Platinum showed the opposite sign. The magnitude of the directional difference grew with order for both elements. A bulk coercivity measurement alone would conceal these opposing orbital responses.{xmcd}",
+    "## Before choosing the next deposition",
+    "In a separate 2026 study of FePt with boron nitride, Ogawa and colleagues found that chemical order was a leading predictor of coercivity. Boron nitride content and microstructural features extracted from microscopy mattered for the main grain diameter. They achieved 2.4 T with grains below 6 nm in a system distinct from the carbon-containing search at the outset.{ogawa loop}",
+    "Raising the deposition temperature can promote both atomic exchanges and grain growth. If large grains and high order coincide only at high temperature, separating their effects is hard. Predictive value in a set of films leaves open what changing order alone would do to coercivity.{ogawa reorient}",
+    "Given a single comparison, I would choose two films with similar diameters and inferred order but different coercivities. Rocking through a fundamental reflection probes the spread of stacking axes. Measure superlattice widths at the same spots, then inspect dozens of grains locally and test whether a film with more interruptions starts to reverse earlier.{reorient aet}",
+    "Rewriting the photograph requires those stubborn magnets to switch. Heat-assisted magnetic recording heats a tiny area briefly to ease reversal. NIMS and WD reported that adding neodymium to FePt increased the high-temperature damping parameter associated with relaxation by about 40%. The dynamics during writing call for a different measurement again.{hot}",
+    "What should go back into the search for five-nanometre magnets? Keep both peak areas and widths, specimen angles and the magnetic loop from the same film alongside the order estimate. A second laboratory measuring the film on a different instrument can then separate discrepancies due to the crystal from those due to the measurement.{loop ogawa}"
+  ],
+  "figures": {
+    "searchfilm": {
+      "kind": "table",
+      "title": [
+        "二つの条件を同時に満たす膜を探す",
+        "Searching for films that meet two targets"
+      ],
+      "caption": [
+        "高橋らの探索。初期の60条件は二つの目標を同時には満たさなかった。",
+        "In the study by Takahashi and colleagues none of the initial 60 conditions met both targets."
+      ],
+      "refs": "loop nims",
+      "args": [
+        [
+          "測定量|Observable",
+          "目標|Target",
+          "探索後の例|Example found"
+        ],
+        [
+          [
+            "平均粒径|Mean diameter",
+            "< 6 nm",
+            "約5 nm|~5 nm"
+          ],
+          [
+            "保磁力|Coercivity",
+            "> 2 T",
+            "> 2 T"
+          ]
+        ]
+      ]
+    },
+    "planes": {
+      "kind": "diagram",
+      "title": [
+        "隣り合う面で鉄と白金の並びを比べる",
+        "The chemistry of neighbouring planes"
+      ],
+      "caption": [
+        "左は元素が混ざった面、右は交互配列。面内の横ずれを省いた断面模式図。",
+        "Disordered planes at left and alternating planes at right. Lateral shifts are omitted."
+      ],
+      "refs": "sf aet",
+      "args": []
+    },
+    "orderratio": {
+      "kind": "trial",
+      "title": [
+        "鉄の席を少しずつ入れ替える",
+        "Trade iron and platinum between layers"
+      ],
+      "caption": [
+        "A面の鉄の割合を50〜100％で変える。上は規則度、下は完全規則で規格化した強度比。等原子比で一様な結晶を仮定。",
+        "Vary iron on A from 50 to 100%. The bars show order and the normalised intensity ratio for a uniform equiatomic crystal."
+      ],
+      "refs": "loop sf",
+      "args": [
+        "A面の鉄|Iron on A",
+        50,
+        100,
+        1,
+        90
+      ]
+    },
+    "ordermix": {
+      "kind": "table",
+      "title": [
+        "同じ回折強度を与える二つの集団",
+        "Two ensembles with the same intensity"
+      ],
+      "caption": [
+        "四粒からの強度を加算する仮想例。基本反射の強度は粒ごとに同じとした。",
+        "Illustrative sum over four incoherent grains with equal fundamental intensities."
+      ],
+      "refs": "sf long",
+      "args": [
+        [
+          "各粒の規則度|Order per grain",
+          "平均|Mean",
+          "規格化強度比|Normalised ratio"
+        ],
+        [
+          [
+            "0.5, 0.5, 0.5, 0.5",
+            "0.50",
+            "0.25"
+          ],
+          [
+            "1, 0, 0, 0",
+            "0.25",
+            "0.25"
+          ]
+        ]
+      ]
+    },
+    "domainflip": {
+      "kind": "diagram",
+      "title": [
+        "交互配列が一層ずれる境界",
+        "A one-plane shift in the sequence"
+      ],
+      "caption": [
+        "左から右へ積層する模式図。境界の両側で（001）の振幅の符号が入れ替わる。（002）では同符号のまま。",
+        "Read from left to right. The amplitude changes sign across the boundary for (001) and retains its sign for (002)."
+      ],
+      "refs": "sf aet",
+      "args": []
+    }
+  }
+}

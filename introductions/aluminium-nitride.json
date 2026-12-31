@@ -1,0 +1,265 @@
+{
+  "summary": [
+    "電気は通さず、熱を逃がす窒化アルミニウム。同じ量の酸素を含んでいても、酸素がどこに入ったかで、熱の通り道は変わります。",
+    "Aluminium nitride carries heat while insulating electrically. Two ceramics with similar oxygen contents can conduct heat differently depending on where the oxygen resides."
+  ],
+  "sources": {
+    "mar": [
+      "https://www.maruwa-g.com/products/ceramic/000098.html",
+      "MARUWA、窒化アルミニウム基板、AN-170・AN-200・AN-230の材料特性。",
+      "MARUWA, Aluminium nitride substrates, material properties of AN-170, AN-200 and AN-230 (in Japanese)."
+    ],
+    "kyo": [
+      "https://global.kyocera.com/prdct/semicon/search_material/detail/ain.html",
+      "Kyocera, Aluminum Nitride Packages, Substrates and Submounts, thermal resistance model and applications."
+    ],
+    "xu": [
+      "https://arxiv.org/abs/1904.00345",
+      "Xu et al., Thermal conductivity of crystalline AlN and the influence of atomic-scale defects (2019), temperature dependence and mean free path accumulation."
+    ],
+    "nmr": [
+      "https://www.mdpi.com/1996-1944/15/22/8125",
+      "Direct Evidence on Effect of Oxygen Dissolution on Thermal and Electrical Conductivity of AlN Ceramics Using Al Solid-State NMR Analysis. Materials 15, 8125 (2022), Figs. 1, 3–5."
+    ],
+    "old": [
+      "https://www.jstage.jst.go.jp/article/jcersj1988/97/1132/97_1132_1478/_article",
+      "Effect of Microstructure on Thermal Conductivity of AlN Ceramics. Journal of the Ceramic Society of Japan 97 (1989), 1478, time series."
+    ],
+    "lat": [
+      "https://www.jstage.jst.go.jp/article/jcersj2/119/1388/119_1388_291/_article",
+      "Relation between oxygen concentration in AlN lattice and thermal conductivity of AlN ceramics sintered with various sintering additives. Journal of the Ceramic Society of Japan 119 (2011), 291."
+    ],
+    "edge": [
+      "https://www.sciencedirect.com/science/article/pii/S0955221922007889",
+      "The quantitative investigation of the lattice oxygen and grain edge oxygen on the thermal conductivity of aluminum nitride ceramics. Journal of the European Ceramic Society, grain-edge phases."
+    ],
+    "xie": [
+      "https://www.sciencedirect.com/science/article/pii/S0272884226019917",
+      "Xie et al., Enhancing thermal conductivity in aluminum nitride ceramics via graphite-induced liquid phase migration. Ceramics International 52 (2026), 28166–28177."
+    ],
+    "flash": [
+      "https://jopss.jaea.go.jp/pdfdata/JAERI-Tech-99-032.pdf#page=28",
+      "日本原子力研究所、JAERI-Tech 99-032、フラッシュ法のハーフタイム法による熱拡散率。",
+      "Japan Atomic Energy Research Institute, JAERI-Tech 99-032, half-time equation for thermal diffusivity."
+    ],
+    "iso": [
+      "https://cdn.standards.iteh.ai/samples/81531/dc5d30748031456db650dc01e0f53dd5/ISO-18755-2022.pdf#page=11",
+      "ISO 18755:2022, Fine ceramics, determination of thermal diffusivity of monolithic ceramics by flash method, preview."
+    ]
+  },
+  "ja": [
+    "## 電気を遮る板でレーザーを冷やす",
+    "光通信に使うレーザーを小さな台に載せる。台には、電極どうしをつながないように電気を遮り、同時に発光部で生じる熱を裏側の金属へ逃がす役目がある。銅の板は熱をよく通すが、そのままでは電流も流れる。そこで、電気をほとんど通さない窒化アルミニウムの焼き物が使われる。{kyo}",
+    "窒化アルミニウムの化学式はAlNだ。日本の基板メーカー、MARUWAの材料表で、AlNと書かれた三種類の欄を横に見ていくと、見掛けの密度はどれも1 cm³あたり3.30 gなのに、25 ℃の熱伝導率は180から230 W/(m·K)まで開いている。重さと外形を測るだけでは、この差は分からない。{mar}",
+    "@gradealn",
+    "もう一段下には、300 ℃での値が並ぶ。室温で230だった材料が145にまで下がる。仮に板の両面に同じ温度差をつけられたとしても、板全体が高温になっているときには、室温付近で流せた熱の六割余りしか運べない計算だ。何が熱を運び、その行く手を何が遮るのだろう。{mar}",
+    "## 発熱量を基板の表裏の温度差に直す",
+    "最初に、熱伝導率の差がどれほどの温度差に相当するかを考える。板の上から下へ熱がまっすぐ流れると仮定し、上面に入る熱と下面から出る熱が等しくなったところで両面の温度を読む。毎秒通過する熱量をP、板の厚さをL、熱が通る面積をA、熱伝導率をkとする。{kyo}",
+    "=plateheat",
+    "温度差を熱流で割った量を熱抵抗と呼び、単位はK/Wだ。厚さ0.50 mm、熱が通る面を一辺2 mmの正方形と仮定する。発熱量を10 Wとすれば、熱伝導率180 W/(m·K)の板の表裏に生じる温度差は約6.94 K、230 W/(m·K)なら約5.43 Kだ。この条件で材料を替えると、差は約1.51 Kになる。{mar kyo}",
+    "ここで使う10 Wは、光になって外に出た分を差し引いて、台へ入った熱の大きさだ。また、実物では小さな発熱部から熱が横へも広がる。計算で得たのは板だけをまっすぐ通る部分の目安であり、レーザーの発光部と外の空気の温度差には、接合部や金属台から先の放熱も加わる。{kyo}",
+    "## 電子が走れない結晶の中で",
+    "金属では、動き回る電子が高温側で受け取ったエネルギーを低温側へ運ぶ。窒化アルミニウムでは、電流を運べる電子が少ない。それでも、熱い側にある原子の揺れは、隣の原子との結合を通じて次々に伝わる。結晶全体に広がる規則的な振動をエネルギーの粒として数えたものがフォノンだ。{xu nmr}",
+    "=phonon",
+    "熱伝導率の目安を求めるには、体積あたりの格子の熱容量C、振動の集まりが進む速さv、運んでいる熱の向きが失われるまでの平均距離ℓを掛ける。向きが空間の各方向に均等なら、一方向への寄与を取り出すときに三分の一が付く。実際には、振動の種類や波長ごとに異なる三つの量の積を足し合わせる。{xu}",
+    "たとえばXuらは、結晶の熱伝導率を測り、原子の種類や欠陥を考慮した計算と比較した。室温で熱の輸送に寄与する割合を、平均自由行程の長いものから順に足していくと、約7 µmを超えるものだけで全体の一割、約0.3 µmを超えるものまで含めると半分に達するという計算になった。{xu}",
+    "粒の大きさが数µmの焼結体なら、粒の端に届く前に向きを変える振動もあれば、一つの粒を通り抜けてもまだ同じ方向へ進める振動もある。粒径を二倍にすれば熱伝導率も二倍になるとは考えにくい。長く進む振動に対して、その先にある粒界がどれだけ熱を通すかが効いてくる。{xu old}",
+    "温度を上げたときはどうだろう。原子間の力が変位に正比例するばねだけで結晶ができていれば、独立な振動は重なっても、そのまま通り過ぎる。実際の結合は、大きく伸ばすときと縮めるときで力の増え方が違う。この非調和性によって振動どうしがエネルギーをやり取りし、熱を運んでいた向きが変わる。{xu}",
+    "結晶では、振動の波数を足した結果が、原子配列の周期で決まる範囲の外に出ると、その周期に相当する逆格子ベクトルを差し引いて同等な波を表せる。この折り返しを伴う散乱をウムクラップ過程と呼ぶ。熱の流れを緩和できる過程の一つで、高温で利用できる振動が増えると起こりやすくなる。{xu}",
+    "## 酸素三個につき、なぜ空席が一個できるのか",
+    "同じ温度での違いを考えるには、原子の並びの乱れに目を向けたい。窒化アルミニウムの結晶では、アルミニウムの周りを四個の窒素が囲む。原料の表面にできた酸化物などから酸素が入り、そのうち一個を置き換えたとしよう。窒素の原子量はおよそ14、酸素は16なので、質量は少し重くなる。{nmr lat}",
+    "ところが質量を比べただけでは、もっと大きな変化を見逃す。形式的な電荷で数えれば、窒素は三価の陰イオン、酸素は二価の陰イオンだ。窒素の席を酸素が占めるたびに、もとの格子に比べて負電荷が一つ足りなくなる。三個入れば、正に三つ分の偏りができる。{nmr}",
+    "@avacancy",
+    "三価の陽イオンであるアルミニウムが一個、もとの席から抜ければ、この偏りを打ち消せる。これが酸素濃度の低いところで考えられている電荷補償の一つだ。三個の酸素のすぐ隣に必ず空席が一個ある、という位置関係まで電荷の収支が指定するわけではない。酸素が多くなると、欠陥が集まった構造も考える必要がある。{nmr}",
+    "=massvariance",
+    "欠陥による質量の乱れを比べる指標として、その席の本来の質量Mに対する変化量の比を二乗してみる。窒素が酸素に替わった席なら、十四分の二の二乗で約0.020だ。アルミニウムが丸ごといなくなれば、質量が失われた割合は一、二乗しても一になる。{nmr xu}",
+    "一席あたりで比べると、空席の値は酸素置換の約49倍になる。空席が酸素の三分の一しかないと仮定しても無視できない。これは熱抵抗が49倍になるという予報ではない。結合の強さも周囲のひずみも変わり、振動の種類によってその席の原子が動く大きさも違う。それでも酸素分析の次に空席を疑う理由は、数字にするとよく分かる。{nmr xu}",
+    "## 酸素の総量が近い二枚を見分ける",
+    "試料全体に含まれる酸素の総量だけを調べると、結晶の中で窒素に代わった酸素も、粒と粒の間にある酸化物の酸素も、同じ一個として数えられる。そこで、酸素の隣にあるアルミニウムを目印にして、結晶のどこに酸素がいたのかをたどる。{nmr edge}",
+    "固体の核磁気共鳴法では、磁場中に置いたアルミニウムの原子核が電波を吸収する周波数を調べる。核の周囲の電子は外からの磁場をわずかに遮る。隣が窒素か酸素かで電子の分布が変わり、核が感じる磁場も変わる。同じアルミニウムでも少し違う周波数に信号が出るので、隣にいる原子の種類や数を見分ける手掛かりになる。{nmr}",
+    "2022年の研究では、アルミニウム27の信号のうち、基準から約110 ppmずれた位置にある小さな肩に着目した。著者らが、窒素三個と酸素一個に囲まれたアルミニウムに割り当てた信号だ。原料を合成する反応時間を延ばすとこの肩が小さくなった。酸素六個に囲まれたアルミニウムは、これとは離れた約10 ppmの位置に信号を出す。{nmr}",
+    "さらに、著者らが作った粉と、日本のトクヤマから購入した比較用の粉をそれぞれ焼いた結果が興味深い。酸素の量が近くても、窒素三個と酸素一個に囲まれた環境の信号が見えない市販粉由来の試料では、室温で160 W/(m·K)と、合成粉を使った試料より高い熱伝導率が得られた。{nmr}",
+    "原子核を見ているこの測定には、抜けてしまったアルミニウム自身の信号は出てこない。測れたのは、残った原子の周囲がどう変わったかだ。結晶格子の高さが酸素濃度とともに変わる関係を利用して、X線回折から格子内の酸素量を別に見積もる方法もある。添加物や残留ひずみが格子定数を動かす可能性まで考え、二つの方法で同じ変化が見えるか確かめたい。{nmr lat}",
+    "## 粒の中から追い出した酸素はどこへ行くか",
+    "窒化アルミニウムを緻密に焼き固めるために酸化イットリウムを加えることがある。酸素を減らしたい焼き物に、さらに酸化物を入れるのは不思議に見える。ところが、これが原料表面の酸化アルミニウムと反応し、高温で液体になると、粉の隙間が埋まりやすくなる。結晶の内部からやって来る酸素を引き受ける場所にもなる。{edge nmr}",
+    "@pointphase",
+    "冷やしたとき、酸素を含む別の相が粒の表面を薄い膜で覆っていれば、熱は粒から粒に移るたび、その膜を横切らなければならない。同じ量でも三つの粒が出会う角に集まっていれば、窒化アルミニウムどうしが直接接する場所が広く残る。熱の通り道という点では、粒の外へ出した後の配置も重要だ。{old edge}",
+    "日本で1989年に報告された実験では、酸化イットリウムを焼結助剤に使い、1900 ℃に保つ時間を1時間から24時間に延ばした。結晶粒の大きさは4 µmから12 µmへ増え、粒界にあった相は量が減るとともに、三つの粒が出会うところへ集まっていった。熱伝導率は199から266 W/(m·K)に上がった。{old}",
+    "@soakaln",
+    "この比較では、粒の大きさ、粒界の相の量と配置が一緒に変わっている。上昇分のすべてを粒が大きくなった効果に割り振ることはできない。工場にとっては、高温で一日保つための炉の占有時間とエネルギーも効く。同じ組織にもっと短い時間で近づく方法があれば、試す価値がある。{old}",
+    "2026年にXieらは、黒鉛の添加で酸素を含む相の反応を調整した。調べた配合の中で黒鉛を0.4質量％加えたとき、熱伝導率192.5 W/(m·K)と強度528 MPaを両立した。著者らは液相が試料の内部から表面へ移動する仕組みを提案している。移動の向きは機構の仮説で、二つの物性値は試料で測定した結果だ。{xie}",
+    "## 裏面が温まるまでの時間で確かめる",
+    "候補の板が二枚手元に届いたとしよう。熱を通す力を比べる方法の一つがフラッシュ法だ。板の表側に短い光のパルスを当て、裏側の温度が上がる様子を記録する。表面で吸収されたエネルギーが試料の中へ広がるのが速ければ、裏側もすぐ温まり始める。{flash iso}",
+    "=halftime",
+    "周囲への熱損失がなく、一様な板の全面を瞬間的に加熱できるとき、裏面温度の上昇が最終的な上昇幅の半分に届く時間から、熱拡散率αが求まる。厚さが二倍なら、同じ材料でも時間は四倍かかる。一方、厚さを実際より1％大きく入力すると、熱拡散率は約2％大きく見積もられる。{flash iso}",
+    "=kdensity",
+    "熱伝導率に換算するには、熱拡散率に密度ρと定圧比熱を掛ける。温度の変化が速く伝わることと、大きな熱量を運べることの間に、材料がどれだけ熱を蓄えるかが入る。試料が薄くて光パルスの長さを無視できない場合は、裏面の応答を解析するときに、光を当てていた時間を補正する。{iso flash}",
+    "たとえば厚さ1.00 mm、半分までの時間を1.7 msとすれば、熱拡散率は約82 mm²/sになる。密度を3300 kg/m³、比熱を仮に740 J/(kg·K)と置くと、熱伝導率は約199 W/(m·K)だ。この換算例では、一秒の千分の一ほどの時間を測る精度が、二百という数値の確かさを決めている。比熱も熱拡散率も同じ温度でそろえておきたい。{flash iso mar}",
+    "最後に板を実際の台に接合する。接合部に薄い隙間が残ったり、熱を通しにくい接着層があったりすれば、そこでも温度が下がる。最初に見積もった材料交換の効果は、10 Wで約1.51 Kだった。接合部の熱抵抗が組み立て方によって0.15 K/W違えば、それだけで約1.5 K動く。{kyo mar}",
+    "@contactloss",
+    "基板を替えても発光部が思ったほど冷えなかったら、まず同じ温度で測った板単体の熱抵抗を比べる。そこに差があれば、同じ板を複数枚使って接合し直し、組み立てによるばらつきと比較する。板の時点で差がなければ、熱拡散率の測定条件とともに、結晶内の酸素や粒のつながり方を調べる順番になる。{kyo nmr old}",
+    "同じ化学式の基板を前にしても、聞きたいのは酸素が何％かだけではない。窒素の席に入って空席を伴うのか、粒の間に広く膜を張るのか、隅に集まっているのか。発光部から金属の台までのわずかな距離で、熱の流れを妨げている場所を一つずつ絞ることが、次に変えるべき製造工程を教えてくれる。{edge old nmr}"
+  ],
+  "en": [
+    "## Following heat through an insulating plate",
+    "A laser for optical communications sits on a small mount. The mount must isolate the electrodes electrically and conduct heat from the light source to metal underneath. Copper carries both heat and current. An aluminium nitride ceramic can provide the required electrical insulation while conducting heat.{kyo}",
+    "Read across three grades of AlN in a materials table from the Japanese substrate manufacturer MARUWA. Apparent density is 3.30 g/cm³ in each column, yet thermal conductivity at 25 °C ranges from 180 to 230 W/(m·K). Weighing the plates and measuring their dimensions would miss the difference.{mar}",
+    "@gradealn",
+    "The next row gives values at 300 °C. The grade rated 230 near room temperature falls to 145. For the same small temperature difference across the plate, the hot plate would carry only about 63% as much heat. What carries heat through an insulator and what gets in its way?{mar}",
+    "## From heat load to temperature drop",
+    "Consider steady heat flow straight through a plate. Once heat entering the top equals heat leaving the bottom, measure both surface temperatures. Write P for heat per second, L for plate thickness, A for flow area and k for thermal conductivity.{kyo}",
+    "=plateheat",
+    "The temperature difference per unit heat flow is thermal resistance in K/W. Assume a 0.50 mm plate with a 2 mm square flow area carrying 10 W. The temperature drop is about 6.94 K at 180 W/(m·K) and 5.43 K at 230 W/(m·K). Switching grades saves roughly 1.51 K under those assumptions.{mar kyo}",
+    "The 10 W is heat reaching the mount after deducting optical output and any other losses. In a real mount heat spreads sideways from a small source. The calculation isolates the plate. The temperature rise from ambient to the active region also includes joints, base and cooling conditions.{kyo}",
+    "## Heat transport without mobile electrons",
+    "In a metal mobile electrons carry energy away from a hot region. Aluminium nitride has few mobile charge carriers. Vibrations still travel from atom to atom through their bonds. A phonon is a quantum of a collective lattice vibration.{xu nmr}",
+    "=phonon",
+    "A kinetic estimate combines lattice heat capacity C per unit volume, group velocity v and a transport mean free path ℓ. Averaging the squared direction cosine over an isotropic distribution gives the factor one third. A detailed calculation sums the contributions of modes with different heat capacities, velocities and paths.{xu}",
+    "Xu and colleagues compared measurements on crystalline AlN with models including atomic defects. Their room-temperature calculation attributes about 10% of conduction to phonons travelling more than roughly 7 µm and 50% to those travelling more than about 0.3 µm.{xu}",
+    "For grains several micrometres across, some vibrations lose direction before reaching an edge. Others could travel farther than a grain. Doubling grain size is unlikely to double conductivity. For the longer paths, transmission across the next boundary matters.{xu old}",
+    "If every bond acted as an ideal linear spring, independent vibrational modes would superpose without exchanging energy. Real forces respond differently to extension and compression. This anharmonicity lets vibrations interact, exchange energy and change the direction of heat transport.{xu}",
+    "In a crystal a sum of wavevectors outside the first Brillouin zone can be mapped back by subtracting a reciprocal lattice vector. A scattering event involving this transfer is an Umklapp process. It can relax a heat current and becomes more accessible as more modes are populated at high temperature.{xu}",
+    "## Why three oxygens can leave one vacancy",
+    "For differences at a fixed temperature, consider lattice disorder. Four nitrogen atoms surround each aluminium in crystalline AlN. Oxygen from sources such as powder surface oxide can replace one nitrogen. With approximate atomic masses of 14 and 16, the occupied site gets a little heavier.{nmr lat}",
+    "Mass alone misses a larger change. In formal charge accounting, nitrogen is trivalent negative and oxygen divalent negative. Substitution leaves one unit of negative charge missing, a relative positive charge. Three substitutions give three such units.{nmr}",
+    "@avacancy",
+    "Leaving one trivalent aluminium site vacant compensates the imbalance. This is one model at low oxygen concentration. Charge neutrality alone says nothing about whether all three substitutions sit next to that vacancy. Defect clusters become relevant at higher oxygen levels.{nmr}",
+    "=massvariance",
+    "A useful measure of mass disorder is the squared mass contrast relative to the original site mass M. Oxygen on nitrogen gives the square of two over fourteen, about 0.020. Missing aluminium corresponds to complete loss of site mass, a squared contrast of one.{nmr xu}",
+    "On this measure a vacancy outweighs one oxygen substitution by about 49 to one. Even a third as many vacancies can matter. A 49-fold thermal resistance change would be an unjustified extrapolation. Force constants, local strain and how strongly each mode moves the site all enter the scattering problem.{nmr xu}",
+    "## Separating samples with similar oxygen contents",
+    "A bulk elemental assay counts oxygen at a nitrogen site and oxygen in an oxide between grains equally. Aluminium atoms next to oxygen offer a way to tell these environments apart.{nmr edge}",
+    "Solid-state nuclear magnetic resonance measures the radio frequencies absorbed by aluminium nuclei in a magnetic field. Electrons shield the nuclei slightly. Different neighbours redistribute the electrons and change the field felt by a nucleus. The resulting frequency shifts give clues to the identity and number of nearby atoms.{nmr}",
+    "A 2022 study followed a shoulder near 110 ppm in the aluminium-27 spectrum. The authors assigned it to aluminium with three nitrogen neighbours and one oxygen. The shoulder diminished with longer powder synthesis. Aluminium surrounded by six oxygen atoms produced a separate signal near 10 ppm.{nmr}",
+    "The team also sintered a commercial reference powder from Tokuyama in Japan. At similar oxygen content the sample from commercial powder lacked a detectable signal from the three-nitrogen, one-oxygen environment. It reached 160 W/(m·K) at room temperature, above the comparison material made from laboratory powder.{nmr}",
+    "An absent aluminium nucleus gives no signal. NMR probes the surroundings of atoms that remain. Another estimate of dissolved oxygen uses the dependence of the lattice parameter c on oxygen concentration in X-ray diffraction. Comparing trends from both methods helps check for lattice shifts from additives or residual strain.{nmr lat}",
+    "## Where does oxygen go after leaving a grain?",
+    "Yttria helps densify AlN. Adding oxide to a ceramic sensitive to oxygen seems puzzling until the yttria reacts with surface alumina. The high-temperature liquid helps eliminate pores and can take up oxygen leaving the crystals.{edge nmr}",
+    "@pointphase",
+    "A continuous oxygen-rich film left on cooling forces heat to cross it repeatedly. Concentrating the same amount at junctions between three grains leaves more direct AlN contacts. The arrangement of oxygen outside the lattice matters too.{old edge}",
+    "In a 1989 Japanese study with yttria as a sintering aid, extending the hold at 1,900 °C from one hour to 24 hours increased grain size from 4 to 12 µm. The boundary phase diminished and concentrated at triple junctions. Thermal conductivity rose from 199 to 266 W/(m·K).{old}",
+    "@soakaln",
+    "Grain size, boundary coverage and phase amount changed together. Grain growth alone cannot be credited with the whole gain. In production, a day at high temperature also consumes furnace time and energy. A shorter route to a similar microstructure would merit a test.{old}",
+    "In 2026 Xie and colleagues varied graphite addition to control reactions of oxygen-bearing phases. Within their series, 0.4% graphite by mass combined thermal conductivity of 192.5 W/(m·K) with strength of 528 MPa. They proposed outward migration of liquid from the interior. The migration route is a proposed mechanism, while the two properties are measurements.{xie}",
+    "## Timing the rise on the back face",
+    "Two candidate plates arrive at the lab. In a flash measurement a short pulse heats the front and a detector records the temperature rise at the back. Rapid diffusion of the absorbed energy brings an earlier rise on the rear face.{flash iso}",
+    "=halftime",
+    "For an instantaneous uniform pulse on an ideal adiabatic slab, the time to half the final rear-face rise gives thermal diffusivity α. Doubling thickness quadruples this time. Entering a thickness 1% too high overestimates diffusivity by about 2%.{flash iso}",
+    "=kdensity",
+    "Conversion to conductivity requires density ρ and specific heat capacity at constant pressure. The ability to store energy connects the speed of a temperature change to the heat carried. For a thin specimen whose transit time approaches the pulse duration, the analysis must account for finite heating time.{iso flash}",
+    "For example, a 1.00 mm plate with a half-time of 1.7 ms gives about 82 mm²/s. Using 3,300 kg/m³ and an assumed 740 J/(kg·K) gives about 199 W/(m·K). In this example the conductivity estimate relies on resolving a millisecond transient. Specific heat and diffusivity must refer to the same temperature.{flash iso mar}",
+    "Now bond the plate to its base. A void or a poorly conducting adhesive adds another temperature drop. The initial saving from switching grades was about 1.51 K at 10 W. A difference of 0.15 K/W in joint resistance alone shifts the temperature by 1.5 K.{kyo mar}",
+    "@contactloss",
+    "If changing substrates barely cools the laser, compare the bare plates at the same temperature. If they differ, replicate the bonds with multiple plates of each grade and compare assembly scatter with that difference. If they agree, revisit diffusivity measurements, lattice oxygen and grain contacts.{kyo nmr old}",
+    "For two AlN plates the oxygen percentage is only a starting point. Is oxygen on nitrogen sites accompanied by vacancies, spread along grain faces or gathered at corners? Locating the resistance along the short route from light source to base tells us which manufacturing step to change.{edge old nmr}"
+  ],
+  "figures": {
+    "gradealn": {
+      "kind": "table",
+      "title": [
+        "同じ密度の三種類の基板",
+        "Three grades at equal apparent density"
+      ],
+      "caption": [
+        "MARUWAの材料表。単位はW/(m·K)、見掛密度は3.30 g/cm³。グレード名と数値は区別した。",
+        "MARUWA data in W/(m·K) at an apparent density of 3.30 g/cm³. Grade codes differ from property values."
+      ],
+      "refs": "mar",
+      "args": [
+        [
+          "品種|Grade",
+          "25 °C",
+          "300 °C"
+        ],
+        [
+          [
+            "AN-170",
+            "180",
+            "120"
+          ],
+          [
+            "AN-200",
+            "200",
+            "130"
+          ],
+          [
+            "AN-230",
+            "230",
+            "145"
+          ]
+        ]
+      ]
+    },
+    "avacancy": {
+      "kind": "diagram",
+      "title": [
+        "酸素の置換と空席の電荷を数える",
+        "Charge balance for oxygen and a vacancy"
+      ],
+      "caption": [
+        "格子を基準にした相対電荷。希薄な欠陥を数える模式図で、空席の隣接関係は指定していない。",
+        "Effective charges relative to the lattice. This dilute model does not specify defect positions."
+      ],
+      "refs": "nmr",
+      "args": []
+    },
+    "pointphase": {
+      "kind": "diagram",
+      "title": [
+        "粒を覆う膜と、隅に集まる相",
+        "Boundary films or pockets at junctions"
+      ],
+      "caption": [
+        "粒の間に残る相を強調した断面。矢印は熱が進む方向を示す。",
+        "A section highlighting the intergranular phase. Arrows show the direction of heat flow."
+      ],
+      "refs": "old edge",
+      "args": []
+    },
+    "soakaln": {
+      "kind": "bars",
+      "title": [
+        "同じ1900 ℃で保持時間を変える",
+        "Varying the hold at 1,900 °C"
+      ],
+      "caption": [
+        "酸化イットリウムを加えた同一研究の比較。熱伝導率とともに粒径と粒界相も変わった。",
+        "From one study with yttria. Grain size and boundary phases also changed."
+      ],
+      "refs": "old",
+      "args": [
+        300,
+        " W/(m·K)",
+        [
+          [
+            "1時間、粒径4 µm|1 h, 4 µm grains",
+            199
+          ],
+          [
+            "24時間、粒径12 µm|24 h, 12 µm grains",
+            266
+          ]
+        ]
+      ]
+    },
+    "contactloss": {
+      "kind": "trial",
+      "title": [
+        "基板の差を接合部の差と比べる",
+        "Comparing the plate and the bond"
+      ],
+      "caption": [
+        "10 W、厚さ0.50 mm、面積4 mm²。上は180 W/(m·K)の板、下は230の板に接合部の余分な抵抗を加えた場合。共通の抵抗を除いた温度差。上限12 K。",
+        "At 10 W through 0.50 mm and 4 mm². Top, the 180 W/(m·K) plate. Bottom, the 230 grade plus extra bond resistance. Common terms cancel. Full scale 12 K."
+      ],
+      "refs": "kyo mar",
+      "args": [
+        "追加の熱抵抗|Extra resistance",
+        0,
+        0.6,
+        0.01,
+        0.15
+      ]
+    }
+  }
+}

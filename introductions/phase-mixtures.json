@@ -1,0 +1,274 @@
+{
+  "summary": [
+    "一本の山に見える回折線から、酸化鉄がどこまで変化したかを読めるでしょうか。磁石に引かれる粒を例に、二種類の結晶と一種類の結晶のゆがみを見分けます。",
+    "A single diffraction peak can hide two iron oxides. How do we tell a second phase from a change within the first?"
+  ],
+  "sources": {
+    "age": [
+      "https://doi.org/10.3390/mi17111309",
+      "Tsamos et al., Size-Controlled Magnetite Cores and Hybrid Rietveld Tracking of Oxidation Kinetics. Micromachines 17, 1309 (2026), Figs. 4–5, discussion and conclusions."
+    ],
+    "val": [
+      "https://doi.org/10.1021/acsomega.6c01180",
+      "Desmau et al., Quantification of Partial Oxidation of Magnetite to Maghemite in Aqueous Solution Using XRD. ACS Omega (2026), experimental section, Fe K-edge and diffraction comparisons."
+    ],
+    "bragg": [
+      "https://dictionary.iucr.org/Bragg%27s_law",
+      "IUCr, Online Dictionary of Crystallography, Bragg’s law."
+    ],
+    "line": [
+      "https://journals.iucr.org/j/issues/2024/05/00/oc5037/index.html",
+      "Journal of Applied Crystallography (2024), Determination of the average crystallite size and the crystallite size distribution, line broadening."
+    ],
+    "nist": [
+      "https://www.nist.gov/publications/certification-standard-reference-material-660c-powder-diffraction",
+      "NIST, The Certification of Standard Reference Material 660c for Powder Diffraction, instrument profile and line position."
+    ],
+    "hill": [
+      "https://doi.org/10.1107/S0021889887086199",
+      "Hill & Howard, Quantitative phase analysis from neutron powder diffraction data using the Rietveld method. Journal of Applied Crystallography 20 (1987), 467–474."
+    ],
+    "std": [
+      "https://it.iucr.org/Gb/ch4o6v0001/Ipd_qpa_overall.method.html",
+      "International Tables for Crystallography, powder CIF dictionary, quantitative phase analysis and internal standards."
+    ],
+    "round": [
+      "https://journals.iucr.org/j/issues/2001/04/00/hw0085/",
+      "Madsen et al., IUCr quantitative phase analysis round robin. Journal of Applied Crystallography 34 (2001), sample 1, Fig. 1 and sample design."
+    ],
+    "dara": [
+      "https://doi.org/10.1021/acs.chemmater.5c02820",
+      "Fei et al., Dara: Automated Multiple-Hypothesis Phase Identification and Refinement from Powder X-ray Diffraction. Chemistry of Materials 38 (2026), Fig. 1 and refinement workflow."
+    ],
+    "gal": [
+      "https://arxiv.org/abs/2609.06908",
+      "Tong et al., Scalable machine learning framework for multiphase identification from powder X-ray diffraction. Preprint (2026), GALAXI experimental benchmark."
+    ],
+    "spins": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4974511/",
+      "Size dependent microbial oxidation and reduction of magnetite nano- and micro-particles. Scientific Reports (2016), electronic exchange and ferrimagnetic sublattices."
+    ]
+  },
+  "ja": [
+    "## ふたを開けた粉と閉じたままの粉",
+    "同じ条件で合成した磁性粒子を、二通りの方法で保管した。一方は何度も取り出して空気に触れさせ、もう一方は容器を密閉したままにした。60日後、X線回折から見積もった酸化生成物の割合は、前者が質量で約23％、後者が約1％だった。これだけ違えば、新しい結晶の回折線が何本も現れ、誰の目にも分かりそうなものだ。{age}",
+    "ところが、もとの結晶と酸化した結晶から出る強い回折線は、ほとんど同じ場所に並ぶ。肉眼で数えられる山の数が変わらないまま、山の頂上が少し動いたり、片側の裾がわずかに広がったりする。このわずかな形の差を、二種類の結晶が混じった証拠としてどこまで信用できるだろうか。{age val}",
+    "材料を提案するAIが新しい構造の候補を出してきたときも、似た問題が起きる。合成した粉の回折線を既知の結晶だけで説明できるのか。候補を一つ加えると確かに曲線はよく合うとして、その結晶が必要な理由を、どの測定点から示せるか。答えを探す前に、確かに酸化が起こると分かっている身近な物質で、見分ける力を試してみよう。{dara val}",
+    "## 鉄が抜けても酸素の骨組みは残る",
+    "黒い磁鉄鉱、すなわちマグネタイトの化学式はFe₃O₄だ。酸素を二価の陰イオンと数えると、四個の酸素の負電荷を打ち消すには合計八価の正電荷が要る。鉄三個のうち一個が二価、二個が三価なら、ぴったり釣り合う。平均した鉄の価数は三分の八、約2.67になる。{val}",
+    "酸素が規則正しく積み重なると、そのすき間には、四個の酸素に囲まれる場所と六個に囲まれる場所ができる。理想的なマグネタイトでは、前者を三価の鉄が占め、後者には二価と三価の鉄が同数入る。六個の酸素に囲まれた鉄の間で電子が移りやすいので、この数え方は電荷の収支を表し、個々の鉄に永久に札が付いているわけではない。{val spins}",
+    "@spinel",
+    "さらに酸化してできるマグヘマイトは、組成で書けばγ-Fe₂O₃で、鉄はすべて三価になる。酸素の数を十二個にそろえて比べると、マグネタイトには鉄が九個あるのに、マグヘマイトに必要なのは八個だ。酸素の骨組みをおおむね保ちつつ、鉄がいた場所の一部を空ければ、同じ合計二十四価になる。{val}",
+    "ここに回折の難しさがある。原子が並ぶ周期が近いので、強い反射の出る角度も近い。一方、鉄の抜けた場所がどのように並ぶかで、弱い反射の有無や強さは変わる。粒子の内部が一様に少しずつ酸化する場合と、酸化の進んだ領域が別に育つ場合とでは、鉄の平均価数が同じでも原子の並び方は違いうる。{val age}",
+    "## 二本の間隔を、一本の幅と比べる",
+    "まず、見分けたい差が何度なのかを見積もる。どちらも立方晶に近い基本格子で近似し、一辺の長さをマグネタイトで8.40 Å、マグヘマイトで8.35 Åと仮定する。反射の番号をh、k、l、格子定数をa、X線の波長をλと書く。ブラッグの条件に立方晶の面間隔を代入すると、回折角を直接計算できる。{val bragg}",
+    "=cubicpeak",
+    "@positions",
+    "波長1.5406 Åで（311）反射を見ると、二つの角度の差は約0.22度だ。より高い角度に出る（440）では約0.42度と倍近くに開く。同じ割合だけ面間隔が縮んでも、反射の角度が大きいほど検出器の上で目立つ。まず高角側を見たくなる理由だ。{val bragg}",
+    "ただし、結晶の端では原子の並びが途切れる。何千枚もの面から来た波が重なると、角度をわずかにずらすだけで、奥の面と手前の面からの波が互いに打ち消し合う。面の枚数が少なければ、角度を多少ずらしても波の山が重なる。小さい結晶ほど広い角度にわたって強い回折が残るのは、このためだ。{line}",
+    "=scherrer",
+    "シェラーの式で、回折に寄与する面に垂直な方向の長さをL、形状因子をK、結晶の大きさだけに由来する半値全幅をβとする。横軸は検出器の角度2θで、式に入れる幅の単位はラジアンだ。Lは波の位相がそろう範囲の長さで、一つの粒子の途中に境界があれば、顕微鏡で測った粒径より短くなりうる。{line}",
+    "@width",
+    "Kを0.9、Lを20 nmとすると、（311）の幅は約0.42度。二本の間隔のほぼ二倍ある。（440）でも約0.46度と、間隔より少し広い。長さを倍にすると幅は半分になる。同じ装置に同じ質量比の粉を載せても、熱処理で結晶が成長した後に初めて山が二つに割れて見えることがある。{line}",
+    "逆に、高角側には別の難しさもある。結晶の場所によって面間隔が少しずつ違えば、二相の角度差が高角側で大きくなったのと同じ理由で、一相の中の角度のばらつきも大きくなる。波長の広がりも効く。角度を細かく刻んで測るだけでは、こうした広がりは消えない。{line nist}",
+    "そこで試料と同じ光学系で、回折線の位置と形を調べるための標準粉末、たとえば米国標準技術研究所の六ホウ化ランタンを測る。装置が鋭い線をどの程度広げるのかを角度ごとに求め、その効果を計算曲線に織り込む。二つの幅をそのまま引き算してよいかどうかも、線の形に依存する。{nist line}",
+    "## 山の高さを質量に変えるには",
+    "同じ量の結晶でも、線幅が倍になって面積が保たれれば、相似な山の高さは半分になる。酸化した相の方が細かければ、山の高さで量を見積もると過小評価してしまう。しかも、どの結晶面で鉄からの散乱波が強め合うかは、鉄が結晶のどこを占めるかで違う。{hill val}",
+    "=mixpattern",
+    "リートベルト法では測定点iの強度を、背景の強度と、各相jから来る寄与の和で表す。pは原子の位置や占有率、装置の特性や結晶の大きさから計算する回折パターン、Sは相ごとに掛ける倍率だ。一つの相の倍率を上げれば、その相に属する別の角度の反射も連動して強くなる。この制約が、重なった山を分ける助けになる。{hill dara}",
+    "=masspart",
+    "この規約で得た倍率から質量分率を求めるには、単位格子に入る化学式の数Z、式量M、単位格子の体積Vを使う。倍率にZ、M、Vを掛けた量を全相の合計で割る。体積も掛けるのは、単位格子の大きさによって、試料の単位体積に含まれる格子の数も、回折強度と物質量の対応も変わるからだ。{hill}",
+    "注意したいのは分母だ。表面に回折線をほとんど出さない非晶質の膜があっても、二つの結晶だけを計算に入れれば二つの割合は合わせて100％になる。粉全体を基準にした含有率が必要なら、既知量の結晶を内部標準として混ぜ、その回収率から見えない分を調べる手がある。{std hill}",
+    "## 60日後の差をどこまで信じるか",
+    "冒頭の実験に戻ろう。Tsamosらは2026年の報告で、まず粉末回折の広い範囲を調べ、次に（511）反射の近くを詳しく解析した。組成のわずかな変化を追うために、判別に使いやすい角度域に絞り込んだ。表は、論文中で18h40と呼ばれる系列について、著者らが二つの相を仮定して推定した値だ。{age}",
+    "@age",
+    "同じ粉の経時変化に注目すると、30日目から60日目にかけてマグヘマイトがさらに約12ポイント増えている。測定開始時の推定値には原報の結果欄と結論で0.28ポイントの食い違いがある。したがって、測定開始時の値と密閉試料の値のどちらがどれだけ大きいかを細かく論じるよりも、繰り返し処理した試料で増加が続いたことに注目したい。{age}",
+    "ここで「空気中に置くと60日で23％が酸化する」と一般化すると、大事な条件が抜ける。測定のたびに試料を洗い、加熱して乾かす操作も加わっている。容器を開けた回数の影響を知るなら、合成直後に小分けにして、測定日に初めて開封する群を用意する。洗浄と乾燥の回数をそろえて雰囲気を替える実験も必要だ。{age}",
+    "もう一つ、同じ論文で測っている量がある。粒子に強い磁場をかけたときの飽和磁化は、1日目から60日目にかけて9.1％下がった。マグネタイトでは、酸素四個に囲まれた三価鉄と、六個に囲まれた三価鉄の磁気モーメントが逆を向き、理想化すると互いに打ち消し合う。残った二価鉄が正味の磁化に効く。{age val spins}",
+    "鉄が抜ければ、二つの集団の磁気モーメントの差も変わる。マグヘマイトでも両者は完全には打ち消し合わず、磁石には引かれる。表面でスピンの向きが乱れても磁化は減るので、磁化の減少率をそのまま酸化した質量の割合と読むことはできない。回折とは別の物理量が、酸化と整合する方向へ動いたと読める。{age}",
+    "@ambiguity",
+    "鉄の電荷にもう一歩近づくには、X線のエネルギーを掃引し、鉄の内殻の電子が励起されて吸収が急に増す位置を調べる。Desmauらは2026年、水溶液中の酸化を調べる実験で、出発点とした合成直後の標準試料に対しても、鉄のK吸収端付近のスペクトルから平均価数を2.74±0.05と見積もった。{val}",
+    "二価と三価の鉄だけなら、平均が2.74のとき鉄百個あたり二価が二十六個、三価が七十四個だ。個数の比は約0.35で、理想値の0.50より小さい。標準だと思って用意した粉にも酸化の余地を見込む必要がある。一方、吸収端は周囲の原子の配置にも影響され、平均価数だけでは粒のどこが変わったかは分からない。{val}",
+    "## AIの第一候補を外してみる",
+    "結晶を当てるAIを評価するときにも、どんな組み合わせで試したかがものをいう。国際結晶学連合の共同試験では、最初の課題としてコランダム、蛍石、酸化亜鉛の粉を配合した。低角側で重なりが少なく、各相に独立した線があるよう、あえて材料を選んでいる。量を求める手法そのものの違いを比べやすくする工夫だ。{round}",
+    "2026年に予稿として公表されたTongらのGALAXIは、結晶構造データベースから64,594構造を対象に、各候補が含まれるかどうかを判定する分類器を学習した。実験データで報告されたマイクロ平均のF1スコアは0.935だった。判定すべき結晶が一つとは限らないので、余計な候補を挙げた場合も、本当にある相を見落とした場合も点が下がる。{gal}",
+    "この集計では、全試料にわたって正しく拾った相の数、誤って加えた数、見落とした数をそれぞれ足し合わせる。頻出する相での正解は何度も数えられる。目の前の粉にマグヘマイトが存在する確率が93.5％だとか、含有率が1％でも拾えるという意味にはならない。{gal}",
+    "一方、FeiらのDaraは、候補を探す途中から回折パターンを計算して実測と合わせ、よく合う相の組み合わせを複数残す。組成や回折の似通った解をまとめて示すので、実験者は競合する説明を取り出せる。ここから先は、競合する説明が別々の予想をする測定を選ぶ仕事になる。{dara}",
+    "たとえば、マグネタイトの格子定数とひずみだけを変えた計算と、マグヘマイトも加えた計算を用意する。最初は（440）付近を隠して他の角度で倍率や幅を決める。両方の予想を紙に描いてから、隠しておいた角度域の実測を重ねる。高角側に同じ向きのずれが何点も残るか、第二相を加えるとそのずれが消えるかを調べる。{bragg dara}",
+    "二つの解が同じように合うこともある。二相のパターンがほとんど同じなら、片方の倍率を少し上げ、もう片方を下げても、合計はほぼ動かない。倍率を一つずつ動かしたときには狭く見える許容範囲が、両方を一緒に動かすと細長く延びる。そこで第二相の割合をいくつかの値に固定し、そのたびに他の変数を合わせ直す。どこまで割合を動かしても実測のばらつきに紛れるかが、推定の精度を判断する手掛かりになる。{hill dara}",
+    "同じ粉を詰め直すのも立派な検証になる。平たい結晶が試料台に沿って寝れば、特定の面からの反射ばかり強くなる。詰め方で第二相の推定量が大きく動くなら、結晶の向きの偏りを先に調べたい。酸化の初期に何％まで識別できるかは、粒径の近い標準粉を既知の比率で混ぜ、比率を伏せて分析して初めて見積もれる。{round val}",
+    "あの二つの容器から確かめられたのは、取り扱いの違いによって回折線の形が変わり、繰り返し処理した粒子では磁化も下がったことだ。二相とみなせば、その違いに質量分率という尺度を与えられる。それでも一粒の中で、鉄の抜けた場所がばらばらに散っているのか、規則正しく並び始めたのかは残る。次は、この並び方そのものが生む弱い回折線に目を向けよう。{age val}"
+  ],
+  "en": [
+    "## The powder jar that stayed closed",
+    "Consider two portions of magnetic powder prepared under the same conditions. One is repeatedly handled in air. The other stays sealed. After 60 days, diffraction puts the oxidation product at about 23% by mass in the first and about 1% in the second. Surely such a difference should produce several unmistakable new peaks?{age}",
+    "The strongest reflections of the original and oxidised crystals lie almost on top of each other. The number of visible peaks may stay the same while a maximum shifts slightly or one flank widens. How far can that change in shape support a claim of two phases?{age val}",
+    "A new structure proposed by an AI model raises the same question. Can known phases account for a synthesis pattern? If adding one candidate improves a fit, which observations actually require it? Iron oxide provides a useful test in a system where oxidation can be checked independently.{dara val}",
+    "## The oxygen framework survives a loss of iron",
+    "Magnetite is Fe₃O₄. Four oxide ions require eight positive charges. One divalent and two trivalent iron ions supply exactly eight, giving an average iron valence of eight thirds, about 2.67.{val}",
+    "Stacking oxygen ions creates spaces with four or six oxygen neighbours. In ideal magnetite the occupied tetrahedral sites contain ferric iron. Octahedral sites accommodate equal amounts of ferrous and ferric iron. Electron exchange among octahedral sites means this is charge accounting, not a permanent label on each atom.{val spins}",
+    "@spinel",
+    "Maghemite, γ-Fe₂O₃, contains ferric iron. Compare twelve oxygens at a time. Magnetite requires nine iron atoms and maghemite only eight. Vacating some iron sites while largely retaining the oxygen framework preserves a total positive charge of 24.{val}",
+    "Similar periods put strong reflections at similar angles. Vacancy ordering can change weaker reflections. Uniform partial oxidation and the growth of a more oxidised region can produce the same mean iron valence with different atomic arrangements.{val age}",
+    "## Compare the separation with the peak width",
+    "Approximate each by a cubic subcell, taking edges of 8.40 Å for magnetite and 8.35 Å for maghemite. With indices h, k and l, lattice parameter a and X-ray wavelength λ, inserting the cubic spacing into Bragg’s law gives the diffraction angle directly.{val bragg}",
+    "=cubicpeak",
+    "@positions",
+    "At 1.5406 Å wavelength the two (311) reflections are about 0.22 degrees apart. For (440) the gap is nearly twice as large, about 0.42 degrees. The same fractional contraction is more conspicuous at a larger angle, a reason to inspect high-angle data.{val bragg}",
+    "A crystal has edges. With thousands of planes, even a small change in angle can bring waves from the back of the stack out of phase with those from the front. A short stack tolerates a larger change before cancellation sets in. Small crystals therefore scatter strongly over a wider angular range.{line}",
+    "=scherrer",
+    "In the Scherrer equation, L is the coherent length normal to the reflecting planes, K a shape factor and β the full width at half maximum arising from finite size alone. The width is in radians on the 2θ axis. A boundary inside a particle can make L shorter than the diameter measured in a microscope.{line}",
+    "@width",
+    "With K set to 0.9 and L to 20 nm, the width of (311) is about 0.42°, nearly twice the separation. Even at (440) the width of about 0.46° slightly exceeds the separation. Doubling L halves the width. At a fixed mass ratio and on the same instrument, a split peak might become visible only after heat treatment allows the domains to grow.{line}",
+    "High angles have a cost. A distribution of spacings within a single phase produces a larger angular spread there for the same reason that the separation between phases grows. A spread of wavelengths adds further broadening. A finer sampling grid leaves both effects in place.{line nist}",
+    "A reference powder such as NIST’s lanthanum hexaboride can be measured with the same optics. It maps how much the instrument spreads a sharp line at each angle. The profile calculation can then incorporate that response. Even the validity of subtracting widths directly depends on the line shape.{nist line}",
+    "## From a peak to a mass fraction",
+    "For a peak of fixed area and shape, doubling the width halves the height. A peak-height estimate would undercount the oxidised phase if its domains were smaller. Which planes give constructive interference from iron also depends on the sites that iron occupies.{hill val}",
+    "=mixpattern",
+    "In a Rietveld refinement the intensity at point i comprises background b and contributions from the phases j. Each profile p includes the atomic positions and occupancies, instrumental response and domain size. Raising one scale factor S strengthens all reflections of that phase together. This constraint helps separate overlapping peaks.{hill dara}",
+    "=masspart",
+    "The conversion from scale factor to mass fraction w uses the number Z of formula units per cell, formula mass M and cell volume V. Normalise the products SZMV over the phases. The volume enters because cell size affects the number of cells per unit volume and hence how the calculated intensity relates to the amount of material.{hill}",
+    "The denominator matters. Even with an amorphous surface film contributing little sharp scattering, the two modelled crystals would sum to 100%. To estimate fractions relative to the entire powder, add a known amount of a crystalline internal standard and check its recovered fraction.{std hill}",
+    "## What changed in sixty days?",
+    "In the 2026 experiment by Tsamos and colleagues, a survey of the powder pattern preceded a closer analysis around the (511) reflection. This concentrated the refinement on a region sensitive to small compositional changes. The table reports the authors’ two-phase estimates for the series labelled 18h40.{age}",
+    "@age",
+    "The estimated maghemite fraction gained about twelve more percentage points between days 30 and 60. The results and conclusions disagree by 0.28 points on day zero. The continuing increase in the repeatedly handled sample is more informative than a precise ranking of two small estimates for the initial and sealed powders.{age}",
+    "It would be risky to turn this into a rule for sixty days in air. Preparation also involved washing and thermal drying. To test the effect of repeated opening, set aside separate aliquots at synthesis and open each for the first time on its measurement day. Another comparison would vary the atmosphere while matching the washing and drying cycles.{age}",
+    "There is a second observable. Saturation magnetisation declined by 9.1% from day one to day sixty. In ideal magnetite, the magnetic moments of trivalent iron on tetrahedral and octahedral sites oppose and cancel one another. Divalent iron supplies the net moment in this simple picture.{age val spins}",
+    "Vacancies change the balance of the two sets of moments. Maghemite still has a net moment and is attracted to a magnet. Surface spin disorder can also reduce magnetisation. A percentage loss of magnetic moment cannot be read directly as a mass fraction, though its direction here is consistent with oxidation.{age}",
+    "@ambiguity",
+    "To probe charge more directly, scan the X-ray energy across the onset of absorption by core electrons in iron. In a separate 2026 study of aqueous oxidation, Desmau and colleagues used Fe K-edge near-edge spectra to estimate a mean valence of 2.74 ± 0.05 even for their freshly synthesised magnetite reference.{val}",
+    "If only two valences occur, a mean of 2.74 implies 26 divalent and 74 trivalent ions per hundred, a ratio of about 0.35 against the ideal 0.50. Even a reference deserves a check for oxidation. Local coordination affects the edge too, and a mean valence cannot tell us where in a particle the change occurred.{val}",
+    "## Leave out the top prediction",
+    "The difficulty of testing a phase classifier depends on the mixtures chosen. The first problem in an IUCr round robin used corundum, fluorite and zinc oxide. The organisers deliberately minimised overlap at low angles and required isolated reflections from each phase. This design helped expose differences between quantitative methods.{round}",
+    "In a 2026 preprint, Tong and colleagues trained GALAXI to test for the presence of each of 64,594 structures from the Crystallography Open Database. They reported a micro-averaged F1 score of 0.935 on experimental data. A pattern may contain several phases, and both extra predictions and missed phases hurt the score.{gal}",
+    "Micro-averaging pools the numbers of true positives, false positives and missed labels across samples. Common phases can contribute many correct calls. The score gives neither a 93.5% probability for maghemite in this particular powder nor a guarantee that a 1% fraction will register.{gal}",
+    "Fei and colleagues built profile refinement into the search itself. Their program Dara retains multiple combinations that fit well and groups solutions by composition and diffraction similarity. This gives an experimentalist alternatives to test. The next step is to find an observation on which those alternatives disagree.{dara}",
+    "One could compare a magnetite model with adjustable lattice constant and strain against a model also containing maghemite. Withhold the region around (440) while fitting scales and widths. Plot both predictions before uncovering the data. Look for a run of residuals of the same sign on the high-angle side and test whether including the second phase removes it.{bragg dara}",
+    "Sometimes both models work equally well. With nearly identical profiles, raising one scale while lowering the other barely changes their sum. A narrow interval obtained by adjusting one parameter at a time can become a long valley when both move together. Fix the second fraction at successive values and refit the other parameters each time. The span of fractions consistent with the experimental scatter gives a sense of the precision available.{hill dara}",
+    "Repacking the powder is another test. Flat particles can settle with a particular face parallel to the holder and enhance certain reflections. If the estimated second fraction changes markedly on repacking, investigate preferred orientation. Blind tests on mixtures of standards with matched domain sizes can establish sensitivity to early oxidation.{round val}",
+    "The two containers revealed a change in line shape with handling. The repeatedly treated particles also lost magnetisation. A two-phase model puts that change on a mass scale. One issue remains within each grain. Are vacant sites scattered at random or beginning to form a pattern? The next article follows the weak reflections that can reveal such order.{age val}"
+  ],
+  "figures": {
+    "spinel": {
+      "kind": "diagram",
+      "title": [
+        "酸素十二個分の鉄を数える",
+        "Counting iron for twelve oxygen atoms"
+      ],
+      "caption": [
+        "電荷をそろえた模式図。空席の位置は一例で、結晶の投影図ではない。",
+        "Charge balance for equal oxygen counts. The vacancy is illustrative and the layout does not represent a projection."
+      ],
+      "refs": "val spins",
+      "args": []
+    },
+    "positions": {
+      "kind": "table",
+      "title": [
+        "同じ二相を二つの角度で見る",
+        "Two reflections from the same pair of phases"
+      ],
+      "caption": [
+        "立方晶近似、波長1.5406 Åでの計算。角度差は丸める前に求めた。",
+        "Calculated for cubic cells at 1.5406 Å. Separations use unrounded values."
+      ],
+      "refs": "bragg val",
+      "args": [
+        [
+          "反射|Plane",
+          "8.40 Å",
+          "8.35 Å",
+          "差|Gap"
+        ],
+        [
+          [
+            "311",
+            "35.41°",
+            "35.63°",
+            "0.22°"
+          ],
+          [
+            "440",
+            "62.50°",
+            "62.91°",
+            "0.42°"
+          ]
+        ]
+      ]
+    },
+    "width": {
+      "kind": "trial",
+      "title": [
+        "結晶の長さと回折線の幅",
+        "Domain length and line width"
+      ],
+      "caption": [
+        "8.40 Åの格子、形状因子0.9で計算した半値全幅。上が（311）、下が（440）。棒の右端は1度。装置とひずみの寄与は除いた。",
+        "Calculated widths for (311) above and (440) below at 8.40 Å with K = 0.9. Full scale is 1°. Instrumental and strain terms are excluded."
+      ],
+      "refs": "line bragg",
+      "args": [
+        "結晶の長さ|Domain length",
+        10,
+        120,
+        1,
+        20
+      ]
+    },
+    "age": {
+      "kind": "table",
+      "title": [
+        "同じ条件で作った粉を追う",
+        "Following powders from the same preparation"
+      ],
+      "caption": [
+        "18h40系列のマグヘマイト推定質量分率。測定開始時は結果欄で1.64％、結論で1.36％。密閉群は60日目の比較。",
+        "Estimated maghemite by mass for series 18h40. Day zero is 1.64% in the results and 1.36% in the conclusions. The sealed comparison is at day 60."
+      ],
+      "refs": "age",
+      "args": [
+        [
+          "経過|Day",
+          "取り扱い|Handling",
+          "推定値|Estimate"
+        ],
+        [
+          [
+            "0",
+            "合成直後|As prepared",
+            "約1〜2%|~1–2%"
+          ],
+          [
+            "30",
+            "反復処理|Repeated",
+            "約11%|~11%"
+          ],
+          [
+            "60",
+            "反復処理|Repeated",
+            "22.76%"
+          ],
+          [
+            "60",
+            "密閉|Sealed",
+            "0.9%"
+          ]
+        ]
+      ]
+    },
+    "ambiguity": {
+      "kind": "diagram",
+      "title": [
+        "同じ平均でも酸化した場所は違う",
+        "One mean, two spatial distributions"
+      ],
+      "caption": [
+        "一様に変化する粒子と、外側から変化した粒子の断面を描いた仮説図。分布を決めるには局所的な観察が要る。",
+        "Two hypotheses for a particle cross-section. Distinguishing a uniform change from a surface layer requires local evidence."
+      ],
+      "refs": "val age",
+      "args": []
+    }
+  }
+}

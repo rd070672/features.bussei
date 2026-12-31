@@ -11,7 +11,7 @@ for(const prefix of ['','en/'])test('第4回は全5章を公開、第5・6回は
   for(const [i,{id,art,photo,chapters}] of previews.entries()){
     const url='/'+prefix+id+'/'
     const live=chapters.flatMap(c=>c.article?[c]:c.articles?.map(article=>({id:article.slice(id.length+1)}))??[])
-    assert.equal(live.length,id==='products'?15:6)
+    assert.equal(live.length,id==='products'?15:9)
     assert.deepEqual(paths.filter(p=>p.startsWith(url)).sort(),[url,url+'introduction/',...live.map(c=>url+c.id+'/')].sort())
     assert.doesNotMatch(hub,/class="shortcuts|章から探す|Browse by chapter/)
     const main=read(prefix+id+'/index.html').split('<main ')[1].split('</main>')[0]

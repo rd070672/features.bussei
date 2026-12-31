@@ -1,0 +1,264 @@
+{
+  "summary": [
+    "炉に入れると、先に縮もうとするのは金属の電極です。焼き上がりの寸法が合っていても、途中で電極が途切れる理由を、粒の動きから考えます。",
+    "The metal electrode can start shrinking first. Following its particles through the furnace shows why matching the final dimensions can still leave gaps in a conductor."
+  ],
+  "sources": {
+    "tem": [
+      "https://www.mdpi.com/2075-4701/16/2/225",
+      "Enhanced Thermal Stability of Ni@TiO₂ Core-Shell Nanoparticles. Metals 16, 225 (2026), Figs. 2 and 5."
+    ],
+    "model": [
+      "https://www.sciencedirect.com/science/article/pii/S0955221914002015",
+      "Microstructure evolution during the co-sintering of Ni/BaTiO₃ multilayer ceramic capacitors modeled by discrete element simulations. Journal of the European Ceramic Society (2014), discrete element model and heating rates."
+    ],
+    "review": [
+      "https://doi.org/10.1111/jace.14919",
+      "Bordia, Kang & Olevsky, Current understanding and future research directions at the onset of the next century of sintering science and technology. Journal of the American Ceramic Society (2017), section 3.3."
+    ],
+    "paste": [
+      "https://www.jstage.jst.go.jp/article/jjspm1947/48/5/48_5_392/_article/-char/en",
+      "Effect of Amount of Added BaTiO₃ Powders on Sintering Properties and Electrical Properties of Ni Electrode Films. Journal of the Japan Society of Powder and Powder Metallurgy 48 (2001), 392."
+    ],
+    "pocket": [
+      "https://www.jstage.jst.go.jp/article/jcersj/115/1339/115_1339_182/_article",
+      "The Effect of Addition Amounts and Particle Sizes of BaTiO₃ on Nickel Electrode Paste. Journal of the Ceramic Society of Japan 115 (2007), 182."
+    ],
+    "size": [
+      "https://www.jstage.jst.go.jp/article/jcersj2/117/1369/117_1369_1039/_article",
+      "Sugimura et al., Effect of a BaTiO₃ nanoparticle additive on the quality of thin-film Ni electrodes. Journal of the Ceramic Society of Japan 117 (2009), Table 1."
+    ],
+    "pat": [
+      "https://patents.google.com/patent/JP2025008310A/ja",
+      "特開2025-8310、導電性ペースト、電子部品及び積層セラミックコンデンサ、熱収縮率の評価。",
+      "JP2025008310A, Conductive paste, electronic components and multilayer ceramic capacitors, thermomechanical test (in Japanese)."
+    ],
+    "film": [
+      "https://www.sciencedirect.com/science/article/abs/pii/S0272884226018596",
+      "Construction of Ni@TiO₂ core-shell structure to address the thermal shrinkage and oxidative susceptibility of Ni ultrafine particles for conductive film applications. Ceramics International (2026), 10.1016/j.ceramint.2026.04.240."
+    ],
+    "vol": [
+      "https://tuprints.ulb.tu-darmstadt.de/bitstreams/042658c7-c142-451b-b351-f4f2b26f4d1f/download#page=5",
+      "Zilin Yan, Microstructure evolution during sintering of multilayer ceramic capacitors: nanotomography and discrete simulations. TU Darmstadt (2014), abstract and synchrotron imaging."
+    ],
+    "stack": [
+      "https://article.murata.com/ja-jp/article/basics-of-capacitors-3",
+      "村田製作所、コンデンサの基礎知識、積層工程。",
+      "Murata, Capacitor basics, fabrication of multilayer devices (in Japanese)."
+    ]
+  },
+  "ja": [
+    "## 電気を通す膜になぜ絶縁体を混ぜるのか",
+    "ニッケルの粉をできるだけ隙間なく並べて焼けば、電気をよく通す薄い膜ができそうだ。ところが、積層セラミックコンデンサーの電極を印刷するペーストには、わざわざ電気を通しにくいチタン酸バリウムの微粉末を混ぜることがある。電極と電極の間を絶縁するために使っているのと同じ種類の粉だ。{paste stack}",
+    "理由を探るため、炉の中で焼成が進む様子を追ってみよう。印刷されたニッケルは、上も下もセラミックスの粉を固めたシートに挟まれている。金属だけならすでにひと回り小さくなっている温度でも、両側のシートはまだ元の広さをほとんど保っている。くっついたままの電極は、どこでその寸法の違いを引き受けるのだろう。{model review}",
+    "身近な例として、電極に使える長さが1 mmあるとする。金属が自由に縮めば0.92 mm、セラミックスは0.99 mmになる時点で、片端をそろえたときの反対側のずれは70 µmにもなる。ここで想定する電極の厚さを0.5 µmとすれば、その百四十倍だ。薄い膜の厚さを測るだけでは想像しにくい距離を、面に沿って調整する必要がある。{review}",
+    "## 粒がつながっても長さは変わらないことがある",
+    "粉を焼いて固める操作を焼結という。二つの丸いニッケル粒子が一点で触れているところを拡大してみよう。加熱すると、二粒をつなぐ細いくびれができる。断面が少しずつ太くなり、電流の通り道になるこの部分は、首に似ていることからネックと呼ばれる。{tem review}",
+    "表面にいる原子は、粒の奥にいる原子よりも結び付く相手が少ない。表面積を減らせば、全体の自由エネルギーを下げられる。なぜ、平らな場所より先に、くびれが埋まっていくのだろう。表面の曲がり方によって、同じニッケルでも原子を一個加えるのに要する自由エネルギーが変わるからだ。{review}",
+    "=curvemu",
+    "平面を基準とした原子一個あたりの化学ポテンシャルの差を、表面エネルギーγ、原子一個が占める体積Ω、表面の直交する二つの主曲率の和κで表した。表面エネルギーの方向による違いを無視し、外へ膨らむ球面で曲率を正とした近似だ。球なら半径が半分になると曲率の和は二倍になる。{review}",
+    "くびれを輪切りにすると、輪の方向には外側に膨らんでいる。一方、二粒の中心を通る面で切ると、表面は深くくぼむ。初期にはこのくぼみの曲率の方が絶対値で大きく、和は負になりうる。膨らんだ表面から首の方へ原子が移る向きに、化学ポテンシャルは下がっている。{review}",
+    "@necking",
+    "ここから先で効くのが、どこから原子を運んできたかだ。粒の外側の表面を原子が伝って首を太らせるだけなら、もとの粒の中心はほとんど近づかなくてもよい。これに対し、粒どうしが接する境界から原子が移動して首を太くすると、向かい合う二粒は接近し、粉を固めた膜全体の寸法が縮む。{review}",
+    "電極の抵抗が下がり始める温度、顕微鏡で首が見え始める温度、試験片の長さが明らかに短くなる温度が一致する必要はない。電気が流れること、粒がつながること、隙間が減って密度が上がることは、それぞれ違う測り方で追うべき現象だ。{tem review paste}",
+    "## 縮み始めの温度をどう測ったか",
+    "2026年の『Metals』に、ニッケル粒子を透過電子顕微鏡の中で加熱し、変化を見届けた研究がある。被覆していない粒子を100 ℃から50 ℃刻みで加熱し、それぞれ五分保った。400 ℃までは粒の形が残っていたが、450 ℃になると隣の粒との間に明瞭な首ができ、小さい粒が合体し始めた。{tem}",
+    "@coatheat",
+    "同じ研究で、ニッケルの周囲を酸化チタンの薄い殻で覆った粒子は、700 ℃まで形に目立つ変化がなかった。800 ℃では首の成長と合体がはっきり見える。これだけの温度差を作るのに、粒の中心の金属を別の金属に替える必要はなかった。原子が行き来する表面と、最初に粒が触れ合う場所を変えたのだ。{tem}",
+    "この温度をそのまま生産炉に移すことはできない。観察したのは顕微鏡の中の小さな凝集体だ。ペーストを乾かした膜では、出発時の粒径も接触点の数も違い、樹脂を取り除いた後の空隙の分布や雰囲気も効く。ニッケル表面の酸化膜が残るかどうかは、互いに金属として接触できる時点を変える。{tem film model}",
+    "長さを測るには、別々に成形した電極用材料と誘電体用材料を同じ昇温条件で加熱し、熱機械分析装置で寸法を追う。試料が熱で膨張する分と装置自体の伸びを考慮し、基準の長さからどれだけ縮んだかを正の数で表す。{pat review}",
+    "=shrinkage",
+    "初めの長さをL₀、時刻tでの補正後の長さをLとした。収縮率が5％になる時点を比べるのか、収縮の速さが最も大きくなる時点を比べるのかで、答えは変わる。早く縮み始めてゆっくり進む粉と、遅く始まって一気に縮む粉では、どちらが先を行くかが途中で逆転しうる。{pat review}",
+    "2025年公開の国内特許では、電極用のペーストを評価するのに、ペレットを使って1300 ℃まで毎分5 ℃で昇温する試験を記載している。狙いの一つは、温度が少し上がっただけで電極が急に縮む区間を抑えることだ。最終収縮率を一行書くだけでは、その区間は見つけられない。{pat}",
+    "## 先に縮む電極が引っ張られる",
+    "単独で焼いたときの様子が分かれば、二つを貼り合わせたときに働く力の向きを考えられる。いま金属の方が速く縮もうとしている。隣のセラミックスはそれほど縮まないので、金属の両端を外に引き、収縮にブレーキをかける。反対に金属はセラミックスを内に引き、面に沿って圧縮する。{review model}",
+    "=ratebalance",
+    "この関係を焼結中の短い時間に限ってモデル化する。添字iは金属かセラミックスを指す。単独での収縮の速さをu、貼り合わせた後に共通の速さをv、面内の引張応力を正としてσと書く。係数Mは、速さの差を単位面積あたりの力に換算するその時点での有効粘性で、単位はPa·sだ。{review}",
+    "=corate",
+    "外から引っ張らず、反りも滑りもない対称な積層体なら、各層の応力にその層の厚さhを掛けた力は、単位幅あたりで釣り合う。したがって共通の速さは、各材料の自由収縮速度に粘性と厚さの積を重みとして付けた平均になる。厚くて変形しにくい層ほど、組み合わせたときの速さを強く左右する。{review}",
+    "@mismatch",
+    "仮に金属が毎分0.60％、セラミックスが毎分0.10％縮むところで、粘性と厚さの積がセラミックスで金属の四倍なら、共通の速さは毎分0.20％だ。電極は本来の速さの三分の一しか縮めない。一方、セラミックスにとっては本来の二倍の速さで縮むことになる。{review}",
+    "この計算では、粒が移動して力が緩和する高温での振る舞いを、粘性のある板に置き換えた。電極が島状に分かれれば、もはや二層の長さは同じとはいえない。粒の詰まり方が変われば粘性も変わる。冒頭で見積もった70 µmの差を、室温の弾性率を使ってそのまま応力に直すと、こうした緩和をすべて見落としてしまう。{review}",
+    "先に縮んだ電極に穴が開くと、その縁の原子はどこへ行くだろう。薄い膜の縁は大きく曲がり、表面や界面を減らす向きに物質が移る。隣のセラミックスとの界面エネルギーによっては、金属は広く薄い板のままでいるより、厚い塊に分かれた方が安定になる。引っ張る力が緩んでも、開いた穴がそのまま埋まるとは限らない。{model vol}",
+    "こうして焼き上がりの外形はそろっていても、断面の端から端まで電極をたどれない部品ができる。次に問題になるのは、電極がまだ一枚の膜である間に、どれだけ自由な収縮の速さをそろえられるかだ。{model paste}",
+    "## 三つの粒の隙間に入る粉を探す",
+    "冒頭のペーストに戻ろう。電極に加えるチタン酸バリウムは、誘電体と同じ系統の材料なので共材と呼ばれる。金属の粒どうしが広い面積で直接触れ合う場所を減らし、ニッケルだけが先に合体して大きな塊になるのを抑える。その働きは、何グラム混ぜたかと同じくらい、どこに入ったかに左右される。{paste size model}",
+    "@spacers",
+    "同じ大きさの球を三個、三角形に並べ、その上にもう一個載せる。四個の中心を結んだ正四面体の真ん中に、小さい球を一個置ける。大きな球の半径を一とすれば正四面体の辺は二、中心から頂点までの距離は約1.225だ。そこから大きな球の半径を引いた0.225が、ちょうど収まる球の半径になる。{pocket}",
+    "2007年の日本セラミックス協会の論文では、乾燥膜の密度を高めるための粒子径の比として、この約0.225という値を幾何学と実験の両方から検討している。直径200 nmのニッケルなら目安は45 nm。実際には大きさの分布もあり、小さな粉同士が集まれば、数値の上では入るはずの隙間を通れない。{pocket}",
+    "Sugimuraらが2009年に比べた組み合わせは、直径200 nmのニッケルに対して、平均粒径が30、50、100 nmのチタン酸バリウムだった。先ほどの目安をまたぐように三種類が並ぶ。一番小さい粉でも、混ぜる量を増やし続ければ、やがて隙間だけでは収まらなくなる。金属の粒を押しのけるようになれば、乾燥時の詰まり方も変わる。{size pocket}",
+    "@pastecheck",
+    "2001年に発表された別の配合試験では、100 ℃で乾かしたペースト膜の密度は、チタン酸バリウムの添加量が15質量％のときに最大になった。添加によって電極の収縮は抑えられた一方、電気抵抗率は増え、30質量％を超えると急に増加した。焼いたときに縮まないことだけを優先すると、電気を通す道を自分で塞いでしまう。{paste}",
+    "この数字を別のペーストで試すときは、分母に注意したい。ニッケル百グラムに対して共材十五グラムを加えた場合、金属を基準にすれば15％だが、粉全体に対しては約13％、溶剤を含むペースト全体に対してはさらに小さい。体積でどれだけの隙間を埋めたかを考えるには、両者の密度の違いも効く。{size paste}",
+    "## 最後までつながった面積を測る",
+    "2026年には、酸化チタンで被覆したニッケルを使い、粒子を観察するところから、実際に膜を作って抵抗率を測るところまで進めた別の報告も出た。調べた範囲で殻を厚くすると膜の緻密さと連続性が改善し、抵抗率31.8 µΩ·cmが報告された。絶縁性の物質を加えた効果が、焼いた後に残った金属のつながり方に表れた例だ。{film}",
+    "たとえば、厚さが一様に0.50 µmの連続した膜を仮定して、この抵抗率を厚さで割ると、正方形の向かい合う二辺の間で測る抵抗は約0.64 Ωになる。幅が局所的に半分になれば、その区間では同じ電流が半分の断面を通る。細くくびれた場所がどこにあるかも、膜の抵抗を左右する。{film}",
+    "電極がつながっているかを判定するには、どんな写真が欲しいだろう。研磨した一枚の断面では、ニッケルの線が途中で切れていても、断面の少し奥でつながっているかもしれない。反対に、立派な線が見えていても、手前と奥に穴が広がっていれば、電極どうしが向き合う面積は小さくなる。{vol model}",
+    "放射光を使ったX線顕微鏡の研究では、部品から直径20 µm、高さ20 µmの円柱状の領域を取り出し、空間分解能30 nmで三次元の形を調べている。こうした体積データを使うなら、金属の占める割合に加え、端子につながる側から金属だけを伝ってどこまでたどれるかを調べたい。視野の外を回り込む経路は、別の断面やより広い視野で確かめる。{vol}",
+    "焼成条件にも工夫の余地がある。粒子一個ずつの動きを計算した研究では、昇温を速くすると加熱中の電極の途切れが減る結果が得られた。金属だけが動ける温度域にいる時間を短くする効果が考えられる。ただし樹脂の分解でガスが出る段階まで急ぐと、ガスの逃げ道が問題になる。計算で扱った温度域を区別したい。{model stack}",
+    "候補を二つに絞れたら、単独の収縮速度が最も離れる直前と直後に試料を取り出し、穴の数と大きさを比べる。すでに前の段階で穴が多ければ印刷と乾燥を、後で急に増えるなら共材の分散とその区間の昇温を調べる。焼き上がった一枚の写真に、穴がいつ開いたかという情報が加わる。{review model}",
+    "ニッケルの中に絶縁体を混ぜる理由は、焼き上がったときに、端子から電流の届く広い金属の面を残すためだ。炉を出たときの寸法だけを見ていては遅い。電極がまだ一枚につながっているうちに、二つの材料の縮む速さを近づけたい。{paste model}"
+  ],
+  "en": [
+    "## Why mix an insulator into a conductor?",
+    "Pack nickel powder tightly and fire it, and one might expect a good conducting film. Yet the paste used to print electrodes in multilayer ceramic capacitors can include fine, insulating barium titanate. The same kind of powder normally separates the electrodes electrically.{paste stack}",
+    "Pause the firing cycle. The printed nickel lies between sheets of compacted ceramic powder. At a temperature where an isolated metal film might already be smaller, the adjoining sheets can still retain most of their original area. Where can the bonded film accommodate the difference?{model review}",
+    "Imagine an initially 1 mm strip. At some point the free lengths might be 0.92 mm for metal and 0.99 mm for ceramic. The 70 µm difference is 140 times an illustrative electrode thickness of 0.5 µm. A thin film can face a large discrepancy along its plane.{review}",
+    "## Particles can join without moving closer",
+    "Sintering turns a powder into a bonded body. Zoom in on two round nickel particles touching at a point. Heating creates a narrow bridge, called a neck, that can thicken into a path for current.{tem review}",
+    "Atoms at a surface have fewer neighbours than atoms in the interior. Reducing surface area can lower free energy. Why should material collect in the neck? The cost in free energy of adding one nickel atom depends on local surface curvature.{review}",
+    "=curvemu",
+    "The shift in chemical potential per atom from a flat surface depends on surface energy γ, atomic volume Ω and the sum κ of the two principal curvatures. This approximation assumes isotropic surface energy and positive curvature for a convex sphere. Halving a sphere’s radius doubles the curvature sum.{review}",
+    "Around its circumference the neck is convex. In a plane through the two centres it curves sharply inward. The latter curvature can dominate early on, making the sum negative. Chemical potential then falls from the outer particle surface towards the neck.{review}",
+    "@necking",
+    "The source of the atoms matters. Surface diffusion from the outer faces can thicken a neck with little approach of the particle centres. Removing material from the contact boundary and delivering it to the neck allows the centres to approach and the powder compact to shrink.{review}",
+    "The onset of conduction, a visible neck and measurable shortening need not occur at the same temperature. Electrical continuity, particle bonding and the loss of pore volume each merit a separate observation.{tem review paste}",
+    "## How was the onset measured?",
+    "A 2026 paper in Metals followed nickel particles during heating in a transmission electron microscope. Bare particles were heated from 100 °C in steps of 50 °C, holding for five minutes at each step. Their shape persisted through 400 °C. At 450 °C clear necks appeared and smaller particles began to merge.{tem}",
+    "@coatheat",
+    "In the same study, particles with a thin titanium oxide shell showed little visible change through 700 °C. By 800 °C necks and merging were conspicuous. The metal at the centre remained nickel. The coating changed the surface available for transport and the sites of first contact.{tem}",
+    "The microscope temperatures cannot simply be programmed into a production furnace. A small agglomerate differs from a dried film in initial sizes and numbers of contacts. Binder removal leaves a pore network and the atmosphere influences whether oxide remains between metallic surfaces.{tem film model}",
+    "For length measurements, heat separate electrode and dielectric compacts on matching schedules and follow their dimensions by thermomechanical analysis. Account for thermal expansion and instrument drift. Define shrinkage as a positive fraction of the initial length.{pat review}",
+    "=shrinkage",
+    "L₀ is the initial length and L the corrected length at time t. Reaching 5% shrinkage and reaching the maximum rate answer different questions. One powder can start early and progress slowly while another starts later and overtakes it.{pat review}",
+    "A Japanese patent application published in 2025 describes testing pellets for electrode-paste evaluation with a ramp of 5 °C per minute up to 1,300 °C. One objective is to avoid abrupt contraction over a short temperature interval. An endpoint measurement cannot locate that interval.{pat}",
+    "## The faster layer goes into tension",
+    "The free shrinkage curves suggest the directions of forces after bonding. Suppose the metal wants to contract faster. Its slower ceramic neighbour pulls outward on it and restrains contraction. The metal pulls inward on the ceramic and compresses it in the plane.{review model}",
+    "=ratebalance",
+    "For a short interval of sintering, let i denote either material, u its free contraction rate and v the common rate after bonding. Take tensile stress σ as positive. M is an effective in-plane viscosity at this instant in Pa·s, converting a rate difference into force per area.{review}",
+    "=corate",
+    "For a symmetric stack without external tension, slip or bending, the forces per unit width balance. Each equals stress times layer thickness h. The common rate is therefore an average of the free rates weighted by viscosity times thickness. A thick, resistant layer strongly influences the outcome.{review}",
+    "@mismatch",
+    "For example, let metal contract freely at 0.60% and ceramic at 0.10% per minute. If the ceramic weight is four times that of the metal, both contract at 0.20% per minute. That is one third of the free metal rate and twice the free ceramic rate.{review}",
+    "This model replaces rearranging particles at high temperature with viscous sheets. If the film separates into islands, the common-length assumption breaks down. Densification also changes viscosity. Converting the opening 70 µm discrepancy directly to stress using a room-temperature elastic modulus would miss relaxation during firing.{review}",
+    "Once a hole opens, its rim is highly curved. Surface and interface energies can favour redistribution of metal into thicker patches over a broad thin sheet. A gap may therefore persist after tension subsides.{model vol}",
+    "Two finished chips can thus match in size while a section reveals an interrupted conductor in one of them. How can free contraction rates be brought closer while the metal still forms a sheet?{model paste}",
+    "## Finding a powder fine enough for the gaps",
+    "The barium titanate additive belongs to the same family as the dielectric. In the electrode it can limit direct nickel contacts and hinder early coalescence into large clusters. Where the additive ends up matters as much as how many grams went into the mix.{paste size model}",
+    "@spacers",
+    "Arrange three identical spheres in a triangle and rest a fourth on top. A small sphere fits at the centre of the regular tetrahedron joining the four centres. For unit host radius its edge is two, and the centre-to-vertex distance is about 1.225. Subtract one to obtain a guest radius of 0.225.{pocket}",
+    "A 2007 Japanese study compared this diameter ratio of about 0.225 with dried-film density measurements. It suggests about 45 nm for 200 nm nickel. Real powders have size distributions, and agglomerates of nominally fine particles may fail to fit.{pocket}",
+    "Sugimura and colleagues compared barium titanate powders averaging 30, 50 and 100 nm with 200 nm nickel in 2009. The series spans the simple geometric estimate. Even the finest additive will eventually fill the available gaps and displace metal particles as loading increases.{size pocket}",
+    "@pastecheck",
+    "In a separate 2001 formulation study, films dried at 100 °C reached maximum density at a reported addition of 15% by mass. The additive reduced contraction but increased resistivity, sharply above 30%. Optimising contraction alone risks closing the conducting paths.{paste}",
+    "Check the denominator before transferring a recipe. Fifteen grams of additive per hundred grams of nickel is 15% relative to metal, about 13% of the combined powders and less again in a paste with solvent. Converting to filled volume also requires the two densities.{size paste}",
+    "## Measuring how much conductor survives",
+    "Another 2026 study took titanium-oxide-coated nickel through film fabrication and electrical testing. Within the range studied, thicker shells improved film density and continuity. The authors reported a resistivity of 31.8 µΩ·cm. The oxide treatment influenced how the metal stayed connected after firing.{film}",
+    "For a hypothetical uniform 0.50 µm film, dividing that resistivity by thickness gives about 0.64 Ω across opposite edges of a square. Where width locally halves, the same current must pass through half the cross-section. Constrictions also matter.{film}",
+    "What image would establish continuity? A nickel line broken in a polished section might reconnect just behind the cut. Conversely, holes in front of and behind an intact line can still cut the opposing electrode area.{vol model}",
+    "A synchrotron X-ray microscopy study examined a cylindrical region 20 µm across and 20 µm high at 30 nm spatial resolution. Alongside metal volume fraction, one can trace connected metal from the terminal side. Paths leaving the field of view need a larger volume or complementary sections.{vol}",
+    "A discrete-particle simulation found fewer electrode interruptions during faster heating. One possible explanation is less time for the metal to move before the ceramic begins to sinter. Extending the ramp change to binder removal would raise a separate question about gas escape. The simulated temperature interval matters.{model stack}",
+    "Once two recipes remain, interrupt firing just before and after the largest difference in free rates. Count and size holes. Early holes suggest checking printing and drying. A sudden later rise points towards additive dispersion and the local ramp. Interrupted specimens give the final image a time dimension.{review model}",
+    "The point of adding an insulator to nickel is to preserve a broad sheet of metal accessible from the terminal. The crucial match in contraction occurs while that thin sheet can still be kept intact, well before the chip leaves the furnace.{paste model}"
+  ],
+  "figures": {
+    "necking": {
+      "kind": "diagram",
+      "title": [
+        "首を太くする原子はどこから来るか",
+        "Where do the atoms in the neck come from?"
+      ],
+      "caption": [
+        "上の矢印は原子の移動、右下の矢印は粒が近づく向き。",
+        "Upper arrows show atomic transport. Lower arrows at right show the approach of the particles."
+      ],
+      "refs": "review",
+      "args": []
+    },
+    "coatheat": {
+      "kind": "table",
+      "title": [
+        "電子顕微鏡の中で見えた最初の変化",
+        "The first visible changes in the microscope"
+      ],
+      "caption": [
+        "ナノ粒子の加熱観察。膜全体の寸法を測る試験とは判定基準が違う。",
+        "Onset judged from images of particles. Film dilatometry uses a different criterion."
+      ],
+      "refs": "tem",
+      "args": [
+        [
+          "粒子|Particles",
+          "形を維持|Stable through",
+          "首と合体|Necks and merging"
+        ],
+        [
+          [
+            "Ni",
+            "400 °C",
+            "450 °C"
+          ],
+          [
+            "Ni@TiO₂",
+            "700 °C",
+            "700–800 °C"
+          ]
+        ]
+      ]
+    },
+    "mismatch": {
+      "kind": "trial",
+      "title": [
+        "重ねた二層はどの速さで縮むか",
+        "How fast does the bonded pair contract?"
+      ],
+      "caption": [
+        "スライダーは各層の粘性と厚さの積の比。単独で金属0.60％/分、セラミックス0.10％/分と仮定。上は共通の速さ、下は金属が拘束された分。棒の上限は0.60％/分。",
+        "Vary the ratio of viscosity–thickness products. Assume 0.60%/min for free metal and 0.10%/min for free ceramic. Top, shared rate. Bottom, metal rate lost to restraint. Scale ends at 0.60%/min."
+      ],
+      "refs": "review",
+      "args": [
+        "セラミックスと金属の比|Ceramic to metal ratio",
+        1,
+        10,
+        1,
+        4
+      ]
+    },
+    "spacers": {
+      "kind": "diagram",
+      "title": [
+        "金属の粒の間に入る共材",
+        "Fitting ceramic into a bed of metal particles"
+      ],
+      "caption": [
+        "左は分散した粉、右は凝集した粉の模式図。本文の粒径比は四個の球からなる立体配置で計算した。",
+        "Sections show dispersed and clustered additives. The packing calculation uses a three-dimensional tetrahedron."
+      ],
+      "refs": "pocket size",
+      "args": []
+    },
+    "pastecheck": {
+      "kind": "table",
+      "title": [
+        "共材を増やすと何が変わったか",
+        "What changed with loading?"
+      ],
+      "caption": [
+        "2001年の配合試験。質量％は原報の添加量表示。異なるペーストにこの値を直接適用できない。",
+        "Formulation results from 2001. Percentages follow the study’s loading convention and apply to those pastes."
+      ],
+      "refs": "paste",
+      "args": [
+        [
+          "測定対象|Measurement",
+          "結果|Finding"
+        ],
+        [
+          [
+            "乾燥膜の密度|Dry density",
+            "15質量％で最大|Peak at 15 mass%"
+          ],
+          [
+            "焼結収縮|Shrinkage",
+            "添加で減少|Reduced by addition"
+          ],
+          [
+            "抵抗率|Resistivity",
+            "30質量％超で急増|Steep rise above 30 mass%"
+          ]
+        ]
+      ]
+    }
+  }
+}

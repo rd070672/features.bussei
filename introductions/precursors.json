@@ -1,0 +1,255 @@
+{
+  "summary": [
+    "同じ700 ℃で焼いても、原料を一つ替えると、狙った結晶の割合が変わります。電池材料の合成を追い、温度を上げるべきときと、途中で止めるべきときを考えます。",
+    "Changing one precursor can alter the product even at the same 700 °C. Follow a battery material through the furnace to decide when to raise the temperature and when to stop."
+  ],
+  "sources": {
+    "arrows": [
+      "https://doi.org/10.1038/s41467-023-42329-9",
+      "Szymanski et al., Autonomous and dynamic precursor selection for solid-state materials synthesis. Nature Communications 14, 6956 (2023), Fig. 6, Supplementary Fig. 6 and Methods."
+    ],
+    "yan": [
+      "https://doi.org/10.1126/sciadv.adj5431",
+      "Yan et al., Selective formation of metastable polymorphs in solid-state synthesis. Science Advances 10 (2024), Figs. 1–4, Fig. S4 and nucleation model."
+    ],
+    "pairs": [
+      "https://doi.org/10.1126/sciadv.adp3309",
+      "Szymanski et al., Quantifying the regime of thermodynamic control for solid-state reactions during ternary metal oxide synthesis. Science Advances 10 (2024), 37 reactant pairs."
+    ],
+    "screen": [
+      "https://doi.org/10.1021/acscentsci.3c01051",
+      "McDermott et al., Assessing Thermodynamic Selectivity of Solid-State Reactions for the Predictive Synthesis of Inorganic Materials. ACS Central Science (2023), primary and secondary competition."
+    ],
+    "kin": [
+      "https://arxiv.org/abs/2501.08560",
+      "Karan et al., Ion correlations explain kinetic selectivity in diffusion-limited solid state synthesis reactions (2025), transport model for Ba–Ti–O."
+    ],
+    "text": [
+      "https://doi.org/10.1021/acs.chemmater.2c01293",
+      "Huo et al., Machine-learning rationalization and prediction of solid-state synthesis conditions. Chemistry of Materials (2022), temperature and time predictors."
+    ],
+    "start": [
+      "https://arxiv.org/abs/2611.23527v1",
+      "Walters et al., Predicting solid-state reaction onset temperatures from high-throughput pairwise synthesis. Preprint, 17 November 2026, abstract and validation on 26 reactions."
+    ],
+    "ledger": [
+      "https://arxiv.org/abs/2607.09903",
+      "Walters et al., The Precursor Genome: A Pairwise Reaction Dataset for Solid-State Synthesis. Preprint (2026), experimental metadata and diffraction review."
+    ],
+    "miura": [
+      "https://doi.org/10.1002/adma.202100312",
+      "Miura et al., Observing and Modeling the Sequential Pairwise Reactions that Drive Solid-State Ceramic Synthesis. Advanced Materials (2021), Figs. 2–3."
+    ]
+  },
+  "ja": [
+    "## 700 ℃で四時間、違ったのはリチウムの原料",
+    "二つの試料を同じ700 ℃で四時間焼いた。片方には、欲しかった結晶のほかに、粉末のX線回折で見分けられる不純物の結晶はなかった。もう片方で、狙った結晶の割合は質量で46％にとどまった。粉を混ぜて細かくする工程も、チタンとリンの原料も同じだ。違いは、リチウムを酸化物で入れたか、水酸化物で入れたかにあった。{arrows}",
+    "目的はリチウム、チタン、リンと酸素からなるLiTiOPO₄を、三斜晶という並び方で作ることだった。電池の電極を考えるとき、リチウムがどこに収まり、次にどのすき間を通れるかを決めるのは周りの原子の並びだ。化学式が一致しても、別の並び方をした斜方晶が混じると、三斜晶だけの性質を測るつもりだった実験の意味が変わる。{yan arrows}",
+    "原料を選ぶ計算に、最後にできてほしい結晶の構造を渡したとする。実験者が欲しい答えは、何を量り取るか、どこまで温度を上げるか、いつ炉から出すかの三つだ。これらを一度に決める手掛かりは、冷えた粉を分析するだけでは見落としやすい。昇温の途中に短い間だけ姿を見せる結晶があるからだ。{miura yan}",
+    "## 最初に出会うのは二粒ずつ",
+    "粉をよく混ぜても、酸化チタンの粒を取り囲むすべての原子が、最終組成の割合でそろっているわけではない。ある面はリチウムを含む粒と接し、別の面にはリンを含む粒が当たる。三種類を量り取ったつもりでも、一つの接触面で起こせる反応は、その場所に届く元素の組み合わせに限られる。{miura screen}",
+    "@reactants",
+    "反応が始まると、接触面に新しい結晶の薄い層ができることがある。その先へ進むには、元の原料のどちらかから原子がこの層を横切らなければならない。反応の初めには隣り合っていた二粒が、自分たちの作った層に隔てられる。粉を途中でもう一度すりつぶすと反応が進むのは、新しい接触面が増え、原子が移動すべき距離も短くなるためだ。{miura kin}",
+    "新たに生まれた相を中間相と呼ぶ。中間相の出現は、目的物に一歩近づいた証拠とは限らない。その段階ですでに自由エネルギーが大きく下がると、そこから別の結晶へ組み替えるときに使える自由エネルギーの差が小さくなる。まず原料と中間相の値を同じ元素収支でそろえ、反応の前後でどれだけ下がるかを計算してみよう。{arrows screen}",
+    "=rxg",
+    "Gᵢは各物質一モルのギブズ自由エネルギー、νᵢは生成物を正、原料を負とした反応係数だ。和が負なら、指定した温度と圧力で反応が進む向きに自由エネルギーが下がる。水やアンモニアが気体で出ていく場合には、固体だけを足しても収支は合わない。気体の分圧をどう置いたかでも反応の有利さが変わる。{arrows screen}",
+    "計算の値を比べるときには、反応式全体でいくらか、原子一個当たりでいくらかも確認したい。反応式の両辺を二倍に書き直すだけで、式全体の自由エネルギー変化は二倍になる。以下では原報に従い、原子一個当たりの値をミリ電子ボルトで比べる。{arrows pairs}",
+    "## 400 ℃で止めた粉が次の原料になる",
+    "Szymanskiらが使ったARROWS³は、実験を一つ終えるたびに、どの原料の組が反応して何に変わったかを回折データから推定する。三斜晶について用意した候補は原料の組み合わせが30通り、温度が400、500、600、700 ℃の四段階で、掛け合わせると120通りになる。一つの組で分かった反応を、同じ二種類を含む別の組の評価に使うところに工夫がある。{arrows}",
+    "最初の組は水酸化リチウム、二酸化チタン、リン酸水素二アンモニウムだった。出発時点で目的物までの自由エネルギー変化は原子当たり約−58 meV。ところが400 ℃まで熱した粉では、リチウムとチタンを取り込んだリン酸塩LiTi₂(PO₄)₃が質量の四割を超えていた。次に熱が加わる相手は、実験前に秤の上にあった粉とは違う。{arrows}",
+    "残った二酸化チタンと、新たにできた二種類のリン酸塩を出発点に計算し直すと、目的物までの変化は原子当たり約−6 meVに縮んだ。700 ℃で実際に得られた三斜晶は17％で、斜方晶が35％だった。初めの反応がよく進んだことが、かえって狙った結晶への道を狭めたと考えられる。{arrows}",
+    "@routes",
+    "八番目に提案された組では、酸化リチウム、二酸化チタン、五酸化二リンを使った。400 ℃で先ほどの中間相が見つからず、別の組み合わせから三斜晶を作るために原子当たり約−24 meVの変化が残った。700 ℃で三斜晶は54％、斜方晶は検出されなかった。目標の50％を超えたところで探索を区切っている。残るすべての候補より優れているという判定ではない。{arrows}",
+    "八番目の組を選び、ボールミルで粉砕してから700 ℃で四時間焼いたのが、冒頭の確認実験だ。酸化リチウムを使った試料では、粉末回折で三斜晶以外の結晶を検出しなかった。リチウム源だけを水酸化リチウムに替えると、斜方晶とLiTi₂(PO₄)₃が残り、三斜晶は46％にとどまった。探索中の54％からこの46％を引いても、原料を替えた効果は求められない。粉砕と焼成の条件をそろえた二つの確認実験で比べる必要がある。{arrows}",
+    "## 安定な結晶が先に生まれるとは限らない",
+    "なぜ、使える自由エネルギーの差が大きいと三斜晶が現れやすいのか。Yanらの第一原理計算では、十分大きな結晶を比べると三斜晶は絶対零度で斜方晶より原子当たり12 meV高い。ところが結晶を小さく切り出して表面を作るのに必要なエネルギーは、三斜晶の方が小さかった。{yan}",
+    "結晶が生まれる初めの小さな集まりを核と呼ぶ。母相の中に半径rの球形の核を作るとしよう。単位面積当たりの界面エネルギーをγ、結晶化で下がる自由エネルギーの大きさを単位体積当たりgと書く。どちらも正の量として、核を作るときの自由エネルギーの増減は次のようになる。{yan}",
+    "=nucleation",
+    "最初の項は面積に比例して増え、次の項は体積に比例して減る。半径がごく小さいうちは面積の負担が勝つ。核が成長して増減が逆転するところが臨界半径だ。そこを越えるまでに必要な自由エネルギーの山の高さを、半径について微分して求めると次の形になる。{yan}",
+    "=barrier",
+    "@seedcost",
+    "γは三乗で効き、gは二乗で分母に入る。結晶の形を考慮した計算で、三斜晶と斜方晶の平均表面エネルギーはそれぞれ0.717、0.938 J/m²だった。仮にこれを界面エネルギーの代わりに使い、体積当たりの利得が同じなら、三斜晶の障壁は斜方晶の約45％で済む。{yan}",
+    "ところが三斜晶はもともと高いエネルギーにある。三斜晶になる利得が斜方晶の六割しかなければ、障壁の比は約1.24に逆転する。どちらの結晶になっても大きくエネルギーを下げられる原料なら、二相のわずかな差の影響は相対的に小さく、表面で有利な三斜晶に機会が回ってくる。{yan}",
+    "図で二つの障壁が等しくなるところを探すと、利得の比はおよそ0.67になる。見方を変えれば、三斜晶側の利得が三分の一ほど小さくても、界面エネルギーの低さで補える計算だ。たとえば斜方晶に対する利得が二倍になり、二つの結晶の間の差が変わらなければ、比は0.60から0.80へ上がる。原料を替えても結晶同士の安定性の順番は同じまま、最初に生まれやすい相だけを替えられる可能性がある。{yan}",
+    "実際には核が接する相手は空気とも真空とも限らない。別の結晶の表面で育てば、両者の格子の合い方で界面エネルギーが変わる。図の計算は球形で均一に核ができるとしたときの感度を示す。平均表面エネルギーを代入して、炉の中で一秒に何個の核ができたかを求めたわけではない。{yan}",
+    "## 温度を上げると、できた結晶が消える",
+    "核が先にできる条件が分かっても、炉から出す温度はまだ決まらない。Yanらは出発原料に炭酸リチウムと二酸化チタンを使い、リン源だけを替えた二つの粉を、空気中で毎分25 ℃ずつ加熱した。放射光で粉末の回折像を続けて撮り、700 ℃に着いてからも三時間追った。{yan}",
+    "@heating",
+    "五酸化二リンを使った方では、500 ℃付近で三斜晶に特有の回折線が現れ、550 ℃にかけて勢いよく伸びた。650 ℃に向かう間に、結晶として識別できる相は三斜晶だけになる。ここで加熱を続けると、700 ℃で斜方晶の線が現れ、温度を保つうちに三斜晶の線が消えてしまった。{yan}",
+    "リン酸二水素アンモニウムを使った方には、すでに粉砕の段階でリン酸リチウムができた痕跡があった。500 ℃で中間相が現れ、600 ℃で斜方晶の線が見え始めた。同じ最終製品に見えても、一方は三斜晶を経て姿を変え、もう一方は観測できる三斜晶を経ずに生じた。{yan}",
+    "最初の実験では700 ℃で三斜晶を取り出せたのに、この実験ではなぜ消えたのか。二つの研究では、そもそもリチウム源が違う。前処理で生じた非晶質の量や粒の接触状態も同一とは言えない。温度だけを抜き出して食い違いとする前に、粉が炉に入った時点の状態と、目的相が生まれてから高温にいた時間を照合したい。{yan arrows}",
+    "反応を速めるだけなら、温度を上げたくなる。だが原子が動きやすくなると、目的相を作る反応だけでなく、そこから別の相へ移る過程も進みうる。昇温を始めてから最初の回折線が現れるまでの時間と、その線が最大になってから衰えるまでの時間には、別々の温度依存性があってよい。{yan kin}",
+    "## 論文の焼成温度を学ぶと何を当てるのか",
+    "Huoらは論文から取り出した固相合成の記録を調べ、報告された加熱温度が原料の融点や生成エネルギーとよく関連することを示した。一方、加熱時間には実験手順や装置に関わる情報が効いた。過去の研究者が選んだ保持時間には、反応速度に加えて、測定や作業の都合も入りうる。{text}",
+    "仮に一つの論文が「800 ℃で焼いて目的相を得た」とだけ記していたら、反応はいつ始まったのか。600 ℃ですでに進んでいたかもしれないし、800 ℃に着いて一時間後かもしれない。昇温速度も保持時間もそろえ、調べる範囲では加熱していくと一度現れた相は消えないとしよう。その限定のもとでは、反応しなかった最高温度と、反応を確認できた最低温度の間に開始温度を絞れる。{start yan}",
+    "=onset",
+    "左端をT₋、右端をT₊、同じ観測条件で初めて反応を検出できる温度をT₀とした。650 ℃で見えず、700 ℃で見えたなら、幅50 ℃の情報が残る。二点の中間の675 ℃で実際に測ったと扱うと、まだ持っていない精度を学習用の表に書き込むことになる。{start}",
+    "Waltersらが2026年に公開した実験データには、46種類の原料から異なる二つを取り出す全1,035組がある。一組に一つの結果だけが付くわけではない。回収質量や温度履歴、1,351件の回折測定と、解析の確からしさを評価した記録が、原料の組にさかのぼれる形で整理されている。{ledger}",
+    "@onsets",
+    "同じ研究グループの11月のプレプリントは、融点の低い方の絶対温度を三分の二にした温度を反応開始の目安とする経験則を調べた。その温度で両原料の成分を含む生成物を確認できたのは全体の25％だった。さらに成否を温度の上限や下限として使い、文献値も合わせて学習したモデルを、加熱しながら回折で開始温度を測った26反応と照合した。{start}",
+    "経験則に入れる温度の単位にも注意が要る。仮に低い方の融点が1,200 ℃なら、絶対温度では約1,473 Kだ。三分の二を取って摂氏に戻すと約709 ℃になる。摂氏のまま掛け算して得る800 ℃とは約91 ℃も違う。{start}",
+    "平均絶対誤差は経験則の131 ℃から三つの特徴量を使ったモデルの88 ℃に縮まった。さらに29個の特徴量を足しても改善しなかったという。誤差が平均で43 ℃縮んだことと、欲しい相が残る狭い温度域を当てられることには、まだ隔たりがある。ここで評価したのは反応の始まりで、三斜晶の割合が最大になる温度ではない。{start}",
+    "## 次の一回をどこで止めるか",
+    "まず温度の予測値の前後で粉を取り出し、どの二粒が先に反応し、目的相が現れる前に何が残ったかを調べる。37組の原料を調べた研究では、最初の生成物を作る駆動力が競合相を原子当たり60 meV以上上回ると、熱力学からの予測がよく当たった。差が小さいときほど、粒径を変えた実験や中間相の観察がものを言う。{pairs kin}",
+    "冒頭の二組なら、粉砕後の粒径をそろえ、400 ℃で生まれたリン酸塩の量と、その後に三斜晶の回折線が最も強くなる時刻を同じ試料で追いたい。原料で選ぶのは目的物までの道筋で、温度と時間で選ぶのはその道筋のどこで止めるかだ。700 ℃という数字に、そこに着いた時点で粉の中に何があったかを書き添えると、次の人が試すべき条件が見えてくる。{arrows yan}"
+  ],
+  "en": [
+    "## Four hours at 700 °C, with a different lithium source",
+    "Two samples spent four hours at 700 °C. In one, powder X-ray diffraction detected no crystalline impurities alongside the desired phase. In the other, the target accounted for only 46% by mass. The milling procedure and the sources of titanium and phosphorus were the same. The difference was whether the lithium came from an oxide or a hydroxide.{arrows}",
+    "The target was triclinic LiTiOPO₄. In a battery electrode, the arrangement of nearby atoms determines which sites lithium can occupy and which openings it can pass through. Orthorhombic LiTiOPO₄ has the same formula. A mixture would complicate any attempt to measure a property of the triclinic form alone.{yan arrows}",
+    "Give a planning algorithm the desired crystal structure. A grower needs to know what to weigh out, how hot to go and when to stop. Looking only at cooled powders can miss a clue to all three decisions. Some phases make only a brief appearance on the way up.{miura yan}",
+    "## The first reaction takes place at a contact",
+    "Even a well-mixed batch puts one face of a titania grain against a lithium source and another against a phosphorus source. The batch may have exactly the right proportions of three reagents. An individual contact can still react only with the elements available there.{miura screen}",
+    "@reactants",
+    "A thin product layer can form at a contact. Further reaction may then require atoms from one grain to cross this layer. Two neighbours have separated themselves with their own product. Grinding again can expose fresh contacts and shorten the distance atoms must travel.{miura kin}",
+    "An intermediate phase can help or hinder. If forming it has already lowered the free energy considerably, little may be left to drive a rearrangement into the target. To quantify that change, balance the elements and compare the free energies before and after each reaction.{arrows screen}",
+    "=rxg",
+    "Gᵢ is the molar Gibbs energy of each species. Stoichiometric coefficients νᵢ are positive for products and negative for reactants. A negative sum favours the forward direction under the stated conditions. Include gases such as water vapour and ammonia in the balance. Their partial pressures affect the result.{arrows screen}",
+    "Doubling every coefficient doubles the energy change for the written reaction. The comparisons below use millielectronvolts per atom on the basis reported by the authors.{arrows pairs}",
+    "## A powder recovered at 400 °C becomes the next starting point",
+    "ARROWS³, used by Szymanski and colleagues, infers likely reactions between pairs of precursors from diffraction after each experiment. For the triclinic target they had 30 combinations of powders and four temperatures from 400 to 700 °C in 100 °C steps. That makes 120 possibilities. Learning about a pair in one mixture informs the ranking of others containing the same pair.{arrows}",
+    "Set one contained lithium hydroxide, titanium dioxide and diammonium hydrogen phosphate. Initially the calculated reaction energy to the target was about −58 meV per atom. After heating to 400 °C, more than 40% of the mass was LiTi₂(PO₄)₃. Continued heating acts on a mixture quite different from the one weighed out.{arrows}",
+    "Recalculating from the remaining titania and the two phosphate intermediates gave about −6 meV per atom. At 700 °C the product contained 17% triclinic and 35% orthorhombic material. A favourable early reaction appears to have made the desired outcome harder to reach.{arrows}",
+    "@routes",
+    "Set eight used lithium oxide, titanium dioxide and phosphorus pentoxide. The troublesome intermediate went undetected at 400 °C. The new assemblage retained a reaction energy of about −24 meV per atom. At 700 °C the researchers found 54% triclinic material with no detectable orthorhombic phase. Passing the 50% objective ended the search, leaving open whether a better recipe existed.{arrows}",
+    "The opening experiment was a separate follow-up. After ball milling set eight and firing it at 700 °C for four hours, the team detected only the triclinic phase by powder diffraction. Substituting lithium hydroxide for the oxide left the orthorhombic phase and LiTi₂(PO₄)₃ alongside 46% triclinic product. Subtracting 46% from the earlier 54% would mix two stages of the study. The two follow-up runs match both milling and firing conditions.{arrows}",
+    "## Why the more stable crystal can arrive second",
+    "Why should a larger energy drop help the triclinic form? First-principles calculations by Yan and colleagues put bulk triclinic material 12 meV per atom higher at zero kelvin. Creating its surfaces, however, costs less.{yan}",
+    "Consider a spherical nucleus of radius r in a parent phase. Write γ for the energy cost per unit area of interface and g for the magnitude of the bulk free energy gain per unit volume. Both are positive. The change on forming the nucleus has two contributions.{yan}",
+    "=nucleation",
+    "The cost scales with area and the gain with volume. The area term dominates at small radius. Differentiating with respect to radius locates the critical size beyond which growth pays off. Evaluating the energy there gives the barrier.{yan}",
+    "=barrier",
+    "@seedcost",
+    "The barrier depends on γ cubed and inversely on g squared. The shape-weighted surface energies were 0.717 and 0.938 J/m² for triclinic and orthorhombic material. Using those as proxies for interfacial energies at equal bulk driving force puts the triclinic barrier at about 45% of its rival.{yan}",
+    "The triclinic form starts at a disadvantage in bulk. If its driving force is just 60% of that for the orthorhombic form, the barrier ratio reverses to about 1.24. A large drop to either product makes the small bulk difference relatively less important. The lower surface energy can then tip the balance.{yan}",
+    "The barriers tie near a driving-force ratio of 0.67. The lower surface energy can make up for about a third less bulk gain in this model. Doubling the orthorhombic gain while keeping the gap between products fixed raises the ratio from 0.60 to 0.80. A new precursor can thus change which phase nucleates first while preserving the bulk stability ranking.{yan}",
+    "A real nucleus can form against another crystal, where lattice matching changes interfacial energy. The figure explores sensitivity under homogeneous spherical nucleation. Substituting free-surface energies cannot establish a rate of nucleation in the furnace.{yan}",
+    "## Heating can erase the phase you just made",
+    "Knowing which phase nucleates first still leaves the stopping point open. Yan and colleagues combined lithium carbonate and titania with two different phosphorus sources. They heated the powders in air at 25 °C per minute and recorded synchrotron diffraction during the ramp and for three hours at 700 °C.{yan}",
+    "@heating",
+    "With phosphorus pentoxide, triclinic peaks appeared near 500 °C and grew rapidly towards 550 °C. By about 650 °C only the triclinic phase was resolved. More heating brought out orthorhombic peaks at 700 °C. During the hold the triclinic peaks disappeared.{yan}",
+    "With ammonium dihydrogen phosphate there was evidence for lithium phosphate even after milling. Intermediates appeared at 500 °C and orthorhombic peaks emerged at 600 °C. Similar end products concealed two distinct histories, one passing through a detectable triclinic stage and the other bypassing it.{yan}",
+    "How could one study recover the triclinic material at 700 °C while another lost it? The lithium sources differed. Amorphous fractions after milling and contacts between grains may have differed too. Compare the initial state of the powder and the time spent hot after nucleation before treating a common temperature as a contradiction.{yan arrows}",
+    "Higher temperature can accelerate formation and transformation alike. The time before the first peak appears and the time over which it decays after reaching a maximum may have very different temperature dependences.{yan kin}",
+    "## What does a model learn from reported firing temperatures?",
+    "Huo and colleagues mined solid-state synthesis reports. Reported temperatures correlated with precursor melting points and formation energies. Procedures and apparatus were informative about heating time. A duration chosen by a researcher can reflect scheduling as well as kinetics.{text}",
+    "If a paper reports success at 800 °C, did the reaction start at 600 °C or an hour into the hold? Match the ramp and hold times and assume that the detectable product persists over the interval. Only then can the highest negative trial and the lowest positive one bracket the operational onset.{start yan}",
+    "=onset",
+    "T₋ and T₊ denote the negative and positive bounds. T₀ is the first detectable reaction under the same protocol. Absence at 650 °C and presence at 700 °C leave a 50 °C interval. Treating 675 °C as an observation would invent precision.{start}",
+    "A 2026 dataset from Walters and colleagues covers all 1,035 distinct pairs of 46 precursors. The record extends beyond a single outcome per pair. Recovered masses, temperature histories, 1,351 diffraction scans and assessments of refinement quality can be traced to the starting powders.{ledger}",
+    "@onsets",
+    "A November preprint by the group tested the heuristic of using two thirds of the lower melting point on an absolute scale. A product incorporating both precursors appeared in 25% of pairs at that temperature. They trained models on bounds derived from outcomes and literature data, then compared predictions with onset measurements by in situ diffraction for 26 reactions.{start}",
+    "The scale matters. A lower melting point of 1,200 °C is about 1,473 K. Two thirds of that gives about 709 °C. Multiplying directly in Celsius would give 800 °C, about 91 degrees higher.{start}",
+    "Mean absolute error fell from 131 °C for the heuristic to 88 °C with three descriptors. Another 29 descriptors brought no improvement. The mean reduction of 43 °C concerns onset. It does not establish the ability to locate a narrow window where triclinic yield peaks.{start}",
+    "## Where to stop the next run",
+    "Sample on both sides of a forecast. Identify the first reacting pair and what remains just before the target appears. In a study of 37 pairs, thermodynamics predicted initial products well when the driving force exceeded competitors by at least 60 meV per atom. At smaller margins, particle size controls and intermediate measurements become especially valuable.{pairs kin}",
+    "For the opening pair, match the particle sizes after milling and track both the phosphate fraction at 400 °C and the time of peak triclinic signal in each specimen. The powders help choose a path. Temperature and time determine where to stop on it. Recording what the powder already contained on reaching 700 °C gives the next researcher a useful starting point.{arrows yan}"
+  ],
+  "figures": {
+    "reactants": {
+      "kind": "diagram",
+      "title": [
+        "反応層が原料の粒を隔てる",
+        "A product layer separates two grains"
+      ],
+      "caption": [
+        "二粒の断面の模式図。右の矢印は反応が進むために原子が横切る層を示す。",
+        "Section through a pair of grains. The arrow traces transport through the growing product."
+      ],
+      "refs": "miura kin",
+      "args": []
+    },
+    "routes": {
+      "kind": "table",
+      "title": [
+        "探索中に二通りの原料を比べる",
+        "Two recipes during the search"
+      ],
+      "caption": [
+        "ARROWS³の図6と本文。三斜晶と斜方晶の質量分率は700 ℃の結果。残りは他の相で、未検出はゼロと限らない。",
+        "ARROWS³, Fig. 6 and text. Mass fractions at 700 °C leave room for other phases. Below detection need not mean zero."
+      ],
+      "refs": "arrows",
+      "args": [
+        [
+          "提案順|Set",
+          "原料|Precursors",
+          "三斜晶|Triclinic",
+          "斜方晶|Orthorhombic"
+        ],
+        [
+          [
+            "1",
+            "LiOH, TiO₂, (NH₄)₂HPO₄",
+            "17%",
+            "35%"
+          ],
+          [
+            "8",
+            "Li₂O, TiO₂, P₂O₅",
+            "54%",
+            "未検出|Undetected"
+          ]
+        ]
+      ]
+    },
+    "seedcost": {
+      "kind": "trial",
+      "title": [
+        "三斜晶の核が生まれやすくなる条件",
+        "When is the triclinic barrier lower?"
+      ],
+      "caption": [
+        "三斜晶と斜方晶の順で比を取った球形核の試算。障壁の比が1を下回れば三斜晶が有利。",
+        "Spherical nuclei with ratios taken as triclinic over orthorhombic. A barrier ratio below one favours the triclinic form."
+      ],
+      "refs": "yan",
+      "args": [
+        "体積当たりの利得の比|Driving-force ratio",
+        0.5,
+        1,
+        0.01,
+        0.6
+      ]
+    },
+    "heating": {
+      "kind": "diagram",
+      "title": [
+        "加熱中に入れ替わる結晶",
+        "How the phases change on heating"
+      ],
+      "caption": [
+        "Yanらの図3に基づく経路図。五酸化二リンを使った系の結晶粒の色は相の区別を表し、面積は相の量を表さない。",
+        "Pathway based on Yan et al., Fig. 3, using phosphorus pentoxide. Grain colours identify phases. Areas are illustrative."
+      ],
+      "refs": "yan",
+      "args": []
+    },
+    "onsets": {
+      "kind": "bars",
+      "title": [
+        "反応開始温度の平均絶対誤差",
+        "Mean absolute error in reaction onset"
+      ],
+      "caption": [
+        "加熱中に測った26反応との比較。棒が短いほど開始温度に近い。査読前の結果。",
+        "Comparison with 26 in situ reactions. Shorter bars mean a smaller error. Preprint results."
+      ],
+      "refs": "start",
+      "args": [
+        150,
+        " °C",
+        [
+          [
+            "融点の経験則|Melting-point rule",
+            131
+          ],
+          [
+            "特徴量3個|Three descriptors",
+            88
+          ]
+        ]
+      ]
+    }
+  }
+}

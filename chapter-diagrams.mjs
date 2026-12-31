@@ -243,7 +243,131 @@ function cascade(c){
   label(168,138,'e⁻',sea,20)+circles+label(320,62,c('酸が作用する範囲','Acid action'),warm)+
   label(110,275,c('二次電子の経路','Secondary electrons'),sea)+label(320,275,c('反応領域の広がり','Reaction spread'),warm)
 }
+// Chapter 3, synthesis. Geometry illustrates mechanisms and is not fitted to a micrograph.
+const grainFill='#cae8e4',oxideFill='#ffe0c4'
+const keyDot=(x,y,color,t)=>dot(x,y-5,7,color)+label(x+13,y,t,navy,16,'start')
+function reactants(c){
+ const pair=(x,w)=>box(x,62,186,134)+dot(x+56-w/2,129,41,sea)+dot(x+130+w/2,129,41,purple)+
+  box(x+93-w/2,86,w,86,warm,2)+label(x+48-w/2,135,'A','white',21)+label(x+137+w/2,135,'B','white',21)
+ return label(103,35,c('接触した直後','First contact'))+label(324,35,c('反応が進んだ後','Later'))+
+  pair(10,4)+arrow(201,129,229,129)+pair(234,38)+arrow(290,107,359,107,'white',3)+
+  line(327,165,327,215,warm)+label(327,236,c('生成物の層','Product layer'),warm)+
+  label(105,236,c('原料の粒','Starting grains'),sea)
+}
+function heating(c){
+ const stages=['≈ 500 °C','≈ 650 °C','700 °C']
+ return stages.map((v,k)=>{
+  const x=10+146*k
+  return label(x+59,35,v)+box(x,56,118,132)+series(9,j=>{
+   const other=k===0&&![1,6].includes(j),color=other?'#92a9bb':k===2?warm:sea
+   return box(x+11+33*(j%3),71+36*Math.floor(j/3),28,30,color,k===2?3:13)+label(x+25+33*(j%3),92+36*Math.floor(j/3),other?'·':k===2?'o':'t','white')
+  })+(k===2?'':arrow(x+120,123,x+143,123))
+ }).join('')+keyDot(36,222,sea,c('t 三斜晶','t Triclinic'))+keyDot(224,222,warm,c('o 斜方晶','o Orthorhombic'))+
+ keyDot(36,255,'#92a9bb',c('原料など','Other material'))+label(295,255,c('保持後','After a hold'),warm)
+}
+function spinel(c){
+ return [0,1].map(k=>{
+  const x=111+208*k
+  return label(x,31,k?'γ-Fe₂O₃':'Fe₃O₄',navy,21)+box(x-93,48,186,157)+series(9,j=>{
+   const cx=x+(j%3-1)*55,cy=78+49*Math.floor(j/3)
+   if(k&&j===8)return '<circle cx="'+cx+'" cy="'+cy+'" r="20" fill="white" stroke="'+navy+'" stroke-width="2" '+guide+'/>'
+   const divalent=!k&&j%3===0
+   return dot(cx,cy,20,divalent?sea:warm)+label(cx,cy+6,divalent?'2+':'3+','white',17)
+  })+label(x,234,k?c('鉄8個と空席1個','8 Fe + 1 vacancy'):c('鉄9個','9 Fe'))
+ }).join('')+label(216,270,c('どちらも酸素12個で比較','Each count assumes 12 oxygen atoms'))
+}
+function ambiguity(c){
+ const mix='#8a6297'
+ return label(110,29,c('一様な変化','Uniform change'))+label(320,29,c('表面から酸化','Surface oxidation'))+
+  dot(110,120,74,mix)+dot(320,120,74,warm)+dot(320,120,52,sea)+
+  label(110,126,c('中間の組成','Intermediate'),'white')+label(320,126,c('内部','Core'),'white')+
+  keyDot(27,231,sea,c('元の組成','Original'))+keyDot(217,231,warm,c('酸化した領域','Oxidised layer'))
+}
+const site=(x,y,r,isPt)=>isPt?box(x-r,y-r,2*r,2*r,purple,3):dot(x,y,r,sea)
+const siteKey=c=>keyDot(87,241,sea,c('鉄','Iron'))+site(244,236,7,true)+label(257,241,c('白金','Platinum'),navy,16,'start')
+function planes(c){
+ return [0,1].map(k=>{
+  const x=10+210*k
+  return label(x+97,30,k?c('交互配列','Ordered'):c('不規則','Disordered'))+box(x,48,198,160)+
+   series(4,j=>label(x+18,78+37*j,j%2?'B':'A')+
+    series(6,l=>site(x+43+l*27,72+37*j,11,k?j%2:['010110','101001','100110','011001'][j][l]==='1')))
+ }).join('')+siteKey(c)
+}
+function domainflip(c){
+ return label(111,31,c('鉄の面が先','Iron first'),sea)+label(319,31,c('白金の面が先','Platinum first'),purple)+
+  box(10,51,410,128)+series(8,k=>series(3,l=>site(40+50*k,78+l*37,15,k<4?k%2:1-k%2)))+
+  line(215,42,215,194,warm,2.5,guide)+label(215,216,c('白金の面が連続','Two platinum planes meet'),warm)+
+  '<g transform="translate(0 10)">'+siteKey(c)+'</g>'
+}
+
+// Chapter 3, ceramics. Cross-sections and particle contacts are schematic.
+function polwall(c){
+ return [0,1].map(k=>{
+  const x=14+215*k
+  const boundary=k?249:133
+  const pts=k?'M54 195L190 59':'M0 133L133 0'
+  return label(x+93,29,k?c('上向きの電場','Upward field'):c('電場をかける前','Initial domains'))+
+   '<g transform="translate('+x+' 49)">'+box(0,0,190,195,oxideFill,0)+
+   '<path fill="'+grainFill+'" d="'+(k?'M0 0H190V59L54 195H0Z':'M0 0H133L0 133Z')+'"/>'+path(pts,navy,2.2)+
+   series(25,j=>{
+    const a=19+j%5*38,b=21+38*Math.floor(j/5)
+    return a+b<boundary?arrow(a,b+10,a,b-11,sea):arrow(a-10,b,a+11,b,warm)
+   })+'</g>'
+ }).join('')+label(215,274,c('矢印は局所的な分極の向き','Arrows show the local polarisation'))
+}
+function boundaryvolts(c){
+ return box(27,43,154,13,navy,2)+box(27,56,154,76,grainFill,0)+box(27,132,154,31,oxideFill,0)+
+  box(27,163,154,76,grainFill,0)+box(27,239,154,13,navy,2)+
+  label(104,28,c('電極','Electrode'))+label(104,99,'ε = 2000',sea)+label(104,153,'ε = 50',warm)+label(104,206,'ε = 2000',sea)+
+  line(181,94,217,94,sea)+line(181,148,243,148,warm)+line(181,201,217,201,sea)+
+  label(308,64,c('電圧の分担','Signal share'))+label(312,100,'24.7%',sea,20)+
+  label(312,154,'50.6%',warm,23)+label(312,207,'24.7%',sea,20)+
+  label(218,282,c('厚さ 195 nm ＋ 5 nm','Thickness 195 nm + 5 nm'))
+}
+function necking(c){
+ const sketch=(x,close)=>{
+  const a=close?36:41
+  return box(x,50,197,143)+dot(x+98-a,122,41,sea)+dot(x+98+a,122,41,sea)+
+   box(x+78,close?91:102,40,close?62:40,sea)+
+   (close?line(x+98,93,x+98,151,'white',1.6,guide)+arrow(x+98,123,x+98,91,'white')+arrow(x+98,123,x+98,153,'white'):
+    arrow(x+43,72,x+92,103,warm)+arrow(x+153,72,x+104,103,warm))+
+   dot(x+98-a,122,5,'white')+dot(x+98+a,122,5,'white')+
+   (close?arrow(x+26,174,x+71,174)+arrow(x+170,174,x+125,174):line(x+57,174,x+139,174,navy,2,guide))
+ }
+ return label(108,31,c('表面から','From the surface'))+label(322,31,c('接触面から','From the contact'))+
+  sketch(10,false)+sketch(223,true)+label(108,223,c('中心間隔を保つ','Spacing retained'))+label(321,223,c('中心が近づく','Centres approach'))+
+  label(215,260,c('白い点は粒の中心','White dots mark particle centres'))
+}
+function spacers(c){
+ return [0,1].map(k=>{
+  const x=12+210*k
+  return label(x+95,31,k?c('凝集した粉','Clusters'):c('分散した粉','Dispersed powder'))+
+   box(x,50,195,145)+series(6,j=>dot(x+37+j%3*60+(k?[0,-8,0,-6,9,0][j]:0),92+60*Math.floor(j/3),k?25:29,navy))+
+   (k?series(7,j=>dot(x+66+16*Math.sin(2*j*Math.PI/6)*(j===6?0:1),130+16*Math.cos(2*j*Math.PI/6)*(j===6?0:1),7.6,warm)):
+    series(2,j=>dot(x+67+j*60,122,9,warm)))
+ }).join('')+keyDot(70,233,navy,c('ニッケル','Nickel'))+keyDot(221,233,warm,c('共材','BaTiO₃'))
+}
+function avacancy(c){
+ return label(215,31,c('三つの窒素の席に酸素が入る','Oxygen on three nitrogen sites'))+
+  series(3,j=>dot(80+88*j,94,29,sea)+label(80+88*j,100,'O','white',22)+label(80+88*j,150,'+1',sea,19))+
+  '<circle cx="359" cy="94" r="29" stroke="'+warm+'" fill="'+oxideFill+'" stroke-width="3" '+guide+'/>'+
+  label(359,150,'−3',warm,19)+label(359,184,c('Alの空席','Al vacancy'),warm)+
+  box(62,213,306,54)+label(215,247,'(+1) × 3 + (−3) = 0',navy,22)
+}
+function pointphase(c){
+ return [0,1].map(k=>{
+  const x=9+213*k
+  return label(x+99,32,k?c('隅に集まる','At junctions'):c('膜で覆う','Coated grains'))+
+   '<g transform="translate('+x+' 52)">'+box(0,0,199,158,grainFill,4)+
+   path('M0 57L64 70L106 0 M64 70L100 100L184 73L199 25 M184 73L199 132 M100 100L84 158',k?navy:warm,k?1.5:9)+
+   (k?dot(64,70,15,warm)+dot(100,100,15,warm)+dot(184,73,14,warm):'')+
+   arrow(29,20,29,140,navy,3)+arrow(139,20,139,140,navy,3)+'</g>'
+ }).join('')+keyDot(48,245,sea,'AlN')+keyDot(187,245,warm,c('酸素を含む相','Oxygen-rich phase'))
+}
 const views={
+ reactants:[reactants,256],heating:[heating,273],spinel:[spinel,287],ambiguity:[ambiguity,252],
+ planes:[planes,260],domainflip:[domainflip,268],polwall:[polwall,294],boundaryvolts:[boundaryvolts,298],
+ necking:[necking,278],spacers:[spacers,252],avacancy:[avacancy,284],pointphase:[pointphase,266],
  periodic:[periodic,271],pressure:[pressure,284],partition:[partition,248],thermal:[thermal,292],repeat:[repeat,276],
  puller:[puller,326],bridge:[bridge,295],cascade:[cascade,294],
  gap:[bands,280],layer:[reaction,247],stack:[stack,312],phase:[islands,275],teeth:[motor,338],origin:[pore,280],

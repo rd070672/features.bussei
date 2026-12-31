@@ -553,5 +553,35 @@
     ["fig-edges","線の蛇行と幅の揺らぎを見分けます。","Distinguish a wandering line from a changing width."],
     ["fig-shots","露光量を変えて光子数の揺らぎを計算します。","Vary exposure to estimate photon fluctuations."],
     ["fig-noise","光と材料の影響を分けた計算を読みます。","Interpret a simulation that separates optical and material effects."]
+  ],
+  "ai-discovery/precursors": [
+    ["fig-reactants","同じ元素を別の原料から供給すると何が変わるでしょうか。","See what changes when the same elements come from different powders."],
+    ["fig-seedcost","小さな結晶の表面が効く理由を調べます。","Explore why the surface matters so much for a small nucleus."],
+    ["fig-onsets","反応開始の予測を実測と比べます。","Compare forecasts of reaction onset with measurements."]
+  ],
+  "ai-discovery/phase-mixtures": [
+    ["fig-spinel","酸化しても回折線が似ている理由を探ります。","See why oxidation can leave diffraction patterns so similar."],
+    ["fig-width","粒が小さくなると二本の線はどう見えるでしょうか。","See how small domains obscure neighbouring peaks."],
+    ["fig-age","回折と磁化の変化を照らし合わせます。","Compare diffraction with independent magnetic measurements."]
+  ],
+  "ai-discovery/atomic-order": [
+    ["fig-planes","原子の並びで反射が消える理由を追います。","Trace the disappearance of a reflection to the layer sequence."],
+    ["fig-orderratio","回折強度から原子の入れ替わりを見積もります。","Use intensities to estimate how often atoms trade places."],
+    ["fig-domainflip","同じ規則度でも粒の中は同じでしょうか。","Ask how different structures can give the same apparent order."]
+  ],
+  "industry/dielectric-layers": [
+    ["fig-biascase","電源につないだときの実効容量を比べます。","Compare capacitance under operating voltage."],
+    ["fig-thinfilm","誘電体を半分に薄くすると何が変わるでしょうか。","See what changes when the dielectric thickness is halved."],
+    ["fig-boundaryvolts","粒界に電圧が集中する理由を探ります。","Find out why voltage can concentrate at a grain boundary."]
+  ],
+  "industry/cofiring": [
+    ["fig-necking","粒がつながることと収縮の違いを確かめます。","Distinguish neck growth from shrinkage."],
+    ["fig-mismatch","先に縮む層にどんな力が働くでしょうか。","Find which layer is in tension."],
+    ["fig-spacers","電極に絶縁体の粉を混ぜる理由を探ります。","See why an insulating powder goes into a conductor."]
+  ],
+  "industry/aluminium-nitride": [
+    ["fig-gradealn","基板の温度で熱伝導率はどう変わるでしょうか。","Compare substrates at two temperatures."],
+    ["fig-avacancy","酸素が入るとアルミニウムが抜ける理由を追います。","Follow charge balance from oxygen to aluminium vacancies."],
+    ["fig-contactloss","接合部が温度差を左右する条件を調べます。","Explore when a bond dominates the temperature drop."]
   ]
 }

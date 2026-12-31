@@ -120,6 +120,9 @@ ai-discovery/crystal-split ai structure semiconductors
 ai-discovery/polymorphs ai structure data
 ai-discovery/synthesizability ai structure interfaces
 ai-discovery/uncertainty ai transport heat
+ai-discovery/precursors ai structure heat
+ai-discovery/phase-mixtures ai structure magnets imaging
+ai-discovery/atomic-order ai magnets structure
 industry/introduction interfaces failure data
 industry/formability steel mechanics structure
 industry/electrical-steel steel magnets power
@@ -127,6 +130,9 @@ industry/bearing-steel steel failure interfaces imaging
 industry/crystal-pulling semiconductors structure heat
 industry/planarization semiconductors mechanics interfaces
 industry/photoresist chips light polymers imaging
+industry/dielectric-layers power interfaces structure
+industry/cofiring interfaces heat mechanics
+industry/aluminium-nitride heat transport interfaces
 `
 export const articleTags=new Map(assignments.trim().split('\n').map(line=>{
   const [key,...tags]=line.trim().split(' ')

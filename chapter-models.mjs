@@ -9,6 +9,33 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'seedcost':{
+   const ratio=(.717/.938)**3/v**2
+   return [[v.toFixed(2),ratio.toFixed(2)],[50*ratio]]
+  }
+  case 'width':{
+   const widths=[11,32].map(norm=>{
+    const sine=1.5406*Math.sqrt(norm)/(2*8.40)
+    return .9*.15406*180/(Math.PI*v*Math.sqrt(1-sine*sine))
+   })
+   return [[v+' nm',...widths.map(w=>w.toFixed(3)+'°')],widths.map(w=>100*w)]
+  }
+  case 'orderratio':{
+   const order=v/50-1
+   return [[v+'%',order.toFixed(2),(order**2).toFixed(4)],[100*order,100*order**2]]
+  }
+  case 'thinfilm':{
+   const t=v/1000,mult=1.30/(t*(t+.30)),field=2/t
+   return [[v+' nm',mult.toFixed(2)+'×',field.toFixed(2)+' V/µm'],[20*mult,20*field]]
+  }
+  case 'mismatch':{
+   const rate=(.60+.10*v)/(1+v),reduction=.60-rate
+   return [[String(v),rate.toFixed(3)+'%/min',reduction.toFixed(3)+'%/min'],[100*rate/.60,100*reduction/.60]]
+  }
+  case 'contactloss':{
+   const drops=[1250/180,1250/230+10*v]
+   return [[v.toFixed(2)+' K/W',...drops.map(t=>t.toFixed(2)+' K')],drops.map(t=>100*t/12)]
+  }
   case 'bragg':{
    const d=4.593*(1+v/100)/Math.SQRT2,angle=360/Math.PI*Math.asin(1.5406/(2*d))
    return [[pct(v),d.toFixed(3)+' Å',angle.toFixed(2)+'°'],[(d-3.1)*100/.3,(angle-26)*100/3]]

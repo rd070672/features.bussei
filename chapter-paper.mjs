@@ -17,7 +17,36 @@ const P=i('P')+eq+frac(i('f'),i('ρ')),abs=x=>o('|')+x+o('|')
 const vec=x=>'<mi mathvariant="bold">'+x+'</mi>',sqrt=x=>'<msqrt>'+x+'</msqrt>'
 const z=i('z'),d=i('d'),g=i('g'),x=i('x'),q=i('q'),a=i('a'),b=i('b')
 const Nbar='<mover><mi>N</mi><mo>¯</mo></mover>'
+const sum=(key,term)=>'<munder>'+o('∑')+i(key)+'</munder>'+term
+const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
+const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
+const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ rxg:dg+eq+sum('i',sub('ν','i')+sub('G','i')),
+ nucleation:dg+row(br(i('r')))+eq+n(4)+i('π')+sq(i('r'))+i('γ')+minus+frac(n(4),n(3))+i('π')+cube(i('r'))+g,
+ barrier:pow(dg,o('∗'))+eq+frac(n(16)+i('π')+cube(i('γ')),n(3)+sq(g)),
+ onset:sub('T','−')+o('&lt;')+sub('T',0)+o('≤')+sub('T','+'),
+ cubicpeak:two+i('θ')+eq+two+i('arcsin')+frac(i('λ')+sqrt(sq(i('h'))+plus+sq(i('k'))+plus+sq(ell)),two+a),
+ scherrer:i('β')+eq+frac(i('K')+i('λ'),i('L')+i('cos')+i('θ')),
+ mixpattern:sub('y','i')+eq+sub('b','i')+plus+sum('j',sub('S','j')+sub('p','ij')),
+ masspart:sub('w','i')+eq+frac(mass('i'),sum('j',mass('j'))),
+ longorder:i('S')+eq+two+p+minus+one,
+ oddlayer:sub('F','001')+eq+i('S')+br(sub('f','Fe')+minus+sub('f','Pt')),
+ evenlayer:sub('F','002')+eq+sub('f','Fe')+plus+sub('f','Pt'),
+ ratios:i('S')+eq+sqrt(frac(i('R'),sub('R',0))),
+ layers:i('N')+o('≈')+frac(i('H'),i('t')+plus+s),
+ layercap:i('C')+o('≈')+frac(sub('ε',0)+eps+i('A')+i('H'),i('t')+br(i('t')+plus+s)),
+ incap:i('C')+row(br(sub('V',0)))+eq+'<msub>'+row(frac(d+i('Q'),d+i('V'))+o('|'))+sub('V',0)+'</msub>',
+ grainseries:frac(sub('V','b'),sub('V','g'))+eq+frac(sub('d','b')+sub('ε','g'),sub('d','g')+sub('ε','b')),
+ curvemu:i('Δ')+i('μ')+eq+i('γ')+i('Ω')+i('κ'),
+ shrinkage:s+row(br(i('t')))+eq+frac(sub('L',0)+minus+i('L')+br(i('t')),sub('L',0)),
+ ratebalance:sub('σ','i')+eq+sub('M','i')+br(sub('u','i')+minus+i('v')),
+ corate:i('v')+eq+frac(sum('i',stressWeight+sub('u','i')),sum('i',stressWeight)),
+ plateheat:i('Δ')+i('T')+eq+frac(i('P')+i('L'),i('k')+i('A')),
+ phonon:i('k')+o('≈')+frac(one,n(3))+i('C')+i('v')+ell,
+ massvariance:i('Γ')+eq+sq(br(frac(i('Δ')+i('M'),i('M')))),
+ halftime:i('α')+eq+n('0.1388')+frac(sq(i('L')),'<msub>'+i('t')+row(one+o('/')+two)+'</msub>'),
+ kdensity:i('k')+eq+i('α')+i('ρ')+sub('c','p'),
  unitvol:i('v')+eq+frac(a+b+i('c'),i('Z')),
  fracpos:vec('r')+eq+vec('L')+vec('x'),
  bragg:two+d+i('sin')+i('θ')+eq+i('λ'),
@@ -70,6 +99,12 @@ export function chapterMath(id){
 }
 
 const labels={
+ seedcost:[['核生成障壁の比|Barrier ratio','0','2']],
+ width:[['(311)','0','1°'],['(440)','0','1°']],
+ orderratio:[['規則度 S|Order S','0','1'],['強度比 R/R₀|Intensity R/R₀','0','1']],
+ thinfilm:[['容量倍率|Relative capacitance','0','5×'],['平均電場|Mean field','0','5 V/µm']],
+ mismatch:[['共通の収縮速度|Shared rate','0','0.60%/min'],['電極の速度低下|Metal rate reduction','0','0.60%/min']],
+ contactloss:[['180 W/(m·K)','0','12 K'],['230 W/(m·K) + ΔR','0','12 K']],
  bragg:[['面間隔 d|Spacing d','3.1','3.4 Å'],['回折角 2θ|Angle 2θ','26','29°']],
  melt:[['自由エネルギー差 Δg|Change Δg','−200','200 µeV/atom']],
  gain:[['A · 期待改善量|A · Expected gain','0','0.0065'],['B · 期待改善量|B · Expected gain','0','0.0065']],

@@ -156,7 +156,13 @@
           "原料と焼成温度をどう決めるか",
           "粉末回折のピークが重なっても相を識別できるか",
           "原子の並びの違いをどう確かめるか"
-        ]
+        ],
+        "articles": [
+          "ai-discovery-precursors",
+          "ai-discovery-phase-mixtures",
+          "ai-discovery-atomic-order"
+        ],
+        "date": "2027-01-01"
       },
       {
         "id": "evidence",
@@ -231,7 +237,13 @@
           "積層セラミックコンデンサーの誘電体をどこまで薄くできるか",
           "内部電極とセラミックスの焼結収縮をどうそろえるか",
           "窒化アルミニウム基板の放熱を妨げるものは何か"
-        ]
+        ],
+        "articles": [
+          "industry-dielectric-layers",
+          "industry-cofiring",
+          "industry-aluminium-nitride"
+        ],
+        "date": "2027-01-01"
       },
       {
         "id": "composites",

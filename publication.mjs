@@ -7,11 +7,16 @@ const clean=s=>s.replace(/<wbr>|<\/?s(?:ub|up)>/g,'').replace(/<[^>]+>/g,' ').re
 const text=s=>clean(s).replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"')
 // Selected bilingual reading and calculators from the portal catalogue.
 const resources=[
+  ['ai-discovery/phase-mixtures','notes','/exp/xrd-rietveld','粉末回折データのリートベルト解析','Rietveld Refinement of Powder Diffraction Data'],
+  ['ai-discovery/atomic-order','tools','/tools/mae','結晶磁気異方性の計算','Calculating Magnetocrystalline Anisotropy'],
+  ['industry/dielectric-layers','tools','/tools/crystal','結晶構造Viewer','Crystal Structure Viewer'],
+  ['industry/cofiring','notes','/exp/tem','透過型電子顕微鏡（TEM）の基礎','Transmission Electron Microscopy'],
+  ['industry/aluminium-nitride','notes','/calc/phonon','フォノン物性の基礎','Phonon Properties'],
   ['ai-discovery/polymorphs','ai','/generation','結晶構造生成AIの比較','Crystal Generation Benchmarks'],
   ['ai-discovery/polymorphs','notes','/data/crystal-screening','結晶構造生成AIの比較と材料候補の検証','Crystal Structure Generation and Validation'],
   ['ai-discovery/synthesizability','ai','/equilibrium','有限温度の相平衡','Finite-Temperature Phase Equilibria'],
   ['ai-discovery/uncertainty','ai','/thermoelectric','熱電材料の性能指数','Thermoelectric Figure of Merit'],
-  ['industry/crystal-pulling','tools','/tools/nucleation-growth','核生成・結晶成長シミュレーション','Nucleation and Crystal Growth'],
+  ['industry/crystal-pulling ai-discovery/precursors','tools','/tools/nucleation-growth','核生成・結晶成長シミュレーション','Nucleation and Crystal Growth'],
   ['industry/planarization','tools','/tools/md-mc','MD x MC | ナノ粒子の表面偏析','MD x MC | Surface segregation in nanoparticles'],
   ['future/fusion future/introduction','review','/topic/2612/2026-12-18_hydrogen-scattering-from-tungsten-surfaces','水素で覆われたタングステンでは水素原子はどこで跳ね返るか','Where Hydrogen Atoms Scatter from Hydrogen-Covered Tungsten'],
   ['research-map title-trends nobel/introduction','ai','/papers','arXiv 論文マップ','arXiv Research Map'],
@@ -176,7 +181,7 @@ export function publish(pending,opts){
   const list=[...articles.values()]
   // Keep new chapters in reading order, including when two issues share a date.
   const newChapter=a=>a.group>=5&&a.section.introArticle!==a.id
-  const priority=a=>newChapter(a)?opts.collections.length+3:a.section.introArticle===a.id&&a.section.introDate?opts.collections.length+2:a.group===0?opts.collections.length+1:a.group
+  const priority=a=>newChapter(a)?opts.collections.length+3+a.section.chapters.findIndex(c=>c.id===a.anchor):a.section.introArticle===a.id&&a.section.introDate?opts.collections.length+2:a.group===0?opts.collections.length+1:a.group
   const byDate=[...list].reverse().sort((a,b)=>b.date.localeCompare(a.date)||priority(b)-priority(a)||
     (a.group===0||newChapter(a)?a.order-b.order:0))
   const hub=pending.get('')

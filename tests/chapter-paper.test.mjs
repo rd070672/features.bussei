@@ -6,9 +6,9 @@ import {reading} from '../chapter-models.mjs'
 import learn from '../learn.json' with {type:'json'}
 
 const read=p=>readFileSync(p,'utf8')
-const pages=chapterPages.filter(p=>p.index<=1&&['ai-discovery','industry'].includes(p.series.id))
+const pages=chapterPages.filter(p=>p.index<=2&&['ai-discovery','industry'].includes(p.series.id))
 const paths=index=>pages.filter(p=>p.index===index).map(p=>'/'+pagePath(p.article))
-test('Three standalone articles per chapter, with the second chapters first in the catalogue',()=>{
+test('Three standalone articles per chapter, with the third chapters first in the catalogue',()=>{
  assert.deepEqual(paths(0),[
   '/ai-discovery/fidelity/','/ai-discovery/negative-results/','/ai-discovery/crystal-split/',
   '/industry/formability/','/industry/electrical-steel/','/industry/bearing-steel/'
@@ -17,7 +17,11 @@ test('Three standalone articles per chapter, with the second chapters first in t
   '/ai-discovery/polymorphs/','/ai-discovery/synthesizability/','/ai-discovery/uncertainty/',
   '/industry/crystal-pulling/','/industry/planarization/','/industry/photoresist/'
  ])
- const published=[...paths(1),...paths(0)]
+ assert.deepEqual(paths(2),[
+  '/ai-discovery/precursors/','/ai-discovery/phase-mixtures/','/ai-discovery/atomic-order/',
+  '/industry/dielectric-layers/','/industry/cofiring/','/industry/aluminium-nitride/'
+ ])
+ const published=[...paths(2),...paths(1),...paths(0)]
  const all=JSON.parse(read('dist/catalog.json')).map(([p])=>p).filter(p=>published.includes(p))
  assert.deepEqual(all,published)
 })
@@ -31,9 +35,9 @@ for(const {article,series,slug,index} of pages)test('Chapter '+(index+1)+' · '+
  assert.ok(prose.length>=4500&&prose.length<=5500)
  const markers=lines=>lines.filter(line=>/^[@=]/.test(line))
  assert.deepEqual(markers(paper.ja),markers(paper.en))
- const count=index===1?5:4
+ const count=index>=1?5:4
  assert.equal(Object.keys(paper.figures).length,count)
- if(index===1){
+ if(index>=1){
   const schematics=Object.entries(paper.figures).filter(([key,f])=>f.kind==='diagram'&&!['hull','odds'].includes(key))
   assert.ok(schematics.length>=2)
   for(const [key] of schematics)assert.equal(paper.ja.filter(x=>x==='@'+key).length,1)
@@ -115,4 +119,21 @@ test('Chapter two controls agree with Bragg, curvature, Gaussian, growth, CMP an
  assert.deepEqual(result('shots',10),['8.2','35.0%'])
  assert.deepEqual(result('shots',40),['32.6','17.5%'])
  assert.deepEqual(result('shots',120),['97.9','10.1%'])
+})
+
+test('Chapter three models reproduce the numerical examples and limiting cases',()=>{
+ const result=(id,x)=>reading(id,x)[0].slice(1)
+ assert.deepEqual(result('seedcost',.6),['1.24'])
+ assert.deepEqual(result('seedcost',1),['0.45'])
+ assert.deepEqual(result('width',20),['0.417°','0.465°'])
+ assert.deepEqual(result('width',40),['0.208°','0.232°'])
+ assert.deepEqual(result('orderratio',50),['0.00','0.0000'])
+ assert.deepEqual(result('orderratio',90),['0.80','0.6400'])
+ assert.deepEqual(result('orderratio',100),['1.00','1.0000'])
+ assert.deepEqual(result('thinfilm',500),['3.25×','4.00 V/µm'])
+ assert.deepEqual(result('thinfilm',1000),['1.00×','2.00 V/µm'])
+ assert.deepEqual(result('mismatch',4),['0.200%/min','0.400%/min'])
+ assert.deepEqual(result('mismatch',1),['0.350%/min','0.250%/min'])
+ assert.deepEqual(result('contactloss',0),['6.94 K','5.43 K'])
+ assert.deepEqual(result('contactloss',.15),['6.94 K','6.93 K'])
 })
