@@ -26,9 +26,11 @@ add(futureIntro,'future/introduction')
 export const futureStories=read('future-plan.json').flatMap(c=>c.topics).filter(t=>t.article)
 for(const {article,id} of futureStories)add(article,'future/'+id)
 
-export const productChapters=read('preview-plan.json').find(s=>s.id==='products').chapters.filter(c=>c.article||c.articles)
-export const productPages=productChapters.flatMap((ch,index)=>ch.article?[ch]:
-  ch.articles.map((article,i)=>({article,id:article.slice('products-'.length),title:ch.topics[i],chapter:ch.id,index})))
+const products=read('preview-plan.json').find(s=>s.id==='products')
+export const productIntro={article:products.introArticle,id:'introduction',title:products.intro,intro:true,index:-1}
+export const productChapters=products.chapters.filter(c=>c.article||c.articles)
+export const productPages=[productIntro,...productChapters.flatMap((ch,index)=>ch.article?[ch]:
+  ch.articles.map((article,i)=>({article,id:article.slice('products-'.length),title:ch.topics[i],chapter:ch.id,index})))]
 for(const {article,id} of productPages)add(article,'products/'+id)
 
 export const route=id=>routes.get(id)??id

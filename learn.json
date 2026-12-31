@@ -1,0 +1,472 @@
+{
+  "airframes": [
+    ["figure","機体の構造重量を基準に、複合材が占める割合を読み取ります。","Read the composite fraction as a share of structural weight."],
+    ["section-1","同じ機種で複合材の割合が資料ごとに違う理由を探ります。","Why can two sources give different composite shares for one aircraft?"],
+    ["section-2","材料の構成比だけでは、機体が何キロ軽くなったかは決まりません。","What else is needed to turn material shares into weight savings?"]
+  ],
+  "alloy-space": [
+    ["figure","各元素の割合が等しい組成の近くに、何件の記録があるかを数えます。","Count records near an equiatomic alloy composition."],
+    ["section-1","5元素すべての組成に許容範囲を設け、近い合金を選びます。","Apply a tolerance to all five element fractions to identify nearby compositions."],
+    ["section-2","組成図の空白を調べる際に、加工法と試験温度も確認します。","Check processing history and test temperature before treating a gap as unexplored."]
+  ],
+  "aluminium-energy": [
+    ["figure","再生地金の割合を変えて、製造に必要なエネルギーを計算します。","Calculate energy demand at different shares of recycled aluminium."],
+    ["section-1","鉱石をスクラップに替えると、どの工程を省けるのでしょうか。","Which processing steps disappear when scrap replaces ore?"],
+    ["section-2","再生に必要なエネルギーの数値を地域や調査年と照らし合わせます。","Check where and when recycling energy figures were measured."]
+  ],
+  "batteries": [
+    ["figure","正極の化学式をもとに、元素ごとの質量を求めます。","Use a cathode formula to find the mass of each element."],
+    ["section-1","正極材の「811」が示す原子数の比を質量比に換算します。","What does the 811 in a cathode name mean for atom counts and masses?"],
+    ["section-2","同じ距離を走れる電池を比べるには、どの条件をそろえるのでしょうか。","Which assumptions must match when comparing batteries for the same range?"]
+  ],
+  "bit-density": [
+    ["figure","記録密度から1ビット分の面積と正方形に換算した一辺を求めます。","Convert recording density into an area and a length per bit."],
+    ["section-1","トラックの幅と記録の間隔から、ビットの形を調べます。","Use track width and recording pitch to reconstruct a bit’s shape."],
+    ["section-2","磁性粒子が小さいほど、熱で記録が消えやすくなる理由を探ります。","Why does heat threaten stored data as magnetic grains shrink?"]
+  ],
+  "byproducts": [
+    ["section-1","銅の生産が増えても、テルルが同じ割合で増えるとは限りません。","Why can tellurium production lag behind growth in copper output?"],
+    ["section-2","原料の濃度と回収率から、副産物として得られる量を計算します。","Calculate by-product yield from feed concentration and recovery."],
+    ["section-3","回収したテルルで太陽電池用の化合物を何キロつくれるでしょうか。","How much cadmium telluride can be made from the recovered metal?"]
+  ],
+  "carbon-fiber": [
+    ["section-1","炭素繊維の伸びにくさと、切れるまでに耐える力を区別します。","Distinguish a fibre’s resistance to stretching from the load it withstands before breaking."],
+    ["section-2","同じ長さと重さにそろえて、繊維の性能を比べます。","Compare fibres at equal mass and length."],
+    ["section-3","炭素化の途中で繊維を引くと、弾性率はどう変わるでしょうか。","How does tension during carbonisation affect the elastic modulus?"]
+  ],
+  "chip-scaling": [
+    ["figure","初期のマイクロプロセッサを基準にトランジスタの増加率を求めます。","Measure growth in transistor count relative to an early microprocessor."],
+    ["section-1","製造寸法が同じでも、チップのトランジスタ数は異なります。","Chips made at the same process node can have different transistor counts."],
+    ["section-2","平面から立体へ、ゲートが電流を制御する仕組みの変化を追います。","How did a three-dimensional gate change control of the current?"]
+  ],
+  "copper-energy": [
+    ["section-1","銅を1 kg析出させるのに必要な電気量を計算します。","Calculate the charge needed to deposit one kilogram of copper."],
+    ["section-3","電解採取と電解精製では、陽極で起きる反応が違います。","How do the anode reactions differ in electrowinning and electrorefining?"],
+    ["section-5","工場で使う電力と、発電まで含めたエネルギーを区別します。","Separate factory electricity use from the energy needed to supply it."]
+  ],
+  "copper-footprint": [
+    ["section-1","銅の製造に伴う排出量に、どの工程まで含まれるかを確認します。","Which stages count towards the footprint of copper at the factory gate?"],
+    ["section-3","同じ電力量でも発電方法によって温室効果ガスの排出量が変わります。","The same electricity demand can cause different emissions depending on the power mix."],
+    ["section-5","銅とともに金や硫酸もつくる工場で、排出量をどう配分しますか。","How should emissions be shared among copper, gold and sulphuric acid?"]
+  ],
+  "copper-price": [
+    ["section-1","同じ年の銅に異なる価格が付く理由を取引条件から読み解きます。","Why can two benchmarks give different prices for copper in the same year?"],
+    ["section-3","銅価と為替を日ごとに掛ける場合と年平均で計算する場合を比べます。","Compare daily currency conversion with estimates based on annual averages."],
+    ["section-5","銅線をアルミ線に替えて節約できる材料費を見積もります。","Estimate the metal cost saved by switching from copper to aluminium wire."]
+  ],
+  "data-bias": [
+    ["figure","結晶系ごとの収録件数と物性の平均値を見比べます。","Compare record counts with mean properties across crystal systems."],
+    ["section-1","物質を収録する基準がデータの分布にどう影響するかを調べます。","How do selection criteria shape a materials database?"],
+    ["section-2","結晶系を同じ重みで扱うと、どの平均値が変わるでしょうか。","Which averages change when each crystal system carries equal weight?"]
+  ],
+  "discovery": [
+    ["section-1","合成実験の回数と、狙った物質の数を分けて成功率を読みます。","How do experimental runs and target compounds give different success rates?"],
+    ["section-2","目的の結晶ができたことと、単一の相が得られたことを区別します。","Detecting a target crystal does not establish that the sample is phase pure."],
+    ["section-3","AIが安定と予測した38万件は何を数えた値でしょうか。","What did the 380,000 structures predicted to be stable by GNoME represent?"]
+  ],
+  "electrolysis": [
+    ["figure","水電解装置が必要とする金属の量と水素の生産速度を求めます。","Estimate metal requirements and the rate of hydrogen production."],
+    ["section-1","イリジウムと白金がそれぞれどちらの電極で働くかを確かめます。","Which electrode uses iridium and which uses platinum?"],
+    ["section-2","装置に一度入れる触媒の量と、毎時つくる水素の量を区別します。","Distinguish catalyst inventory from hourly hydrogen output."]
+  ],
+  "element-history": [
+    ["section-1","1869年までに何種類の元素が発見されたかを数えます。","How many elements were known when the periodic table appeared?"],
+    ["section-2","原子核が崩壊する順序をたどり、113番元素を見分けます。","Follow a chain of nuclear decays to identify element 113."],
+    ["section-3","元素の発見が認められる時期と名前が決まる時期を区別します。","Why can recognition of a discovery and naming an element fall in different years?"]
+  ],
+  "energy-product": [
+    ["section-1","減磁曲線に描いた長方形の面積から最大エネルギー積を求めます。","Find the maximum energy product from a rectangle on the demagnetisation curve."],
+    ["section-2","20年の間に磁石の残留磁束密度がどれだけ増えたかを比べます。","Compare the remanence of magnets made twenty years apart."],
+    ["section-3","結晶粒の磁化しやすい向きをそろえる効果を調べます。","How does aligning the grains’ easy axes improve a magnet?"]
+  ],
+  "ev-minerals": [
+    ["section-1","黒鉛を集計に含めるかどうかで、鉱物使用量の倍率が変わります。","How does including graphite change the ratio of mineral requirements?"],
+    ["section-2","電気自動車の部品をたどり、銅と希土類の役割を比べます。","Locate copper and rare earths in an electric car and compare their roles."],
+    ["section-3","実際に売れた車の電池と、試算の前提を照らし合わせます。","How well does a model vehicle represent the battery mix in cars sold?"]
+  ],
+  "future/cable": [
+    ["section-2","三相の電流を一本のケーブルで運ぶ仕組みを断面から読み解きます。","A cable cross section shows how three phases share one assembly."],
+    ["section-4","液体窒素の温度変化から、ケーブルが受け取った熱を求めます。","Use the temperature rise of liquid nitrogen to measure heat entering the cable."],
+    ["section-7","夜間に電流が半減すると、冷却を含む電力損失はどう変わるでしょうか。","How do total losses change when the current halves at night?"]
+  ],
+  "future/cooling": [
+    ["section-2","チップの最高温度を三つの温度差に分けて考えます。","Trace the peak chip temperature through three temperature differences."],
+    ["section-4","水路の壁に刻んだのこぎり歯が流れを変える理由を探ります。","How do sawtooth features in a channel wall change the flow?"],
+    ["section-7","発熱量を一定に保ち、熱源の位置だけを変える試験を考えます。","What happens when a hot spot moves at constant total power?"]
+  ],
+  "future/electrolysis": [
+    ["section-2","水電解装置の断面から、触媒が働く場所を特定します。","Locate the active catalyst in a cross section of an electrolyser."],
+    ["section-4","触媒を溶けにくくする膜が反応を妨げない条件を探ります。","How can a coating limit catalyst dissolution without blocking the reaction?"],
+    ["section-7","触媒の使用量を比べるとき、面積と試験条件を確認します。","Compare catalyst loadings on the same area basis and check the test conditions."]
+  ],
+  "future/fusion": [
+    ["section-2","プラズマから冷却水まで、熱が通る材料を順にたどります。","Follow heat through successive materials from the plasma to the coolant."],
+    ["section-4","冷却水の温度差から、壁を通って逃げた熱を求めます。","Use the coolant temperature rise to calculate heat removed from the wall."],
+    ["section-7","加熱を止めた後の温度変化から、壁の異常をどう見抜くのでしょうか。","What can the cooling curve reveal about damage to the wall?"]
+  ],
+  "future/introduction": [
+    ["figure","面積をそろえると、核融合炉の壁と半導体の熱負荷を比べられます。","Compare the heat loads on a fusion component and a chip per unit area."],
+    ["system","超電導送電では、ケーブルを冷やすためにも電力を使います。","Cooling a superconducting cable adds to its power demand."],
+    ["atlas12","12の技術を例に、実機で確かめたい条件を整理します。","Across twelve technologies, which tests would show how materials perform in service?"]
+  ],
+  "future/moon": [
+    ["section-2","宇宙服の生地を同じドラムに入れ、摩耗の違いを比べます。","Compare wear on two specimens tumbled in the same drum."],
+    ["section-4","同じ重さの砂でも、粒の大きさで粒子の数は大きく変わります。","How does grain size change the number of particles in a fixed mass of dust?"],
+    ["section-7","ひざの曲げ伸ばしで、どの糸が傷むかを調べる方法を考えます。","Design a test to find which yarns wear out as a knee bends."]
+  ],
+  "future/orion": [
+    ["section-2","耐熱材は自らの表面を失いながら宇宙船を熱から守ります。","A heat shield protects the crew by sacrificing its outer surface."],
+    ["section-4","気体の抜けやすさは、空孔がどうつながっているかで変わります。","Pore connections determine whether gas can escape through the char."],
+    ["section-7","加熱を中断する時間を変えると、何を確かめられるでしょうか。","What can a pause between heating pulses reveal about shield failure?"]
+  ],
+  "future/photonics": [
+    ["section-2","光送信器をチップに近づけると、電気配線を短くできます。","Moving the optical transmitter closer to a chip shortens the electrical path."],
+    ["section-5","光が共振器にとどまる時間と信号の切り替え速度を比べます。","How does the time light spends in a resonator limit switching speed?"],
+    ["section-9","通信が途切れている間の消費電力も含めて省エネ効果を見積もります。","Include idle power when comparing optical and electrical links."]
+  ],
+  "future/pipeline": [
+    ["section-2","鋼管に内圧がかかると、どの向きのき裂が開くのでしょうか。","How does pressure inside a pipe open a crack in the steel?"],
+    ["section-5","高圧水素中でき裂の進む速さを比べる条件をそろえます。","Which test conditions must match when comparing crack growth in hydrogen?"],
+    ["section-8","既存の鋼管を再利用する前に、どこを追加で調べるべきでしょうか。","What else needs testing before an existing pipe can carry hydrogen?"]
+  ],
+  "future/quantum": [
+    ["section-2","同じ量子状態を繰り返し用意して、寿命を測る方法がわかります。","Repeated preparations of the same quantum state reveal its lifetime."],
+    ["section-5","タンタル薄膜をつくる温度が損失にどう影響するかを調べます。","How does the temperature used to deposit tantalum affect loss?"],
+    ["section-8","電極の間隔を変えて、埋もれた界面での損失を探ります。","Vary the electrode spacing to probe losses at a buried interface."]
+  ],
+  "future/solid-cell": [
+    ["section-2","固体電池では、粒子どうしの接触がイオンの通り道を支えます。","Particle contacts keep ion pathways open in a solid-state battery."],
+    ["section-4","細い金線を使って正極と負極の電位変化を別々に測ります。","A thin gold wire lets researchers track each electrode potential separately."],
+    ["section-7","変形しやすい正極で電池を押さえる圧力を下げられるでしょうか。","Can a more deformable active material reduce the pressure a cell needs?"]
+  ],
+  "future/tandem": [
+    ["section-2","直列につないだ太陽電池の一部に影が落ちると何が起きるでしょうか。","What happens when shade falls on one cell in a series string?"],
+    ["section-4","近赤外光の強さを変え、電流を制限する層を見分けます。","Vary near-infrared light to identify which layer limits current."],
+    ["section-6","屋根の上で影の影響を測るには、光の波長分布も重要です。","Why does the solar spectrum matter when measuring rooftop shading?"]
+  ],
+  "future/venus": [
+    ["section-2","金星の地表に近い高温・高圧の大気を地上で再現します。","How can a chamber on Earth reproduce conditions on Venus?"],
+    ["section-5","信号が消えたとき、チップと配線のどちらを疑うべきでしょうか。","When the signal vanishes, has the chip failed or has a connection broken?"],
+    ["section-8","長期観測には、回路の寿命に加えて測定精度の確認も必要です。","A long mission needs stable readings as well as a working circuit."]
+  ],
+  "hardness": [
+    ["section-1","ダイヤモンドの表面に残る圧痕の対角線から硬さを求めます。","Calculate hardness from the diagonals of an indentation in diamond."],
+    ["section-2","圧痕の対角線を5%長く読むと、硬さはどれだけ変わるでしょうか。","What if an indentation diagonal is overestimated by five per cent?"],
+    ["section-3","原子の積み重なりの乱れがダイヤモンドを硬くする理由を探ります。","How can stacking faults make diamond harder?"]
+  ],
+  "high-k": [
+    ["section-1","半導体の製造世代を示す数字と絶縁膜の厚さを区別します。","Distinguish a process-node label from the thickness of an insulating film."],
+    ["section-2","誘電率の高い膜なら、厚くしても同じ静電容量を保てます。","A higher permittivity allows a thicker film at the same capacitance."],
+    ["section-3","ゲートと配線の周囲で求められる誘電率が逆になる理由を探ります。","Why favour high permittivity at the gate and low permittivity around wiring?"]
+  ],
+  "lattice": [
+    ["figure","格子定数の計算値が実験値からどちらにずれたかを読み取ります。","Identify calculations that overestimate or underestimate lattice constants."],
+    ["section-1","銅を例に、計算手法によって格子定数がどれだけ変わるかを比べます。","How much does the predicted lattice constant of copper depend on the method?"],
+    ["section-2","実験値を絶対零度に換算してから計算と比べる理由がわかります。","Why correct measured values to zero kelvin before comparing them with theory?"]
+  ],
+  "magnets": [
+    ["section-1","逆向きの磁場を強めながら、残留磁束密度と保磁力を読み分けます。","Locate remanence and coercivity on a demagnetisation curve."],
+    ["section-2","高温での拡散処理と、その後の焼きなましの役割を区別します。","Separate the diffusion treatment from the anneal that follows it."],
+    ["section-3","磁石の表面からの深さで粒界の元素分布がどう変わるかを調べます。","How does grain-boundary chemistry change with depth in a magnet?"]
+  ],
+  "materials-timeline": [
+    ["figure","約1万年の時間軸に、材料が使われ始めた時期を並べます。","Place the earliest uses of materials on a ten-thousand-year timeline."],
+    ["section-1","一つの集落で石と土がどのように使い分けられたかを探ります。","How did one settlement use stone and clay for different purposes?"],
+    ["section-2","材料を発明した時期と、社会に広く普及した時期を区別します。","Distinguish the date of invention from the start of widespread use."]
+  ],
+  "melting": [
+    ["section-1","高い融点がそのまま部品の使用温度の上限にならない理由を探ります。","Why can a component fail well below its melting point?"],
+    ["section-2","試料の厚さと貫通時間から、損耗の速さを比べます。","Compare material loss using specimen thickness and time to burn through."],
+    ["section-3","高温で表面にできた酸化物が内部を守る仕組みを追います。","Trace how oxides formed at high temperature can protect the underlying material."]
+  ],
+  "metals/aluminium-electricity": [
+    ["section-1","アルミ1 kg当たりの消費電力を電解工程と事業所全体で比べます。","Compare electricity per kilogram of aluminium on a potline and across the whole site."],
+    ["section-7","陰極で失う電圧を50 mV減らすと、どれだけ節電できるでしょうか。","Calculate the energy saved by reducing the cathode voltage drop by 50 mV."],
+    ["section-13","アルミを「電気の缶詰」と呼ぶ意味を製錬の工程から考えます。","What does it mean to describe aluminium as stored electricity?"]
+  ],
+  "metals/atlas": [
+    ["section-1","銅を掘る国と地金をつくる国で世界地図が変わります。","How does a map of copper mining differ from one of refined production?"],
+    ["section-5","二枚の地図で各国の生産シェアがどれだけ違うかを数値にします。","Measure the gap between national production shares on two maps."],
+    ["section-10","貿易統計から日本の製錬所に届く銅の産地をたどります。","Trace copper reaching Japanese smelters through trade records."]
+  ],
+  "metals/battery-mineral-demand": [
+    ["section-1","正極を替えると、車1台分のニッケルをどれだけ減らせるでしょうか。","How much nickel can a change of cathode save per vehicle?"],
+    ["section-7","蓄えられる電力量をそろえ、リチウムの必要量を比べます。","Compare lithium requirements for the same stored energy."],
+    ["section-13","ナトリウムイオン電池に替えたときの資源制約を探ります。","Which supply constraints change with a switch to sodium-ion cells?"]
+  ],
+  "metals/copper-aluminium-joints": [
+    ["section-1","銅とアルミの板を重ねる順序で接合の結果が変わります。","How does the stacking order of copper and aluminium affect a joint?"],
+    ["section-6","長さの違う板の抵抗を測り、接続部の抵抗を取り出します。","Use different conductor lengths to isolate joint resistance."],
+    ["section-12","材料費の差から、どこに銅を残すかを考えます。","Where is it worth keeping copper once metal costs are included?"]
+  ],
+  "metals/copper-cost-price": [
+    ["section-1","総費用がほぼ同じでも、銅の生産単価が下がった理由を探ります。","Why did the cost per unit of copper fall while total costs barely changed?"],
+    ["section-6","精鉱の品位と回収率が鉱山の受取額にどう響くかを計算します。","Calculate how concentrate grade and recovery affect the mine’s receipts."],
+    ["section-11","精鉱をさらに選別する費用を、増える収入と比べます。","Would the extra revenue cover another round of concentration?"]
+  ],
+  "metals/copper-electrowinning": [
+    ["section-1","直列につないだ電解槽で銅の析出量を計算します。","Calculate how much copper deposits in a series of cells."],
+    ["section-6","陽極のつくり方が銅1トン当たりの消費電力を左右します。","How does anode preparation affect electricity use per tonne of copper?"],
+    ["section-12","電力計の記録と回収した銅の重さを同じ期間で照合します。","Match metered electricity with copper harvested over the same period."]
+  ],
+  "metals/copper-emission-sources": [
+    ["section-1","工程別の排出量を引き算で求められる条件を確かめます。","When does subtracting two footprints isolate one production stage?"],
+    ["section-6","鉱石の品位が下がると、銅1トンを得るための粉砕電力が増えます。","Why can lower ore grades raise grinding electricity use per tonne of copper?"],
+    ["section-12","製錬所に入る原料と出ていく銅を対応させて排出量を検証します。","Match smelter inputs with copper output to check emissions per tonne."]
+  ],
+  "metals/copper-in-steel-scrap": [
+    ["section-1","選別した鉄の純度と、取り除けた銅の割合を区別します。","Distinguish the purity of sorted steel from the fraction of copper removed."],
+    ["section-7","鋼を熱したとき、表面に集まる銅が割れを招く過程を追います。","Trace how copper enrichment at a hot steel surface can lead to cracking."],
+    ["section-13","選別方法を変えた効果を、圧延後の鋼の表面で確かめます。","How could rolled surfaces reveal the effects of changing scrap sorting?"]
+  ],
+  "metals/copper-mine-output": [
+    ["section-1","鉱石を掘る量が減っても銅を増産できた理由を探ります。","How could a mine produce more copper while extracting less ore?"],
+    ["section-5","銅を回収した後の泥を運ぶ能力が鉱石の処理量を左右します。","Tailings transport can limit how much ore a plant processes."],
+    ["section-10","ポンプの改良と鉱石の品位の変化を分けて増産の理由を検証します。","Separate the effects of pump upgrades and changes in ore grade on copper output."]
+  ],
+  "metals/data-centre-copper": [
+    ["section-1","同じ銅板でも、給電する位置で電流の分布が変わります。","How does the feed point change current distribution in identical copper bars?"],
+    ["section-7","配線の長さと許容抵抗から、必要な銅の重さを求めます。","Estimate the copper mass needed for a given length and resistance limit."],
+    ["section-13","通信を光に替えても、給電にどれだけ銅が残るでしょうか。","How much copper still carries power after data links switch to fibre?"]
+  ],
+  "metals/hydrogen-steel-emissions": [
+    ["section-1","水素還元鉄の排出量がゼロと表示された条件を確かめます。","What was included in the reported zero emissions for hydrogen-reduced iron?"],
+    ["section-6","電炉の外で水素をつくる電力まで含めて排出量を比べます。","Include the power used to make hydrogen when comparing steel emissions."],
+    ["section-12","製鉄法の違いを検証するには、製品の仕様と集計期間をそろえます。","Match product specifications and reporting periods across steelmaking routes."]
+  ],
+  "metals/japan-metal-supply": [
+    ["section-1","銅を輸入する日本が、銅を輸出できる理由を探ります。","Why does Japan both import and export copper?"],
+    ["section-6","海外鉱山の出資比率と、日本に届く銅の割合を区別します。","A stake in a mine is different from the share of copper shipped to Japan."],
+    ["section-12","来月使える銅の量を見積もるには、どの記録が必要でしょうか。","Which records show how much copper will be available next month?"]
+  ],
+  "metals/metal-reserve-life": [
+    ["section-1","集計に含める鉱山を変えると、埋蔵量はどれだけ変わるでしょうか。","How does the choice of mines affect reported reserves?"],
+    ["section-6","鉱石の粒の大きさから、酸が内部へ進む時間を考えます。","Relate grain size to the time acid needs to penetrate an ore particle."],
+    ["section-11","地下の埋蔵量と10年後に供給できる金属の量を区別します。","Distinguish reserves in the ground from metal deliverable in ten years."]
+  ],
+  "metals/rare-metal-scarcity": [
+    ["section-1","レアメタルの分類は、元素の存在量だけで決まるのでしょうか。","What besides abundance determines whether a metal is classed as rare?"],
+    ["section-6","複数の選別工程を経た金属の回収率を計算します。","Calculate overall recovery across successive separation stages."],
+    ["section-11","タンタルとニオブの生産国を比べ、調達先の偏りを調べます。","How concentrated is mine supply for tantalum and niobium?"]
+  ],
+  "metals/tellurium-supply": [
+    ["section-1","太陽電池向けテルルの供給を銅の製錬工程までさかのぼります。","Trace the tellurium in solar modules back to copper refining."],
+    ["section-6","銅を取り除く工程でテルルが液と固体のどちらに残るかを追います。","Where does tellurium go when copper is removed from anode slimes?"],
+    ["section-11","テルル増産の余地を判断するために必要な記録を整理します。","Which plant records reveal opportunities to recover more tellurium?"]
+  ],
+  "metals/three-way-catalyst": [
+    ["section-1","同じ重さの貴金属でも、反応に使える表面積は異なります。","Equal masses of precious metal can expose different areas to exhaust gases."],
+    ["section-6","白金の量を変えずに排ガスの浄化温度を下げる方法を探ります。","How can a catalyst reach 90 per cent conversion at a lower temperature with the same platinum loading?"],
+    ["section-11","白金とパラジウムを置き換える際に、価格と触媒性能を比べます。","Compare price and performance before substituting platinum for palladium."]
+  ],
+  "metals/urban-mine-grades": [
+    ["section-1","鉱石と廃携帯電話に含まれる金の量を同じ重さで比べます。","Compare the gold content of equal masses of ore and discarded phones."],
+    ["section-6","金が濃い粉を選んでも、必要な原料が増える場合があります。","Why can a richer powder require more starting material?"],
+    ["section-12","ふるいの目を変え、金の品位と回収量を同時に調べます。","Vary the sieve opening and track both gold grade and yield."]
+  ],
+  "motor-core": [
+    ["figure","磁極の数と回転数から、鉄心を通る磁束の周波数を求めます。","Calculate magnetic frequency from pole count and rotor speed."],
+    ["section-1","電磁鋼板の鉄損を比べるには、磁束密度と周波数をそろえます。","Compare electrical steels at the same flux density and frequency."],
+    ["section-2","鋼板を打ち抜く工程で、モーターの鉄損はどう変わるでしょうか。","How does punching steel laminations affect motor core losses?"]
+  ],
+  "nobel/blue-led": [
+    ["section-1","青色の光子を生むのに必要なエネルギーを波長から求めます。","Calculate the energy of a blue photon from its wavelength."],
+    ["section-7","電流と光出力から、電子一個当たりに外へ出た光子の数を求めます。","Use current and optical power to count emitted photons per electron."],
+    ["section-13","青い光を白色照明に変えると、人の目の感度も効いてきます。","Why does human visual sensitivity matter when blue light becomes white lighting?"]
+  ],
+  "nobel/carbon-cages-and-sheets": [
+    ["section-1","黒鉛の蒸気から炭素原子60個の集まりを見つけた手順を追います。","How did a cluster of sixty carbon atoms stand out in graphite vapour?"],
+    ["section-6","五角形の数が同じでも、炭素のかごの形は変わります。","Carbon cages with the same number of pentagons can have different shapes."],
+    ["section-12","炭素のかごをつないだ膜とグラフェンで、電子の動きを比べます。","Compare electron motion in linked carbon cages and in graphene."]
+  ],
+  "nobel/conducting-polymers": [
+    ["section-1","触媒の選択が炭素の鎖のつながり方をどう変えるかを追います。","How does catalyst choice affect the way a carbon chain forms?"],
+    ["section-6","電流の流れやすさを、電荷の担い手の数と移動度に分けて考えます。","Separate the effects of carrier density and mobility on conductivity."],
+    ["section-12","導電性高分子の抵抗を測るとき、なぜ湿度も重要なのでしょうか。","Why record humidity when measuring the resistance of a conducting polymer?"]
+  ],
+  "nobel/crystals-and-quasicrystals": [
+    ["section-1","結晶の規則性と、同じ並びが繰り返す周期性を区別します。","How does structural order differ from periodic repetition?"],
+    ["section-6","長短2種類の間隔を使って、周期のない規則的な列をつくります。","Build a nonperiodic sequence from long and short intervals."],
+    ["section-12","準結晶の構造を見分けるために、次に撮る回折像を考えます。","Which diffraction pattern would help distinguish quasicrystal structures?"]
+  ],
+  "nobel/cuprate-superconductivity": [
+    ["section-1","抵抗の低下だけで超伝導と断定できない理由を探ります。","Why did the first report stop short of claiming superconductivity?"],
+    ["section-6","試料の形によっては、磁気遮蔽率が100%を超えて見えます。","How can sample shape make magnetic shielding appear to exceed 100 per cent?"],
+    ["section-12","結晶内部の超伝導を確かめるために、比熱の変化を調べます。","A change in heat capacity can reveal superconductivity in the bulk."]
+  ],
+  "nobel/giant-magnetoresistance": [
+    ["section-1","鉄とクロムを交互に重ねた膜の抵抗が磁場でどう変わるかを追います。","Track how a magnetic field alters resistance in an iron–chromium multilayer."],
+    ["section-7","電流の向きと二層の磁化の向きを変え、抵抗変化の原因を探ります。","Which angle controls the resistance when current and magnetisation directions change?"],
+    ["section-13","厚さわずか一ナノメートルの銅を入れる位置が測定結果を左右します。","Why does the location of a one-nanometre copper layer matter?"]
+  ],
+  "nobel/imaging-atoms": [
+    ["section-1","二種類の顕微鏡で、画像の明るさが何を表すかを比べます。","What does brightness mean in two different kinds of microscope?"],
+    ["section-6","二層のグラフェンから炭素原子6,648個の位置を求めます。","How were 6,648 carbon atoms located in two graphene layers?"],
+    ["section-12","撮影条件を変え、明るい点を原子の位置とみなせるか検討します。","Change the imaging conditions to test whether a bright spot marks an atom."]
+  ],
+  "nobel/introduction": [
+    ["section-1","発見を論文の発表年に並べ直すと、受賞順とは違う関係が見えます。","Which discoveries fall together when papers are ordered by publication date?"],
+    ["section-7","抵抗が急に下がった試料を磁場に入れる理由を探ります。","Why test a sample in a magnetic field after its resistance drops?"],
+    ["section-14","同じ物理量を測った二つの図を選び、発見の根拠を比べます。","Compare two figures that use the same quantity as evidence for different discoveries."]
+  ],
+  "nobel/lithium-ion-voltage": [
+    ["section-1","正極の電位を示すには、比較の基準となる電極が必要です。","An electrode potential only has meaning relative to a reference."],
+    ["section-6","高電圧で充電したときに正極を守る二種類の被膜を比べます。","Compare two coatings designed to protect a cathode during high-voltage charging."],
+    ["section-12","第三の電極を加えると、電圧の変化を正極と負極に分けられます。","A third electrode separates the contributions of the two electrodes to cell voltage."]
+  ],
+  "nobel/mof-adsorption": [
+    ["section-1","結晶から溶媒を取り除いても、分子が入れる空間は残るでしょうか。","Will accessible pores survive when the solvent leaves the crystal?"],
+    ["section-6","二つの圧力での吸着量の差から、取り出せる気体の量を求めます。","Calculate deliverable gas from uptake at two pressures."],
+    ["section-12","水をよく吸う結晶でも、装置での回収量が伸びない理由を探ります。","Why might a device collect little water even when the crystals adsorb plenty?"]
+  ],
+  "nobel/quantum-dot-colour": [
+    ["section-1","量子ドットが吸収する光と放つ光の波長を区別します。","Distinguish the wavelengths a quantum dot absorbs from those it emits."],
+    ["section-6","粒径から計算したエネルギーが実測を上回る理由を探ります。","Why can the energy predicted from particle size exceed the measured value?"],
+    ["section-12","発光の色が同じなら、粒の大きさも同じでしょうか。","Must two dots that emit the same colour have the same diameter?"]
+  ],
+  "nobel/quantum-tunneling": [
+    ["section-1","電子が通り抜ける障壁と、接合の位相差が抜け出す障壁を区別します。","Distinguish the barrier for electrons from the barrier for the phase difference across a junction."],
+    ["section-8","電圧が現れる瞬間の電流を10万回記録し、脱出の確率を調べます。","What do 100,000 measurements of switching current reveal about escape?"],
+    ["section-16","電子を一個ずつ送り出す周期から、電流の大きさを求めます。","Use the rate of single-electron transfer to calculate current."]
+  ],
+  "nobel/semiconductor-heterostructures": [
+    ["section-1","ゲルマニウムに立てた二本の針が信号を増幅する仕組みを追います。","How did two contacts on germanium amplify a signal?"],
+    ["section-6","電子を薄い層に閉じ込めると、選べるエネルギーが限られます。","Confinement in a thin layer restricts the energies available to electrons."],
+    ["section-12","結晶の表面と内部の界面で、凹凸の影響をどう見分けるのでしょうか。","How can measurements separate surface roughness from scattering at a buried interface?"]
+  ],
+  "phone": [
+    ["figure","スマホの部品を選び、そこで働く元素の役割を調べます。","Choose a phone component and identify the elements that make it work."],
+    ["section-1","ガラスと半導体では、同じケイ素が違う働きをします。","Silicon plays different roles in cover glass and a semiconductor chip."],
+    ["section-2","基板の分析値から、10 gの試料に含まれる金の量を求めます。","Use a circuit-board assay to estimate the gold in a ten-gram sample."]
+  ],
+  "prices": [
+    ["section-1","ロジウムの価格は、比べる年を変えるとどう見えるでしょうか。","How does the choice of years affect the apparent rhodium price trend?"],
+    ["section-2","ロジウムの相場を触媒一個当たりの材料費に換算します。","Convert the market price of rhodium into a metal cost per catalyst."],
+    ["section-3","ロジウムの量を減らしても、触媒の働きが保たれるかを調べます。","Which tests show whether a catalyst still works with less precious metal?"]
+  ],
+  "products/casing": [
+    ["section-2","空気圧と断面の半径から、タイヤの外皮に働く張力を求めます。","Estimate casing tension from inflation pressure and the radius of the tyre cross section."],
+    ["section-4","繊維を斜めに重ねると、どの向きの伸びを抑えられるでしょうか。","Which directions do crossed fibres reinforce?"],
+    ["section-5","同じ空気圧でも、路面に接する部分の形は変わります。","Contact patches can have different shapes at the same pressure."]
+  ],
+  "products/cover-glass": [
+    ["section-1","塩に浸す時間とガラスの曲げ強度の関係を調べます。","How does the bending strength of glass change with time in a salt bath?"],
+    ["section-3","大きなイオンが入ると、ガラスの表面に圧縮応力が残ります。","Larger ions leave the surface of the glass in compression."],
+    ["section-7","傷の深さを変えて、割れ始めるときの応力を比べます。","Compare the stress needed to start a crack at different flaw depths."]
+  ],
+  "products/graphite-sheet": [
+    ["section-3","黒鉛の層に沿って、どんな格子振動が熱を運ぶのでしょうか。","Which lattice vibrations carry heat along graphite layers?"],
+    ["section-5","層の間に入った炭素原子が熱の通り道になります。","A carbon atom between layers can form a thermal bridge."],
+    ["section-6","薄いシートでは、なぜ熱が裏面に抜けやすいのでしょうか。","Why can heat cross a thin sheet so easily?"]
+  ],
+  "products/introduction": [
+    ["section-2","牛乳パックの屋根を開く力と注ぎ口を引き出す力を比べます。","Compare the forces needed to spread the carton roof and pull out the spout."],
+    ["section-5","折り筋をつけた板紙が、曲げると厚くなる理由を探ります。","Why can a creased board grow thicker when folded?"],
+    ["section-7","製品の使い心地をどう測るか、全5章の例で考えます。","Explore how five chapters connect everyday experiences with measurable properties."]
+  ],
+  "products/kitchen": [
+    ["flask","真空の層を設けても、水筒の中の熱が逃げる経路は残ります。","Where can heat escape from a vacuum flask?"],
+    ["pan","フライパンの底を横に伝わる熱と、厚さ方向に通る熱を比べます。","Compare heat flow across a pan base and through its thickness."],
+    ["glass","ガラスを急に冷やすと、表面と内部の温度差で応力が生じます。","Sudden cooling creates stress as the glass surface cools faster than its core."]
+  ],
+  "products/smudge": [
+    ["section-2","透明な油が黒い画面で白く見える仕組みを探ります。","Why does transparent oil look white on a dark screen?"],
+    ["section-5","油滴の前と後ろで接触角が違うと、油は動きにくくなります。","A difference between the two contact angles can hold an oil drop in place."],
+    ["section-7","指紋を拭くたびに、明るさや曇りがどう変わるかを追います。","Track brightness and haze as a fingerprint is wiped away."]
+  ],
+  "products/sole": [
+    ["section-2","気泡の壁が順に折れ込むと、足を押し返す力が緩やかに増します。","Successive cell walls buckle, slowing the rise in force underfoot."],
+    ["section-4","靴底を押す仕事と、靴底が足を押し戻す仕事を比べます。","Compare the work of compressing a sole with the work it returns."],
+    ["section-6","同じ深さまで沈む靴でも、着地の終盤の硬さは違います。","Shoes with the same peak compression can differ in stiffness near the end of loading."]
+  ],
+  "products/temple": [
+    ["section-3","つるを1割薄くすると、締め付ける力は何割減るでしょうか。","How much does clamping force fall if the arms are ten per cent thinner?"],
+    ["section-5","結晶構造の変化を利用すると、大きな変形も元に戻せます。","A reversible change in crystal structure can recover a large strain."],
+    ["section-7","繰り返し曲げたとき、表面処理が寿命をどう変えるかを読み解きます。","How does surface treatment affect fatigue life in repeated bending?"]
+  ],
+  "products/touch-panel": [
+    ["section-2","指を置くと、ガラスの下の電極が受け取る電荷が減ります。","A fingertip reduces the charge reaching a buried electrode."],
+    ["section-3","電極の幅を変え、容量の変化量と変化率を比べます。","How does electrode width affect absolute and relative changes in capacitance?"],
+    ["section-5","隣り合う電極の信号から、その間にある指の位置を求めます。","Use signals from neighbouring electrodes to locate a finger between them."]
+  ],
+  "products/towel": [
+    ["section-2","水の通り道は、糸の内部にも糸と糸の間にもあります。","Water can travel both through yarns and between them."],
+    ["section-5","細い隙間ほど強く水を吸うのに、流れは遅くなります。","Why can a narrower gap pull harder yet fill more slowly?"],
+    ["section-7","吸水速度の最大値が同じでも、10秒後の吸水量には差が出ます。","Two towels can have the same peak uptake rate yet absorb different volumes in ten seconds."]
+  ],
+  "products/umbrella": [
+    ["section-3","生地の凹凸に残った空気が水滴を支える仕組みを探ります。","How does air trapped in the fabric support a bead of water?"],
+    ["section-5","水滴を引き留める力は、前後の接触角から見積もれます。","Estimate the force holding a drop from its front and rear contact angles."],
+    ["section-6","傘に残った小さな水滴ほど、急な傾斜が必要になる理由を探ります。","Why do smaller drops need a steeper tilt to move?"]
+  ],
+  "products/writing": [
+    ["ink","回転する小さな球がインクを紙に運ぶ様子を追います。","Follow ink from the rotating ball to the paper."],
+    ["pencil","鉛筆の芯の配合と、紙に残る線の濃さの関係を調べます。","How does pencil composition affect the darkness of a line?"],
+    ["rubber","消しゴムでこすると、紙の黒鉛はどこへ移るのでしょうか。","Where does graphite go when an eraser rubs across paper?"]
+  ],
+  "rack-power": [
+    ["section-1","送る電力が同じなら、電圧を上げると銅の母線を流れる電流は減ります。","A higher voltage delivers the same power with less current in the busbars."],
+    ["section-2","ラック内のどこで電圧を下げるかを配電経路からたどります。","Follow the power path to find where voltage drops inside the rack."],
+    ["section-3","配線の発熱を減らした割合と、銅を減らせる割合を区別します。","Why do lower resistive losses not translate directly into equal copper savings?"]
+  ],
+  "rarity": [
+    ["section-1","地殻全体の元素濃度と、採掘する鉱石の品位を比べます。","Compare average crustal abundance with the grade of mined ore."],
+    ["section-2","資源があっても、供給が限られる理由をタンタルから読み解きます。","How can tantalum resources exist without providing a ready supply?"],
+    ["section-3","タンタル箔の表面積を増やすと、静電容量はどう変わるでしょうか。","How does increasing the surface area of tantalum foil affect capacitance?"]
+  ],
+  "research-map": [
+    ["figure","著者の所属機関を手がかりに、論文の分布を地図に表します。","Map research output using the institutional affiliations of authors."],
+    ["section-1","国際共著を国ごとに数えると、合計が論文総数を超えます。","Why can the sum of national counts exceed the number of papers?"],
+    ["section-2","同じ国の論文シェアを、発表年と研究分野を変えて比べます。","Compare a country’s publication share across years and fields."]
+  ],
+  "reserves": [
+    ["section-1","生産量が毎年2%増える場合の累計採掘量を計算します。","Calculate cumulative extraction when annual production grows by two per cent."],
+    ["section-2","過去の埋蔵量を超えて採掘できた理由を調べます。","How could mines produce more than an earlier estimate of reserves?"],
+    ["section-3","低品位の硫化鉱から銅を取り出せる条件を実証試験から読み解きます。","What do field trials reveal about extracting copper from low-grade sulphide ore?"]
+  ],
+  "scrap": [
+    ["figure","鉄に混じった銅の濃度を、それぞれの質量から求めます。","Use mass balance to calculate the copper content of steel scrap."],
+    ["section-1","鉄を溶かしても銅が残りやすい理由を探ります。","Why does copper tend to stay in steel when scrap is melted?"],
+    ["section-2","鉄の回収率が高くても、銅の混入が再利用の用途を限ります。","Residual copper can restrict reuse even when most of the steel is recovered."]
+  ],
+  "self-sufficiency": [
+    ["section-1","海外の鉱山権益が日本の自給率にどう反映されるかを調べます。","How do imports from overseas mines with Japanese owners enter the self-sufficiency measure?"],
+    ["section-2","精鉱の品位と鉱山の持分から、日本の権益分に当たる銅の量を求めます。","Use concentrate grade and ownership share to calculate attributable copper."],
+    ["section-4","自給率の変化を読むときは、統計の集計方法も確かめます。","Check for changes in the statistical definition before comparing self-sufficiency over time."]
+  ],
+  "solar": [
+    ["section-1","二種類の太陽電池で、波長の異なる光を分けて利用します。","How do two solar cells share different parts of the spectrum?"],
+    ["section-2","面積と測定年を確かめて、太陽電池の効率記録を比べます。","Compare efficiency records with both cell area and test year in view."],
+    ["section-3","変換効率と受光面積から、取り出せる電力を計算します。","Calculate electrical output from cell efficiency and illuminated area."]
+  ],
+  "steel": [
+    ["figure","製鉄法ごとの排出統計と、電力から求めた試算を区別します。","Distinguish reported emissions by steelmaking route from electricity-based estimates."],
+    ["section-1","同じ電炉でも、投入する鉄源によって排出量が変わります。","How does the source of iron affect emissions from an electric furnace?"],
+    ["section-2","電力の排出原単位が下がると、鋼1トンの排出量はどう変わりますか。","How much does cleaner electricity cut emissions per tonne of steel?"]
+  ],
+  "superconductivity": [
+    ["section-1","抵抗の下がり始めとゼロになる温度を分けて読み取ります。","Distinguish the onset of a resistance drop from the zero-resistance temperature."],
+    ["section-2","薄膜に生じるひずみと外から加える圧力の違いを調べます。","How does strain in a thin film differ from externally applied pressure?"],
+    ["section-3","高圧下の水素化物では、温度を上げたか下げたかにも注目します。","Check whether a hydride transition was recorded on warming or cooling."]
+  ],
+  "thermal": [
+    ["section-1","銅の残留抵抗比が低温での熱の伝わり方にどう響くかを調べます。","How does the residual resistance ratio affect heat transport in cold copper?"],
+    ["section-2","温度で変わる熱伝導率を使って、銅の棒を通る熱量を求めます。","Integrate temperature-dependent conductivity to find heat flow through a copper rod."],
+    ["section-3","冷却板と支持棒では、望ましい熱の伝わり方が異なります。","Why choose different thermal properties for a cold plate and a support?"]
+  ],
+  "title-trends": [
+    ["figure","10年間の論文数の伸びを、増えた件数と倍率で比べます。","Compare a decade of growth in papers by absolute gain and growth factor."],
+    ["section-1","基準年の論文が少ないと、増加倍率はどう見えるでしょうか。","What happens to growth ratios when the starting count is small?"],
+    ["section-2","材料名で集めた論文から、特定の用途を扱う研究を見分けます。","Separate research on an application from papers naming the material."]
+  ],
+  "urban": [
+    ["section-1","回収した金と鉄を重さと金額で比べると、順位が逆転します。","Gold and iron trade places when recovered metals are ranked by value instead of mass."],
+    ["section-2","小型家電1トンを処理して回収できた金の量を計算します。","Calculate the gold recovered per tonne of small appliances processed."],
+    ["section-3","選別と製錬のどちらで金を失うか、工程ごとに追います。","Track gold through sorting and smelting to locate losses."]
+  ],
+  "wire": [
+    ["section-1","同じ抵抗の銅線とアルミ線で、太さがどれだけ違うかを求めます。","Compare the diameters of copper and aluminium wires with equal resistance."],
+    ["section-2","アルミ線が重さと材料費の両方で有利になる条件を求めます。","When does the lighter wire also cost less in raw materials?"],
+    ["section-3","電池の接合部の抵抗を測るには、どこに端子を当てるのでしょうか。","Where should voltage probes sit to measure a battery joint’s resistance?"]
+  ]
+}

@@ -1,3 +1,4 @@
+import overviews from './learn.json' with {type:'json'}
 import {series} from './series-rail.mjs'
 import {pagePath,productPages} from './routes.mjs'
 import {keywords,articleTags} from './keywords.mjs'
@@ -77,18 +78,20 @@ function numberDisplays(html,en){
     `<span class="numbered-eq">${math}<small>${en?'Eq. ('+(++eq)+')':'式（'+(++eq)+'）'}</small></span>`)
 }
 
+// The linked sentences are editorial copy, independent of the short section headings.
 function learn(html,a,opts){
   const {choose}=opts
-  const targets=[...html.matchAll(/<section [^>]*\bid="([^"]+)"[^>]*>(?:(?!<\/section>).)*?<h2>(.*?)<\/h2>/gs)]
-    .map(([,id,h])=>[id,clean(h).replace(/^\d-\d\s*/,'')])
-  if(targets.length===2)targets.unshift(['figure',clean(html.match(/<figure\b[^>]*>\s*<h2[^>]*>(.*?)<\/h2>/s)[1])])
-  const last=targets.length-1
-  const pick=a.group===4?[0,1,2]:[0,Math.floor(last/2),last]
-  if(last<2)throw Error('Missing sections at '+a.key)
-  return `<div class="learn"><strong>${choose('この記事でわかること','What you’ll learn')}</strong><ul>${pick.map(i=>{
-    const [id,h]=targets[i]
-    return `<li><a href="#${id}">${h}</a></li>`
-  }).join('')}</ul><div class="keywords">${a.tags.map(tag=>tagLink(tag,opts)).join('')}</div></div>`
+  const rows=overviews[a.key]
+  if(rows?.length!==3||new Set(rows.map(row=>row[0])).size!==3)
+    throw Error('Expected three distinct learning links for '+a.key)
+  const links=rows.map(([id,ja,en])=>{
+    const length=Array.from(ja.replace(/\s/gu,'')).length
+    if(length<15||length>35||!en?.trim()||!html.includes('id="'+id+'"'))
+      throw Error('Check learning link '+a.key+'#'+id+' ('+length+' characters)')
+    const summary=choose(ja,en).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+    return '<li><a href="#'+id+'">'+summary+'</a></li>'
+  })
+  return `<div class="learn"><strong>${choose('この記事でわかること','What you’ll learn')}</strong><ul>${links.join('')}</ul><div class="keywords">${a.tags.map(tag=>tagLink(tag,opts)).join('')}</div></div>`
 }
 
 function article(a,list,opts){

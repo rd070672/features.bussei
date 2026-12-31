@@ -92,9 +92,10 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     const credit=`<aside class="photo-credit"><h2>${choose('表紙写真','Cover photograph')}</h2>
       <p><a href="${photo.source}">${choose(photo.ja,photo.en)}</a> · ${photo.author} (${photo.year}) · Wikimedia Commons · <a href="${photo.terms}">${photo.license}</a>
       ${choose('（写真の一部を切り出し、紺色を重ねて表示）','(cropped and displayed with a navy overlay)')}</p></aside>`
-    const active=section.chapters.some(ch=>ch.article||ch.articles)
-    const intro=`<div class="prize-intro"><small>${choose('序章','Introduction')}</small><strong>${t(section.intro)}</strong>
-      <span>${active?choose('序章は準備中です。','The introduction is in preparation.'):choose('序章と各章の記事は準備中です。','The introduction and articles are in preparation.')}</span></div>`
+    const intro=section.introArticle?
+      `<a class="prize-intro" id="introduction" href="${href(section.introArticle)}"><small>${choose('序章','Introduction')}</small><strong>${t(section.intro)}${arrow}</strong><span>${choose('牛乳パックを開く二つの動作から、全5章の見どころを紹介します。','Two movements open a milk carton and introduce the questions behind all five chapters.')}</span></a>`:
+      `<div class="prize-intro"><small>${choose('序章','Introduction')}</small><strong>${t(section.intro)}</strong>
+      <span>${choose('序章と各章の記事は準備中です。','The introduction and articles are in preparation.')}</span></div>`
     return intro+'<div class="chapters planned">'+section.chapters.map((group,i)=>
       `<section class="chapter" id="${group.id}">
         <h2><span>${chapter(i)}</span>${group.article?`<a href="${href(group.article)}">${t(group.name)}${arrow}</a>`:t(group.name)}</h2>

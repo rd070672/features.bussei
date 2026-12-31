@@ -1,0 +1,13 @@
+https://www.yokankyo.jp/pack/index.html|全国牛乳容器環境協議会「紙パックの構成」紙容器の構造|Committee for Milk Container Environmental Issues · Structure of a milk carton
+https://www.meg-snow.com/customer/faq/detail/17/|雪印メグミルク、お客様センター、牛乳パックの「あけくち」と上部の接着|Megmilk Snow Brand · Why open the carton at the marked end?
+https://force-channel.com/post_2434/|イマダ、Force Channel（2024年12月27日）牛乳パックの荷重測定、測定方法と両端の比較表|Imada, Force Channel (2024) · Milk carton opening tests, methods and comparison of ends
+https://doi.org/10.1002/pts.2567|Ilhanほか（2021）低密度ポリエチレン系包装膜の熱接着、接合界面での分子拡散と破壊形態|Ilhan et al. (2021) · Heat sealing of LDPE-based films, molecular diffusion and failure modes
+https://www.mdpi.com/1996-1944/19/13/2801|Materials 19（2026）2801、紙系包装材料の構造と加工、4.2.4節|Materials 19 (2026) 2801 · Paper and Cardboard Packaging, §4.2.4 on converting
+https://patents.google.com/patent/JP2019147577A/ja|特開2019-147577「ゲーブルトップ型紙容器」背景技術、第1次・第2次開封と剥離剤|JP2019147577A · Gable-top carton, background on opening steps and local release agents
+https://doi.org/10.1515/npprj-2024-0077|Perssonほか（2025）多層板紙の折り筋のX線マイクロCT観察、図10・表4|Persson et al. (2025) · Micro-CT analysis of creased and folded multilayer cardboard, Fig. 10 and Table 4
+https://doi.org/10.1016/j.ijsolstr.2009.08.012|Beex・Peerlings（2009）積層板紙の筋つけと折り曲げ、実験と計算の比較|Beex & Peerlings (2009) · An experimental and computational study of laminated paperboard creasing and folding
+https://www.mdpi.com/2079-6412/13/6/975|Coatings 13（2023）975、カオリン配合塗工紙、インクによる折り割れ評価|Coatings 13 (2023) 975 · Ink tests for fold cracking of kaolin-filled coatings
+https://www.yokankyo.jp/recycle/|全国牛乳容器環境協議会「紙パックリサイクルの流れ」回収とポリエチレンの除去|Committee for Milk Container Environmental Issues · Collection and separation of the polyethylene layers
+https://www.yokankyo.jp/img/publish/2026_report.pdf|全国牛乳容器環境協議会『年次報告書2026』2024年度紙パック回収率、主要データの推移、A・B・D・H欄|Committee for Milk Container Environmental Issues · Annual report 2026, FY2024 collection table, rows A, B, D and H
+https://nyukyou.jp/dairyqa/2107_141_301/|日本乳業協会「牛乳パックの上部にあるくぼみは何ですか？」切欠きの実施基準|Japan Dairy Industry Association · Eligibility and placement of the tactile notch
+https://prtimes.jp/main/html/rd/p/000000270.000001124.html|江崎グリコ（2022年3月8日）学校給食用牛乳のストロー廃止と200 mL容器の切り替え|Ezaki Glico (8 March 2022) · Announcement of straw-free 200 mL school milk cartons

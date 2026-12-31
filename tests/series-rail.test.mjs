@@ -1,14 +1,14 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {metals,discoveries,introId,futureIntro,productChapters,pagePath} from '../routes.mjs'
+import {metals,discoveries,introId,futureIntro,productIntro,productChapters,pagePath} from '../routes.mjs'
 import {futureChapters} from '../future.mjs'
 
 const series=[
   ['materials','atlas',metals],
   ['nobel-materials',introId,discoveries],
   ['future',futureIntro,futureChapters],
-  ['products',null,productChapters]
+  ['products',productIntro.article,productChapters]
 ]
 const english=JSON.parse(readFileSync('en.json','utf8'))
 

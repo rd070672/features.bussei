@@ -12,7 +12,7 @@ for(const prefix of ['','en/'])test('第4回は全5章を公開、第5・6回は
     const url='/'+prefix+id+'/'
     const live=chapters.flatMap(c=>c.article?[c]:c.articles?.map(article=>({id:article.slice(9)}))??[])
     assert.equal(live.length,id==='products'?11:0)
-    assert.deepEqual(paths.filter(p=>p.startsWith(url)).sort(),[url,...live.map(c=>url+c.id+'/')].sort())
+    assert.deepEqual(paths.filter(p=>p.startsWith(url)).sort(),[url,...(id==='products'?[url+'introduction/']:[]),...live.map(c=>url+c.id+'/')].sort())
     assert.doesNotMatch(hub,/class="shortcuts|章から探す|Browse by chapter/)
     const main=read(prefix+id+'/index.html').split('<main ')[1].split('</main>')[0]
     assert.equal(readFileSync('dist/'+art).toString('ascii',8,12),'WEBP')
@@ -22,7 +22,8 @@ for(const prefix of ['','en/'])test('第4回は全5章を公開、第5・6回は
       assert.ok(html.includes(label)&&html.includes('src="/'+art+'"'))
     }
     assert.ok(hub.includes('href="'+url+'"'))
-    assert.ok(main.includes(prefix?'in preparation':'準備中'))
+    assert.equal(main.includes(prefix?'in preparation':'準備中'),id!=='products')
+    if(id==='products')assert.ok(main.includes('href="'+url+'introduction/"'))
     assert.doesNotMatch(main,/undefined|NaN|<article|<time/)
     if(prefix)assert.doesNotMatch(main,/[ぁ-んァ-ヶ一-龥]/)
     const count=id==='products'?5:4

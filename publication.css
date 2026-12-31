@@ -47,7 +47,7 @@
 .story .learn{margin:24px 0 0;padding:18px 22px;background:var(--vp-c-bg-soft);border-inline-start:3px solid var(--link);font-size:16px;font-weight:450;line-height:1.7}
 .story .learn strong{font-size:17px}
 .story .learn ul{margin:8px 0 14px;padding-left:1.3em;list-style:disc}
-.story .learn ul li{margin:4px 0;display:list-item;padding:0;border:none}
+.story .learn ul li{margin:.38em 0;display:list-item;padding:0;border:none;line-height:1.65;line-break:strict;text-wrap:pretty}
 .story .learn li::marker{color:var(--link)}
 .keywords{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 #catalog .keywords{margin-bottom:20px}

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 
 const read=file=>readFileSync('dist/'+file,'utf8')
 const catalog=JSON.parse(read('catalog.json'))
+const overviews=JSON.parse(readFileSync('learn.json','utf8'))
 const search=JSON.parse(read('search-content.json'))
 const digest=JSON.parse(read('digest.json'))
 
@@ -60,5 +61,29 @@ test('冒頭の3項目・タグ・図と式の通し番号・出典の順序と�
       }
     }
     assert.ok(cited.size,path)
+  }
+})
+
+test('全記事の案内は節見出しとは別の3文。各15〜35字で日英のリンク先もそろう',()=>{
+  assert.deepEqual(Object.keys(overviews).sort(),catalog.map(([url])=>url.slice(1,-1)).sort())
+  for(const [url] of catalog){
+    const key=url.slice(1,-1),rows=overviews[key]
+    assert.equal(rows.length,3,key)
+    assert.equal(new Set(rows.map(r=>r[0])).size,3,key)
+    assert.equal(new Set(rows.map(r=>r[1])).size,3,key)
+    for(const [prefix,col] of [['',1],['en/',2]]){
+      const page=read(prefix+key+'/index.html')
+      const learn=page.split('<div class="learn">')[1].split('</ul>')[0]
+      for(const row of rows){
+        const id=row[0],s=row[col],length=Array.from(s.replace(/\s/g,'')).length
+        if(col===1){
+          assert.ok(length>=15&&length<=35,key+' '+length+' '+s)
+          assert.match(s,/^[^。！？]+[。！？]$/,key)
+        }else assert.doesNotMatch(s,/[ぁ-んァ-ヶ一-龥]/,key)
+        assert.ok(learn.includes('href="#'+id+'">'+s+'</a>'),key+' '+s)
+        assert.ok(page.includes('id="'+id+'"'),key+' '+id)
+        assert.ok(!page.includes('<h2>'+s+'</h2>'),key+' '+s)
+      }
+    }
   }
 })

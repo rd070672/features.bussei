@@ -12,7 +12,8 @@
       "source": "https://commons.wikimedia.org/wiki/File:Ballpoint_pen_macro.jpg",
       "license": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/"
     },
-    "intro": "一つの製品に、なぜ何種類もの材料を使うのか",
+    "intro": "牛乳パックはなぜ片側だけ開けやすいのか",
+    "introArticle": "products-introduction",
     "chapters": [
       {
         "id": "writing", "article": "products-writing", "anchors": ["ink","pencil","rubber"], "title": "書く、消す。線はどこへ行くのか",

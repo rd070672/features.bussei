@@ -3,6 +3,7 @@ export function measurements(model,x,en=false){
  const c=(ja,english)=>en?english:ja
  const rad=Math.PI/180
  switch(model){
+  case 'pull':return [[c('三角形','Peak'),24,' mJ',60,0],[c('一定の力','Constant'),6*x,' mJ',60,0]]
   case 'foam':return [[c('沈み込み','Travel'),x*.4,' mm',16,1],[c('仕事','Work'),x*.4,' J',16,1]]
   case 'air':return [[c('接地面積','Contact area'),4000/x,' cm²',20,1],[c('帯の張力','Strip force'),.15*x,' N',90,1]]
   case 'arm':return [[c('先端の力','Tip force'),.3*x**3,' N',1.02,2],[c('根元のひずみ','Root strain'),.075*x,'%',.1125,4]]
@@ -24,7 +25,7 @@ export function measurements(model,x,en=false){
   default:throw Error('Unknown product model '+model)
  }
 }
-const units={foam:' mm',air:' kPa',arm:' mm',rain:' μL',yarn:' μm',edge:'°',glass:' μm',centre:'',flow:' μm'}
+const units={pull:' mm',foam:' mm',air:' kPa',arm:' mm',rain:' μL',yarn:' μm',edge:'°',glass:' μm',centre:'',flow:' μm'}
 export function mountModels(){
  for(const box of document.querySelectorAll('.product-detail [data-model]')){
   const en=document.documentElement.lang==='en',input=box.querySelector('input'),model=box.dataset.model
@@ -32,6 +33,14 @@ export function mountModels(){
    const x=Number(input.value),label=x+units[model]
    box.querySelector('b').textContent=label
    input.setAttribute('aria-valuetext',label)
+   if(model==='pull'){
+    const fig=box.closest('figure')
+    for(const area of fig.querySelectorAll('.pull-area'))area.style.transform='scaleX('+(x/8)+')'
+    const end=fig.querySelector('.pull-label')
+    end.textContent=x
+    end.setAttribute('x',222+14*x)
+    end.setAttribute('y',x>8?146:130)
+   }
    const bars=measurements(model,x,en).map(([l,v,u,max,n])=>{
     const val=(Math.round((v+Number.EPSILON)*10**n)/10**n).toFixed(n)
     return '<span><span>'+l+'</span><span class="track"><i style="width:'+Math.min(100,100*v/max)+'%"></i></span><strong>'+val+u+'</strong></span>'

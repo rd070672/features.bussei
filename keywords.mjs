@@ -98,6 +98,7 @@ future/photonics chips light power
 future/orion space heat failure
 future/moon space mechanics failure
 future/venus space semiconductors failure
+products/introduction daily polymers interfaces mechanics
 products/writing daily carbon polymers
 products/kitchen daily heat mechanics
 products/sole daily polymers mechanics

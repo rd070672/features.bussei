@@ -202,7 +202,7 @@ for (const lang of ['ja','en']) {
     page(article,report.title+' | Bussei Features',escape(report.description),formatReferences(report.html,en))
   })
   for(const chapter of productPages){
-    if(chapter.chapter){
+    if(chapter.chapter||chapter.intro){
       const story=productStory({t,c:choose,href,home,shareOnX,en},chapter)
       page(chapter.article,t(chapter.title)+' | Bussei Features',escape(story.description),formatReferences(story.html,en))
       continue
@@ -291,7 +291,7 @@ ${['',first.id,...series].includes(slug)||sharedTopics.has(slug)?'<link rel="sty
 ${energy?'<link rel="stylesheet" href="/atlas.css?v=chapter-index"><link rel="stylesheet" href="/future-intro.css"><link rel="stylesheet" href="/future-energy.css"><script type="module" src="/future-energy-ui.mjs"></script>':''}
 ${slug===futureIntro?'<link rel="stylesheet" href="/atlas.css?v=chapter-index"><link rel="stylesheet" href="/future-intro.css"><script type="module" src="/future-calc.mjs"></script>':''}
 ${slug===introId?'<link rel="stylesheet" href="/nobel-intro.css">':''}
-${product?'<link rel="stylesheet" href="/products.css?v=products-5"><script type="module" src="/products-ui.mjs?v=products-5"></script>':''}
+${product?'<link rel="stylesheet" href="/products.css?v=products-6"><script type="module" src="/products-ui.mjs?v=products-6"></script>':''}
 ${isArticle&&!product&&!energy&&slug!==futureIntro&&!cuPage&&slug!==introId&&!standalone.includes(slug)&&!features.some(f=>f.slug===slug)?'<script type="module" src="/interactive.mjs"></script>':''}
 ${cuPage?'<link rel="stylesheet" href="/copper.css"><script type="module" src="/copper-ui.mjs"></script>':''}
 <link rel="stylesheet" href="/publication.css?v=${themeVersion}">

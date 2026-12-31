@@ -1,4 +1,4 @@
-import {metals,discoveries,introId,introTitle,futureIntro,futureTitle,productChapters} from './routes.mjs'
+import {metals,discoveries,introId,introTitle,futureIntro,futureTitle,productIntro,productChapters} from './routes.mjs'
 import {futureChapters} from './future.mjs'
 
 // One outline per series, shared by its introduction and all published articles.
@@ -12,6 +12,7 @@ export const series={
   'nobel-materials':{intro:[introId,introTitle],chapters:discoveries},
   future:{intro:[futureIntro,futureTitle],chapters:futureChapters},
   products:{
+    intro:[productIntro.article,productIntro.title],
     chapters:productChapters.map(({id,name,article,articles,topics,anchors})=>({
       id,name,article,topics:topics.map((title,i)=>({title,article:article??articles[i],anchor:anchors?.[i]}))
     }))
