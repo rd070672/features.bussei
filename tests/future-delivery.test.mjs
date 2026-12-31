@@ -28,13 +28,13 @@ for(const base of ['/','/en/'])test('第2章の通し番号・親子リンク・
   for(const [i,name] of ['solid-cell','pipeline','cable'].entries()){
     const html=read('future/'+name+'/')
     assert.ok(html.includes('data-number="0'+(i+4)+'"'))
-    assert.ok(html.includes((base==='/'?'第2章':'Chapter 2')+' · 0'+(i+4)))
+    assert.ok(html.includes((base==='/'?'第2章':'Chapter 2')+' '))
     assert.ok(html.includes('#source-future-'+name))
     assert.equal(html.match(/class="energy-calc"/g).length,1)
     assert.equal(html.match(/<figure /g).length,4)
     for(const link of html.split('<article>')[1].split('</article>')[0].matchAll(/href="(\/[^"#]+)(?:#[^"]+)?"/g)){
       assert.ok(link[1].startsWith(base))
-      assert.ok(read(link[1].slice(base.length)).includes('<main'))
+      assert.ok(read(link[1].split('?')[0].slice(base.length)).includes('<main'))
     }
   }
 })

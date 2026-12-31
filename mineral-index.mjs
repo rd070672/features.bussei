@@ -7,8 +7,8 @@ export function mineralContents(rows,t,choose,href){
     <strong>${choose('序章を読む','Read the introduction')} →</strong>
   </a>
   <div class="metal-chapters">${rows.map(({id,name,heading,topics,articles=[]},i)=>`<section id="${id}">
-    <p><span>${choose('第'+(i+1)+'章','Chapter '+(i+1))}</span> ${t(name)}</p>
-    <h2>${t(heading)}</h2>
+    <h2><span>${choose('第'+(i+1)+'章','Chapter '+(i+1))}</span> ${t(name)}</h2>
+    <p>${t(heading)}</p>
     <ol>${topics.map((topic,j)=>`<li>${articles[j]?`<h3><a href="${href(articles[j])}">${t(topic)}</a></h3><span aria-hidden="true">→</span>`:`<h3>${t(topic)}</h3><small>${t('準備中')}</small>`}</li>`).join('')}</ol>
   </section>`).join('')}</div>`
 }

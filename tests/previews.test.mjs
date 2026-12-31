@@ -17,7 +17,7 @@ for(const prefix of ['','en/'])test('第4回は2章を公開、第5・6回は予
     const main=read(prefix+id+'/index.html').split('<main ')[1].split('</main>')[0]
     assert.equal(readFileSync('dist/'+art).toString('ascii',8,12),'WEBP')
     for(const value of [photo.source,photo.terms,photo.author,photo.license])assert.ok(main.includes(value))
-    const label=live.length?(prefix?'Chapters 1–2 available':'第1・2章公開中'):prefix?'Preview · Feature '+(4+i):'予告 · 特集 第'+(4+i)+'回'
+    const label=live.length?(prefix?'Chapters 1–2 available':'第1・2章公開中'):prefix?' · Preview':' · 予告'
     for(const html of [hub,main]){
       assert.ok(html.includes(label)&&html.includes('src="/'+art+'"'))
     }

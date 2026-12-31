@@ -2,7 +2,7 @@ import {metals,discoveries,introId,introTitle,futureIntro,futureTitle,productCha
 import {futureChapters} from './future.mjs'
 
 // One outline per series, shared by its introduction and all published articles.
-const series={
+export const series={
   materials:{
     intro:['atlas','元素資源の世界地図'],
     chapters:metals.map(({id,name,topics,articles=[]})=>({

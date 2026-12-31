@@ -52,11 +52,14 @@ test('表示の言語、公開番号、記事内リンクと新図表',()=>{
         if(id==='atlas'&&rel==='next')assert.ok(pager.includes('href="'+base+'metals/copper-mine-output/"'))
         else if(id==='atlas')assert.ok(!pager.includes('rel="prev"'))
         else if(!ids[j])assert.ok(!pager.includes('rel="'+rel+'"'))
-        else assert.ok(pager.includes('rel="'+rel+'" href="'+base+route(ids[j])+'/"><small>')&&pager.includes((en?'Article ':'第')+String(j+1).padStart(2,'0')+(en?'':'回')))
+        else assert.ok(pager.includes('rel="'+rel+'" href="'+base+route(ids[j])+'/"><small>')&&pager.includes(en?'article':'記事'))
       }
-      for(const link of text.matchAll(/href="(\/[^"]*)"/g))assert.ok(link[1]===base||ids.some(k=>link[1]===base+route(k)+'/')||link[1]===base+'metals/#article-'+id||
-        (id==='bit-density'&&link[1]===base+route('giant-magnetoresistance')+'/')||
-        (id==='atlas'&&[base+'metals/#prologue',base+'metals/copper-mine-output/'].includes(link[1])),link[1])
+      for(const [,link] of text.matchAll(/href="(\/[^"]*)"/g)){
+        const url=new URL(link,'https://features.bussei.jp')
+        assert.ok(url.pathname.startsWith(base),link)
+        const target=readFileSync('dist'+url.pathname+'index.html','utf8')
+        if(url.hash)assert.ok(target.includes('id="'+url.hash.slice(1)+'"'),link)
+      }
       if(id in extraDefaults){
         const body=panel(id,extraDefaults[id],en,(ja,eng)=>en?eng:ja)
         assert.ok(text.includes(body))

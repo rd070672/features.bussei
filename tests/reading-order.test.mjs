@@ -32,18 +32,18 @@ for(const en of [false,true]){
       assert.ok(hub.includes('<h2>'+titles[i]+'</h2>'))
       assert.ok(collection.includes('<title>'+titles[i]+' | Bussei Features</title>'))
       assert.ok(collection.includes('<h1>'+titles[i]+'</h1>'))
-      assert.ok(collection.includes('>'+titles[1-i]+'<span'))
+      assert.ok(collection.includes((en?'Feature '+(2-i):'第'+(2-i)+'回')+' '+titles[1-i]))
       assert.ok(collection.includes(en?'Feature '+(i+1)+' · Introduction':'特集 第'+(i+1)+'回　序章＋全4章'))
     }
     for(const group of plan)for(const [,,slug] of group.topics){
       const story=html(slug)
       if(slug==='nobel'){
-        assert.ok(story.includes('data-number="26"><span>'+titles[1]+' / '))
+        assert.ok(story.includes('data-number="26"><span>'+(en?'Feature 2 · Chapter 2':'特集 第2回 ｜ 第2章')))
         assert.ok(story.includes('class="atlas-rail"'))
         continue
       }
       if(slug==='atlas'){
-        assert.ok(story.includes('data-number="01"><span>'+titles[0]+' / '))
+        assert.ok(story.includes('data-number="01"><span>'+(en?'Feature 1 · Introduction':'特集 第1回 ｜ 序章')))
         assert.ok(story.includes('SOURCES.md#source-atlas"'))
         assert.ok(story.includes('class="atlas-rail"'))
         continue // The prologue has its own outline tests in atlas.test.mjs.
@@ -64,7 +64,7 @@ for(const en of [false,true]){
       assert.equal((menu.match(/aria-current="page"/g)||[]).length,1)
       assert.ok(menu.includes('aria-current="page"><span>'))
       assert.doesNotMatch(menu,/<small>\d+<\/small>/)
-      assert.ok(story.includes('data-number="'+number(slug)+'"><span>'+(en?'Materials data':'材料データ')+' / '))
+      assert.ok(story.includes('data-number="'+number(slug)+'"><span>'+(en?'Materials archive':'材料データ')+'</span>'))
       assert.ok(story.includes('SOURCES.md#source-'+slug+'"'))
       assert.doesNotMatch(story,/特集[１２12]|Series [12]\b|Browse Feature [12]\b/)
     }

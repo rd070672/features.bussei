@@ -1,3 +1,4 @@
+import {publish,feeds} from './publication.mjs'
 import {productArticle} from './products.mjs'
 import {productChapters} from './routes.mjs'
 import {energyArticle} from './future-energy.mjs'
@@ -40,12 +41,13 @@ if(new Set(published.map(row=>row[2])).size!==published.length || new Set(minera
 mkdirSync(new URL('en/',dist),{recursive:true})
 mkdirSync(new URL('cards/',dist),{recursive:true})
 for(const {art} of collections)copyFileSync(new URL(art,import.meta.url),new URL(art,dist))
-for (const file of ['products.css','products-ui.mjs','ink-fig2.jpg','CNAME','shared/brand.css','shared/bussei.svg','cover.svg','atlas.css','nobel-intro.css','future-ui.mjs','future-energy.css','future-energy-ui.mjs','future-intro.css','future-calc.mjs','style.css','collections.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css','archive-views.mjs','archive-data.mjs','archive.css']) {
+for (const file of ['publication.css','products.css','products-ui.mjs','ink-fig2.jpg','CNAME','shared/brand.css','shared/bussei.svg','cover.svg','atlas.css','nobel-intro.css','future-ui.mjs','future-energy.css','future-energy-ui.mjs','future-intro.css','future-calc.mjs','style.css','collections.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css','archive-views.mjs','archive-data.mjs','archive.css']) {
   copyFileSync(new URL(file,import.meta.url),new URL(file.split('/').at(-1),dist))
 }
 write('solar-notice.txt',solarNotice+'\n')
 for(const file of ['copper.mjs','copper-ui.mjs','copper.css'])copyFileSync(new URL(file,import.meta.url),new URL(file,dist))
 write('data.mjs','export const data='+JSON.stringify(data)+',names='+JSON.stringify(names)+'\n')
+const docs={}
 for (const lang of ['ja','en']) {
   const en = lang==='en'
   const t = key => {
@@ -55,6 +57,7 @@ for (const lang of ['ja','en']) {
   const prefix = en ? 'en/' : ''
   const root = 'https://features.bussei.jp/'
   const choose=(ja,eng)=>en?eng:ja
+  const pending=new Map()
   const stories=articles(en,data)
   const href=id=>'/'+prefix+pagePath(id)
   const shareOnX=(id,heading)=>{
@@ -202,7 +205,13 @@ for (const lang of ['ja','en']) {
     mkdirSync(new URL(dir,dist),{recursive:true})
     write(dir+'index.html',redirectPage(lang,href(id)))
   }
-  function page(slug,title,description,content){
+  function page(...args){
+    if(pending.has(args[0]))throw Error('Repeated page '+args[0])
+    pending.set(args[0],args)
+  }
+  docs[lang]=publish(pending,{en,t,choose,href,collections})
+  for(const args of pending.values())renderPage(...args)
+  function renderPage(slug,title,description,content){
   const path=pagePath(slug)
   const body = read('shared/'+lang+'.html').replace('<!-- content -->',()=>content)
     .replace(/id="locale" href="[^"]+"/,'id="locale" href="/'+(en?'':'en/')+path+'"')
@@ -273,7 +282,8 @@ ${slug===introId?'<link rel="stylesheet" href="/nobel-intro.css">':''}
 ${product?'<link rel="stylesheet" href="/products.css?v=chapter-index"><script type="module" src="/products-ui.mjs"></script>':''}
 ${isArticle&&!product&&!energy&&slug!==futureIntro&&!cuPage&&slug!==introId&&!standalone.includes(slug)&&!features.some(f=>f.slug===slug)?'<script type="module" src="/interactive.mjs"></script>':''}
 ${cuPage?'<link rel="stylesheet" href="/copper.css"><script type="module" src="/copper-ui.mjs"></script>':''}
-<script defer src="/site.js"></script>
+<link rel="stylesheet" href="/publication.css">
+<script defer src="/site.js?v=catalog"></script>
 <script>${analyticsScript('https://features.bussei.jp')}</script></head>
 <body>
 ${body}
@@ -281,4 +291,5 @@ ${body}
 `)
 }
 }
+feeds(write,docs)
 writeSitemap(dist,pages)

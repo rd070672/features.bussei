@@ -20,10 +20,11 @@ test('日英全記事で本文・各図・出典一覧の表示番号と移動�
     const entries=[...list.matchAll(/<li id="ref-(\d+)">(.*?)<\/li>/gs)]
     const seen=new Set(),documents=new Map()
     function numbers(fragment){
-      const ids=[...fragment.matchAll(/<a href="#ref-(\d+)"[^>]*>(.*?)<\/a>/g)].map(([,id,label])=>{
-        assert.equal(label,'['+id+']',path)
-        assert.ok(+id>=1&&+id<=entries.length,path)
-        return +id
+      const ids=[...fragment.matchAll(/<a href="#ref-(\d+)"[^>]*>(.*?)<\/a>/g)].flatMap(([,id,label])=>{
+        const end=+(label.match(/–(\d+)\]$/)?.[1]||id)
+        assert.equal(label,'['+id+(end>+id?'–'+end:'')+']',path)
+        assert.ok(+id>=1&&end<=entries.length,path)
+        return Array.from({length:end-id+1},(_,i)=>+id+i)
       })
       assert.ok(ids.length,path)
       assert.deepEqual(ids,[...new Set(ids)].sort((a,b)=>a-b),path)
@@ -42,6 +43,10 @@ test('日英全記事で本文・各図・出典一覧の表示番号と移動�
       assert.ok(entry.startsWith('<span class="source-number">['+id+']</span>'),path)
       assert.match(entry,/<a href="https:/,path)
       for(const [,href] of entry.matchAll(/href="([^"]+)"/g)){
+        if(href.startsWith('#cite-')){
+          assert.ok(body.includes('id="'+href.slice(1)+'"'),path)
+          continue
+        }
         const key=href.replace(/#page=\d+$/,'')
         if(documents.has(key))assert.equal(documents.get(key),id,path+' '+key)
         documents.set(key,id)

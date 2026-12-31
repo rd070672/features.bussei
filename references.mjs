@@ -27,7 +27,7 @@ function figures(ids,en){
     runs.map(([a,b])=>a===b?a:a+'–'+b).join(en?', ':'・')
 }
 
-function entry({number,links,plots},en){
+function entry({number,links,plots,back},en){
   // A report may have several page-specific permalinks. Keep the locators
   // together, shortening only repeated publication names.
   const labels=[...links.values()]
@@ -43,7 +43,8 @@ function entry({number,links,plots},en){
     return `<a href="${url}">${label}</a>`
   })
   const where=plots.length?`<span class="source-figures">${figures(plots,en)}</span>`:''
-  return `<li id="ref-${number}"><span class="source-number">[${number}]</span> <span class="source-detail">${items.join(' · ')}${where}</span></li>`
+  const jump=back?` <a class="cite-return" href="#${back}" aria-label="${en?'Return to citation ':'引用箇所に戻る '}${number}">↩</a>`:''
+  return `<li id="ref-${number}"><span class="source-number">[${number}]</span> <span class="source-detail">${items.join(' · ')}${where}${jump}</span></li>`
 }
 
 export function formatReferences(html,en,bibliography=''){
@@ -64,7 +65,9 @@ export function formatReferences(html,en,bibliography=''){
     return [...cited]
   }
 
-  // Preserve curated order, including the twelve chapter labels of the Nobel timeline.
+  // Assign numbers in reading order. Uncited background sources follow the citations.
+  const body=html.split('<aside>')[0]
+  for(const [, ,refs] of body.matchAll(block))collect(refs)
   const preface=[]
   for(const line of bibliography.split('<br>')){
     if(!line.includes('<a ')){if(line)preface.push(line);continue}
@@ -72,7 +75,6 @@ export function formatReferences(html,en,bibliography=''){
   }
   const cut=html.indexOf('<aside>')
   if(cut<0||!html.includes('<!--bibliography-->'))throw Error('Missing article sources')
-  const body=html.slice(0,cut)
   const captions=[]
   for(const [,caption] of body.matchAll(/<figcaption>(.*?)<\/figcaption>/gs)){
     const sources=collect(caption)
@@ -80,9 +82,17 @@ export function formatReferences(html,en,bibliography=''){
     captions.push(sources)
     for(const s of sources)s.plots.push(captions.length)
   }
-  const marker=s=>`<a href="#ref-${s.number}" aria-label="${en?'Source ':'出典'}${s.number}">[${s.number}]</a>`
-  // Reuse the article-wide number, deduplicating only within this citation.
-  const markers=sources=>sources.sort((a,b)=>a.number-b.number).map(marker).join(' ')
+  function markers(sources){
+    const runs=[]
+    for(const {number} of sources.sort((a,b)=>a.number-b.number)){
+      if(runs.at(-1)?.at(-1)===number-1)runs.at(-1).push(number)
+      else runs.push([number])
+    }
+    return runs.flatMap(run=>run.length<3?run.map(n=>[n]):[run]).map(ids=>{
+      const label=ids.length===1?ids[0]:ids[0]+'–'+ids.at(-1)
+      return '<a href="#ref-'+ids[0]+'" aria-label="'+(en?'Source ':'出典')+label+'">['+label+']</a>'
+    }).join(' ')
+  }
   let fig=0
   const withFigures=body.replace(/<figcaption>.*?<\/figcaption>/gs,caption=>{
     const sources=captions[fig++]
@@ -104,7 +114,14 @@ export function formatReferences(html,en,bibliography=''){
     return `<p>${paragraph}</p>`+(note?`<div class="minor">${note}</div>`:'')
   })
   if(fig!==captions.length||content.includes('<div class="refs">'))throw Error('Unprocessed references: '+body.match(/<h1>.*?<\/h1>/)?.[0]+' '+fig+'/'+captions.length+' '+content.match(/.{0,55}<div class="refs">.{0,65}/)?.[0])
+  const ordered=[...index.values()]
+  let position=0
+  const linked=content.replace(/<a href="#ref-(\d+)" ([^>]+)>\[(\d+)(?:–(\d+))?\]<\/a>/g,(_,n,attr,start,end)=>{
+    const id='cite-'+(++position)
+    for(let i=+start;i<=+(end||start);i++)ordered[i-1].back??=id
+    return '<a href="#ref-'+n+'" id="'+id+'" '+attr+'>['+start+(end?'–'+end:'')+']</a>'
+  })
   const list=[...index.values()].map(s=>entry(s,en)).join('\n')
   const intro=preface.length?`<div class="refs">${preface.join('<br>')}</div>`:''
-  return content+html.slice(cut).replace('<!--bibliography-->',()=>intro+`<ol class="refs source-list">${list}</ol>`)
+  return linked+html.slice(cut).replace('<!--bibliography-->',()=>intro+`<ol class="refs source-list">${list}</ol>`)
 }

@@ -1,0 +1,108 @@
+// Stable IDs keep tag links independent of the reading language.
+export const keywords={
+  resources:['金属資源','Metal resources'], supply:['供給網','Supply chains'], mining:['鉱山','Mining'],
+  rare:['レアメタル','Rare metals'], copper:['銅','Copper'], aluminium:['アルミニウム','Aluminium'],
+  steel:['鉄鋼','Steel'], recycling:['資源循環','Recycling'], carbon:['炭素材料','Carbon materials'],
+  climate:['脱炭素','Decarbonisation'], catalysts:['触媒','Catalysts'], hydrogen:['水素','Hydrogen'],
+  batteries:['電池','Batteries'], solar:['太陽電池','Solar cells'], semiconductors:['半導体','Semiconductors'],
+  light:['光物性','Optical properties'], transport:['電気伝導','Electrical transport'], power:['電力','Electric power'],
+  heat:['熱伝導','Heat transfer'], cooling:['冷却','Cooling'], magnets:['磁性','Magnetism'],
+  superconductors:['超伝導','Superconductivity'], quantum:['量子現象','Quantum physics'],
+  structure:['結晶構造','Crystal structure'], imaging:['顕微鏡','Microscopy'], mechanics:['力学特性','Mechanical properties'],
+  failure:['材料劣化','Degradation'], space:['宇宙開発','Space exploration'], interfaces:['界面','Interfaces'],
+  polymers:['高分子','Polymers'], history:['科学史','History of science'], data:['材料データ','Materials data'],
+  ai:['材料探索','Materials discovery'], chips:['集積回路','Integrated circuits'], electrochemistry:['電気化学','Electrochemistry'],
+  daily:['身近な製品','Everyday products'], elements:['元素','Elements'], nobel:['ノーベル賞','Nobel Prize']
+}
+
+const assignments=`
+metals/atlas resources mining elements
+prices rare catalysts data
+rarity rare resources elements
+urban recycling resources
+self-sufficiency supply resources
+byproducts rare supply mining
+reserves mining resources data
+carbon-fiber carbon mechanics
+hardness mechanics carbon
+wire transport copper aluminium
+thermal heat copper cooling
+magnets magnets rare
+melting heat mechanics
+superconductivity superconductors quantum
+phone daily elements semiconductors
+ev-minerals batteries resources supply
+high-k semiconductors chips
+rack-power power copper
+airframes carbon mechanics
+motor-core magnets steel power
+element-history elements history
+materials-timeline history elements
+energy-product magnets history rare
+bit-density magnets data
+chip-scaling chips semiconductors history
+nobel/quantum-tunneling quantum superconductors nobel
+aluminium-energy aluminium recycling power
+steel hydrogen climate steel
+batteries batteries resources
+solar solar semiconductors
+electrolysis hydrogen catalysts electrochemistry
+scrap steel recycling copper
+research-map data history
+title-trends data carbon
+alloy-space ai data
+lattice structure data
+data-bias data ai
+discovery ai structure data
+nobel/introduction nobel history
+copper-price copper supply
+copper-footprint copper climate
+copper-energy copper power
+metals/copper-mine-output mining copper
+metals/rare-metal-scarcity rare supply elements
+metals/tellurium-supply rare copper supply
+metals/metal-reserve-life resources mining data
+metals/copper-cost-price copper supply mining
+metals/three-way-catalyst catalysts rare
+metals/japan-metal-supply supply resources recycling
+metals/copper-aluminium-joints copper aluminium interfaces
+metals/copper-emission-sources climate copper mining
+metals/urban-mine-grades recycling mining resources
+metals/copper-in-steel-scrap recycling steel copper
+metals/hydrogen-steel-emissions hydrogen climate steel
+metals/copper-electrowinning electrochemistry copper power
+metals/aluminium-electricity aluminium power recycling
+metals/battery-mineral-demand batteries resources supply
+metals/data-centre-copper power copper
+nobel/blue-led light semiconductors nobel
+nobel/lithium-ion-voltage batteries electrochemistry nobel
+nobel/giant-magnetoresistance magnets transport nobel
+nobel/semiconductor-heterostructures semiconductors interfaces nobel
+nobel/cuprate-superconductivity superconductors transport nobel
+nobel/carbon-cages-and-sheets carbon structure nobel
+nobel/conducting-polymers polymers transport nobel
+nobel/mof-adsorption structure interfaces nobel
+nobel/crystals-and-quasicrystals structure history nobel
+nobel/imaging-atoms imaging quantum nobel
+nobel/quantum-dot-colour light quantum semiconductors
+future/introduction failure heat space
+future/fusion heat cooling failure
+future/tandem solar failure semiconductors
+future/electrolysis catalysts hydrogen electrochemistry
+future/solid-cell batteries interfaces mechanics
+future/pipeline hydrogen steel failure
+future/cable superconductors cooling power
+future/cooling cooling heat chips
+future/quantum quantum superconductors interfaces
+future/photonics chips light power
+future/orion space heat failure
+future/moon space mechanics failure
+future/venus space semiconductors failure
+products/writing daily carbon polymers
+products/kitchen daily heat mechanics
+`
+export const articleTags=new Map(assignments.trim().split('\n').map(line=>{
+  const [key,...tags]=line.trim().split(' ')
+  for(const tag of tags)if(!keywords[tag])throw Error('Unknown keyword '+tag)
+  return [key,tags]
+}))

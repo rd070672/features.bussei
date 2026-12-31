@@ -41,7 +41,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
       const label=active?choose('第1・2章公開中','Chapters 1–2 available'):choose('予告','Preview')
       return `<${tag} class="series-cover upcoming ${section.id}"${open}>
         <div class="series-title">
-          <div class="series-mark"><strong>${label} · ${summary[i]}</strong></div>
+          <div class="series-mark"><strong>${summary[i]} · ${label}</strong></div>
           <${h}>${t(section.title).replace(/(身近な製品の|AIは新材料を|日本の産業を)/,'$1<wbr>')}</${h}>
           <p>${t(section.description)}</p>
           ${index?`<span class="open-series">${active?t('目次を見る'):choose('予告を見る','View preview')}${arrow}</span>`:''}
@@ -49,8 +49,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
         <img src="/${section.art}" width="${photo.width}" height="${photo.height}" alt="${choose(photo.ja,photo.en)} · ${photo.author} · ${photo.license}">
       </${tag}>`
     }
-    const action=index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:
-      i===2?`<a class="open-series" href="${href(futureIntro)}">${choose('序章を読む','Read the prologue')}${arrow}</a>`:i===0?'':`<a class="open-series" href="${href(introId)}">${choose("序章を読む","Read the introduction")}${arrow}</a>`
+    const action=index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:''
     return `<${tag} class="series-cover ${section.id}"${open}>
       <div class="series-title">
         <div class="series-mark"><strong>${summary[i]}</strong></div>
@@ -66,25 +65,26 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
   const legacyLinks=plan.map(g=>`<a hidden id="${g.id}" data-subject href="${href(first.id)}#${g.id}">${t(g.name)}</a>`).join('')
   const hub=`<main class="bussei-frame features hub">
     <header><h1>${choose('Features <span>特集</span>','Features')}</h1><p>${wrap(t('物質と社会のつながりを、データと図解で読み解きます。'))}</p></header>
-    <div class="series-grid">${collections.slice(0,3).map((s,i)=>banner(s,i,true)).join('')}</div>
-    <div class="series-grid announcements">${previews.map(s=>banner(s,collections.indexOf(s),true)).join('')}</div>
+    <div class="series-grid">${collections.map((s,i)=>banner(s,i,true)).join('')}</div>
     ${legacyLinks}
   </main>`
   function collection(section,i,body){
-    const sibling=collections[i===0?1:i-1]
-    const next=collections[(i+1)%collections.length]
+    function adjacent(j){
+      const other=collections[j]
+      if(!other)return '<span></span>'
+      const label=choose('第'+(j+1)+'回','Feature '+(j+1))+' '+t(other.title)
+      return '<a href="'+href(other.id)+'">'+(j<i?'← '+label:label+' →')+'</a>'
+    }
+    const links=adjacent(i-1)+'<a href="'+home+'">'+t('特集一覧')+'</a>'+adjacent(i+1)
     return `<main class="bussei-frame features collection ${section.id}">
-      <nav class="collection-nav" aria-label="${t('特集一覧')}">
-        <a href="${home}">← ${t('特集一覧')}</a>
-        <a href="${href(sibling.id)}">${t(sibling.title)}${arrow}</a>
-      </nav>
+      <nav class="collection-nav" aria-label="${t('特集一覧')}">${links}</nav>
       ${banner(section,i,false)}
+      <nav class="jump-links" aria-label="${t('章から探す')}">
+        ${i===2?`<a href="#topics">${choose('テーマ一覧','All topics')}</a>`:''}${groups[i].map((g,j)=>`<a href="#${g.id}">${chapter(j)} ${t(g.name)}</a>`).join('')}
+      </nav>
       ${i===0?mineralContents(minerals,t,choose,href):''}
-      ${i===0?'':`<nav class="jump-links" aria-label="${t('章から探す')}">
-        ${i===2?`<a href="#topics">${choose('テーマ一覧','All topics')}</a>`:''}${groups[i].map(g=>`<a href="#${g.id}">${t(g.name)}</a>`).join('')}
-      </nav>`}
       ${body}
-      <nav class="collection-nav lower" aria-label="${t('特集の目次')}"><a href="${home}">← ${t('特集一覧')}</a><a href="${href(next.id)}">${t(next.title)}${arrow}</a></nav>
+      <nav class="collection-nav lower" aria-label="${t('特集の目次')}">${links}</nav>
     </main>`
   }
   function previewContents(section){
@@ -99,7 +99,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
       `<section class="chapter" id="${group.id}">
         <h2><span>${chapter(i)}</span>${group.article?`<a href="${href(group.article)}">${t(group.name)}${arrow}</a>`:t(group.name)}</h2>
         <p>${t(group.focus)}</p>
-        <ol>${group.topics.map((title,j)=>`<li><h3>${group.article?`<a href="${href(group.article)}#${group.anchors[j]}">${t(title)}${arrow}</a>`:t(title)}</h3></li>`).join('')}</ol>
+        <ol>${group.topics.map((title,j)=>`<li><h3>${group.article?`<a href="${href(group.article)}#${group.anchors[j]}">${t(title)}${arrow}</a>`:t(title)}</h3>${group.article?'':`<small>${t('準備中')}</small>`}</li>`).join('')}</ol>
       </section>`).join('')+'</div>'+credit
   }
   function library(group){
@@ -125,7 +125,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     const rows=group.topics.map(({title,id,article,prizes})=>{
       const label=t(title)
       const heading=article?`<a href="${href(article)}">${label}${arrow}</a>`:label
-      const state=article?`<strong>${t('公開中')}</strong>`:`<small>${t('準備中')}</small>`
+      const state=article?'':`<small>${t('準備中')}</small>`
       return `<li id="${id}" class="topic${article?' available':''}"><div><h3>${heading}</h3></div>${state}<div class="awards">${prizes.map(prizeLink).join('')}</div></li>`
     }).join('\n')
     return `<section class="chapter" id="${group.id}"><h2><span>${chapter(i)}</span>${t(group.name)}</h2><ul>${rows}</ul></section>`

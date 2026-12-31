@@ -34,7 +34,7 @@ for(const base of ['/','/en/'])test('全12テーマの公開・通し番号・�
   const body=html.split('<article>')[1].split('</article>')[0]
   for(const link of body.matchAll(/href="(\/[^"#]+)(?:#[^"]+)?"/g)){
    assert.ok(link[1].startsWith(base))
-   assert.ok(read(link[1]).includes('<main'))
+   assert.ok(read(link[1].split('?')[0]).includes('<main'))
   }
   const text=body.replace(/<[^>]*>/g,'')
   assert.doesNotMatch(text,/undefined|NaN|�|。。|、、|。、|、。|をを|がが|にに|をが|はを|がを/)
