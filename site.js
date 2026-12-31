@@ -87,6 +87,8 @@ if(readerTools){
 
 // The directory is a complete static list even without JavaScript.
 const catalog=document.querySelector('#catalog')
+const jumps=catalog?.querySelector('.catalog-jump')
+const countLabel=n=>document.documentElement.lang==='ja'?n+'本':n+(n===1?' article':' articles')
 // Only links from an article's keywords request a filtered directory.
 const tag=new URLSearchParams(location.search).get('tag')
 if(catalog && tag && [...catalog.querySelectorAll('li[data-tags]')].some(item=>item.dataset.tags.split(' ').includes(tag))){
@@ -105,13 +107,35 @@ if(catalog && tag && [...catalog.querySelectorAll('li[data-tags]')].some(item=>i
     }
     group.hidden=!count
     const badge=group.querySelector('summary small')
-    if(badge)badge.textContent=count
+    if(badge)badge.textContent=countLabel(count)
     total+=count
   }
   const past=catalog.querySelector('#past-features')
   if(past)past.hidden=!past.querySelector('details:not([hidden])')
-  catalog.querySelector('h2 small').textContent=total
+  catalog.querySelector('h2 small').textContent=document.documentElement.lang==='ja'?total+'本':'('+total+')'
+  for(const link of jumps.querySelectorAll('a')){
+    const target=document.getElementById(link.hash.slice(1))
+    link.hidden=!target||!!target.closest('[hidden]')
+  }
   document.getElementById('locale')?.setAttribute('href',(document.documentElement.lang==='en'?'/':'/en/')+'?tag='+encodeURIComponent(tag)+'#catalog')
+}
+
+// Reopen a collapsed issue before the browser scrolls to its summary.
+if(jumps){
+  const reveal=hash=>{
+    const target=document.getElementById(hash.slice(1))
+    if(!target||!catalog.contains(target)||target.closest('[hidden]'))return
+    if(target.matches('details > summary'))target.parentElement.open=true
+    if(target.id==='past-features'){
+      for(const group of target.querySelectorAll('details:not([hidden])'))group.open=true
+    }
+  }
+  jumps.addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="#"]')
+    if(link&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey)reveal(link.hash)
+  })
+  window.addEventListener('hashchange',()=>reveal(location.hash))
+  reveal(location.hash)
 }
 
 // Static return links lead to the first mention. Remember the link actually used.

@@ -38,13 +38,13 @@
   --title-ink:var(--vp-c-text-1);
   --gold:#f5cf74; --navy:var(--navy-light); --wine:var(--wine-light); --grass:var(--grass-light)
 }
-:is(.series-cover,.collection,.catalog-group):is(.nobel-materials,.ai-discovery){
+:is(.series-cover,.collection,.catalog-group,.catalog-jump a):is(.nobel-materials,.ai-discovery){
   --spot:var(--navy); --tint:var(--navy-light)
 }
-:is(.series-cover,.collection,.catalog-group).future{
+:is(.series-cover,.collection,.catalog-group,.catalog-jump a).future{
   --spot:var(--wine); --tint:var(--wine-light)
 }
-:is(.series-cover,.collection,.catalog-group).products{
+:is(.series-cover,.collection,.catalog-group,.catalog-jump a).products{
   --spot:var(--grass); --tint:var(--grass-light)
 }
 .features,.features.collection,.catalog-group {

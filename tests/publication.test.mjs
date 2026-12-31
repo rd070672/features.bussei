@@ -83,6 +83,25 @@ test('検索用の本文・新着・タグ目次は日英の全記事に対応�
   }
 })
 
+test('全記事一覧はテーマ数と記事本数を区別し、各回と過去の特集に直接移動できる',()=>{
+  for(const prefix of ['','en/']){
+    const hub=read(prefix+'index.html')
+    const label=n=>n+(prefix?' articles':'本')
+    const jump=hub.split('<nav class="catalog-jump"')[1].split('</nav>')[0]
+    const total=prefix?'('+catalog.length+')':label(catalog.length)
+    assert.ok(hub.includes('<small aria-live="polite">'+total+'</small>'))
+    assert.deepEqual([...jump.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),[
+      '#articles-1','#articles-2','#articles-3','#articles-4','/'+prefix+'ai-discovery/','/'+prefix+'industry/','#past-features'
+    ])
+    for(const [i,n] of [17,13,13,12].entries()){
+      const group=hub.split('<summary id="articles-'+(i+1)+'">')[1].split('</details>')[0]
+      assert.ok(group.includes('<small>'+label(n)+'</small></summary>'))
+      assert.equal(group.match(/<li data-tags=/g).length,n)
+    }
+    assert.ok(hub.includes(prefix?'Feature 4 · 15 topics':'特集 第4回 15テーマ'))
+  }
+})
+
 test('冒頭の3項目・タグ・図と式の通し番号・出典の順序と戻り先',()=>{
   for(const [path] of catalog)for(const prefix of ['','en/']){
     const page=read(prefix+path.slice(1)+'index.html')
