@@ -1,3 +1,4 @@
+import {recordingNotice} from './recording-notice.mjs'
 import {introId,introTitle} from './routes.mjs'
 import {future,futureChapters,futureContents} from './future.mjs'
 import {mineralContents} from './mineral-index.mjs'
@@ -72,8 +73,10 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
   const formerEntries=legacy('article-atlas','atlas','')+legacy('article-nobel','nobel','')
   const oldLibrary=formerEntries+legacyLinks+live.map(([,,id])=>legacy('article-'+id,numbers.id)).join('')
   const oldChapters=['prologue',...minerals.map(g=>g.id)].map(id=>legacy(id,first.id)).join('')
+  const showRecording=!previews.find(p=>p.id==='industry').chapters.some(c=>c.id==='recording')
   const hub=`<main class="bussei-frame features hub">
     <header><h1>${choose('Features <span>特集</span>','Features')}</h1><p>${wrap(t('物質と社会のつながりを、データと図解で読み解きます。'))}</p></header>
+    ${showRecording?recordingNotice(choose,href):''}
     <div class="series-grid">${collections.map((s,i)=>banner(s,i,true)).join('')}</div>
     ${legacyLinks}
   </main>`
@@ -92,6 +95,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
       <nav class="jump-links" aria-label="${t('章から探す')}">
         ${groups[i].map((g,j)=>`<a href="#${g.id}">${chapter(j)} ${t(g.name)}</a>`).join('')}
       </nav>
+      ${showRecording&&section.id==='industry'?recordingNotice(choose,href,true):''}
       ${i===0?mineralContents(minerals,t,choose,href):''}
       ${body}
       <nav class="collection-nav lower" aria-label="${t('特集の目次')}">${links(true)}</nav>
