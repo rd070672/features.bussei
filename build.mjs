@@ -77,6 +77,16 @@ for (const lang of ['ja','en']) {
   const prefix = en ? 'en/' : ''
   const root = 'https://features.bussei.jp/'
   const choose=(ja,eng)=>en?eng:ja
+  const scrollButton=(direction,label)=>`<button type="button" data-scroll="${direction}" aria-label="${label}" title="${label}">
+    <svg class="${direction}" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 4v16m-7-7 7 7 7-7"/>
+    </svg>
+  </button>`
+  const pageControls=`<div class="page-scroll" role="group" aria-label="${choose('ページ操作','Page controls')}" hidden>
+    ${scrollButton('up',choose('ページの先頭へ','Top'))}
+    ${scrollButton('down',choose('ページの末尾へ','Bottom'))}
+  </div>`
   const pending=new Map()
   const stories=articles(en,data)
   const href=id=>'/'+prefix+pagePath(id)
@@ -286,6 +296,7 @@ ${isArticle&&!numberStories.includes(slug)&&!product&&!energy&&slug!==futureIntr
 <script>${analyticsScript('https://features.bussei.jp')}</script></head>
 <body>
 ${body}
+${pageControls}
 </body></html>
 `)
 }

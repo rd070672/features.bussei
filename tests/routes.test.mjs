@@ -13,6 +13,18 @@ const pages=new Map(locations.map(url=>[new URL(url).pathname,html(new URL(url).
 const metalIds=['atlas',...metals.flatMap(ch=>ch.articles)]
 const quantum='nobel/quantum-tunneling/'
 
+test('全公開ページに言語に応じた先頭・末尾のボタンを各1つ置く',()=>{
+  for(const [path,html] of pages){
+    const en=path.startsWith('/en/')
+    assert.equal(html.match(/class="page-scroll"/g)?.length,1,path)
+    const controls=html.split('<div class="page-scroll"')[1].split('</div>')[0]
+    assert.ok(controls.includes('aria-label="'+(en?'Page controls':'ページ操作')+'"'),path)
+    assert.deepEqual([...controls.matchAll(/<button type="button" data-scroll="(\w+)" aria-label="([^"]+)"/g)].map(m=>m.slice(1)),[
+      ['up',en?'Top':'ページの先頭へ'],['down',en?'Bottom':'ページの末尾へ']
+    ],path)
+  }
+})
+
 test('一覧のタイトルは個別の特集名に依存せず、目次は各記事の正規URLにリンクする',()=>{
   assert.equal(metalIds.length,17)
   assert.equal(pagePath('nobel'),quantum)

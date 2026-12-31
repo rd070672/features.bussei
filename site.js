@@ -28,6 +28,41 @@ document.getElementById('locale').addEventListener('click',event=>{
   event.currentTarget.hash=box && box.top<innerHeight/2 && box.bottom>innerHeight/2 ? 'figure' : location.hash
 })
 
+// Follow a late change in page height only until the reader takes over.
+const pageControls=document.querySelector('.page-scroll')
+if(pageControls && window.top===window){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  let observer,timeout
+  function stopFollowing(){
+    observer?.disconnect()
+    observer=undefined
+    clearTimeout(timeout)
+  }
+  function jump(down){
+    stopFollowing()
+    const root=document.documentElement
+    const move=()=>window.scrollTo({top:down?root.scrollHeight:0,behavior:reduced.matches?'instant':'smooth'})
+    if(down && 'ResizeObserver' in window){
+      let height=root.scrollHeight
+      observer=new ResizeObserver(()=>{
+        if(height===root.scrollHeight)return
+        height=root.scrollHeight
+        move()
+      })
+      observer.observe(document.body)
+      timeout=setTimeout(stopFollowing,2500)
+    }
+    move()
+  }
+  for(const button of pageControls.querySelectorAll('button')){
+    button.addEventListener('click',()=>jump(button.dataset.scroll==='down'))
+  }
+  for(const event of ['wheel','pointerdown','keydown','pagehide']){
+    window.addEventListener(event,stopFollowing,{passive:true,capture:true})
+  }
+  pageControls.hidden=false
+}
+
 // The same navigation works as two disclosure menus on narrow screens.
 const readerTools=document.querySelector('.reader-tools')
 if(readerTools){
