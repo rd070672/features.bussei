@@ -380,3 +380,4 @@ a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline
 .features.industry .recording-plans li{display:grid;grid-template-columns:2.5ch minmax(0,1fr);justify-content:start}
 .recording-plans li span{color:inherit;font:inherit;text-align:left;text-wrap:balance}
 @media(max-width:700px){.features.industry .recording-plans :is(ol,small){padding-right:24px}}
+.recording-plans li span:lang(ja){word-break:keep-all;overflow-wrap:anywhere}

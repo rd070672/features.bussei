@@ -33,7 +33,7 @@ export function recordingNotice(choose,href,full=false){
   if(!full)return `<a class="recording-cover" href="${href('industry')}#recording">${copy}</a>`
   return `<section id="recording" class="recording-plans" aria-label="${title}">
     <div class="recording-cover">${copy}</div>
-    <ol>${topics.map(([ja,en])=>'<li><span>'+choose(ja,en)+'</span></li>').join('')}</ol>
+    <ol>${topics.map(([ja,en])=>'<li><span>'+choose(ja.replace("、","、<wbr>"),en)+'</span></li>').join('')}</ol>
     <small><a href="https://commons.wikimedia.org/wiki/File:Harddrive_platters.jpg">${choose('写真　HDDの内部','Photo · Inside a hard drive')}</a> · Vidar Løkken · Public domain</small>
   </section>`
 }
