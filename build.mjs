@@ -6,9 +6,9 @@ import {futureArticle} from './future-intro.mjs'
 import {analyticsScript} from './analytics.mjs'
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs'
 import {metals as minerals,discoveries as chapters,introId,introTitle,futureIntro,futureStories,standalone,pagePath,moved,redirectPage} from './routes.mjs'
-import {collections,collectionPages,prizeRail} from './collections.mjs'
+import {collections,collectionPages} from './collections.mjs'
 import {copperFigure,copperRail} from './copper-views.mjs'
-import {atlasRail} from './mineral-index.mjs'
+import {seriesRail} from './series-rail.mjs'
 import { writeSitemap } from './sitemap.mjs'
 
 import {solarNotice} from './records.mjs'
@@ -96,8 +96,7 @@ for (const lang of ['ja','en']) {
     const label=overview?choose('序章','Introduction'):shared?choose('第'+shared.index+'章','Chapter '+shared.index)+'　'+shared.no:feature?choose('第'+(feature.i+1)+'章','Chapter '+(feature.i+1))+'　'+(feature.i+1)+'-'+(feature.j+1):prologue?choose('序章','Introduction'):copper?archiveLabel(ci):choose('第'+number(i)+'回','Article '+number(i))
     const storyTitle=feature&&!en?t(topic).replace(/(テルルだけを|銅鉱山の生産量|レアメタルは|金属資源は|あと何年|銅の生産コストと|市場価格は|排ガス浄化触媒に|日本は金属資源を|どこまで|銅をアルミニウムに|銅の生産で|CO₂は|どこから|都市鉱山は|天然鉱山より|鉄スクラップから|銅を取り除くのが|水素製鉄は|本当に|脱炭素化に|銅の電解採取に|必要な電力は|アルミニウムは|電気の缶詰」|電池材料の進化は|資源制約を|AIデータセンターは|大量の銅を)/g,'$1<wbr>'):copper?headline(t(topic)).replace('1 kg','1&nbsp;kg').replace(/(銅1&nbsp;kgの|製造に使う|エネルギーを|銅1&nbsp;kgを|つくると、|温室効果ガスは|国際価格から|電線の|元素資源の)/g,'$1<wbr>'):headline(t(topic))
     const articleLinks=subject=>subject.topics.filter(row=>row[2]).map(row=>{
-      const pos=number(live.indexOf(row))
-      const label=`<small>${reader?pos:choose('第'+pos+'回','Article '+pos)}</small><span>${t(row[0])}</span>`
+      const label=`<span>${t(row[0])}</span>`
       return row[2]===id?`<strong aria-current="page">${label}</strong>`:`<a href="${href(row[2])}">${label}</a>`
     }).join('')
     const tocTitle=choose('目次','On this page')
@@ -110,7 +109,7 @@ for (const lang of ['ja','en']) {
           <summary>${choose('記事一覧','Articles')}</summary>
           <nav aria-label="${seriesTitle}">
             <a class="rail-title" href="${contents}">${seriesTitle}</a>
-            ${shared?prizeRail(chapters,t,choose,href,id):inSeries?atlasRail(minerals,t,choose,href,id):copper?copperRail(archive,id,t,choose,href):plan.map(subject=>`<details class="rail-group"${subject===category?' open':''}>
+            ${shared||inSeries?seriesRail(shared?second.id:first.id,id,t,choose,href):copper?copperRail(archive,id,t,choose,href):plan.map(subject=>`<details class="rail-group"${subject===category?' open':''}>
               <summary>${t(subject.name)}</summary>
               <div>${articleLinks(subject)}</div>
             </details>`).join('')}
@@ -266,12 +265,12 @@ followOldArticle()
 <link rel="stylesheet" href="/evidence.css">
 <link rel="stylesheet" href="/comparison.css">
 <link rel="stylesheet" href="/archive.css">
-<link rel="stylesheet" href="/collections.css">
-${['',first.id,...series].includes(slug)||sharedTopics.has(slug)?'<link rel="stylesheet" href="/atlas.css">':''}
-${energy?'<link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/future-intro.css"><link rel="stylesheet" href="/future-energy.css"><script type="module" src="/future-energy-ui.mjs"></script>':''}
-${slug===futureIntro?'<link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/future-intro.css"><script type="module" src="/future-calc.mjs"></script>':''}
+<link rel="stylesheet" href="/collections.css?v=chapter-index">
+${['',first.id,...series].includes(slug)||sharedTopics.has(slug)?'<link rel="stylesheet" href="/atlas.css?v=chapter-index">':''}
+${energy?'<link rel="stylesheet" href="/atlas.css?v=chapter-index"><link rel="stylesheet" href="/future-intro.css"><link rel="stylesheet" href="/future-energy.css"><script type="module" src="/future-energy-ui.mjs"></script>':''}
+${slug===futureIntro?'<link rel="stylesheet" href="/atlas.css?v=chapter-index"><link rel="stylesheet" href="/future-intro.css"><script type="module" src="/future-calc.mjs"></script>':''}
 ${slug===introId?'<link rel="stylesheet" href="/nobel-intro.css">':''}
-${product?'<link rel="stylesheet" href="/products.css"><script type="module" src="/products-ui.mjs"></script>':''}
+${product?'<link rel="stylesheet" href="/products.css?v=chapter-index"><script type="module" src="/products-ui.mjs"></script>':''}
 ${isArticle&&!product&&!energy&&slug!==futureIntro&&!cuPage&&slug!==introId&&!standalone.includes(slug)&&!features.some(f=>f.slug===slug)?'<script type="module" src="/interactive.mjs"></script>':''}
 ${cuPage?'<link rel="stylesheet" href="/copper.css"><script type="module" src="/copper-ui.mjs"></script>':''}
 <script defer src="/site.js"></script>

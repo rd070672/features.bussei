@@ -28,8 +28,9 @@ for(const base of ['/','/en/'])test('全12テーマの公開・通し番号・�
   assert.ok(html.includes('#source-future-'+id))
   assert.equal((html.match(/class="energy-calc"/g)||[]).length,1)
   assert.equal((html.match(/<math /g)||[]).length,2)
-  const numbers=Array.from(html.split('class="atlas-rail"')[1].split('</nav>')[0].matchAll(/<small>(\d+)<\/small>/g),m=>m[1])
-  assert.deepEqual(numbers,Array.from({length:12},(_,j)=>String(j+1).padStart(2,'0')))
+  const rail=html.split('class="atlas-rail"')[1].split('</nav>')[0]
+  assert.deepEqual([...rail.matchAll(/<ul .*?>(.*?)<\/ul>/gs)].map(m=>m[1].match(/<li>/g).length),[1,3,3,3,3])
+  assert.doesNotMatch(rail,/<small>/)
   const body=html.split('<article>')[1].split('</article>')[0]
   for(const link of body.matchAll(/href="(\/[^"#]+)(?:#[^"]+)?"/g)){
    assert.ok(link[1].startsWith(base))

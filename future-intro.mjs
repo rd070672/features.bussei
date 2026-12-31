@@ -1,3 +1,4 @@
+import {seriesRail} from './series-rail.mjs'
 import {future,futureChapters,westCredit} from './future.mjs'
 import {introduction} from './future-text.mjs'
 import {figures} from './future-figures.mjs'
@@ -36,7 +37,7 @@ export function futureArticle({t,choose:L,href,home,shareOnX}){
   const index=href(future.id),series=t(future.title),title=t(futureTitle)
   const intro=L('序章','Introduction'),toc=L('目次','On this page'),related=L('関連ページ','Related reading'),methods=L('出典','Sources')
   const entries=introduction.map(([id,h])=>[id,t(h)]).concat([['related',related],['sources',methods]])
-  const rail=futureChapters.map((chapter,i)=>`<a href="${index}#${chapter.id}"><small>${L('第'+(i+1)+'章','Chapter '+(i+1))}</small>${t(chapter.name)}</a>`).join('')
+  const rail=seriesRail(future.id,futureIntro,t,L,href)
   const plots=figures(L,references,futureChapters,t,index)
   function paragraph([text,keys]){
     if(text.startsWith('$'))return plots[text.slice(1)]
@@ -48,7 +49,7 @@ export function futureArticle({t,choose:L,href,home,shareOnX}){
   const html=`<main class="bussei-frame story prologue chapter-story reader future-reader">
    <div class="reader-tools">
     <details class="series-index"><summary>${L('記事一覧','Articles')}</summary><nav aria-label="${series}"><a class="rail-title" href="${index}">${series}</a>
-      <div class="atlas-rail"><strong aria-current="page"><small>${intro}</small>${title}</strong>${rail}</div>
+      ${rail}
     </nav></details>
     <details class="outline"><summary>${toc}</summary><nav aria-label="${toc}"><div class="rail-title">${toc}</div>
       ${entries.map(([id,text])=>`<a href="#${id}">${text}</a>`).join('')}

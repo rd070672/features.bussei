@@ -1,6 +1,6 @@
 .products-reader{
  --reading-width:780px;--navy:#102b43;--sub:var(--vp-c-text-2);--rust:var(--ink);
- padding-block:20px;
+ padding-bottom:20px;
  .story-path{display:flex;justify-content:flex-start;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
  .feature-cover{padding:42px 30px 34px}
  .copy{width:59%}
@@ -8,7 +8,6 @@
  .feature-cover h1:lang(ja){word-break:keep-all}
  .kicker{color:#92e6da;font-weight:650;font-size:14px}
  .copy p{font-size:15px;line-height:1.65;margin:0}
- .product-links{display:flex;flex-wrap:wrap;gap:8px 22px;padding:18px 0;border-bottom:1px solid var(--line);font-size:14px}
  .column section:first-of-type{margin-top:24px}
  .column section:first-of-type h2{margin-top:28px}
  .column section h2{margin-bottom:16px}
@@ -62,12 +61,11 @@ tbody th{min-width:4.5em}
   td,th{padding:8px 4px}
   table,figcaption,.lineout{font-size:13px}
   .column section h2{font-size:21px}
-  .product-links{gap:6px 14px}
   .barline{margin-top:7px}
  }
 }
 @media print{
  .products-reader :is(figure,table,.experiment){break-inside:avoid}
- .products-reader :is(.article-share-x,.product-links,.trail,input){display:none}
+ .products-reader :is(.article-share-x,.reader-tools,.trail,input){display:none}
  .products-reader{print-color-adjust:exact}
 }

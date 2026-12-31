@@ -61,7 +61,9 @@ for(const en of [false,true])test('金属資源の科学の序章・章目次と
   for(const [i,row] of plan.entries()){
     assert.ok(body.includes('href="'+url('materials')+'#'+row.id+'"'))
     assert.ok(index.includes('id="'+row.id+'"'))
-    for(let j=1;j<=4;j++)assert.ok(index.includes('<span>'+(i+1)+'-'+j+'</span>'))
+    const chapter=index.split('<section id="'+row.id+'">')[1].split('</section>')[0]
+    assert.equal(chapter.match(/<li>/g).length,4)
+    assert.doesNotMatch(chapter,/<span>\d+-\d+<\/span>/)
   }
   assert.doesNotMatch(body,/type="range"|data-cu=|rel="prev"/)
   assert.equal(body.match(/<math display="block" aria-label=/g).length,5)

@@ -15,8 +15,8 @@
 .metal-chapters p{color:var(--link);font-size:15px;font-weight:650;letter-spacing:.045em}
 .metal-chapters p span{padding-right:12px;margin-right:8px;border-right:1px solid var(--edge)}
 .metal-chapters h2{font-size:clamp(19px,2vw,24px);line-height:1.5;margin:4px 0 0;padding-bottom:4px;text-wrap:balance}
-.metal-chapters ol{padding:0;margin:0}
-.metal-chapters li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px}
+.metal-chapters ol{padding-inline-start:1em;margin:0}
+.metal-chapters li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px}
 .metal-chapters li span{font-size:14px;color:var(--link);font-variant-numeric:tabular-nums}
 .metal-chapters li h3{font-size:16px;line-height:1.6;font-weight:530}
 .metal-chapters li small{font-size:12px}
@@ -24,10 +24,6 @@
 .cu-library summary{cursor:pointer;padding:18px 0;font-size:18px;font-weight:620;color:var(--link)}
 .cu-library summary small{font-size:14px;display:inline-block;margin-left:14px;font-weight:450;white-space:normal}
 .cu-library[open]{padding-bottom:24px}
-.atlas-rail :is(strong,a){display:block;padding:13px 0;border-top:1px solid var(--line);color:var(--dim);font-weight:500}
-.atlas-rail small{display:block;font-size:12px;white-space:normal;margin-bottom:3px;color:inherit}
-.atlas-rail strong{color:var(--sea);font-weight:680}
-.atlas-rail p{font-size:12px;line-height:1.7;color:var(--dim);margin-top:14px}
 .prologue .story-content{container-type:inline-size}
 .prologue .feature-cover .kicker{letter-spacing:.02em}
 .prologue .feature-cover .kicker span{white-space:normal}
@@ -109,7 +105,7 @@
  .features .series-cover.materials p{width:68%;max-width:26em}
  .metal-chapters li{gap:8px}
  .metal-chapters li h3{font-size:15px}
- .metal-chapters li:lang(en) small{grid-column:2/4}
+ .metal-chapters li:lang(en) small{grid-column:1/-1}
  .atlas-entry{grid-template-columns:minmax(0,1fr);position:relative;isolation:isolate;overflow:hidden;padding:19px;margin-bottom:26px}
  .atlas-entry img{position:absolute;grid-area:auto;z-index:-1;width:66%;right:-26%;top:50%;transform:translateY(-50%);max-height:130%;opacity:.94}
  .atlas-entry p{width:70%;font-size:14px}
@@ -144,9 +140,6 @@
 .chapter-story .feature-cover .copy h1{word-break:normal;text-wrap:balance}
 .chapter-story .feature-cover .copy h1:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
 .chapter-story .feature-cover svg{width:40%;right:1%}
-.chapter-story .atlas-rail :is(a,strong){padding:9px 0}
-.atlas-rail a[href*="#"]{font-size:.9em}
-.atlas-rail a:not([href*="#"]){color:var(--sea)}
 .prologue .ore-plot{max-width:720px;margin-inline:auto}
 .prologue .ore-plot h2{margin-bottom:14px;text-wrap:pretty;word-break:normal}
 .prologue .ore-plot h2:before{display:none}

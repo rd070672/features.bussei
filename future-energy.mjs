@@ -1,3 +1,4 @@
+import {seriesRail} from './series-rail.mjs'
 import {readFileSync} from 'node:fs'
 import {future,futureChapters} from './future.mjs'
 import {futureIntro,futureTitle} from './routes.mjs'
@@ -84,10 +85,7 @@ export function energyArticle({t,choose:L,href,home,shareOnX},index){
  const headline=title.replace(/(全固体電池は、|強く|押さえなくても|天然ガスの配管で|超電導送電は、|冷却を含めても|チップに|水路を刻むと、|量子ビットの|情報は、|どこへ|光で|チップをつなぐと、|電力は|宇宙船の耐熱材は、|なぜ予想外に|月の砂は、|宇宙服を|どれだけ|金星の地表で、|電子回路は)/g,'$1<wbr>')
  const group=href(future.id)+'#'+chapter.id
  const label=chapterName+' · '+number
- const nav=links.map((x,i)=>{
-   const name=`<small>${i?String(i).padStart(2,'0'):L('序章','Intro')}</small>${t(x.title)}`
-   return x===item?`<strong aria-current="page">${name}</strong>`:`<a href="${href(x.article)}">${name}</a>`
- }).join('')
+ const nav=seriesRail(future.id,item.article,t,L,href)
  const ref=keys=>keys.split(',').map(k=>{
    const [name,url]=sources[k]
    return `<a href="${url}">${name} ↗</a>`
@@ -105,7 +103,7 @@ export function energyArticle({t,choose:L,href,home,shareOnX},index){
  const html=`<main class="bussei-frame story prologue chapter-story reader future-reader energy-story" data-chapter="${chapter.id}">
    <div class="reader-tools">
     <details class="series-index"><summary>${L('記事一覧','Articles')}</summary><nav aria-label="${series}"><a class="rail-title" href="${href(future.id)}">${series}</a>
-      <div class="atlas-rail">${nav}</div></nav></details>
+      ${nav}</nav></details>
     <details class="outline"><summary>${toc}</summary><nav aria-label="${toc}"><div class="rail-title">${toc}</div>
       ${outline.map(([key,text])=>`<a href="#${key}">${text}</a>`).join('')}</nav></details>
    </div>

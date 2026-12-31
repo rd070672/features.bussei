@@ -99,7 +99,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
       `<section class="chapter" id="${group.id}">
         <h2><span>${chapter(i)}</span>${group.article?`<a href="${href(group.article)}">${t(group.name)}${arrow}</a>`:t(group.name)}</h2>
         <p>${t(group.focus)}</p>
-        <ol>${group.topics.map((title,j)=>`<li><small>${i+1}-${j+1}</small><h3>${group.article?`<a href="${href(group.article)}#${group.anchors[j]}">${t(title)}${arrow}</a>`:t(title)}</h3></li>`).join('')}</ol>
+        <ol>${group.topics.map((title,j)=>`<li><h3>${group.article?`<a href="${href(group.article)}#${group.anchors[j]}">${t(title)}${arrow}</a>`:t(title)}</h3></li>`).join('')}</ol>
       </section>`).join('')+'</div>'+credit
   }
   function library(group){
@@ -143,17 +143,4 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
       plan.map(library).join('')+`<section class="subject" id="copper-archive"><h2>${choose('銅の計算例（旧版）','Copper calculations (archive)')}</h2><ul>${archive.map(r=>`<li><a class="story-link" href="${href(r.slug)}"><div class="thumb">${illustration(r.slug)}</div><div class="story-label"><h3>${t(r.title)}${arrow}</h3></div></a></li>`).join('')}</ul></section></details>`+sources),
     'nobel-materials':collection(second,1,introduction+prizeNotice+'<div class="chapters">'+chapters.map(chapterList).join('')+'</div>'+prizeSources)
   }
-}
-
-export function prizeRail(chapters,t,choose,href,current){
-  const label='<small>'+choose('序章','Introduction')+'</small>'+t(introTitle)
-  const intro=current===introId?'<strong aria-current="page">'+label+'</strong>':'<a href="'+href(introId)+'">'+label+'</a>'
-  return `<div class="atlas-rail">${intro}${chapters.map(({id,name,topics},i)=>
-    `<a href="${href('nobel-materials')}#${id}"><small>${choose('第'+(i+1)+'章','Chapter '+(i+1))}</small>${t(name)}</a>`+
-    topics.map(({article,title},j)=>{
-      if(!article)return ''
-      const label=`<small>${i+1}-${j+1}</small>${t(title)}`
-      return article===current?`<strong aria-current="page">${label}</strong>`:`<a href="${href(article)}">${label}</a>`
-    }).join('')
-  ).join('')}</div>`
 }
