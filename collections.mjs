@@ -14,8 +14,11 @@ export const collections=[
 ]
 export const numbers={
   id:'numbers',title:'数字で読む物質・材料研究',
+  teaser:['資源の自給率から、磁石の強さ、材料合成の成功率まで。','Explore mineral supplies, the strength of magnets and the success rate of materials synthesis.'],
   description:'銅はなぜ精鉱のまま海を渡るのか。光ファイバーの中心を空洞にすると、なぜ光が遠くまで届くのか。実験と統計から、材料の性質と使い方を読み解きます。'
 }
+// Past features share a row on the home page and do not affect issue numbers.
+export const pastFeatures=[numbers]
 const arrow='<span aria-hidden="true"> →</span>'
 export function collectionPages({plan,minerals,archive,chapters,live,href,home,t,choose,headline}){
   const [first,second]=collections
@@ -29,9 +32,9 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
   })
   const chapter=i=>choose(`第${i+1}章`,`Chapter ${i+1}`)
   const archiveTitle=t(numbers.title)
-  const archiveLink=`<a class="numbers-link" href="${href(numbers.id)}">
-    <div><h2>${archiveTitle}</h2><p>${choose('資源の自給率から、磁石の強さ、材料合成の成功率まで。','Explore mineral supplies, the strength of magnets and the success rate of materials synthesis.')}</p></div>
-    <strong>${choose('過去の特集はこちら','Browse past features')}${arrow}</strong></a>`
+  const archiveLinks=pastFeatures.map(({id,title,teaser})=>
+    `<a class="past-link" href="${href(id)}"><h3>${t(title)}${arrow}</h3><p>${choose(...teaser)}</p></a>`
+  ).join('')
   const pending=topics.length-available.length
   const status=pending
     ?choose(`序章を含めて${available.length+1}本公開中・${pending}本準備中`,`${available.length+1} articles including the introduction · ${pending} in preparation`)
@@ -76,7 +79,10 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     <header><h1>${choose('Features <span>特集</span>','Features')}</h1><p>${wrap(t('物質と社会のつながりを、データと図解で読み解きます。'))}</p></header>
     <div class="series-grid">${collections.slice(0,3).map((s,i)=>banner(s,i,true)).join('')}</div>
     <div class="series-grid announcements">${previews.map(s=>banner(s,collections.indexOf(s),true)).join('')}</div>
-    ${archiveLink}
+    <section id="past-features" aria-labelledby="past-heading">
+      <h2 id="past-heading">${choose('過去の特集','Past features')}</h2>
+      <div class="past-grid">${archiveLinks}</div>
+    </section>
     ${legacyLinks}
   </main>`
   function collection(section,i,body){

@@ -1,14 +1,14 @@
 /* Cover styles shared by the feature index and collections. */
-.numbers-link{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 30px;padding:24px clamp(18px,3vw,36px);margin-top:32px;background:var(--soft);border-top:2px solid var(--bronze)}
-.numbers-link h2{font-size:clamp(19px,2.1vw,25px);color:var(--title-ink);line-height:1.5}
-.numbers-link p{margin-top:6px;font-size:14px;line-height:1.7;color:var(--muted);text-wrap:balance}
-.numbers-link strong,.numbers-ref{color:var(--title-ink);font-size:16px;font-weight:650}
-.numbers-link strong span,.numbers-ref span{color:var(--gold)}
-.numbers-link:is(:hover,:focus-visible) :is(h2,strong),.numbers-ref:is(:hover,:focus-visible){color:var(--gold)}
-.numbers-link:is(:hover,:focus-visible) strong,.numbers-ref:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
-.numbers-ref{display:inline-block;margin:16px 0}
+.past-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:20px 26px}
+.past-link{border-top:1px solid var(--edge);padding-top:14px}
+.past-link h3{font-size:clamp(18px,1.6vw,21px);color:var(--spot);line-height:1.5;text-wrap:balance}
+.past-link p{margin-top:5px;font-size:15px;line-height:1.7;color:var(--muted);text-wrap:balance}
+.past-link p:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
+.past-link:is(:hover,:focus-visible) h3,.numbers-ref:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+.numbers-ref{display:inline-block;margin:16px 0;color:var(--title-ink);font-size:16px;font-weight:650}
+.numbers-ref span,.numbers-ref:is(:hover,:focus-visible){color:var(--gold)}
 .numbers-heading{padding:clamp(20px,3vw,40px);color:white;background:linear-gradient(112deg,#0c2139,#124954)}
-.numbers-heading h1{font-size:clamp(24px,3.6vw,40px);line-height:1.45;color:white;margin:10px 0;word-break:keep-all;text-wrap:balance}
+.numbers-heading h1{font-size:clamp(24px,3.6vw,40px);line-height:1.45;color:var(--tint);margin:10px 0;word-break:keep-all;text-wrap:balance}
 .numbers-heading p{max-width:48em;font-size:clamp(14px,1.4vw,16px);line-height:1.85;text-wrap:balance}
 .numbers-heading svg{display:none}
 @media(min-width:860px){
@@ -31,7 +31,7 @@
  .numbers .jump-links{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
  .numbers .jump-links a{gap:4px;text-wrap:balance}
  .numbers .jump-links span{font-size:12px}
- .numbers-link h2{word-break:auto-phrase;text-wrap:balance}
+ .past-link h3:lang(ja){word-break:auto-phrase}
 }
 @media(max-width:385px){
  .numbers .jump-links a{flex-direction:column;gap:1px}
@@ -59,8 +59,7 @@
 .features,.features.collection,.catalog-group,.new-stories a {
   --link:var(--spot); --title-hover:var(--spot); --bronze:var(--spot)
 }
-.features.hub>header h1{color:var(--title-ink)}
-.features.hub>header h1 span{color:var(--gold)}
+.features.hub>header h1{color:var(--gold)}
 .features.hub>header p{color:var(--muted)}
 .features :is(h1,h2,h3,p){overflow-wrap:anywhere;line-break:strict}
 .series-grid,.subject ul,.chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,32px)}
@@ -77,14 +76,12 @@
 .series-title{width:59%}
 .series-mark{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px}
 .series-mark strong{word-break:keep-all;overflow-wrap:anywhere;font-size:15px;font-weight:580;letter-spacing:.025em;color:#e2e8ef}
-.series-title :is(h1,h2){font-size:clamp(19px,2.1vw,28px);font-weight:680;line-height:1.4;margin:14px 0 10px;color:#fff;letter-spacing:.01em;text-wrap:balance}
+.series-title :is(h1,h2){font-size:clamp(19px,2.1vw,28px);font-weight:680;line-height:1.4;margin:14px 0 10px;color:var(--tint);letter-spacing:.01em;text-wrap:balance}
 .series-title p{font-size:15px;line-height:1.85;color:#e0eaf1;text-wrap:pretty}
-.open-series{display:inline-block;color:#f5f6f7;font-weight:620;line-height:1.65;font-size:15px;margin-top:24px}
+.open-series{display:inline-block;color:var(--tint);font-weight:620;line-height:1.65;font-size:15px;margin-top:24px}
 .open-series span,.story-link h3 span,.topic h3 span{white-space:nowrap}
 .series-mark strong::before{content:"";display:inline-block;width:1.15em;height:3px;background:var(--tint);vertical-align:.3em;margin-inline-end:.6em}
-.open-series span{color:var(--tint)}
-a.series-cover:is(:hover,:focus-visible) :is(.series-mark strong,h2,.open-series),
-a.open-series:is(:hover,:focus-visible){color:var(--tint)}
+a.series-cover:is(:hover,:focus-visible) .series-mark strong{color:var(--tint)}
 a.series-cover:is(:hover,:focus-visible) .open-series,
 a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
 .features :is(.chapter h2,.subject h2,.metal-chapters h2,.topic h3,.metal-chapters h3,.story-link h3,.prize-intro strong),

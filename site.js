@@ -93,31 +93,29 @@ if(readerTools){
 
 // The directory is a complete static list even without JavaScript.
 const catalog=document.querySelector('#catalog')
-if(catalog){
-  const filters=[...catalog.querySelectorAll('[data-tag]')]
-  const requested=new URLSearchParams(location.search).get('tag')
-  const tag=filters.some(a=>a.dataset.tag===requested)?requested:''
-  for(const link of filters)if(link.dataset.tag===tag)link.setAttribute('aria-current','true')
+// Only links from an article's keywords request a filtered directory.
+const tag=new URLSearchParams(location.search).get('tag')
+if(catalog && tag && [...catalog.querySelectorAll('li[data-tags]')].some(item=>item.dataset.tags.split(' ').includes(tag))){
+  catalog.querySelector('.catalog-all').hidden=false
   let total=0
   for(const group of catalog.querySelectorAll('details')){
     let count=0
     for(const part of group.querySelectorAll('.catalog-chapter')){
       let n=0
       for(const item of part.querySelectorAll('li')){
-        item.hidden=!!tag&&!item.dataset.tags.split(' ').includes(tag)
+        item.hidden=!item.dataset.tags.split(' ').includes(tag)
         if(!item.hidden)n++
       }
       part.hidden=!n
       count+=n
     }
     group.hidden=!count
-    group.open=!!tag&&count>0
     const badge=group.querySelector('summary small')
     if(badge)badge.textContent=count
     total+=count
   }
   catalog.querySelector('h2 small').textContent=total
-  if(tag)document.getElementById('locale')?.setAttribute('href',(document.documentElement.lang==='en'?'/':'/en/')+'?tag='+tag+'#catalog')
+  document.getElementById('locale')?.setAttribute('href',(document.documentElement.lang==='en'?'/':'/en/')+'?tag='+encodeURIComponent(tag)+'#catalog')
 }
 
 // Static return links lead to the first mention. Remember the link actually used.

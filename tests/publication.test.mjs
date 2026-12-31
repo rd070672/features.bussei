@@ -13,7 +13,12 @@ test('日英の全記事一覧は第4回の独立記事と再編した過去の�
   const published=[products.introArticle,...products.chapters.flatMap(ch=>ch.articles??[ch.article])]
   for(const prefix of ['','en/']){
     const hub=read(prefix+'index.html')
-    const group=name=>hub.split('<details class="catalog-group '+name+'">')[1].split('</details>')[0]
+    const directory=hub.split('<section id="catalog">')[1].split('</section>')[0]
+    assert.doesNotMatch(directory,/class="keywords"|\bdata-tag=|\?tag=/)
+    const panels=[...directory.matchAll(/<details\b[^>]*>/g)]
+    assert.ok(panels.length>0)
+    for(const [panel] of panels)assert.match(panel,/\sopen\b/)
+    const group=name=>directory.split('<details class="catalog-group '+name+'" open>')[1].split('</details>')[0]
     const current=group('products')
     for(const slug of published){
       const path=prefix+'products/'+slug.replace(/^products-/,'')+'/'

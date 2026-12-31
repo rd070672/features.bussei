@@ -57,8 +57,7 @@ function groupTitle(n,{choose,t,collections,numbers}){
 }
 
 function directory(list,recent,opts){
-  const {en,choose,href,collections}=opts
-  const tags=new Set(list.flatMap(a=>a.tags))
+  const {choose,href,collections}=opts
   const title=n=>groupTitle(n,opts)
   const card=a=>`<li><a href="${a.url}" class="${a.group>0?collections[a.group-1].id:'numbers'}"><small>${a.date}　${a.group>0?choose(...feature(a.group)):title(a.group)}</small>${a.title}</a></li>`
   const groups=[...collections.map((_,i)=>i+1),0,-1].map(n=>{
@@ -69,11 +68,11 @@ function directory(list,recent,opts){
       items.filter(a=>a.heading===h).map(a=>`<li data-tags="${a.tags.join(' ')}"><a href="${a.url}">${a.title}</a></li>`).join('')+'</ul></div>').join('')
     const group=n>0?'catalog-group '+collections[n-1].id:n===0?'catalog-group numbers':'catalog-archive'
     const count=n===0?'':' <small>'+items.length+'</small>'
-    return `<details class="${group}"><summary>${title(n)}${count}</summary><div class="catalog-columns">${rows}</div></details>`
+    return `<details class="${group}" open><summary>${title(n)}${count}</summary><div class="catalog-columns">${rows}</div></details>`
   }).join('')
   return `<section class="new-stories"><h2>${choose('新着記事','Latest articles')}</h2><ul>${recent.slice(0,6).map(card).join('')}</ul></section>
   <section id="catalog"><h2>${choose('全記事一覧','All articles')} <small aria-live="polite">${list.length}</small></h2>
-  <nav class="keywords" aria-label="${choose('キーワード','Keywords')}"><a href="${href('')}#catalog" data-tag="">${choose('すべて','All')}</a>${[...tags].sort((a,b)=>keywords[a][+en].localeCompare(keywords[b][+en],en?'en':'ja')).map(tag=>tagLink(tag,{choose,href})).join('')}</nav>
+  <a class="catalog-all" hidden href="${href('')}#catalog">${choose('すべての記事を表示','Show all articles')}</a>
   ${groups}</section>`
 }
 

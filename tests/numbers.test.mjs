@@ -41,7 +41,7 @@ for(const prefix of ['','en/']){
     const hub=html(''),toc=html('numbers')
     assert.deepEqual(parent('atlas'),['/'+prefix+'metals/'])
     assert.deepEqual(parent('nobel'),['/'+prefix+'nobel/'])
-    const archive=hub.split('<details class="catalog-group numbers">')[1].split('</details>')[0]
+    const archive=hub.split('<details class="catalog-group numbers" open>')[1].split('</details>')[0]
     assert.equal(archive.match(/<h3>/g).length,plan.length)
     assert.doesNotMatch(archive,/<small>|>\d+-\d+\s/)
     assert.doesNotMatch(hub+toc,/全6章|38題|38の問い|38 questions|six chapters|材料データ記事一覧/)
