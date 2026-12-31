@@ -1530,14 +1530,14 @@ WCの結合の向きから、刃のどこを押し、どの方位の粒を数え
 | 番号 | 資料・参照箇所 | 使用した節・図 |
 |---:|---|---|
 | 1 | [Small-Scale Mechanical Testing of Cemented Carbides from the Micro- to the Nano-Level, Metals 9, 502 (2019), indentation and microcompression](<https://www.mdpi.com/2075-4701/9/5/502>) | §1、§4、§6、§7 |
-| 2 | [De Luca et al., Nanomechanical behaviour of individual phases in WC-Co cemented carbides, Materialia (2020), Table 1 and Figs. 2–4, manuscript pp. 6–10](<https://strathprints.strath.ac.uk/73784/1/DeLuca_etal_Materialia_2020_Nanomechanical_behaviour_of_individual_phases_in_WC_Co_cemented_carbides.pdf#page=1>) | §1、§3、§4、§5、§6、§7 |
-| 3 | [アライドマテリアル「タングステンカーバイド粉」WC06～WC15の代表仕様、粒度測定法、高温炭化](<https://www.allied-material.co.jp/products/high-melting-point_hard-material-powder/tungsten-carbide-powder.html>) | §2、§7 |
+| 2 | [De Luca et al., Nanomechanical behaviour of individual phases in WC-Co cemented carbides, Materialia (2020), Table 1 and Figs. 2–4, manuscript pp. 6–10](<https://strathprints.strath.ac.uk/73784/1/DeLuca_etal_Materialia_2020_Nanomechanical_behaviour_of_individual_phases_in_WC_Co_cemented_carbides.pdf#page=1>) | §1、図02、§3、§4、図03、§5、§6、図05、§7 |
+| 3 | [アライドマテリアル「タングステンカーバイド粉」WC06～WC15の代表仕様、粒度測定法、高温炭化](<https://www.allied-material.co.jp/products/high-melting-point_hard-material-powder/tungsten-carbide-powder.html>) | §2、図01、§7 |
 | 4 | [CIAAW, Abridged Standard Atomic Weights, entries 6 (C) and 74 (W)](<https://ciaaw.org/abridged-atomic-weights.htm>) | §2 |
-| 5 | [Suetin, Shein & Ivanovskii, Structural, electronic properties and stability of tungsten mono- and semi-carbides, J. Phys. Chem. Solids (2009), structure of h-WC](<https://www.sciencedirect.com/science/article/abs/pii/S0022369708004319>) | §2、§3 |
+| 5 | [Suetin, Shein & Ivanovskii, Structural, electronic properties and stability of tungsten mono- and semi-carbides, J. Phys. Chem. Solids (2009), structure of h-WC](<https://www.sciencedirect.com/science/article/abs/pii/S0022369708004319>) | §2、§3、図02 |
 | 6 | [Sun et al., Spark plasma sintering of binderless tungsten carbide, J. Eur. Ceram. Soc. (2026), 117827, abstract, densification and grain growth](<https://www.sciencedirect.com/science/article/pii/S095522192500648X>) | §2、§7 |
-| 7 | [Suetin, Shein & Ivanovskii, Electronic properties of hexagonal tungsten monocarbide WC with 3d impurities from first-principles calculations (2009), Fig. 3 and pp. 6–7, undoped WC](<https://arxiv.org/pdf/0903.5387#page=7>) | §3、§7 |
-| 8 | [Jones et al., Micropillar compression of single crystal tungsten carbide, Part 1 (2021), arXiv:2101.04374, orientation and flow stress](<https://arxiv.org/abs/2101.04374>) | §3、§5 |
-| 9 | [Tong, Jones & Mingard, Micropillar compression of single crystal tungsten carbide, Part 2 (2021), arXiv:2101.04370, lattice rotation and slip](<https://arxiv.org/abs/2101.04370>) | §3、§5 |
+| 7 | [Suetin, Shein & Ivanovskii, Electronic properties of hexagonal tungsten monocarbide WC with 3d impurities from first-principles calculations (2009), Fig. 3 and pp. 6–7, undoped WC](<https://arxiv.org/pdf/0903.5387#page=7>) | §3、図02、§7 |
+| 8 | [Jones et al., Micropillar compression of single crystal tungsten carbide, Part 1 (2021), arXiv:2101.04374, orientation and flow stress](<https://arxiv.org/abs/2101.04374>) | §3、§5、図04 |
+| 9 | [Tong, Jones & Mingard, Micropillar compression of single crystal tungsten carbide, Part 2 (2021), arXiv:2101.04370, lattice rotation and slip](<https://arxiv.org/abs/2101.04370>) | §3、§5、図04 |
 | 10 | [Read et al., Nanoindentation Round Robin on Thin Film Copper on Silicon, NIST, method and interlaboratory variation](<https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=50334#page=4>) | §4 |
 
 #### [硬い粒を金属でつなぐと、なぜ欠けにくくなるのか](https://features.bussei.jp/industry/cobalt-binder/)
@@ -1546,16 +1546,16 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 
 | 番号 | 資料・参照箇所 | 使用した節・図 |
 |---:|---|---|
-| 1 | [竹村真人「アクアREVOドリルマイクロ専用超硬合金の開発」不二越 NACHI Technical Report 40 B3、図3〜6・表1](<https://www.nachi-fujikoshi.co.jp/dcms_media/other/40B3.pdf>) | §1、§3、§5、§6 |
+| 1 | [竹村真人「アクアREVOドリルマイクロ専用超硬合金の開発」不二越 NACHI Technical Report 40 B3、図3〜6・表1](<https://www.nachi-fujikoshi.co.jp/dcms_media/other/40B3.pdf>) | §1、§3、図02、§5、§6、図05 |
 | 2 | [De Luca et al., Nanomechanical behaviour of individual phases in WC-Co cemented carbides, Materialia (2020), Fig. 2, constrained binder](<https://strathprints.strath.ac.uk/73784/1/DeLuca_etal_Materialia_2020_Nanomechanical_behaviour_of_individual_phases_in_WC_Co_cemented_carbides.pdf#page=1>) | §1、§3 |
 | 3 | [Small-Scale Mechanical Testing of Cemented Carbides from the Micro- to the Nano-Level, Metals 9, 502 (2019), binder plasticity and fracture](<https://www.mdpi.com/2075-4701/9/5/502>) | §1、§3 |
-| 4 | [Mikado et al., On the short surface fatigue crack growth behavior in a fine-grained WC-Co cemented carbide, Metals 7, 254 (2017), stress intensity and Figs. 8–12](<https://www.mdpi.com/2075-4701/7/7/254>) | §1、§4、§5 |
-| 5 | [Ju et al., Effects of Sintering Pressure and Co Content on the Microstructure and Mechanical Performance of WC–Co Cemented Carbides, Metals 15, 930 (2025), method, Eq. 1 and Figs. 12–14](<https://www.mdpi.com/2075-4701/15/9/930>) | §2、§3 |
-| 6 | [Samborski et al., Adaptation of Fracture Mechanics Methods for Quality Assessment of Tungsten Carbide Cutting Inserts, Materials 14, 3441 (2021), specimen geometry and bending](<https://www.mdpi.com/1996-1944/14/13/3441>) | §2、§4、§5、§6 |
+| 4 | [Mikado et al., On the short surface fatigue crack growth behavior in a fine-grained WC-Co cemented carbide, Metals 7, 254 (2017), stress intensity and Figs. 8–12](<https://www.mdpi.com/2075-4701/7/7/254>) | §1、§4、§5、図04 |
+| 5 | [Ju et al., Effects of Sintering Pressure and Co Content on the Microstructure and Mechanical Performance of WC–Co Cemented Carbides, Metals 15, 930 (2025), method, Eq. 1 and Figs. 12–14](<https://www.mdpi.com/2075-4701/15/9/930>) | §2、図01、図02、§3 |
+| 6 | [Samborski et al., Adaptation of Fracture Mechanics Methods for Quality Assessment of Tungsten Carbide Cutting Inserts, Materials 14, 3441 (2021), specimen geometry and bending](<https://www.mdpi.com/1996-1944/14/13/3441>) | §2、§4、§5、図04、§6 |
 | 7 | [Serra et al., Evaluation of fracture toughness of γ-phase containing cemented carbides by using through-thickness micronotches, Crystals 15, 279 (2025), notch and indentation methods](<https://www.mdpi.com/2073-4352/15/3/279>) | §2 |
 | 8 | [High-hardness and toughness-retaining ultrafine WC-Co cemented carbides, Int. J. Refract. Met. Hard Mater. 136, 107648 (2026), abstract and materials](<https://www.sciencedirect.com/science/article/abs/pii/S0263436825006146>) | §3、§4 |
 | 9 | [Limits of hardness enhancement in ultrafine-grained and nanostructured WC–Co cemented carbides, Int. J. Refract. Met. Hard Mater. 139, 107779 (2026), threshold model](<https://www.sciencedirect.com/science/article/abs/pii/S0263436826001290>) | §3 |
-| 10 | [Tarragó et al., FIB/FESEM experimental and analytical assessment of R-curve behavior of WC–Co cemented carbides, Materials Science and Engineering A (2015), abstract and introduction](<https://www.sciencedirect.com/science/article/abs/pii/S0921509315302422>) | §4、§5、§6 |
+| 10 | [Tarragó et al., FIB/FESEM experimental and analytical assessment of R-curve behavior of WC–Co cemented carbides, Materials Science and Engineering A (2015), abstract and introduction](<https://www.sciencedirect.com/science/article/abs/pii/S0921509315302422>) | §4、図03、§5、§6 |
 
 #### [わずか数µmの膜で、工具の寿命をどこまで延ばせるか](https://features.bussei.jp/industry/tool-coatings/)
 
@@ -1563,12 +1563,12 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 
 | 番号 | 資料・参照箇所 | 使用した節・図 |
 |---:|---|---|
-| 1 | [Rogström et al., Structural changes in Ti₁₋ₓAlₓN coatings during turning, Applied Surface Science 612 (2023), §2.1, Figs. 5–6 and analysis of feature F](<https://www.sciencedirect.com/science/article/pii/S0169433222034353>) | §1、§2、§4、§6 |
+| 1 | [Rogström et al., Structural changes in Ti₁₋ₓAlₓN coatings during turning, Applied Surface Science 612 (2023), §2.1, Figs. 5–6 and analysis of feature F](<https://www.sciencedirect.com/science/article/pii/S0169433222034353>) | §1、図01、§2、§4、図04、§6 |
 | 2 | [Abdoos et al., Effect of coating thickness on the tool wear performance of low stress TiAlN PVD coating, Wear (2019), abstract and introduction, CGI turning](<https://www.sciencedirect.com/science/article/pii/S0043164818314686>) | §1、§2、§3 |
-| 3 | [Upadhyay et al., Influence of TiAlN coating thickness in dry machining of AISI 1045 steel, Surf. Coat. Technol. (2025), 131496, abstract and introduction](<https://www.sciencedirect.com/science/article/abs/pii/S0257897224011277>) | §1、§2 |
+| 3 | [Upadhyay et al., Influence of TiAlN coating thickness in dry machining of AISI 1045 steel, Surf. Coat. Technol. (2025), 131496, abstract and introduction](<https://www.sciencedirect.com/science/article/abs/pii/S0257897224011277>) | §1、図01、§2、図02 |
 | 4 | [Calaph et al., Experimental tool life and wear analysis of different thickness PECVD TiAlSiN nanocoated cutting tool inserts, Proc. IMechE Part E, online 2022, abstract](<https://journals.sagepub.com/doi/10.1177/09544089221080029>) | §1、§2 |
-| 5 | [Kashyap et al., Linking model tribological tests and milling wear via a specific wear rate descriptor for PVD TiN and TiAlN model coatings, Surf. Coat. Technol. 541 (2026), Table 1, Figs. 4 and 16, §2.3](<https://www.sciencedirect.com/science/article/pii/S0257897226009175>) | §1、§5、§6 |
+| 5 | [Kashyap et al., Linking model tribological tests and milling wear via a specific wear rate descriptor for PVD TiN and TiAlN model coatings, Surf. Coat. Technol. 541 (2026), Table 1, Figs. 4 and 16, §2.3](<https://www.sciencedirect.com/science/article/pii/S0257897226009175>) | 図01、§1、§5、図05、§6 |
 | 6 | [山西ら「鋼旋削用CVD新材種 AC8020P」住友電工テクニカルレビュー199号（2021年）、51頁、膜構成と表面処理](<https://sumitomoelectric.com/jp/sites/japan/files/2021-07/download_documents/J199-09.pdf#page=1>) | §3、§6 |
-| 7 | [Yu & Hutchinson, Delamination of thin film strips, Thin Solid Films (2003), Eqs. 2 and 4, energy density and edge relaxation](<https://groups.seas.harvard.edu/hutchinson/papers/thinfilmstrips.pdf#page=2>) | §3 |
+| 7 | [Yu & Hutchinson, Delamination of thin film strips, Thin Solid Films (2003), Eqs. 2 and 4, energy density and edge relaxation](<https://groups.seas.harvard.edu/hutchinson/papers/thinfilmstrips.pdf#page=2>) | §3、図03 |
 | 8 | [住友電工ハードメタル「鋼・鋳鉄加工用超硬コーティングドリル マルチドリル MDH型」、多層膜と母材側の膜](<https://www.sumitool.com/products/cutting-tools/drills/mdh.html>) | §6 |
 | 9 | [住友電工「鋳鉄旋削用コーティング材種 AC4125Kを開発、発売開始」（2023年）、鋳鉄断続加工と圧縮応力](<https://sumitomoelectric.com/jp/press/2023/11/prs143>) | §6 |
