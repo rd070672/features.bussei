@@ -31,7 +31,7 @@
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M1 2h6.6l5.5 7.4L19.5 2h2.4l-7.7 8.9L23 22h-6.6l-6-8L3.5 22H1l8.3-9.5ZM4.3 3.6 17.2 20.4h2.5L6.8 3.6Z'/%3E%3C/svg%3E") center/contain no-repeat
 }
 .story .article-share-x:hover{background:#323437;text-decoration:none}
-.story .article-share-x:focus-visible{outline:2px solid #95e3d9;outline-offset:3px}
+.story .article-share-x:focus-visible{outline:2px solid #ffda86;outline-offset:3px}
 .story .feature-cover .copy .kicker span{white-space:normal;text-wrap:balance}
 .story .feature-cover .copy p:lang(ja){text-wrap:balance}
 @media(max-width:700px){

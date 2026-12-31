@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import {publish,feeds} from './publication.mjs'
 import {productArticle} from './products.mjs'
 import {productChapters} from './routes.mjs'
@@ -18,6 +19,9 @@ import {controls,render,defaults} from './views.mjs'
 import {illustration} from './art.mjs'
 
 const read = file => readFileSync(new URL(file,import.meta.url),'utf8')
+// Version the theme and both logo references together, including cached favicons.
+const themeFiles = ['shared/brand.css','shared/bussei.svg','style.css','collections.css','article.css']
+const themeVersion = createHash('sha256').update(themeFiles.map(read).join('\n')).digest('hex').slice(0,12)
 const dist = new URL('dist/',import.meta.url)
 const write = (file,html) => writeFileSync(new URL(file,dist),html)
 const plan = JSON.parse(read('plan.json'))
@@ -213,7 +217,9 @@ for (const lang of ['ja','en']) {
   for(const args of pending.values())renderPage(...args)
   function renderPage(slug,title,description,content){
   const path=pagePath(slug)
-  const body = read('shared/'+lang+'.html').replace('<!-- content -->',()=>content)
+  const body = read('shared/'+lang+'.html')
+    .replace(/src="\/bussei\.svg(?:\?[^"]*)?"/g,'src="/bussei.svg?v='+themeVersion+'"')
+    .replace('<!-- content -->',()=>content)
     .replace(/id="locale" href="[^"]+"/,'id="locale" href="/'+(en?'':'en/')+path+'"')
   const file=prefix+path+'index.html'
   if(pages.includes(file))throw Error('Duplicate canonical URL: '+file)
@@ -266,15 +272,15 @@ followOldArticle()
 <link rel="canonical" href="${root+prefix+path}">
 <link rel="alternate" hreflang="ja" href="${root+path}">
 <link rel="alternate" hreflang="en" href="${root}en/${path}">
-<link rel="icon" href="/bussei.svg">
-<link rel="stylesheet" href="/brand.css">
-<link rel="stylesheet" href="/style.css">
-<link rel="stylesheet" href="/article.css?v=inline-figure-sources">
+<link rel="icon" href="/bussei.svg?v=${themeVersion}">
+<link rel="stylesheet" href="/brand.css?v=${themeVersion}">
+<link rel="stylesheet" href="/style.css?v=${themeVersion}">
+<link rel="stylesheet" href="/article.css?v=${themeVersion}">
 <link rel="stylesheet" href="/study.css">
 <link rel="stylesheet" href="/evidence.css">
 <link rel="stylesheet" href="/comparison.css">
 <link rel="stylesheet" href="/archive.css">
-<link rel="stylesheet" href="/collections.css?v=chapter-index">
+<link rel="stylesheet" href="/collections.css?v=${themeVersion}">
 ${['',first.id,...series].includes(slug)||sharedTopics.has(slug)?'<link rel="stylesheet" href="/atlas.css?v=chapter-index">':''}
 ${energy?'<link rel="stylesheet" href="/atlas.css?v=chapter-index"><link rel="stylesheet" href="/future-intro.css"><link rel="stylesheet" href="/future-energy.css"><script type="module" src="/future-energy-ui.mjs"></script>':''}
 ${slug===futureIntro?'<link rel="stylesheet" href="/atlas.css?v=chapter-index"><link rel="stylesheet" href="/future-intro.css"><script type="module" src="/future-calc.mjs"></script>':''}

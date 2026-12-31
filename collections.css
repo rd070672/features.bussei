@@ -1,13 +1,13 @@
 /* Cover styles shared by the feature index and collections. */
-.features{--link:var(--vp-c-brand-1);--title-ink:#000;--title-hover:var(--accent);--muted:var(--vp-c-text-2);--bronze:#875212}
-.dark .features{--title-ink:var(--vp-c-text-1);--title-hover:var(--link);--bronze:#ffcc87}
+.features{--link:var(--vp-c-brand-1);--title-ink:#000;--title-hover:var(--link);--muted:var(--vp-c-text-2);--bronze:#875212}
+.dark .features{--title-ink:var(--vp-c-text-1);--bronze:#ffcc87}
 .features :is(h1,h2,h3,p){overflow-wrap:anywhere;line-break:strict}
 .series-grid,.subject ul,.chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,32px)}
 .series-grid{margin-top:26px}
 .hub header p:lang(ja),.series-title :is(h1,h2,p):lang(ja){text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
 .hub .series-title{display:flex;flex-direction:column;align-items:flex-start;height:100%}
 .hub .series-title p{flex:1}
-.series-cover{--tint:#9debdc;position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;padding:clamp(24px,2.4vw,34px);background:linear-gradient(110deg,#0d223b 8%,#123448 66%,#124d53);color:white;line-height:1.55}
+.series-cover{--tint:#ffda86;position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;padding:clamp(24px,2.4vw,34px);background:linear-gradient(110deg,#0d223b 8%,#123448 66%,#124d53);color:white;line-height:1.55}
 .series-cover.nobel-materials{--tint:#ffda92;background:#0b1d36}
 .features .series-cover.nobel-materials img{inset:0 0 0 auto;width:min(56%,465px);height:100%;max-height:none;transform:none;object-fit:cover;object-position:50% 4%;opacity:.82;mask-image:linear-gradient(90deg,transparent,#0003 22%,#000 52%)}
 .features .series-cover.nobel-materials .series-title :is(h1,h2):lang(ja){word-break:normal}
@@ -20,7 +20,7 @@
 .series-title p{font-size:15px;line-height:1.85;color:#e0eaf1;text-wrap:pretty}
 .open-series{display:inline-block;color:var(--tint);font-weight:620;line-height:1.65;font-size:15px;margin-top:24px}
 .open-series span,.story-link h3 span,.topic h3 span{white-space:nowrap}
-.series-cover:is(:hover,:focus-visible) .open-series{color:#a6f2de}
+.series-cover:is(:hover,:focus-visible) .open-series{color:color-mix(in srgb,var(--tint) 55%,white)}
 .features :is(.chapter h2,.subject h2,.metal-chapters h2,.topic h3,.metal-chapters h3,.story-link h3,.prize-intro strong),
 .features :is(.collection-nav,.jump-links,.future-cite) a{color:var(--title-ink)}
 .features :is(.topic h3,.metal-chapters h3,.collection-nav,.jump-links,.future-cite) a:is(:hover,:focus-visible),
@@ -258,7 +258,7 @@
 .future .prize-intro small{color:var(--future)}
 
 /* Photographic covers for features 4–6. */
-.features .products,.features.products{--tint:#83f2dd;--spot:#117568}
+.features .products,.features.products{--tint:#ffda86;--spot:var(--link)}
 .features .ai-discovery,.features.ai-discovery{--tint:#d4bcff;--spot:#6647b1}
 .features .industry,.features.industry{--tint:#ffbb84;--spot:#a44422}
 .dark .features:is(.products,.ai-discovery,.industry){--spot:var(--tint)}

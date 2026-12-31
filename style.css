@@ -1,8 +1,8 @@
 *{box-sizing:border-box}
 :root{
-  --accent:#11685E;--vp-c-bg:#fff;--vp-c-bg-elv:white;--vp-c-divider:#d9e2e8;--vp-c-text-1:#122539;--vp-c-text-2:#526173;--vp-c-text-3:#677787;
+  --accent:#AC7608;--vp-c-bg:#fff;--vp-c-bg-elv:white;--vp-c-divider:#d9e2e8;--vp-c-text-1:#122539;--vp-c-text-2:#526173;--vp-c-text-3:#677787;
   --vp-input-border-color:#c2c2c4;--vp-input-switch-bg-color:#ededee;--vp-c-neutral-inverse:white;--vp-shadow-1:0 1px 2px #0002;
-  --soft:#f4f8f1;--edge:#bbcbd3;color-scheme:light;scroll-padding-top:64px;--vp-c-bg-soft:var(--soft)
+  --soft:#faf6ea;--edge:#bbcbd3;color-scheme:light;scroll-padding-top:64px;--vp-c-bg-soft:var(--soft)
 }
 :root.dark{--vp-c-bg:#121b25;--vp-c-bg-elv:#192632;--vp-c-divider:#364755;--vp-c-text-1:#e6ebef;--vp-c-text-2:#bfccd6;--vp-c-text-3:#9baebe;--vp-input-switch-bg-color:#253445;--vp-c-neutral-inverse:#172534;--soft:#1b2b37;--edge:#506370;color-scheme:dark}
 body{margin:0;padding-top:var(--vp-layout-top-height);font-family:var(--vp-font-family-base);color:var(--vp-c-text-1);background:var(--vp-c-bg);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
@@ -39,7 +39,7 @@ aside h2 {font-size:17px;margin-bottom:6px}
   color:white;background:linear-gradient(110deg,#0d223b 30%,#133c50 71%,#102541);
   padding:28px clamp(24px,3.3vw,46px);margin-top:24px;line-height:1.55;
 .copy {width:54%}
-.kicker {display:flex;align-items:center;gap:14px;color:#95e3d9;font-weight:650;font-size:14px;letter-spacing:.13em;text-transform:uppercase}
+.kicker {display:flex;align-items:center;gap:14px;color:#ffda86;font-weight:650;font-size:14px;letter-spacing:.13em;text-transform:uppercase}
 b {font-size:12px;color:#ffdc9a;letter-spacing:.08em;font-weight:500;border-left:1px solid #ffffff61;padding-left:14px}
 h2 {font-size:clamp(24px,2.35vw,34px);font-weight:650;line-height:1.35;letter-spacing:.025em;margin:9px 0}
 p {font-size:15px;color:#deecf3;text-wrap:pretty}
@@ -59,13 +59,13 @@ img {position:absolute;z-index:-1;width:39%;max-height:139%;right:4%;top:55%;tra
 :lang(ja):is(header p,.feature-cover p) {line-break:strict;text-wrap:pretty}
 
 
-/* Keep the active page semantic. Colour is reserved for interaction. */
-:root .bussei-strip{--nav-text:#000;--nav-hover:#11685e}
-:root.dark .bussei-strip{--nav-text:var(--vp-c-text-1);--nav-hover:#9de1d6}
+/* Use the theme colour for the current site and interactive links. */
+:root .bussei-strip{--nav-text:#000;--nav-hover:var(--vp-c-brand-1)}
+:root.dark .bussei-strip{--nav-text:var(--vp-c-text-1);--nav-hover:var(--vp-c-brand-1)}
 :root .bussei-strip > div > a[href]:any-link,:root .bussei-strip #bussei-menu > a[href]:any-link{
   color:var(--nav-text);background-image:none;text-decoration:none
 }
-:root .bussei-strip > div > a[href]:any-link:is(:hover,:focus-visible),
-:root .bussei-strip #bussei-menu > a[href]:any-link:is(:hover,:focus-visible){
+:root .bussei-strip > div > a[href]:any-link:is(:hover,:focus-visible,[aria-current="page"]),
+:root .bussei-strip #bussei-menu > a[href]:any-link:is(:hover,:focus-visible,[aria-current="page"]){
   color:var(--nav-hover);background-image:none;text-decoration:none
 }
