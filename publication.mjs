@@ -52,7 +52,8 @@ function directory(list,recent,{en,choose,href,t,collections}){
     const parts=[...new Set(items.map(a=>a.heading))]
     const rows=parts.map(h=>`<div class="catalog-chapter">${n?'<h3>'+h+'</h3>':''}<ul>`+
       items.filter(a=>a.heading===h).map(a=>`<li data-tags="${a.tags.join(' ')}"><a href="${a.url}">${a.title}</a></li>`).join('')+'</ul></div>').join('')
-    return `<details><summary>${title(n)} <small>${items.length}</small></summary>${rows}</details>`
+    const group=n?'catalog-group '+collections[n-1].id:'catalog-archive'
+    return `<details class="${group}"><summary>${title(n)} <small>${items.length}</small></summary><div class="catalog-columns">${rows}</div></details>`
   }).join('')
   return `<section class="new-stories"><h2>${choose('新着記事','Latest articles')}</h2><ul>${recent.slice(0,6).map(card).join('')}</ul></section>
   <section id="catalog"><h2>${choose('全記事一覧','All articles')} <small aria-live="polite">${list.length}</small></h2>

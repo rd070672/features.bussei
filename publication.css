@@ -31,11 +31,15 @@
 .new-stories a{display:block;padding:16px 0;font-weight:590;line-height:1.6}
 .new-stories small{display:block;color:var(--link);font-size:13px;margin-bottom:4px}
 #catalog details{border-bottom:1px solid var(--edge)}
-#catalog summary{padding:16px 0;cursor:pointer;font-weight:650;font-size:18px}
+#catalog summary{padding:11px 0;cursor:pointer;font-weight:650;font-size:18px;line-height:1.55}
+#catalog .catalog-group summary{color:var(--link)}
+#catalog .catalog-columns{columns:20rem 3;column-gap:clamp(24px,3vw,40px);padding:2px 0 5px}
 #catalog small{color:var(--link);margin-left:.5em;font-size:14px}
-#catalog .catalog-chapter{padding:0 0 14px 1.35em}
-#catalog h3{font-size:16px;margin:5px 0;color:var(--link)}
-#catalog li a{display:block;padding:5px 0 5px 1.25em;line-height:1.6}
+#catalog .catalog-chapter{padding:0 0 12px}
+#catalog .catalog-group .catalog-chapter{break-inside:avoid}
+#catalog li{display:block;break-inside:avoid;padding:0;font-size:15px}
+#catalog h3{font-size:16px;margin:0 0 3px;line-height:1.5;color:var(--link);font-weight:650}
+#catalog li a{display:block;padding:5px 0;line-height:1.55;overflow-wrap:anywhere}
 #catalog [hidden]{display:none}
 .hub :is(.new-stories,.catalog-chapter) a,.story .learn li a{color:var(--title-ink,var(--ink));text-decoration:none}
 .hub :is(.new-stories,.catalog-chapter) a:hover,.story .learn li a:hover,#catalog summary:hover{color:var(--link);text-decoration:underline;text-underline-offset:4px}
@@ -64,6 +68,7 @@
   .story .learn{font-size:15px;padding:15px}
   .features .collection-nav a:nth-child(2){grid-area:1/1/2/4;text-align:center}
   .features .collection-nav :last-child{grid-column:3}
-  #catalog .catalog-chapter{padding-left:.55em}
+  #catalog .catalog-columns{columns:1}
+  #catalog li a{padding-block:8px}
   #catalog summary{font-size:16px}
 }

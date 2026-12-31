@@ -21,7 +21,7 @@ import {illustration} from './art.mjs'
 
 const read = file => readFileSync(new URL(file,import.meta.url),'utf8')
 // Version the theme and both logo references together, including cached favicons.
-const themeFiles = ['shared/brand.css','shared/bussei.svg','style.css','collections.css','article.css']
+const themeFiles = ['shared/brand.css','shared/bussei.svg','style.css','collections.css','article.css','publication.css']
 const themeVersion = createHash('sha256').update(themeFiles.map(read).join('\n')).digest('hex').slice(0,12)
 const dist = new URL('dist/',import.meta.url)
 const write = (file,html) => writeFileSync(new URL(file,dist),html)
@@ -294,7 +294,7 @@ ${slug===introId?'<link rel="stylesheet" href="/nobel-intro.css">':''}
 ${product?'<link rel="stylesheet" href="/products.css?v=products-5"><script type="module" src="/products-ui.mjs?v=products-5"></script>':''}
 ${isArticle&&!product&&!energy&&slug!==futureIntro&&!cuPage&&slug!==introId&&!standalone.includes(slug)&&!features.some(f=>f.slug===slug)?'<script type="module" src="/interactive.mjs"></script>':''}
 ${cuPage?'<link rel="stylesheet" href="/copper.css"><script type="module" src="/copper-ui.mjs"></script>':''}
-<link rel="stylesheet" href="/publication.css">
+<link rel="stylesheet" href="/publication.css?v=${themeVersion}">
 <script defer src="/site.js?v=catalog"></script>
 <script>${analyticsScript('https://features.bussei.jp')}</script></head>
 <body>
