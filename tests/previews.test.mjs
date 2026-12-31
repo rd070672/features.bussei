@@ -22,8 +22,16 @@ for(const prefix of ['','en/'])test('第4〜6回は目次と章へのリンク�
     assert.ok(main.includes(prefix?'in preparation':'準備中'))
     assert.doesNotMatch(main,/undefined|NaN|<article|<time|<h3><a/)
     if(prefix)assert.doesNotMatch(main,/[ぁ-んァ-ヶ一-龥]/)
-    assert.deepEqual(chapters.map(c=>c.topics.length),[3,3,3,3])
-    assert.equal(main.match(/<h3>/g).length,12)
+    const count=id==='products'?5:4
+    assert.deepEqual(chapters.map(c=>c.topics.length),Array(count).fill(3))
+    assert.equal(main.match(/<h3>/g).length,count*3)
+    const summary=prefix?`${count} chapters · ${count*3} topics`:`全${count}章・${count*3}テーマ`
+    assert.ok(hub.includes(summary)&&main.includes(summary))
+    if(id==='products'){
+      assert.equal(chapters[4].id,'smartphone')
+      assert.ok(main.includes(prefix?'Taking apart a smartphone':'スマートフォンを分解する'))
+      assert.ok(main.includes('href="#smartphone"'))
+    }
     for(const c of chapters){
       assert.ok(hub.includes('href="'+url+'#'+c.id+'"'))
       assert.ok(main.includes('id="'+c.id+'"'))

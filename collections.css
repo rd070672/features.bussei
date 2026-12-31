@@ -305,6 +305,8 @@
  .announcements .series-mark strong{font-size:14px;text-wrap:balance}
 }
 @media(min-width:901px){
+ .products .planned #smartphone{grid-column:1/-1}
+ .products #smartphone ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.5vw,36px)}
  .ai-discovery .planned .chapter{display:grid;grid-template-columns:33% 1fr;gap:4px 26px;align-content:start}
  .ai-discovery .planned ol{grid-area:1/2/3}
  .ai-discovery .planned .chapter h2{align-self:end}

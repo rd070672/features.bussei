@@ -43,7 +43,7 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
       return `<${tag} class="series-cover upcoming ${section.id}"${open}>
         <div class="series-title">
           <div class="series-mark"><strong>${label} · ${summary[i]}</strong></div>
-          <${h}>${t(section.title).replace(/(身の回りの製品を|AIは新材料を|日本の産業を)/,'$1<wbr>')}</${h}>
+          <${h}>${t(section.title).replace(/(身近な製品の|AIは新材料を|日本の産業を)/,'$1<wbr>')}</${h}>
           <p>${t(section.description)}</p>
           ${index?`<span class="open-series">${choose('予告を見る','View preview')}${arrow}</span>`:''}
         </div>
