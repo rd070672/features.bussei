@@ -65,7 +65,10 @@ test('検索用の本文・新着・タグ目次は日英の全記事に対応�
   for(const prefix of ['','en/']){
     const hub=read(prefix+'index.html')
     assert.equal(hub.match(/<li data-tags=/g).length,paths.size)
-    assert.equal(hub.split('class="new-stories"')[1].split('</section>')[0].match(/<li>/g).length,6)
+    assert.doesNotMatch(hub,/class="new-stories"|catalog-archive|copper-archive/)
+    assert.ok(hub.indexOf('id="catalog"')<hub.indexOf('id="past-features"'))
+    assert.equal((hub.match(/<details class="catalog-group [^"]+" open>/g)||[]).length,5)
+    assert.ok(hub.includes(prefix?'Feature 2 Discoveries That Changed How We See Matter':'特集 第2回 物質の常識を変えた発見'))
     assert.doesNotMatch(hub,/type="search"/)
     const lang=prefix?'en':'ja'
     const rows=search.filter(row=>row[1]===lang)
@@ -128,6 +131,42 @@ test('全記事の案内は節見出しとは別の3文。各10〜30字で日英
         assert.ok(learn.includes('href="#'+id+'">'+s+'</a>'),key+' '+s)
         assert.ok(page.includes('id="'+id+'"'),key+' '+id)
         assert.ok(!page.includes('<h2>'+s+'</h2>'),key+' '+s)
+      }
+    }
+  }
+})
+
+test('目次の順序、パンくず、記事上部の回と章、前後の記事が日英の全ページで一致する',()=>{
+  for(const prefix of ['','en/']){
+    const hub=read(prefix+'index.html')
+    const sections=[...hub.matchAll(/<details class="catalog-group ([^"]+)" open>(.*?)<\/details>/gs)]
+    const paths=new Map(catalog.map(([path,ja,en])=>['/'+prefix+path.slice(1),prefix?en:ja]))
+    const chapters=new Map()
+    for(const [i,[,key,section]] of sections.entries()){
+      const urls=[...section.matchAll(/<li data-tags="[^"]+"><a href="([^"]+)"/g)].map(m=>m[1])
+      for(const [j,url] of urls.entries()){
+        const page=read(url.slice(1)+'index.html')
+        assert.doesNotMatch(page,/<a [^>]+>(?:第\d章 )?\d-\d(?:　| · )/,url)
+        const path=page.match(/<nav class="breadcrumbs"[^>]*>(.*?)<\/nav>/s)[1]
+        const parts=[...path.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)]
+        assert.equal(parts.length,3,url)
+        assert.equal(parts[0][1],'/'+prefix)
+        assert.equal(parts[0][2],prefix?'All features':'特集一覧')
+        const root=parts[1][1],anchor=parts[2][1].slice(root.length+1)
+        if(!chapters.has(root))chapters.set(root,read(root.slice(1)+'index.html'))
+        assert.ok(parts[2][1].startsWith(root+'#')&&chapters.get(root).includes('id="'+anchor+'"'),url)
+        const heading=parts[2][2].match(/^(序章|第\d+章|Introduction|Chapter \d+)(?: |$)/)?.[1]
+        assert.ok(heading,url)
+        const label=key==='numbers'?(prefix?'Past features':'過去の特集'):(prefix?'Feature '+(i+1):'特集 第'+(i+1)+'回')
+        assert.ok(page.includes('><span>'+label+(prefix?' · ':' ｜ ')+heading+'</span><b>'),url)
+        const nav=page.match(/<nav class="trail"[^>]*>(.*?)<\/nav>/s)[1]
+        assert.ok(nav.includes('>'+(prefix?'Series contents':'特集の目次')+'</a>'),url)
+        for(const [rel,index,caption] of [['prev',j-1,prefix?'← Previous article':'← 前の記事'],['next',j+1,prefix?'Next article →':'次の記事 →']]){
+          const dest=urls[index]
+          if(!dest)assert.ok(!nav.includes('rel="'+rel+'"'),url)
+          else assert.ok(nav.includes(`rel="${rel}" href="${dest}"><small>${caption}</small>${paths.get(dest)}</a>`),url)
+        }
+        assert.ok(paths.has(url),url)
       }
     }
   }

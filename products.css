@@ -1,12 +1,10 @@
 .products-reader{
  --reading-width:780px;--navy:#102b43;--sub:var(--vp-c-text-2);--rust:var(--ink);
  padding-bottom:20px;
- .story-path{display:flex;justify-content:flex-start;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
  .feature-cover{padding:42px 30px 34px}
  .copy{width:59%}
  .feature-cover h1{word-break:normal;line-break:strict;text-wrap:balance;font-size:clamp(27px,3vw,38px)}
  .feature-cover h1:lang(ja){word-break:keep-all}
- .kicker{color:#92e6da;font-weight:650;font-size:14px}
  .copy p{font-size:15px;line-height:1.65;margin:0}
  .column section:first-of-type{margin-top:24px}
  .column section:first-of-type h2{margin-top:28px}
@@ -53,8 +51,6 @@ tbody th{min-width:4.5em}
   .feature-cover .copy h1{font-size:clamp(20px,5.5vw,29px);width:70%;margin:15px 0 8px}
   .feature-cover .copy p{font-size:13px;width:64%}
   .feature-cover > svg{width:35%;right:0;top:58%}
-  .kicker{font-size:12px}
-  .column{font-size:16px;line-height:1.9}
   .column figure{padding:14px 12px;margin:18px 0}
   .pair{grid-template-columns:1fr}
   .pair img{height:auto;max-height:240px}

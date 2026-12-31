@@ -57,9 +57,6 @@ lattice structure data
 data-bias data ai
 discovery ai structure data
 nobel/introduction nobel history
-copper-price copper supply
-copper-footprint copper climate
-copper-energy copper power
 metals/copper-mine-output mining copper
 metals/rare-metal-scarcity rare supply elements
 metals/tellurium-supply rare copper supply

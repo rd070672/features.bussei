@@ -17,7 +17,7 @@ for(const prefix of ['','en/'])test('第4回は全5章を公開、第5・6回は
     const main=read(prefix+id+'/index.html').split('<main ')[1].split('</main>')[0]
     assert.equal(readFileSync('dist/'+art).toString('ascii',8,12),'WEBP')
     for(const value of [photo.source,photo.terms,photo.author,photo.license])assert.ok(main.includes(value))
-    const label=live.length?(prefix?'All 5 chapters available':'全5章公開中'):prefix?' · Preview':' · 予告'
+    const label=prefix?'Feature '+(i+4)+' · '+chapters.length*3+' topics':'特集 第'+(i+4)+'回 '+chapters.length*3+'テーマ'
     for(const html of [hub,main]){
       assert.ok(html.includes(label)&&html.includes('src="/'+art+'"'))
     }
@@ -29,8 +29,7 @@ for(const prefix of ['','en/'])test('第4回は全5章を公開、第5・6回は
     const count=id==='products'?5:4
     assert.deepEqual(chapters.map(c=>c.topics.length),Array(count).fill(3))
     assert.equal(main.match(/<h3>/g).length,count*3)
-    const summary=prefix?`${count} chapters · ${count*3} topics`:`全${count}章・${count*3}テーマ`
-    assert.ok(hub.includes(summary)&&main.includes(summary))
+    assert.doesNotMatch(hub,/全5章公開中|序章＋全|予告|All 5 chapters available|View preview/)
     if(id==='products'){
       assert.equal(chapters[4].id,'smartphone')
       assert.ok(main.includes(prefix?'Taking apart a smartphone':'スマートフォンを分解する'))

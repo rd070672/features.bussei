@@ -20,7 +20,7 @@ for(const base of ['/','/en/'])test('全12テーマの公開・通し番号・�
  const read=path=>readFileSync('dist'+path+'index.html','utf8')
  const path=base+'future/',directory=read(path)
  assert.ok(directory.includes('href="'+path+'orion/"'))
- assert.equal((directory.match(/class="topic" /g)||[]).length,12)
+ assert.equal((directory.match(/class="topic">/g)||[]).length,12)
  assert.doesNotMatch(directory,/準備中|In preparation/)
  for(const [i,id] of ['orion','moon','venus'].entries()){
   const html=read(path+id+'/')

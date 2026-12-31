@@ -1,13 +1,11 @@
 import {seriesRail} from './series-rail.mjs'
 import {readFileSync} from 'node:fs'
 import {future,futureChapters} from './future.mjs'
-import {futureIntro,futureTitle} from './routes.mjs'
 import {energyArt} from './future-energy-art.mjs'
 import {equation,plots} from './future-energy-plots.mjs'
 
 const chapters=['one','two','three','four'].map(key=>JSON.parse(readFileSync(new URL('./future-chapter-'+key+'.json',import.meta.url),'utf8')))
 const stories=futureChapters.flatMap(c=>c.topics.filter(t=>t.article))
-const links=[{article:futureIntro,title:futureTitle},...stories]
 const sources={
  arrayShade:["Key challenges in perovskite–silicon tandems · Carbon Energy, § on shading", "https://doi.org/10.1002/cey2.70241"],
  operating:["Measuring metal halide perovskite single cell degradation · Sustainable Energy &amp; Fuels (2024), p. 3 of PDF", "https://doi.org/10.1039/D3SE01268A"],
@@ -126,16 +124,13 @@ const reading={
  tandem:[['solar','研究セルの変換効率','Research cell efficiencies'],['nobel','量子トンネル効果','Quantum tunnelling'],['https://ai.bussei.jp/dielectric','結晶の誘電率','Permittivity of crystals (Japanese)']],
  electrolysis:[['electrolysis','水電解の白金族必要量','Platinum group metals in electrolysers'],['steel','水素還元製鉄','Hydrogen in steelmaking']]
 }
-export function energyArticle({t,choose:L,href,home,shareOnX},index){
+export function energyArticle({t,choose:L,href,shareOnX},index){
  const item=stories[index], id=item.id
  const chapterIndex=futureChapters.findIndex(c=>c.topics.includes(item))
  const chapter=futureChapters[chapterIndex],body=chapters[chapterIndex]
- const chapterName=L('第'+(chapterIndex+1)+'章','Chapter '+(chapterIndex+1))
  const number=String(index+1).padStart(2,'0')
  const series=t(future.title), title=t(item.title), description=t(item.focus)
  const headline=title.replace(/(全固体電池は、|強く|押さえなくても|天然ガスの配管で|超電導送電は、|冷却を含めても|チップに|水路を刻むと、|量子ビットの|情報は、|どこへ|光で|チップをつなぐと、|電力は|宇宙船の耐熱材は、|なぜ予想外に|月の砂は、|宇宙服を|どれだけ|金星の地表で、|電子回路は)/g,'$1<wbr>')
- const group=href(future.id)+'#'+chapter.id
- const label=chapterName+' · '+number
  const nav=seriesRail(future.id,item.article,t,L,href)
  const ref=keys=>keys.split(',').map(k=>{
    const [name,url]=sources[k]
@@ -150,7 +145,6 @@ export function energyArticle({t,choose:L,href,home,shareOnX},index){
  const sections=body[id]
  const toc=L('目次','On this page'),related=L('関連ページ','Related reading'),methods=L('出典','Sources')
  const outline=sections.map(({heading},i)=>['section-'+(i+1),t(heading)]).concat([['related',related],['sources',methods]])
- const adjacent=(r,rel,caption)=>r?`<a rel="${rel}" href="${href(r.article)}"><small>${caption}</small>${t(r.title)}</a>`:''
  const html=`<main class="bussei-frame story prologue chapter-story reader future-reader energy-story" data-chapter="${chapter.id}">
    <div class="reader-tools">
     <details class="series-index"><summary>${L('記事一覧','Articles')}</summary><nav aria-label="${series}"><a class="rail-title" href="${href(future.id)}">${series}</a>
@@ -159,9 +153,9 @@ export function energyArticle({t,choose:L,href,home,shareOnX},index){
       ${outline.map(([key,text])=>`<a href="#${key}">${text}</a>`).join('')}</nav></details>
    </div>
    <div class="story-content">
-    <div class="story-path"><nav class="breadcrumbs" aria-label="${L('現在位置','Breadcrumb')}"><a href="${home}">Features</a><a href="${href(future.id)}">${series}</a><a href="${group}">${t(chapter.name)}</a></nav></div>
+    <!--article-path-->
     <article>
-     <div class="feature-cover"><div class="copy"><div class="kicker" data-number="${number}"><span>${L('特集 第3回','Feature 3')} / ${label}</span><b>2026.12.31</b></div><h1>${headline}</h1><p>${description}</p></div>
+     <div class="feature-cover"><div class="copy"><div class="kicker" data-number="${number}"><b>2026.12.31</b></div><h1>${headline}</h1><p>${description}</p></div>
       ${shareOnX(item.article,title)}
       ${energyArt(id)}</div>
      <div class="column intro" id="section-1"><h2>${t(sections[0].heading)}</h2>${rows(sections[0].rows)}</div>
@@ -174,7 +168,7 @@ export function energyArticle({t,choose:L,href,home,shareOnX},index){
        <p>${L('表紙の図は構造を説明する模式図です。','The opening illustration is schematic.')}</p>
        <div class="refs">${L('資料確認日','Accessed')} 2026-12-31 · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${item.article}">${L('出典・利用条件・計算方法','Sources, terms and calculations (Japanese)')} ↗</a></div>
       </aside>
-      <nav class="trail">${adjacent(links[index],'prev',L('← 前の記事','← Previous'))}<a class="back-index" href="${group}">${chapterName}${L('の目次','')}</a>${adjacent(links[index+2],'next',L('次の記事 →','Next →'))}</nav>
+      <!--article-trail-->
      </div>
     </article>
    </div>

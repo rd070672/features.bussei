@@ -2,11 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync,existsSync} from 'node:fs'
 import {market,cathode,oreBalance,charge,faraday,electricity,sen,wireCost,priceEffect,cuFigures,copperChart,indicatorText} from '../copper.mjs'
-import {articles} from '../articles.mjs'
+import {copperArticles} from '../copper-articles.mjs'
 
 const read=f=>readFileSync(f,'utf8')
 const chapters=JSON.parse(read('copper-archive.json'))
-const minerals=JSON.parse(read('minerals.json'))
 const slugs=chapters.map(r=>r.slug)
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-7,`${a} ≠ ${b}`)
 test('乾式選鉱の物質収支、精鉱の銅含有量と銅純分の区別',()=>{
@@ -58,43 +57,30 @@ test('電気量、電力量、価数と電流効率。溶媒系の違いを再�
   assert.equal((electricity(.4,99.71,1)*1e3).toFixed(1),'169.2')
   assert.equal((13848/3600).toFixed(2),'3.85')
 })
-for(const en of [false,true])test('銅の旧版3記事の本文、出典、図、記事間移動と全アンカー '+(en?'en':'ja'),()=>{
+for(const en of [false,true])test('旧版の銅3記事は原稿と計算だけを保存し、公開ページ・検索・配信から除外する '+(en?'en':'ja'),()=>{
   const base=en?'/en/':'/'
-  const index=read('dist'+base+'metals/index.html')
-  const stories=articles(en,minerals)
+  const files=['catalog.json','search-content.json','digest.json','sitemap.xml',base.slice(1)+'index.html',base.slice(1)+'metals/index.html']
+  const output=files.map(name=>read('dist/'+name)).join('\n')
+  const choose=(ja,eng)=>en?eng:ja
+  const stories=copperArticles(en,choose,(_,label)=>label)
   assert.deepEqual(slugs,Object.keys(cuFigures))
-  for(const [i,{slug}] of chapters.entries()){
-    const story=stories[slug],path=base+slug+'/',html=read('dist'+path+'index.html')
-    assert.ok(index.includes('id="copper-archive"')&&index.includes('href="'+path+'"'))
+  for(const slug of slugs){
+    const story=stories[slug]
+    assert.ok(!existsSync('dist'+base+slug+'/index.html'))
+    assert.ok(!existsSync('dist/cards/'+slug+(en?'-en':'-ja')+'.png'))
+    assert.ok(!output.includes('/'+slug+'/'))
+    assert.ok(copperChart(slug,cuFigures[slug],choose).length>100)
     const amount=[story.lead,...story.sections.flatMap(s=>[s[1],s[3]])].join('').replace(/<span class="cu-eq">.*?<\/span>/g,'').replace(/<[^>]+>|\s/g,'').length
     assert.ok(amount>=(en?3150:1730),slug+' '+amount)
     assert.ok(read("editorial/materials-review.md").split("\n").find(l=>l.includes("| /"+slug+"/ |")).includes(amount.toLocaleString("en-US")))
     assert.ok(read("SOURCES.md").includes('name="source-'+slug+'"'))
     assert.ok(story.sections.length>=5)
-    assert.ok((html.match(/class="cu-eq"/g)||[]).length>=3)
+    assert.ok((story.sections.flat().join('').match(/class="cu-eq"/g)||[]).length>=3)
     for(const row of story.sections){
       assert.equal(row.length,5)
       assert.ok(row.every(x=>x.trim()))
       assert.match(row[2]+row[4],/href="https:/)
     }
     assert.match(story.sources,/href="https:/)
-    assert.ok(html.includes('SOURCES.md#source-'+slug+'"'))
-    assert.ok(html.includes(copperChart(slug,cuFigures[slug],(ja,eng)=>en?eng:ja)))
-    const rail=html.split('class="cu-rail">')[1].split('</nav>')[0]
-    assert.equal(rail.match(/aria-current="page"/g).length,1)
-    for(const route of slugs)assert.equal(rail.includes('href="'+base+route+'/"'),slug!==route)
-    const outline=html.split('<details class="outline">')[1].split('</details>')[0]
-    assert.deepEqual([...outline.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]),['figure',...story.sections.map((_,j)=>'section-'+(j+1)),'related','sources'])
-    const pager=html.split('<nav class="trail"')[1].split('</nav>')[0]
-    for(const [rel,k] of [['prev',i-1],['next',i+1]]){
-      if(slugs[k])assert.ok(pager.includes('rel="'+rel+'" href="'+base+slugs[k]+'/"'))
-      else assert.ok(!pager.includes('rel="'+rel+'"'))
-    }
-    for(const [,href] of html.split('<main ')[1].split('</main>')[0].matchAll(/href="([/#][^"]*)"/g)){
-      const u=new URL(href,'https://features.bussei.jp'+path),dest='dist'+u.pathname+'index.html'
-      assert.ok(existsSync(dest),dest)
-      if(u.hash)assert.ok(read(dest).includes('id="'+u.hash.slice(1)+'"'),href)
-    }
-    for(const [,key] of html.matchAll(/<input id="(\w+)" name="\w+" type="range"/g))assert.ok(html.includes('<label for="'+key+'">'))
   }
 })

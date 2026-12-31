@@ -3,7 +3,7 @@
 .future-reader .feature-cover{background:#0b1d36}
 .future-reader .feature-cover img{position:absolute;inset:0 0 0 auto;width:55%;height:100%;transform:none;z-index:-1;object-fit:cover;object-position:65% 50%;opacity:.7;filter:saturate(.55);mask-image:linear-gradient(90deg,transparent,#0002 30%,#000 68%)}
 .future-reader .feature-cover .copy h1:lang(ja){word-break:normal;text-wrap:balance}
-.future-reader .column.intro p~p{font-size:17px;font-weight:400;line-height:2}
+.future-reader .column.intro p~p{font-weight:400}
 .probe-nav,.probe-atlas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:24px auto}
 .probe-nav a{display:block;background:var(--paper);padding:14px;font-size:14px;line-height:1.6}
 .probe-nav b{display:block;font-size:clamp(19px,3cqi,25px);font-variant-numeric:tabular-nums;color:var(--copper)}
@@ -42,7 +42,6 @@
 .bit-power b{color:var(--copper);white-space:nowrap}
 @media(min-width:700px){.probe-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:590px){
- .future-reader .column.intro p~p{font-size:16px}
  .probe-atlas,.press-fields{grid-template-columns:1fr}
  .press-demo{gap:10px;padding:10px;font-size:14px}
  .press-demo math{font-size:16px}

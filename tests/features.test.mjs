@@ -48,14 +48,12 @@ for(const prefix of ['','en/'])test('特集一覧と各目次、既刊・準備�
     assert.doesNotMatch(directory,/interactive\.mjs|undefined|NaN/)
     assert.ok(directory.includes('href="'+base+'"'))
   }
-  const links=[...first.matchAll(/class="story-link" href="([^"]+)"/g)].map(m=>m[1])
-  const archived=JSON.parse(readFileSync('copper-archive.json','utf8')).map(c=>c.slug)
-  assert.deepEqual(links,archived.map(k=>base+route(k)+'/'))
+  assert.doesNotMatch(first,/cu-library|numbers-ref|copper-archive|銅の計算例|数字で読む物質・材料研究|Materials Research in Numbers/)
   assert.deepEqual([...numbers.matchAll(/class="story-link" href="([^"]+)"/g)].map(m=>m[1]),slugs.map(k=>base+route(k)+'/'))
   assert.ok(first.includes('id="library" data-subject href="'+base+'materials/"'))
   const past=main(html).split('<section id="past-features"')[1].split('</section>')[0]
   assert.ok(past.includes('<h2 id="past-heading">'+(prefix?'Past features':'過去の特集')+'</h2>'))
-  assert.ok(past.includes('<a class="past-link" href="'+base+'materials/"><h3>'))
+  assert.ok(past.includes('<a class="past-link" href="'+base+'materials/">'))
   assert.doesNotMatch(past,/Browse past features|過去の特集はこちら/)
   for(const g of plan){
     assert.ok(main(html).includes('id="'+g.id+'" data-subject href="'+base+'materials/#'+g.id+'"'))

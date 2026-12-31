@@ -28,7 +28,6 @@ import {mineArticle} from './copper-mine-output.mjs'
 import {portArticle} from './ore-to-port.mjs'
 import {fibreArticle} from './light-loss.mjs'
 import {atlasArticle} from './atlas-article.mjs'
-import {copperArticles} from './copper-articles.mjs'
 import {archive} from './archive-articles.mjs'
 import {comparisons} from './comparison-articles.mjs'
 import {evidence} from './evidence-articles.mjs'
@@ -64,7 +63,6 @@ export function articles(en,data){
   const annual=link('https://doi.org/10.3133/mcs2026',sourceName)
   const rare=link('https://www.jogmec.go.jp/about/publish/jogmec-news-plus/plus_vol29.html',t('JOGMEC「クリティカルミネラル（重要鉱物）って何？」2025年5月15日、レアメタルの定義','JOGMEC · Critical minerals and rare metals in Japan, 15 May 2025 (in Japanese)'))
   const tables=keys=>keys.map(k=>page(data[k].page,k)).join(' · ')
-  const copper=copperArticles(en,t,notes)
   return {
     'blue-led':blueLED({t,en,link}),
     'lithium-ion-voltage':cellVoltage({t,en,link}),
@@ -83,7 +81,6 @@ export function articles(en,data){
     ...evidence(en,t,link,notes,app),
     ...archive(en,t,link,notes,app),
     ...comparisons(en,t,link,notes,app),
-    ...copper,
     'copper-mine-output':mineArticle({t,link,page,notes,app,data,en}),
     'rare-metal-scarcity':rareArticle({t,link,page,notes,app,data,en}),
     'tellurium-supply':teArticle({t,link,page,notes,app,data,en}),

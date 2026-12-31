@@ -30,10 +30,8 @@
 .prologue .feature-cover .kicker span{white-space:normal}
 .prologue .feature-cover .copy{width:60%}
 .prologue .feature-cover .copy p:lang(ja){text-wrap:pretty}
-.prologue .intro p{font-size:clamp(17px,2.6cqi,20px);line-height:1.95}
 .prologue .column section p:lang(ja){text-align:justify}
 .prologue .feature-cover img{width:41%;right:1%;top:50%;height:auto}
-.prologue .trail{display:flex;justify-content:center}
 .prologue .column p:lang(ja){line-break:strict}
 .prologue math{padding-block:14px;font-size:1.23em;color:var(--vp-c-text-1);background:var(--rail-bg);margin:19px 0 10px;line-height:normal;overflow-wrap:normal}
 .prologue math+math{margin-top:-10px;padding-top:2px}
@@ -136,8 +134,6 @@
 }
 
 .metal-chapters li h3 a{font-weight:650}
-.prologue .trail{display:grid}
-.prologue .trail .back-index{white-space:normal}
 .chapter-story .feature-cover .copy h1{word-break:normal;text-wrap:balance}
 .chapter-story .feature-cover .copy h1:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
 .chapter-story .feature-cover svg{width:40%;right:1%}

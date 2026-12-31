@@ -10,12 +10,16 @@
 .trail a{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
 .trail [rel=prev]{grid-column:1}
 .trail [rel=next]{grid-column:3;text-align:right}
-.trail .back-index{grid-column:2;white-space:nowrap;font-weight:600}
+.trail .back-index{grid-column:2;white-space:nowrap;font-weight:600;justify-self:center}
 @media(max-width:620px){
  .trail{grid-template-columns:1fr 1fr;gap:14px}
  .trail [rel=prev],.trail [rel=next]{grid-row:1}
  .trail [rel=next]{grid-column:2}
- .trail .back-index{grid-area:2 / 1 / auto / -1;justify-self:center;padding:8px}
+ .trail .back-index{grid-area:1 / 1 / 2 / -1;z-index:1;padding:0 6px;font-size:13px}
+ .trail small{margin-bottom:9px}
+}
+@media(max-width:440px){
+ .trail .back-index:lang(en){grid-row:2;padding:6px}
 }
 .story a{color:var(--sea);font-weight:550}
 /* Keep reading links neutral. Citations and controls remain easy to identify. */
@@ -25,7 +29,7 @@
 .story :is(.related-links,.learn li) a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.22em}
 .story{--reading-width:740px}
 .story :is(.story-path,.feature-cover,.column){max-width:var(--reading-width);margin-inline:auto}
-.column{line-height:1.8;font-size:17px;overflow-wrap:anywhere}
+.column{line-height:1.8;font-size:18px;overflow-wrap:anywhere}
 .story .article-share-x{
  position:absolute;top:16px;right:16px;display:inline-flex;align-items:center;gap:5px;
  min-height:32px;padding:0 12px;border:1px solid #555961;border-radius:22px;
@@ -63,7 +67,7 @@
 .column aside h2{font-size:17px}
 .column aside h2:not(:first-child){margin-top:18px}
 .intro{margin:32px auto}
-.intro p{font-size:clamp(17px,1.5vw,20px);line-height:1.75;font-weight:550}
+.intro p{font-weight:550}
 .refs,.source,.minor,.guide,figcaption{color:var(--dim);font-size:13px;line-height:1.75;overflow-wrap:anywhere}
 .refs,.minor,.guide,.source{margin-top:8px}
 .source{display:block}
@@ -172,7 +176,6 @@ figcaption{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
  .periods button:has(small){min-height:46px}
  .tabs button{font-size:13px;padding:6px}
  .feature-cover svg{width:52%;right:-14%}
- .column{font-size:16px;line-height:1.8}
  .intro{margin:22px auto}
  .story figure{padding-top:18px}
  .routes strong{padding:8px 3px}

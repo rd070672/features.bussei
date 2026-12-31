@@ -1,5 +1,5 @@
 import plan from './preview-plan.json' with {type:'json'}
-import {productChapters,productPages} from './routes.mjs'
+import {productChapters} from './routes.mjs'
 import {seriesRail} from './series-rail.mjs'
 import {productArt} from './product-art.mjs'
 import {writing} from './products-writing.mjs'
@@ -14,12 +14,9 @@ function citations(sources){
    return row.map((v,i)=>i%2?'':`<a href="${v.replaceAll('&','&amp;')}">${row[i+1].replaceAll('&','&amp;')}</a>`).join('')
  }).join('')+'</div>'
 }
-export function productArticle({t,c,href,home,shareOnX},chapter){
+export function productArticle({t,c,href,shareOnX},chapter){
  const {id,article,anchors}=chapter
  const title=t(chapter.title),index=productChapters.indexOf(chapter)
- const label=n=>c('第'+(n+1)+'章','Chapter '+(n+1))
- const at=productPages.indexOf(chapter)
- const adjacent=(page,rel)=>page?`<a rel="${rel}" href="${href(page.article)}"><small>${page.intro?c('序章','Introduction'):label(page.index??productChapters.indexOf(page))}</small>${t(page.title)}</a>`:''
  const related=id==='writing'?['carbon-cages-and-sheets',c('フラーレンとグラフェン','Fullerenes and graphene')]:['thermal',c('低温での銅の熱伝導率','Thermal conductivity of copper at low temperatures')]
  const toc=c('章内の目次','In this chapter')
  return `<main class="bussei-frame story products-reader reader">
@@ -35,14 +32,14 @@ export function productArticle({t,c,href,home,shareOnX},chapter){
   </nav></details>
  </div>
  <div class="story-content">
- <nav class="story-path"><a href="${home}">${t('特集一覧')}</a>　/　<a href="${href(series.id)}#${id}">${t(series.title)}</a></nav>
- <article><div class="feature-cover"><div class="copy"><div class="kicker" data-number="${index+1}"><span>${c('特集 第4回','Feature 4')} · ${label(index)}</span></div>
+ <!--article-path-->
+ <article><div class="feature-cover"><div class="copy"><div class="kicker" data-number="${index+1}"></div>
  <h1>${title.replace('たどる熱','たどる<wbr>熱').replace('消す。線','消す。<wbr>線')}</h1><p>${t(chapter.focus)}</p></div>${productArt(article)}${shareOnX(article,title)}</div>
  <div class="column">
  ${render[id]({t,c,citations,chapter})}
  <aside><h2 id="sources">${c('出典','Sources')}</h2><!--bibliography-->
  <p>${c('資料確認　2026年12月31日。','Checked 31 December 2026. ')}${c('模式図とグラフは独自作成。','Original diagrams and charts.')}</p>
  <p>${c('関連記事','Related reading')}　<a href="${href(related[0])}">${related[1]} →</a></p></aside>
- <nav class="trail">${adjacent(productPages[at-1],'prev')}<a class="back-index" href="${href(series.id)}#${id}">${t('特集の目次')}</a>${adjacent(productPages[at+1],'next')}</nav>
+ <!--article-trail-->
  </div></article></div></main>`
 }

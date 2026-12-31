@@ -8,7 +8,7 @@ for(const prefix of ['','en/'])test('3特集の回次と序章を除くテーマ
   const hub=read(prefix+'index.html')
   for(const [i,slug] of ['metals','nobel','future'].entries()){
     const count=[16,12,12][i]
-    const label=prefix?`Feature ${i+1} · Introduction + 4 chapters · ${count} topics`:`特集 第${i+1}回　序章＋全4章・${count}テーマ`
+    const label=prefix?`Feature ${i+1} · ${count} topics`:`特集 第${i+1}回 ${count}テーマ`
     assert.ok(hub.includes(label)&&read(prefix+slug+'/index.html').includes(label))
   }
   for(const path of ['future/','future/introduction/']){
@@ -31,6 +31,7 @@ for(const prefix of ['','en/'])test('第3特集の序章、目次、原典と日
   assert.ok(hub.includes('href="/'+prefix+'future/"'))
   assert.equal(JSON.parse(hub.match(/<script type="application\/ld\+json">(.*)<\/script>/)[1]).hasPart.length,7)
   assert.ok(page.includes('id="locale" href="'+(prefix?'/':'/en/')+'future/"'))
+  assert.doesNotMatch(main,/issue-filter|future-ui|data-issues|12の技術を材料の課題から探す/)
   assert.ok(main.includes('id="overview"')&&main.includes('id="topics"'))
   assert.ok(main.includes('src="/'+future.art+'"'))
   const article=read(prefix+"future/introduction/index.html")

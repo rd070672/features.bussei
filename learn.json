@@ -49,21 +49,6 @@
     ["section-1","製造寸法が同じでも、チップのトランジスタ数は異なります。","Chips made at the same process node can have different transistor counts."],
     ["section-2","ゲートが平面から立体になると電流制御はどう変わりますか。","How did a three-dimensional gate change control of the current?"]
   ],
-  "copper-energy": [
-    ["section-1","銅を1 kg析出させるのに必要な電気量を計算します。","Calculate the charge needed to deposit one kilogram of copper."],
-    ["section-3","電解採取と電解精製では、陽極で起きる反応が違います。","How do the anode reactions differ in electrowinning and electrorefining?"],
-    ["section-5","工場で使う電力と、発電まで含めたエネルギーを区別します。","Separate factory electricity use from the energy needed to supply it."]
-  ],
-  "copper-footprint": [
-    ["section-1","銅の排出量に含める工程の範囲を確かめます。","Which stages count towards the footprint of copper at the factory gate?"],
-    ["section-3","同じ電力量でも発電方法によって排出量は変わります。","The same electricity demand can cause different emissions depending on the power mix."],
-    ["section-5","銅、金、硫酸に排出量をどう配分しますか。","How should emissions be shared among copper, gold and sulphuric acid?"]
-  ],
-  "copper-price": [
-    ["section-1","同じ年の銅価が取引条件で違う理由を探ります。","Why can two benchmarks give different prices for copper in the same year?"],
-    ["section-3","銅価と為替を日ごとに掛けた値と年平均での試算を比べます。","Compare daily currency conversion with estimates based on annual averages."],
-    ["section-5","銅線をアルミ線に替えて節約できる材料費を見積もります。","Estimate the metal cost saved by switching from copper to aluminium wire."]
-  ],
   "data-bias": [
     ["figure","結晶系ごとの収録件数と物性の平均値を見比べます。","Compare record counts with mean properties across crystal systems."],
     ["section-1","収録条件が物性値の分布に与える影響を調べます。","How do selection criteria shape a materials database?"],

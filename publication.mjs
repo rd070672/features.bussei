@@ -1,5 +1,4 @@
 import overviews from './learn.json' with {type:'json'}
-import archive from './copper-archive.json' with {type:'json'}
 import {series} from './series-rail.mjs'
 import {pagePath,productPages} from './routes.mjs'
 import {keywords,articleTags} from './keywords.mjs'
@@ -12,7 +11,7 @@ const resources=[
   ['research-map title-trends nobel/introduction','ai','/papers','arXiv 論文マップ','arXiv Research Map'],
   ['future/quantum future/cable','ai','/supercon','超伝導体の転移温度','Superconducting Transition Temperatures'],
   ['future/photonics','tools','/tools/fdtd','FDTDシミュレーション','FDTD simulation'],
-  ['steel aluminium-energy copper-footprint','tools','/tools/ellingham','エリンガム図','Ellingham Diagram'],
+  ['steel aluminium-energy','tools','/tools/ellingham','エリンガム図','Ellingham Diagram'],
   ['metals/rare-metal-scarcity metals/tellurium-supply metals/metal-reserve-life future/cooling products/kitchen products/graphite-sheet products/touch-panel','tools','/tools/elements','元素周期表と物性データ','Periodic Table and Material Properties'],
   ['future/electrolysis electrolysis future/moon','tools','/tools/composition','組成の換算（at.%・wt.%）','Composition Converter'],
   ['nobel/crystals-and-quasicrystals products/writing products/temple products/cover-glass','notes','/exp/xrd','X線回折（XRD）の原理と測定法','Principles and Methods of X-ray Diffraction'],
@@ -23,9 +22,9 @@ const chapter=n=>['第'+n+'章','Chapter '+n]
 
 const productDates=Object.fromEntries(productPages.map(({id})=>['products/'+id,'2026.12.31']))
 
-function catalog(pending,{t,choose,href,collections}){
+function catalog(pending,{t,choose,href,collections,pastFeatures}){
   const articles=new Map()
-  const add=(id,group,heading)=>{
+  const add=(id,group,section,part,heading,anchor,entry=anchor)=>{
     const key=pagePath(id).slice(0,-1)
     if(articles.has(id))throw Error('Article belongs to two chapters: '+id)
     const [,title,,html]=pending.get(id)
@@ -33,47 +32,67 @@ function catalog(pending,{t,choose,href,collections}){
     if(!date)throw Error('Missing publication date for '+key)
     const tags=articleTags.get(key)
     if(!tags)throw Error('Assign keywords to '+key)
-    articles.set(id,{id,key,group,heading,tags,date,order:articles.size,url:href(id),title:title.split(' | ')[0],html})
+    articles.set(id,{id,key,group,section,part,heading,anchor,entry,tags,date,order:articles.size,url:href(id),title:title.split(' | ')[0],html})
   }
   for(const [key,{intro,chapters}] of Object.entries(series)){
-    const group=key==='numbers'?0:collections.findIndex(c=>c.id===key)+1
-    if(!group&&key!=='numbers')throw Error('Unknown feature '+key)
-    if(intro)add(intro[0],group,choose('序章','Introduction'))
-    chapters.forEach(({name,topics,article},j)=>{
-      const heading=choose(...chapter(j+1))+' '+t(name)
-      for(const id of article?[article]:topics.map(x=>x.article))if(id)add(id,group,heading)
+    const group=collections.findIndex(c=>c.id===key)+1
+    const section=group?collections[group-1]:pastFeatures.find(c=>c.id===key)
+    if(!section)throw Error('Unknown feature '+key)
+    if(intro){
+      const label=choose('序章','Introduction')
+      add(intro[0],group,section,label,label,section.introAnchor||'introduction')
+    }
+    chapters.forEach(({id,name,topics,article},j)=>{
+      const part=choose(...chapter(j+1)),heading=part+' '+t(name)
+      for(const topic of article?[{article}]:topics){
+        if(!topic.article)continue
+        const entry=group?(key==='nobel-materials'?topic.id:id):'article-'+topic.article
+        add(topic.article,group,section,part,heading,id,entry)
+      }
     })
   }
-  for(const {slug} of archive)add(slug,-1,choose('旧版','Archive'))
   for(const [id,[,,,html]] of pending)
     if(html.includes('<article>')&&!articles.has(id))throw Error('Missing chapter for '+id)
   return articles
 }
 
-function groupTitle(n,{choose,t,collections,numbers}){
-  if(n===0)return t(numbers.title)
-  if(n===-1)return choose('銅の計算例（旧版）','Copper calculations (archive)')
-  return choose(...feature(n))+'　'+t(collections[n-1].title)
+function directory(list,{choose,t,href,collections,pastFeatures}){
+  const group=section=>{
+    const items=list.filter(a=>a.section===section)
+    if(!items.length)return ''
+    const n=items[0].group
+    const parts=[...new Set(items.map(a=>a.heading))]
+    const rows=parts.map(h=>`<div class="catalog-chapter"><h3>${h}</h3><ul>`+
+      items.filter(a=>a.heading===h).map(a=>`<li data-tags="${a.tags.join(' ')}"><a href="${a.url}">${a.title}</a></li>`).join('')+'</ul></div>').join('')
+    const title=(n?choose(...feature(n))+' ':'')+t(section.title)
+    const count=n?' <small>'+items.length+'</small>':''
+    const link=n?'':`<a class="past-link" href="${href(section.id)}">${t('目次を見る')} →</a>`
+    return `<details class="catalog-group ${section.id}" open><summary>${title}${count}</summary>${link}<div class="catalog-columns">${rows}</div></details>`
+  }
+  const past=pastFeatures.map(group).join('')
+  return `<section id="catalog"><h2>${choose('全記事一覧','All articles')} <small aria-live="polite">${list.length}</small></h2>
+  <a class="catalog-all" hidden href="${href('')}#catalog">${choose('すべての記事を表示','Show all articles')}</a>
+  ${collections.map(group).join('')}
+  ${past?`<section id="past-features" aria-labelledby="past-heading"><h2 id="past-heading">${choose('過去の特集','Past features')}</h2>${past}</section>`:''}
+  </section>`
 }
 
-function directory(list,recent,opts){
-  const {choose,href,collections}=opts
-  const title=n=>groupTitle(n,opts)
-  const card=a=>`<li><a href="${a.url}" class="${a.group>0?collections[a.group-1].id:'numbers'}"><small>${a.date}　${a.group>0?choose(...feature(a.group)):title(a.group)}</small>${a.title}</a></li>`
-  const groups=[...collections.map((_,i)=>i+1),0,-1].map(n=>{
-    const items=list.filter(a=>a.group===n)
-    if(!items.length)return ''
-    const parts=[...new Set(items.map(a=>a.heading))]
-    const rows=parts.map(h=>`<div class="catalog-chapter">${n>=0?'<h3>'+h+'</h3>':''}<ul>`+
-      items.filter(a=>a.heading===h).map(a=>`<li data-tags="${a.tags.join(' ')}"><a href="${a.url}">${a.title}</a></li>`).join('')+'</ul></div>').join('')
-    const group=n>0?'catalog-group '+collections[n-1].id:n===0?'catalog-group numbers':'catalog-archive'
-    const count=n===0?'':' <small>'+items.length+'</small>'
-    return `<details class="${group}" open><summary>${title(n)}${count}</summary><div class="catalog-columns">${rows}</div></details>`
-  }).join('')
-  return `<section class="new-stories"><h2>${choose('新着記事','Latest articles')}</h2><ul>${recent.slice(0,6).map(card).join('')}</ul></section>
-  <section id="catalog"><h2>${choose('全記事一覧','All articles')} <small aria-live="polite">${list.length}</small></h2>
-  <a class="catalog-all" hidden href="${href('')}#catalog">${choose('すべての記事を表示','Show all articles')}</a>
-  ${groups}</section>`
+// Use the published order for both the directory and the reader's previous/next links.
+function navigation(a,list,{choose,href,t}){
+  const title=t(a.section.title),contents=href(a.section.id)
+  const path=`<div class="story-path"><nav class="breadcrumbs" aria-label="${choose('現在位置','Breadcrumb')}">
+    <a href="${href('')}">${t('特集一覧')}</a><a href="${contents}">${title}</a><a href="${contents}#${a.anchor}">${a.heading}</a>
+  </nav></div>`
+  const neighbor=step=>{
+    const item=list[a.order+step]
+    if(item?.section!==a.section)return ''
+    const caption=step<0?choose('← 前の記事','← Previous article'):choose('次の記事 →','Next article →')
+    return `<a rel="${step<0?'prev':'next'}" href="${item.url}"><small>${caption}</small>${item.title}</a>`
+  }
+  const trail=`<nav class="trail" aria-label="${title}${choose('の記事を移動',' navigation')}">
+    ${neighbor(-1)}<a class="back-index" href="${contents}#${a.entry}">${t('特集の目次')}</a>${neighbor(1)}
+  </nav>`
+  return {path,trail}
 }
 
 function tagLink(tag,{choose,href}){
@@ -110,13 +129,12 @@ function learn(html,a,opts){
 
 function article(a,list,opts){
   const {en,choose}=opts
-  let html=a.html
-  const heading=(a.group>0?choose(...feature(a.group))+choose(' ｜ ',' · '):'')+a.heading
-  if(a.group>0)html=html.replace(/(<div class="kicker"[^>]*>).*?<\/div>/s,`$1<span>${heading}</span><b>${a.date}</b></div>`)
-    .replace(/(<a rel="(prev|next)"[^>]*><small>).*?<\/small>/g,(_,open,rel)=>open+
-      (rel==='prev'?choose('← 前の記事','← Previous article'):choose('次の記事 →','Next article →'))+'</small>')
-    .replace(/(<a href="#section-\d+">)\d-\d　/g,'$1')
-    .replace(/<h2><b>\d-\d<\/b>|<h2>\d-\d　/g,'<h2>')
+  const {path,trail}=navigation(a,list,opts)
+  const heading=(a.group?choose(...feature(a.group)):choose('過去の特集','Past features'))+choose(' ｜ ',' · ')+a.part
+  let html=a.html.replace('<!--article-path-->',()=>path).replace('<!--article-trail-->',()=>trail)
+    .replace(/(<div class="kicker"[^>]*>).*?<\/div>/s,`$1<span>${heading}</span><b>${a.date}</b></div>`)
+    .replace(/(<a href="#section-\d+">)\d+-\d+　/g,'$1')
+    .replace(/<h2><b>\d+-\d+<\/b>|<h2>\d+-\d+　/g,'<h2>')
   const overview=learn(html,a,opts)
   html=html.replace(/(<div class="column(?: intro)?"[^>]*>[\s\S]*?<\/p>)/,match=>match+overview)
   const score=b=>b.tags.filter(tag=>a.tags.includes(tag)).length
@@ -143,7 +161,7 @@ export function publish(pending,opts){
   const byDate=[...list].reverse().sort((a,b)=>b.date.localeCompare(a.date)||priority(b)-priority(a)||
     (a.group===0?a.order-b.order:0))
   const hub=pending.get('')
-  hub[3]=hub[3].replace('</main>',()=>directory(list,byDate,opts)+'</main>')
+  hub[3]=hub[3].replace('</main>',()=>directory(list,opts)+'</main>')
   const docs=byDate.map(a=>{
     const rendered=article(a,list,opts)
     pending.get(a.id)[3]=rendered
@@ -153,7 +171,7 @@ export function publish(pending,opts){
       .replace(/<sup class="data-cite">.*?<\/sup>|<span class="refs figure-sources">.*?<\/span>/gs,' ')
       .replace(/<(svg|script|style|noscript|button|select)\b[^>]*>.*?<\/\1>/gs,' ')
     const terms=a.tags.map(tag=>opts.choose(...keywords[tag])).join(' ')
-    return {path:'/'+a.key+'/',date:a.date,section:a.group>0?opts.t(opts.collections[a.group-1].title):groupTitle(a.group,opts),
+    return {path:'/'+a.key+'/',date:a.date,section:opts.t(a.section.title),
       title:text(a.title),content:terms+' '+text(body)}
   })
   return docs

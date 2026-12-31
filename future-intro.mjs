@@ -33,9 +33,9 @@ const references=keys=>keys.split(' ').map(key=>{
   return `<a href="${url}">${name} ↗</a>`
 }).join(' · ')
 
-export function futureArticle({t,choose:L,href,home,shareOnX}){
+export function futureArticle({t,choose:L,href,shareOnX}){
   const index=href(future.id),series=t(future.title),title=t(futureTitle)
-  const intro=L('序章','Introduction'),toc=L('目次','On this page'),related=L('関連ページ','Related reading'),methods=L('出典','Sources')
+  const toc=L('目次','On this page'),related=L('関連ページ','Related reading'),methods=L('出典','Sources')
   const entries=introduction.map(([id,h])=>[id,t(h)]).concat([['related',related],['sources',methods]])
   const rail=seriesRail(future.id,futureIntro,t,L,href)
   const plots=figures(L,references,futureChapters,t,index)
@@ -56,9 +56,9 @@ export function futureArticle({t,choose:L,href,home,shareOnX}){
     </nav></details>
    </div>
    <div class="story-content">
-    <div class="story-path"><nav class="breadcrumbs" aria-label="${L('現在位置','Breadcrumb')}"><a href="${home}">Features</a><a href="${index}">${series}</a></nav></div>
+    <!--article-path-->
     <article>
-     <div class="feature-cover"><div class="copy"><div class="kicker" data-number="00"><span>${series} / ${intro}</span><b>2026.12.31</b></div><h1>${title}</h1><p>${description}</p></div>
+     <div class="feature-cover"><div class="copy"><div class="kicker" data-number="00"><b>2026.12.31</b></div><h1>${title}</h1><p>${description}</p></div>
       ${shareOnX(futureIntro,title)}
       <img src="/${future.art}" alt="" width="1280" height="853"></div>
      <div class="column intro">${lead}</div>
@@ -78,7 +78,7 @@ export function futureArticle({t,choose:L,href,home,shareOnX}){
        <div class="refs">${westCredit(L)}</div>
        <div class="refs">${L('資料確認日','Accessed')} 2026-12-31 · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${futureIntro}">${L('資料の範囲・利用条件・再計算','Sources, terms and calculations (Japanese)')} ↗</a></div>
       </aside>
-      <nav class="trail"><a class="back-index" href="${index}#overview">${L('特集の目次へ','Back to the collection')}</a><a rel="next" href="${href(topics[0].article)}"><small>${L("次の記事 →","Next →")}</small>${t(topics[0].title)}</a></nav>
+      <!--article-trail-->
      </div>
     </article>
    </div>

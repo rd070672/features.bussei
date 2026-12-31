@@ -12,7 +12,6 @@
 .clock-row:is(:hover,:focus-visible){background:var(--rail-bg)}
 .clock-row:is(:hover,:focus-visible)>span{text-decoration:underline;text-underline-offset:.22em}
 .clock-row>span{display:flex;align-items:baseline;gap:8px;padding-block:6px;color:var(--sea)}
-.clock-row small{font-size:.83em;color:var(--vp-c-text-2);white-space:nowrap}
 .discover-clock b{text-align:center;font-size:.94em;color:var(--sea);font-weight:630}
 .discover-clock b:last-child{color:var(--warm)}
 .clock-row i{display:block;position:relative;height:100%;border-right:1px solid var(--edge);background:linear-gradient(90deg,var(--edge) 1px,transparent 1px) 0 0 / calc(100% / 3) 100%}
@@ -40,7 +39,6 @@
  .clock-key div span{font-size:10px}
  .clock-key div span:nth-child(2),.clock-key div span:nth-child(3){visibility:hidden}
  .clock-row>span{display:block;font-size:12px;overflow-wrap:anywhere}
- .clock-row small{display:block;line-height:1.2}
  .clock-row em:before,.clock-row em:after{width:7px;height:7px}
  .prize-matrix>div{grid-template-columns:1fr auto;gap:3px 6px;font-size:13px}
  .prize-matrix span:last-child{grid-column:2;grid-row:1/3;text-align:right}

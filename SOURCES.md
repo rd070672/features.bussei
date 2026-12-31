@@ -423,7 +423,7 @@ Csonkaら表IIのBAND/LCAO計算のうちLDA、PBE、PBEsolおよびExpt.−ZPAE
 
 <a name="source-copper-price"></a>
 
-### 旧2-1　[銅1 kgはいくら？ 国際価格から電線の材料費へ](https://features.bussei.jp/copper-price/)
+### 旧版（非公開）　銅1 kgはいくら？ 国際価格から電線の材料費へ
 
 - [USGS, MCS 2026 v1.2, p. 72](https://pubs.usgs.gov/periodicals/mcs2026/mcs2026_ver.1.2.pdf#page=76) の2025eの440米セント/lbと、[チリ銅委員会（Cochilco）2025年12月31日](https://www.cochilco.cl/web/download/1002/diciembre-2025/15254/rueda-31-12-2025.pdf) のLME年初来平均451.095米セント/lbはそれぞれ100と0.45359237で割る。質量換算は[NIST Handbook 44（2026年版）付録C](<https://www.nist.gov/system/files/documents/2025/12/30/appc-26-HB44-20251222.pdf#page=17>) の国際ポンド。前者は推計であり、目次では下記の通年値を採用。
 - [World Bank, The Pink Sheet, December 2026, pp. 2–3](https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf#page=2) の年平均欄。銅は2024年9,142、2025年9,947、アルミは2,419、2,632米ドル/t。[米連邦準備制度理事会、G.5A、2026年1月5日、Japan 行](https://www.federalreserve.gov/releases/g5a/20260105/) の同じ暦年の年平均は151.4551、149.5686円/米ドル。名目価格。銅価の変化に為替の2年平均を掛けた寄与と、その逆の寄与を合計。日別価格と為替の共分散、実際の購入数量、加工費、税は含まない。
@@ -431,7 +431,7 @@ Csonkaら表IIのBAND/LCAO計算のうちLDA、PBE、PBEsolおよびExpt.−ZPAE
 
 <a name="source-copper-footprint"></a>
 
-### 旧3-1　[銅1 kgをつくると、温室効果ガスはどれだけ出る？](https://features.bussei.jp/copper-footprint/)
+### 旧版（非公開）　銅1 kgをつくると、温室効果ガスはどれだけ出る？
 
 - [国際銅協会、Global 2026、表5](https://internationalcopper.org/wp-content/uploads/2026/10/ICA-LCA-Global-Summary-2026.pdf#page=11)。2023年操業の産業平均。表5の右端の製品列（電気銅）のEF 3.1 Climate Change – TotalとFossilを1,000で割る。図6の22%、27%、51%は化石由来分に対する丸め済み構成比。p. 10の電力消費の寄与率とは集計対象が異なる。表2の副産物の配分法を確認。pp. 2、6–7、13の対象範囲に基づき製品比較への転用を限定。
 - [Cochilco, DEPP 24/2025, pp. 5, 14–15](https://www.cochilco.cl/web/download/991/2025/15305/emisiones-de-gases-de-efecto-invernadero-asociadas-a-la-mineria-del-cobre-al-ano-2024.pdf#page=14) のSEN欄の2018〜2024年。1 t CO₂e/MWh = 1 kg CO₂e/kWh。図は仮想工程の kWh/kg × 年別係数。[同 DEPP 17/2025 §6.1](https://www.cochilco.cl/web/download/991/2025/15151/consumo-de-energia-en-la-mineria-del-cobre-actualizacion-ano-2024.pdf#page=27) の102,307 TJを3.6で割りGWhに直し、0.2017を掛けると約5,732 kt CO₂e。両報告は共通の調査に依拠している。
@@ -439,7 +439,7 @@ Csonkaら表IIのBAND/LCAO計算のうちLDA、PBE、PBEsolおよびExpt.−ZPAE
 
 <a name="source-copper-energy"></a>
 
-### 旧4-1　[銅1 kgの製造に使うエネルギーをどう測る？](https://features.bussei.jp/copper-energy/)
+### 旧版（非公開）　銅1 kgの製造に使うエネルギーをどう測る？
 
 - [BIPM、SI第9版 v4.01（2026）§2.2](https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf#page=125) の電気素量とアボガドロ定数の積を使い、銅のモル質量は[CIAAW、2024年版](https://ciaaw.org/abridged-atomic-weights.htm) の63.546を用いて0.063546 kg/molとした。標準原子量の幅は伝播させていない。
 - [Naidoo & Sole、Minerals 15 (2025) 957、§1、式1–3](https://doi.org/10.3390/min15090957) の硫酸酸性電解採取。Cu²⁺では z = 2。定電圧、銅1 kgについて、直流電力量は U z F/(3.6 × 10⁶ η M) kWh。0.89 Vは可逆電圧の大きさで、印加値ではない。約2.2 MWh/tを旧3-1の初期設定に使用。
@@ -677,7 +677,7 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 
 <a name="source-nobel-introduction"></a>
 
-## 物質の常識を変えた発見　[序章「ノーベル賞を12の実験で読む」](https://features.bussei.jp/nobel/introduction/)
+## 物質の常識を変えた発見　[序章「論文発表からノーベル賞までの時間」](https://features.bussei.jp/nobel/introduction/)
 
 2026年12月31日確認。[本文・図と計算](nobel-intro.mjs) ／ [検算](tests/nobel-intro.test.mjs) ／ [企画](NOBEL_PLAN.md)。論文や講演の文章・図版を転載せず、実験条件と数値に基づき解説と作図を行った。表紙は十回対称をモチーフにした装飾。実測した回折像ではない。
 

@@ -1,18 +1,12 @@
 // Old links to /#resources etc. now point to the same subjects in the materials data collection.
 function followSubject(){
-  const section=document.getElementById(location.hash.slice(1))
-  const archive=section?.closest('details.cu-library')
-  if(archive&&!archive.open){
-    archive.open=true
-    section.scrollIntoView()
-  }
   const link=document.getElementById(location.hash.slice(1))
   if(!link?.matches('a[data-subject]'))return
   const target=new URL(link.href)
   target.search=location.search
   location.replace(target)
 }
-if(document.querySelector('[data-subject],.cu-library')){
+if(document.querySelector('[data-subject]')){
   followSubject()
   window.addEventListener('hashchange',followSubject)
 }
@@ -114,6 +108,8 @@ if(catalog && tag && [...catalog.querySelectorAll('li[data-tags]')].some(item=>i
     if(badge)badge.textContent=count
     total+=count
   }
+  const past=catalog.querySelector('#past-features')
+  if(past)past.hidden=!past.querySelector('details:not([hidden])')
   catalog.querySelector('h2 small').textContent=total
   document.getElementById('locale')?.setAttribute('href',(document.documentElement.lang==='en'?'/':'/en/')+'?tag='+encodeURIComponent(tag)+'#catalog')
 }

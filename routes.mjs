@@ -20,7 +20,7 @@ for(const {article,slug} of prizeTopics)add(article,'nobel/'+(slug||article))
 export const standalone=prizeTopics.filter(r=>r.article!=='nobel').map(r=>r.article)
 
 export const introId='nobel-introduction'
-export const introTitle='ノーベル賞を12の実験で読む'
+export const introTitle='論文発表からノーベル賞までの時間'
 add(introId,'nobel/introduction')
 
 export const futureIntro='future-introduction'

@@ -56,6 +56,9 @@ for(const en of [false,true])test('目次、年表、12本の原著、関連記�
     assert.match(ref2,/href="https:\/\//,title)
   }
   assert.equal((html.match(/class="clock-row"/g)||[]).length,36)
+  assert.doesNotMatch(html,/<small>\d-\d<\/small>|>\d-\d(?:　| · )/)
+  assert.doesNotMatch(a.sources,/\d-\d　/)
+  for(const row of experiments)assert.ok(a.sources.includes(row[en?4:3]+'　'))
   for(const [i,row] of experiments.entries()){
     assert.ok(a.sources.includes('https://doi.org/'+row.at(-1)))
     assert.equal(a.primary.split('href="#section-'+(i+2)+'"').length-1,3)

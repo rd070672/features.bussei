@@ -46,7 +46,10 @@ test('表示の言語、公開番号、記事内リンクと新図表',()=>{
       const pager=text.split('<nav class="trail"')[1].split('</nav>')[0]
       for(const [rel,j] of [['prev',i-1],['next',i+1]]){
         if(!ids[j])assert.ok(!pager.includes('rel="'+rel+'"'))
-        else assert.ok(pager.includes('rel="'+rel+'" href="'+base+route(ids[j])+'/"><small>')&&pager.includes((en?'Chapter ':'第')+(plan.findIndex(g=>g.topics.some(r=>r[2]===ids[j]))+1)+(en?'':'章')))
+        else {
+          const label=rel==='prev'?(en?'← Previous article':'← 前の記事'):(en?'Next article →':'次の記事 →')
+          assert.ok(pager.includes('rel="'+rel+'" href="'+base+route(ids[j])+'/"><small>'+label+'</small>'))
+        }
       }
       for(const [,link] of text.matchAll(/href="(\/[^"]*)"/g)){
         const url=new URL(link,'https://features.bussei.jp')

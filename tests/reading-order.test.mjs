@@ -35,7 +35,7 @@ for(const en of [false,true]){
       const sibling=prefix+route(i?'materials':'nobel-materials')+'/'
       const link=collection.split('<nav class="collection-nav"')[1].split('</nav>')[0].split('href="'+sibling+'">')[1]
       assert.ok(link.split('</a>')[0].includes(titles[1-i]))
-      assert.ok(collection.includes(en?'Feature '+(i+1)+' · Introduction':'特集 第'+(i+1)+'回　序章＋全4章'))
+      assert.ok(collection.includes(en?'Feature '+(i+1)+' · '+(i?12:16)+' topics':'特集 第'+(i+1)+'回 '+(i?12:16)+'テーマ'))
     }
     for(const group of plan)for(const [,,slug] of group.topics){
       const story=html(slug)
@@ -56,7 +56,7 @@ for(const en of [false,true]){
       assert.equal((menu.match(/aria-current="page"/g)||[]).length,1)
       assert.ok(menu.includes('<strong aria-current="page">'))
       assert.doesNotMatch(menu,/<small>\d+<\/small>/)
-      assert.ok(story.includes('data-number="'+number(slug)+'"><span>'+(en?'Materials Research in Numbers':'数字で読む物質・材料研究')+' / '))
+      assert.ok(story.includes('data-number="'+number(slug)+'"><span>'+(en?'Past features · Chapter ':'過去の特集 ｜ 第')))
       assert.ok(story.includes('SOURCES.md#source-'+slug+'"'))
       assert.doesNotMatch(story,/特集[１２12]|Series [12]\b|Browse Feature [12]\b/)
     }

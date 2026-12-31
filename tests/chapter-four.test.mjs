@@ -78,7 +78,9 @@ test('序章と12本の日英の掲載、特集に準備中のリンクが残ら
   for(const p of ['', 'en/']){
     const html=read('dist/'+p+'nobel/index.html')
     assert.doesNotMatch(html,/準備中|in preparation/i)
-    assert.ok(html.includes(p?'All 13 articles available':'序章を含む全13本を公開中'))
+    assert.doesNotMatch(html,/prize-note|All 13 articles available|序章を含む全13本を公開中|受賞年のリンク/)
+    assert.ok(html.includes(p?'From publication to the Nobel Prize':'論文発表からノーベル賞までの時間'))
+    assert.ok(html.includes(p?'40 for quantum tunnelling':'量子トンネル効果は40年'))
     for(const id of ['nobel-introduction',...plan.map(x=>x.article)])assert.ok(html.includes('href="/'+p+route(id)+'/"'))
   }
 })
