@@ -206,7 +206,9 @@ figcaption{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .story .refs a,.story .source{text-decoration-color:var(--edge)}
 .story .refs a:hover,.story .source:hover{text-decoration-color:currentColor}
 .story figcaption .figure-sources{display:inline;margin:0;font:inherit}
-.story .data-cite{font-size:.72em;line-height:0;margin-inline-start:.24em}
+.story .data-cite{font-size:.72em;line-height:0;margin-inline-start:0;white-space:nowrap}
+/* Keep the preceding word with its citation without changing copied text. */
+.story .data-cite::before{content:"\2060"}
 .story :is(.figure-sources,.data-cite) a{white-space:nowrap;font-weight:550;text-decoration:none}
 .story :is(.figure-sources,.data-cite) a:hover{text-decoration:underline}
 .story .source-list{padding:0;list-style:none}

@@ -111,7 +111,7 @@ function tagLink(tag,{choose,href}){
 }
 
 // Keep labels from source papers and interactive values out of the numbering pass.
-function numberDisplays(html,en){
+export function numberDisplays(html,en){
   let fig=0,eq=0
   return html.replace(/(<figure\b[^>]*>\s*<h[23][^>]*>)(.*?)(<\/h[23]>)/gs,(_,open,title,end)=>{
     const label=en?'Fig. '+(++fig):'FIG. '+String(++fig).padStart(2,'0')
@@ -119,13 +119,12 @@ function numberDisplays(html,en){
       .replace(/^<span class="tag">(?:図\d+　|Fig\. \d+ · )/,'<span class="tag">')
     return open+'<span class="fig-no">'+label+'</span>'+rest+end
   }).replace(/<math display="block"[^>]*>.*?<\/math>|<span class="cu-eq">.*?<\/span>/gs,math=>
-    `<span class="numbered-eq">${math}<small>${en?'Eq. ('+(++eq)+')':'式（'+(++eq)+'）'}</small></span>`)
+    `<span class="numbered-eq">${math}<small>(${++eq})</small></span>`)
 }
 
 // The linked sentences are editorial copy, independent of the short section headings.
-function learn(html,a,opts){
+export function learn(html,a,opts,rows=overviews[a.key]){
   const {choose}=opts
-  const rows=overviews[a.key]
   if(rows?.length!==3||new Set(rows.map(row=>row[0])).size!==3)
     throw Error('Expected three distinct learning links for '+a.key)
   const links=rows.map(([id,ja,en])=>{

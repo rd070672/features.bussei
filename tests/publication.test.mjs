@@ -125,7 +125,7 @@ test('冒頭の3項目・タグ・図と式の通し番号・出典の順序と�
     assert.equal(figures.length,body.match(/<figure\b/g).length,path)
     figures.forEach(([,label],i)=>assert.equal(label,prefix?'Fig. '+(i+1):'FIG. '+String(i+1).padStart(2,'0'),path))
     for(const [i,[,label]] of [...body.matchAll(/class="numbered-eq">.*?<small>([^<]+)<\/small>/gs)].entries())
-      assert.equal(label,prefix?'Eq. ('+(i+1)+')':'式（'+(i+1)+'）',path)
+      assert.equal(label,'('+(i+1)+')',path)
     const cited=new Set()
     for(const [,id,n,end] of body.matchAll(/id="(cite-\d+)"[^>]*>\[(\d+)(?:–(\d+))?\]/g)){
       for(let i=+n;i<=+(end||n);i++){

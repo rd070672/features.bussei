@@ -32,7 +32,11 @@ test('日英全記事で本文・各図・出典一覧の表示番号と移動�
     }
     const paragraphs=[...body.matchAll(/<sup class="data-cite">(.*?)<\/sup>/g)]
     assert.ok(paragraphs.length,path)
-    for(const [,marks] of paragraphs)numbers(marks)
+    assert.doesNotMatch(body,/[。．.!?！？\s]<sup class="data-cite">/u,path)
+    for(const [,marks] of paragraphs){
+      assert.doesNotMatch(marks,/<\/a>\s+<a /,path)
+      numbers(marks)
+    }
     const figures=[...body.matchAll(/<figcaption>(.*?)<\/figcaption>/gs)].map(([,caption])=>{
       assert.match(caption,/ <span class="refs figure-sources">.*(?:出典|Sources?)&nbsp;<a href="#ref-/s,path)
       return numbers(caption)
@@ -69,9 +73,25 @@ test('同じ報告書を各段落と各図で再引用し、末尾では別ペ�
   const cap=n=>'<figcaption>説明'+ref(n)+'</figcaption>'
   const equation='<p>式を示す。<math display="block"><mi>x</mi></math></p>'+ref(1).replace('</div>','<a href="https://example.org/report.pdf#page=2">p. 2</a></div>')
   const html=formatReferences(p+equation+cap(1)+cap(2)+'<p>計算例</p><div class="refs">仮定値</div><aside><!--bibliography--></aside>',false)
-  assert.match(html,/<\/sup><math display="block">/)
+  assert.match(html,/<\/sup>。<math display="block">/)
   assert.equal(html.match(/href="#ref-1"/g).length,4)
   assert.equal(html.match(/<li /g).length,1)
   assert.match(html,/#page=1.*#page=2/)
   assert.ok(html.includes('仮定値'))
+})
+
+test('日英の文末記号の直前に引用を詰め、連番の範囲と戻り先を保つ',()=>{
+  const refs='<div class="refs">'+[1,2].map(i=>'<a href="https://example.org/'+i+'">Paper '+i+'</a>').join(' ')+'</div>'
+  for(const [claim,stop,en] of [['値','。',false],['何か','？',false],['test','.',true],['cover','?',true],['Test','!',true],['Given by','',true]]){
+    const html=formatReferences('<p>'+claim+' '+stop+'  </p>'+refs+'<aside><!--bibliography--></aside>',en)
+    assert.ok(html.startsWith('<p>'+claim+'<sup class="data-cite">'))
+    assert.ok(html.includes('[1]</a><a href="#ref-2"'))
+    assert.ok(html.includes('[2]</a></sup>'+stop+'</p>'))
+    assert.ok(html.includes('href="#cite-2"'))
+  }
+})
+
+test('上付きの本文引用と引用リンクに横方向の余白を加えない',()=>{
+  assert.match(read('article.css'),/\.data-cite\{[^}]*margin-inline-start:0\b/)
+  assert.match(read('publication.css'),/a\[id\^="cite-"\]\{[^}]*padding:4px 0\}/)
 })

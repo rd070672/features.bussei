@@ -85,7 +85,7 @@
 .story .numbered-eq :is(math,.cu-eq){flex:1;min-width:0;overflow-x:auto;margin:0}
 .story .numbered-eq small{color:var(--muted);font:500 14px/1.6 var(--vp-font-family-base);white-space:nowrap}
 .story article .data-cite{font-size:max(.76em,14px)}
-.story article a[id^="cite-"]{scroll-margin-top:110px;padding:4px 2px}
+.story article a[id^="cite-"]{scroll-margin-top:110px;padding:4px 0}
 .story article a[id^="cite-"]:target{outline:2px solid var(--link)}
 .story article a.cite-return{display:inline-block;padding:0 6px;text-decoration:none;font-size:17px}
 #catalog .catalog-group.numbers .catalog-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:10px 28px}

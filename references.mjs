@@ -91,7 +91,7 @@ export function formatReferences(html,en,bibliography=''){
     return runs.flatMap(run=>run.length<3?run.map(n=>[n]):[run]).map(ids=>{
       const label=ids.length===1?ids[0]:ids[0]+'–'+ids.at(-1)
       return '<a href="#ref-'+ids[0]+'" aria-label="'+(en?'Source ':'出典')+label+'">['+label+']</a>'
-    }).join(' ')
+    }).join('')
   }
   let fig=0
   const withFigures=body.replace(/<figcaption>.*?<\/figcaption>/gs,caption=>{
@@ -109,7 +109,10 @@ export function formatReferences(html,en,bibliography=''){
       // Keep the citation with the sentence introducing a displayed equation.
       const at=paragraph.search(/(?:\s*(?:<math display="block".*?<\/math>|<span class="cu-eq">.*?<\/span>))+\s*$/s)
       const pos=at<0?paragraph.length:at
-      paragraph=paragraph.slice(0,pos)+`<sup class="data-cite">${marks}</sup>`+paragraph.slice(pos)
+      const text=paragraph.slice(0,pos).trimEnd()
+      const stop=text.match(/[。．.!?！？]+$/u)?.[0]||''
+      const claim=text.slice(0,text.length-stop.length).trimEnd()
+      paragraph=claim+'<sup class="data-cite">'+marks+'</sup>'+stop+paragraph.slice(pos)
     }
     return `<p>${paragraph}</p>`+(note?`<div class="minor">${note}</div>`:'')
   })
