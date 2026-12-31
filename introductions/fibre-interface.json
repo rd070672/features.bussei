@@ -1,0 +1,280 @@
+{
+  "summary": [
+    "樹脂の中で一本の繊維が切れると、その両側はもう役に立たないのでしょうか。切れた端からどれだけ進めば力を担えるかを、二つの実験で考えます。",
+    "When a filament breaks in resin, can the pieces still carry a load? Two experiments show how far you have to go from a broken end to find out."
+  ],
+  "sources": {
+    "gao": [
+      "https://www.mdpi.com/1996-1944/19/16/3514",
+      "Gao et al., Tension–Temperature Synergy in Tailoring Surface Polarity and Interfacial Properties of High-Modulus PAN-Based Carbon Fibers. Materials 19 (2026), 3514, section 2.3.4, Fig. 9 and Table 2."
+    ],
+    "micro": [
+      "https://oak.go.kr/central/journallist/journaldetail.do?article_seq=11295",
+      "Fiber-Matrix Interface Characterization through the Microbond Test. International Journal of Aeronautical and Space Sciences 13 (2012), 282, microbond mechanics and friction."
+    ],
+    "sil": [
+      "https://www.mdpi.com/2504-477X/10/12/673",
+      "Pérez-Hernández et al., Effect of Additional Silanization on the Interfacial Shear Strength of Carbon Fibers with an Epoxy/Silanized Graphene Nanoplatelet Coating in an Epoxy Matrix. Journal of Composites Science 10 (December 2026), 673, Figs. 7–8, Table 3 and Eqs. 2–5."
+    ],
+    "ding": [
+      "https://doi.org/10.1016/j.compositesb.2020.108580",
+      "Ding et al., Enhancing interfacial properties of carbon fiber reinforced epoxy composites. Composites Part B, 108580, single-fibre fragmentation and Eqs. 2–3."
+    ],
+    "test": [
+      "https://www.jstage.jst.go.jp/article/jsms1963/53/6/53_6_667/_article/-char/en",
+      "単一炭素繊維強化プラスチックの繊維破断挙動に及ぼす負荷速度の影響、材料 53（2004）、667、単繊維の破断過程。",
+      "Journal of the Society of Materials Science, Japan 53 (2004), 667, single-fibre fragmentation under tensile loading."
+    ],
+    "kumar": [
+      "https://orbit.dtu.dk/en/publications/weibull-parameters-determined-from-a-comprehensive-dataset-of-ten/",
+      "Kumar et al., Weibull parameters determined from a comprehensive dataset of tensile testing of single carbon fibres. Data in Brief 55 (2024), 110717, gauge length and strength."
+    ],
+    "ct": [
+      "https://www.jstage.jst.go.jp/article/jscm/47/5/47_186/_article/-char/en",
+      "Shoya et al., In-situ Tensile and Fatigue Testing for Detection of Interfacial Debonding between Carbon Fibers and Epoxy Matrix by Synchrotron Radiation X-ray Nano-CT. JSCM 47 (2021), 186, abstract and observations around close fibres."
+    ],
+    "trans": [
+      "https://www.nature.com/articles/s41598-022-12724-1",
+      "X-ray nanoimaging of a transversely embedded carbon fiber in epoxy matrix under loading. Scientific Reports (2022), single-fibre geometry and phase contrast."
+    ],
+    "matsu": [
+      "https://doi.org/10.1016/j.compscitech.2026.111522",
+      "Matsuda and Takahashi, Quantitative analysis of interface crack propagation along a single carbon fiber under off-axis cyclic loading using nanoscopic three-dimensional imaging. Composites Science and Technology (2026), 111522, abstract and loading conditions."
+    ]
+  },
+  "ja": [
+    "## 繊維が何度も切れるのは、樹脂が力を渡すからだ",
+    "透明な樹脂の中に黒い炭素繊維を一本だけ埋めて、樹脂の両端を引っ張る。やがて繊維が切れる。そこで引っ張るのをやめずに顕微鏡をのぞいていると、さきほど切れた繊維が、今度は少し離れた場所で切れる。切れ端の数が増えるほど、樹脂が繊維にしっかり力を伝えている場合がある。{test sil}",
+    "糸の両端を指でつまんで引いたのなら、一度切れた糸はもう引けない。樹脂の中では、糸の側面を何千本もの指がつかんでいるようなものだ。切れた場所では張力が途切れても、切れ端の側面には樹脂が接している。端からどれくらい離れれば、再び切れるほどの力が糸にかかるのだろう。{ding sil}",
+    "## まず一滴の樹脂でつかんでみる",
+    "界面で伝わる力を測る一つの方法は、樹脂と繊維が接する長さを、最初からごく短くしておくことだ。繊維にエポキシ樹脂を一滴付け、硬化させる。繊維は通り抜けるが樹脂の粒は通らない隙間を二枚の刃でつくり、粒を押さえて繊維を引く。マイクロボンド試験と呼ばれる。{micro gao}",
+    "@ifpull",
+    "繊維に沿って樹脂が滑ろうとするのを引き止める力を、接している面積で割る。これが界面の平均せん断応力だ。繊維を直径dの円柱とみなし、樹脂に埋まった長さをℓとする。接触面をはがして広げれば、幅が円周πd、高さがℓの長方形になる。引き抜くときの最大荷重をFとすれば、見かけの界面せん断強度τは次の値だ。{micro gao}",
+    "=ifdrop",
+    "直径7 µm、埋め込み長さ50 µmの糸なら、接触面積は約1100 µm²だ。仮に最大荷重が44 mNなら約40 MPaになる。同じ力を、糸を輪切りにした面積で割ると約1.14 GPaだ。たった一滴の樹脂でも、接触する側面が断面の約29倍あるので、糸には大きな引張応力が生まれる。{gao sil}",
+    "一滴の大きさをそろえるのには理由がある。仮に埋め込み長さが40 µmと60 µmの二つの粒で、最大荷重がともに44 mNだったら、計算した値はそれぞれ約50 MPaと約33 MPaになる。そこで一滴ごとに繊維の直径と樹脂に隠れた長さを測り、接触面積を横軸、最大荷重を縦軸に取ってみる。原点を通る一本の直線に乗れば、その傾きが平均の強度になる。大きな粒だけが直線から外れるなら、樹脂の形や刃の当たり方で荷重の分布が変わっていないかを先に調べたい。{micro gao}",
+    "この試験で測る値には「見かけの」と付けておきたい。樹脂の粒を刃が押す場所と、繊維が粒から抜け出す根元とでは、樹脂の変形の仕方が違う。片端から界面がはがれ始めても、まだ付いている部分と、はがれた後にこすれ合う部分の両方で荷重を支えることがある。最大荷重を記録した瞬間と、最初に界面が離れた瞬間は一致するとは限らない。{micro}",
+    "## ほとんど同じ弾性率の繊維を比べる",
+    "2026年にGaoらが選んだ二つの炭素繊維は、糸だけを引いたときの弾性率が351 GPaと350 GPaだった。片方は2100 Kで繊維束に10 Nの張力をかけ、もう片方は1900 Kで60 Nをかけてつくった。高温に保つ時間はいずれも144秒。熱で炭素の層を成長させる効果と、引っ張る力で向きをそろえる効果を組み合わせた。{gao}",
+    "ここに同じ配合のエポキシ樹脂を付け、埋め込み長さを40〜60 µmの範囲に収めて、120 ℃で三時間硬化させた。引き抜く速さは毎分0.1 mm。こうして測った界面せん断強度は、高温側が35.4 MPa、低温側が48.8 MPaだった。弾性率の差はわずか0.3％ほどだが、力の受け渡しには約38％の差がついた。{gao}",
+    "@ifroutes",
+    "炭素の六角形が広がる面と、網が途切れる縁とを思い浮かべると、この差を考えやすい。面の内側では隣の炭素と結合する相手がそろっている。縁では結合の相手が不足しやすく、酸素を含む官能基などが付く場所になる。電荷が偏った部分には、極性を持つ樹脂の分子が近づく向きによって、強い引力が働く。{gao sil}",
+    "表面の状態を調べるには、性質の異なる液体が糸をどれくらいぬらすかを見る。Gaoらがぬれ方から見積もった表面自由エネルギーは、低温側の方が大きかった。炭素の層の面内方向の広がりは逆に小さかった。同じ面積を小さな網で埋めるほど縁は増えるから、高温で網を大きく育てると樹脂と相互作用できる場所が減る、という説明と整合する。{gao}",
+    "ただし、液体にぬれやすい表面と、硬化した樹脂をはがしにくい表面とでは、効く要因が違う。硬化する前に樹脂が繊維を覆うにはぬれが大事だが、硬化した後に力が加わると、樹脂自体も変形する。液体との接触角だけから、界面の結合を一本切るのに要するエネルギーまで決めることはできない。{gao micro}",
+    "## 切れた端から力を積み上げる",
+    "樹脂の一滴から、最初の透明な板に戻ろう。繊維が切れたところを起点に、片方の切れ端に沿って距離xを測る。切れた面が離れていれば、その面を引っ張る相手はいない。ここで糸の引張応力はゼロだ。少し先に進むと、そこまでの側面で樹脂から受けた力が積み重なる。{ding sil}",
+    "@ifrecover",
+    "長さがごく短い区間を取り出す。左右の断面で引っ張る力の大きさに差があれば、その差は側面に沿って働くせん断力と釣り合う。断面積はπd²を4で割った値、単位長さあたりの側面積はπdだ。後者を前者で割ると、繊維の軸に沿った引張応力σの増え方と、側面のせん断応力τが結びつく。{ding sil}",
+    "=ifslope",
+    "直径が半分なら、同じせん断応力でも引張応力が二倍の速さで立ち上がる。糸を細くすると力をもらう側面も狭くなるが、同じ応力に達するのに必要な力は断面積に比例し、もっと急に小さくなるからだ。逆に、はがれて摩擦もない部分ではτがゼロになり、そこをどれだけ進んでも引張応力は増えない。{ding micro}",
+    "ここから先は、両端から中央までせん断応力の大きさが一定という近似を置く。長さLの断片の中央は、どちらの端からもLの半分だけ離れている。端でゼロだった引張応力は、中央で初めて最大値に達する。この最大値が繊維の引張強度σᵤに届くぎりぎりの長さを、臨界繊維長と呼ぶ。{ding sil}",
+    "=ifcrit",
+    "引張強度を4 GPa、直径を7 µm、せん断応力を40 MPaと仮定すると、必要な長さは350 µmになる。片側の切れ口から見れば、その半分の175 µmで4 GPaまで戻る。荷重が戻る距離と、もう一度切れるために必要な断片の全長とは二倍違う。{ding sil}",
+    "@ifdistance",
+    "たとえば同じ糸が長さ100 µmにまで切れていたら、中央でも1.14 GPaしかかからない。樹脂をさらに伸ばしても、せん断応力が40 MPaで頭打ちならこの値を超えない。繊維は切れず、しかも荷重の一部を担い続ける。これが、細かく切れたところで断片の数が増えなくなる理由の一つだ。{ding sil}",
+    "現実には、樹脂が弾性的に変形しているうちは、繊維と樹脂の伸び方の差に応じて、場所ごとにせん断応力が違う。断片が左右対称で界面も健全なら、中央では左右の区別がないため、せん断応力は向きを反転する途中でゼロを通る。中央まで傾きが一定の三角形は、樹脂のせん断変形が広い範囲で降伏に達した場合を理想化した形だ。{micro ding}",
+    "## 断片の長さから逆算すると何が見えるか",
+    "透明な板の中で起きる破断を数える実験は、単繊維フラグメンテーション試験と呼ばれる。最後の断片の長さから、力の伝わり方を逆算する。これには樹脂が先に割れてしまわず、繊維の破断が十分に進むまで板を伸ばせることが必要だ。{test ding}",
+    "一番単純な見積もりでは、長すぎる断片はまた切れ、最後には臨界長の半分から臨界長までの間に断片が一様に分布すると仮定する。その平均は臨界長の四分の三になる。そこで観測した平均を三分の四倍して臨界長を出す方法がある。破断位置が偏ればこの換算はずれる。断片の分布そのものに関数を当てはめる研究もある。{ding sil}",
+    "2026年12月にPérez-Hernándezらが報告したのは、炭素繊維の表面処理を三段階で比べた実験だ。酸化した糸に、シランで処理した薄いグラフェン片を含む樹脂をまとわせ、さらに表面にシラン処理を施す。この種のシラン化合物は無機物の表面と有機物を化学的につなぐために使われ、ここでは処理をどこまで進めるかを変えた。{sil}",
+    "酸化だけの試料と、最後まで処理した試料とで、断片の長さの分布から得た臨界長は0.939 mmから0.299 mmに縮まった。繊維の直径には電子顕微鏡で38回測った平均の7.00 µmを使った。残る未知数は、長さがわずか0.3 mmほどの炭素繊維を引っ張ると、いくらで切れるかだ。{sil}",
+    "@ifcritical",
+    "## 測れない長さにどの線を延ばすか",
+    "同じ論文で直接つかんで引っ張った糸は、短いものでも6.35 mmあった。そこで著者らは、引張強度が6.35 mmで5707 MPa、25.4 mmで4682 MPaという試験結果を含むデータに直線を当てはめ、短い側に延長した。長さLにmmで表した数値を入れると、強度σᵤの数値がMPaで得られる。{sil}",
+    "=ifextrap",
+    "0.299 mmを代入すると6066 MPaになる。これに直径7.00 µmを掛け、臨界長299 µmの二倍で割れば、約71 MPaだ。上の表の値に戻る。測った長さからは二十倍以上も短い領域に、直線を延ばしている点に注意したい。{sil}",
+    "別の延ばし方も試せる。長い糸ほどどこかに弱い場所を含みやすいという考えに立つと、前の記事で見たように、強度が長さのべき乗に比例する場合がある。同じ著者らが補足の計算に用いたのは、mmで表した長さのマイナス0.1439乗に7570を掛ける関係だ。{kumar sil}",
+    "この関係で0.299 mmの強度を出すと約9006 MPaになり、界面せん断強度の推定値は約105 MPaに跳ね上がる。同じ断片を数えても、外挿の仕方だけで約34 MPaの差が生まれた。酸化だけの試料でも同様に計算すると、約22.5 MPaが約28.5 MPaになる。表面処理によって臨界長が縮まったという観察は、どちらの計算でも変わらない。{sil}",
+    "どちらの推定が実態に近いかを試すには、表面処理を変えた糸をそれぞれ短い間隔でつかんで測りたい。表面に小さな傷が入って糸そのものが弱くなっても、断片は短くなり得るからだ。同じ処理の試料について樹脂の一滴を使う試験も行えば、短い糸の強度を仮定せずに、処理による順位が保たれるかを確かめられる。{micro sil}",
+    "## 一枚の板では隣の糸がある",
+    "樹脂の中の切れ端を観察するとき、長さに加えてもう一つ見たいものがある。端からどこまで樹脂が繊維を離れたかだ。偏光板で挟んだ透明な試料では、力を受けた樹脂の屈折率が光の振動方向によって違ってくる。二方向の光の進みに差が生じ、偏光板を通して見た明るさや色が変わる。{sil}",
+    "Pérez-Hernándezらは、切れた繊維のすぐそばに暗い部分、その周りに明るい領域を観察した。樹脂に応力が伝わる場所が端から少し離れていると解釈できる。ただし光が通る厚みや偏光板の角度でも暗く見えるので、暗い範囲をそのままはがれの長さとして測るのは難しい。{sil}",
+    "そこで役立つのが、試料を回転させながら放射光X線で透視し、内部を立体的に復元する方法だ。Shoyaらは炭素繊維が互いに近い場所から界面のはがれが始まる様子を捉えた。X線が吸収される量の差だけでは見えにくかった隙間が、試料を通る波の位相の変化を使った高分解能の撮影では見えた。{ct trans}",
+    "2026年にはMatsudaとTakahashiが、一本の繊維を斜め方向から繰り返し負荷する試料で、界面の亀裂が進む様子を三次元で追った。試験片にかけた最大応力は50 MPaと60 MPaで、いずれも報告された降伏応力70 MPaを下回る。これらは試験片全体に対する応力で、先ほど繊維の側面積で割った値とは、同じMPaでも分母が違う。{matsu}",
+    "冒頭の糸が二度目に切れたのは、一度目の切れ口から離れたところで樹脂が糸を再び引いたからだ。実際の積層板では、切れた糸が手放した荷重の一部を隣の糸が受け取る。隣までの樹脂が薄い場所や、糸の向きが変わる層の境目で、その荷重を受け渡せなくなったらどうなるか。次は、繊維一本から板の厚みへと視野を広げよう。{ct ding}"
+  ],
+  "en": [
+    "## A filament breaks again because the resin loads it again",
+    "Embed one black carbon filament in a transparent strip of resin. Pull on the strip until the filament snaps. Keep pulling and look through a microscope. The broken filament breaks again some distance away. In this experiment, more fragments can actually be evidence that the resin transfers load effectively.{test sil}",
+    "Hold a thread between two fingers and the pull ends at the first break. Resin acts like thousands of fingers gripping the sides. Tension vanishes at a fresh break, but the resin remains in contact farther along each piece. How far from the break can the load build up enough for a second failure?{ding sil}",
+    "## Start with a grip one droplet long",
+    "One way to measure load transfer is to keep the initial contact very short. Cure a droplet of epoxy around a fibre. Two blades leave a gap wide enough for the filament but too narrow for the drop. Pull the fibre while the blades hold the drop. This is a microbond test.{micro gao}",
+    "@ifpull",
+    "Divide the force resisting slip by the contact area for the average interfacial shear stress. Treat the fibre as a cylinder of diameter d with an embedded length ℓ. Unroll the contact surface and it forms a rectangle of width πd and height ℓ. For peak pull force F, the apparent interfacial shear strength τ is given below.{micro gao}",
+    "=ifdrop",
+    "For a 7 µm filament embedded over 50 µm the contact area is about 1,100 µm². A hypothetical peak force of 44 mN gives about 40 MPa. Divide that same force by the fibre cross-section and it gives about 1.14 GPa. Even a tiny drop grips about 29 times the cross-sectional area.{gao sil}",
+    "Drop size matters. If two drops cover 40 and 60 µm and both give 44 mN, the estimates are about 50 and 33 MPa. Measure the diameter and embedded length for each drop and plot peak force against contact area. A straight line through the origin would give an average strength from its slope. A deviation confined to large drops would prompt a check on shape and blade contact.{micro gao}",
+    "The word apparent matters. Resin deforms differently under the blades and where the fibre emerges. Once debonding starts at one end, the bonded region and friction in the separated region can both carry load. The first local separation need not coincide with peak force.{micro}",
+    "## Two fibres with almost identical stiffness",
+    "Gao and colleagues selected two carbon fibres in 2026 with axial moduli of 351 and 350 GPa. One tow was held under 10 N at 2,100 K and the other under 60 N at 1,900 K. Both spent 144 seconds in the hot stage. Heat promotes layer growth while tension helps align the structure.{gao}",
+    "The team applied the same epoxy formulation over 40–60 µm, cured it for three hours at 120 °C and pulled at 0.1 mm per minute. The hotter route gave 35.4 MPa in interfacial shear and the cooler route 48.8 MPa. A difference of only about 0.3% in modulus accompanied a 38% difference in apparent shear strength.{gao}",
+    "@ifroutes",
+    "Think of a sheet of carbon hexagons and its edges. Interior atoms have neighbours all around. At the edge, unsatisfied bonds offer sites for groups containing oxygen. Polar groups in the resin can interact strongly with these uneven charge distributions when they approach in favourable orientations.{gao sil}",
+    "How well different probe liquids wet the fibre gives a measure of surface energetics. The cooler route gave a higher estimated surface free energy and smaller in-plane carbon domains. Smaller sheets have more edge per unit area. The observations fit the idea that coarsening can reduce the sites available to interact with resin.{gao}",
+    "Wetting a surface and separating a cured joint involve different processes. Wetting helps resin cover a fibre before cure. The solid resin itself deforms when loaded afterwards. Contact angles alone cannot identify the energy of an individual bond at the interface.{gao micro}",
+    "## How axial stress builds from a broken end",
+    "Return from the droplet to the transparent strip. Measure distance x along a fragment from a fresh break. Nothing pulls on the exposed face of an open break, so axial stress there is zero. Farther in, the load transferred over the intervening side surface accumulates.{ding sil}",
+    "@ifrecover",
+    "Take a short segment. The difference between the axial forces on its ends is balanced by shear on its side. The cross-section is πd² divided by four, while the side area per unit length is πd. Their ratio relates the rise of axial stress σ to interfacial shear stress τ.{ding sil}",
+    "=ifslope",
+    "Halve the diameter and axial stress builds twice as fast at a given shear stress. A thinner filament has less surface to receive force, but the force required for the same axial stress falls faster, with area. In a frictionless debonded region τ vanishes and no further axial stress builds up.{ding micro}",
+    "Now assume constant shear magnitude from each end to the middle. The centre of a fragment of length L is half a length from either end. Axial stress rises from zero to a maximum there. The shortest fragment for which this maximum reaches fibre strength σᵤ defines a critical length.{ding sil}",
+    "=ifcrit",
+    "With an assumed strength of 4 GPa, diameter of 7 µm and shear stress of 40 MPa, the critical length is 350 µm. From one break it takes only 175 µm to regain 4 GPa. The recovery distance on one side is half the full length required for another break.{ding sil}",
+    "@ifdistance",
+    "If the same fibre is reduced to 100 µm, its centre can reach only 1.14 GPa. Further stretching the resin cannot raise this value if shear is capped at 40 MPa. The fragment remains intact and still takes part of the load. This explains how the fragment count can reach a plateau.{ding sil}",
+    "In elastic resin, differences in local displacement between fibre and matrix give a varying shear stress. In a symmetric, intact fragment the shear passes through zero as it reverses at the centre. A triangular axial profile with constant slopes idealises extensive yielding in shear.{micro ding}",
+    "## Reading the fragments in reverse",
+    "The transparent strip experiment is a single-fibre fragmentation test. The final lengths are used to infer load transfer. The resin must stretch far enough for fragmentation to run its course before the strip itself fails.{test ding}",
+    "A simple estimate assumes that long pieces keep breaking until lengths are uniformly distributed between half the critical length and the full critical length. The mean is then three quarters of the critical length. Multiplying the observed mean by four thirds inverts that assumption. Biased break locations change this conversion. Other studies fit the fragment distribution directly.{ding sil}",
+    "In December 2026 Pérez-Hernández and colleagues compared three surface treatments. They started with oxidised fibres, added a resin coating containing silane-treated graphene nanoplatelets and tested an additional silane treatment. Silanes are often used to couple inorganic surfaces with organics. Here the team varied how far the treatment sequence went.{sil}",
+    "From the oxidised fibre to the fully treated fibre, the critical length inferred from the fragment distribution fell from 0.939 to 0.299 mm. The diameter used was the mean of 38 electron microscopy measurements, 7.00 µm. A question remains. How strong is a filament just 0.3 mm long?{sil}",
+    "@ifcritical",
+    "## Which line should extend beyond the data?",
+    "The shortest directly tested filament in the study was 6.35 mm long. The authors fitted a straight line to results including 5,707 MPa at 6.35 mm and 4,682 MPa at 25.4 mm and extended it to shorter lengths. Here L is the numerical length in mm and σᵤ the numerical strength in MPa.{sil}",
+    "=ifextrap",
+    "At 0.299 mm the estimate is 6,066 MPa. Multiply by 7.00 µm and divide by twice 299 µm to recover about 71 MPa in the table. This extends the line to a length more than twenty times shorter than the shortest direct test.{sil}",
+    "There is another extrapolation. If longer fibres are more likely to contain a critical flaw, strength can follow a power of length, as in the preceding article. The same authors also considered a power law with length in mm, an exponent of −0.1439 and a prefactor of 7,570 MPa.{kumar sil}",
+    "At 0.299 mm this gives about 9,006 MPa, lifting the inferred interface strength to about 105 MPa. The same fragments yield a difference of about 34 MPa simply through extrapolation. For the oxidised fibre, 22.5 MPa becomes about 28.5 MPa. Both models preserve the finding of shorter critical lengths with treatment.{sil}",
+    "A discriminating test would measure shorter gauge lengths separately for every treatment. A surface flaw that weakens the filament can also shorten the fragments. Parallel droplet tests on the same treatments could check whether the ranking persists without assuming a short-length tensile strength.{micro sil}",
+    "## In a laminate every fibre has neighbours",
+    "There is another length worth observing. How far has the resin separated from the broken end? Stressed transparent resin can have different refractive indices for two polarisations. The resulting phase difference changes the brightness and colour seen through crossed polarisers.{sil}",
+    "Pérez-Hernández and colleagues saw dark zones close to broken ends with brighter regions around them. Transfer may resume some distance from the end. Thickness and polariser orientation also affect darkness, so the dark length alone is an unreliable measure of debonding.{sil}",
+    "Synchrotron tomography reconstructs the volume from projections at many angles. Shoya and colleagues saw separation initiate where fibres were close together. High-resolution imaging sensitive to X-ray phase changes revealed gaps that were hard to see in absorption images.{ct trans}",
+    "In 2026 Matsuda and Takahashi tracked a crack in three dimensions under cyclic loading off the fibre axis. Peak specimen stresses of 50 and 60 MPa were both below the reported yield stress of 70 MPa. These are nominal specimen stresses. The droplet test also reports MPa but uses a different area.{matsu}",
+    "The second break occurred because the resin reloaded the fibre away from the first break. In a laminate some of that load passes to neighbouring fibres. What if transfer fails across a thin resin gap or between plies running in different directions? The next step takes us from one filament to the thickness of a panel.{ct ding}"
+  ],
+  "figures": {
+    "ifpull": {
+      "kind": "diagram",
+      "title": [
+        "繊維だけを隙間から引き出す",
+        "Pulling a filament between two blades"
+      ],
+      "caption": [
+        "樹脂に埋まった長さを繊維に沿って測る。粒の最も太いところの幅とは異なる。",
+        "Measure the embedded length along the fibre, independently of the width of the drop."
+      ],
+      "refs": "micro gao",
+      "args": []
+    },
+    "ifroutes": {
+      "kind": "table",
+      "title": [
+        "同じ樹脂で比べた二つの繊維",
+        "Two fibres in the same resin"
+      ],
+      "caption": [
+        "張力は繊維束に加えた値。表面自由エネルギーはぬれの測定から推定。",
+        "Tension applied to the tow. Surface free energy inferred from wetting."
+      ],
+      "refs": "gao",
+      "args": [
+        [
+          "測定量|Quantity",
+          "2100 K",
+          "1900 K"
+        ],
+        [
+          [
+            "張力|Tension",
+            "10 N",
+            "60 N"
+          ],
+          [
+            "弾性率|Modulus",
+            "351 GPa",
+            "350 GPa"
+          ],
+          [
+            "面内寸法|Domain size",
+            "8.23 nm",
+            "6.55 nm"
+          ],
+          [
+            "表面自由エネルギー|Surface energy",
+            "23.6 mN/m",
+            "26.3 mN/m"
+          ],
+          [
+            "界面せん断強度|Interface strength",
+            "35.4 MPa",
+            "48.8 MPa"
+          ]
+        ]
+      ]
+    },
+    "ifrecover": {
+      "kind": "diagram",
+      "title": [
+        "両側から引かれる一本の断片",
+        "One fragment pulled from both sides"
+      ],
+      "caption": [
+        "矢印は樹脂が糸を引く向き。側面のせん断応力の大きさを一定としたときの軸方向の応力も示した。",
+        "Arrows show resin traction. Axial stress is drawn for constant shear magnitude."
+      ],
+      "refs": "ding sil",
+      "args": []
+    },
+    "ifdistance": {
+      "kind": "trial",
+      "title": [
+        "切れ端から何µmで力が戻るか",
+        "How far from a break?"
+      ],
+      "caption": [
+        "引張強度4 GPa、せん断応力40 MPaを仮定。両方の棒の上限は500 µm。",
+        "Assumed tensile strength 4 GPa and interfacial shear 40 MPa. Both scales end at 500 µm."
+      ],
+      "refs": "sil ding",
+      "args": [
+        "繊維の直径|Fibre diameter",
+        4,
+        10,
+        0.5,
+        7
+      ]
+    },
+    "ifcritical": {
+      "kind": "table",
+      "title": [
+        "同じ直径で異なる臨界長",
+        "Critical lengths at a common diameter"
+      ],
+      "caption": [
+        "原論文の表3。左から処理、分布から得た臨界長、直線で外挿した繊維強度、逆算した界面せん断強度。",
+        "From Table 3. Critical length from fragments, fibre strength by linear extrapolation and inferred interfacial shear strength."
+      ],
+      "refs": "sil",
+      "args": [
+        [
+          "処理|Treatment",
+          "長さ|Length",
+          "繊維|Fibre",
+          "界面|Interface"
+        ],
+        [
+          [
+            "酸化|Oxidised",
+            "0.939 mm",
+            "6030 MPa",
+            "22.50 MPa"
+          ],
+          [
+            "被覆|Coated",
+            "0.568 mm",
+            "6051 MPa",
+            "37.33 MPa"
+          ],
+          [
+            "追加処理|Extra silane",
+            "0.299 mm",
+            "6066 MPa",
+            "70.91 MPa"
+          ]
+        ]
+      ]
+    }
+  }
+}

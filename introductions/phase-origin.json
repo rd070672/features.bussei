@@ -1,0 +1,262 @@
+{
+  "summary": [
+    "抵抗が三桁も下がったのは、合成を狙った結晶の性質でしょうか。LK-99をめぐる追試から、試料の中で電流が選んだ経路をたどります。",
+    "A sample loses more than three orders of magnitude in resistivity. Which crystal carried the current? Replication studies of LK-99 offer a way to find out."
+  ],
+  "sources": {
+    "zhu": [
+      "https://www.sciencedirect.com/science/article/pii/S2590238523005647",
+      "Zhu et al., First-order transition in LK-99 containing Cu₂S. Matter (2023), Figs. 1–3, comparison of Cu₂S and two mixtures."
+    ],
+    "claim": [
+      "https://arxiv.org/abs/2307.12008",
+      "Lee, Kim & Kwon, The First Room-Temperature Ambient-Pressure Superconductor, arXiv:2307.12008 (2023), original claim, preprint."
+    ],
+    "hab": [
+      "https://arxiv.org/abs/2311.03558",
+      "Habamahoro et al., Replication and study of anomalies in LK-99, arXiv:2311.03558 (2023), summary of transport and magnetism, preprint."
+    ],
+    "wire": [
+      "https://www.tek.com/ko/documents/product-article/keithley-low-level-measurements-handbook---eighth-edition",
+      "Keithley, Low Level Measurements Handbook, chapter 3, four-wire measurements and cancellation of thermoelectric EMFs."
+    ],
+    "nist": [
+      "https://www.nist.gov/pml/nanoscale-device-characterization-division/popular-links/hall-effect/resistivity-and-hall",
+      "NIST, Resistivity and Hall Measurements, sample uniformity and contact geometry."
+    ],
+    "mobile": [
+      "https://www.nature.com/articles/s41467-019-11229-2",
+      "Room-temperature superionic-phase nanocrystals synthesized with a twinned lattice. Nature Communications (2019), bulk and nanocrystalline copper sulphide."
+    ],
+    "kim": [
+      "https://snu.elsevierpure.com/en/publications/a-resistivity-anomaly-at-380-k-in-reproduced-lk-99/",
+      "Kim et al., A resistivity anomaly at 380 K in reproduced LK-99. Progress in Superconductivity and Cryogenics 25 (2023), abstract."
+    ],
+    "pure": [
+      "https://arxiv.org/abs/2308.06256",
+      "Puphal et al., Single crystal synthesis, structure, and magnetism of Pb₁₀₋ₓCuₓ(PO₄)₆O. Author manuscript, arXiv:2308.06256v2 (2023), single-crystal controls."
+    ],
+    "glass": [
+      "https://journals.aps.org/prb/abstract/10.1103/k3xs-6hyt",
+      "Teknowijoyo et al., Glassy magnetic freezing of interacting clusters in materials related to the LK-99 family. Physical Review B 114, 014510 (2026), magnetic memory and CuS."
+    ],
+    "iop": [
+      "https://english.iop.cas.cn/rh/rp/202311/t20231127_645009.html",
+      "Institute of Physics, Chinese Academy of Sciences (2023), report on Zhu et al., resistivity and susceptibility hysteresis."
+    ],
+    "freq": [
+      "https://www.nature.com/articles/s41467-017-00905-w",
+      "Coulomb spin liquid in anion-disordered pyrochlore Tb₂Hf₂O₇. Nature Communications (2017), definition of the Mydosh parameter in the AC susceptibility analysis."
+    ]
+  },
+  "ja": [
+    "## わずか4.1 Kの間に抵抗率が二千分の一になる",
+    "試料を冷やす。385.6 Kで13.7 Ω·cmだった抵抗率が、381.5 Kでは0.006 Ω·cmになった。縦軸に目盛りを等間隔に振ったグラフなら、折れ線はほとんど垂直に落ち、横軸に張り付いて見える。この試料の正体は、室温での超伝導が話題になった銅を含む鉛アパタイトを調べるために、比較用に測った硫化銅だった。{zhu}",
+    "2023年にLeeらが査読前の論文で、LK-99と名付けた材料が常圧で室温を超えても超伝導を示すと主張した。発表をきっかけに、各地の研究者がよく似た原料で試料を作り、温度を変えて抵抗や磁化を測り始めた。後に分かったのは、特徴的な信号を再現できたことと、それを鉛アパタイトの性質として説明できることの間に、大きな隔たりがあったことだ。{claim hab pure}",
+    "AIで候補を選ぶ実験でも、予測通りの温度に変化が出れば、その候補に測定値を添えて学習に戻したくなる。ところが、回折で最も多く見つかった結晶と、電気を運んだ結晶は一致しないことがある。試料に流した電流がどこを通ったのか。途中で電流の通り道を変えたら、最初の判断はどう変わるだろう。{zhu kim}",
+    "@jump",
+    "二つの抵抗率を割ると、変化の倍率は約2283倍になる。高温側を紙の上で10 cmの高さに描けば、低温側の高さは約44 µm。細いペンで引いた線の中に隠れる。それでも、もとの表に戻ればゼロから離れた値が読める。最初の作業は、ゼロ付近を拡大し、装置がどこまで小さな電圧を読めたかを確認することだ。{zhu wire}",
+    "## 電圧計が読んだゼロの幅",
+    "細長い試験片の両端から電流を流し、その内側に取り付けた二本の端子で電圧を測る。電圧計の入力抵抗が十分大きければ、内側の導線にはほとんど電流が流れない。外側の接点や導線で電圧が下がっても、その分を測定区間から外せる。これが四端子法の利点だ。{wire nist}",
+    "@fourpins",
+    "ただし、金属の線を試料に付けた二か所に温度差があれば、電流を流さなくても熱起電力が生じうる。冷却中には片側の接点だけが先に冷えるかもしれない。そこで、温度がほとんど変わらない短い間に、電流の向きを反転して二回電圧を読む。{wire}",
+    "=reversei",
+    "正の向きと負の向きで測った電圧の差を、電流の大きさIの二倍で割る。試料の抵抗による電圧は符号が逆になるので、引き算で二倍になる。電流の向きに関係なく一定の熱起電力は消える。一方、接点の温度差が測定の途中で変われば、その変化分は残る。電流を増やしたときの発熱にも注意が要る。{wire}",
+    "=barres",
+    "抵抗Rに、電流が通る断面積Aを掛け、電圧端子の間隔Lで割ると抵抗率ρになる。例えば端子間隔2 mm、断面積1 mm²の一様な棒で、電流が1 mA、反転処理後に識別できる電圧の大きさが10 nVだと仮定しよう。このとき分解できる抵抗の目安は10 µΩ、抵抗率なら0.0000005 Ω·cmだ。{wire nist}",
+    "冒頭の低温側の値は、この仮想的な装置の目安の一万二千倍もある。逆に、目安より小さい値しか得られなければ、測定条件を添えて上限を報告する。ゼロと区別できない範囲の幅は試料の形でも変わる。ここまでは棒の断面をくまなく電流が通ると仮定した。次はこの仮定を外してみる。{zhu wire}",
+    "## 断面の1％に電流が集まる",
+    "粉を押し固めて作った試料を輪切りにしたとき、断面の99％を占める相を主相と呼ぼう。残る1％は、主相よりも電気を通しやすい別の結晶だとする。この第二相をどこに置くかで、外から測った抵抗率は大きく変わる。極端な二通りを紙の上に描けば、その理由が分かる。{nist zhu}",
+    "=shunt",
+    "まず第二相を、棒の両端を結ぶ細い筋にして置く。長さが同じで両端の電圧も等しいから、二つの相には同じ電場がかかる。全体の導電率σは、それぞれの導電率を断面積の割合で重み付けした平均になる。添字の1を主相、2を第二相とし、第二相の割合をfとした。導電率は抵抗率の逆数だ。{nist}",
+    "@bypass",
+    "第二相の導電率を主相の一万倍と仮定する。断面積が百分の一しかなくても、第二相が担う電流は、全断面が主相だった場合の百倍になる。残った主相の分を足すと全体で100.99倍。そのうち細い筋一本を通る電流が約99％を占める。X線回折ではやっと見つけられるような相が、端子間の電圧をほとんど決めてしまう。{nist zhu}",
+    "=seriesrho",
+    "次に同じ体積の第二相を薄い板にまとめて、電流が横切る向きに差し込む。今度は、どちらの相にも同じ電流が流れる。長さの割合を重みにして抵抗率を平均する直列つなぎになる。第二相が全長の1％なら、主相だけのときと比べて抵抗率は約99％も残る。並列のときに約1％にまで減ったのとは対照的だ。{nist}",
+    "@currentpath",
+    "実際の焼結体には、粒と粒の間に入り込む細い筋も、途中で切れて孤立した粒もある。さらに粒の接点には抵抗がある。二通りの計算ではこの抵抗を無視した。それでも、化学分析で求めた各相の量だけから、元の物質の抵抗率を逆算することが難しい理由は見えてくる。{zhu kim}",
+    "一本の筋が電極と接していれば、電流を流す端子を別の面に移しただけで測定値が動く可能性がある。逆に、どの方向から測っても抵抗が小さいからといって主相を通ったとは限らない。第二相が粒界を伝って三次元に連なれば、いくつもの方向に電気の流れる経路ができる。{nist zhu}",
+    "## 反対向きに温度を掃くと何が残ったか",
+    "冒頭の抵抗率を測ったZhuらは、硫化銅の一種であるCu₂Sに加え、鉛アパタイトとCu₂Sを含む二種類の試料を調べた。粉末回折でCu₂Sの寄与が大きい方の試料S2では、約370 Kで抵抗率が急に下がった。ところが下がった後もゼロ抵抗は確認されず、温めたときと冷やしたときとで変化する温度がずれた。{zhu iop}",
+    "Cu₂Sだけを測った場合にも、両方向のずれは13.1 Kに及んだ。温度を上げていくときに通る曲線と、下げていくときに通る曲線が一致しない現象を熱ヒステリシスという。高温の状態と低温の状態が入れ替わるとき、最初の小さな領域ができるまでに、余分に加熱したり冷やしたりする必要があると、こうした履歴が生じる。{zhu iop}",
+    "この付近でCu₂Sには、低温の単斜晶と高温の六方晶の間を行き来する構造の変化がある。高温側では硫黄の作る骨組みの中を、銅イオンが複数の場所を渡って動き回れる。冷やして銅の占める場所に秩序が生まれると、電荷を運ぶ電子や正孔が感じる周期的な電位も、散乱を受ける環境も変わる。{mobile zhu}",
+    "銅イオンの動きが活発になる高温側で、冒頭の試料の抵抗率はむしろ高かった。イオンの移動の速さと、端子から流し続けられる電流の大きさは別に測る必要がある。電極がイオンを通さなければ、イオンが片側に集まった後で電流への寄与は変わる。抵抗率の二点だけでは、電子の数が変わったのか、移動のしやすさが変わったのかも分けられない。{mobile zhu}",
+    "別の研究室では、Kimらが再合成した試料に、全体として半導体的な電気伝導と、380 K付近の異常を見つけた。銅の数が厳密に二個から少しずれた硫化物を原因の候補に挙げている。温度が近いという点でZhuらの解釈を支える一方で、異常がどの試料でも同じ温度に出るわけではないことも分かる。{kim zhu}",
+    "温度のずれには測定上の原因もある。温度計が試料から離れていると、急いで冷やしたときに試料の方がまだ温かく、昇温時には関係が逆になる。まず温度を変える速さを落とし、試料のすぐそばで温度を測る。さらに、同じ試料の回折線が入れ替わる温度と電圧が急に変わる温度を、上り下りの両方で突き合わせる。ここまで一致すれば、たまたま近い温度で別の変化が起きたという説明は難しくなる。{zhu iop}",
+    "## 主相だけを取り出したらどうなるか",
+    "硫化銅を含む試料で急減が再現できても、目的の相が同時に別の転移を起こした可能性はまだ残る。そこで発想を逆にする。目的の相だけを取り出し、先ほどの特徴がどれだけ残るかを調べる。{pure hab}",
+    "Puphalらは、銅が鉛の席の一部を占めるアパタイトを単結晶として育てた。組成式で鉛十個のうちおよそ一個分を銅で置き換えた結晶で、光を通し、電気的には強い絶縁性を示した。2 Kから800 Kまでの磁化測定でも、転移を示す異常は観察されなかった。急減が起きた温度は、この測定範囲に十分入っている。{pure}",
+    "@controls",
+    "ただし、結晶の中で銅の分布にはむらが見つかっている。単結晶化する過程で粒界が消えれば、粒界だけにできる状態も一緒に失われる。単結晶で異常が消えたことは、狙った組成の結晶全体に共通する性質だという説明には不利だが、あらゆる界面の可能性を一度に否定する実験にはならない。{pure claim}",
+    "この試料を追試の成否だけで分類したら、単結晶の実験は「失敗」の一語で片付いてしまう。実際には、焼結体から何を取り除くと異常が消えるかを示す、大切な対照になった。同じ順序で原料を混ぜ、同じ時間だけ焼く実験は、手順を繰り返したときの再現性を問う。作り方を大きく変えて一つの相を育てる実験は、その信号が特定の結晶構造に伴うかを問う。二つの実験が答えた問いは違う。{pure hab}",
+    "もし界面に由来すると考えるなら、原料の組成をそろえたまま結晶粒の大きさを変え、試料の体積あたりの界面の面積を変えてみる。似た形の粒で直径を半分にすれば、一粒の表面積は四分の一、粒の数は八倍になる。界面の総面積はおよそ二倍だ。その変化に合わせて信号も増えるかを調べるには、粒界にたまる第二相の量も測る必要がある。{pure zhu}",
+    "## 磁化の異常は何が動いた証拠か",
+    "抵抗が測定限界より小さくても、細い経路一本で二つの端子がつながれば、試料の大半が何でできているかは分からない。そこで弱い外部磁場をかけ、磁場を内部から排除する応答も調べる。ここで知りたいのは、磁化の符号に加え、どれほど広い範囲から磁束が排除されたかだ。試料の形と、電流が閉じた輪を作れるかどうかも効いてくる。{pure hab glass}",
+    "2026年にTeknowijoyoらは、水熱法で作った銅を含むアパタイト系の試料に、室温より低いところで再現性のある磁化の異常を見つけた。これは冒頭の380 K付近の抵抗率変化とは別の観測だ。磁場の向きを周期的に入れ替える速さを変えて調べたところ、一つの指標だけなら超伝導体の磁束の集団が動きにくくなる場合に近い値になった。{glass}",
+    "=peakdrift",
+    "添字のfは磁化率の山に対応する。Φは、交流磁場の周波数νを十倍にしたとき、磁化率の山が現れる温度が、基準の温度に比べてどれだけ動くかを表す量だ。仮に10 Hzで50 K、1000 Hzで52 Kに山があるなら、周波数は二桁上がり、温度の変化は4％だから、一桁あたり0.02となる。この数字は応答の時間尺度を反映するが、何が動いたかまでは教えない。{freq glass}",
+    "直流磁場への応答、磁場の強さを変えた結果、途中で温度を保った履歴が後の磁化に残る効果まで合わせると、著者らが支持したのは、相互作用する磁性の集団が次第に動けなくなるという説明だった。組成と構造の分析から、主な原因として挙げたのは銅藍、化学式でCuSである。高温側の抵抗率で問題になったCu₂Sとは銅と硫黄の比も違う。{glass zhu}",
+    "同じ「硫化銅」という名前で二つを一緒に扱えば、温度も測った量も違う実験を無理につなぐことになる。組成を分析する際も、硫黄の存在を確かめたところからもう一歩進んで、銅との比率を測り、回折で候補を絞る。さらに局所的な測定なら、分析装置が信号を拾う範囲よりも筋の幅が細くないかを確認する。主相を一緒に測り込めば、細い筋の組成まで平均されてしまう。{glass zhu}",
+    "最初に見た二千倍を超える変化は、硫化銅だけで起きた。新しい候補を一つ測り終えたとき、学習用の表にはまず「この試料のこの端子間で測った値」として残したい。次に同じ場所の組成を地図にして、硫黄の多い筋を横切る端子と避ける端子で比べる。目的の相の値として登録するのは、どの相を通った電流かを説明できてからだ。{zhu pure}"
+  ],
+  "en": [
+    "## A two-thousandfold drop in just 4.1 K",
+    "On cooling by just 4.1 K the resistivity fell from 13.7 Ω·cm at 385.6 K to 0.006 Ω·cm at 381.5 K. On a linear plot the trace would plunge and appear to merge with the axis. The specimen was copper sulphide, measured as a control in the investigation of a much publicised copper-substituted lead apatite.{zhu}",
+    "In a 2023 preprint Lee and colleagues claimed superconductivity above room temperature at ambient pressure in a material they called LK-99. Laboratories prepared related samples and measured resistance and magnetisation against temperature. Some striking signals proved reproducible. Assigning them to the lead apatite was a much harder test.{claim hab pure}",
+    "In a machine-guided search it is tempting to put a measured transition straight back into training if its temperature matches a prediction. The dominant crystal by diffraction need not carry most of the current. What path did the current take, and how would changing that path affect the assignment?{zhu kim}",
+    "@jump",
+    "The ratio is about 2,283. If the higher value occupies 10 cm on paper, the lower one occupies about 44 µm, less than the width of a fine pen stroke. A finite value survives in the data. Zoom in and ask how small a voltage the instrument could resolve.{zhu wire}",
+    "## How wide is a zero reading?",
+    "Pass current between the ends of a bar and sense voltage at two contacts inside them. A high-input-resistance meter draws very little current through its leads. Voltage drops at the outer contacts and in the current leads fall outside the measured interval. This is the advantage of a four-terminal measurement.{wire nist}",
+    "@fourpins",
+    "A temperature difference between the two junctions can generate a thermoelectric voltage even at zero current. One contact may cool faster than the other. Reverse the current and read the voltage twice before the temperatures have changed appreciably.{wire}",
+    "=reversei",
+    "Subtract the two voltages and divide by twice the current magnitude I. The resistive voltage changes sign and doubles on subtraction. A constant thermoelectric offset cancels. A drift in the junction temperatures between readings survives, and larger currents can heat the specimen.{wire}",
+    "=barres",
+    "For a uniform bar, multiply resistance R by cross-sectional area A and divide by probe spacing L for resistivity ρ. Take a 2 mm spacing, area of 1 mm², current of 1 mA and a resolvable signal of 10 nV after reversal. They give a resistance scale of 10 µΩ, or 0.0000005 Ω·cm.{wire nist}",
+    "The lower value in the opening example is 12,000 times this illustrative scale. For an unresolved voltage one should instead state a bound with the measurement conditions. Even that bound depends on geometry. So far we have assumed that current fills the cross-section uniformly. What happens if it does not?{zhu wire}",
+    "## When one per cent of the bar carries nearly all the current",
+    "Imagine a pressed powder bar whose main phase occupies 99% of a cross-section. The remaining 1% is another crystal with much higher conductivity. Its arrangement can transform the resistance seen from outside. Two limiting geometries show why.{nist zhu}",
+    "=shunt",
+    "First make the second phase a narrow stripe joining the two ends. Equal lengths and equal end voltages give both phases the same field. The overall conductivity σ is an area-weighted average, with subscripts 1 and 2 for the main and second phases and f the second fraction. Conductivity is reciprocal resistivity.{nist}",
+    "@bypass",
+    "Suppose phase 2 conducts 10,000 times better. With only 1% of the area it carries 100 times the current that an entire bar of phase 1 would carry under the same voltage. The main phase brings the total to 100.99. About 99% of the current runs in the stripe. A phase difficult to detect by diffraction could dominate transport.{nist zhu}",
+    "=seriesrho",
+    "Now put the same volume in a sheet spanning the whole cross-section, perpendicular to current. Both phases carry the same current. The series resistivity is a length-weighted average. At a 1% length fraction about 99% of the original resistivity remains, compared with about 1% in the parallel geometry.{nist}",
+    "@currentpath",
+    "A sintered pellet can contain filaments along grain boundaries as well as isolated particles. Contacts between grains add resistance, neglected here. Even these elementary limits show why phase amounts alone cannot recover the resistivity of the intended material.{zhu kim}",
+    "If one stripe reaches a contact, moving the current leads to a different face can change the result. Low resistance in every direction would still allow a connected network of secondary material along grain boundaries.{nist zhu}",
+    "## What changed on reversing the temperature sweep?",
+    "Zhu and colleagues studied Cu₂S and two specimens containing both lead apatite and Cu₂S. Sample S2, with the greater Cu₂S contribution in diffraction, showed a sharp resistivity drop near 370 K. They did not observe zero resistance. The change occurred at different temperatures on warming and cooling.{zhu iop}",
+    "In Cu₂S alone the reported separation was 13.1 K. The different paths followed on warming and cooling constitute thermal hysteresis. If formation of the first nucleus of the new state requires extra heating or cooling, a transition can show such a lag.{zhu iop}",
+    "Cu₂S undergoes a structural change here between a low-temperature monoclinic phase and a high-temperature hexagonal phase. At high temperature copper ions move among sites in a sulphur framework. Ordering of the copper sites on cooling can change the periodic potential and scattering experienced by electrons and holes.{mobile zhu}",
+    "The hotter state in the opening experiment had higher resistivity despite greater ionic mobility. Ion motion and sustained current through external terminals require separate probes. With blocking electrodes the ionic contribution evolves as ions accumulate. Two resistivity values cannot separate changes in electronic carrier density from changes in mobility either.{mobile zhu}",
+    "Kim and colleagues independently observed predominantly semiconducting transport with an anomaly near 380 K. They suggested copper sulphide with a small departure from the ideal copper content. The temperature lends support to the interpretation by Zhu and colleagues but varies across specimens.{kim zhu}",
+    "An offset can also arise from the measurement. A remote sensor can run ahead of the specimen on cooling, with the reverse effect on heating. Slow the ramp and measure temperature close to the sample. Then track diffraction and voltage on the same specimen in both directions. Coincident changes on both sweeps would make accidental overlap harder to explain.{zhu iop}",
+    "## What survives in an isolated crystal?",
+    "Reproducing a drop in a sample containing copper sulphide still leaves open a coincident transition of the intended phase. Reverse the approach. Isolate the intended phase and look for the same signature.{pure hab}",
+    "Puphal and colleagues grew single crystals of lead apatite with approximately one copper per ten nominal lead sites. The crystals were transparent and highly insulating. Magnetisation measurements from 2 to 800 K revealed no transition anomaly. The temperature range included the sharp transport changes in the mixtures.{pure}",
+    "@controls",
+    "The copper distribution within those crystals was uneven. Growing a single crystal also removes grain boundaries and any states confined to them. This is strong evidence against a property common to the bulk of the intended crystal, while leaving interface-specific hypotheses for separate tests.{pure claim}",
+    "A simple success label would discard the single crystal as a failed replication. In fact it is a control that removes parts of the pellet microstructure. Repeating the recipe tests reproducibility under that procedure. Changing the route to isolate a single phase asks whether a signature follows a particular crystal structure.{pure hab}",
+    "An interface hypothesis suggests varying grain size at fixed composition. For similar shapes, halving diameter quarters each grain’s area and gives eight times as many grains at fixed volume. The total interface area roughly doubles. Testing how a signal scales with area also requires measuring the amount of secondary phase collected there.{pure zhu}",
+    "## What moved to produce the magnetic anomaly?",
+    "Even an unresolved voltage can result from one filament bridging contacts. A complementary experiment probes magnetic flux exclusion in a weak applied field. The sign of the magnetisation is only part of the evidence. The volume screened, specimen shape and availability of closed current loops also matter.{pure hab glass}",
+    "In 2026 Teknowijoyo and colleagues reported reproducible magnetic anomalies below room temperature in hydrothermally prepared copper-containing apatites. These were separate from the transport anomaly near 380 K. One measure of the frequency response fell in a range associated with collective freezing of magnetic vortices in superconductors.{glass}",
+    "=peakdrift",
+    "The subscript f marks the susceptibility peak. The parameter Φ measures the fractional shift of the susceptibility peak temperature per decade of AC frequency ν. For hypothetical peaks at 50 K at 10 Hz and 52 K at 1,000 Hz, a 4% shift over two decades gives 0.02. It reflects a timescale without identifying the moving entity.{freq glass}",
+    "Combining DC response, field dependence and magnetic memory led the authors to favour glassy freezing of interacting magnetic clusters. Their structural and compositional analysis implicated covellite, CuS. Even the copper-to-sulphur ratio differs from Cu₂S in the higher-temperature transport study.{glass zhu}",
+    "Grouping both under the name copper sulphide would conflate distinct temperatures and observables. Once sulphur is found, measure the copper ratio and seek confirmation by diffraction. For a local measurement check the width of each stripe against the probe volume. Sampling adjacent matrix will dilute its composition.{glass zhu}",
+    "The opening drop by a factor greater than two thousand occurred in copper sulphide alone. A training record should first bind the reading to the specimen and contacts. Map the same region chemically and compare paths crossing and avoiding sulphur-rich stripes. A property belongs under the target phase once there is evidence that it carried the current.{zhu pure}"
+  ],
+  "figures": {
+    "jump": {
+      "kind": "table",
+      "title": [
+        "硫化銅で測った二つの値",
+        "Two readings on copper sulphide"
+      ],
+      "caption": [
+        "Zhuらの図2と本文。Cu₂S単体の冷却時の値。右端は高温側に対する割合を計算した。",
+        "Cu₂S on cooling, Zhu et al., Fig. 2 and text. The last column is calculated relative to the hotter reading."
+      ],
+      "refs": "zhu",
+      "args": [
+        [
+          "温度|Temperature",
+          "抵抗率|Resistivity",
+          "割合|Fraction"
+        ],
+        [
+          [
+            "385.6 K",
+            "13.7 Ω·cm",
+            "100%"
+          ],
+          [
+            "381.5 K",
+            "0.006 Ω·cm",
+            "0.044%"
+          ]
+        ]
+      ]
+    },
+    "fourpins": {
+      "kind": "diagram",
+      "title": [
+        "電流を流す端子と電圧を読む端子",
+        "Separate leads for current and voltage"
+      ],
+      "caption": [
+        "外側の二端子から電流を流し、内側の距離Lにわたる電位差を測る。",
+        "The outer pair carries current. The inner pair senses the potential difference over L."
+      ],
+      "refs": "wire nist",
+      "args": []
+    },
+    "bypass": {
+      "kind": "trial",
+      "title": [
+        "第二相に流れる電流は何％か",
+        "How much current takes the narrow path?"
+      ],
+      "caption": [
+        "導電率比を一万と仮定した並列モデル。上は第二相の電流の割合、下は主相だけのときに比べた抵抗率。界面抵抗を無視。",
+        "Parallel paths with a conductivity ratio of 10,000. Top, current in phase 2. Bottom, resistivity relative to phase 1 alone. No contact resistance."
+      ],
+      "refs": "nist zhu",
+      "args": [
+        "第二相の断面積比|Area of phase 2",
+        0,
+        2,
+        0.01,
+        1
+      ]
+    },
+    "currentpath": {
+      "kind": "diagram",
+      "title": [
+        "同じ量の第二相を置き換える",
+        "Rearranging the same volume"
+      ],
+      "caption": [
+        "電流は左から右へ。第二相の幅を誇張した並列と直列の極限。",
+        "Current runs left to right. Limiting parallel and series geometries with the second phase enlarged."
+      ],
+      "refs": "nist zhu",
+      "args": []
+    },
+    "controls": {
+      "kind": "table",
+      "title": [
+        "何を分離し、何を観測したか",
+        "Separating the observations"
+      ],
+      "caption": [
+        "各行は別の試料。Cu₂SとCuSを区別し、異なる試料の異常を一つの転移にまとめない。",
+        "Distinct samples and observations. Cu₂S and CuS have different compositions."
+      ],
+      "refs": "zhu pure glass",
+      "args": [
+        [
+          "対象|Sample",
+          "観測|Observation"
+        ],
+        [
+          [
+            "混合試料S2|Mixture S2",
+            "約370 Kで抵抗率が急減、ゼロ抵抗は未確認|Sharp drop near 370 K, no observed zero"
+          ],
+          [
+            "単結晶|Single crystals",
+            "2〜800 Kの磁化に転移の異常なし|No transition in magnetisation from 2 to 800 K"
+          ],
+          [
+            "水熱合成試料|Hydrothermal samples",
+            "室温以下の磁気異常にCuSが関与|CuS implicated below room temperature"
+          ]
+        ]
+      ]
+    }
+  }
+}

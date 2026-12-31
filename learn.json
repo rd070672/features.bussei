@@ -583,5 +583,35 @@
     ["fig-gradealn","基板の温度で熱伝導率はどう変わるでしょうか。","Compare substrates at two temperatures."],
     ["fig-avacancy","酸素が入るとアルミニウムが抜ける理由を追います。","Follow charge balance from oxygen to aluminium vacancies."],
     ["fig-contactloss","接合部が温度差を左右する条件を調べます。","Explore when a bond dominates the temperature drop."]
+  ],
+  "ai-discovery/structure-match": [
+    ["fig-zntetra","原子数が四倍違う記録を照合します。","Match records with a fourfold difference in atom count."],
+    ["fig-znpile","隣の原子が同じでも積み方は変わります。","See how the same neighbours allow different stacking."],
+    ["fig-zndiff","二つの構造を見分ける回折線を探します。","Find reflections that distinguish the two structures."]
+  ],
+  "ai-discovery/phase-origin": [
+    ["fig-jump","抵抗率の急減とゼロ抵抗を区別します。","Distinguish a sharp drop from zero resistance."],
+    ["fig-bypass","細い経路に電流が集中する条件を探ります。","Find when a thin path carries most of the current."],
+    ["fig-controls","電気と磁気で同じ相を見ているでしょうか。","Ask whether transport and magnetism probe the same phase."]
+  ],
+  "ai-discovery/replication": [
+    ["fig-rrtransfer","研究室どうしで何を交換すればよいでしょうか。","Choose what to exchange between laboratories."],
+    ["fig-rrpellet","粒の内部と焼結体全体の伝導率を比べます。","Compare conductivity within grains and through a pellet."],
+    ["fig-rrtemp","室温の違いで予測値がどれだけ動くか試します。","Estimate the effect of a small change in room temperature."]
+  ],
+  "industry/carbonisation": [
+    ["fig-cfline","炉の中で原料の糸がどう変わるかを追います。","Trace the changes in a precursor filament as it travels through the furnaces."],
+    ["fig-cfdraw","強さと伸びにくさを分けて読みます。","Distinguish strength from resistance to stretching."],
+    ["fig-cfspan","試験する長さを変えて強度を見積もります。","Estimate how test length affects measured strength."]
+  ],
+  "industry/fibre-interface": [
+    ["fig-ifpull","樹脂の一滴を引き抜く試験を読み解きます。","Interpret a test on a single droplet of resin."],
+    ["fig-ifrecover","破断した繊維に力が戻る仕組みを追います。","Follow the recovery of stress after a break."],
+    ["fig-ifdistance","繊維の太さで必要な長さはどう変わるでしょうか。","Explore how fibre diameter changes the length required."]
+  ],
+  "industry/delamination": [
+    ["fig-utecho","見えない層の境目で音が返る理由を探ります。","Explain why a hidden interface reflects sound."],
+    ["fig-uttime","反射波の遅れから深さを計算します。","Convert echo delay into depth."],
+    ["fig-utpanels","損傷面積と圧縮荷重の変化を比べます。","Compare changes in damage area and compression load."]
   ]
 }

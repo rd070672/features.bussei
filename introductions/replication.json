@@ -1,0 +1,266 @@
+{
+  "summary": [
+    "同じ粉を分けても、電池に使う固体電解質の測定値が研究室によって数倍違うことがあります。粉の合成、成形、測定を一段ずつ比べます。",
+    "Laboratories can report very different conductivities even when they share a powder. We separate the effects of synthesis, pellet preparation and measurement."
+  ],
+  "sources": {
+    "ohno": [
+      "https://pubs.acs.org/doi/abs/10.1021/acsenergylett.9b02764",
+      "Ohno et al., How Certain Are the Reported Ionic Conductivities of Thiophosphate-Based Solid Electrolytes? An Interlaboratory Study. ACS Energy Letters (2020), range for the fastest conductor and relative deviations."
+    ],
+    "kalyk": [
+      "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.202509479",
+      "Kalyk et al., Toward Robust Ionic Conductivity Determination of Sulfide-Based Solid Electrolytes for Solid-State Batteries. Advanced Functional Materials (2026), three cell setups and impedance conditions."
+    ],
+    "round": [
+      "https://www.nature.com/articles/s41560-024-01634-3",
+      "Benchmarking the reproducibility of all-solid-state battery cell performance. Nature Energy (2024), round robin with 21 research groups."
+    ],
+    "chamb": [
+      "https://advanced.onlinelibrary.wiley.com/doi/10.1002/admt.202501803",
+      "Chambers et al., Demonstration of the Reproducibility Challenges in the Sintering Behavior of Lithium-Stuffed Garnets in Scaling up Synthesis. Advanced Materials Technologies (2026), two 100 g batches."
+    ],
+    "br": [
+      "https://pubs.acs.org/cmatex/article/31/24/10178/1289013/Rapid-Crystallization-and-Kinetic-Freezing-of-Site",
+      "Rapid Crystallization and Kinetic Freezing of Site-Disorder in the Lithium Superionic Argyrodite Li₆PS₅Br. Chemistry of Materials 31 (2019), 10178, cooling-rate comparison."
+    ],
+    "eis": [
+      "https://www.jstage.jst.go.jp/article/electrochemistry/82/12/82_14-12-TE0100/_pdf/-char/en#page=3",
+      "電気化学会誌 Electrochemistry 82（2014）「第3回 固体電解質，全固体二次電池の基礎と評価法」、交流インピーダンス、式(5)。",
+      "Electrochemistry 82 (2014), Fundamentals and evaluation of solid electrolytes and cells, impedance and Eq. 5 (in Japanese)."
+    ],
+    "aimi": [
+      "https://doi.org/10.1021/acs.chemmater.3c03288",
+      "Aimi et al., High Li-Ion Conductivity in Pyrochlore-Type Solid Electrolyte Li₂₋ₓLa₍₁₊ₓ₎/₃M₂O₆F. Chemistry of Materials 36 (2024), 3717–3725, Fig. 5 and Table 1."
+    ],
+    "fuji": [
+      "https://doi.org/10.1021/acsmaterialslett.5c01541",
+      "Fujita et al., Synthesis of Pyrochlore-type Li₁.₂₅La₀.₅₈Nb₂O₆F Solid Electrolyte via Spark Plasma Sintering. ACS Materials Letters 8 (2026), 1080, conductivity at 300 K."
+    ],
+    "aist": [
+      "https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260311/pr20260311.html",
+      "産総研、パイロクロア型酸化物系固体電解質で有機電解液レベルのイオン伝導率を達成（2026年3月11日）、図2と伝導率。",
+      "AIST, Pyrochlore solid electrolytes (11 March 2026), Fig. 2 and conductivities (in Japanese)."
+    ],
+    "temp": [
+      "https://www.sciencedirect.com/science/article/pii/S0378775322003366",
+      "Guidelines to correctly measure the lithium ion conductivity of oxide ceramic electrolytes. Journal of Power Sources (2022), impedance measurements."
+    ],
+    "zeni": [
+      "https://www.nature.com/articles/s41586-025-08628-5",
+      "Zeni et al., A generative model for inorganic materials design. Nature 639 (2025), 624–632, Fig. 6 and Supplementary D.10."
+    ]
+  },
+  "ja": [
+    "## 同じ粉を送ったら、答えは四倍以上違った",
+    "ある研究室で1.3、別の研究室で5.8。どちらも単位はmS/cmで、電池の正極と負極の間でリチウムイオンを運ぶ材料のイオン伝導率だ。同じような材料の論文を集めて最大値と最小値を拾ったわけではない。研究室ごとの測定結果を比べるために、同じ出所の試料を配った共同試験で、この差が生じた。{ohno}",
+    "Ohnoらは、リチウムを含む硫化物系固体電解質を複数の研究グループに送り、各地で測った値を持ち寄った。冒頭の数字は最も伝導率が高い材料で、粒界の寄与も含めて測った値の範囲だ。ほかの試料も含め、標準偏差を平均で割った相対標準偏差は試料ごとに35〜50％に及んだ。{ohno}",
+    "仮にAIが、今の材料より伝導率が二割高い組成を選んだとする。自分の研究室で得た新しい値を、文献にある別の研究室の値と並べただけで、予測が当たったといえるだろうか。比較の基準になる古い方の材料も、同じ装置で、同じ日に測り直したくなる。さらに試料を一から作り直しても、順位は変わらないだろうか。{ohno kalyk}",
+    "## 測定データから合成手順まで順に渡す",
+    "追試の依頼を受けた研究者が、最初に相手へ送ってほしいものを選べるとしよう。完成した論文の次に欲しいのは、測定器が出したままの周波数と電圧、電流、あるいはそれらから得た複素インピーダンスの表だ。同じ表を別々に解析しても結果が違うなら、その部分は材料をもう一度焼かなくても調べられる。{eis kalyk}",
+    "@rrtransfer",
+    "次は、粉を押し固めて電極を付けた円板を渡す。試料を同じにして測定装置を替える。ただし、輸送中の湿気や測定の繰り返しで円板が変化すれば、違いが装置にあるのか試料にあるのか分からなくなる。発送前と返送後に送り主の装置でもう一度測り、時間とともに変化していないかを調べたい。{kalyk temp}",
+    "その次に同じ粉を二つに分け、それぞれの研究室で円板を作る。最後に渡すのは合成手順だけだ。一段進むごとに、受け取る側が決める条件が増える。どの段階で違いが急に大きくなったかが分かれば、合成から測定までの長い手順のうち、優先して調べ直す場所が決まる。{round ohno}",
+    "## 一枚の円板で二つの伝導率が測れる理由",
+    "焼結体の断面には、粉末だった粒子が成長してできた結晶粒が並ぶ。リチウムイオンが片側の電極から反対側へ向かう途中には、結晶の中を通る区間と、隣の粒に移る区間がある。粒の境目では原子の並びが途切れる。添加元素が偏ったり、細い空隙が残ったりすれば、そこで電位が大きく変わりうる。{eis aimi}",
+    "=ionsigma",
+    "厚さLの円板の両面に、面積Aの電極を付ける。電気抵抗Rを測ったとき、厚さと面積による違いを取り除いた量が伝導率σだ。厚さをcm、面積をcm²、抵抗をΩで入れると、伝導率の単位はS/cmになる。厚さ1 mm、面積1 cm²、抵抗10 Ωなら10 mS/cmだ。{eis}",
+    "@rrpellet",
+    "ここで、両側の電極をリチウムイオンが通り抜けられないようにしたらどうなるか。一定の電圧をかけ続けるとイオンが片側に偏り、その偏りが電場を打ち消す向きに働く。最初は流れていたイオンの電流が次第に小さくなる。電池で使いたいのはイオンの動きやすさなのに、十分待ってから直流電流を読んでも、その値が得られない。{eis kalyk}",
+    "そこで、小さな交流電圧をかけ、向きが変わる速さを幅広く変える。イオンが移動して隣の粒との境目に偏るには時間がかかる。あまり速く電圧の向きを変えると、大きな偏りができる前に引き戻される。周波数を下げていく途中で、初めは見えなかった境目の応答が現れる。{eis}",
+    "=ionfreq",
+    "抵抗と静電容量が並列につながった回路で一つの応答を近似する。電圧と電流の比を位相のずれも含めて表したインピーダンスのうち、虚部の絶対値が最大になる周波数は、抵抗Rと容量Cの積で決まる。抵抗を10 Ωに固定し、容量を仮に1 nFから1 µFに替えると、山は約16 MHzから約16 kHzへと三桁移る。{eis}",
+    "実部を横軸、虚部の符号を反転したものを縦軸に取り、周波数ごとに点を打てば、この理想回路では直径が抵抗の値に等しい半円が描ける。結晶内と粒界で応答する時間が十分離れていれば、二つの円弧を分けて読むことができる。結晶内の抵抗を使えば粒内の伝導率、両者を足した抵抗を使えば焼結体全体の伝導率が得られる。{eis aimi}",
+    "ただし、測定器の上限が1 MHzなら、先ほどの16 MHzの山頂は見えない。二つの円弧が重なっているときも、両者の抵抗を少しずつ振り分け直した複数の曲線が実測に合ってしまう。こうした場合には全体の値だけを採用するか、温度を下げてイオンの動きを遅くし、山が測定できる周波数へ移るかを確認する。{temp eis}",
+    "## 同じ組成で粒内の伝導率が二倍になる",
+    "この区別が大きく効く実例が日本から出ている。2024年にAimiらが報告したパイロクロア型の固体電解質は、酸素とフッ素を含む結晶だ。リチウム、ランタン、ニオブを含むLi₁.₂₅La₀.₅₈Nb₂O₆Fで、室温付近の粒内のイオン伝導率は7.0 mS/cm、焼結体全体では3.9 mS/cmだった。{aimi}",
+    "2026年に藤田らは、同じ組成の粉を圧力と電流を利用して短時間で焼き固めた。得られた焼結体の密度は、結晶の格子定数と組成から求めた、空隙のない場合の約98％に達した。300 Kで粒内は15 mS/cm、全体でも11 mS/cmになったと報告している。{fuji aist}",
+    "@rrpairs",
+    "同じ部品の設計に使うつもりなら、比較する列を決めるだけでも違いがある。先の粒内の7.0と後の全体の11を比べると、見かけの伸びは約1.6倍だ。表から一つだけ数字を拾ってデータベースに移すと、どの区間を測った値かという、倍率の意味を決める情報が抜け落ちてしまう。{aimi fuji}",
+    "二つの報告で全体の値は約2.8倍違う。粒内だけでも約2.1倍違うので、すべてを粒どうしがよくつながった効果で説明するのは難しい。反対に、結晶内部の伝導が速くなったことだけで説明しようとすると、全体の値の方が大きな倍率で増えた理由が残る。{aimi fuji}",
+    "=rrshare",
+    "粒内と粒界の抵抗を直列につないだ近似で、全体の抵抗に対して粒界の分が占める割合を求めてみよう。伝導率の添字はbが粒内、tが全体を表す。同じ円板の寸法は割り算で消える。2024年の値では約44％、2026年では約27％になる。粒界の面積を直接測った数字ではなく、各論文の伝導率から求めた抵抗の配分だ。{aimi fuji}",
+    "条件の違いをもう一つ見ておきたい。先の報告は約298 K、後の報告は300 Kで、どちらも日常の言葉なら室温だ。リチウムイオンは、安定に収まる場所から隣の場所へ跳び移る際に、周囲の原子に近づいてエネルギーの高い配置を通る。熱の揺らぎでこの障壁を越えられる割合は、温度に敏感だ。{aimi fuji br}",
+    "=rrarr",
+    "伝導率と絶対温度Tの積が、一定の活性化エネルギーで表せる範囲を考える。kはボルツマン定数、Bはイオンの数や一回の移動距離、跳び移ろうとする頻度などをまとめた係数だ。相が変わったり、動けるイオンの数が大きく変わったりしない狭い範囲でBを一定とする。{ohno br}",
+    "@rrtemp",
+    "活性化エネルギーを仮に0.30 eVとすると、298 Kから300 Kに移ったときの伝導率の伸びは約7％にとどまる。これは先のパイロクロア型結晶の実測値で温度を補正した結果ではない。二度の違いで二倍の差を生むにはどれほど大きな障壁が必要かを調べる、比較のための計算である。{aimi fuji ohno}",
+    "## 同じ温度まで加熱しても、冷やし方が残る",
+    "では、合成手順の何を記録したらよいのか。リチウム、リン、硫黄、臭素を含むアルジロダイト型の固体電解質Li₆PS₅Brには、冷やし方の影響を調べた研究がある。硫黄と臭素が結晶内でそれぞれどの位置を占めるかを比べると、高温では二種類のイオンが互いの席に入り込む割合が大きくなる。{br}",
+    "ゆっくり冷やすと、低い温度でより安定な割り当てに戻る時間がある。急に冷やすと、硫黄や臭素が席を交換できる間に温度が下がり、高温の配列の乱れが一部残る。研究では、この乱れをより多く残した試料で高いイオン伝導率が得られた。組成の分析だけなら、どちらの試料にも同じ化学式が付く。{br}",
+    "リチウムイオンから見ると、二価の硫黄イオンがいる場所と一価の臭化物イオンがいる場所では、電気的な引力が違う。ひとまとまりの席の間を頻繁に動けても、次のまとまりに移れなければ長い距離は運べない。陰イオンの分布が変わると、リチウムが長くとどまる場所と、そこから先へ抜ける経路の両方が変わる。{br}",
+    "これは硫化物で確かめられた例だ。酸素とフッ素を含む先ほどの結晶でも急冷が有利だと決める根拠にはならない。そこから持ち帰れるのは、炉の最高温度と保持時間に加えて、試料がどの温度域をどれだけの時間で通過したかを残すという考え方だ。炉の表示温度と試料の温度の違いは、粉の量を変えたときにも問題になる。{br chamb}",
+    "2026年にChambersらは、アルミニウムを添加したガーネット型のリチウム固体電解質を、100 gずつ二回合成した。どちらも立方晶の主相が質量で九割を超えた。それでも、わずかなアルミニウム量の違いと、副次的に生じた相の違いに伴い、焼いたときの密度の上がり方と組織が大きく変わった。{chamb}",
+    "二回の合成から工場での不良率までは分からない。むしろこの実験は、試料の数の数え方を教えてくれる。一袋の粉から十枚の円板を作れば成形のばらつきは調べられるが、原料を量り直すところから繰り返した回数は一回のままだ。合成条件の再現性を測るには、袋の数を増やす必要がある。{chamb}",
+    "## 研究室による差を見つける組み合わせ",
+    "冒頭の共同試験から数年後、Kalykらは同じ種類の硫化物の一つであるLi₆PS₅Brを使い、三種類の測定セルを比較した。粉を固めるときに全方向から圧力をかける場合と、一方向から押す場合を調べ、さらに電極との接触や交流の測定条件を変えている。円板を作るときに加えた力と、測るときに押さえ付ける力を分けて記録する必要がある。{kalyk}",
+    "型から出したときに少し戻った円板に、測定時の荷重を加えると、外から見える寸法だけでなく、粒の接点や電極との接触面も変わりうる。押している間だけ伝導率が上がるか、荷重を戻しても高いままか。同じ円板でこの往復を測れば、接触が一時的に改善した場合と、押し固めた跡が残った場合を区別する手掛かりになる。{kalyk}",
+    "@rrgrid",
+    "二つの研究室がそれぞれ作った円板を半分ずつ交換して、両方の装置で測ってみる。どちらで作った円板でも片方の装置でだけ高く出れば、温度計や測定範囲を確認する。どちらの装置でも同じ研究室で作った円板の方が高ければ、成形や合成に戻る。特定の円板と装置の組み合わせだけで下がるなら、端子と表面の相性を疑いたい。{ohno kalyk}",
+    "さらに実際の電池まで組むと、比較の対象が増える。2024年に発表された共同試験では、正極用の材料、固体電解質、インジウム箔を21の研究グループに送った。材料を共通にしても、組み立て方やセルの構造が異なると、取り出せた容量や電圧には大きな開きがあった。電解質一枚の伝導率から電池の性能を言い当てるには、その間にまだ測るべきものがある。{round}",
+    "冒頭の二割の改善を確かめるなら、候補と対照を各研究室で別々に複数回合成し、試料名を伏せて測りたい。一日の中で測る順番を入れ替え、同じ日の候補と対照の比を先に求める。装置の倍率に一定のずれがあっても、その日の両方に同じように掛かれば比では消える。比が一を超えた回数と、合成を変えたときに比がどこまで動いたかを一緒に示す。{ohno round}",
+    "この特集の出発点では、AIが提案したタンタルとクロムの酸化物を前に、予測された結晶と実際に測った粉がどこまで同じかを考えた。違う研究室で同じ結果が出たときにも、同じ問いが戻ってくる。何を共有し、どこから独立に作ったのか。そこまで伝われば、二つの値が違ったときにさえ、何が物性を変えたかを調べる次の実験が見えてくる。{zeni ohno}"
+  ],
+  "en": [
+    "## One powder, more than a fourfold spread",
+    "One laboratory reported 1.3, another 5.8, both in mS/cm. The quantity was the conductivity of a solid that carries lithium ions between battery electrodes. These extremes came from laboratories deliberately given material from a common source for an intercomparison.{ohno}",
+    "Ohno and colleagues distributed lithium thiophosphate electrolytes and compared the reported results. The opening range refers to total conductivity for the most conductive material. Across the materials tested, the relative standard deviations, each taken over laboratories and divided by the corresponding mean, ranged from 35 to 50%.{ohno}",
+    "Suppose an algorithm predicts a 20% improvement. Would a measurement on the new composition compared with another laboratory’s published value establish that gain? One would want the reference on the same instrument on the same day. Would the ranking survive a fresh synthesis as well?{ohno kalyk}",
+    "## Exchange the data, the disc, the powder and the procedure",
+    "Imagine choosing what to request first from the original laboratory. After the paper, ask for the frequency, voltage and current data or the original complex impedance spectrum. If independent analyses of the same file disagree, that part of the problem can be studied without firing another sample.{eis kalyk}",
+    "@rrtransfer",
+    "Next exchange an electroded disc of compacted powder. Keep the specimen fixed while changing the instrument. Moisture in transit or repeated handling can change the disc. Measurements at the originating laboratory before shipping and after return would test for drift.{kalyk temp}",
+    "Then split the powder and let each laboratory form its own discs. Finally exchange only the synthesis procedure. Each step puts more decisions in the receiving laboratory’s hands. The step where discrepancies grow tells us where to concentrate the next comparison.{round ohno}",
+    "## Why one disc can give two conductivities",
+    "A section of a sintered disc shows grains grown from powder particles. Lithium ions travel within crystals and across grain boundaries. The lattice is interrupted at a boundary. Segregated additives and narrow pores can concentrate a voltage drop there.{eis aimi}",
+    "=ionsigma",
+    "For a disc of thickness L with electrodes of area A, conductivity σ removes the geometric factors from resistance R. Length in cm, area in cm² and resistance in Ω give S/cm. A 1 mm thick disc with an area of 1 cm² and a resistance of 10 Ω gives 10 mS/cm.{eis}",
+    "@rrpellet",
+    "Consider electrodes that block lithium ions. A steady voltage redistributes ions until their accumulation opposes the applied field. The initial ionic current decays. Waiting for a steady DC reading would therefore miss the ionic mobility of interest.{eis kalyk}",
+    "Use a small alternating voltage over a wide range of frequencies. It takes time for ions to build up at a boundary. Reverse the field rapidly and they move back before much charge accumulates. Slowing the drive can bring a previously unresolved boundary response into view.{eis}",
+    "=ionfreq",
+    "Model one response as resistance R in parallel with capacitance C. Impedance is a voltage-to-current ratio that includes phase. The product RC sets the frequency where the magnitude of its imaginary component peaks. At 10 Ω, increasing C from 1 nF to 1 µF moves this peak from roughly 16 MHz to 16 kHz.{eis}",
+    "Plot the real part horizontally and the negative imaginary part vertically. For this ideal circuit the points trace a semicircle of diameter R. Well-separated time constants can resolve two arcs. The grain-interior resistance gives the bulk conductivity. Adding the boundary resistance gives the resistance for total pellet conductivity.{eis aimi}",
+    "An instrument limited to 1 MHz would miss the 16 MHz peak. Overlapping arcs can also admit several partitions of resistance that fit equally well. Report only a defensible total or cool the specimen to see whether slower motion brings the peak within range.{temp eis}",
+    "## Twice the grain conductivity at the same composition",
+    "A Japanese study illustrates the distinction. In 2024 Aimi and colleagues reported a pyrochlore oxyfluoride. For Li₁.₂₅La₀.₅₈Nb₂O₆F, containing lithium, lanthanum and niobium, the room-temperature bulk conductivity was 7.0 mS/cm and the total was 3.9 mS/cm.{aimi}",
+    "In 2026 Fujita and colleagues densified the same nominal composition using spark plasma sintering. The pellet reached about 98% of the density expected from the lattice and composition without pores. At 300 K they reported 15 mS/cm in the bulk and 11 mS/cm overall.{fuji aist}",
+    "@rrpairs",
+    "Column selection matters for design. Comparing the earlier bulk value of 7.0 with the later total of 11 gives an apparent gain of just 1.6. Copying a single number into a database can discard the distinction that determines what the ratio means.{aimi fuji}",
+    "Total conductivity differs by a factor of about 2.8, while the bulk values differ by about 2.1. Better contacts alone do not explain the bulk difference. A change inside grains alone would still leave the larger gain in total conductivity to explain.{aimi fuji}",
+    "=rrshare",
+    "Under a series approximation, compute the fraction of total resistance assigned to boundaries. Subscripts b and t denote bulk and total conductivity. Disc dimensions cancel within each ratio. The inferred shares are about 44% in 2024 and 27% in 2026. They describe resistance partitioning and reveal no boundary area directly.{aimi fuji}",
+    "One more difference matters. About 298 K in the earlier report and 300 K in the later one both qualify as room temperature. An ion moving between favourable sites passes through a higher-energy configuration as it approaches neighbouring atoms. The fraction of successful thermal hops is sensitive to temperature.{aimi fuji br}",
+    "=rrarr",
+    "Over a limited interval, take conductivity times absolute temperature T to follow a single activation energy. Here k is Boltzmann’s constant and B collects factors including carrier number, hop distance and attempt frequency. Treat B as constant over a narrow range without a phase change or a large change in carrier population.{ohno br}",
+    "@rrtemp",
+    "With an illustrative activation energy of 0.30 eV the rise from 298 to 300 K is only about 7%. This example tests sensitivity to temperature. A correction to the actual pyrochlore results would require their measured temperature dependence.{aimi fuji ohno}",
+    "## A cooling history survives the furnace",
+    "What belongs in a transferable recipe? A study of the lithium argyrodite Li₆PS₅Br examined how cooling affects the sites occupied by sulphur and bromine. The two anion species mix more extensively across the sites at high temperature.{br}",
+    "Slow cooling gives the anions time to approach the low-temperature distribution. Faster cooling can preserve part of the high-temperature disorder as exchanges slow down. In this study the more disordered material conducted ions better. Chemical analysis could give both samples the same formula.{br}",
+    "A lithium ion experiences different attractions near divalent sulphide and monovalent bromide. Rapid hopping within a cluster of sites does little for long-range transport if escape to the next cluster is rare. Anion distribution affects both preferred residence sites and paths between them.{br}",
+    "This sulphide result does not establish a benefit of quenching the oxyfluoride. What transfers is the need to retain the time spent traversing each temperature interval alongside peak temperature and hold time. Furnace and specimen temperatures may diverge differently as batch mass changes.{br chamb}",
+    "In 2026 Chambers and colleagues compared two 100 g batches of an aluminium-doped lithium garnet. Both contained over 90% by mass of the cubic main phase. Small differences in aluminium content and secondary phases accompanied substantial differences in densification and final microstructure.{chamb}",
+    "Two batches cannot establish a production failure rate. They illustrate what counts as a repeat. Ten discs from one powder batch sample pellet preparation ten times but synthesis only once. Assessing synthesis reproducibility requires independently prepared batches.{chamb}",
+    "## A comparison that locates laboratory effects",
+    "In a later study Kalyk and colleagues used Li₆PS₅Br to compare three measuring cells. They varied isostatic and uniaxial compaction, electrode contacts and impedance conditions. The pressure used to form a pellet and the pressure maintained during measurement deserve separate entries.{kalyk}",
+    "Reapplying load to a disc that has expanded slightly on release can change grain contacts and electrode contact area as well as dimensions. Cycle the load on one disc. A gain confined to the loaded state would suggest reversible contact effects, whereas a persistent gain would motivate checks for permanent compaction.{kalyk}",
+    "@rrgrid",
+    "Split each laboratory’s discs between both instruments. High readings from just one instrument across both sets point towards thermometry or frequency range. A persistent difference by origin points back to synthesis or forming. An effect confined to one pairing suggests checking that particular contact geometry.{ohno kalyk}",
+    "A 2024 intercomparison went on to cells. Materials for the cathode, solid electrolyte and indium foil went to 21 research groups. Despite common inputs, capacities and voltages varied widely across cell designs and assembly procedures. Predicting a battery from a pellet conductivity still requires evidence about the intervening interfaces and assembly.{round}",
+    "To test the proposed 20% gain, independently prepare several batches of candidate and control at each laboratory. Blind the labels, alternate the running order and calculate within-day ratios first. A constant multiplicative instrument error shared by the pair cancels. Report both how often the ratio exceeded one and how it varied between syntheses.{ohno round}",
+    "This series began with an oxide of tantalum and chromium proposed by an AI model. How closely did the measured powder match the proposed crystal? Agreement between laboratories raises a related question. What did they share and where did independent preparation begin? Once that is clear, even disagreement can suggest the next experiment.{zeni ohno}"
+  ],
+  "figures": {
+    "rrtransfer": {
+      "kind": "diagram",
+      "title": [
+        "二つの研究室を行き来するもの",
+        "What travels between the labs?"
+      ],
+      "caption": [
+        "下に進むにつれて、受け取る側でやり直す工程が増える。共同試験を設計するための例。",
+        "Each step down adds work at the receiving lab. A proposed comparison."
+      ],
+      "refs": "ohno kalyk round",
+      "args": []
+    },
+    "rrpellet": {
+      "kind": "diagram",
+      "title": [
+        "電極の間を結ぶ粒と粒界",
+        "Ions cross grains and boundaries"
+      ],
+      "caption": [
+        "断面の模式図。粒界の厚みを誇張した。粒内と粒界の抵抗を直列に扱う近似を示す。",
+        "Schematic section with enlarged boundaries. In this approximation the two resistances add in series."
+      ],
+      "refs": "eis aimi",
+      "args": []
+    },
+    "rrpairs": {
+      "kind": "table",
+      "title": [
+        "同じ組成の焼結体を二つの尺度で見る",
+        "Two conductivities for the same nominal composition"
+      ],
+      "caption": [
+        "Li₁.₂₅La₀.₅₈Nb₂O₆F。単位はmS/cm。焼結条件と測定温度が異なる。",
+        "Li₁.₂₅La₀.₅₈Nb₂O₆F in mS/cm. Sintering and measurement temperatures differ."
+      ],
+      "refs": "aimi fuji aist",
+      "args": [
+        [
+          "報告年|Year",
+          "温度|Test",
+          "粒内|Grains",
+          "全体|Total"
+        ],
+        [
+          [
+            "2024",
+            "≈298 K",
+            "7.0",
+            "3.9"
+          ],
+          [
+            "2026",
+            "300 K",
+            "15",
+            "11"
+          ]
+        ]
+      ]
+    },
+    "rrtemp": {
+      "kind": "trial",
+      "title": [
+        "室温を何度とするか",
+        "How warm is room temperature?"
+      ],
+      "caption": [
+        "活性化エネルギーを0.30 eVと仮定した計算。棒の上限は298 Kの伝導率の1.5倍。",
+        "Illustration assuming a 0.30 eV barrier. The bar ends at 1.5 times the conductivity at 298 K."
+      ],
+      "refs": "ohno br",
+      "args": [
+        "温度|Temperature",
+        288,
+        308,
+        1,
+        300
+      ]
+    },
+    "rrgrid": {
+      "kind": "table",
+      "title": [
+        "作った場所と測った場所を入れ替える",
+        "Cross the fabrication and measurement sites"
+      ],
+      "caption": [
+        "同じ行は同じ試料を測る。各組み合わせを複数ロットで繰り返す比較案。",
+        "A proposed design. Measure each specimen at both sites and repeat across batches."
+      ],
+      "refs": "ohno kalyk round",
+      "args": [
+        [
+          "作製|Made at",
+          "測定 A|Test at A",
+          "測定 B|Test at B"
+        ],
+        [
+          [
+            "A",
+            "自所で測る|Local",
+            "Bに送る|Send to B"
+          ],
+          [
+            "B",
+            "Aに送る|Send to A",
+            "自所で測る|Local"
+          ]
+        ]
+      ]
+    }
+  }
+}

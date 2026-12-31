@@ -1,0 +1,281 @@
+{
+  "summary": [
+    "同じ温度の炉から出た繊維に、なぜ強いものと弱いものがあるのでしょうか。炭素の層がそろう過程と、一本の繊維の中で破断の起点を引き当てる確率をたどります。",
+    "Two fibres leave the furnace at the same temperature. Why does one break first? Follow the alignment of carbon sheets and the odds of finding a critical flaw along a filament."
+  ],
+  "sources": {
+    "toray": [
+      "https://www.toray.co.jp/news/article.html?contentId=8v1e3ays",
+      "東レ、世界最高強度の炭素繊維トレカ®T1200を開発（2023年）、基本特性表。",
+      "Toray, Development of TORAYCA T1200 (2023), basic properties table (in Japanese)."
+    ],
+    "kim": [
+      "https://www.nature.com/articles/srep22988",
+      "Kim et al., Strengthened PAN-based carbon fibers obtained by slow heating rate carbonization. Scientific Reports 6 (2016), 22988, Methods and Figs. 1–3."
+    ],
+    "yu": [
+      "https://www.mdpi.com/2079-4991/15/17/1335",
+      "Yu et al., Draw-Induced Structural Optimization of PAN-Based Carbon Fibers During High-Temperature Carbonization. Nanomaterials 15 (2025), 1335, carbonised and graphitised fibre tensile tests."
+    ],
+    "gao": [
+      "https://www.mdpi.com/1996-1944/19/16/3514",
+      "Gao et al., Tension–Temperature Synergy in Tailoring Surface Polarity and Interfacial Properties. Materials 19 (2026), 3514, sections 2.2–2.3 and matched-modulus comparison."
+    ],
+    "kumar": [
+      "https://orbit.dtu.dk/en/publications/weibull-parameters-determined-from-a-comprehensive-dataset-of-ten/",
+      "Kumar et al., Weibull parameters determined from a comprehensive dataset of tensile testing of single carbon fibres. Data in Brief 55 (2024), 110717, sections 3.4–3.5."
+    ],
+    "data": [
+      "https://backend.orbit.dtu.dk/ws/portalfiles/portal/366353189/1-s2.0-S235234092400684X-main.pdf#page=6",
+      "Kumar et al. (2024), Table 1, p. 6. Gauge length, Weibull scale and measured failure stress statistics for PYROFIL TRW40 50L."
+    ],
+    "mw": [
+      "https://link.springer.com/article/10.1007/s42114-024-00853-2",
+      "Decreasing the environmental impact of carbon fibre production via microwave carbonisation (2024), Fig. 2 and Table S2, microscopy and temperature profiles."
+    ],
+    "pan": [
+      "https://www.mdpi.com/2073-4360/18/19/2442",
+      "Multiscale Molecular Orientation in Polyacrylonitrile Precursors for Carbon Fibres. Polymers 18 (2026), 2442, precursor structure and orientation."
+    ],
+    "stabil": [
+      "https://www.mdpi.com/2079-6439/8/6/33",
+      "Konstantopoulos et al., Impact of Alternative Stabilization Strategies for the Production of PAN-Based Carbon Fibers. Fibers 8 (2020), 33, stabilisation reactions."
+    ]
+  },
+  "ja": [
+    "## 炉の出口で温度を測れば、糸の強さが分かるか",
+    "1050 ℃まで加熱した炭素繊維を一本ずつ引っ張る。ある組では平均1.8 GPaで切れ、別の組では3.0 GPaまで持ちこたえた。原料は同じで、試験する長さも25 mmにそろえた。違ったのは、炉の温度を一分間に何度ずつ上げたかだ。{kim}",
+    "Kimらが比べたのは、毎分10 ℃で温度を上げた繊維と、毎分0.5 ℃でゆっくり加熱した繊維だ。後者の強度は前者の約1.7倍になった。ところが、透過電子顕微鏡で炭素の層が並ぶ様子を見ると、一見して分かるほどの違いはない。小さな結晶の寸法を求めても、あまり変わらなかった。{kim}",
+    "工場でこの結果を使うときには時間が問題になる。仮に100 ℃の区間だけ昇温速度を変えても、通過に必要な時間は10分から200分に延びる。糸を連続して送る速度を変えずに同じ温度履歴を与えたければ、その区間だけで二十倍の長さの炉が要る。どの温度域で時間をかける価値があるのか。糸の内側で進む反応から考えよう。{kim}",
+    "## 糸の形を保ったまま炭素を残す",
+    "航空機向けの炭素繊維には、アクリロニトリルを主成分とする高分子を紡いだ糸が使われる。ポリアクリロニトリルの英語名を略してPANと呼ぶ。長い分子鎖の背骨からは、炭素と窒素が三重結合したニトリル基が、櫛の歯のように突き出している。紡いだ糸を引き伸ばすと、分子鎖の向きが次第に糸の長さ方向にそろう。{pan gao}",
+    "ここで一気に高温にすると、分子鎖の一部が切れ、小さな分子になって逃げていく。先に空気中で糸を熱しておくと、隣り合うニトリル基が反応して環が連なり、鎖どうしをつなぐ結合も生まれる。高温で形の崩れにくい骨組みをつくるこの工程を耐炎化という。冒頭の実験では195〜280 ℃の範囲で120分かけた。{stabil kim}",
+    "@cfline",
+    "耐炎化は発熱を伴う。糸の外から内へ酸素が届く速さと、内部で酸素を使う速さが釣り合わなければ、表面と中心で反応の進み方に差がつく。拡散だけで酸素が距離rを進むのに要する時間tの目安は、拡散係数をDとして次のように書ける。{stabil pan}",
+    "=cfdiff",
+    "半径を二倍にすれば中心までの時間は四倍になる。実際の糸では温度も反応の進み具合も場所によって違い、Dも一定ではない。この見積もりから読み取れるのは、糸を太くして一本あたりの生産量を増やせば、同じ滞在時間で同じ断面が得られるという保証がなくなることだ。{stabil}",
+    "続いて窒素などの雰囲気で加熱し、水素や窒素、酸素を含む成分を気体として外へ出す。炭素原子が六角形の網をつくり、その網が何層か重なる。これが炭素化だ。平らな紙を何枚も同じ向きに重ねた理想的な黒鉛とは違い、層は短く、ところどころ曲がり、隣の層に対して横にずれたり回転したりしている。{kim yu}",
+    "## 顕微鏡の像が似ていても、層をつなぐ結合は違う",
+    "六角形の網の中では、一個の炭素が隣の三個と強い共有結合をつくる。電子の一部は層に沿って広がっている。二枚の網を互いにずらす方が、網を面内で引き伸ばすよりも小さな力で済む。繊維を引っ張ったとき、力が網の中をどこまで伝わり、網の端から隣の網へどう渡るかが問題になる。{kim yu}",
+    "Kimらは、X線を当てたときに飛び出す電子のエネルギーを調べた。窒素原子の近くにどんな原子が何個結びついているかによって、内側の電子を取り出すのに必要なエネルギーがわずかに変わる。X線光電子分光と呼ばれるこの測定で、窒素の総量を、結合状態の違う成分に分けてみた。{kim}",
+    "強度との相関が目立ったのは、網の中で炭素と置き換わった窒素に対応する成分だった。ほかに、炭素が平面から外れて四方向に結合する成分にも相関があった。隣り合う網の間に炭素原子を一個置いた計算では、窒素が近くにいると層をつなぐ立体的な結合が安定になり得た。網の広さが同じでも、層のずれを止める場所が増えれば引っ張りに強くなる、という仮説である。{kim}",
+    "@cflayers",
+    "ただし、光電子が外まで出られるのは表面に近い領域に限られる。繊維が切れた場所にその結合が何個あったかは分からない。別の実験では、マイクロ波で急速に加熱したPAN系の繊維の断面に、長い方の径が約1.5 µmにもなる空孔が観察された。加熱方式も原料の処理も異なるが、ガスの逃げ方という別の要因に目を向ける手がかりになる。{kim mw}",
+    "層の間の結合が効いたのか、大きな穴をつくらずに済んだのか。この二つを分けるには、遅く加熱した糸にも速く加熱した糸にも、破断面のどこから亀裂が広がったかを記録しておきたい。穴を起点とするものだけが減ったのなら、結合状態の変化だけに強度の向上を帰すことはできない。{kim mw}",
+    "## 引き伸ばすと強くなる範囲がある",
+    "温度を変えずに層の並びを変える方法もある。炉の出口で糸を引き取る速度を入り口より大きくすれば、糸が収縮しようとする間にも引っ張る力がかかる。張力は糸にかかる力で、単位はNだ。これに対し、元の長さに対してどれだけ伸ばすかを指定した値は無次元で、延伸率として百分率で表す。{yu gao}",
+    "2025年、Yuらは1400 ℃で炭素化するときの延伸率を四通りに変えた。延伸しないとき約2.3 GPaだった引張強度は、10％伸ばすと2.76 GPaに上がった。ところが15％まで伸ばすと2.47 GPaに下がった。延伸率を五ポイント上げた最後の一歩で、最大値の約一割を失った。{yu}",
+    "@cfdraw",
+    "この四組で、引張弾性率は約233〜237 GPaの狭い範囲に収まった。弾性率は糸の伸びにくさだ。力Fを最初の断面積Aで割った引張応力σに対して、伸びた長さを最初の長さで割ったひずみεがどれだけ生じるかを調べる。応力を縦軸に、ひずみを横軸に取った曲線で、ある点の接線の傾きが接線弾性率Eになる。{yu kumar}",
+    "=cfmod",
+    "傾きが235 GPaで一定だと仮定すれば、0.5％伸ばすのに必要な応力は1.175 GPaになる。ところが、その先どこまで伸びると切れるかは傾きだけでは決まらない。実際の炭素繊維では伸びるにつれて傾きも変わるため、弾性率を比較するときは、ひずみのどの区間で求めたかも確かめたい。{kumar}",
+    "Yuらはさらに、同じ四組を張力をかけずに2400 ℃で熱処理した。層の並びを黒鉛に近づけるこの工程を黒鉛化という。ここで、それまで見えにくかった延伸の効果が現れた。炭素化の段階で10％伸ばした組の弾性率は約409 GPaに達し、延伸しなかった組の約300 GPaを大きく上回った。{yu}",
+    "配向はX線を当てたときの散乱の広がりで調べられる。層の間隔に対応する回折線に沿って、繊維軸の周りにどの向きからの信号が多いかを二次元検出器で見る。層の向きがばらばらなら環状に広がり、よくそろえば狭い弧に集まる。先に引き伸ばしておいた糸では、熱処理で層が成長するときに、面内の強い結合を軸方向の荷重に生かせる領域が広がると考えられる。{yu gao}",
+    "ただし、回折で見ているのは照射した範囲の平均像だ。千か所のうち一か所だけで層が大きく乱れていても、その信号はほかの場所からの強い信号に埋もれる。その一か所が、糸を引っ張ったときには全体の強度を決めてしまうかもしれない。{yu kumar}",
+    "## 一本のどこかで切れる確率",
+    "市販の繊維で、この違いを調べる面白い方法がある。繊維自体には何もせず、試験機がつかむ二点の間隔だけを広げていくのだ。Kumarらは一品種の炭素繊維について、力をかけて試す部分の長さを20 mmから80 mmまで八通りに変え、合わせて約1200本を測った。{kumar}",
+    "@cfdata",
+    "平均の破断応力は20 mmで4.19 GPa、80 mmでは3.56 GPaだった。長い糸の方が細かったのだろうか。そもそも測っているのは力を面積で割った値だ。では、太さが同じでも、長さだけで強度は変わるのだろうか。{data}",
+    "80 mmの糸を頭の中で20 mmずつ四つに区切ってみる。端を引っ張れば四区間に同じ力がかかる。一つでも切れれば糸は切れる。ある応力まで一区間が切れずに残る確率を仮に九割とすると、四区間が独立なら全部が持ちこたえる確率は0.9の四乗、約66％まで下がる。{kumar}",
+    "この考えを任意の長さに広げたモデルの一つが、ワイブル分布だ。長さLの繊維が応力σまで切れずに残る確率をSとする。基準の長さをL₀、その長さで生き残る割合が約37％になる応力をσ₀と書く。形状母数mが大きいほど、破断応力は狭い範囲に集まる。{kumar data}",
+    "=cfsurv",
+    "生き残る割合を同じにして比べると、右辺の指数の中身が等しくなる。長さLでその割合を与える応力をσとし、基準の長さで同じ割合を与える応力をσᵣとすれば、次の関係が得られる。中央値なら中央値どうし、特性強度なら特性強度どうしを比べるのが肝心だ。{kumar}",
+    "=cfscale",
+    "Kumarらの八つの長さで求めたmの平均は6.7だ。20 mmの特性強度4.51 GPaを基準にすれば、80 mmでは約3.67 GPaと予想される。実際に80 mmの分布から求めた特性強度は3.82 GPaだった。差は約0.15 GPa。長さで下がる向きは合うが、一本の曲線がすべての点を通るわけではない。{data}",
+    "@cfspan",
+    "この計算には80 mmのデータも使って推定したmが入っている。独立の予測試験にするなら、短い方の試験だけで値を決め、まだ見ていない長さで破断の分布を測る。もし欠陥が一定の間隔で群れをつくっていたり、つかみ具の近くだけで切れたりすれば、どこを取っても同じ確率で独立に切れるという前提から外れる。{kumar}",
+    "## 長い糸をつくる工場で確かめたいこと",
+    "冒頭の昇温速度の実験に戻ろう。一条件あたりに試験したのは20本だった。加熱を遅くしたことで、大半の糸が同じ割合で強くなったのか、それとも、ごく弱い糸が減って平均値が上がったのか。量産に移る前に知りたいのは、この違いだ。{kim data}",
+    "一巻きの原糸から順番に切り出し、速く加熱する組と遅く加熱する組を交互に割り当てる。何巻きかでこの割り当てを繰り返し、炉の中央を通った糸と端を通った糸も区別する。試験する長さを二通り以上にして、直径と破断位置を一本ずつ記録すれば、巻きごとの差や炉の位置の影響を、加熱の効果と取り違えにくくなる。{kim kumar}",
+    "たとえば短い試料で得た中央値が二つの加熱条件でほぼ等しくても、一方のmが小さければ、長く試すほどその組が不利になる。逆に、延ばしたときに低下する割合が同じで、どの長さでも強度の比が保たれれば、分布の形はほぼ共通で強度の尺度が動いたという解釈ができる。長さを変える試験は二つの説明を見分ける道具にもなる。{kumar data}",
+    "直径の測り方にも注意したい。断面を円とみなせる場合、直径を実際より5％小さく読めば、面積は本来の約90％になり、同じ破断荷重から求める強度は約11％高くなる。断面が腎臓形にくびれた試料では、一方向から見た幅をそのまま直径にしてよいか、断面像で確かめる必要がある。{kim kumar}",
+    "量産時の弱い側のばらつきを測るなら、試験本数も変わる。仮に規定の応力までに切れる糸が百本に一本あるとしよう。独立に二十本を抜き取っても、その一本に出合わずに済む確率は0.99の二十乗で約82％もある。三百本なら約5％になる。同じ一巻きから連続して取った試料に強い相関があれば、三百本という数をそのまま独立な試験回数にはできない。{kim kumar}",
+    "東レが公表したトレカT1200の強度は8.0 GPa、弾性率は315 GPaだ。この二つの数字から製造時の最高温度を逆算することはできない。実験室の単繊維試験と製品の公表値を比べるときも、何本をどのように束ね、何を断面積とし、どれだけの長さを調べたかをそろえて初めて、工程の違いが議論できる。{toray kumar}",
+    "さらに2026年、Gaoらは1900 Kで繊維束に60 Nの張力をかけた繊維と、2100 Kで10 Nをかけた繊維を比べた。弾性率は約350 GPaでほぼそろったのに、樹脂との界面で測ったせん断強度は前者の方が37.9％高かった。一本の糸の伸びにくさをそろえても、周りの樹脂からその糸へ力を渡せるかどうかは、別に確かめる必要がある。{gao}"
+  ],
+  "en": [
+    "## Can the exit temperature predict how strong a fibre will be?",
+    "Pull on individual carbon filaments heated to 1,050 °C. One group broke at an average stress of 1.8 GPa. Another withstood 3.0 GPa. The starting material and the 25 mm test length were the same. What differed was how fast the furnace heated up.{kim}",
+    "Kim and colleagues compared ramps of 10 and 0.5 °C per minute. The slower ramp produced fibres about 1.7 times as strong. Yet the carbon layers looked remarkably similar in transmission electron micrographs. Estimates of crystallite dimensions also differed little.{kim}",
+    "Time matters on a production line. Even over just 100 °C, the two ramps would take 10 and 200 minutes. At constant line speed the slower ramp would need twenty times the furnace length for that interval. Where would extra time pay off? Start with the reactions inside a filament.{kim}",
+    "## Keeping the filament intact as carbon takes over",
+    "Many carbon fibres for aircraft begin as spun polymers rich in acrylonitrile. In polyacrylonitrile, or PAN, nitrile groups project from the backbone like teeth on a comb. Each contains a carbon–nitrogen triple bond. Drawing the spun yarn brings more chain segments into alignment along the filament.{pan gao}",
+    "Rapid heating can break chains into volatile fragments. An earlier treatment in air lets neighbouring nitrile groups react to form sequences of rings. Links also form between chains. This stabilisation step builds a framework that retains its shape at high temperature. Kim’s team spent 120 minutes between 195 and 280 °C on this stage.{stabil kim}",
+    "@cfline",
+    "Stabilisation releases heat. If oxygen is consumed faster than it can diffuse in from outside, the surface and core advance at different rates. For diffusion alone, a characteristic time t to travel a distance r depends on diffusivity D as follows.{stabil pan}",
+    "=cfdiff",
+    "Doubling the radius quadruples the diffusion time. Temperature and conversion vary across a real filament, so D also varies. Even this simple estimate warns against assuming that thicker filaments will give more output per strand with the same radial structure at an unchanged residence time.{stabil}",
+    "Heating under nitrogen or another protective atmosphere then drives off gases containing hydrogen, nitrogen and oxygen. Carbon atoms form hexagonal nets several layers deep. This is carbonisation. Unlike the regular stacks of ideal graphite, the sheets are short, locally curved, shifted and rotated relative to their neighbours.{kim yu}",
+    "## Similar images can conceal different bonds",
+    "Each carbon in a hexagonal sheet makes strong covalent bonds to three neighbours. Some electrons extend across the sheet. Sliding two layers past each other is easier than stretching one in its plane. Under tension, how far can a load travel along a sheet and how does it cross to the next one at an edge?{kim yu}",
+    "Kim’s team measured the energy of electrons emitted under X-rays. The identity and number of an atom’s neighbours slightly shift the energy needed to remove a core electron. Using this effect in X-ray photoelectron spectroscopy, they resolved the nitrogen signal into contributions from different bonding environments.{kim}",
+    "One component tracked strength particularly well. It was assigned to nitrogen replacing carbon within a sheet. A carbon component associated with four bonds extending out of the plane also correlated with strength. Calculations placed an extra carbon atom between two sheets. Nearby nitrogen could stabilise a bridge. Such bridges might resist sliding without changing sheet size.{kim}",
+    "@cflayers",
+    "Photoelectrons mostly escape from near the surface. The count of bridges where a filament broke remains unknown. In a separate microwave study of rapidly heated PAN fibres, cross-sections revealed pores up to about 1.5 µm along their longer dimension. The treatment and heating method differed, but the result suggests that gas escape also deserves attention.{kim mw}",
+    "To tell stronger bridges from fewer large voids, locate the fracture origin in both ramp groups. If only failures starting at pores become rarer, attributing the whole gain to bonding would be premature.{kim mw}",
+    "## Drawing helps up to a point",
+    "There is another way to influence alignment at fixed temperature. Run the take-up faster than the feed to pull the yarn as it tries to shrink. Tension is a force in newtons. The imposed extension relative to the initial length is a dimensionless quantity often expressed as a percentage.{yu gao}",
+    "In 2025 Yu and colleagues tested four draw levels during carbonisation at 1,400 °C. Strength rose from about 2.3 GPa without draw to 2.76 GPa at 10%. At 15% it fell back to 2.47 GPa. Those last five percentage points cost about a tenth of the peak strength.{yu}",
+    "@cfdraw",
+    "Tensile moduli for all four groups occupied a narrow range of about 233–237 GPa. Modulus describes resistance to stretching. Stress σ is force F divided by initial area A. Strain ε is extension divided by initial length. The local slope of the stress–strain curve gives the tangent modulus E.{yu kumar}",
+    "=cfmod",
+    "A constant slope of 235 GPa would require 1.175 GPa to reach 0.5% strain. The slope alone cannot tell us where the curve ends in fracture. As real filaments stretch, even the slope can change. Check the strain interval used to report a modulus.{kumar}",
+    "Yu’s team then heated the four sets to 2,400 °C without tension. This step, graphitisation, promotes ordering towards graphite. The earlier draw now made a conspicuous difference. Fibres drawn by 10% during carbonisation reached about 409 GPa in modulus against about 300 GPa without draw.{yu}",
+    "A two-dimensional X-ray detector maps the angular spread of intensity on the reflection associated with layer spacing. Randomly oriented domains give a ring. Alignment concentrates the signal into arcs. As domains grow during heat treatment, prior drawing may help a greater fraction of the strong in-plane bonds carry axial load.{yu gao}",
+    "Diffraction averages over the illuminated material. A severe local disturbance in one region out of a thousand could be lost in the signal from the others. Yet that single region might determine whether the entire filament survives a tensile test.{yu kumar}",
+    "## The chance of breaking somewhere along a filament",
+    "There is a revealing experiment that requires no change to a commercial fibre. Just move the grips farther apart. Kumar’s group tested about 1,200 individual filaments from one grade at eight gauge lengths between 20 and 80 mm.{kumar}",
+    "@cfdata",
+    "Mean failure stress fell from 4.19 GPa at 20 mm to 3.56 GPa at 80 mm. Were the longer pieces thinner? Stress already normalises force by area. Consider a length effect that would remain even with identical cross-sections.{data}",
+    "Imagine splitting 80 mm into four 20 mm sections in series. Each carries the same force and any one can break the filament. If one section has a 90% chance of surviving a given stress, four independent sections have only a 0.9 to the fourth power chance, about 66%.{kumar}",
+    "A Weibull model extends this reasoning to arbitrary lengths. Let S denote the probability of surviving stress σ over length L. At reference length L₀ the scale stress σ₀ leaves about 37% intact. A larger shape parameter m means a narrower distribution of failure stresses.{kumar data}",
+    "=cfsurv",
+    "Compare the same survival probability at two lengths. The exponents must then agree. Let σ and σᵣ be the stresses at lengths L and L₀ for that probability. Match medians with medians or scale stresses with scale stresses.{kumar}",
+    "=cfscale",
+    "Kumar and colleagues found a mean m of 6.7 across the eight lengths. Starting from the 20 mm scale stress of 4.51 GPa gives about 3.67 GPa at 80 mm. Fitting the 80 mm distribution gave 3.82 GPa. The trend is right, with a gap of about 0.15 GPa at this length.{data}",
+    "@cfspan",
+    "The estimate of m already includes the 80 mm data. An independent test would fit shorter lengths alone and then measure an unseen length. Clusters of flaws or failures concentrated at the grips would violate the assumption of independent, statistically equivalent sections.{kumar}",
+    "## What to check on a continuous line",
+    "Return to the ramp experiment. Each condition was represented by 20 specimens. Did slower heating strengthen most filaments proportionately, or did it mainly remove a tail of unusually weak ones? The distinction matters before scaling up.{kim data}",
+    "One design would alternate fast and slow ramps on successive segments from a bobbin. Repeat across bobbins and distinguish strands from the centre and edges of the furnace. Test multiple lengths and record diameter and fracture position for each filament to separate heating from bobbin and furnace location effects.{kim kumar}",
+    "Two ramps could give similar short-length medians. The group with the lower m would then lose more strength with length. A constant ratio at all lengths would instead support a shift in scale at similar shape. Changing length thus helps discriminate between two accounts of the improvement.{kumar data}",
+    "If a circular diameter is underestimated by 5%, the inferred area is about 90% of the true value. The same breaking force then implies about 11% too much strength. A kidney-shaped section makes it especially important to check a single projected width against cross-sectional images.{kim kumar}",
+    "Sample size matters in the lower tail. Suppose one filament in a hundred fails below a chosen stress. Twenty independent tests have about an 82% chance of missing such a filament entirely, since 0.99 raised to 20 is about 0.82. At 300 tests the chance falls to about 5%. Strong correlations within one bobbin would reduce the effective sample size.{kim kumar}",
+    "Toray lists 8.0 GPa strength and 315 GPa modulus for T1200. These figures do not uniquely determine a peak furnace temperature. Comparing product data with single-filament results requires knowing how many filaments were loaded together, how area was defined and what length was tested.{toray kumar}",
+    "In 2026 Gao and colleagues compared fibres processed at 1,900 K under a tow tension of 60 N with fibres processed at 2,100 K under 10 N. Both had a modulus near 350 GPa. Yet the first gave 37.9% higher interfacial shear strength with resin. Matching axial stiffness leaves another question open. How effectively can the surrounding resin load the fibre?{gao}"
+  ],
+  "figures": {
+    "cfline": {
+      "kind": "diagram",
+      "title": [
+        "一本の糸を炉に通す",
+        "Through the furnaces"
+      ],
+      "caption": [
+        "分子鎖から環、炭素の層へ。分子のつながりを簡略化した模式図。",
+        "Chains give way to rings and carbon sheets. Simplified connectivity."
+      ],
+      "refs": "pan stabil kim",
+      "args": []
+    },
+    "cflayers": {
+      "kind": "diagram",
+      "title": [
+        "層のずれを止めるもの",
+        "What resists sliding?"
+      ],
+      "caption": [
+        "上下の層と層間の炭素を示した仮説の図。結合位置を実測した像ではない。",
+        "Proposed interlayer carbon bridge between two sheets. Bond positions are illustrative."
+      ],
+      "refs": "kim",
+      "args": []
+    },
+    "cfdraw": {
+      "kind": "table",
+      "title": [
+        "炭素化の段階でどれだけ伸ばすか",
+        "Draw during carbonisation"
+      ],
+      "caption": [
+        "1400 ℃で炭素化した直後の強度と、2400 ℃で黒鉛化した後の弾性率。別の工程で測った概数を並べた。",
+        "Approximate strengths after carbonisation at 1,400 °C and moduli after graphitisation at 2,400 °C. The columns refer to different stages."
+      ],
+      "refs": "yu",
+      "args": [
+        [
+          "延伸率|Draw",
+          "炭素化後の強度|Strength",
+          "黒鉛化後の弾性率|Modulus"
+        ],
+        [
+          [
+            "0%",
+            "2.3 GPa",
+            "300 GPa"
+          ],
+          [
+            "5%",
+            "2.6 GPa",
+            "349 GPa"
+          ],
+          [
+            "10%",
+            "2.76 GPa",
+            "409 GPa"
+          ],
+          [
+            "15%",
+            "2.47 GPa",
+            "344 GPa"
+          ]
+        ]
+      ]
+    },
+    "cfdata": {
+      "kind": "table",
+      "title": [
+        "試験長さと三つの強度",
+        "Three strength statistics by length"
+      ],
+      "caption": [
+        "原表の八条件から四つを抜粋。単位はGPa。特性強度は分布を当てはめた値。",
+        "Four of eight lengths, in GPa. The scale stress is fitted."
+      ],
+      "refs": "data",
+      "args": [
+        [
+          "長さ|Length",
+          "平均|Mean",
+          "中央値|Median",
+          "特性強度|Scale"
+        ],
+        [
+          [
+            "20 mm",
+            "4.19",
+            "4.21",
+            "4.51"
+          ],
+          [
+            "40 mm",
+            "3.97",
+            "4.10",
+            "4.25"
+          ],
+          [
+            "60 mm",
+            "3.66",
+            "3.71",
+            "3.89"
+          ],
+          [
+            "80 mm",
+            "3.56",
+            "3.55",
+            "3.82"
+          ]
+        ]
+      ]
+    },
+    "cfspan": {
+      "kind": "trial",
+      "title": [
+        "つかみ具の間を広げる",
+        "Move the grips apart"
+      ],
+      "caption": [
+        "20 mmで4.51 GPa、形状母数6.7とした特性強度の計算。棒の上限は5 GPa。",
+        "Scale stress estimated from 4.51 GPa at 20 mm with shape 6.7. Bar maximum 5 GPa."
+      ],
+      "refs": "data kumar",
+      "args": [
+        "試験長さ|Gauge length",
+        20,
+        80,
+        5,
+        80
+      ]
+    }
+  }
+}

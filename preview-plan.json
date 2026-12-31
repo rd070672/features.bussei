@@ -172,7 +172,13 @@
           "別の名前で報告された同じ物質をどう探すか",
           "測った物性は目的の相に由来するのか",
           "別の研究室でも同じ試料をつくれるか"
-        ]
+        ],
+        "articles": [
+          "ai-discovery-structure-match",
+          "ai-discovery-phase-origin",
+          "ai-discovery-replication"
+        ],
+        "date": "2027-01-01"
       }
     ]
   },
@@ -253,7 +259,13 @@
           "炭素繊維の焼成条件は強度をどう変えるか",
           "繊維と樹脂の界面で力をどう伝えるか",
           "航空機の複合材に隠れた層間剝離をどう見つけるか"
-        ]
+        ],
+        "articles": [
+          "industry-carbonisation",
+          "industry-fibre-interface",
+          "industry-delamination"
+        ],
+        "date": "2027-01-01"
       }
     ]
   }

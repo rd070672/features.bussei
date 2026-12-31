@@ -1343,3 +1343,115 @@ AlN基板で、粒内の酸素とアルミニウム空孔、粒界相、接合�
 | 8 | [Xie et al., Enhancing thermal conductivity in aluminum nitride ceramics via graphite-induced liquid phase migration. Ceramics International 52 (2026), 28166–28177.](<https://www.sciencedirect.com/science/article/pii/S0272884226019917>) | §6 |
 | 9 | [日本原子力研究所、JAERI-Tech 99-032、フラッシュ法のハーフタイム法による熱拡散率。](<https://jopss.jaea.go.jp/pdfdata/JAERI-Tech-99-032.pdf#page=28>) | §7 |
 | 10 | [ISO 18755:2022, Fine ceramics, determination of thermal diffusivity of monolithic ceramics by flash method, preview.](<https://cdn.standards.iteh.ai/samples/81531/dc5d30748031456db650dc01e0f53dd5/ISO-18755-2022.pdf#page=11>) | §7 |
+
+## 第5回・第6回　第4章の各論
+
+確認日 2027年1月1日。番号は各記事の引用順。原報の数値を抜粋し、代表値を再計算した。模式図や表、操作図は独自に作成し、原図やデータベースを転載していない。公開抄録のみを参照した論文は抄録で確認できる範囲に限り、未査読の数値は暫定的なものとして扱った。資料の利用条件は各原典による。操作図の計算は [chapter-models.mjs](chapter-models.mjs)、検算は [tests/chapter-paper.test.mjs](tests/chapter-paper.test.mjs) を参照。
+
+### 第5回　何をもって発見とするか
+
+表紙は序章と同じ[写真](https://commons.wikimedia.org/wiki/File:Robotic_installations_for_sample_transfer_in_the_A-Lab_%28inorganic_chemistry_autonomous_laboratory%29.webp)を使用。N. J. Szymanski et al.（2023）、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。画像を切り抜き、紺色を重ねた。各実験の現場を示すものではない。
+
+#### [別の名前で報告された同じ物質をどう探すか](https://features.bussei.jp/ai-discovery/structure-match/)
+
+硫化亜鉛の二つの記述を原点移動・基底変換で照合した。照合で残る積層差を合成試料の回折線と照らし、生成AIの候補の新規性を評価した。図1の並進で原始胞体積は通常胞の1/4。図2は一辺5.406 Åの均一膨張。0、2、4％で結合距離の増分は0、0.047、0.094 Å、体積増は0、6.12、12.49％。図3・4は3Cと2Hの比較で、主要線にない箇所は欠測扱い。図5で元素置換を別の判定に分けた。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Structure World, The Zincblende (ZnS) Structure, general notes and structural information.](<https://www.ilpi.com/inorganic/structures/zincblende/index.html>) | §1、§2、図01、§3、図02、§4、§5、図03 |
+| 2 | [Handbook of Mineralogy, Sphalerite, p. 1. Cell data and synthetic ZnS powder pattern.](<https://www.handbookofmineralogy.org/pdfs/sphalerite.pdf#page=1>) | §1、§2、図02、§4、§5、図04、§6 |
+| 3 | [spglib 2.7.0, Definitions and conventions. Transformation matrix and origin shift.](<https://spglib.readthedocs.io/en/v2.7.0/definition.html>) | §1、図01、§2、§3、§4 |
+| 4 | [Hicks et al., AFLOW-XtalFinder: a reliable choice to identify crystalline prototypes (2020), preprint, crystal mapping and atom decorations.](<https://arxiv.org/abs/2010.04222>) | §1、§3、§4、§6、図05 |
+| 5 | [spglib 2.7.0, Spglib dataset. Transformation matrix, standardised cell and mapping to primitive.](<https://spglib.readthedocs.io/en/v2.7.0/dataset.html>) | §2、§3、§4、§6 |
+| 6 | [Handbook of Mineralogy, Wurtzite, p. 1. Synthetic 2H cell and powder pattern.](<https://www.handbookofmineralogy.org/pdfs/wurtzite.pdf#page=1>) | §5、図04 |
+| 7 | [MOCVD Growth and Structural Properties of ZnS Nanowires. Nanomaterials 12, 2323 (2022), stacking, electron microscopy and polytypes.](<https://www.mdpi.com/2079-4991/12/14/2323>) | 図03、§5、§6 |
+| 8 | [IUCr, Online Dictionary of Crystallography, Bragg’s law.](<https://dictionary.iucr.org/Bragg%27s_law>) | §5 |
+| 9 | [Negishi & Walsh, Substitution-Based Analysis of Structural Novelty for Generative Models of Materials (22 June 2026), preprint, abstract and definitions.](<https://arxiv.org/abs/2606.23166>) | 図05、§6 |
+| 10 | [Zügner et al., MatterGen2: Inverse design of inorganic materials with up to 100 atoms (10 December 2026), preprint, abstract.](<https://arxiv.org/abs/2612.17224>) | §6 |
+
+#### [測った物性は目的の相に由来するのか](https://features.bussei.jp/ai-discovery/phase-origin/)
+
+Cu₂Sの冷却時の抵抗率を、混相試料、単結晶、水熱合成物の磁化と分けて検討した。図1は13.7/0.006で約2283倍。図2で電圧を反転測定し、図3・4は導電率比1万、断面積比0、1、2％で第二相の電流比が0、99.02、99.51％。図5の異なる試料を合算しない。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Zhu et al., First-order transition in LK-99 containing Cu₂S. Matter (2023), Figs. 1–3, comparison of Cu₂S and two mixtures.](<https://www.sciencedirect.com/science/article/pii/S2590238523005647>) | §1、図01、§2、§3、図03、図04、§4、図05、§5、§6 |
+| 2 | [Lee, Kim & Kwon, The First Room-Temperature Ambient-Pressure Superconductor, arXiv:2307.12008 (2023), original claim, preprint.](<https://arxiv.org/abs/2307.12008>) | §1、§5 |
+| 3 | [Habamahoro et al., Replication and study of anomalies in LK-99, arXiv:2311.03558 (2023), summary of transport and magnetism, preprint.](<https://arxiv.org/abs/2311.03558>) | §5、§6 |
+| 4 | [Puphal et al., Single crystal synthesis, structure, and magnetism of Pb₁₀₋ₓCuₓ(PO₄)₆O. Author manuscript, arXiv:2308.06256v2 (2023), single-crystal controls.](<https://arxiv.org/abs/2308.06256>) | §5、図05、§6 |
+| 5 | [Kim et al., A resistivity anomaly at 380 K in reproduced LK-99. Progress in Superconductivity and Cryogenics 25 (2023), abstract.](<https://snu.elsevierpure.com/en/publications/a-resistivity-anomaly-at-380-k-in-reproduced-lk-99/>) | §1、§3、§4 |
+| 6 | [Keithley, Low Level Measurements Handbook, chapter 3, four-wire measurements and cancellation of thermoelectric EMFs.](<https://www.tek.com/ko/documents/product-article/keithley-low-level-measurements-handbook---eighth-edition>) | §1、§2、図02 |
+| 7 | [NIST, Resistivity and Hall Measurements, sample uniformity and contact geometry.](<https://www.nist.gov/pml/nanoscale-device-characterization-division/popular-links/hall-effect/resistivity-and-hall>) | §2、図02、§3、図03、図04 |
+| 8 | [Institute of Physics, Chinese Academy of Sciences (2023), report on Zhu et al., resistivity and susceptibility hysteresis.](<https://english.iop.cas.cn/rh/rp/202311/t20231127_645009.html>) | §4 |
+| 9 | [Room-temperature superionic-phase nanocrystals synthesized with a twinned lattice. Nature Communications (2019), bulk and nanocrystalline copper sulphide.](<https://www.nature.com/articles/s41467-019-11229-2>) | §4 |
+| 10 | [Teknowijoyo et al., Glassy magnetic freezing of interacting clusters in materials related to the LK-99 family. Physical Review B 114, 014510 (2026), magnetic memory and CuS.](<https://journals.aps.org/prb/abstract/10.1103/k3xs-6hyt>) | 図05、§6 |
+| 11 | [Coulomb spin liquid in anion-disordered pyrochlore Tb₂Hf₂O₇. Nature Communications (2017), definition of the Mydosh parameter in the AC susceptibility analysis.](<https://www.nature.com/articles/s41467-017-00905-w>) | §6 |
+
+#### [別の研究室でも同じ試料をつくれるか](https://features.bussei.jp/ai-discovery/replication/)
+
+同じ粉を用いた研究室間比較と、同組成を異なる方法で焼結した研究とを区別した。図1・2の交換試験と直列近似から図3の粒界抵抗比は1−3.9/7、1−11/15で44％と27％。図4は0.30 eVを仮定。288、298、300、308 Kで298 Kに対して0.690、1.000、1.074、1.414倍。図5は試験計画で観測値ではない。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Ohno et al., How Certain Are the Reported Ionic Conductivities of Thiophosphate-Based Solid Electrolytes? An Interlaboratory Study. ACS Energy Letters (2020), range for the fastest conductor and relative deviations.](<https://pubs.acs.org/doi/abs/10.1021/acsenergylett.9b02764>) | §1、図01、§2、§4、図04、図05、§6 |
+| 2 | [Kalyk et al., Toward Robust Ionic Conductivity Determination of Sulfide-Based Solid Electrolytes for Solid-State Batteries. Advanced Functional Materials (2026), three cell setups and impedance conditions.](<https://advanced.onlinelibrary.wiley.com/doi/10.1002/adfm.202509479>) | §1、§2、図01、§3、§6、図05 |
+| 3 | [電気化学会誌 Electrochemistry 82（2014）「第3回 固体電解質，全固体二次電池の基礎と評価法」、交流インピーダンス、式(5)。](<https://www.jstage.jst.go.jp/article/electrochemistry/82/12/82_14-12-TE0100/_pdf/-char/en#page=3>) | §2、§3、図02 |
+| 4 | [Benchmarking the reproducibility of all-solid-state battery cell performance. Nature Energy (2024), round robin with 21 research groups.](<https://www.nature.com/articles/s41560-024-01634-3>) | 図01、§2、図05、§6 |
+| 5 | [Guidelines to correctly measure the lithium ion conductivity of oxide ceramic electrolytes. Journal of Power Sources (2022), impedance measurements.](<https://www.sciencedirect.com/science/article/pii/S0378775322003366>) | §2、§3 |
+| 6 | [Aimi et al., High Li-Ion Conductivity in Pyrochlore-Type Solid Electrolyte Li₂₋ₓLa₍₁₊ₓ₎/₃M₂O₆F. Chemistry of Materials 36 (2024), 3717–3725, Fig. 5 and Table 1.](<https://doi.org/10.1021/acs.chemmater.3c03288>) | §3、図02、§4、図03 |
+| 7 | [Fujita et al., Synthesis of Pyrochlore-type Li₁.₂₅La₀.₅₈Nb₂O₆F Solid Electrolyte via Spark Plasma Sintering. ACS Materials Letters 8 (2026), 1080, conductivity at 300 K.](<https://doi.org/10.1021/acsmaterialslett.5c01541>) | §4 |
+| 8 | [産総研、パイロクロア型酸化物系固体電解質で有機電解液レベルのイオン伝導率を達成（2026年3月11日）、図2と伝導率。](<https://www.aist.go.jp/aist_j/press_release/pr2026/pr20260311/pr20260311.html>) | §4 |
+| 9 | [Rapid Crystallization and Kinetic Freezing of Site-Disorder in the Lithium Superionic Argyrodite Li₆PS₅Br. Chemistry of Materials 31 (2019), 10178, cooling-rate comparison.](<https://pubs.acs.org/cmatex/article/31/24/10178/1289013/Rapid-Crystallization-and-Kinetic-Freezing-of-Site>) | §4、図04、§5 |
+| 10 | [Chambers et al., Demonstration of the Reproducibility Challenges in the Sintering Behavior of Lithium-Stuffed Garnets in Scaling up Synthesis. Advanced Materials Technologies (2026), two 100 g batches.](<https://advanced.onlinelibrary.wiley.com/doi/10.1002/admt.202501803>) | §5 |
+| 11 | [Zeni et al., A generative model for inorganic materials design. Nature 639 (2025), 624–632, Fig. 6 and Supplementary D.10.](<https://www.nature.com/articles/s41586-025-08628-5>) | §6 |
+
+### 第6回　炭素繊維と航空機
+
+表紙は序章と同じ[写真](https://commons.wikimedia.org/wiki/File:JFE_Keihin_Steel_works_%2C_Ohgishima_%2C_Kawasaki_-_panoramio.jpg)を使用。Kaz Ish（2011）、[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。画像を切り抜き、紺色を重ねた。各実験の現場を示すものではない。
+
+#### [炭素繊維の焼成条件は強度をどう変えるか](https://features.bussei.jp/industry/carbonisation/)
+
+PANの耐炎化、炭素化時の昇温と延伸、黒鉛化後の配向を、単繊維強度の長さ依存性と切り分けた。図1・2は反応と層間架橋の模式図。図3はYuらの二段階の比較。図4はKumarらの表1の抜粋。図5は20 mmの4.51 GPaと形状母数6.7から80 mmで3.67 GPa、原報の当てはめは3.82 GPa。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Kim et al., Strengthened PAN-based carbon fibers obtained by slow heating rate carbonization. Scientific Reports 6 (2016), 22988, Methods and Figs. 1–3.](<https://www.nature.com/articles/srep22988>) | §1、§2、図01、§3、図02、§6 |
+| 2 | [Multiscale Molecular Orientation in Polyacrylonitrile Precursors for Carbon Fibres. Polymers 18 (2026), 2442, precursor structure and orientation.](<https://www.mdpi.com/2073-4360/18/19/2442>) | §2、図01 |
+| 3 | [Gao et al., Tension–Temperature Synergy in Tailoring Surface Polarity and Interfacial Properties. Materials 19 (2026), 3514, sections 2.2–2.3 and matched-modulus comparison.](<https://www.mdpi.com/1996-1944/19/16/3514>) | §2、§4、§6 |
+| 4 | [Konstantopoulos et al., Impact of Alternative Stabilization Strategies for the Production of PAN-Based Carbon Fibers. Fibers 8 (2020), 33, stabilisation reactions.](<https://www.mdpi.com/2079-6439/8/6/33>) | §2、図01 |
+| 5 | [Yu et al., Draw-Induced Structural Optimization of PAN-Based Carbon Fibers During High-Temperature Carbonization. Nanomaterials 15 (2025), 1335, carbonised and graphitised fibre tensile tests.](<https://www.mdpi.com/2079-4991/15/17/1335>) | §2、§3、§4、図03 |
+| 6 | [Decreasing the environmental impact of carbon fibre production via microwave carbonisation (2024), Fig. 2 and Table S2, microscopy and temperature profiles.](<https://link.springer.com/article/10.1007/s42114-024-00853-2>) | §3 |
+| 7 | [Kumar et al., Weibull parameters determined from a comprehensive dataset of tensile testing of single carbon fibres. Data in Brief 55 (2024), 110717, sections 3.4–3.5.](<https://orbit.dtu.dk/en/publications/weibull-parameters-determined-from-a-comprehensive-dataset-of-ten/>) | §4、§5、図05、§6 |
+| 8 | [Kumar et al. (2024), Table 1, p. 6. Gauge length, Weibull scale and measured failure stress statistics for PYROFIL TRW40 50L.](<https://backend.orbit.dtu.dk/ws/portalfiles/portal/366353189/1-s2.0-S235234092400684X-main.pdf#page=6>) | 図04、§5、図05、§6 |
+| 9 | [東レ、世界最高強度の炭素繊維トレカ®T1200を開発（2023年）、基本特性表。](<https://www.toray.co.jp/news/article.html?contentId=8v1e3ays>) | §6 |
+
+#### [繊維と樹脂の界面で力をどう伝えるか](https://features.bussei.jp/industry/fibre-interface/)
+
+一滴の樹脂の引き抜きと、繊維が繰り返し切れる実験で、応力を受け取る側面と張力を担う断面を比べた。図1・2はGaoらの表2と試験原理。図3・4は繊維強度4 GPa、せん断応力40 MPaを仮定。直径4、7、10 µmで臨界長は200、350、500 µm。図5はPérez-Hernándezらの表3。0.299 mmで直線とべき乗の外挿から約71 MPaと105 MPa。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [単一炭素繊維強化プラスチックの繊維破断挙動に及ぼす負荷速度の影響、材料 53（2004）、667、単繊維の破断過程。](<https://www.jstage.jst.go.jp/article/jsms1963/53/6/53_6_667/_article/-char/en>) | §1、§5 |
+| 2 | [Pérez-Hernández et al., Effect of Additional Silanization on the Interfacial Shear Strength of Carbon Fibers with an Epoxy/Silanized Graphene Nanoplatelet Coating in an Epoxy Matrix. Journal of Composites Science 10 (December 2026), 673, Figs. 7–8, Table 3 and Eqs. 2–5.](<https://www.mdpi.com/2504-477X/10/12/673>) | §1、§2、§3、§4、図03、図04、§5、図05、§6、§7 |
+| 3 | [Ding et al., Enhancing interfacial properties of carbon fiber reinforced epoxy composites. Composites Part B, 108580, single-fibre fragmentation and Eqs. 2–3.](<https://doi.org/10.1016/j.compositesb.2020.108580>) | §1、§4、図03、図04、§5、§7 |
+| 4 | [Fiber-Matrix Interface Characterization through the Microbond Test. International Journal of Aeronautical and Space Sciences 13 (2012), 282, microbond mechanics and friction.](<https://oak.go.kr/central/journallist/journaldetail.do?article_seq=11295>) | §2、図01、§3、§4、§6 |
+| 5 | [Gao et al., Tension–Temperature Synergy in Tailoring Surface Polarity and Interfacial Properties of High-Modulus PAN-Based Carbon Fibers. Materials 19 (2026), 3514, section 2.3.4, Fig. 9 and Table 2.](<https://www.mdpi.com/1996-1944/19/16/3514>) | §2、図01、§3、図02 |
+| 6 | [Kumar et al., Weibull parameters determined from a comprehensive dataset of tensile testing of single carbon fibres. Data in Brief 55 (2024), 110717, gauge length and strength.](<https://orbit.dtu.dk/en/publications/weibull-parameters-determined-from-a-comprehensive-dataset-of-ten/>) | §6 |
+| 7 | [Shoya et al., In-situ Tensile and Fatigue Testing for Detection of Interfacial Debonding between Carbon Fibers and Epoxy Matrix by Synchrotron Radiation X-ray Nano-CT. JSCM 47 (2021), 186, abstract and observations around close fibres.](<https://www.jstage.jst.go.jp/article/jscm/47/5/47_186/_article/-char/en>) | §7 |
+| 8 | [X-ray nanoimaging of a transversely embedded carbon fiber in epoxy matrix under loading. Scientific Reports (2022), single-fibre geometry and phase contrast.](<https://www.nature.com/articles/s41598-022-12724-1>) | §7 |
+| 9 | [Matsuda and Takahashi, Quantitative analysis of interface crack propagation along a single carbon fiber under off-axis cyclic loading using nanoscopic three-dimensional imaging. Composites Science and Technology (2026), 111522, abstract and loading conditions.](<https://doi.org/10.1016/j.compscitech.2026.111522>) | §7 |
+
+#### [航空機の複合材に隠れた層間剝離をどう見つけるか](https://features.bussei.jp/industry/delamination/)
+
+航空機用の炭素繊維積層材で、反射時刻、投影面積、衝撃後の圧縮荷重の違いを説明した。図1〜3は音速3000 m/sで時間差0.1、1、2 µsから深さ0.15、1.50、3.00 mm。図4は投影面積60＋50−20＝90 mm²の例。図5の原表2・3でFULLをREF1と比較。面積は435.8/856.1で49.1％減、最大荷重は58.741/56.337で4.3％増。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Evans et al., Comparison of X-ray Computed Tomography and Ultrasonic C-Scan Techniques and Numerical Modelling of Impact Damage in a CFRP Composite Laminate. Applied Composite Materials, DOI 10.1007/s10443-023-10171-3, sections 2–3.](<https://link.springer.com/article/10.1007/s10443-023-10171-3>) | §1、図04、§5 |
+| 2 | [Mohammadkhani et al., Improving Depth Resolution of Ultrasonic Phased Array Imaging to Inspect Aerospace Composite Structures. Sensors 20 (2020), 559, sections 2.2–2.3, Fig. 3.](<https://www.mdpi.com/1424-8220/20/2/559>) | §1、図01、§2、§3、図02、§4、図03、§5、図04、§6 |
+| 3 | [Delamination in CFRP and GFRP Composites Under Low- and High-Velocity Impact. Polymers 18 (2026), 3017, comparative review of impact mechanisms and inspection.](<https://www.mdpi.com/2073-4360/18/23/3017>) | §1、§6 |
+| 4 | [Evident, An Introduction to Ultrasonic Flaw Detection, Basic Theory, Reflection at a Boundary and attenuation.](<https://ims.evidentscientific.com/en/applications/introductory-ultrasonics/introduction-flaw-detection>) | §1、図01、§2、§4、図04、§5 |
+| 5 | [JAXA航空技術部門、構造・複合材料評価試験設備「超音波探傷装置」、探傷方法・試験周波数・走査範囲。](<https://www.aero.jaxa.jp/facilities/composite/facility06.html>) | §2、図01、§6 |
+| 6 | [Ma et al., High Precision Detection Method for Delamination Defects in Carbon Fiber Composite Laminates Based on Ultrasonic Technique and Signal Correlation Analysis. Materials 13 (2020), 3840, velocity calibration and Fig. 16.](<https://www.mdpi.com/1996-1944/13/17/3840>) | §3、図02、§4 |
+| 7 | [Brauner et al., An Experimental Study on the Effects of Electrospun Nanofiber Interleaves on Impact Damage Response and Compression-After-Impact of CFRP Laminates. Journal of Composites Science 10 (2026), 567, Figs. 2–6 and Tables 1–3.](<https://www.mdpi.com/2504-477X/10/11/567>) | §5、§6、図05 |
+| 8 | [ASTM D7137/D7137M-23, Standard Test Method for Compressive Residual Strength Properties of Damaged Polymer Matrix Composite Plates, scope and significance.](<https://store.astm.org/d7137_d7137m-23.html>) | §6 |

@@ -133,6 +133,12 @@ industry/photoresist chips light polymers imaging
 industry/dielectric-layers power interfaces structure
 industry/cofiring interfaces heat mechanics
 industry/aluminium-nitride heat transport interfaces
+ai-discovery/structure-match ai structure data
+ai-discovery/phase-origin ai transport superconductors
+ai-discovery/replication ai batteries electrochemistry
+industry/carbonisation carbon structure mechanics
+industry/fibre-interface carbon interfaces polymers
+industry/delamination carbon failure mechanics
 `
 export const articleTags=new Map(assignments.trim().split('\n').map(line=>{
   const [key,...tags]=line.trim().split(' ')

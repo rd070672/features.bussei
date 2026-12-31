@@ -6,9 +6,9 @@ import {reading} from '../chapter-models.mjs'
 import learn from '../learn.json' with {type:'json'}
 
 const read=p=>readFileSync(p,'utf8')
-const pages=chapterPages.filter(p=>p.index<=2&&['ai-discovery','industry'].includes(p.series.id))
+const pages=chapterPages.filter(p=>p.index<=3&&['ai-discovery','industry'].includes(p.series.id))
 const paths=index=>pages.filter(p=>p.index===index).map(p=>'/'+pagePath(p.article))
-test('Three standalone articles per chapter, with the third chapters first in the catalogue',()=>{
+test('Three standalone articles per chapter, with the final chapters first in the catalogue',()=>{
  assert.deepEqual(paths(0),[
   '/ai-discovery/fidelity/','/ai-discovery/negative-results/','/ai-discovery/crystal-split/',
   '/industry/formability/','/industry/electrical-steel/','/industry/bearing-steel/'
@@ -21,7 +21,11 @@ test('Three standalone articles per chapter, with the third chapters first in th
   '/ai-discovery/precursors/','/ai-discovery/phase-mixtures/','/ai-discovery/atomic-order/',
   '/industry/dielectric-layers/','/industry/cofiring/','/industry/aluminium-nitride/'
  ])
- const published=[...paths(2),...paths(1),...paths(0)]
+ assert.deepEqual(paths(3),[
+  '/ai-discovery/structure-match/','/ai-discovery/phase-origin/','/ai-discovery/replication/',
+  '/industry/carbonisation/','/industry/fibre-interface/','/industry/delamination/'
+ ])
+ const published=[...paths(3),...paths(2),...paths(1),...paths(0)]
  const all=JSON.parse(read('dist/catalog.json')).map(([p])=>p).filter(p=>published.includes(p))
  assert.deepEqual(all,published)
 })
@@ -62,6 +66,11 @@ for(const {article,series,slug,index} of pages)test('Chapter '+(index+1)+' · '+
    assert.ok(body.includes('href="#'+target+'">'+(lang==='ja'?ja:en)+'</a>'))
    assert.ok(body.includes('id="'+target+'"'))
   }
+  for(const [id,figure] of Object.entries(paper.figures)){
+   if(figure.kind!=='diagram')continue
+   const svg=body.split('<figure id="fig-'+id+'">')[1].split('</figure>')[0]
+   assert.match(svg,/<svg[\s\S]*<(?:path|circle|line|text) /,id)
+  }
   const equations=[...body.matchAll(/<math display="block">(.*?)<\/math><small>\((\d+)\)<\/small>/gs)]
   assert.equal(equations.length,paper[lang].filter(s=>s.startsWith('=')).length)
   equations.forEach(([,formula,n],i)=>{
@@ -87,6 +96,17 @@ for(const {article,series,slug,index} of pages)test('Chapter '+(index+1)+' · '+
 
 test('Recalculate published control values independently of the rendered markup',()=>{
  const result=(id,x)=>reading(id,x)[0]
+ assert.deepEqual(result('znstretch',2),['2.0%','0.047 Å','6.12%'])
+ assert.deepEqual(result('znstretch',0).slice(1),['0.000 Å','0.00%'])
+ assert.deepEqual(result('bypass',0).slice(1),['0.00%','100.00%'])
+ assert.deepEqual(result('bypass',1).slice(1),['99.02%','0.99%'])
+ assert.equal(result('rrtemp',298)[1],'1.000')
+ assert.equal(result('rrtemp',300)[1],'1.074')
+ assert.equal(result('cfspan',20)[1],'4.51 GPa')
+ assert.equal(result('cfspan',80)[1],'3.67 GPa')
+ assert.deepEqual(result('ifdistance',7).slice(1),['175 µm','350 µm'])
+ assert.deepEqual(result('uttime',1).slice(1),['1.50 mm','10'])
+ assert.deepEqual(result('uttime',2).slice(1),['3.00 mm','20'])
  assert.equal(result('pool',0)[1],'1.170 eV')
  assert.equal(result('pool',1)[1],'0.945 eV')
  assert.equal(result('pool',12)[1],'0.755 eV')

@@ -364,7 +364,126 @@ function pointphase(c){
    arrow(29,20,29,140,navy,3)+arrow(139,20,139,140,navy,3)+'</g>'
  }).join('')+keyDot(48,245,sea,'AlN')+keyDot(187,245,warm,c('酸素を含む相','Oxygen-rich phase'))
 }
+function zntetra(c){
+ const on=(x,y)=>dot(x,y,10,'white')+dot(x,y,8,sea)
+ const from=(x,y)=>arrow(120,229,x+(120-x)*.09,y+(229-y)*.09,warm,3.4)
+ return '<path d="M120 229V84L216 27H359V172L263 229Z" fill="'+grainFill+'" opacity=".48"/>'+
+  path('M120 229V84H263V229ZM120 84L216 27H359V172L263 229M263 84L359 27',navy,2.3)+
+  path('M216 27V172L120 229M216 172H359',navy,1.7,guide)+
+  [[120,84],[263,84],[263,229],[216,27],[359,27],[359,172],[216,172],[239.5,55.5],[311,128],[287.5,99.5]].map(([x,y])=>on(x,y)).join('')+
+  [[168,128],[191.5,156.5],[239.5,200.5]].map(([x,y])=>from(x,y)+on(x,y)).join('')+
+  dot(120,229,11,warm)+dot(120,229,6,sea)+label(72,235,c('原点','Origin'),warm)+
+  keyDot(38,274,sea,c('硫黄','Sulphur'))+arrow(186,269,217,269,warm)+label(230,274,c('基本並進','Translations'),navy,16,'start')
+}
+function znpile(c){
+ return ['ABCABC','ABABAB'].map((seq,j)=>{
+  const x=13+206*j
+  return box(x,12,195,249,'#e8eff6')+label(x+97,37,j?'2H · AB':'3C · ABC',navy,19)+
+   [...seq].map((t,k)=>{
+    const y=237-k*34,idx='ABC'.indexOf(t),ink=[sea,purple,warm][idx]
+    return label(x+17,y+6,t,ink,17)+series(4,m=>dot(x+42+m*36+idx*12,y,12,ink)+dot(x+39+m*36+idx*12,y-4,4,'#ffffff80'))
+   }).join('')
+ }).join('')+arrow(60,301,60,272)+label(222,293,c('一層目から上へ積む','Stack from the bottom up'))
+}
+function fourpins(c){
+ return box(28,135,374,63,'#cae8e4')+box(28,183,374,15,'#acd8d4',2)+
+  path('M59 136V29H371V136',sea,3)+arrow(59,54,59,112,sea)+arrow(371,110,371,54,sea)+
+  dot(215,29,23,'#f6f9fc')+label(215,36,'I',sea,20)+
+  path('M152 135V85H278V135',purple,3)+dot(215,85,23,purple)+label(215,92,'V','#fff',20)+
+  [59,152,278,371].map((x,j)=>dot(x,138,7,j===1||j===2?purple:sea)).join('')+
+  series(3,j=>arrow(76+98*j,164,148+98*j,164,sea,3.4))+
+  line(152,199,152,240,navy,1.5)+line(278,199,278,240,navy,1.5)+arrow(195,224,153,224)+arrow(235,224,277,224)+label(215,230,'L',navy,18)+
+  keyDot(51,270,sea,c('電流端子','Current leads'))+keyDot(243,270,purple,c('電圧端子','Voltage leads'))
+}
+function currentpath(c){
+ return box(26,42,378,64,grainFill,4)+box(26,78,378,21,oxideFill,0)+
+  label(215,29,c('並列　電圧が共通','Parallel · same voltage'))+
+  arrow(51,60,378,60,sea,2)+arrow(51,88,378,88,warm,5)+
+  label(215,149,c('直列　電流が共通','Series · same current'))+
+  box(26,164,378,64,grainFill,4)+box(198,164,34,64,oxideFill,0)+
+  series(2,j=>arrow(51,182+j*27,378,182+j*27,navy,2.8))+
+  keyDot(68,267,sea,c('主相','Phase 1'))+keyDot(249,267,warm,c('第二相','Phase 2'))
+}
+const oval=(x,y,rx,ry,f)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'"/>'
+function rrtransfer(c){
+ const items=[
+  [c('測定データ','Spectra'),c('解析','Fit'),path('M28 34Q53 -7 75 34T120 34',purple,2.8)+series(5,j=>dot(28+j*11.75,34-10.25*j*(4-j)/2,3.7,purple))],
+  [c('焼結体','Pellet'),c('測定','Measure'),box(42,24,64,16,sea,0)+oval(74,40,32,8,sea)+oval(74,24,32,8,'#84c9bc')],
+  [c('粉末','Powder'),c('成形・焼結','Press and fire'),series(4,k=>series(7-k*2,j=>dot(40+j*11+k*11,48-10*k,5,(k+j)%2?purple:sea)))],
+  [c('合成手順','Recipe'),c('合成','Synthesise'),box(51,7,46,53,'#fff',3)+series(3,k=>line(61,21+k*11,88,21+k*11,navy,2))]
+ ]
+ return label(144,26,c('渡すもの','What to share'))+label(343,26,c('やり直す工程','Repeat from'))+
+  items.map(([what,step,icon],k)=>'<g transform="translate(0 '+(39+k*70)+')">'+box(15,1,400,65,k%2?pale:'#d9eeec')+icon+label(174,40,what)+arrow(238,34,268,34,sea)+label(342,40,step)+'</g>').join('')
+}
+function rrpellet(c){
+ return box(37,51,356,175,grainFill)+box(37,46,356,16,navy,2)+box(37,215,356,16,navy,2)+
+  path('M142 62L168 123L113 215M168 123L244 149L305 62M244 149L276 215M37 115L158 99M275 110L393 143','#fff',9)+
+  label(215,31,c('電極','Electrode'))+label(85,166,c('粒内','Grain'),sea)+label(339,99,c('粒界','Boundary'),purple)+
+  line(339,104,323,123,purple,2)+dot(323,123,4,purple)+
+  arrow(204,78,204,199,warm,3)+[85,118,155].map(y=>dot(204,y,6,warm)).join('')+label(236,101,'Li⁺',warm)+
+  label(215,265,c('粒内の抵抗 ＋ 粒界の抵抗','Grain resistance + boundary resistance'))
+}
+function cfline(c){
+ const chain=(x,y)=>path('M'+x+' '+y+'l16 -13 16 13 16 -13 16 13 16 -13 16 13',sea,3)
+ return [c('原糸','Precursor'),c('耐炎化','Stabilise'),c('炭素化','Carbonise')].map((t,k)=>box(9+140*k,15,132,235,k===1?oxideFill:pale)+label(75+140*k,45,t,navy,18)).join('')+
+  series(3,k=>chain(27,94+k*49)+series(3,j=>line(43+j*32,81+k*49,43+j*32,64+k*49,purple,3)+dot(43+j*32,64+k*49,4,purple)))+
+  series(3,k=>series(3,j=>path('M'+(161+j*31)+' '+(84+46*k)+'l15 -9 16 9v18l-16 9 -15 -9Z',warm,2.6))+
+   (k<2?line(177+k*62,111+46*k,177+k*62,121+46*k,warm,3):''))+
+  series(6,k=>path('M'+(303+k%2*10)+' '+(83+k*21)+'q33 -18 54 -6t43 -6',navy,3.6))+
+  label(75,228,'PAN')+label(215,228,c('環の連なり','Linked rings'))+label(355,228,c('層の重なり','Stacks'))+
+  arrow(97,274,332,274,navy)+label(215,301,c('糸の進む方向','Along the line'))
+}
+function cflayers(c){
+ const layer=(x,y)=>series(9,j=>line(x+38*j,y+10*(j%2),x+38*j+38,y+10*((j+1)%2),navy,3))+series(10,j=>dot(x+38*j,y+10*(j%2),8,navy))
+ return label(215,33,c('層どうしがずれる','Relative slip'))+
+  layer(32,62)+layer(58,101)+arrow(135,89,53,89,sea)+arrow(295,89,377,89,sea)+
+  line(22,137,408,137,'#bbcbd8',1.5)+label(215,166,c('層間の炭素がつなぐ','Carbon bridge'))+
+  layer(32,185)+layer(58,239)+line(184,185,210,239,warm,4)+dot(197,212,10,warm)+dot(222,195,9,purple)+
+  keyDot(30,292,navy,c('炭素','Carbon'))+keyDot(153,292,purple,c('窒素','Nitrogen'))+keyDot(281,292,warm,c('層間の炭素','Extra carbon'))
+}
+function ifpull(c){
+ return box(85,46,117,71,navy,3)+box(85,148,117,71,navy,3)+
+  oval(268,132,65,55,'#e9ac62')+box(49,126,335,12,navy,5)+
+  label(144,87,c('刃','Blade'),'#fff')+label(144,191,c('刃','Blade'),'#fff')+
+  label(269,62,c('樹脂','Resin'),warm)+line(269,67,269,95,warm,2)+
+  arrow(86,131,16,131,warm,4)+label(38,115,'F',warm,19)+
+  line(203,145,203,234,navy,1.5,guide)+line(333,145,333,234,navy,1.5,guide)+
+  arrow(250,216,204,216)+arrow(286,216,332,216)+label(268,222,'ℓ',navy,21)+
+  label(215,267,c('埋め込み長さ ℓ','Embedded length ℓ'))
+}
+function ifrecover(c){
+ return box(17,15,396,130,grainFill)+label(215,40,c('樹脂からの力','Traction from resin'))+
+  box(72,75,286,20,navy,2)+box(17,75,41,20,navy,1)+box(372,75,41,20,navy,1)+
+  [62,108].map(y=>series(3,j=>arrow(114+44*j,y,78+44*j,y,sea)+arrow(316-44*j,y,352-44*j,y,sea))).join('')+
+  [72,358].map(x=>line(x,95,x,256,navy,1,guide)).join('')+
+  label(215,135,c('破断面からの距離','Distance from either end'))+
+  arrow(45,260,396,260)+arrow(45,260,45,163)+label(24,172,'σ',navy,20)+
+  '<path d="M72 259L215 166L358 259Z" fill="'+oxideFill+'"/>'+path('M72 259L215 166L358 259',warm,3.5)+
+  line(215,144,215,260,navy,1.5,guide)+label(72,284,'0')+label(215,284,'L / 2')+label(358,284,'L')
+}
+function utecho(c){
+ return [22,229].map((x,j)=>'<g transform="translate('+x+' 0)">'+
+  label(89,29,j?c('剝離あり','Delaminated'):c('健全部','Intact'))+
+  box(0,45,179,76,'#d8edf9',0)+box(52,44,75,27,navy,3)+
+  series(6,k=>box(0,121+k*20,179,19,k%2?'#a0d4d0':'#c6e7e4',0))+
+  (j?box(29,175,119,11,'white')+path('M29 180Q89 169 148 180',warm,3.2)+label(89,217,c('隙間','Gap'),warm):'')+
+  arrow(72,73,72,j?174:237,j?warm:sea,3)+arrow(106,j?174:237,106,75,j?warm:sea,3)+
+  line(72,j?174:237,106,j?174:237,j?warm:sea,2.2)+
+  label(90,275,j?c('早い反射','Earlier echo'):c('裏面からの反射','Back-wall echo'),j?warm:sea)+'</g>').join('')
+}
+function utshadow(c){
+ const left='<g transform="translate(16 78)">'+series(7,j=>box(0,j*21,183,20,j%2?'#bfd7e8':pale,0))+
+  line(15,41,119,41,warm,7)+line(74,104,171,104,purple,7)+
+  arrow(94,-28,94,36,warm)+arrow(146,-28,146,99,purple)+line(84,47,84,98,navy,1,guide)+line(112,47,112,98,navy,1,guide)+'</g>'
+ return label(108,31,c('断面','Section'))+label(318,31,c('表面からの投影','Plan view'))+left+
+  box(227,78,184,147,pale,0)+oval(347,154,50,57,purple)+oval(294,132,52,46,warm)+
+  '<ellipse cx="347" cy="154" rx="50" ry="57" stroke="white" stroke-width="2" fill="none" '+guide+'/>'+
+  keyDot(51,268,warm,c('浅い剝離','Shallow'))+keyDot(245,268,purple,c('深い剝離','Deep'))
+}
 const views={
+ zntetra:[zntetra,295],znpile:[znpile,314],fourpins:[fourpins,292],currentpath:[currentpath,288],
+ rrtransfer:[rrtransfer,329],rrpellet:[rrpellet,288],cfline:[cfline,319],cflayers:[cflayers,314],
+ ifpull:[ifpull,285],ifrecover:[ifrecover,300],utecho:[utecho,296],utshadow:[utshadow,288],
  reactants:[reactants,256],heating:[heating,273],spinel:[spinel,287],ambiguity:[ambiguity,252],
  planes:[planes,260],domainflip:[domainflip,268],polwall:[polwall,294],boundaryvolts:[boundaryvolts,298],
  necking:[necking,278],spacers:[spacers,252],avacancy:[avacancy,284],pointphase:[pointphase,266],

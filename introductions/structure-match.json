@@ -1,0 +1,268 @@
+{
+  "summary": [
+    "鉱物の名前で探すと、半導体の論文にある結晶を見落とすかもしれません。硫化亜鉛を例に、名前も原子の座標も違う二つの記録を照合します。",
+    "A mineral name can hide a link to a semiconductor paper. Zinc sulphide shows how to compare records even when both names and coordinates differ."
+  ],
+  "sources": {
+    "world": [
+      "https://www.ilpi.com/inorganic/structures/zincblende/index.html",
+      "Structure World, The Zincblende (ZnS) Structure, general notes and structural information."
+    ],
+    "sph": [
+      "https://www.handbookofmineralogy.org/pdfs/sphalerite.pdf#page=1",
+      "Handbook of Mineralogy, Sphalerite, p. 1. Cell data and synthetic ZnS powder pattern."
+    ],
+    "wz": [
+      "https://www.handbookofmineralogy.org/pdfs/wurtzite.pdf#page=1",
+      "Handbook of Mineralogy, Wurtzite, p. 1. Synthetic 2H cell and powder pattern."
+    ],
+    "wire": [
+      "https://www.mdpi.com/2079-4991/12/14/2323",
+      "MOCVD Growth and Structural Properties of ZnS Nanowires. Nanomaterials 12, 2323 (2022), stacking, electron microscopy and polytypes."
+    ],
+    "basis": [
+      "https://spglib.readthedocs.io/en/v2.7.0/definition.html",
+      "spglib 2.7.0, Definitions and conventions. Transformation matrix and origin shift."
+    ],
+    "find": [
+      "https://arxiv.org/abs/2010.04222",
+      "Hicks et al., AFLOW-XtalFinder: a reliable choice to identify crystalline prototypes (2020), preprint, crystal mapping and atom decorations."
+    ],
+    "bragg": [
+      "https://dictionary.iucr.org/Bragg%27s_law",
+      "IUCr, Online Dictionary of Crystallography, Bragg’s law."
+    ],
+    "neg": [
+      "https://arxiv.org/abs/2606.23166",
+      "Negishi & Walsh, Substitution-Based Analysis of Structural Novelty for Generative Models of Materials (22 June 2026), preprint, abstract and definitions."
+    ],
+    "gen": [
+      "https://arxiv.org/abs/2612.17224",
+      "Zügner et al., MatterGen2: Inverse design of inorganic materials with up to 100 atoms (10 December 2026), preprint, abstract."
+    ],
+    "data": [
+      "https://spglib.readthedocs.io/en/v2.7.0/dataset.html",
+      "spglib 2.7.0, Spglib dataset. Transformation matrix, standardised cell and mapping to primitive."
+    ]
+  },
+  "ja": [
+    "## 鉱物標本の札と半導体の論文を並べてみる",
+    "鉱物標本の箱に「閃亜鉛鉱」とある。半導体を作った研究者の論文には「ジンクブレンド型の硫化亜鉛」と書いてある。英語に直しても一方はsphalerite、もう一方はzinc blendeで、つづりに共通点がない。しかも結晶のデータを取り寄せると、片方には原子が二個、もう片方には八個並んでいたとしよう。これを別々の物質として数えてよいだろうか。{world sph}",
+    "理想的な組成の立方晶に話を限れば、どちらも同じ硫化亜鉛の結晶を指す。天然の閃亜鉛鉱では亜鉛の一部を鉄が占めることがあるので、標本そのものの組成が合成品と一致するかは、もう一つ別の問いになる。結晶の型、元素の種類と比率、実際に手に取る試料。どこまで同じなら一つと数えるかで、必要な証拠は変わる。{sph world}",
+    "新しい結晶を提案するAIにも、この区別が要る。生成された原子の座標を既存の記録と一行ずつ比べたとき、一行も一致しないという理由で新物質と判定すると、よく知られた結晶がいくらでも新顔になれる。まずは誰でも紙の上でできる操作で、同じ結晶から見かけの違う記録を二つ作ってみよう。{basis find}",
+    "## 八個の原子を二個に減らしても結晶は変わらない",
+    "サイコロの形をした箱の八つの頂点と六つの面の中心に硫黄を置く。箱を上下左右、手前と奥にも隙間なく敷き詰める。頂点の原子は八つの箱で、面の中心は二つの箱で共有される。一箱の取り分は頂点から一個、面から三個、合わせて四個だ。この硫黄の並びを面心立方格子という。{world sph}",
+    "次に、硫黄の並びをそっくり複製し、箱の三つの辺に沿ってそれぞれ辺の長さの四分の一だけずらす。複製した方を亜鉛に置き換えると、一箱に亜鉛も四個入る。角にある硫黄から最寄りの亜鉛へ向かう矢印は、立方体を斜めに貫く対角線の四分の一に当たる。{world}",
+    "=znlength",
+    "一辺の長さをaとした。鉱物の資料集に載る5.4060 Åを代入すると、亜鉛と硫黄の距離は約2.341 Åとなる。一つの亜鉛からこの距離に硫黄が四個あり、それらを線で結ぶと正四面体ができる。隣の箱まで見渡すと、硫黄から見た亜鉛もまた四個だ。{sph world}",
+    "@zntetra",
+    "ここで、頂点の硫黄から、そこに接する三つの面の中心へそれぞれ矢印を引く。どの矢印に沿って結晶を平行移動しても、硫黄は硫黄、亜鉛は亜鉛とぴたりと重なる。立方体の辺に沿って一辺分進まなくても、もっと短い移動で同じ景色が現れるわけだ。{world basis}",
+    "=znvolume",
+    "三本の矢印を辺とする平行六面体の体積は、それぞれのベクトルを列に並べた行列の行列式の絶対値で求まる。一本目の成分を辺の長さを単位にして書くと、ゼロ、二分の一、二分の一。残り二本ではゼロの位置を順にずらす。計算すると、この小さな箱、すなわち原始単位胞は、もとの立方体の四分の一の体積になる。{basis data}",
+    "実際のファイルでは、原子位置を全部書き出す代わりに、対称操作で互いに移り合う席を一つにまとめ、代表だけを書くこともある。代表の座標が二行あっても、原始単位胞であるとは限らない。まず格子の三辺と角度、空間群の操作、各位置を何割の原子が占めるかを読み、箱の中身を復元してから数える。{basis data}",
+    "立方体が約158 Å³で亜鉛と硫黄が四組、原始単位胞が約39.5 Å³で一組。原子の数と一緒に体積も四分の一になる。原子一個に割り当てられる体積も、隣の原子までの距離も変わらない。最初に出てきた二個と八個の違いには、こうして説明がつく。{sph basis}",
+    "## 座標のゼロはどの原子に置いたか",
+    "原始単位胞の大きさが一致しても、ファイルの中の数字が違うことはある。先ほどの立方体で、硫黄の位置を原点に選べば、亜鉛の位置を記した行には四分の一という数字が三つ並ぶ。亜鉛を原点に移して書き直せば、同じ硫黄の位置は三方向ともマイナス四分の一になる。{basis world}",
+    "一つ隣の箱の硫黄を代表に選ぶと、マイナス四分の一は四分の三と書ける。座標の小数部分がどれも違っても、原点の移動を全原子に同じだけ施し、箱からはみ出した原子を反対側に戻せば対応がつく。原点を合わせる前に原子の位置の差を平均しても、結晶の違いを測ったことにはならない。{basis}",
+    "=znwrap",
+    "共通の単位胞を選び、その三辺を列に持つ行列をAとする。二つの原子位置を辺の長さに対する割合で表した座標がxとyだ。整数を三つ並べたベクトルnを加えた候補のうち、実際の空間で最も短い距離を探す。斜めの箱では、ある方向に一辺進むと別の方向のずれも埋まる。三つの座標を一つずつ四捨五入するだけでは、最短距離を逃す場合がある。{basis find}",
+    "立方体の一辺に沿って、端から0.98の位置にある原子と、0.02の位置の原子を比べてみよう。他の座標は同じとする。そのまま引けば一辺の0.96倍、約5.19 Åも離れているが、箱の境をまたぐと0.04倍、約0.22 Åしか離れていない。ファイルの中で最も遠そうな二点が、実際には最も近い相手かもしれない。{basis}",
+    "照合では、同じ相手に二個の原子を割り当ててしまわないことも大事だ。亜鉛を一個ずつ、硫黄も一個ずつ、余らせずに対応させる。複数の割り当てが考えられるなら、全原子のずれを調べる。ごく一部の原子だけが大きく動いているとき、平均のずれが小さくても、その原子に挟まれた結合角は大きく変わっているかもしれない。{find data}",
+    "## 計算で格子が少し膨らんだら",
+    "ここまでは、理想的な結晶を違う方法で書いただけだった。計算で原子に働く力を小さくして得た構造と、室温で測った構造を比べるときには、温度や計算の近似に応じて格子の寸法が食い違う。どこまでなら見逃してよいだろうか。{basis find}",
+    "@znstretch",
+    "縦横高さを同じ割合で伸ばせば、亜鉛と硫黄の距離もその割合で伸びる。一辺が2％長いだけで、結合距離は約0.047 Å長くなり、体積は約6.12％増える。仮に二つの計算結果の体積を一致させてから照合すれば、この差はきれいに消える。{sph world}",
+    "骨組みが同じかを素早く調べるとき、体積をそろえるのは役に立つ。一方、圧力で結合がどれだけ縮むかを予測しているなら、そのとき消した体積こそが測定したい量になる。寸法をそろえた後の一致と、そろえる前の格子定数の差を両方残せば、後から用途に応じて判定をやり直せる。{find basis}",
+    "対称性を数える場合も似ている。高い精度で見るとわずかにずれている原子を、対称操作で重なると認める許容幅を広げていく。ある幅で急に対称性が増したら、その前後でどの原子の位置が同じと扱われたかを調べたい。原子一個の小さな変位が、結晶全体に規則正しく繰り返されていれば、別の対称性を持つ相かもしれない。{data basis}",
+    "## 近くの四個が同じでも三層目で分かれる",
+    "ここで、もう一つの鉱物を持ち出そう。ウルツ鉱の理想組成もZnSである。亜鉛の隣にはやはり硫黄が四個あり、四面体を作る。二つの構造を、中心の原子から近い順に何が何個あるかという表にしても、最初の行には同じ答えが並ぶ。{world wz}",
+    "@znpile",
+    "違いを見るには、硫黄と亜鉛が対になった層を、立方晶では立方体の対角線に沿って順にたどる。一枚目をAと呼び、二枚目をそのくぼみに入る位置Bに置く。三枚目が一枚目の真上に戻れば、AとBを繰り返す六方晶のウルツ鉱型になる。もう一つのくぼみCに進み、四枚目でAに戻れば、三層周期の閃亜鉛鉱型だ。{world wire}",
+    "このように層の積み方が違う結晶をポリタイプと呼ぶ。積み方の違いは、実際の試料の中でどこまで見えるだろうか。一定の間隔で並ぶ原子面にX線を当て、隣り合う面から散乱された波の山が重なる角度を測れば、その面の間隔が分かる。{bragg wire}",
+    "=znbragg",
+    "一次の反射で、面と入射X線のなす角をθ、波長をλとした。検出器が読む散乱角はその二倍になる。立方晶の対角線に垂直な（111）面の間隔は辺の長さを三の平方根で割った約3.121 Å。六方晶の積層方向に垂直な（002）面の間隔は、格子の高さ6.260 Åの半分、3.130 Åになる。{sph wz bragg}",
+    "@zndiff",
+    "合成試料の粉末回折の記録にも、3.123 Åと3.128 Åに強い反射がある。差はわずか0.005 Å。表に載る格子定数から計算した差と細部まで一致しないのは、格子の値と回折線の一覧が必ずしも同じ試料の一組の測定値とは限らないためだ。これだけ近い線を一本見て、どちらかに決めるのは危うい。{sph wz}",
+    "むしろ目を向けたいのは、六方晶の記録でその両側にある3.309 Åと2.925 Åの線だ。積層方向だけを見ていると分かりにくかった横ずれが、傾いた面や横方向の周期を通じて現れる。試料が特定の方向を向いて並ぶと一部の反射が弱くなるので、粉の詰め方を変えて同じ線を探す。{wz sph wire}",
+    "二通りで済まないこともある。2022年の硫化亜鉛ナノワイヤーの研究では、成長条件を変えると、透過電子顕微鏡で三層周期の3C、二層周期の2Hに加えて15Rという長周期の配列も見つかった。立方晶と六方晶だけを候補にしてしまうと、積み方に規則のある長い繰り返しを、短い二種類の混合と解釈してしまうおそれがある。{wire}",
+    "## 元素を置き換えても一致と呼ぶのか",
+    "さて、AIの出した候補に戻ろう。亜鉛と硫黄という名前をいったん伏せ、二種類の原子を赤と青で塗り分ける。違う元素の化合物でも、赤と青の対応をそろえると、閃亜鉛鉱型と同じ並びを持つ場合がある。同じ並び方を共有する一群を整理するためのひな型を、結晶構造のプロトタイプという。{find}",
+    "@zncounts",
+    "HicksらのAFLOW-XtalFinderは、結晶の対称性、原子の周りの幾何学的な配置、二つの構造の原子をどう対応させるかを組み合わせる。元素の割り当ても含めて一致するものを探す操作と、割り当てを替えて同じ型を探す操作を区別すれば、既知の型に新しい元素を入れたことも、位置関係そのものを変えたことも記録できる。{find}",
+    "この区別が集計結果をどれほど左右するか。2026年6月にNegishiとWalshが公開した査読前の研究では、調べた生成モデルについて、化学的な妥当性と準安定性の条件を満たした生成結晶のうち、学習用の結晶と重なるか、元素置換で説明できるものが81〜92％を占めた。二種類を合わせた割合なので、九割が同じ物質の再提案だったとは読めない。{neg}",
+    "たとえば一万件の出力に九千件の既知構造とその置換体があり、残る千件がすべて別の型だったと仮定する。既知の型で説明できる割合は九割で、未知の型は千種類になる。残る千件が十種類の型を百回ずつ繰り返したものでも、既知の型で説明できる割合は九割のままだ。同じ割合の内側に、探索で届いた範囲の百倍の開きが隠れうる。{neg find}",
+    "同年12月のMatterGen2の予稿は、著者らの基準で新しい構造の型が八千種類を超えたと報告した。こちらで数えているのは異なる型の数だ。生成した結晶を一件ずつ数えた割合と、重なりを除いた後に残る型の数は、同じモデルを調べても同時に大きくなりうる。学習に使った結晶の範囲と、置換を許す条件をそろえるまでは、二つの報告からモデルの優劣は決められない。{gen neg}",
+    "測り方までさかのぼると、もう一つ注意したい点がある。天然の結晶で亜鉛の席の一割を鉄が占めると分かっても、それがどの一割かまでは、平均の結晶構造から決まらない。鉄が離れて散っている場合と、近くに集まっている場合では、隣り合う鉄どうしが電子を通じて及ぼし合う作用が変わる。平均構造が一致したところで、局所構造については判断を保留するのが妥当だ。{sph data}",
+    "結局、二つの名前から始めた検索で残したいのは、別名の一覧と一緒に、元素の種類を保ったまま重なる原子の対応表だ。原点をどうずらし、どこまで格子の伸びを許し、どの記録と比べたかも添える。新しい積み方だけが残ったなら、既知の型には出ない回折線を一本予告して、その角度を測ってみる。名前の検索で見つからなかった候補が、そこで初めて実験で見分けられる候補になる。{find wire}"
+  ],
+  "en": [
+    "## A mineral label and a semiconductor paper",
+    "A mineral specimen is labelled sphalerite. A semiconductor paper reports zinc sulphide with the zinc blende structure. Even the English names share no obvious root. Now suppose one structure file lists two atoms and the other eight. Should they count as separate materials?{world sph}",
+    "For ideal cubic ZnS the two names refer to the same crystal. Natural sphalerite can contain iron on zinc sites, so whether the specimen matches the synthetic material chemically is a separate question. A structure type, a chemical composition and an individual specimen each require different evidence of identity.{sph world}",
+    "A model proposing crystals faces the same distinction. A row-by-row search for identical coordinates could turn a familiar crystal into a new candidate every time it was written differently. We can make two apparently different records of one crystal on paper.{basis find}",
+    "## Eight atoms or two for the same crystal",
+    "Put sulphur at the eight corners and six face centres of a cube. Tile space with identical cubes. Each corner belongs to eight cubes and each face centre to two. The corners contribute one sulphur atom per cube and the faces three. This is a face-centred cubic lattice.{world sph}",
+    "Copy the sulphur array, shift the copy by a quarter of an edge along each of the three axes and change its atoms to zinc. The cube gains four zinc atoms. From a corner sulphur to a nearest zinc the displacement is one quarter of the body diagonal.{world}",
+    "=znlength",
+    "With the handbook cell edge a of 5.4060 Å the distance is about 2.341 Å. Four sulphur neighbours at that distance form a regular tetrahedron around zinc. Including neighbours in adjacent cells gives each sulphur four zinc neighbours too.{sph world}",
+    "@zntetra",
+    "Draw arrows from a corner sulphur to the centres of the three adjoining faces. Translating the crystal by any one of these arrows maps sulphur onto sulphur and zinc onto zinc. The pattern repeats over a shorter translation than a full cube edge.{world basis}",
+    "=znvolume",
+    "The volume of the parallelepiped spanned by the arrows is the absolute determinant of the matrix A with those vectors as columns. In units of a, the first column is zero, one half, one half. Move the zero to the other positions for the next two columns. This primitive cell occupies one quarter of the cube.{basis data}",
+    "A file can also list just one representative for sites related by symmetry. Two rows need not mean a primitive cell. Reconstruct the contents using the cell edges, angles, symmetry operations and site occupancies before counting.{basis data}",
+    "The cube holds four formula units in about 158 Å³. The primitive cell holds one in about 39.5 Å³. Volume per atom and nearest-neighbour distance survive the change. This accounts for the two-atom and eight-atom records.{sph basis}",
+    "## Which atom marks the origin?",
+    "Even cells of identical size can carry different coordinates. Using a corner sulphur as the origin in the cube puts a zinc at three coordinates of one quarter. Move the origin to that zinc and the same sulphur has coordinates of minus one quarter along all three directions.{basis world}",
+    "An equivalent sulphur in a neighbouring cell can be written with three quarters instead. A common shift followed by wrapping atoms across cell faces reconciles the records. Averaging coordinate differences before aligning the origins would measure a bookkeeping choice.{basis}",
+    "=znwrap",
+    "For a common cell let A contain its edge vectors and let x and y be fractional positions. Try translations by integer triples n and minimise the distance in real space. In an oblique cell a translation along one edge also changes the displacement projected onto another. Rounding each coordinate separately can miss the nearest image.{basis find}",
+    "Along one cube edge compare fractional positions 0.98 and 0.02 with other coordinates equal. Direct subtraction gives 0.96 of the edge, about 5.19 Å. Across the boundary the separation is only 0.04 of the edge, about 0.22 Å. Two sites apparently far apart on the page may be nearest neighbours across a boundary.{basis}",
+    "The assignment must also be one to one. Every zinc and sulphur needs a partner of its own kind. Compare competing assignments across the full structure. A small mean displacement may conceal a large change in bond angle around a few displaced atoms.{find data}",
+    "## When a calculation expands the lattice",
+    "So far the records have differed only in their descriptions. A structure relaxed to small forces in a calculation can differ in dimensions from a room-temperature measurement because of temperature and computational approximations. How large a discrepancy deserves attention?{basis find}",
+    "@znstretch",
+    "Under uniform expansion each zinc–sulphur distance scales with the edge. A 2% longer edge adds about 0.047 Å to the bond length and 6.12% to the volume. Rescaling both results to equal volume erases this difference.{sph world}",
+    "Equalising volumes can help screen for a common framework. For a study of compression, however, the volume just removed is precisely the observable of interest. Retain both the match after scaling and the original cell dimensions so later users can revisit the decision.{find basis}",
+    "A similar issue arises when finding symmetry. Increase the distance tolerance used to decide whether an operation maps atoms onto equivalent sites. At a jump in symmetry, inspect the positions that have just become equivalent. A small displacement repeated systematically throughout the crystal may signal a phase with different symmetry.{data basis}",
+    "## The third layer tells the structures apart",
+    "Wurtzite also has the ideal composition ZnS. Again four sulphur atoms form a tetrahedron around each zinc. The first row in a list of neighbour species and counts is identical for the two structures.{world wz}",
+    "@znpile",
+    "Follow zinc–sulphur bilayers along a body diagonal of the cubic crystal. Call the first position A and put the second in a hollow at B. Return to A on the third layer and the two-layer repeat gives hexagonal wurtzite. Use the other hollow C and return to A on the fourth layer for cubic sphalerite.{world wire}",
+    "Crystals differing in stacking sequence are called polytypes. How much of this difference is visible in a specimen? X-rays scattered from successive planes add constructively at angles determined by their spacing.{bragg wire}",
+    "=znbragg",
+    "For first-order reflection θ is the angle between the incident beam and the planes and λ is the wavelength. The scattering angle is twice θ. Cubic (111) planes have a spacing of the cell edge divided by the square root of three, about 3.121 Å. Hexagonal (002) planes are half the cell height of 6.260 Å apart, or 3.130 Å.{sph wz bragg}",
+    "@zndiff",
+    "The powder records for synthetic samples list strong reflections at 3.123 and 3.128 Å, only 0.005 Å apart. The tabulated cell data and powder lines need not come from a single paired measurement, so their small numerical differences should be kept visible. An isolated line here would be weak evidence for choosing between the two.{sph wz}",
+    "Look instead for lines on either side in the hexagonal record at 3.309 and 2.925 Å. Periodicity transverse or oblique to the stacking direction reveals lateral shifts that are hard to see along the stack alone. Repacking the powder can test whether preferred orientation suppressed particular reflections.{wz sph wire}",
+    "A 2022 study of ZnS nanowires found a longer repeat called 15R as well as the common three-layer 3C and two-layer 2H forms under different growth conditions. Restricting the search to cubic and hexagonal models risks explaining an ordered long period as a mixture of short ones. Electron microscopy offers a local check.{wire}",
+    "## Do substitutions count as matches?",
+    "Return to the AI candidate. Hide the element names and colour the two species red and blue. Other compounds can have the zinc blende arrangement under a consistent colour assignment. Such a common structural template is called a prototype.{find}",
+    "@zncounts",
+    "AFLOW-XtalFinder combines symmetry, local geometries and explicit mappings between crystals. Separate searches with fixed species and with reassigned species can record both a new chemistry on an established framework and a change in the framework itself.{find}",
+    "In a June 2026 preprint, Negishi and Walsh found that across the models they studied, 81–92% of generated crystals passing chemical validity and metastability criteria matched training examples or could be obtained by substitution. The combined figure cannot tell us how many were repeats of the same compound.{neg}",
+    "Imagine 10,000 outputs with 9,000 duplicates or substitutions. The other 1,000 might each represent a distinct type, or they might consist of ten types repeated a hundred times each. The familiar fraction remains 90% while the number of distinct new types differs by a factor of a hundred.{neg find}",
+    "The December 2026 MatterGen2 preprint reports more than 8,000 new prototypes under its criteria. This is a count of distinct types. A high fraction of familiar candidates and a large tail of distinct types can coexist even within one model. Training coverage and substitution rules would need matching before comparing the models.{gen neg}",
+    "Suppose iron occupies a tenth of the zinc sites in a natural sample. Average occupancies do not say which tenth. Dispersed and clustered iron have different opportunities for electronic interactions between nearby iron atoms. A match in the average structure leaves such local arrangements unresolved.{sph data}",
+    "Alongside the aliases, save a site-by-site mapping with the elements fixed. Record the shift of origin, permitted strain and reference collection. If a new stacking remains, predict a reflection missing from the known type and measure that region. This turns a failed name search into a candidate that an experiment can distinguish.{find wire}"
+  ],
+  "figures": {
+    "zntetra": {
+      "kind": "diagram",
+      "title": [
+        "立方体の中の小さな繰り返し",
+        "A smaller repeat inside the cube"
+      ],
+      "caption": [
+        "硫黄の格子を抜き出した。三本の矢印は頂点から面の中心に向かう並進。亜鉛は同じ格子をずらした位置にある。",
+        "The three translations run from a corner to sulphur face centres. Zinc occupies a shifted copy of this array."
+      ],
+      "refs": "world basis",
+      "args": []
+    },
+    "znstretch": {
+      "kind": "trial",
+      "title": [
+        "格子を引き伸ばしてから比べる",
+        "Comparing an expanded cell"
+      ],
+      "caption": [
+        "基準の一辺は5.4060 Å。均一な膨張を仮定し、上に結合の伸び、下に体積の増加率を示す。",
+        "Uniform expansion from 5.4060 Å. Extra bond length above, relative volume increase below."
+      ],
+      "refs": "sph world",
+      "args": [
+        "一辺の伸び率|Edge increase",
+        0,
+        4,
+        0.1,
+        2
+      ]
+    },
+    "znpile": {
+      "kind": "diagram",
+      "title": [
+        "三層目の位置を比べる",
+        "Where does the third layer sit?"
+      ],
+      "caption": [
+        "下から順に積んだ層の横位置を記号で示す。各点は亜鉛と硫黄の対からなる層の位置を表す。",
+        "Read upwards. Each mark represents the lateral position of a zinc–sulphur bilayer."
+      ],
+      "refs": "wire world",
+      "args": []
+    },
+    "zndiff": {
+      "kind": "table",
+      "title": [
+        "3.12 Å付近の両側を見る",
+        "Look either side of 3.12 Å"
+      ],
+      "caption": [
+        "資料集の合成試料の抜粋。面間隔はÅ、括弧は各試料の最強線を100とした相対強度。横線は主要線の表に記載なし。",
+        "Selected synthetic powder lines in Å. Intensities in parentheses normalised to each pattern’s maximum of 100. Dashes indicate unlisted lines."
+      ],
+      "refs": "sph wz",
+      "args": [
+        [
+          "位置|Region",
+          "3C",
+          "2H"
+        ],
+        [
+          [
+            "長い側|Larger d",
+            "—",
+            "3.309 (100)"
+          ],
+          [
+            "近接|Close",
+            "3.123 (100)",
+            "3.128 (86)"
+          ],
+          [
+            "短い側|Smaller d",
+            "—",
+            "2.925 (84)"
+          ],
+          [
+            "別の近接線|Another pair",
+            "1.912 (51)",
+            "1.911 (74)"
+          ]
+        ]
+      ]
+    },
+    "zncounts": {
+      "kind": "table",
+      "title": [
+        "どこまで同じと判定したか",
+        "What kind of match?"
+      ],
+      "caption": [
+        "同一の参照集合に対する判定例。未照合の資料や部分占有が残るときは保留する。",
+        "Example decisions for one reference set. Incomplete records or unresolved occupancies may require further checks."
+      ],
+      "refs": "neg find",
+      "args": [
+        [
+          "操作|Test",
+          "一致したときの解釈|What a match supports"
+        ],
+        [
+          [
+            "原点と基底を変更|Shift origin and basis",
+            "同じ構造の別表記|Alternative description"
+          ],
+          [
+            "格子寸法を調整|Rescale cell",
+            "寸法差が残る同型候補|Possible match with strain"
+          ],
+          [
+            "元素を置換|Reassign species",
+            "共通の構造型|Shared prototype"
+          ]
+        ]
+      ]
+    }
+  }
+}

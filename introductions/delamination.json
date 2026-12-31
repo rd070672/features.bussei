@@ -1,0 +1,278 @@
+{
+  "summary": [
+    "板の表面には小さなくぼみしかないのに、内側では何層もはがれていることがあります。超音波の返事を一つずつ読み、損傷を描いた地図から強度まで分かるかを考えます。",
+    "A small dent can hide separations at several depths. Read the returning ultrasound pulses and see what a damage map tells us about the load a panel can still carry."
+  ],
+  "sources": {
+    "evans": [
+      "https://link.springer.com/article/10.1007/s10443-023-10171-3",
+      "Evans et al., Comparison of X-ray Computed Tomography and Ultrasonic C-Scan Techniques and Numerical Modelling of Impact Damage in a CFRP Composite Laminate. Applied Composite Materials, DOI 10.1007/s10443-023-10171-3, sections 2–3."
+    ],
+    "jaxa": [
+      "https://www.aero.jaxa.jp/facilities/composite/facility06.html",
+      "JAXA航空技術部門、構造・複合材料評価試験設備「超音波探傷装置」、探傷方法・試験周波数・走査範囲。",
+      "JAXA Aeronautical Technology Directorate, ultrasonic inspection equipment, method and specifications (in Japanese)."
+    ],
+    "echo": [
+      "https://ims.evidentscientific.com/en/applications/introductory-ultrasonics/introduction-flaw-detection",
+      "Evident, An Introduction to Ultrasonic Flaw Detection, Basic Theory, Reflection at a Boundary and attenuation."
+    ],
+    "phase": [
+      "https://www.mdpi.com/1424-8220/20/2/559",
+      "Mohammadkhani et al., Improving Depth Resolution of Ultrasonic Phased Array Imaging to Inspect Aerospace Composite Structures. Sensors 20 (2020), 559, sections 2.2–2.3, Fig. 3."
+    ],
+    "ma": [
+      "https://www.mdpi.com/1996-1944/13/17/3840",
+      "Ma et al., High Precision Detection Method for Delamination Defects in Carbon Fiber Composite Laminates Based on Ultrasonic Technique and Signal Correlation Analysis. Materials 13 (2020), 3840, velocity calibration and Fig. 16."
+    ],
+    "braun": [
+      "https://www.mdpi.com/2504-477X/10/11/567",
+      "Brauner et al., An Experimental Study on the Effects of Electrospun Nanofiber Interleaves on Impact Damage Response and Compression-After-Impact of CFRP Laminates. Journal of Composites Science 10 (2026), 567, Figs. 2–6 and Tables 1–3."
+    ],
+    "astm": [
+      "https://store.astm.org/d7137_d7137m-23.html",
+      "ASTM D7137/D7137M-23, Standard Test Method for Compressive Residual Strength Properties of Damaged Polymer Matrix Composite Plates, scope and significance."
+    ],
+    "review": [
+      "https://www.mdpi.com/2073-4360/18/23/3017",
+      "Delamination in CFRP and GFRP Composites Under Low- and High-Velocity Impact. Polymers 18 (2026), 3017, comparative review of impact mechanisms and inspection."
+    ]
+  },
+  "ja": [
+    "## へこみの縁で損傷が終わるとは限らない",
+    "黒い板のどこに物が当たったか、表面を眺めてもなかなか分からない。Evansらが炭素繊維の積層板に7.5 Jの衝撃を加えた実験では、目で見つけにくい打痕の下に、超音波を当てると面積を測れるほどの損傷が広がっていた。板を切らずに、どの層まで傷んだかをどうやって知るのだろう。{evans}",
+    "航空機の外板などに使う炭素繊維強化プラスチックは、向きをそろえた繊維に樹脂を含ませた薄いシートを、角度を変えて重ねたものが多い。前後方向の力を主に受け持つ層もあれば、斜めに繊維を走らせて板の面内のずれに抵抗する層もある。隣の層に力を渡すのは、層と層の間の樹脂だ。{phase review}",
+    "板を局所的に押し込むと、押した側はへこみ、反対側の表面は引き伸ばされる。繊維に沿って伸びにくい層と、同じ方向へ比較的伸びやすい層が一緒に曲がると、境目には両者がずれるのを抑える力が働く。樹脂に入った小さな亀裂がこの境目に達し、向きを変えて層に沿って広がると、層間剝離になる。{review evans}",
+    "力が抜けて板のたわみが戻っても、いったん切れた結合は元に戻らない。向かい合う二つの面が近づけば、外から見た厚みの変化はごく小さくなる。表面のへこみを測るだけでは見落とすこの境目を、板の中を伝わる音に探してもらう。{evans echo}",
+    "## 裏面より先に返事がある",
+    "超音波探傷では、短い音の波を送り出しては、戻ってくる振動を記録する。JAXAの構造・複合材料評価試験設備には、試験片を水に沈め、同じ探触子で音を送って受ける装置がある。縦横30 cmの範囲を走査でき、衝撃を受けた場所の広がりだけでなく、板の厚み方向の損傷位置も調べられる。{jaxa}",
+    "@utecho",
+    "水中から板に向けて音を送ると、まず水と板の境目から一部が戻る。残りは板に入り、途中に大きな反射源がなければ、裏面で反射した音が遅れて届く。空気を挟んだ剝離が途中にあると、裏面からの反射よりも早く別の信号が届き、裏面の反射は弱くなる。なぜ薄い隙間がこれほど音を返すのか。{echo phase}",
+    "波が通ると、物質の一部は前後に揺れる。この揺れの速度に対して、どれだけ大きな圧力の変化を伴うかを表す量が音響インピーダンスZだ。均一な媒質を一方向に進む縦波なら、密度ρとその向きの音速cの積になる。粒子が動く速度と、波の山が隣へ伝わる速度cとは別のものだ。{echo}",
+    "=utimp",
+    "二つの媒質が接する平面に波が垂直に入るとき、境目の両側で押し合う力と、面が動く速度を一致させる必要がある。入ってきた波だけでは両方の条件を満たせないとき、戻る波が生じる。損失のない二つの媒質について、入射したエネルギーのうち戻る割合Rは、次のように書ける。{echo}",
+    "=utreflect",
+    "二つのZが等しければ分子がゼロになる。一方がもう一方の百分の一なら、反射する割合は約96％だ。空気のZは固体に比べて非常に小さいので、隙間の手前で多くの音が戻る。探触子と板の間に水を入れるのも同じ理由で、入り口に空気が残ると、調べたい場所まで音が届きにくくなる。{echo jaxa}",
+    "この式が扱っているのは一つの境界だ。厚さがごく小さい隙間には二つの境界があり、その間で何度も反射した波が重なる。しかも、剝離面の一部が押し付けられて接触していれば、そこを通って振動が向こう側に伝わる。反射が弱いことと、接着が保たれていることを一対一に対応させるわけにはいかない。{echo phase}",
+    "## 一マイクロ秒の遅れは何層分か",
+    "一か所で測った信号を、横軸に時間、縦軸に振幅を取って描いたものをAスキャンという。水の中を進んだ分を取り除くため、送信した瞬間ではなく、板の表面からの反射が戻った時刻を起点にする。そこから内部の反射が届くまでの時間差をΔtとすると、反射した位置の深さzを求められる。{phase ma}",
+    "=utdepth",
+    "音は行きと帰りで同じ距離を二度進むので、最後に二で割る。板の厚み方向に進む縦波の速さを仮に毎秒3000 mとすれば、1 µsで進む道のりは3 mm。したがって深さは1.5 mmだ。一層が0.15 mmの板なら、表面から十層分に相当する。{phase}",
+    "@uttime",
+    "音速の選び方で層の番号は変わる。Maらが試験した炭素繊維の積層板では毎秒3132.3 mだった。この値で同じ1 µsを換算すると深さは約1.57 mmとなる。仮にどちらの板も一層0.15 mmなら、音速の選択だけで半層近くずれる。材質の名前から音速を決めてしまうには無視しにくい差だ。{ma}",
+    "実際には、同じ積層構成で厚みの分かっている健全部を選び、表面から裏面までの往復時間を測って音速を見積もる方法がある。繊維に沿って進む波と、層を横切って進む波とでは、変形に抵抗する仕組みが違う。速さをそろえるには、繊維の種類に加えて、波を送る向きもそろえたい。{ma phase}",
+    "ところが、時間を深さに直せても、隣り合う二層からの波を分けられるとは限らない。Mohammadkhaniらは厚さ約2.1 mmの試料で、裏面に近い挿入物までの深さを約1.8 mmと読み取った。差は約0.3 mmしかない。音速を毎秒3000 mとすれば、二つの反射の時間差は0.2 µsだ。{phase}",
+    "## 波を短くすると、何が見えなくなるか",
+    "一秒あたりの振動回数を周波数f、波の山と山の間隔を波長λとすると、波が一周期の間に進む距離が波長だ。周波数を二倍にすれば、同じ音速なら波長は半分になる。{phase echo}",
+    "=utwave",
+    "@utfreq",
+    "5 MHzの音は一周期が0.2 µsだ。送った波が二周期続けば、それだけで0.4 µsの幅がある。先の挿入物と裏面からの反射が0.2 µs差で戻ると、最初の振動がまだ続いている間に次の振動が始まる。二つの山の高さや位相によっては、間に一つだけ大きな山が見えることもある。{phase}",
+    "同じ二周期なら10 MHzに上げると時間幅が半分になる。浅い位置の薄い層を見分けるには都合がよい。一方、波長が一層の厚みに近づくと、健全な積層板であっても繊維と樹脂の分布の違いを波が拾いやすい。小さな反射がいくつも重なり、奥からの波は弱くなる。{phase echo}",
+    "そこで、健全部でどれほどの幅の波が返るかを先に測っておく。二つの反射の時刻と強さを少しずつ変え、その波形を重ねたときに観測した形にどれだけ近づくかを調べると、重なった信号からも位置を推定できる。ただし違う組み合わせがほぼ同じ形をつくることがある。既知の深さに薄い膜を入れた試験片は、この曖昧さを調べるのに役立つ。{phase ma}",
+    "## 地図に残るのは重なった影だ",
+    "探触子を少しずつ横に動かして波形を並べると、板を縦に切ったような断面図が得られる。これをBスキャンという。さらに前後左右へ走査し、各点の波形から決めた時間帯の最大振幅や、反射が現れた時刻を取り出して平面に色を塗る。こちらが損傷の広がりを調べるCスキャンだ。{phase braun}",
+    "@utshadow",
+    "浅い場所に60 mm²、深い場所に50 mm²の剝離があり、上から見て20 mm²が重なっているとする。二つの面積を足せば110 mm²だが、平面に投影した輪郭の内側は90 mm²だ。さらに重なった部分では、浅い方から強い反射が返ると、深い方まで届く音が減る。最初に戻った反射の深さを色にした地図では、奥の剝離の一部が欠けてしまう。{evans echo}",
+    "輪郭の引き方も面積を変える。例として、一辺0.5 mmの正方形の画素を使い、条件に合う画素が千個あれば、面積は250 mm²になる。傷とみなす振幅の境を少し動かしただけで周辺の百画素が外れれば、面積は一割減る。輪郭をなぞった線が細く鮮明でも、面積が同じ精度で決まったとは言えない。異なる板を比べるなら、もとの波形を保存しておき、同じ時間帯と振幅の基準で輪郭を引き直しても大小関係が変わらないかを試したい。{braun phase}",
+    "反対側からも測れる試験片なら、表裏を返すと手前と奥が入れ替わる。表から見た深さと裏から見た深さを足して板厚に近いかを調べれば、同じ反射面を見ているかの手がかりになる。表と裏で左右が逆になるので、板の角など共通の目印に合わせ、同じ場所を比べる必要がある。{phase evans}",
+    "もう一つの方法は、試験片を回転させて多くの方向からX線を通し、吸収の分布を立体的に復元するX線CTだ。冒頭のEvansらは、同じ損傷を超音波とX線で比べた。内部の形を細かく描けたのはCTだったが、損傷の縁まで追うと超音波で見えた範囲の方が広かった。{evans}",
+    "ごく薄い隙間がCT画像の一つの画素に占める割合は小さい。周囲と平均した吸収の差はわずかでも、音がほぼ垂直に当たれば、隙間がはっきりした反射を返すことがある。画像が細かいことと、見つけたい傷に敏感なことは別だ。二つの画像が一致しない場所にこそ、亀裂の開き方を調べる手がかりがある。{evans echo}",
+    "## 面積が半分になった板を押してみる",
+    "では、地図上で剝離の面積が半分になったら、壊れるまでに支えられる力はどれくらい増えるだろう。2026年、Braunerらは、積層板の層の間に細い繊維を集めた薄いシートを挟み、衝撃を受けた後の損傷と圧縮時の荷重を、同じ四枚の板で調べた。{braun}",
+    "シートを挟まない比較用が二枚。厚み全体にわたって挟んだ板が一枚。衝撃を受ける側の半分に挟んだ板が一枚だ。中央に公称10 Jの衝撃を加えた後、3.5 MHzの超音波で走査し、反射の振幅から損傷の輪郭を決めた。続いて板を面内方向に押し、荷重が最大になるところまで測った。{braun}",
+    "@utpanels",
+    "厚み全体にシートを挟んだ板を、原論文が対にした比較板一枚目と比べよう。投影面積は856.1 mm²から435.8 mm²へ、約49％小さくなった。ところが最大荷重は56.337 kNから58.741 kNへ、約4.3％大きくなっただけだ。荷重を断面積で割った圧縮強度とは区別しておきたい。{braun astm}",
+    "同じ荷重曲線でも、最初の直線的な関係から外れ始めるところを読むと、29.386 kNから40.951 kNへ約39％上がっている。曲線のどこに変化が現れたかによって、シートを挟んだ効果の見え方がこれほど変わる。直線から外れる点は、著者らが曲線から定義した目印であり、内部のどの層がその瞬間にはがれたかを見たものではない。{braun}",
+    "なぜ深さを知る必要があるかは、何枚かの紙を重ねて両端から押すと想像しやすい。全面を貼り合わせた束は一体で曲がる。表紙だけが浮いていれば、そこだけが先にたわめる。積層板でも、剝離と表面の間に残る薄い部分が圧縮時に局所的に座屈し、面外へ膨らむことがある。{braun review}",
+    "同じ材料の薄板なら、曲げに対する剛性は厚さの三乗に比例する。厚さを半分にすると八分の一だ。実際には残った層の繊維の向きや、周囲がどれだけ動きを抑えるかも効く。投影面積が同じ二枚でも、剝離が深さのどこにあり、どちら向きに細長く伸びているかで、押したときの変形は違ってくる。{review braun}",
+    "この三乗という強い依存性も、厚さ方向を考えると分かる。曲げたとき、伸び縮みしない面から離れるほどひずみが大きくなる。その位置に生じる応力が板を曲げ戻す働きには、さらにその面からの距離が掛かる。距離の二乗に比例する各部分の寄与を厚みにわたって足し合わせた結果が、三乗になる。{braun review}",
+    "四枚の結果から、量産品の荷重も4.3％増えるとは言えない。シートを挟んだ二条件は各一枚しかない。同じ板を何回も走査すれば、探触子を置き直したときに面積がどれだけ変わるかは調べられる。別の日に成形した板でも同じ効果が出るかは、新しい板をつくらないと確かめられない。{braun}",
+    "次に試すなら、別々に成形した板を用意し、投影面積だけで圧縮荷重を予測した場合と、最も浅い剝離の深さと向きを加えた場合とを比べたい。予測に使う関係は一部の板で決め、残しておいた板を実際に押して、どちらが大きく見誤ったかを調べる。これで、時間のかかる深さ方向の測定がどんな場合に役に立つかを問える。{braun phase}",
+    "この特集の出発点は、部品を丸ごと測って、百層のうち一層だけの違いに気づけるかという問いだった。航空機の板でも、表面のくぼみ、音が戻る時刻、板が耐えた力は、それぞれ違う場所で起こったことを伝えている。試作で得た性能を量産でも確かめるには、地図の一点から元の波形へ、さらにどの板のどの層で得た結果かまでさかのぼれる記録が要る。{braun jaxa}"
+  ],
+  "en": [
+    "## Damage can extend beyond a dent",
+    "It is hard to tell where the object struck the dark panel. In an experiment by Evans and colleagues, a 7.5 J impact left a barely visible mark on a carbon fibre laminate. Beneath it ultrasound revealed damage extensive enough to map. How can we tell which plies are affected without cutting the panel open?{evans}",
+    "Many carbon fibre reinforced plastic aircraft skins consist of thin sheets of aligned fibres in resin stacked at different angles. Some plies carry loads along the aircraft while angled plies resist in-plane shear. Resin between plies transmits forces from one layer to the next.{phase review}",
+    "Local indentation bends the panel and stretches the opposite face. A ply stiff along one direction bends with a neighbour that can stretch more readily that way. Shear at the interface restrains their relative motion. A matrix crack can reach that boundary, turn and spread along it as a delamination.{review evans}",
+    "When the load comes off, bending can recover without restoring the broken bonds. If the faces close, the external thickness can change very little. Sound waves travelling through the thickness can locate an interface that a surface profile misses.{evans echo}",
+    "## An echo before the back wall",
+    "Pulse-echo inspection sends a short burst and records the returning vibrations. JAXA’s structural and composite testing facility has an immersion system that transmits and receives with the same probe. A 30 by 30 cm scan can map both lateral damage and its position through the thickness.{jaxa}",
+    "@utecho",
+    "A pulse in water first returns a reflection from the front surface. In the absence of a strong internal reflector, a later echo marks the back wall. An open delamination containing air can produce an earlier echo and weaken the back-wall return. Why is an air gap such a strong reflector?{echo phase}",
+    "A passing wave moves small elements of the material back and forth. Acoustic impedance Z relates the pressure variation to particle velocity. For a longitudinal plane wave in a homogeneous medium it is the product of density ρ and wave speed c in that direction. Particle velocity differs from the speed at which the wave travels.{echo}",
+    "=utimp",
+    "At normal incidence, normal traction and particle velocity must match across a planar boundary. A reflected wave allows both conditions to hold. For two lossless media the reflected fraction R of the incident energy is given below.{echo}",
+    "=utreflect",
+    "Equal impedances make the numerator zero. A hundredfold mismatch reflects about 96% of the energy. Air has very low impedance compared with a solid, so much of the energy returns at the near face of a gap. Water couples the probe to the panel because an air pocket at the entrance would also reflect the pulse.{echo jaxa}",
+    "This expression describes one boundary. A thin gap has two, and repeated reflections can interfere. Parts of a closed delamination may touch and transmit vibration. Weak reflection alone cannot establish that the bond is intact.{echo phase}",
+    "## How many plies fit into a microsecond?",
+    "An A-scan records amplitude against time at one point. Start the clock at the front-surface echo to exclude the water path. The delay Δt from this echo to an internal return gives the depth z of the reflector.{phase ma}",
+    "=utdepth",
+    "The pulse covers the same distance twice, hence the factor of two. At an assumed through-thickness longitudinal speed of 3,000 m/s, a microsecond covers 3 mm. The depth is 1.5 mm, or ten plies if each is 0.15 mm thick.{phase}",
+    "@uttime",
+    "The speed matters for identifying a ply. Ma and colleagues obtained 3,132.3 m/s in their laminate. The same microsecond would give about 1.57 mm. With hypothetical 0.15 mm plies, the difference approaches half a ply. A material name alone is a poor substitute for a speed measurement.{ma}",
+    "One approach is to measure the front-to-back delay in an undamaged region of known thickness and the same lay-up. Waves along the fibres and waves across plies encounter different elastic resistance. Match the propagation direction as well as the fibre grade.{ma phase}",
+    "Knowing the conversion does not guarantee that two echoes can be separated. Mohammadkhani and colleagues located an insert about 1.8 mm into a specimen measuring about 2.1 mm acoustically. A separation of 0.3 mm at 3,000 m/s gives just 0.2 µs between echoes.{phase}",
+    "## What do shorter waves cost?",
+    "Frequency f counts cycles per second. The wavelength λ is the distance travelled in one cycle. Doubling the frequency halves this distance at constant speed.{phase echo}",
+    "=utwave",
+    "@utfreq",
+    "A 5 MHz oscillation lasts 0.2 µs per cycle. A two-cycle pulse lasts 0.4 µs. The back-wall return in our example begins just 0.2 µs after the insert echo, while the first signal is still oscillating. Amplitude and phase can combine to produce one apparent peak between the two.{phase}",
+    "At 10 MHz two cycles take half as long, helping to separate shallow interfaces. As wavelength approaches ply thickness, variations in the fibre and resin distribution scatter the wave even in a sound panel. Small reflections overlap and the deeper signal weakens.{phase echo}",
+    "First measure the pulse shape in an intact region. Vary the times and amplitudes of two copies of that pulse and compare their sum with the observed waveform. Such matching can locate overlapping echoes, although several combinations may fit nearly equally well. Inserts at known depths help expose the ambiguity.{phase ma}",
+    "## A map of overlapping shadows",
+    "Move the probe along a line and arrange the traces side by side to form a sectional B-scan. Scan in two directions and colour each spot by a value such as peak amplitude in a selected time window or arrival time. The resulting plan view is a C-scan.{phase braun}",
+    "@utshadow",
+    "Suppose two delaminations of 60 and 50 mm² overlap by 20 mm² in plan view. The individual areas sum to 110 mm², but their projected union covers 90 mm². A strong shallow reflection also reduces the sound reaching the deeper interface. A first-return map can hide part of that deeper damage.{evans echo}",
+    "The contour rule matters too. A thousand square pixels with 0.5 mm sides represent 250 mm². Losing a hundred edge pixels after a small change in the amplitude threshold reduces the area by 10%. A crisp contour is no guarantee of precise sizing. Retaining the waveforms lets us check whether a common time window and threshold preserve the ranking of different panels.{braun phase}",
+    "If both faces are accessible, turning the specimen over reverses near and far. Depths measured from opposite faces should add to roughly the thickness for the same reflector. Register the mirrored maps to common landmarks before comparing points.{phase evans}",
+    "Another option is X-ray computed tomography. Projections at many angles reconstruct the distribution of attenuation in three dimensions. Evans and colleagues compared the same impact damage using both techniques. CT showed finer internal detail, yet ultrasound traced damage farther towards the edges.{evans}",
+    "A narrow opening fills only a fraction of a CT voxel. The average attenuation may change little while the gap still returns a distinct acoustic echo at near-normal incidence. Fine spatial sampling and sensitivity to a particular flaw are different properties. Disagreement between the images can offer clues to crack opening.{evans echo}",
+    "## Compressing a panel with half the damage footprint",
+    "If a delamination footprint shrinks by half, how much more force can a panel carry? In 2026 Brauner and colleagues placed thin nanofibre interleaves between plies. They measured impact damage and then compression loads on the same four panels.{braun}",
+    "Two panels had no interleaves. One had them throughout and one only in the half facing the impact. After a nominal 10 J impact at the centre, 3.5 MHz ultrasound mapped the damage contour by echo amplitude. In-plane compression then established the maximum force.{braun}",
+    "@utpanels",
+    "Compare the fully interleaved panel with the first reference, as paired in the paper. The footprint decreased by about 49%, from 856.1 to 435.8 mm². Peak load grew by about 4.3%, from 56.337 to 58.741 kN. These are forces. Compressive strength would require normalisation by cross-sectional area.{braun astm}",
+    "Read the onset of nonlinearity on the same curves and the change is about 39%, from 29.386 to 40.951 kN. The apparent effect depends on which stage of loading we examine. The onset is an operational marker from the curve. It cannot identify the instant a particular interface separated.{braun}",
+    "Imagine pushing a stack of paper from both ends. A fully bonded stack bends as one. A loose cover can buckle on its own. In a laminate the thin material between a delamination and the free surface can likewise buckle locally under compression.{braun review}",
+    "For otherwise identical homogeneous thin plates, bending stiffness scales with thickness cubed. Halving thickness leaves one eighth of the stiffness. Real plies also depend on orientation and edge restraint. Panels with identical footprints may deform differently because of delamination depth, shape and direction.{review braun}",
+    "The cubic dependence follows from the thickness direction. Strain in bending grows with distance from the neutral plane. Each restoring stress acts through a lever arm of that same distance. Integrating contributions proportional to distance squared through a uniform thickness gives the cubic scaling.{braun review}",
+    "Four panels cannot establish a 4.3% gain in production. Each modified configuration had just one specimen. Repeated scans test how the measured area changes with probe placement. They cannot reveal variation across independently moulded panels.{braun}",
+    "A follow-up could compare load predictions based only on area with predictions that also use depth and orientation of the shallowest delamination. Fit each relationship on some independently made panels and compress the held-out panels. Comparing prediction errors would test when the extra depth measurements earn their cost.{braun phase}",
+    "This series began by asking whether measuring a whole component could reveal one unusual layer in a hundred. An aircraft panel’s dent, echo times and peak load also tell different parts of the story. To check that a prototype’s performance survives production, we need to trace each result to its location, depth and independently manufactured panel.{braun jaxa}"
+  ],
+  "figures": {
+    "utecho": {
+      "kind": "diagram",
+      "title": [
+        "隙間からの反射は裏面より早い",
+        "A gap returns an earlier echo"
+      ],
+      "caption": [
+        "水中の探触子から板に入った波の経路。往復が分かるよう横にずらした。",
+        "Pulse paths from immersed probes. Outgoing and returning paths are offset for clarity."
+      ],
+      "refs": "echo jaxa phase",
+      "args": []
+    },
+    "uttime": {
+      "kind": "trial",
+      "title": [
+        "波が往復した時間を深さに直す",
+        "Turn round-trip time into depth"
+      ],
+      "caption": [
+        "音速3000 m/s、一層0.15 mmとした計算。棒の上限は3 mm。層数は厚さの換算値。",
+        "Assume 3,000 m/s and 0.15 mm per ply. Bar maximum 3 mm. Ply count is a thickness equivalent."
+      ],
+      "refs": "phase ma",
+      "args": [
+        "時間差|Echo delay",
+        0.1,
+        2,
+        0.1,
+        1
+      ]
+    },
+    "utfreq": {
+      "kind": "table",
+      "title": [
+        "同じ音速で周波数を変える",
+        "Changing frequency at fixed speed"
+      ],
+      "caption": [
+        "音速3000 m/sでの計算。最終列は二周期の間に往復できる深さで、実機の分解能を保証しない。",
+        "Calculated at 3,000 m/s. Last column gives depth for a two-cycle round trip, not guaranteed resolution."
+      ],
+      "refs": "phase",
+      "args": [
+        [
+          "周波数|Frequency",
+          "波長|Wavelength",
+          "二周期の幅|Two cycles",
+          "深さ|Depth"
+        ],
+        [
+          [
+            "5 MHz",
+            "0.60 mm",
+            "0.40 µs",
+            "0.60 mm"
+          ],
+          [
+            "10 MHz",
+            "0.30 mm",
+            "0.20 µs",
+            "0.30 mm"
+          ],
+          [
+            "15 MHz",
+            "0.20 mm",
+            "0.13 µs",
+            "0.20 mm"
+          ]
+        ]
+      ]
+    },
+    "utshadow": {
+      "kind": "diagram",
+      "title": [
+        "違う深さの剝離が重なって見える",
+        "Different depths, one footprint"
+      ],
+      "caption": [
+        "模式図。先に戻る信号を取ると、浅い剝離の下に隠れた部分は地図に現れない。",
+        "Schematic. Selecting the first return conceals the part of a deeper separation beneath a shallow one."
+      ],
+      "refs": "evans phase echo",
+      "args": []
+    },
+    "utpanels": {
+      "kind": "table",
+      "title": [
+        "衝撃後の四枚を一枚ずつ比べる",
+        "Four panels after impact"
+      ],
+      "caption": [
+        "設定10 J。面積はmm²、非線形化の開始荷重と最大荷重はkN。繰り返し走査した同じ板を一枚と数えた。",
+        "Nominal 10 J. Area in mm², onset of nonlinearity and peak force in kN. Repeat scans count as one panel."
+      ],
+      "refs": "braun",
+      "args": [
+        [
+          "試験片|Panel",
+          "投影面積|Area",
+          "開始荷重|Onset",
+          "最大荷重|Peak"
+        ],
+        [
+          [
+            "比較1|Ref. 1",
+            "856.1",
+            "29.386",
+            "56.337"
+          ],
+          [
+            "全厚|Full",
+            "435.8",
+            "40.951",
+            "58.741"
+          ],
+          [
+            "比較2|Ref. 2",
+            "885.5",
+            "29.100",
+            "56.667"
+          ],
+          [
+            "半分|Half",
+            "787.9",
+            "29.083",
+            "57.075"
+          ]
+        ]
+      ]
+    }
+  }
+}

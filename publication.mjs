@@ -7,13 +7,17 @@ const clean=s=>s.replace(/<wbr>|<\/?s(?:ub|up)>/g,'').replace(/<[^>]+>/g,' ').re
 const text=s=>clean(s).replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"')
 // Selected bilingual reading and calculators from the portal catalogue.
 const resources=[
+  ['ai-discovery/phase-origin','notes','/exp/low-noise','低雑音電圧計測と前置増幅器','Low-noise Voltage Measurements and Preamplifiers'],
+  ['ai-discovery/replication','review','/topic/2605/2026-05_EIS-RL-AutoREC','強化学習が解く電気化学インピーダンス分光の逆問題','Reinforcement Learning for Electrochemical Impedance Spectroscopy'],
+  ['industry/carbonisation','notes','/exp/xps','X線光電子分光法（XPS）の基礎','X-ray Photoelectron Spectroscopy'],
+  ['industry/fibre-interface industry/delamination','notes','/data/fracture-mechanics','破壊力学　亀裂の力学から構造健全性評価まで','Fracture Mechanics and Structural Integrity'],
   ['ai-discovery/phase-mixtures','notes','/exp/xrd-rietveld','粉末回折データのリートベルト解析','Rietveld Refinement of Powder Diffraction Data'],
   ['ai-discovery/atomic-order','tools','/tools/mae','結晶磁気異方性の計算','Calculating Magnetocrystalline Anisotropy'],
   ['industry/dielectric-layers','tools','/tools/crystal','結晶構造Viewer','Crystal Structure Viewer'],
   ['industry/cofiring','notes','/exp/tem','透過型電子顕微鏡（TEM）の基礎','Transmission Electron Microscopy'],
   ['industry/aluminium-nitride','notes','/calc/phonon','フォノン物性の基礎','Phonon Properties'],
   ['ai-discovery/polymorphs','ai','/generation','結晶構造生成AIの比較','Crystal Generation Benchmarks'],
-  ['ai-discovery/polymorphs','notes','/data/crystal-screening','結晶構造生成AIの比較と材料候補の検証','Crystal Structure Generation and Validation'],
+  ['ai-discovery/polymorphs ai-discovery/structure-match','notes','/data/crystal-screening','結晶構造生成AIの比較と材料候補の検証','Crystal Structure Generation and Validation'],
   ['ai-discovery/synthesizability','ai','/equilibrium','有限温度の相平衡','Finite-Temperature Phase Equilibria'],
   ['ai-discovery/uncertainty','ai','/thermoelectric','熱電材料の性能指数','Thermoelectric Figure of Merit'],
   ['industry/crystal-pulling ai-discovery/precursors','tools','/tools/nucleation-growth','核生成・結晶成長シミュレーション','Nucleation and Crystal Growth'],

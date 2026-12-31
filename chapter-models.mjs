@@ -9,6 +9,28 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'znstretch':{
+   const dl=Math.sqrt(3)*5.406*v/400,vol=100*((1+v/100)**3-1)
+   return [[v.toFixed(1)+'%',dl.toFixed(3)+' Å',vol.toFixed(2)+'%'],[1000*dl,100*vol/13]]
+  }
+  case 'bypass':{
+   const f=v/100,k=1-f+10000*f,share=100*10000*f/k,rho=100/k
+   return [[v.toFixed(2)+'%',share.toFixed(2)+'%',rho.toFixed(2)+'%'],[share,rho]]
+  }
+  case 'rrtemp':{
+   const ratio=298/v*Math.exp(.30/8.617333262e-5*(1/298-1/v))
+   return [[v+' K',ratio.toFixed(3)],[100*ratio/1.5]]
+  }
+  case 'cfspan':{
+   const stress=4.51*(20/v)**(1/6.7)
+   return [[v+' mm',stress.toFixed(2)+' GPa'],[20*stress]]
+  }
+  case 'ifdistance':{
+   const length=4000*v/(2*40)
+   return [[v.toFixed(1)+' µm',length/2+' µm',length+' µm'],[length/10,length/5]]
+  }
+  case 'uttime':
+   return [[v.toFixed(1)+' µs',(1.5*v).toFixed(2)+' mm',String(Math.round(10*v))],[50*v]]
   case 'seedcost':{
    const ratio=(.717/.938)**3/v**2
    return [[v.toFixed(2),ratio.toFixed(2)],[50*ratio]]
