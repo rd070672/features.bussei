@@ -142,6 +142,9 @@ industry/delamination carbon failure mechanics
 industry/electrode-drying batteries polymers interfaces
 industry/calendering batteries carbon electrochemistry
 industry/cell-formation batteries interfaces electrochemistry
+industry/tungsten-carbide structure mechanics imaging
+industry/cobalt-binder mechanics interfaces failure
+industry/tool-coatings interfaces failure imaging
 `
 export const articleTags=new Map(assignments.trim().split('\n').map(line=>{
   const [key,...tags]=line.trim().split(' ')

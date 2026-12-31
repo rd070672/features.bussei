@@ -6,7 +6,7 @@
   "sources": {
     "rog": [
       "https://www.sciencedirect.com/science/article/pii/S0169433222034353",
-      "Rogström et al., Structural changes in Ti₁₋ₓAlₓN coatings during turning, Applied Surface Science 612 (2023), §2.1, Fig. 5 and analysis of feature F"
+      "Rogström et al., Structural changes in Ti₁₋ₓAlₓN coatings during turning, Applied Surface Science 612 (2023), §2.1, Figs. 5–6 and analysis of feature F"
     ],
     "kash": [
       "https://www.sciencedirect.com/science/article/pii/S0257897226009175",
@@ -58,7 +58,7 @@
     "@coatdepth",
     "膜厚を1 µmから3 µmに変えると、計算で得たくぼみの深さは2.100 µmから1.602 µmになった。差は0.498 µm、初めの値の約24％だ。一方、実験で報告された仕上げ面の粗さの低下は約18％だった。いずれも加工の途中で見た違いで、交換までの時間が24％や18％延びたことを意味しない。{mill}",
     "薄い方の膜では、計算したくぼみが膜そのものより深い。成膜直後の表面を基準に、深さ方向に均一に削れたと仮定すれば、すでに母材まで達したことになる。厚い方では、くぼみの底にもまだ膜が残る計算だ。現実の刃でそれを確かめるには、鋼の付着物で表面が盛り上がったところと、膜が欠けたところを区別し、くぼみの底を横切る断面を観察する必要がある。{mill rog}",
-    "では、さらに厚くすればよいのか。チタン、アルミニウムにケイ素も含む窒化物の多層膜を、厚さ1.5〜12 µmの七通りに変えて合金鋼EN24を削った実験では、寿命が長かったのは5、6.5、8 µmの三つだった。10、12 µmにしても有利にならなかった。膜の組成も削った鋼も違うので、先ほどのフライス加工の表にそのまま二行を足すことはできない。{en24 mill}",
+    "では、さらに厚くすればよいのか。チタン、アルミニウムにケイ素も含む窒化物の多層膜を、厚さ1.5〜12 µmの七通りに変えて合金鋼EN24を削った実験では、寿命が長かったのは5、6.5、8 µmの三つだった。10、12 µmにしても有利にならなかった。論文には、6.5 µmの膜で寿命が31.60％延びたとある。比較の基準は、同じ厚さで理論式から求めた寿命だ。膜を付ける前の工具と比べたら何割長持ちしたかは、この数字からは読めない。膜の組成も削った鋼も違うので、先ほどのフライス加工の表にそのまま二行を足すことはできない。{en24 mill}",
     "刃先を横から見ると、どんなに鋭く研いでも先には丸みがある。そこにほぼ一様な厚さで膜を付ければ、丸みの半径も増す。切り取る厚さがこの半径に近づけば、材料を切り離す前に、丸い先端で押しのける力が無視できなくなる。鋳鉄を削った別の研究でも、約5、11、17 µmの膜のうち、最も厚い膜で早期の損傷が報告された。摩耗に耐える厚さを確保すると、切れ刃の形も変わるのだ。{cgi mill}",
     "## 冷えた膜にはどれだけの力が残るか",
     "膜厚を増やすと、外からは見えない変化も起きる。工場で膜を付けた直後の高温の工具を、ゆっくり室温へ戻す場面を考えよう。薄い膜と厚い母材が別々に置いてあれば、それぞれの熱膨張率に応じて自由に縮む。ところが、しっかり接合した面では、どちらも同じ長さにならなければならない。{steel yu}",
@@ -76,16 +76,16 @@
     "## 切りくずが通った後の原子を調べる",
     "一方、冒頭で紹介したのは、金属を蒸発させ、窒素と反応させながら付けたTiAlNの膜だ。316Lステンレス鋼を毎分220 mで旋削し、一回転あたりの送りを0.2 mm、切り込みを2 mmとした。工具のすくい面のどこにどんな変化が残ったか、一分間使った刃で調べた。{rog}",
     "@coatmix",
-    "温度が高くなると、最初は同じ立方晶の中に混じっていたチタンとアルミニウムが、場所によって少しずつ偏り始めることがある。その偏りが大きくなった方が自由エネルギーが下がる組成と温度の範囲では、ごく小さな濃度のむらが自発的に育つ。スピノーダル分解と呼ぶ現象だ。{rog}",
+    "温度が高くなると、最初は同じ立方晶の中に混じっていたチタンとアルミニウムが、場所によって少しずつ偏り始めることがある。その偏りが大きくなった方が自由エネルギーが下がる組成と温度の範囲では、ごく小さな濃度のむらが自発的に育つ。これがスピノーダル分解だ。アルミニウムの総数は変わらない。濃い所へ周囲から原子が移ると、隣にはチタンの割合が高い領域ができる。{rog}",
     "分かれ始めた二つの領域で原子面の間隔が近いと、X線回折でピークを二つに分けるのは難しい。そこでチタンの内側の電子を励起するのに必要なエネルギーの近くで、X線の吸収がどう変わるかを調べる。チタンから飛び出した電子の波は周りの原子で散乱される。近くにいるのがチタンかアルミニウムかによって、吸収のスペクトルにも違いが現れる。{rog}",
-    "この吸収端の近くを調べる方法をXANESという。金属原子のうちアルミニウムが53％と62％を占める二つの膜では、刃先から離れながら測ると、スペクトルの一つの山が約300〜350 µmのところで最も低いエネルギー側に移った。研究チームは、窒化チタンに富む領域の成長がここで進み、とくに高温になった可能性を指摘した。{rog}",
-    "ただし、原子が移動した距離は、温度だけでなく、その温度にとどまった時間にもよる。たった一度の高温と、少し低い温度が長く続いた場合とで、似た構造が残る可能性がある。山の位置を読み取るだけで切削中の最高温度を何度と断定することはできない。同じ組成の膜を既知の温度で時間を変えて加熱した試料があれば、温度と時間を切り分ける手掛かりになる。{rog}",
+    "この吸収端の近くを調べる方法をXANESという。結晶粒の大きい立方晶の膜を二種類比べてみよう。金属原子に占めるアルミニウムの割合は53％と62％だ。刃先から測定位置を少しずつずらし、原論文でFと記されたピークを追う。どちらの膜でも、ピークのエネルギーが最も低くなったのは刃先から約300〜350 µmの位置だった。研究チームは、窒化チタンに富む領域の成長がここで進み、とくに高温になった可能性を指摘した。{rog}",
+    "ただし、原子が移動した距離は、温度だけでなく、その温度にとどまった時間にもよる。たった一度の高温と、少し低い温度が長く続いた場合とで、似た構造が残る可能性がある。ピークの位置を読み取るだけで切削中の最高温度を何度と断定することはできない。同じ組成の膜を既知の温度で時間を変えて加熱した試料があれば、温度と時間を切り分ける手掛かりになる。{rog}",
     "## 試験機の上で、切削の何を再現するか",
     "こうして一枚の工具の中でも膜の状態が違うと分かると、平らな試験片をこすって測った摩耗量で、実際の工具の寿命を比べられるのかが気になってくる。工場で膜を付ける条件を少し変えるたびに、何本もの工具で最後まで鋼を削り続けるのは時間がかかる。{kash}",
     "2026年にKashyapらが試したのは、同じ膜を切削工具と超硬合金の円柱に付け、二通りの試験を対応させる方法だ。一方では回転する工具で炭素鋼C45を乾式で削る。もう一方では円柱の側面を、同じ鋼種でつくった回転円板に押し当て、線に近い細長い範囲で接触させる。{kash}",
     "円柱を押す力を15 N、温度を100 ℃、滑り速度を毎秒0.25 mにすると、2,000秒間で滑る距離は500 mになる。ここでいったん試験を止めて、摩耗した跡の一番深いところが、最初の膜厚にどれだけ近づいたかを見た。{kash}",
     "@coatwear",
-    "窒化チタンは膜厚4.9 µmに対して最大摩耗深さが4.8 µm。差は0.1 µmしかなく、深さに付いた幅はその差より大きい。論文でも、この膜については母材の影響がわずかに入った可能性を残している。母材まで削った後に測った量には、膜をつくり分けた効果と、下の超硬合金が耐えた分とが混ざってしまう。{kash}",
+    "窒化チタンは膜厚4.9 µmに対して最大摩耗深さが4.8 µm。差は0.1 µmしかなく、報告された深さのばらつきは±0.2 µmと、その差より大きい。論文でも、この膜については母材の影響がわずかに入った可能性を残している。母材まで削った後に測った量には、膜をつくり分けた効果と、下の超硬合金が耐えた分とが混ざってしまう。{kash}",
     "チタンとアルミニウムが同数の二つの膜にも注目したい。厚さ5.5 µmの膜より、2.1 µmの薄い膜の方が、摩耗した跡は浅かった。後者では、原料に短時間だけ大きな電力を繰り返し加える方法で膜を付けている。金属がイオンになって届く割合や、膜の育ち方も変わる。薄くしたから長持ちしたと結論するには、成膜方法をそろえた実験がさらに要る。{kash}",
     "試験片に細く深い溝が一本できたときと、広く浅く削れたときとでは、失った量の大小は深さだけからは決まらない。そこで、もとの円柱の曲がりを差し引いた表面の高さを測り、失われた体積Vを求める。それを押す力Fと滑った距離sの積で割った量が比摩耗量だ。{kash}",
     "=coatrate",
@@ -108,7 +108,7 @@
     "@coatdepth",
     "Increasing thickness from 1 to 3 µm reduced the predicted crater depth from 2.100 to 1.602 µm. The difference is 0.498 µm, about 24% of the first value. The measured workpiece roughness fell by about 18%. Neither percentage measures extra time to tool replacement.{mill}",
     "On the thinner insert, the model crater is deeper than the original film. If wear receded uniformly from the original surface, it would already have exposed the substrate. The thicker insert would still have film beneath the crater. On a real edge one would section the crater, distinguishing deposits of steel from areas where the film broke away.{mill rog}",
-    "Would more thickness help? A turning experiment on EN24 alloy steel compared seven thicknesses of a multilayer nitride containing silicon as well as titanium and aluminium. The longer lives came at 5, 6.5 and 8 µm. Neither 10 nor 12 µm improved the result. The steel, film and cutting operation all differ from those in the milling table.{en24 mill}",
+    "Would more thickness help? A turning experiment on EN24 alloy steel compared seven thicknesses of a multilayer nitride containing silicon as well as titanium and aluminium. The longer lives came at 5, 6.5 and 8 µm. Neither 10 nor 12 µm improved the result. At 6.5 µm, measured life exceeded the theoretical prediction for that thickness by 31.60%. This figure tells us nothing about the gain over an uncoated insert. The steel, film and cutting operation all differ from those in the milling table.{en24 mill}",
     "Even a sharp edge has a finite radius. A conformal film increases that radius. When the uncut chip thickness approaches the radius, pushing material aside takes an appreciable force before a chip separates. In another study of cast iron, the thickest of roughly 5, 11 and 17 µm films failed early. Adding wear allowance changes the geometry doing the cutting.{cgi mill}",
     "## What stress remains after cooling?",
     "Thickness has another consequence. Imagine cooling a freshly coated tool to room temperature. If the film and substrate were separate, each would contract according to its own expansion coefficient. At a bonded interface they must share the same length.{steel yu}",
@@ -126,16 +126,16 @@
     "## Reading the atomic changes beneath a chip",
     "The opening experiment used a different process. An arc vaporised metal in nitrogen to deposit TiAlN. The researchers turned 316L stainless steel at 220 m/min with a feed of 0.2 mm per revolution and a 2 mm depth of cut. They selected edges that had cut for one minute for a closer look across the rake face.{rog}",
     "@coatmix",
-    "At elevated temperatures titanium and aluminium can begin to segregate within the original cubic lattice. In a range where amplifying small fluctuations lowers the free energy, tiny composition variations grow spontaneously. This is spinodal decomposition.{rog}",
+    "At elevated temperatures titanium and aluminium can begin to segregate within the original cubic lattice. In a range where amplifying small fluctuations lowers the free energy, tiny composition variations grow spontaneously. This is spinodal decomposition. The total number of aluminium atoms stays the same. As aluminium moves into an enriched region, its neighbours become richer in titanium.{rog}",
     "The young domains have similar lattice spacings, so diffraction peaks are difficult to resolve. Instead, look at X-ray absorption near the energy required to excite a titanium core electron. The outgoing electron wave scatters from neighbouring atoms. The spectrum changes with the local arrangement of titanium and aluminium.{rog}",
-    "This near-edge method is XANES. In two coatings containing 53% and 62% aluminium among the metal atoms, a spectral feature reached its lowest energy about 300–350 µm behind the edge. The team interpreted the shift as evidence for greater growth of TiN-rich regions and hence a likely temperature maximum there.{rog}",
+    "The technique is X-ray absorption near-edge structure spectroscopy, or XANES. Consider two coarse-grained cubic films in which aluminium accounts for 53% and 62% of the metal atoms. In both films the peak labelled F in the paper reached its lowest energy about 300–350 µm behind the edge. The team interpreted the shift as evidence for greater growth of TiN-rich regions and hence a likely temperature maximum there.{rog}",
     "Atomic rearrangement depends on exposure time as well as temperature. A brief hot episode could leave a structure resembling a longer, cooler treatment. The peak position alone cannot assign an absolute maximum temperature. Reference coatings of the same composition heated for different times at known temperatures would help constrain the two variables.{rog}",
     "## What must a laboratory wear test reproduce?",
     "With so much variation across a single tool, can rubbing a test piece tell us anything about how long the tool will last? Cutting steel to failure on multiple edges every time a coating recipe changes would take considerable time.{kash}",
     "In 2026 Kashyap and colleagues put the same coatings on cutting inserts and cemented carbide cylinders. In one test a rotating cutter dry-milled normalised C45 steel. In the other, the side of a coated cylinder pressed against a rotating disc of the same steel, forming a narrow line contact.{kash}",
     "At a normal force of 15 N, a temperature of 100 °C and a sliding speed of 0.25 m/s, the surfaces travelled 500 m relative to one another in 2,000 seconds. The team compared the deepest point on each wear track with the starting film thickness.{kash}",
     "@coatwear",
-    "The TiN coating was 4.9 µm thick and the deepest wear measured 4.8 µm. The 0.1 µm margin is smaller than the reported spread in depth. The authors leave open a small substrate contribution for TiN. Once wear reaches the substrate, the measurement combines the behaviour of the film and the underlying carbide.{kash}",
+    "The TiN coating was 4.9 µm thick and the deepest wear measured 4.8 µm. The 0.1 µm margin is smaller than the reported spread of ±0.2 µm in depth. The authors leave open a small substrate contribution for TiN. Once wear reaches the substrate, the measurement combines the behaviour of the film and the underlying carbide.{kash}",
     "Compare the two TiAlN coatings with equal numbers of titanium and aluminium atoms. The 2.1 µm film wore less deeply than the 5.5 µm film. The thinner one was deposited by high-power impulse magnetron sputtering, which changes ionisation of the arriving material and film growth. A thickness comparison would have to hold the deposition method fixed.{kash}",
     "One narrow scratch can be deeper than a broad worn patch while removing less material. The team subtracted the original cylinder curvature and integrated the missing volume V. Dividing by normal force F and sliding distance s gives the specific wear rate.{kash}",
     "=coatrate",
@@ -173,7 +173,7 @@
         [
           "膜厚|Film",
           "計算深さ|Model depth",
-          "膜厚との差¹|Film minus depth"
+          "膜厚－深さ|Film minus depth"
         ],
         [
           [

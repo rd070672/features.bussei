@@ -560,7 +560,77 @@ function formwindow(c){
   ring(247,253)+label(265,259,c('空き','Vacancy'),navy,16,'start')
 }
 
+// Carbide tools. Crystal motifs, stresses and crack paths are schematic.
+const polygon=(pts,f,stroke='none')=>'<polygon points="'+pts+'" fill="'+f+'" stroke="'+stroke+'" stroke-width="1.6"/>'
+function wcgrain(c){
+ const atom=(x,y)=>dot(x,y,13,navy)+dot(x-3,y-3,5,'#6a92ad')
+ const cap=y=>polygon('42,'+y+' 183,'+y+' 106,'+(y+53),'#c9e8ec',sea)
+ const prism=(x,y)=>polygon(x+','+y+' '+(x+39)+','+(y-17)+' '+(x+85)+','+y+' '+(x+85)+','+(y+53)+' '+(x+39)+','+(y+70)+' '+x+','+(y+53),pale,navy)
+ return cap(175)+cap(40)+series(3,j=>{
+  const x=[42,183,106][j],y=[40,40,93][j]
+  return line(x,y,x,y+135,sea,2,guide)+line(x,y,110,126,cu,2.7)+line(x,y+135,110,126,cu,2.7)+atom(x,y)+atom(x,y+135)
+ })+dot(110,126,13,warm)+dot(106,122,5,'#ffb57b')+arrow(220,199,220,58,sea)+label(220,46,'c',sea,19)+
+  prism(285,70)+polygon('285,70 324,53 370,70 324,87',grainFill,sea)+line(324,87,324,140,navy,1.5)+
+  arrow(325,13,325,49,warm,4)+arrow(407,95,373,95,warm,4)+
+  label(332,176,c('上から底面を押す','Top · basal'))+label(332,205,c('横から柱面を押す','Side · prismatic'))+
+  keyDot(45,270,navy,c('タングステン','Tungsten'))+keyDot(243,270,warm,c('炭素','Carbon'))
+}
+function wcslip(c){
+ return box(41,62,144,156,'#d9e9f4',2)+box(18,45,190,17,navy,2)+box(18,218,190,17,navy,2)+
+  series(6,j=>series(5,k=>dot(56+k*28,76+j*25,5,carbon)))+
+  arrow(113,8,113,41,navy,4)+arrow(113,272,113,239,navy,4)+
+  line(35,63,190,218,'#fff',10)+line(35,63,190,218,warm,3)+
+  line(232,52,411,231,warm,2,guide)+arrow(318,138,408,228,warm,4)+arrow(318,138,229,227,sea,4)+arrow(318,138,318,258,navy,4)+
+  line(229,227,408,227,navy,1,guide)+path('M279 177 A55 55 0 0 0 357 177',navy,1.5)+
+  label(302,179,'φ',sea,17)+label(334,179,'λ',warm,17)+
+  label(317,39,c('力の向き','Load direction'))+line(318,55,318,138,navy,1.7,guide)+
+  label(250,256,c('法線','Normal'),sea)+label(385,256,c('滑り','Slip'),warm)
+}
+function copool(c){
+ const grain=(x,y,angle)=>'<g transform="translate('+x+' '+y+') rotate('+angle+')">'+polygon('-21,-13 1,-21 22,-9 18,15 -7,22 -24,6',carbon,navy)+path('M-10 -8L1 -14 12 -9','#7098b8',2.4)+'</g>'
+ return label(106,32,c('焼結前','Powder compact'))+label(326,32,c('焼結後','After sintering'))+
+  box(12,52,178,174,'#fff',4)+box(250,65,156,146,'#df854a',5)+
+  series(9,j=>grain(40+60*(j%3),79+60*Math.floor(j/3),j*23)+grain(279+49*(j%3),91+47*Math.floor(j/3),j*51))+
+  series(6,j=>dot(66+(j%2)*60,72+56*Math.floor(j/2),6,cu)+dot(71+(j%2)*60,89+56*Math.floor(j/2),6,cu))+
+  arrow(199,136,240,136,sea,4)+keyDot(75,259,carbon,'WC')+keyDot(210,259,cu,c('Coを含む部分','Co-rich regions'))
+}
+function cobridge(c){
+ const gap='17,67 48,78 123,98 177,108 235,129 292,137 338,149 292,154 235,161 177,178 123,192 48,213 17,222'
+ const tie=(x,y,h,w)=>'<path fill="#df854a" stroke="'+warm+'" stroke-width="1.4" vector-effect="non-scaling-stroke" transform="translate('+x+' '+y+') scale('+w+' '+h+')" d="M-1 0H1Q-0.02 .5 1 1H-1Q0.02 .5 -1 0Z"/>'
+ return label(207,23,c('き裂の進む向き','Crack growth'))+arrow(81,38,338,38,navy)+box(17,55,396,181,'#bed1e2',4)+
+  series(7,j=>path('M'+(33+j*56)+' 56l15 35 -21 42 28 69 -14 34','#f6f9fc',3))+
+  polygon(gap,'#f6f9fc')+tie(126,90,111,12)+tie(183,104,80,13)+tie(240,122,45,13)+
+  arrow(153,83,153,117,sea,3.6)+arrow(153,203,153,170,sea,3.6)+dot(337,149,5,warm)+
+  label(332,99,c('き裂先端','Crack tip'))+line(335,105,337,140,navy,1.6)+
+  keyDot(40,266,cu,c('金属の橋','Metal bridges'))+keyDot(237,266,sea,c('引き戻す力','Closing force'))
+}
+function coatrake(c){
+ return box(14,218,402,44,'#98afc4',2)+box(14,167,70,56,'#98afc4',1)+
+  '<path fill="#98afc4" d="M61 219L81 167 91 168Q143 154 220 104Q245 86 231 58Q210 25 165 61L148 34Q215 -14 258 41Q295 88 242 131L95 219Z"/>'+
+  polygon('87,213 395,47 395,165',navy)+path('M395 47L87 213 395 165',sea,7)+
+  path('M178 163Q204 169 222 140',warm,9)+path('M88 213l61 -6',warm,8)+
+  arrow(112,176,174,144,navy,3)+arrow(207,129,253,97,navy,3)+
+  label(80,86,c('切りくず','Chip'))+line(104,89,239,75,navy,1.7)+
+  label(345,27,c('すくい面','Rake face'))+line(336,36,309,89,navy,1.5)+
+  label(317,136,'300–350 µm','#fff',17)+line(257,134,216,149,'#fff',1.7)+
+  label(310,210,c('逃げ面','Flank'))+line(277,196,252,187,navy,1.8)+
+  label(223,246,c('削った面','Machined surface'))+arrow(28,190,70,190,navy,3)
+}
+function coatmix(c){
+ const lattice=(left,split)=>box(left,48,176,171,pale)+
+  series(6,j=>series(6,k=>{
+   const rich=(k<3)!==(j>=3)
+   const ti=split?rich!==((j%3===1)&&(k%3===1)):((j*3+k)%2===0)!==(j===2||j===5)
+   return dot(left+20+k*27,66+j*26,9,ti?navy:cu)
+  }))
+ return label(102,31,c('成膜直後','As deposited'))+label(327,31,c('分解の初期','Early segregation'))+
+  lattice(13,false)+lattice(240,true)+arrow(196,130,230,130,sea,3)+
+  keyDot(50,254,navy,c('チタン','Titanium'))+keyDot(224,254,cu,c('アルミニウム','Aluminium'))
+}
+
 const views={
+ wcgrain:[wcgrain,290],wcslip:[wcslip,286],copool:[copool,282],cobridge:[cobridge,285],
+ coatrake:[coatrake,280],coatmix:[coatmix,275],
  dryweb:[dryweb,300],dryfront:[dryfront,289],calroll:[calroll,288],calstage:[calstage,288],
  formfilm:[formfilm,279],formwindow:[formwindow,278],
  zntetra:[zntetra,295],znpile:[znpile,314],fourpins:[fourpins,292],currentpath:[currentpath,288],

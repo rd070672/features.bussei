@@ -11,7 +11,8 @@ for(const prefix of ['','en/'])test('第4〜6回は序章と全章を公開 /'+p
   for(const [i,{id,art,photo,chapters}] of previews.entries()){
     const url='/'+prefix+id+'/'
     const live=chapters.flatMap(c=>c.article?[c]:c.articles?.map(article=>({id:article.slice(id.length+1)}))??[])
-    assert.equal(live.length,id==='ai-discovery'?12:15)
+    const count={products:5,'ai-discovery':4,industry:6}[id]
+    assert.equal(live.length,count*3)
     assert.deepEqual(paths.filter(p=>p.startsWith(url)).sort(),[url,url+'introduction/',...live.map(c=>url+c.id+'/')].sort())
     assert.doesNotMatch(hub,/class="shortcuts|章から探す|Browse by chapter/)
     const main=read(prefix+id+'/index.html').split('<main ')[1].split('</main>')[0]
@@ -27,7 +28,6 @@ for(const prefix of ['','en/'])test('第4〜6回は序章と全章を公開 /'+p
     assert.doesNotMatch(main,/undefined|NaN|<article/)
     assert.ok(main.includes('<time'))
     if(prefix)assert.doesNotMatch(main,/[ぁ-んァ-ヶ一-龥]/)
-    const count=id==='ai-discovery'?4:5
     assert.deepEqual(chapters.map(c=>c.topics.length),Array(count).fill(3))
     assert.equal(main.match(/<h3>/g).length,count*3)
     assert.doesNotMatch(hub,/全5章公開中|序章＋全|予告|All 5 chapters available|View preview/)

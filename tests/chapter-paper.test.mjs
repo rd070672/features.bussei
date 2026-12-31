@@ -6,7 +6,7 @@ import {reading} from '../chapter-models.mjs'
 import learn from '../learn.json' with {type:'json'}
 
 const read=p=>readFileSync(p,'utf8')
-const pages=chapterPages.filter(p=>p.index<=4&&['ai-discovery','industry'].includes(p.series.id))
+const pages=chapterPages.filter(p=>['ai-discovery','industry'].includes(p.series.id))
 const paths=index=>pages.filter(p=>p.index===index).map(p=>'/'+pagePath(p.article))
 test('Three standalone articles per chapter, with the final chapters first in the catalogue',()=>{
  assert.deepEqual(paths(0),[
@@ -28,7 +28,10 @@ test('Three standalone articles per chapter, with the final chapters first in th
  assert.deepEqual(paths(4),[
   '/industry/electrode-drying/','/industry/calendering/','/industry/cell-formation/'
  ])
- const published=[...paths(4),...paths(3),...paths(2),...paths(1),...paths(0)]
+ assert.deepEqual(paths(5),[
+  '/industry/tungsten-carbide/','/industry/cobalt-binder/','/industry/tool-coatings/'
+ ])
+ const published=[...paths(5),...paths(4),...paths(3),...paths(2),...paths(1),...paths(0)]
  const all=JSON.parse(read('dist/catalog.json')).map(([p])=>p).filter(p=>published.includes(p))
  assert.deepEqual(all,published)
 })
@@ -99,6 +102,15 @@ for(const {article,series,slug,index} of pages)test('Chapter '+(index+1)+' · '+
 
 test('Recalculate published control values independently of the rendered markup',()=>{
  const result=(id,x)=>reading(id,x)[0]
+ assert.deepEqual(result('wcpress',10),['10 mN','0.345 µm²','0.189 µm²'])
+ assert.deepEqual(result('wcpress',12),['12 mN','0.414 µm²','0.226 µm²'])
+ assert.deepEqual(result('wcpress',16),['16 mN','0.552 µm²','0.302 µm²'])
+ assert.deepEqual(result('coflaw',5),['5 µm','3.96 MPa√m','2523 MPa'])
+ assert.deepEqual(result('coflaw',20),['20 µm','7.93 MPa√m','1262 MPa'])
+ assert.deepEqual(result('coflaw',50),['50 µm','12.53 MPa√m','798 MPa'])
+ assert.deepEqual(result('coatpower',1),['1 µm','1.88 J/m²','7.50 J/m²'])
+ assert.deepEqual(result('coatpower',3),['3 µm','5.63 J/m²','22.50 J/m²'])
+ assert.deepEqual(result('coatpower',10),['10 µm','18.75 J/m²','75.00 J/m²'])
  assert.deepEqual(result('dryrace',50),['50 µm','50 s','25 s'])
  assert.deepEqual(result('dryrace',100),['100 µm','100 s','100 s'])
  assert.deepEqual(result('dryrace',200),['200 µm','200 s','400 s'])

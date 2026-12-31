@@ -201,7 +201,7 @@ export function chapterChart(id,data,c,refs){
  else if(kind==='diagram')graphic=diagram(id,c,esc(c(...title)))
  else if(kind==='bars'){
   const [max,unit,rows]=args
-  graphic=rows.map(([label,value])=>'<div class="brow"><div>'+local(label)+'</div><strong>'+value+unit+'</strong><div class="stripbar"><b style="width:'+100*value/max+'%"></b></div></div>').join('')
+  graphic=rows.map(([label,value])=>'<div class="brow"><div>'+local(label)+'</div><strong>'+value+local(unit)+'</strong><div class="stripbar"><b style="width:'+100*value/max+'%"></b></div></div>').join('')
  }else if(kind==='table'){
   const [headers,rows]=args
   graphic='<table class="paper-table" aria-labelledby="title-'+id+'"><thead><tr>'+headers.map(h=>'<th scope="col">'+local(h)+'</th>').join('')+'</tr></thead><tbody>'+

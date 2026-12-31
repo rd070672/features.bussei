@@ -282,6 +282,22 @@
           "industry-cell-formation"
         ],
         "date": "2027-01-01"
+      },
+      {
+        "id": "cutting",
+        "name": "超硬工具と精密加工",
+        "focus": "金属を削る刃には、どれだけの硬さと粘り強さが必要でしょうか。結晶の向き、粒をつなぐ金属、表面の薄膜から考えます。",
+        "topics": [
+          "タングステンと炭素は、なぜ硬い材料をつくるのか",
+          "硬い粒を金属でつなぐと、なぜ欠けにくくなるのか",
+          "わずか数µmの膜で、工具の寿命をどこまで延ばせるか"
+        ],
+        "articles": [
+          "industry-tungsten-carbide",
+          "industry-cobalt-binder",
+          "industry-tool-coatings"
+        ],
+        "date": "2027-01-01"
       }
     ]
   }

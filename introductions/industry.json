@@ -110,7 +110,8 @@
     "量産の現場では、どこから試料を採るかが、材料の働き方そのものに関わる。第1章で扱うモーター用の電磁鋼板には、打ち抜いて初めて現れる違いがある。新日鉄の技術報告では、直径22 mmの円板に打ち抜くと、切り口から板厚のおよそ三倍の幅で磁区の模様が変わった。同じ鋼板を使っても、細い歯の形に抜けば、歪みの影響を受ける部分が占める割合は大きくなる。{steel}",
     "第2章のシリコンウエハーでは、研磨した面の平坦度と、洗浄後に残る微粒子の分布を別々に測る。平均の厚さが合っていても、露光する小さな領域で表面がどれだけ上下するかは分からない。第3章の電子部品では、今回見た電極の先端や粒界が、その小さな領域に当たる。{wafer wu}",
     "第4章で取り上げる航空機の炭素繊維複合材では、繊維が走る方向に強くても、衝撃で層と層の間が剥がれることがある。東レが航空機向けの材料で採用した工夫の一つは、層間に熱可塑性樹脂の粒子を配置することだった。繊維を一本取り出して引っ張る試験には、この工夫の効果は表れない。{toray}",
-    "第5章の舞台は車載電池の工場だ。銅箔に黒鉛を塗って乾かし、押し固め、電池を組んで初めて電気を流す。出来上がった電池の寿命に差がついたとき、どの工程のどこまでさかのぼれば、その原因にたどり着けるだろうか。",
+    "第5章では車載電池の電極を塗り、乾かし、押し固めてから、最初の充電までを追う。寿命に差がついたとき、どの工程までさかのぼれば原因にたどり着けるだろうか。",
+    "第6章では、鋼に穴をあける細いドリルの刃先を拡大する。同じ数の穴をあけた後、角が丸くなった刃と欠けた刃があれば、材料のどこを調べたいだろう。",
     "試作で得た性能を、量産でどうそろえるのか。出発点は、製品が働く条件で弱点になりうる場所を見つけ、その場所が工程のどこで生まれたかをたどれるようにすることだ。コンデンサなら次に、同じシートの端と中央から切り出した部品で、焼成後の最も薄い部分の厚さと、同じ電圧で漏れ電流が増え始めるまでの時間を対応させたい。",
     "もし容量がそろっていても端から採った部品だけが早く傷むなら、次に調べるのは印刷や圧着の位置による違いだ。厚さに差がなく、寿命だけが炉を通った時刻で変わるのなら、温度や雰囲気の記録を取り出す。一個の断面に見つけた違いが、次の一万個をどう作るかという判断につながる。"
   ],
@@ -170,7 +171,8 @@
     "Where we take a sample can depend on how the material works. Chapter 1 looks at electrical steel in motors. A Nippon Steel report shows that punching a 22 mm disc changed the magnetic domain pattern over a band roughly three sheet thicknesses wide along the cut. Punch narrow teeth from the same sheet and the affected regions occupy a larger fraction of the metal.{steel}",
     "For silicon wafers in Chapter 2, manufacturers check surface flatness after polishing and the distribution of particles left after cleaning separately. An acceptable average thickness tells us little about height variations across a small exposure field. In the electronic components of Chapter 3, the analogous places to examine include electrode tips and grain boundaries.{wafer wu}",
     "Chapter 4 considers carbon fibre composites in aircraft. A laminate strong along its fibres can still separate between plies on impact. One of Toray’s solutions was to place thermoplastic particles between the plies. A tensile test on an isolated fibre would miss the benefit.{toray}",
-    "Chapter 5 takes us to an EV battery plant. Workers coat copper foil with graphite, dry and compress the coating, assemble the cells and apply current for the first time. If cell lifetimes diverge, how far back along the line can we trace the cause?",
+    "Chapter 5 follows an EV battery electrode through coating, drying and pressing to its first charge. When cell lifetimes diverge, how far back along the line can we trace the cause?",
+    "Chapter 6 zooms in on a tiny drill cutting steel. After the same number of holes, one edge has rounded off and another has chipped. Where in the material would you look for the difference?",
     "How can a factory reproduce the performance of a prototype? Start by finding the places vulnerable under actual operating conditions. Keep enough records to trace them back to the process that formed them. For our capacitors, I would pair the minimum fired thickness with the time until leakage current starts to rise at a fixed voltage, comparing parts from the edge and centre of a sheet.",
     "If capacitance is uniform but parts from the edge deteriorate sooner, I would look for differences in printing and pressing across the sheet. If thickness is consistent and only lifetime varies with furnace entry time, I would pull the temperature and atmosphere records. A difference seen in one cross section can guide how we make the next ten thousand parts."
   ]

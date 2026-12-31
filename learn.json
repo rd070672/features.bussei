@@ -628,5 +628,20 @@
     ["fig-formfilm","黒鉛を覆う膜は何を通すのでしょうか。","Which particles can cross the film on graphite?"],
     ["fig-formwindow","正極に残る空きと抵抗の関係を探ります。","See how vacant sites in the positive electrode affect resistance."],
     ["fig-formpulse","残量を変えて検査で見える差を比べます。","Compare the voltage signals near empty and near full."]
+  ],
+  "industry/tungsten-carbide": [
+    ["fig-wcgrain","炭素を囲む六つの原子を見てみましょう。","See how six tungsten atoms surround each carbon atom."],
+    ["fig-wcpress","同じ荷重でくぼみの広さを比べます。","Compare contact areas under the same load."],
+    ["fig-wcstats","粒の向きをどこまでそろえて測るのでしょうか。","How closely must the grains line up for a hardness test?"]
+  ],
+  "industry/cobalt-binder": [
+    ["fig-copool","金属が粒の間にどう広がるかを見ます。","See how metal spreads between the hard grains."],
+    ["fig-cobridge","き裂が開くのを金属がどう抑えるのでしょうか。","How do metal bridges hold a crack shut?"],
+    ["fig-codrill","母材だけを替えたドリルの寿命を比べます。","Compare drills tested with only the substrate changed."]
+  ],
+  "industry/tool-coatings": [
+    ["fig-coatrake","切りくずが刃のどこをこするか見てみましょう。","Locate the track of a chip across a cutting tool."],
+    ["fig-coatmix","熱を受けた膜の中で原子の並びが変わります。","See how heat rearranges atoms in the coating."],
+    ["fig-coatwear","薄い膜ほど早く擦り減るのでしょうか。","Does a thinner coating always wear faster?"]
   ]
 }
