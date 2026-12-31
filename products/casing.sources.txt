@@ -1,0 +1,14 @@
+https://www.schwalbe.com/en/technology-faq/tire-construction/|Schwalbe｜タイヤの構造・裁断、ビード、EPIの数え方|Schwalbe · Construction, bead and EPI conventions
+https://ethz.ch/content/dam/ethz/special-interest/mavt/process-engineering/macro-dam/documents/NetworkGels_Lecture11.pdf#page=1|ETH Zürich｜Networks & Gels 第11講・ゴム弾性|ETH Zürich · Networks & Gels, lecture 11 on rubber elasticity
+https://www.sciencedirect.com/science/article/pii/003238619599780X|Polymer 36 (1995)｜ナイロン6の延伸と配向・構造解析|Polymer 36 (1995) · Drawing and annealing of nylon-6 fibres
+https://www.cyclowired.jp/microsite/node/297984|Cyclowired｜パナレーサー開発者に聞くRACE EVO4の糸の向き|Cyclowired · Panaracer engineers on RACE EVO4 cord orientation
+https://data.epo.org/publication-server/rest/v1.2/publication-dates/20210512/patents/EP3575109NWB1/document.pdf#page=3|欧州特許 EP 3575109 B1 (2021)｜二層カーカスのコード角|EP 3575109 B1 (2021) · Cord angles in a two-ply bicycle tyre
+https://panaracer.com/products-technology/|パナレーサー｜耐パンクベルトとケーシングの役割|Panaracer · Puncture belts and casings
+https://repository.tudelft.nl/record/uuid%3A7d45c36f-5df4-46bf-a526-b3f28a4a9fab|デルフト工科大学 (2024)｜転がり損失と接地形状・修士論文|TU Delft (2024) · Tyre parameters and rolling losses, MSc thesis
+https://www.schwalbe.com/en/press/radial-albert-shredda/|Schwalbe｜Albert・Shredda発表資料、接地面積の比較|Schwalbe · Albert and Shredda launch, contact area claim
+https://www.bicyclerollingresistance.com/specials/wet-grip-pressure-test|Bierman (2024)｜濡れた面のグリップ・3銘柄の平均値|Bierman (2024) · Wet grip at different pressures, three-tyre averages
+https://www.bicyclerollingresistance.com/tour-reviews/continental-pure-contact|Bierman (2024)｜Continental Pure Contact・転がり抵抗試験|Bierman (2024) · Continental Pure Contact, rolling resistance test
+https://www.bicyclerollingresistance.com/the-test|Bicycle Rolling Resistance｜ドラム試験と静止摩擦の測定法|Bicycle Rolling Resistance · Drum and static grip test methods
+https://www.jsc-journal.com/index.php/JSC/article/view/1049|J. Sci. Cycling (2025)｜幅、圧力、路面と振動・抄録|J. Sci. Cycling (2025) · Width, pressure and surface, abstract
+https://www.mdpi.com/2673-4117/6/9/245|Eng 6, 245 (2025)｜ハンドルとシートポストの振動計測|Eng 6, 245 (2025) · Measuring handlebar and seatpost vibration
+https://panaracer.com/news/2026/04/6990/|パナレーサー（2026年4月14日）｜GRAVELKING ZXの仕様とTuffTex構造|Panaracer (14 April 2026) · GRAVELKING ZX variants and TuffTex casing

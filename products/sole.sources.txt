@@ -1,0 +1,8 @@
+https://www.achilles.jp/rd/development-story/medifoam/|アキレス｜MEDIFOAM 開発ストーリー・気泡径の設計|Achilles · MEDIFOAM development, cell size
+https://www.mdpi.com/2073-4360/16/1/34|Polymers 16, 34 (2024)｜独立気泡EVAの圧縮・緻密化|Polymers 16, 34 (2024) · Closed-cell EVA under compression
+https://www.mdpi.com/2076-3417/16/10/5130|Scherrer ほか (2026)｜繰り返し周波数と剛性・方法、図2|Scherrer et al. (2026) · Impact frequency, methods and Fig. 2
+https://www.mdpi.com/2504-3900/49/1/121|Proceedings 49, 121 (2020)｜中敷きの機械試験と官能評価|Proceedings 49, 121 (2020) · Perceived cushioning and impact peaks
+https://pubmed.ncbi.nlm.nih.gov/38377740/|J. Biomech. 165, 111996 (2024)｜路面と靴底硬さ・結果|J. Biomech. 165, 111996 (2024) · Surface and midsole hardness, results
+https://doi.org/10.1007/s12283-026-00567-2|Scherrer ほか (2026)｜足型の角度と緩衝性・表3|Scherrer et al. (2026) · Loading orientations, Table 3
+https://www.sciencedirect.com/science/article/pii/S014294180300165X|Polymer Testing (2004)｜長距離走の模擬試験と休止後の回復|Polymer Testing (2004) · Simulated distance running and recovery
+https://corp.asics.com/jp/press/article/2023-02-15|アシックス (2023)｜SUPERBLASTの上下二層の構成|ASICS (2023) · Two foams in the SUPERBLAST midsole

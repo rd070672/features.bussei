@@ -12,8 +12,8 @@ export const series={
   'nobel-materials':{intro:[introId,introTitle],chapters:discoveries},
   future:{intro:[futureIntro,futureTitle],chapters:futureChapters},
   products:{
-    chapters:productChapters.map(({id,name,article,topics,anchors})=>({
-      id,name,article,topics:topics.map((title,i)=>({title,article,anchor:anchors[i]}))
+    chapters:productChapters.map(({id,name,article,articles,topics,anchors})=>({
+      id,name,article,topics:topics.map((title,i)=>({title,article:article??articles[i],anchor:anchors?.[i]}))
     }))
   }
 }

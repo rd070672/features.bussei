@@ -35,7 +35,7 @@
         ]
       },
       {
-        "id": "movement",
+        "id": "movement", "articles": ["products-sole", "products-casing", "products-temple"],
         "name": "曲げる、受け止める",
         "focus": "繰り返し力を加えたときの変形と回復に注目します。",
         "topics": [
@@ -45,7 +45,7 @@
         ]
       },
       {
-        "id": "surfaces",
+        "id": "surfaces", "articles": ["products-umbrella", "products-towel", "products-smudge"],
         "name": "表面で水や油を扱う",
         "focus": "液滴の形と、繊維や膜の隙間を手掛かりにします。",
         "topics": [
@@ -55,7 +55,7 @@
         ]
       },
       {
-        "id": "smartphone",
+        "id": "smartphone", "articles": ["products-cover-glass", "products-touch-panel", "products-graphite-sheet"],
         "name": "スマートフォンを分解する",
         "focus": "指先が触れるガラスからチップの熱を逃がすシートまで、薄い層を一枚ずつたどります。",
         "topics": [

@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto'
 import {publish,feeds} from './publication.mjs'
 import {productArticle} from './products.mjs'
-import {productChapters} from './routes.mjs'
+import {productPages} from './routes.mjs'
+import {productStory} from './product-story.mjs'
 import {energyArticle} from './future-energy.mjs'
 import {formatReferences} from './references.mjs'
 import {futureArticle} from './future-intro.mjs'
@@ -45,7 +46,7 @@ if(new Set(published.map(row=>row[2])).size!==published.length || new Set(minera
 mkdirSync(new URL('en/',dist),{recursive:true})
 mkdirSync(new URL('cards/',dist),{recursive:true})
 for(const {art} of collections)copyFileSync(new URL(art,import.meta.url),new URL(art,dist))
-for (const file of ['publication.css','products.css','products-ui.mjs','ink-fig2.jpg','CNAME','shared/brand.css','shared/bussei.svg','cover.svg','atlas.css','nobel-intro.css','future-ui.mjs','future-energy.css','future-energy-ui.mjs','future-intro.css','future-calc.mjs','style.css','collections.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css','archive-views.mjs','archive-data.mjs','archive.css']) {
+for (const file of ['publication.css','products.css','products-ui.mjs','product-models.mjs','ink-fig2.jpg','CNAME','shared/brand.css','shared/bussei.svg','cover.svg','atlas.css','nobel-intro.css','future-ui.mjs','future-energy.css','future-energy-ui.mjs','future-intro.css','future-calc.mjs','style.css','collections.css','article.css','site.js','interactive.mjs','models.mjs','views.mjs','panels.mjs','materials.mjs','study-plots.mjs','physics.mjs','study.css','evidence.css','records.mjs','evidence.mjs','evidence-views.mjs','comparisons.mjs','comparison-views.mjs','comparison.css','archive-views.mjs','archive-data.mjs','archive.css']) {
   copyFileSync(new URL(file,import.meta.url),new URL(file.split('/').at(-1),dist))
 }
 write('solar-notice.txt',solarNotice+'\n')
@@ -200,7 +201,12 @@ for (const lang of ['ja','en']) {
     const report=energyArticle({t,choose,href,home,shareOnX},i)
     page(article,report.title+' | Bussei Features',escape(report.description),formatReferences(report.html,en))
   })
-  for(const chapter of productChapters){
+  for(const chapter of productPages){
+    if(chapter.chapter){
+      const story=productStory({t,c:choose,href,home,shareOnX,en},chapter)
+      page(chapter.article,t(chapter.title)+' | Bussei Features',escape(story.description),formatReferences(story.html,en))
+      continue
+    }
     const html=productArticle({t,c:choose,href,home,shareOnX},chapter)
     page(chapter.article,t(chapter.title)+' | Bussei Features',t(chapter.focus),formatReferences(html,en))
   }
@@ -240,7 +246,7 @@ followOldArticle()
   const cuPage=archive.some(c=>c.slug===slug)
   const sectionRef=c=>({'@type':'CollectionPage',name:plain(t(c.title)),url:root+prefix+pagePath(c.id)})
   const energy=futureStories.some(t=>t.article===slug)
-  const product=productChapters.some(c=>c.article===slug)
+  const product=productPages.some(c=>c.article===slug)
   const parent=isArticle?{isPartOf:(product?[collections.find(c=>c.id==='products')]:energy||slug===futureIntro?[collections.find(c=>c.id==='future')]:sharedTopics.has(slug)?[second]:[first]).map(sectionRef)}:
     path?{isPartOf:{'@type':'CollectionPage',url:root+prefix}}:{hasPart:collections.map(sectionRef)}
   const schema={
@@ -285,7 +291,7 @@ ${['',first.id,...series].includes(slug)||sharedTopics.has(slug)?'<link rel="sty
 ${energy?'<link rel="stylesheet" href="/atlas.css?v=chapter-index"><link rel="stylesheet" href="/future-intro.css"><link rel="stylesheet" href="/future-energy.css"><script type="module" src="/future-energy-ui.mjs"></script>':''}
 ${slug===futureIntro?'<link rel="stylesheet" href="/atlas.css?v=chapter-index"><link rel="stylesheet" href="/future-intro.css"><script type="module" src="/future-calc.mjs"></script>':''}
 ${slug===introId?'<link rel="stylesheet" href="/nobel-intro.css">':''}
-${product?'<link rel="stylesheet" href="/products.css?v=chapter-index"><script type="module" src="/products-ui.mjs"></script>':''}
+${product?'<link rel="stylesheet" href="/products.css?v=products-5"><script type="module" src="/products-ui.mjs?v=products-5"></script>':''}
 ${isArticle&&!product&&!energy&&slug!==futureIntro&&!cuPage&&slug!==introId&&!standalone.includes(slug)&&!features.some(f=>f.slug===slug)?'<script type="module" src="/interactive.mjs"></script>':''}
 ${cuPage?'<link rel="stylesheet" href="/copper.css"><script type="module" src="/copper-ui.mjs"></script>':''}
 <link rel="stylesheet" href="/publication.css">

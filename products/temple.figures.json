@@ -1,0 +1,62 @@
+{
+  "1": {
+    "ja": [
+      "曲げた板の長さはどこで変わるか",
+      "<svg viewBox=\"0 0 360 194\" aria-hidden=\"true\" style=\"font-weight:600\"><path d=\"M26 144Q178 -74 334 144L313 160Q178 -28 47 160Z\" fill=\"var(--teal)\" opacity=\".17\"/><path d=\"M26 144Q178 -74 334 144\" fill=\"none\" stroke=\"var(--orange)\" stroke-width=\"5\"/><path d=\"M47 160Q178 -28 313 160\" stroke=\"var(--green)\" fill=\"none\" stroke-width=\"5\"/><path d=\"M36 152Q178 -51 324 152\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><path d=\"M180 47v49\" stroke=\"currentColor\"/><text fill=\"var(--orange)\" text-anchor=\"middle\" font-size=\"15\" x=\"180\" y=\"22\">外側が伸びる</text><text fill=\"currentColor\" text-anchor=\"middle\" font-size=\"13\" x=\"180\" y=\"115\">中立面</text><text fill=\"var(--green)\" text-anchor=\"middle\" font-size=\"15\" x=\"180\" y=\"156\">内側が縮む</text></svg>",
+      "断面の模式図。外側は引張り、内側は圧縮。破線上の長さは変わらない。[3]"
+    ],
+    "en": [
+      "Where does a bent strip change length?",
+      "<svg viewBox=\"0 0 360 194\" aria-hidden=\"true\" style=\"font-weight:600\"><path d=\"M26 144Q178 -74 334 144L313 160Q178 -28 47 160Z\" fill=\"var(--teal)\" opacity=\".17\"/><path d=\"M26 144Q178 -74 334 144\" fill=\"none\" stroke=\"var(--orange)\" stroke-width=\"5\"/><path d=\"M47 160Q178 -28 313 160\" stroke=\"var(--green)\" fill=\"none\" stroke-width=\"5\"/><path d=\"M36 152Q178 -51 324 152\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><path d=\"M180 47v49\" stroke=\"currentColor\"/><text fill=\"var(--orange)\" text-anchor=\"middle\" font-size=\"15\" x=\"180\" y=\"22\">Tension outside</text><text fill=\"currentColor\" text-anchor=\"middle\" font-size=\"13\" x=\"180\" y=\"115\">Neutral surface</text><text fill=\"var(--green)\" text-anchor=\"middle\" font-size=\"15\" x=\"180\" y=\"156\">Compression inside</text></svg>",
+      "Schematic section. The outside stretches and the inside shortens. The dashed neutral surface keeps its length.[3]"
+    ]
+  },
+  "2": {
+    "ja": [
+      "つるの先端を5 mm広げるのに必要な力",
+      "<div data-model=\"arm\"><label class=\"slider\">板厚<input aria-label=\"板厚\" type=\"range\" min=\"0.6\" max=\"1.5\" value=\"1\" step=\"0.1\"><b></b></label><output aria-live=\"polite\"></output></div>",
+      "片持ち梁の試算。E＝80 GPa、長さ100 mm、高さ3 mm、片側5 mm。棒の上限は1.02 Nと0.1125%。[3]"
+    ],
+    "en": [
+      "Force for the same 5 mm opening",
+      "<div data-model=\"arm\"><label class=\"slider\">Thickness<input aria-label=\"Thickness\" type=\"range\" min=\"0.6\" max=\"1.5\" value=\"1\" step=\"0.1\"><b></b></label><output aria-live=\"polite\"></output></div>",
+      "Cantilever model. E = 80 GPa, length 100 mm, height 3 mm and 5 mm on one side. Scales to 1.02 N and 0.1125%.[3]"
+    ]
+  },
+  "3": {
+    "ja": [
+      "曲がる区間を半分にすると",
+      "<table><tr><th scope=\"col\">有効長</th><th scope=\"col\">力</th><th scope=\"col\">根元ひずみ</th><th scope=\"col\">応力</th></tr><tr><td>100 mm</td><td>0.30 N</td><td>0.075%</td><td>60 MPa</td></tr><tr><td>50 mm</td><td>2.40 N</td><td>0.300%</td><td>240 MPa</td></tr></table>",
+      "図2の板厚1 mmで計算。材料が弾性域を保つと仮定した近似値。[3]"
+    ],
+    "en": [
+      "Halving the flexible length",
+      "<table><tr><th scope=\"col\">Length</th><th scope=\"col\">Force</th><th scope=\"col\">Root strain</th><th scope=\"col\">Stress</th></tr><tr><td>100 mm</td><td>0.30 N</td><td>0.075%</td><td>60 MPa</td></tr><tr><td>50 mm</td><td>2.40 N</td><td>0.300%</td><td>240 MPa</td></tr></table>",
+      "Calculated at 1 mm thickness in Fig. 2 assuming continued linear elasticity.[3]"
+    ]
+  },
+  "4": {
+    "ja": [
+      "除荷すると何が起こるか",
+      "<table><tr><th scope=\"col\">機構</th><th scope=\"col\">変形の担い手</th><th scope=\"col\">除荷後</th></tr><tr><td>通常の弾性</td><td>原子間隔の変化</td><td>すぐに戻る</td></tr><tr><td>超弾性</td><td>応力誘起変態</td><td>逆変態で戻る</td></tr><tr><td>形状記憶効果</td><td>変態相の再配向</td><td>加熱で回復</td></tr><tr><td>塑性変形</td><td>転位のすべりなど</td><td>変形が残る</td></tr></table>",
+      "代表例。同じ合金でも温度や熱処理で機構が変わる。[5][7]"
+    ],
+    "en": [
+      "What happens on unloading?",
+      "<table><tr><th scope=\"col\">Mechanism</th><th scope=\"col\">Carrier of strain</th><th scope=\"col\">Recovery</th></tr><tr><td>Elasticity</td><td>Bond spacing</td><td>Immediate</td></tr><tr><td>Super&shy;elasticity</td><td>Phase change under stress</td><td>Reverse phase change</td></tr><tr><td>Shape memory</td><td>Variants switch</td><td>On heating</td></tr><tr><td>Plasticity</td><td>Slip of dislocations</td><td>Permanent set</td></tr></table>",
+      "Typical responses. The mechanism depends on temperature and heat treatment.[5][7]"
+    ]
+  },
+  "5": {
+    "ja": [
+      "表面ひずみ別の曲げ疲労寿命",
+      "<svg viewBox=\"0 0 360 179\" aria-hidden=\"true\"><path d=\"M37 27v113\" stroke=\"var(--edge)\"/><text x=\"37\" y=\"158\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">10³</text><path d=\"M108 27v113\" stroke=\"var(--edge)\"/><text x=\"108\" y=\"158\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">10⁴</text><path d=\"M179 27v113\" stroke=\"var(--edge)\"/><text x=\"179\" y=\"158\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">10⁵</text><path d=\"M250 27v113\" stroke=\"var(--edge)\"/><text x=\"250\" y=\"158\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">10⁶</text><path d=\"M321 27v113\" stroke=\"var(--edge)\"/><text x=\"321\" y=\"158\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">10⁷</text><text x=\"180\" y=\"175\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">繰り返し回数（対数目盛）</text><text x=\"109\" y=\"22\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">未処理　1.94%</text><text x=\"271\" y=\"22\" fill=\"var(--orange)\" font-size=\"14\" text-anchor=\"middle\">1,654</text><path d=\"M37 34H52.51602087037348\" stroke=\"var(--orange)\" stroke-width=\"3\"/><circle r=\"5\" cx=\"52.51602087037348\" cy=\"34\" fill=\"var(--orange)\"/><text x=\"109\" y=\"72\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">処理後　1.94%</text><text x=\"271\" y=\"72\" fill=\"var(--green)\" font-size=\"14\" text-anchor=\"middle\">≥ 5,000,000</text><path d=\"M37 84H299.6268703078573\" stroke=\"var(--green)\" stroke-width=\"3\"/><path d=\"M293.6268703078573 78l7 6 -7 6\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"3\"/><text x=\"109\" y=\"122\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">処理後　2.23%</text><text x=\"271\" y=\"122\" fill=\"var(--orange)\" font-size=\"14\" text-anchor=\"middle\">≈ 450,000</text><path d=\"M37 134H225.3780884780494\" stroke=\"var(--orange)\" stroke-width=\"3\"/><circle r=\"5\" cx=\"225.3780884780494\" cy=\"134\" fill=\"var(--orange)\"/></svg>",
+      "変位制御の四点曲げ。丸は破断、矢印は500万回で未破断。処理材でも2.23%では約45万回。試験片の結果であり、完成眼鏡の耐用回数ではない。[9]"
+    ],
+    "en": [
+      "Bending fatigue by surface strain",
+      "<svg viewBox=\"0 0 360 179\" aria-hidden=\"true\"><path d=\"M37 27v113\" stroke=\"var(--edge)\"/><text x=\"37\" y=\"158\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">10³</text><path d=\"M108 27v113\" stroke=\"var(--edge)\"/><text x=\"108\" y=\"158\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">10⁴</text><path d=\"M179 27v113\" stroke=\"var(--edge)\"/><text x=\"179\" y=\"158\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">10⁵</text><path d=\"M250 27v113\" stroke=\"var(--edge)\"/><text x=\"250\" y=\"158\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">10⁶</text><path d=\"M321 27v113\" stroke=\"var(--edge)\"/><text x=\"321\" y=\"158\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">10⁷</text><text x=\"180\" y=\"175\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">Cycles (log scale)</text><text x=\"109\" y=\"22\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">Untreated · 1.94%</text><text x=\"271\" y=\"22\" fill=\"var(--orange)\" font-size=\"14\" text-anchor=\"middle\">1,654</text><path d=\"M37 34H52.51602087037348\" stroke=\"var(--orange)\" stroke-width=\"3\"/><circle r=\"5\" cx=\"52.51602087037348\" cy=\"34\" fill=\"var(--orange)\"/><text x=\"109\" y=\"72\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">Treated · 1.94%</text><text x=\"271\" y=\"72\" fill=\"var(--green)\" font-size=\"14\" text-anchor=\"middle\">≥ 5,000,000</text><path d=\"M37 84H299.6268703078573\" stroke=\"var(--green)\" stroke-width=\"3\"/><path d=\"M293.6268703078573 78l7 6 -7 6\" fill=\"none\" stroke=\"var(--green)\" stroke-width=\"3\"/><text x=\"109\" y=\"122\" fill=\"currentColor\" font-size=\"13\" text-anchor=\"middle\">Treated · 2.23%</text><text x=\"271\" y=\"122\" fill=\"var(--orange)\" font-size=\"14\" text-anchor=\"middle\">≈ 450,000</text><path d=\"M37 134H225.3780884780494\" stroke=\"var(--orange)\" stroke-width=\"3\"/><circle r=\"5\" cx=\"225.3780884780494\" cy=\"134\" fill=\"var(--orange)\"/></svg>",
+      "Displacement-controlled four-point bending. Dots mark fracture, the arrow survival through five million cycles. At 2.23% the treated specimen lasted about 450,000 cycles. These tests used specimens, not frames.[9]"
+    ]
+  }
+}

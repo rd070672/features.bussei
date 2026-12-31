@@ -37,8 +37,8 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     const open=index?` href="${href(section.id)}"`:''
     if(section.chapters){
       const {photo}=section
-      const active=section.chapters.some(ch=>ch.article)
-      const label=active?choose('第1・2章公開中','Chapters 1–2 available'):choose('予告','Preview')
+      const active=section.chapters.some(ch=>ch.article||ch.articles)
+      const label=active?choose('全5章公開中','All 5 chapters available'):choose('予告','Preview')
       return `<${tag} class="series-cover upcoming ${section.id}"${open}>
         <div class="series-title">
           <div class="series-mark"><strong>${summary[i]} · ${label}</strong></div>
@@ -92,14 +92,14 @@ export function collectionPages({plan,minerals,archive,chapters,live,href,home,t
     const credit=`<aside class="photo-credit"><h2>${choose('表紙写真','Cover photograph')}</h2>
       <p><a href="${photo.source}">${choose(photo.ja,photo.en)}</a> · ${photo.author} (${photo.year}) · Wikimedia Commons · <a href="${photo.terms}">${photo.license}</a>
       ${choose('（写真の一部を切り出し、紺色を重ねて表示）','(cropped and displayed with a navy overlay)')}</p></aside>`
-    const active=section.chapters.some(ch=>ch.article)
+    const active=section.chapters.some(ch=>ch.article||ch.articles)
     const intro=`<div class="prize-intro"><small>${choose('序章','Introduction')}</small><strong>${t(section.intro)}</strong>
-      <span>${active?choose('序章と第3〜5章は準備中です。','The introduction and chapters 3–5 are in preparation.'):choose('序章と各章の記事は準備中です。','The introduction and articles are in preparation.')}</span></div>`
+      <span>${active?choose('序章は準備中です。','The introduction is in preparation.'):choose('序章と各章の記事は準備中です。','The introduction and articles are in preparation.')}</span></div>`
     return intro+'<div class="chapters planned">'+section.chapters.map((group,i)=>
       `<section class="chapter" id="${group.id}">
         <h2><span>${chapter(i)}</span>${group.article?`<a href="${href(group.article)}">${t(group.name)}${arrow}</a>`:t(group.name)}</h2>
         <p>${t(group.focus)}</p>
-        <ol>${group.topics.map((title,j)=>`<li><h3>${group.article?`<a href="${href(group.article)}#${group.anchors[j]}">${t(title)}${arrow}</a>`:t(title)}</h3>${group.article?'':`<small>${t('準備中')}</small>`}</li>`).join('')}</ol>
+        <ol>${group.topics.map((title,j)=>`<li><h3>${group.articles?.[j]?`<a href="${href(group.articles[j])}">${t(title)}${arrow}</a>`:group.article?`<a href="${href(group.article)}#${group.anchors[j]}">${t(title)}${arrow}</a>`:t(title)}</h3>${group.article||group.articles?.[j]?'':`<small>${t('準備中')}</small>`}</li>`).join('')}</ol>
       </section>`).join('')+'</div>'+credit
   }
   function library(group){

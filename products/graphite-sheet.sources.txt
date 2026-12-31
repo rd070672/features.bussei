@@ -1,0 +1,9 @@
+https://www.kagatech.co.jp/pdf/product/thermal/graphite-spec.pdf|kagatech.co.jp 掲載『グラファイトシート』2024年10月版、標準人造品の仕様|Graphite Sheet for Heat Spreader, October 2024, normal artificial grades
+https://doi.org/10.1021/acsomega.2c02731|ACS Omega（2022）ポリイミドの分子構造と黒鉛膜、図5・7・9|ACS Omega (2022), polyimide precursors and graphite films, Figs. 5, 7 and 9
+https://doi.org/10.1021/acsami.6c12657|ACS Applied Materials & Interfaces（2026）グラフェンと黒鉛の接続、非平衡分子動力学と線幅解析|ACS Applied Materials & Interfaces (2026), interlocked graphene and graphite, molecular dynamics and linewidth analysis
+https://doi.org/10.1016/j.matt.2025.102382|Matter（2025）黒鉛の層間のねじれと熱伝導率、厚さ方向の測定|Matter (2025), through-plane conductivity and interlayer twist in graphite
+https://industrial.panasonic.com/jp/faq/faq0101|パナソニック インダストリー、FAQ0101、PGSの素材と製法|Panasonic Industry, FAQ0101, materials and process for PGS
+https://doi.org/10.1002/adma.202418569|Advanced Materials（2025）黒鉛の点欠陥と層間熱輸送、照射前後の室温値|Advanced Materials (2025), point defects and cross-plane heat transport, room-temperature results
+https://www.tainstruments.com/pdf/literature/TPP035.pdf|TA Instruments、TPP035、式2・黒鉛薄膜の面内熱拡散率の測定表|TA Instruments, TPP035, Eq. 2 and in-plane graphite thin film measurements
+https://analyzing-testing.netzsch.com/_Resources/Persistent/c/9/8/a/c98a5929f41a5af4128076bb627302d5609dfacc/AN%20431_Laser%20Flash%20Analysis%20Makes%20Heat%20Transfer%20in%20Anisotropic%20Materials%20Measurable.pdf|NETZSCH、Application Note 431、黒鉛箔、図3・4、解析モデルの比較|NETZSCH, Application Note 431, graphite foil and model comparison, Figs. 3–4
+https://doi.org/10.21203/rs.3.rs-5186005/v1|Sunほか、Matter掲載研究のプレプリント第1版、図1・熱反射法、G1の面内値|Sun et al., preprint v1 of the Matter study, Fig. 1, thermoreflectance and G1 in-plane value

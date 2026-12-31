@@ -6,7 +6,7 @@ const read=f=>fs.readFileSync(f,'utf8')
 ;(async()=>{
   const browser=await chromium.launch({channel:'msedge',headless:true})
   const {energyArt}=await import('../future-energy-art.mjs')
-  const {routes,futureStories,productChapters}=await import('../routes.mjs')
+  const {routes,futureStories,productPages}=await import('../routes.mjs')
   const {productArt}=await import('../product-art.mjs')
   const ids=new Map([...routes].map(([id,path])=>[path,id]))
   const {illustration}=await import('../art.mjs')
@@ -32,7 +32,7 @@ const read=f=>fs.readFileSync(f,'utf8')
       const photo=preview?.art||(west?'west-cover.jpg':slug==='nobel-materials'?'nobel-cover.webp':!slug||slug==='materials'?'chuquicamata.webp':null)
       const focus={'nobel-materials':'50% 4%',products:'36% 40%','ai-discovery':'46% 95%',industry:'58% 60%'}[slug]||'center'
       const graphic=photo?`<img style="width:530px;height:345px;opacity:.9;filter:saturate(.88);object-fit:cover;object-position:${focus};mask-image:linear-gradient(90deg,transparent,#000 40%)" src="data:image/${west?'jpeg':'webp'};base64,${fs.readFileSync(photo).toString('base64')}">`:
-        productChapters.some(c=>c.article===slug)?productArt(slug):energy?energyArt(energy.id):slug==='atlas'?read('cover.svg'):illustration(slug)
+        productPages.some(c=>c.article===slug)?productArt(slug):energy?energyArt(energy.id):slug==='atlas'?read('cover.svg'):illustration(slug)
       const credit=preview?`${preview.photo.author} · Wikimedia Commons · ${preview.photo.license} · cropped and toned`:
         west?'WEST · Christophe Roux / IRFM · Wikimedia Commons · CC BY 4.0 · cropped and toned':
         !slug||slug==='materials'?'Chuquicamata · Berg2 / Wikimedia Commons · CC BY-SA 4.0 · cropped and toned':''
@@ -46,6 +46,7 @@ const read=f=>fs.readFileSync(f,'utf8')
        main{display:flex;align-items:center;height:386px;padding-left:65px;gap:15px}
        h1{margin:0;font-weight:700;width:590px;font-size:${en?58:65}px;line-height:1.35;letter-spacing:${en?'-1px':'0'};text-wrap:balance;word-break:keep-all}
        svg{width:515px;overflow:visible}
+       ${productPages.some(c=>c.chapter&&c.article===slug)?'svg{width:456px;margin-left:22px;max-height:350px}header b{font-size:24px;text-align:right}':''}
        ${photo?'body{background:#0b2138}':''}
        ${preview?'header b{font-size:22px;text-align:right;text-wrap:balance}':''}
        footer{margin:0 65px;display:flex;align-items:center;gap:20px;font-size:25px;letter-spacing:1.4px;color:#a9dbdf}

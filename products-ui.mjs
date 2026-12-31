@@ -1,3 +1,4 @@
+import {mountModels} from './product-models.mjs'
 export function conductivities(mm){
  const steel=3-mm
  return [(205*mm+16*steel)/3,3/(mm/205+steel/16)]
@@ -51,4 +52,4 @@ function mount(){
    }
  })
 }
-if(typeof document!=='undefined')mount()
+if(typeof document!=='undefined'){mount();mountModels()}

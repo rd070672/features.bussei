@@ -1,0 +1,12 @@
+https://www.pref.ehime.jp/uploaded/attachment/135909.pdf#page=5|田中ほか（2024）愛媛県産業技術研究所「柔らかい糸」第2報、88頁・表3、図6|Tanaka et al. (2024) · Ehime towel yarn study, part 2, p. 88, Table 3 and Fig. 6
+https://carmeliet.ethz.ch/research/fluids-and-porous-materials/wicking-in-textile-.html|ETH Zürich 建築物理学研究室「Wicking in textile」繊維から織物まで|ETH Zürich, Building Physics · Wicking in textile, from fibres to fabrics
+https://www.mdpi.com/2073-4360/14/14/2836|Polymers 14, 2836（2022）セルロース繊維の水分収着と結晶性|Polymers 14, 2836 (2022) · Water sorption and crystallinity in cellulosic fibres
+https://www.mdpi.com/2079-6439/14/1/15|Fibers 14, 15（2026）衣料用生地のぬれによる発熱と熱量測定|Fibers 14, 15 (2026) · Measuring the heat of wetting by calorimetry
+https://doi.org/10.1016/j.clman.2026.100012|Singh ほか（2026）綿の前処理、4.7節・表4|Singh et al. (2026) · Alkali-free cotton pretreatment, §4.7 and Table 4
+https://www.mdpi.com/2617-8699/6/4/383|繊維構造内の水分移動モデル第2部（2013）式3・13、円管の毛管圧と流れ|Moisture transmission through fibrous structures, part II (2013) · Eqs. 3 and 13
+https://www.mdpi.com/1996-1073/15/22/8544|Energies 15, 8544（2022）表2、水の密度・粘度・表面張力|Energies 15, 8544 (2022) · Water density, viscosity and surface tension, Table 2
+https://doi.org/10.1016/j.jcis.2022.04.060|Fischer ほか（2022）糸の中の吸水過程、X線・中性子観察|Fischer et al. (2022) · Wicking dynamics in yarns, X-ray and neutron imaging
+https://itia.or.jp/quality.html|今治タオル工業組合「今治タオルブランド認定商品の品質基準」吸水性・備考1|Imabari Towel Industrial Association · Water absorption criteria and note 1
+https://www.pref.ehime.jp/uploaded/attachment/161399.pdf#page=83|久保（2025）愛媛県産業技術研究所「タオル生地の触り心地測定方法に関する調査」|Kubo (2025) · Ehime Institute, measuring the texture of towelling fabrics
+https://www.jstage.jst.go.jp/article/senshoshi/55/7/55_555/_article/-char/ja|小谷・小林・後藤（2014）布の消費性能に及ぼす柔軟剤処理の影響|Jpn. Res. Assn. Textile End-Uses 55 (2014) · Softener treatments and water uptake
+https://doi.org/10.5650/jos.ess20297|Igarashi・Nakamura（2021）親水性表面の付与と吸水性|Igarashi & Nakamura (2021) · Water absorbency of softener-treated fabric

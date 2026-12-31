@@ -69,3 +69,36 @@ tbody th{min-width:4.5em}
  .products-reader :is(.article-share-x,.reader-tools,.trail,input){display:none}
  .products-reader{print-color-adjust:exact}
 }
+
+.product-detail {
+ --teal:#13796f;--green:#126757;--orange:#ae4e19;--edge:#c8dbdc;--pale:#eff7f6;--bg:var(--paper);
+ .copy h1:lang(ja){word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+ .kicker span:lang(ja){word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+ .column h2:lang(ja),.column h3:lang(ja){text-wrap:balance}
+ .column section{margin-top:2.6rem}
+ .column figure{background:var(--pale);color:var(--vp-c-text-1)}
+ .column figure svg{display:block;margin:auto;max-width:490px;width:100%;height:auto}
+ .column figure svg text{font-family:inherit}
+ .column figure table{width:100%;font-size:clamp(13px,2.4vw,16px);line-height:1.55;overflow-wrap:anywhere}
+ figure th[scope=row]{background:none;color:inherit}
+ .column .numbered-eq{max-width:100%;white-space:normal}
+ .cu-eq{font-family:Cambria,"Cambria Math",Georgia,serif;font-size:1.08em;line-height:1.65;overflow-wrap:anywhere}
+ .slider{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:18px}
+ .slider b{font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+ .slider input{margin:0;flex:1;min-width:48px}
+ figure output{display:block;color:inherit}
+ .kBars{display:grid;gap:12px;font-size:.9em}
+ .kBars>div,.kBars>span{display:grid;grid-template-columns:minmax(80px,23%) 1fr minmax(73px,auto);gap:9px;align-items:center}
+ .kBars strong{text-align:right}
+ .track{background:var(--edge);display:block;height:17px;border-radius:3px}
+ .track i{display:block;height:100%;border-radius:3px;background:var(--teal)}
+ .kBars>:nth-child(even) .track i{background:var(--orange)}
+}
+.dark .product-detail{--teal:#63cebe;--green:#83e1ce;--orange:#ffb484;--edge:#415968;--pale:#1b3440}
+@media(max-width:560px){
+ .product-detail .feature-cover .copy h1:lang(ja){font-size:clamp(16px,5.2vw,29px)}
+ .product-detail .column figure table{font-size:12px}
+ .product-detail .column figure :is(th,td){padding:6px 3px}
+ .product-detail .column .kBars{font-size:13px}
+ .product-detail .slider{gap:8px;font-size:14px}
+}

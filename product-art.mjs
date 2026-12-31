@@ -1,5 +1,8 @@
 // Original cover illustrations shared with the social cards.
+import {readFileSync} from 'node:fs'
 export function productArt(slug){
+ if(!['products-writing','products-kitchen'].includes(slug))
+  return readFileSync(new URL('./products/'+slug.slice(9)+'.svg',import.meta.url),'utf8').trim()
  const pen=`<g transform="translate(66,199) rotate(-34)">
  <path fill="#f6dcb1" d="M0 0L78-24V24Z"/><path fill="#83d7d2" d="M0 0L24-8V8Z"/>
  <path fill="#fdb858" d="M78-24H335V24H78Z"/><path fill="#cc753c" d="M78 6H335V24H78Z"/><path fill="#ffe6a5" d="M78-24H335V-13H78Z"/>

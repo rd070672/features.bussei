@@ -100,6 +100,15 @@ future/moon space mechanics failure
 future/venus space semiconductors failure
 products/writing daily carbon polymers
 products/kitchen daily heat mechanics
+products/sole daily polymers mechanics
+products/casing daily mechanics polymers
+products/temple daily mechanics structure failure
+products/umbrella daily interfaces
+products/towel daily interfaces polymers
+products/smudge daily interfaces light
+products/cover-glass daily mechanics failure
+products/touch-panel daily transport light
+products/graphite-sheet daily carbon heat cooling
 `
 export const articleTags=new Map(assignments.trim().split('\n').map(line=>{
   const [key,...tags]=line.trim().split(' ')

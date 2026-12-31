@@ -4,6 +4,14 @@
 
 2026-12-31 確認。原典URLと図表の対応は [第1章](https://features.bussei.jp/products/writing/#sources) と [第2章](https://features.bussei.jp/products/kitchen/#sources) に掲載。各章の citations と図注から日英の出典一覧を生成する。著作物の転載は以下の写真のみ。論文、メーカー資料、規格、報告書は事実と数値を参照し、図、計算例、表は独自に作成した。
 
+第3〜5章は2026-12-31確認。原典のURL、版・表・節、日英の参照名は以下の原簿に記録し、各記事の本文と図注から該当資料へリンクした。図表45点は公表値の再集計、模式図、式による試算を区別して新たに作成した。原典の写真や図版は転載していない。
+
+- 第3章　[靴底](products/sole.sources.txt)・[タイヤ](products/casing.sources.txt)・[眼鏡](products/temple.sources.txt)。靴の周波数応答、タイヤの接地面積、合金の疲労を扱う。500万回で未破断の試料については寿命の下限を示した。
+- 第4章　[傘](products/umbrella.sources.txt)・[タオル](products/towel.sources.txt)・[指紋](products/smudge.sources.txt)。滑落角、吸水量、明度とヘイズを扱う。液滴や拭き取りの手順が異なる比較は分けた。
+- 第5章　[カバーガラス](products/cover-glass.sources.txt)・[タッチパネル](products/touch-panel.sources.txt)・[グラファイトシート](products/graphite-sheet.sources.txt)。実測と計算条件は [図注](phone-figures.mjs) に記載した。黒鉛の記事の文献4と9は同じ研究の掲載版とプレプリントで、独立の実験として数えない。
+
+第1・2章の写真と利用条件
+
 - ink-fig2.jpg は [Lee, Murad & Nikolov, 2023, Fig. 2](https://doi.org/10.3390/colloids7020029) を変更せず使用。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。図2の回転数は 15/(πd)、回転速度はさらに0.62秒で割る。滑りのない幾何学的試算で、信号の実測周波数とは区別した。
 - Archambault, Domino & Bertin, Research Square v1（査読前）、表I。著者名は本文による。押込み硬さの両端は1100/50 = 22。消字率はJIS S 6050 §6.4。相模原高校B406班の表1の3例は、かすの質量から本体減量を引き、0.01 g単位で表示。
 - 水筒は室温20℃、湯温95℃の公称条件を固定し、6時間後の温度差を75 Kで割る。層厚 t（mm）の3 mm厚の底板は面内 (205t + 16(3−t))/3、厚さ方向 3/(t/205 + (3−t)/16)。25℃の仮定値を使用。SedighiらのTable 1で温度差の差は37.61687−35.19641 = 2.42046 K。ガラスの自由膨張量は各社資料の線膨張係数を10⁻⁶/K単位の数値で与え、100 mm × α × ΔT / 1000 で μm に換算。試験適合の判定には使わない。

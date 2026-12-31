@@ -1,0 +1,9 @@
+https://www.mdpi.com/1996-1944/13/24/5644|Materials 13（2020）5644、2.1節・表5、三点曲げ試験|Materials 13 (2020) 5644, §2.1 and Table 5, three-point bending
+https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.960-16e2.pdf#page=367|NIST SP 960-16e2『セラミックスとガラスの破面解析』第7章、応力拡大係数|NIST SP 960-16e2, Fractography of Ceramics and Glasses, ch. 7, stress intensity
+https://www.mdpi.com/2076-3417/11/10/4610|Applied Sciences 11（2021）4610、イオン交換の総説、2.2節・図1|Applied Sciences 11 (2021) 4610, ion-exchange review, §2.2 and Fig. 1
+https://www.corning.com/microsites/csm/gorillaglass/PI_Sheets/CGG_PI_Sheet_Large_Cover.pdf|Corning、大型カバー用Gorilla Glass、機械的性質|Corning Gorilla Glass for Large Format Applications, mechanical properties
+https://www.agc.com/innovation/library/pdf/66-09.pdf|旭硝子研究報告66（2016）2段階でイオン交換した化学強化ガラスの応力分布測定、K-O法|Asahi Glass Research Reports 66 (2016), stress profiles after two-step exchange, K-O method
+https://www.mdpi.com/1996-1073/19/10/2389|Energies 19（2026）2389、太陽電池向け強化ガラス、3.2・4.1節|Energies 19 (2026) 2389, glass for building-integrated photovoltaics, §§3.2 and 4.1
+https://www.mdpi.com/2075-5309/16/3/506|Buildings 16（2026）506、板ガラスの破壊力学と湿度の影響|Buildings 16 (2026) 506, fracture mechanics and moisture-assisted crack growth
+https://patents.google.com/patent/WO2017170053A1/ja|国際公開 WO2017170053A1「化学強化ガラス」端面強度と応力深さ|WO2017170053A1, chemically strengthened glass, edge strength and depth of compression
+https://www.corning.com/microsites/csm/gorillaglass/PI_Sheets/CGG_Corning%20Gorilla%20Glass%20Ceramic%202_PI%20Sheet.pdf?pubDate=20250603|Corning Gorilla Glass Ceramic 2（2025）落下試験の条件|Corning Gorilla Glass Ceramic 2 (2025), product sheet, drop test conditions

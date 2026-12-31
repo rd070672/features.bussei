@@ -26,14 +26,16 @@ add(futureIntro,'future/introduction')
 export const futureStories=read('future-plan.json').flatMap(c=>c.topics).filter(t=>t.article)
 for(const {article,id} of futureStories)add(article,'future/'+id)
 
-export const productChapters=read('preview-plan.json').find(s=>s.id==='products').chapters.filter(c=>c.article)
-for(const {article,id} of productChapters)add(article,'products/'+id)
+export const productChapters=read('preview-plan.json').find(s=>s.id==='products').chapters.filter(c=>c.article||c.articles)
+export const productPages=productChapters.flatMap((ch,index)=>ch.article?[ch]:
+  ch.articles.map((article,i)=>({article,id:article.slice('products-'.length),title:ch.topics[i],chapter:ch.id,index})))
+for(const {article,id} of productPages)add(article,'products/'+id)
 
 export const route=id=>routes.get(id)??id
 export const pagePath=id=>id?route(id)+'/':''
 // A path now occupied by an index must never be emitted as a redirect.
 const occupied=new Set(routes.values())
-export const moved=[...routes.keys()].filter(id=>!productChapters.some(c=>c.article===id)&&id!==introId&&id!==futureIntro&&!futureStories.some(t=>t.article===id)&&!standalone.includes(id)&&!occupied.has(id))
+export const moved=[...routes.keys()].filter(id=>!productPages.some(c=>c.article===id)&&id!==introId&&id!==futureIntro&&!futureStories.some(t=>t.article===id)&&!standalone.includes(id)&&!occupied.has(id))
 
 export function redirectPage(lang,dest){
   const title=lang==='ja'?'移動先を開く':'Continue to the new address'

@@ -1,0 +1,11 @@
+https://doi.org/10.1016/j.jmrt.2024.01.136|Tian ほか（2024）傘用撥水布、3.4節・図2〜4|Tian et al. (2024) · Superhydrophobic umbrella fabric, §3.4 and Figs. 2–4
+https://estaa.jp/floatus/|estää「FLOATUS」接触角と滑水角の製品基準|estää · FLOATUS, brand criteria for contact and sliding angles
+https://www.mdpi.com/1099-4300/17/7/4684|Entropy 17（2015）表面張力の釣り合い、式5・8|Entropy 17 (2015) · Surface tension equilibrium, Eqs. 5 and 8
+https://prtimes.com/main/html/rd/p/000000070.000044387.html|ウォーターフロント（2026年5月14日）SAKASANANOの繊維設計|Waterfront (14 May 2026) · Fibre design in SAKASANANO
+https://www.kaken.or.jp/test/search/detail/106|カケンテストセンター「接触角測定」動的前進・後退角|KAKEN · Contact angle measurements, advancing and receding angles
+https://doi.org/10.1002/dro2.42|Laroche ほか（2023）滴の静止摩擦、式1・図1|Laroche et al. (2023) · Tuning static drop friction, Eq. 1 and Fig. 1
+https://www.mdpi.com/1996-1073/15/22/8544|Energies 15, 8544（2022）表2、水の物性値|Energies 15, 8544 (2022) · Water properties in Table 2
+https://doi.org/10.1016/j.jcis.2025.139385|Iqbal ほか（2026）織物への液滴衝突、方法と結果|Iqbal et al. (2026) · Droplet impact onto textiles, methods and findings
+https://www.shoukaken.co.jp/service/test/goods/umbrella/repellency/|消費科学研究所「傘生地のはっ水度試験」JIS L 1092:2009の7.2に基づく手順|Shoukaken · Umbrella fabric spray test based on JIS L 1092:2009 §7.2
+https://patents.google.com/patent/JP2026016749A/en|特開2026-016749　撥水性布帛のころがり角度の定義|JP2026016749A (2026) · Water-repellent fabric, rolling angle test
+https://doi.org/10.1038/s43246-020-00065-3|Backholm ほか（2020）超撥水面での水滴内部の流れ|Backholm et al. (2020) · Water droplet friction and rolling dynamics
