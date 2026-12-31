@@ -114,7 +114,13 @@ products/cover-glass daily mechanics failure
 products/touch-panel daily transport light
 products/graphite-sheet daily carbon heat cooling
 ai-discovery/introduction ai structure mechanics
+ai-discovery/fidelity ai data semiconductors light
+ai-discovery/negative-results ai data structure
+ai-discovery/crystal-split ai structure semiconductors
 industry/introduction interfaces failure data
+industry/formability steel mechanics structure
+industry/electrical-steel steel magnets power
+industry/bearing-steel steel failure interfaces imaging
 `
 export const articleTags=new Map(assignments.trim().split('\n').map(line=>{
   const [key,...tags]=line.trim().split(' ')

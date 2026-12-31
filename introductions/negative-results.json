@@ -1,0 +1,232 @@
+{
+  "summary": [
+    "チタン酸バリウムを焼いたとき、狙いとは違う結晶が現れました。その名前を実験ノートから消すと、次の原料の選び方まで変わります。",
+    "An unexpected phase turned up in a barium titanate experiment. Keeping its name in the lab notebook changes which precursors we might try next."
+  ],
+  "sources": {
+    "ba": [
+      "https://doi.org/10.1021/acscentsci.3c01051",
+      "M. J. McDermott et al. · Assessing Thermodynamic Selectivity of Solid-State Reactions for the Predictive Synthesis of Inorganic Materials, ACS Central Science 9 (2023) 1957–1975, Table 4 and Figs. 5–7"
+    ],
+    "lee": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12717135/",
+      "Lee et al. · Text-mined dataset of solid-state syntheses with impurity phases using Large Language Model, Scientific Data (2025), Abstract, Methods, DOI 10.1038/s41597-025-06222-y"
+    ],
+    "old": [
+      "https://ceramics.onlinelibrary.wiley.com/doi/abs/10.1111/j.1151-2916.1959.tb15455.x",
+      "Formation of BaTiO₃ from BaCO₃ and TiO₂ in Air and in CO₂, Journal of the American Ceramic Society (1959), abstract"
+    ],
+    "kar": [
+      "https://arxiv.org/abs/2501.08560",
+      "V. Karan et al. · Ion correlations explain kinetic selectivity in diffusion-limited solid state synthesis reactions, Nature Materials (2026), Ba–Ti–O, DOI 10.1038/s41563-026-02596-5"
+    ],
+    "riet": [
+      "https://journals.iucr.org/j/issues/2016/03/00/kc5030/",
+      "L. León-Reina et al. · Accuracy in Rietveld quantitative phase analysis, Journal of Applied Crystallography (2016), Figs. 3–4"
+    ],
+    "pre": [
+      "https://arxiv.org/abs/2607.09903",
+      "L. N. Walters et al. · The Precursor Genome (2026), abstract, data records and quality scale, preprint"
+    ],
+    "llm": [
+      "https://arxiv.org/abs/2611.22623",
+      "D. van Tilborg et al. · What Do LLMs Use to Judge Synthesis Recipes? (2026), Tables 1, 5–6 and Fig. 2, preprint"
+    ],
+    "fail": [
+      "https://www.nature.com/articles/nature17439",
+      "P. Raccuglia et al. · Machine-learning-assisted materials discovery using failed experiments, Nature 533 (2016), 73–76"
+    ],
+    "pois": [
+      "https://itl.nist.gov/div898/handbook/eda/section3/eda366j.htm",
+      "NIST/SEMATECH e-Handbook, 1.3.6.6.19, Poisson Distribution"
+    ]
+  },
+  "ja": [
+    "## 取り除きたかった結晶を、今度は原料にする",
+    "小さなコンデンサーの誘電体に使うチタン酸バリウムを作りたい。炭酸バリウムと酸化チタンを混ぜて加熱する。ところが、ある実験では1,000 ℃で60分たっても反応が終わらず、狙っていたBaTiO₃とは別の結晶、BaTi₂O₅が目立った。次の実験では何を変えたらよいだろう。研究チームが試した別の組み合わせを見て驚く。さきほど取り除きたかったBaTi₂O₅を、最初から原料に使っている。{ba}",
+    "この実験を記録する欄が「合成できた」「できなかった」の二択だったらどう書こう。少しでも目的の結晶があればよいのか。出発原料が残っていたら失敗なのか。いま生産に使いたい粉末の規格と、未知の結晶が一度でもできることを確かめたい研究者の基準は違う。さらに、同じ失敗でも、何が残ったかによって次の一手は変わる。{ba}",
+    "## 反応式の左右に書かれなかったもの",
+    "チタン酸バリウムでは、バリウムとチタンの原子数の比が一対一だ。炭酸バリウムと二酸化チタンを一モルずつ用意し、二酸化炭素が一モル出ていけば、目的物一モルを作る元素の帳尻が合う。ところが、二種類の白い粉をよく混ぜても、原子一つずつが交互に並ぶわけではない。炉に入れたときに隣り合うのは、何万個もの原子からできた粒子の表面だ。{ba old}",
+    "その接点で最初の反応が起こる。バリウムを供給する粒子の側へ少し寄れば、チタン一個にバリウム二個を含むBa₂TiO₄を作る組み合わせがある。酸化チタンの側には、逆にバリウム一個にチタン二個のBaTi₂O₅を作れる場所がある。どちらが実際にできるかは、界面での自由エネルギーの変化や、反応に必要なイオンがそこまで届く速さに左右される。{ba kar}",
+    "@layer",
+    "ここで二つの異相を一モルずつ合わせてみる。バリウムは合計三モル、チタンも三モル、酸素原子は九モルだ。すべてを組み替えればBaTiO₃三モルになる。気体を外へ逃がす必要もない。これがMcDermottらの実験番号4で選ばれた組み合わせだ。こうして図にすると、最初の実験の異相の名前は、次に試すべき原料の候補を一つ与えていたことになる。{ba}",
+    "実験番号4では余分な相がほとんど見えなかった代わりに、反応はゆっくり進んだ。著者らが600 ℃について計算した反応のギブズ自由エネルギー変化は、原子当たり約マイナス0.001 eVと、ゼロにきわめて近い。生成物の種類が少ないことと、原料を使い切ることは別の観察だ。回折図に知らないピークが少ないという理由で、この条件を量産向きと判定するわけにはいかない。{ba}",
+    "@routes",
+    "実験番号6では塩化バリウムとチタン酸ナトリウムを使った。600〜700 ℃付近で主に目的相と予定した副生成物が生じた。反応式の上でBaTiO₃一モルにつき塩化ナトリウムが二モルできるので、これを含む粉末全体を測れば単相にはならない。予定した塩が出ること、予定外の炭酸塩が混じること、塩を分離したあとに目的相がどれだけ残るかは、三つの違う問いである。{ba}",
+    "## 一度できた層が、次の反応を遅くする",
+    "粉の接点で生成物が育って連続した層になると、最初は直接触れていた二つの原料が隔てられる。反応を続けるには、その層を横切って原子の種類ごとに必要な量を運ばなければならない。結晶の格子点が一つ空いていれば、隣のイオンがそこへ飛び移れる。ところが、その先にも同じように動ける場所がなければ、粒子の端から端まで物質は流れない。{old kar}",
+    "=diffuse",
+    "厚さ ℓ の平らな層に濃度差 Δc が保たれ、定常的な拡散で一種類の粒子を運ぶ近似を考えた。J は単位面積を単位時間に横切る粒子の数、D は拡散係数で、濃度は単位体積当たりの粒子数とする。右向きに濃度が下がれば、符号を含めて流れは右向きだ。層が二倍厚くなると、同じ濃度差で運べる量は半分になる。{kar}",
+    "=layer",
+    "届いた粒子の数に比例して層が厚くなるなら、厚さの増す速さは厚さに反比例する。時間 t で積分すると、厚さの二乗が時間に比例して増える。初期厚さを ℓ₀、比例係数を K と置いた。初期厚さを無視できる範囲では、同じ距離の二倍を進むのに四倍の時間が要る。粒の大きさを記録せず、焼いた時間だけを集めると、同じ一時間の意味が変わってしまう。{kar old}",
+    "実際にはイオンは電荷を持ち、バリウムとチタンと酸素が互いに無関係に移動し続けることはできない。電荷の偏りは電場をつくり、別のイオンの移動を促したり妨げたりする。ある種類のイオンを動かそうとする力に対して、別の種類の流れまで応答する。2026年に報告されたKaranらの研究では、バリウム、チタン、酸素からなる系で、この異種イオン間の輸送の結び付きが、競合する相のどれが育つかを予測するうえで重要だった。{kar}",
+    "この研究で用いたのは、反応層を液体に似た動きやすい状態として輸送の性質を見積もるモデルだ。粉末が炉の中ですべて溶けたという観察ではない。先ほどの放物線則についても、粒界を回り込む速い経路や、反応で層に生じた割れがあれば外れる。そこで途中の時刻で止めた試料を何個か用意し、断面で層の厚さを測る。厚さの二乗を時間に対して描き、直線から外れた時刻と、組織の変化を突き合わせたい。{kar}",
+    "雰囲気も効く。炭酸バリウムを使う反応では二酸化炭素が出る。1959年に発表された実験では、二酸化炭素一気圧の下で中間相Ba₂TiO₄の生成が約1,100 ℃まで抑えられた。同じ最高温度を記録していても、粉を詰めた深さ、容器のふた、ガスが抜ける経路によって、粒子の周りの二酸化炭素分圧は変わりうる。別の研究室で同じ温度にして違う相が現れたら、比較したい項目が一つ増える。{old}",
+    "## 公開された実験だけを数えたら",
+    "ここで、実験ノートから論文になるまでに何が消えるかを考えよう。Leeらが2025年に公表したデータには、大規模言語モデルで文献から抽出した固相合成の記録が80,806件ある。うち18,869件には不純物相が記されている。単純に割れば約23.4％になる。目的相以外の結晶についても、二万件近い記述を集められたことになる。ただし、世界の実験のほぼ四回に一回が失敗したとは読めない。{lee}",
+    "一つには、実験をした人が結果を残す段階で選んでいる。条件を変えた十回のうち、最もきれいな回折図を一枚だけ本文に載せるかもしれない。逆に、異相ができる機構を主題にした研究なら、不純物が出た試料を詳しく調べる。どちらも論文として自然な選択だ。次に、掲載された表や図の情報が、抽出に使った文章にも書かれているとは限らない。{lee fail}",
+    "実際にRaccugliaらは、研究室に眠っていた水熱合成の不成功例を掘り起こし、有機分子を鋳型に用いたバナジウムの亜セレン酸塩が結晶化する条件の予測に利用した。反応液から結晶を取り出す研究で、今回の粉末同士の反応とは物質の運ばれ方が違う。それでも、ある条件のすぐ近くで、どこまで変えると結晶が得られなくなるかを学ぶには、境目の両側に記録が要るという点は共通する。{fail}",
+    "=observe",
+    "同じ条件で一つの合格基準を満たす確率を p とする。合格した記録が手元の表まで届く確率を a、不合格で届く確率を b と置いた。表の中で合格が占める割合 q は、実験全体のうち「合格して届いた」割合を、「届いた」割合で割ればよい。合格と不合格が同じ確率で残るなら、両方の係数が消えて元の割合に戻る。{lee}",
+    "@notes",
+    "たとえば、百回のうち四十回が合格で、合格はすべて、不合格は六十回のうち六回しか残らなかったとする。表には四十六件しかなく、合格率は約87％になる。ここで表の行を何度も無作為に分け直しても、消えた五十四件は一度も試験に出てこない。八割以上の確率でうまくいくと考えて生産の予定を立てれば、必要な炉の使用時間を大幅に見誤る。{lee}",
+    "同じ表に至る履歴はほかにもある。最初から四十六回だけ試し、記録を一つも落とさなかった場合も、見えている行は同じだ。合格率を元に戻したければ、試す前に条件と試料番号を登録し、後から回収できた記録と照合する必要がある。未試行の候補を不合格として足しても、欠けた履歴の代わりにはならない。{fail pre}",
+    "## 回折で見えなかった相を記録する",
+    "記録をすべて戻しても、判定の仕方が違えば同じ結果に別の札が付く。粉末にX線を当てると、結晶の面間隔に応じた角度で散乱波の位相がそろい、強度の山が現れる。微量の相の山が、大量にある相の山の裾に重なることがある。結晶子が小さくて幅が広がれば、積分した強度が同じでも山の高さは下がる。ピークが見当たらないことには、少なくとも量と重なりと幅の三つが関係する。{riet}",
+    "León-Reinaらは、量が分かっている無水石こうを混ぜ、粉末回折でどこまで検出できるかを調べた。無水石こうを質量で0.25％含む同じ配合で、銅の特性X線を使った測定の信号対雑音比は4.1、モリブデンでは2.4だった。重なりのない強いピークでこの比が3を超えることを目安にすれば、一方で見えて他方では基準を満たさない。{riet}",
+    "測定時間を二倍にしたらどうか。光子が互いに独立に到着し、背景も含めて計数のばらつきだけが効くと仮定する。ピークの正味の計数は二倍、ばらつきの目安となる標準偏差は約1.41倍だから、信号対雑音比は2.4から約3.4へ上がる計算だ。これでも同じ位置にピークが見えないなら、隣の相との重なりや背景の引き方を調べる理由ができる。粉末をもう一度焼く前に、同じ粉末で試せることがある。{riet pois}",
+    "この数値をそのままチタン酸バリウムの検出限界に移すことはできない。自分の試料に想定した異相を少量ずつ加え、同じ装置と測定時間で検出できるかを調べる。相の存在が分かったあと、その量を必要な精度で決められるかも確かめる。「未検出」と入力した行に測定条件と上限の根拠を一緒に置けば、後日もっと長い時間をかけて測った結果とも比較できる。{riet}",
+    "## 高い温度を選ぶだけでも当たるのか",
+    "それでは、実験を丸ごと記録した表をどのように使えばよいだろう。2026年に公開された二つのプレプリントが参考になる。Waltersらのデータ集には、二つの出発物質を組み合わせた反応が1,035件、回折測定が1,351件、回折パターンに構造モデルを当てはめた解析例が1,950件ある。数字の違いに注目したい。同じ粉末の測り直しや、同じ測定に対する解析の違いを、独立した合成の回数に数えてはいけない。{pre}",
+    "もう一つは、van Tilborgらが八種類の酸化物を対象に実施した計240回の実験だ。同じ目的物に対する二つの合成条件を大規模言語モデルに見せ、どちらで目的相の純度が高くなるかを選ばせた。回折測定をもとにした順位と照合すると、正しい方を選んだ割合は全体で約72％だった。これは条件を二つ並べたときの正答率だから、240回のうち何回が単相になったかは分からない。{llm}",
+    "@judge",
+    "原報の表6で、同じモデルにどの情報を見せたかを比べてみよう。目的物と出発物質の名前を伏せても、全体の正答率は68％だった。ところが、最高温度と温度履歴から求める指標を伏せると56％まで下がった。八つの物質のうち、温度と純度の関係が弱いものもあった。少なくともこの比較からは、正しい条件を多く選べたという事実だけで、どの界面でどの異相が生じるかをモデルが理解したとはいえない。{llm}",
+    "ここで最初の二種類の粉に戻ろう。次の実験では、最高温度と保持時間をそろえ、原料の組み合わせを替えた試料を同じ炉に置く。炉内の位置による温度差を避けるため、次の回は置き場所を入れ替える。原料粒径と混合後の状態を記録し、途中で取り出す試料と最後まで残す試料をあらかじめ別々に用意する。比較の相手には、常に高い温度を選ぶだけの規則も加える。{ba llm}",
+    "原料が減らないなら接触や輸送を疑う。原料が減り、狙いとは違う相が増えるなら、別の反応が進んでいる。その相があとで減るなら、中間体かもしれない。こうした時間順のデータを残すと、早い時刻に異相を見つけたことが、反応を打ち切る根拠にも、もう少し待つ根拠にもなりうると分かる。{ba kar}",
+    "冒頭の実験で残したい一行には、失敗の二文字を超える価値がある。どの原料が残り、いつ、何を、どこまで検出できたか。BaTi₂O₅という名前が残っていれば、次はその結晶を使って反応を別の場所から始められる。記録が失われると、合格率を見誤るだけでなく、次に試してみる理由も一つ失われる。{ba fail}"
+  ],
+  "en": [
+    "## An unwanted crystal becomes a starting material",
+    "To make barium titanate for a capacitor dielectric, one might heat barium carbonate with titanium dioxide. In one experiment the reaction was still incomplete after 60 minutes at 1,000 °C. A different crystal, BaTi₂O₅, stood out alongside the desired BaTiO₃. What would you try next? In another experiment the team deliberately started with the phase they had wanted to remove.{ba}",
+    "With only a yes or no box, what would we enter? Is a trace of the target enough? Does residual precursor rule out success? A powder specification for production and a search for first evidence of a new crystal call for different criteria. Even two runs that both fail a specification can point to different next steps.{ba}",
+    "## What the net equation leaves out",
+    "BaTiO₃ contains equal numbers of barium and titanium atoms. A mole each of barium carbonate and titanium dioxide balances a mole of the product if a mole of carbon dioxide escapes. Mixing powders, however, puts the surfaces of grains in contact. It does not alternate individual atoms.{ba old}",
+    "The first reaction can occur at a contact. On the barium-rich side the local supply may support Ba₂TiO₄, with two Ba atoms per Ti. On the titania-rich side it can support BaTi₂O₅, with two Ti atoms per Ba. The free energy changes at the interface and the rate of ion delivery help decide which phases actually form.{ba kar}",
+    "@layer",
+    "Now combine one mole of each secondary phase. The inventory is three moles of barium, three of titanium and nine of oxygen atoms. Reordering them could give three moles of BaTiO₃ without releasing a gas. This was experiment 4 in the study by McDermott and colleagues. The identity of an impurity suggested a possible precursor.{ba}",
+    "In experiment 4 few extraneous phases were visible, but conversion was slow. The calculated reaction Gibbs energy at 600 °C was close to zero, about −0.001 eV per atom. Forming few competing products and consuming the precursors are separate observations. Few unfamiliar diffraction peaks alone do not establish suitability for production.{ba}",
+    "@routes",
+    "Experiment 6 used barium chloride and sodium titanate. Around 600–700 °C the main products were the target and the expected coproduct. Two moles of sodium chloride accompany each mole of BaTiO₃ in the balanced reaction. We must distinguish that expected salt, unexpected carbonate phases and the fraction of target recovered after separation.{ba}",
+    "## A product layer slows the next reaction",
+    "Once a continuous product layer separates the two starting grains, further reaction requires transport across it. An adjacent vacancy may accept an ion. A single allowed jump, however, does not ensure long-range transport across a grain.{old kar}",
+    "=diffuse",
+    "Take steady one-species diffusion across a planar layer of thickness ℓ with concentration difference Δc, right minus left. J counts particles crossing unit area per unit time, D is the diffusion coefficient and c is number density. A decline to the right drives flux to the right. Twice the thickness halves the flux at fixed concentration difference.{kar}",
+    "=layer",
+    "If layer growth is proportional to arriving flux, the rate is inversely proportional to thickness. Integration gives a parabolic law in time t with initial thickness ℓ₀ and coefficient K. For negligible initial thickness it takes four times as long to cover twice the distance. An hour has a different meaning for different particle sizes.{kar old}",
+    "Real ions carry charge. Barium, titanium and oxygen cannot keep moving independently. Charge separation creates fields that drive or impede other ions. A force acting on one species can induce a flux of another. In the Ba–Ti–O system, Karan and colleagues reported in 2026 that such cross-species transport coefficients were important to predicting which competing phases grow.{kar}",
+    "Their transport model treats the product layer as liquid-like to estimate mobility. This is not evidence of wholesale melting. Fast grain-boundary paths or cracks would also upset the simple parabolic law. Interrupt replicate runs at several times and compare the first departure from a straight plot of thickness squared against time with changes in cross-sectional microstructure.{kar}",
+    "Carbonate reactions release CO₂. A 1959 experiment found that one atmosphere of CO₂ suppressed Ba₂TiO₄ formation up to about 1,100 °C. Powder depth, a lid and the path for gas escape can alter local partial pressure at the same peak temperature. Atmosphere is one more variable to check when another laboratory sees a different phase.{old}",
+    "## Counting only the runs that survive",
+    "Lee and colleagues published 80,806 solid-state synthesis records extracted from papers using a language model in 2025. Of those, 18,869 include impurity phases, about 23.4%. Such observations survive in surprisingly large numbers. This is a fraction of extracted records, not a global failure rate for laboratory attempts.{lee}",
+    "A paper may show the cleanest diffraction trace from ten attempts. A mechanistic study may instead emphasise impure products. Both are reasonable editorial choices. Details available in plots and tables may also be absent from the prose supplied to an extraction system.{lee fail}",
+    "Raccuglia and colleagues recovered unsuccessful hydrothermal runs to predict crystallisation of organically templated vanadium selenites. Transport through solution differs from transport between powder grains. In both settings, learning where crystallisation ceases requires observations on both sides of the boundary.{fail}",
+    "=observe",
+    "Let p be the probability of passing a fixed criterion under one set of conditions. Let a and b be the respective probabilities that a pass or a failure reaches the table. The observed fraction q divides retained passes by all retained runs. If the two retention probabilities are equal and nonzero, q reduces to p.{lee}",
+    "@notes",
+    "Suppose 40 of 100 runs pass. Retain every pass and only six of the 60 failures. The table contains 46 rows and shows an apparent pass rate near 87%. Reshuffling it never tests the missing 54 runs. A production plan based on that high apparent yield could seriously underestimate furnace time.{lee}",
+    "The same table could come from exactly 46 trials with complete retention. To recover an underlying rate, register conditions and sample identifiers before firing, then reconcile that register with the returned records. Untested candidates cannot stand in for missing failures.{fail pre}",
+    "## Recording a phase that diffraction did not detect",
+    "Even a complete register is vulnerable to inconsistent classification. X-rays scattered by crystal planes interfere constructively at characteristic angles. A weak peak may lie under the flank of a strong one. Small crystallites can broaden a peak, lowering its height at fixed integrated intensity. Abundance, overlap and width all influence whether it is visible.{riet}",
+    "León-Reina and colleagues tested mixtures spiked with insoluble anhydrite. At 0.25% by mass, the signal-to-noise ratio was 4.1 with copper radiation and 2.4 with molybdenum radiation. A criterion above three for a strong isolated peak gives two different verdicts at the same concentration.{riet}",
+    "Would a longer scan help? Assume independent photon arrivals and counting noise alone, including the background. Doubling the acquisition time doubles the net peak counts while increasing the standard deviation by a factor of about 1.41. A signal-to-noise ratio of 2.4 would rise to about 3.4. If the peak still fails to appear, check for overlap and sensitivity to background subtraction before firing another batch.{riet pois}",
+    "That limit does not transfer to barium titanate. Spike the actual matrix with the suspected phase and repeat the measurement at fixed instrument settings and counting time. Check separately whether its fraction can be quantified precisely enough. A nondetection needs its conditions and the basis for its upper bound if later scans are to be compared.{riet}",
+    "## Could a preference for heat explain the ranking?",
+    "Two preprints from 2026 suggest how to use fuller records. The collection by Walters and colleagues contains 1,035 pairwise reactions, 1,351 diffraction scans and 1,950 refinements. A repeat scan and a second structural fit to the same pattern do not constitute independent synthesis attempts.{pre}",
+    "Van Tilborg and colleagues ran 240 experiments on eight oxide targets. Given a pair of recipes for the same target, a language model picked which would yield the higher target purity. Agreement with diffraction-based rankings was about 72% overall. Pairwise accuracy does not tell us how many of the 240 products were single phase.{llm}",
+    "@judge",
+    "Table 6 compares what the same model could see. Hiding the identities of the target and its precursors left overall accuracy at 68%. Withholding the maximum temperature and the thermal budget instead reduced it to 56%. Temperature was a poor guide for some targets. The score alone cannot establish that a model understands phase competition at a particular interface.{llm}",
+    "Return to the powders. Fire different precursor pairs at the same peak temperature and dwell time. Swap furnace positions on a repeat run. Record particle size and mixing, and allocate separate specimens to intermediate and final observations in advance. Include a simple hotter-is-better baseline in the model comparison.{ba llm}",
+    "Persistent precursors suggest problems with contact or transport. Consumption accompanied by growth of another phase points to competition. A later decline of that phase makes it a candidate intermediate. Its early appearance could justify stopping or waiting, depending on the trajectory.{ba kar}",
+    "The valuable record is which precursors remained, when the phases appeared and what could be detected. Keeping the name BaTi₂O₅ gives us a way to start the reaction from another point. Losing that row costs both a reliable rate and a reason to try something new.{ba fail}"
+  ],
+  "figures": {
+    "layer": {
+      "kind": "diagram",
+      "title": [
+        "異なる二つの結晶から組成をそろえる",
+        "Balancing two competing phases"
+      ],
+      "caption": [
+        "BaとTiだけを数えた原子数の模式図。酸素は左辺で4＋5、右辺で3×3。反応を保証する図ではない。",
+        "A count of Ba and Ti atoms. Oxygen balances as 4 + 5 = 3 × 3. Balance does not guarantee conversion."
+      ],
+      "refs": "ba",
+      "args": []
+    },
+    "routes": {
+      "kind": "table",
+      "title": [
+        "同じ目的相を狙った三つの経路",
+        "Three routes to the same target"
+      ],
+      "caption": [
+        "McDermottらの表4と図6。反応後の試料を放射光で測定。温度ごとの結果で、同じ粉末を追跡した時系列ではない。",
+        "Table 4 and Fig. 6 of McDermott et al. Synchrotron measurements of products after reaction, not a time series of one powder."
+      ],
+      "refs": "ba",
+      "args": [
+        [
+          "実験|Run",
+          "原料|Precursors",
+          "観察|Observation"
+        ],
+        [
+          [
+            "1",
+            "BaCO₃ + TiO₂",
+            "未反応とBaTi₂O₅|Incomplete, BaTi₂O₅ present"
+          ],
+          [
+            "4",
+            "Ba₂TiO₄ + BaTi₂O₅",
+            "異相は少ないが遅い|Few side phases, slow"
+          ],
+          [
+            "6",
+            "BaCl₂ + Na₂TiO₃",
+            "副生成物はNaCl|NaCl coproduct"
+          ]
+        ]
+      ]
+    },
+    "notes": {
+      "kind": "trial",
+      "title": [
+        "何件の失敗を記録に残すか",
+        "How many failures stay on record?"
+      ],
+      "caption": [
+        "仮想実験100件のうち合格40件はすべて記録。文献の成功率ではない。",
+        "All 40 passes in a hypothetical study of 100 runs are kept. These are illustrative counts."
+      ],
+      "refs": "lee fail",
+      "args": [
+        "残す不合格の件数|Failures retained",
+        0,
+        60,
+        1,
+        6
+      ]
+    },
+    "judge": {
+      "kind": "bars",
+      "title": [
+        "純度の高い方を選んだ割合",
+        "How often did the model pick the purer product?"
+      ],
+      "caption": [
+        "8物質を対象とした原報の表6、Solの全体正答率。本文に記載の低下幅0.137と表の差0.16は一致しないため、3条件とも同じ表から採った。無作為に選べば期待値は50％。",
+        "Overall Sol accuracy across eight oxides. All three values are from Table 6. The drop of 0.16 in the table differs from the 0.137 in the text. Chance accuracy is 50%."
+      ],
+      "refs": "llm",
+      "args": [
+        100,
+        "%",
+        [
+          [
+            "全情報|Full recipe",
+            72
+          ],
+          [
+            "原料と目的物を伏せる|Target and precursors hidden",
+            68
+          ],
+          [
+            "温度情報を伏せる|No temperature data",
+            56
+          ]
+        ]
+      ]
+    }
+  }
+}

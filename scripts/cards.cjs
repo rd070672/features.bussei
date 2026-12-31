@@ -28,7 +28,7 @@ const read=f=>fs.readFileSync(f,'utf8')
       const title=slug?html.match(/<h1>(.*?)<\/h1>/)[1]:(en?'Materials science in data and diagrams':'データと図解で読む<br>物質と社会')
       if(!title||!n)throw Error('Missing title or label for '+url.pathname)
       const west=slug==='future'||slug==='future-introduction'
-      const preview=previews.find(s=>s.id===slug||s.id!=='products'&&s.introArticle===slug)
+      const preview=previews.find(s=>s.id===slug||s.id!=='products'&&(s.introArticle===slug||s.chapters.some(ch=>ch.articles?.includes(slug))))
       const heading=preview?title.replace('<wbr>','<br>'):title
       const energy=futureStories.find(t=>t.article===slug)
       const photo=preview?.art||(west?'west-cover.jpg':slug==='nobel-materials'?'nobel-cover.webp':!slug||slug==='materials'?'chuquicamata.webp':null)

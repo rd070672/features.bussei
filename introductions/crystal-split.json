@@ -1,0 +1,232 @@
+{
+  "summary": [
+    "同じSiCでも、原子層の積み方でバンドギャップが変わります。結晶をどこまで似ているとみなすかで、予測の試験はどう変わるでしょうか。",
+    "Stack the same SiC layers differently and the band gap changes. How much does a model’s test depend on what we count as a similar crystal?"
+  ],
+  "sources": {
+    "sic": [
+      "https://www.ioffe.ru/SVA/NSM/Semicond/SiC/bandstr.html",
+      "Ioffe Institute · NSM Archive, SiC, Basic parameters, 300 K gaps for 3C, 4H and 6H"
+    ],
+    "ch": [
+      "https://arxiv.org/abs/1404.3588",
+      "Y. Matsushita and A. Oshiyama · Interstitial channels that control band gaps and effective masses in tetrahedrally bonded semiconductors (2014), Figs. 1–3"
+    ],
+    "more": [
+      "https://arxiv.org/abs/1701.00235",
+      "Y. Matsushita and A. Oshiyama · Comprehensive study on band-gap variations in sp³-bonded semiconductors (2017), Sec. III and Figs. 1–3"
+    ],
+    "carbon": [
+      "https://arxiv.org/abs/2509.12178",
+      "M. M. Martirossyan et al. · All that structure matches does not glitter, NeurIPS (2025), Sec. 3.1 and Fig. 2"
+    ],
+    "hit": [
+      "https://arxiv.org/abs/2307.04351",
+      "Q. Li et al. · MD-HIT, npj Computational Materials (2024), redundancy control, DOI 10.1038/s41524-024-01426-z"
+    ],
+    "old": [
+      "https://arxiv.org/pdf/2210.13597",
+      "K. Li et al. · A critical examination of robustness and generalizability of machine learning prediction of materials properties, arXiv:2210.13597v1 (2022), Tables I–II and Fig. 1, journal DOI 10.1038/s41524-023-01012-9"
+    ],
+    "ood": [
+      "https://arxiv.org/abs/2401.08032",
+      "S. S. Omee et al. · Structure-based out-of-distribution materials property prediction, npj Computational Materials (2024), Sec. 2, DOI 10.1038/s41524-024-01316-4"
+    ],
+    "mb": [
+      "https://arxiv.org/abs/2308.14920",
+      "J. Riebesell et al. · Matbench Discovery, Nature Machine Intelligence (2025), Note S1.1, DOI 10.1038/s42256-025-01055-1"
+    ],
+    "xiao": [
+      "https://arxiv.org/abs/2611.23837",
+      "E. Xiao and T. Tadano · Materials Representations Reveal Which Training Data Support Chemical Extrapolation, arXiv:2611.23837v2 (29 Dec 2026), OQMD, preprint"
+    ]
+  },
+  "ja": [
+    "## 同じSiCを一行にまとめてよいか",
+    "炭化ケイ素の物性表を開く。室温のバンドギャップは2.36 eV、3.23 eV、3.0 eV。三つの論文で測定値が食い違っているのだろうか。左の列を見ると、SiCの前にそれぞれ3C、4H、6Hとある。ここを削って化学式の表記を統一し、同じ式のデータを重複として一つだけ残せば、結晶の積み方が電子の状態を変えるという手がかりを失う。{sic}",
+    "反対に、同じ3Cの結晶を、一辺が二倍の大きな箱に詰め直して別のデータとして残したとしよう。学習には小さい箱を、試験には大きい箱を出す。採点者の目には見たことのない原子数の問題でも、電子から見れば同じ結晶が無限に続いている。これで正解したとき、初めて見る材料にも強いと言えるだろうか。{carbon mb}",
+    "二通りの整理で起きる間違いは逆向きだ。一つは違うものを消し、もう一つは同じものを別々の試験問題にしてしまう。どこに線を引くかを決めるには、結晶を識別する目印と、予測したい物性を変える構造の違いを調べる必要がある。{hit ood}",
+    "## 四面体の外側で何が変わるか",
+    "炭化ケイ素の中で、ケイ素原子を一個選ぶ。そのすぐ近くには炭素原子が四個あり、ほぼ正四面体の頂点を占める。炭素の側から見ても、隣は四個のケイ素だ。この範囲で元素を数える限り、冒頭の三種類は区別できない。結合距離や角度のわずかな差を捨てた理想構造を思い浮かべると、何が不足しているかが分かりやすい。{ch more}",
+    "ケイ素と炭素が対になった二重層を一段と数える。次の層は、真上から見て横にずれた位置に重なる。取りうる三つの位置をA、B、Cとすると、ABC、ABCと三段で戻るのが立方晶の3Cだ。四段や六段で繰り返す六方晶も作れる。このように、組成を保ったまま積層の周期や順序が変わる結晶を多形の中でも特にポリタイプと呼ぶ。{ch more}",
+    "@stack",
+    "図の上下をつないで同じ周期を繰り返し、各段のすぐ上と下を比べてみよう。上下が同じ位置に戻る段は、3Cではゼロ、4Hでは四段のうち二段、6Hでは六段のうち二段ある。例えば4HのCの上下はどちらもBだ。こうした段の割合を六方性という。化学式は同じでも、この割合なら三者を区別できる。ただし、戻る段の数が同じでも、順序まで同じとは限らない。{ch more}",
+    "積み方の違いは、原子がない場所に表れる。MatsushitaとOshiyamaの電子状態計算によると、伝導帯の底にいる電子の波動関数は、原子の中心から離れた隙間に大きく広がる。隙間を順にたどると、ある積み方では真っすぐに続き、別の積み方では途中で向きが変わる。光を吸って電子が移る先のエネルギーは、この通り道の長さにも影響される。{ch more}",
+    "=box",
+    "この効果の向きは、両端で波動関数がゼロになる一次元の箱で考えられる。長さ L に収まる最も緩やかな半波の波数は π を L で割った値だ。バンドの端を放物線で近似し、その曲がり方を有効質量 m* で表すと、閉じ込めによる最低エネルギーの上昇分は式の形になる。ℏ はプランク定数を2πで割った量である。{more}",
+    "通り道の長さが半分なら、質量を固定したモデルで上昇分は四倍になる。ギャップ全体が四倍になるわけではない。実際の結晶では波動関数は壁の向こうへもしみ出し、隣の通り道ともつながる。六方晶では電気分極がつくる内部電場も効きうる。箱の式だけから、冒頭の三つのギャップを逆算して原子の積み方を決めることはできない。{ch more}",
+    "## モデルが見分けられない二つの結晶",
+    "そこで、入力に化学式しか使えないモデルに、3Cと4Hの二件を同じ重みで渡す。どちらを尋ねても返事は同じになる。予測を2.36 eVと3.23 eVの間に置くと、一方の誤差を0.1 eV小さくするたびに、もう一方の誤差が0.1 eV大きくなる。二つの絶対誤差の和は0.87 eVから下がらない。{sic}",
+    "=bound",
+    "二つの物性値を u と v、共通の予測を y とした。平均絶対誤差の下限は0.435 eVだ。入力から区別に必要な情報を落としたときの下限で、炭化ケイ素の実験の不確かさを表す値ではない。試験に3Cしか入れなければ、3Cの値を覚えたモデルが誤差ゼロを取れてしまう。試験問題をどう選ぶかで入力の弱点が表に出たり隠れたりする。{sic}",
+    "結晶構造を入力するグラフニューラルネットワークならどうか。原子を頂点、近い原子の組を辺として、各原子が隣の原子から情報を受け取る。何回も情報を渡せば、直接結合していない遠い原子の配置まで反映できる。ところが最近接の元素と距離しか与えず、理想化した四面体がすべて同じなら、一回目に集まる情報はどのケイ素でも同じになる。{ood ch}",
+    "次の回も、同じ情報が四つの炭素原子から届くという事情は変わらない。原子ごとの情報を最後に平均する構成なら、何層に増やしても三種類の違いを取り出せない。第二近接より先の原子間の距離を入れる、層の向きを含む幾何学的な特徴を使う、積層順を直接記録する。どの情報を加えると区別が付くかを一つずつ試す方が、ただモデルを大きくするよりも原因がよく分かる。{ood more}",
+    "## 試験問題の親戚はどこにいるか",
+    "次に、構造を識別できるモデルを使っても残る問題を考える。あるデータベースに、わずかに格子を伸ばした結晶、原子の座標を緩和する前の結晶と後の結晶、別の研究グループが登録したほぼ同じ結晶が含まれていたとする。一行を無作為に試験用へ回すとき、その仲間のどれかがすでに学習用に入っている確率はどれくらいか。{hit carbon}",
+    "=kin",
+    "同じ仲間を自分も含めて n 件と数える。各行を独立に確率 p で学習用、残りを試験用とする。一件が試験用だと分かったあと、ほかの n−1 件がすべて学習用から外れる確率を1から引いた。学習用が八割なら、二件組ですでに80％、三件組で96％、五件組では99.84％になる。件数を固定してくじを引く場合は厳密には独立でないので、ここでは行ごとに振り分ける実験に限った。{hit}",
+    "@draw",
+    "ここでの99.84％は、予測が当たる確率ではない。学習側に仲間が少なくとも一つある確率だ。予測したい対象が、すでに作っている結晶を少し伸ばしたときの物性なら、似た結晶があるのは実際の使い方に近い。これを、まったく新しい積み方を見つける試験の成績として掲げるところに問題がある。{ood}",
+    "仲間の決め方も結果を左右する。まず、原点や結晶軸を取り直すと重なる構造、単位胞を整数倍しただけの構造を同じ組にする。その際、格子長、角度、対応する原子位置のずれをどこまで許したかを残す。許容幅を狭くしすぎると、同じ結晶でも構造最適化の丸め誤差で別の組に分かれる。広すぎれば、対称性を下げる重要な原子の変位まで消してしまう。{carbon mb}",
+    "2025年のMartirossyanらの報告では、炭素の構造を集めたcarbon-24というデータセットで、重複を除いて独立とみなせる構造は、著者らの照合では全体の約四割だった。原子の並びを鏡に映したときにしか重ならない対を残す版も用意された。左右の違いを区別する必要がある光学応答を予測するなら、鏡に映して重なるというだけで片方を捨てるのは危うい。{carbon}",
+    "データベースの二行を消して一行にする操作と、二行とも残して学習と試験の境界だけを越えさせない操作は区別したい。別々の実験で測った値なら、二行の差は測定の再現性を示すかもしれない。試験用に一組として隔離し、予測を二つの測定値の両方と比べる方法なら、その情報を残せる。{hit mb}",
+    "## 三年後に加わった合金で試す",
+    "結晶の分け方による違いを、実際のデータの追加で調べた研究がある。Kangming Liらは、計算物性のデータベースMaterials Projectの2018年6月版で学習したモデルを、2021年11月版に新たに載った材料に適用した。ここでの予測対象はバンドギャップから、単体を基準に化合物を作るときのエネルギー変化、すなわち生成エネルギーに替わる。{old}",
+    "使ったモデルは原子間距離に加え、隣り合う結合の角度も取り込むALIGNNだ。旧版69,239件を学習60,000件、調整5,000件、試験4,239件に分けた元の報告では、試験の平均絶対誤差は原子当たり0.022 eVだった。これが、将来出会う合金にも期待してよい誤差なのかが問題になる。{old}",
+    "@later",
+    "新版から研究者が指定した34種類の金属元素の範囲を取り出すと、該当するのは7,800件。そのうち2,261件は旧版にもあった。差し引き5,539件が追加分だ。この追加分で平均絶対誤差は原子当たり0.297 eVになった。割り算をすると13.5倍になるが、ここには発表時期の違いと、対象を合金に絞った違いとが同時に入っている。{old}",
+    "旧版には生成エネルギーが高い構造が少なかった。新版にはそうした構造も加わった。生成エネルギーの高い側で予測が低めに寄ると、実際には不利な構造が、計算して確かめる価値のありそうな候補に紛れ込む。平均誤差と一緒に、どちら向きの誤差で候補の順位を取り違えたかを調べたい理由だ。{old mb}",
+    "原因を絞るには、旧版だけで同じ34元素に絞った試験を作る。次に、新旧に共通するエネルギー領域だけを取り出してもう一度比べる。差が縮まれば、物性値の分布の違いが効いた可能性がある。なお残る差について、学習側で最も近い構造との距離を調べる。この順なら、未知の結晶に弱いのか、値の大きな例を学ぶ機会が少なかったのかを別々に追える。{old ood}",
+    "## 明日何を探すかで、試験を選ぶ",
+    "未知の結晶といっても、未知の中身は一通りではない。よく使う構造に未経験の元素を入れるのか。扱った元素だけで新しい原子配列を探すのか。データの分け方を二通りにして、それぞれで点数がどれだけ変わるかを見れば、追加するデータも選びやすくなる。{ood hit}",
+    "@tests",
+    "たとえば炭化ケイ素で、3Cと6Hを知ったうえで4Hを予測したい。まず4Hに対応する一連の構造を、格子定数や登録番号が異なっても、試験用へまとめて取り分ける。調整の途中で正解をのぞかないよう、モデルの深さを決めるための組は別に用意する。最後に4Hを一度だけ採点する。この試験なら、同じ組成で積層順の違いを読めたかを問える。{sic ood}",
+    "対照として、どちらの型にも化学式だけを与えたモデルを置く。構造を渡してもこちらと同じなら、モデルが積み方の情報を読み取っていない可能性がある。次は3Cと4Hの両方を隠し、二つの値の差を予測させる。二つとも同じだけずれたのか、大小の順まで逆にしたのかを分ける。差の予測は、特定の元素を含むときに共通して生じる誤差を一部打ち消してくれる。{ch ood}",
+    "一方で、SiとCからなる材料をまるごと隠すと、もはや同じ試験ではない。組成と構造を結び付ける手がかりをほかの物質から持ってこられるかが問われる。XiaoとTadanoが2026年12月に改訂したプレプリントでは、学習件数を一定に保ち、予測対象に知識を移しやすいと事前学習済みのモデルが評価した上位六元素を含む化合物を除いた。材料データベースOQMDを使った評価で、生成エネルギーの誤差は原子当たり100〜110 meV、バンドギャップの誤差は42〜85 meV増えた。一方、下位六元素を除いた影響は小さかった。{xiao}",
+    "これは六元素を選べばいつも同じ結果になるという意味ではない。元素を組成の特徴で並べたときの近さと、結晶を学んだモデルが見つける近さが異なることもある。試験データとの距離を図にするなら、何をもとに測った距離かを書き、結晶を表す方法を替えても誤差の大きな集団が同じかを照合したい。{xiao hit}",
+    "もう一つ、同じ型に百件、別の型に一件しか測定がないときの採点方法を決めておく。たとえば百件がすべて0.01 eV、一件だけが1 eV外れたとしよう。全行で平均すれば約0.020 eVで済むが、型ごとに平均してから二つの型に同じ重みを付けると0.505 eVになる。珍しい構造に対する失敗を見逃さないように、型ごとの件数と誤差も公表する。一件しかない型の精度を確かめるには、同じ型の試料をさらに測る必要がある。{hit ood}",
+    "冒頭の表で残すべきなのは、三行のSiCと、それぞれの積層を区別できる情報だ。次の評価では、行をばらして分けた点数と、積み方の仲間をまとめて外した点数を並べる。二つの開きが大きければ、未知の型をもう一つ測る価値がある。成績の良い試験を選ぶのではなく、明日測ろうとしている試料に近い試験を先に決めるのである。{sic ood}"
+  ],
+  "en": [
+    "## Should all SiC go in one row?",
+    "A silicon carbide handbook gives three room-temperature band gaps, 2.36, 3.23 and 3.0 eV. Are these conflicting measurements? The column to the left says 3C, 4H and 6H. Standardising the formula to SiC and keeping only one row would erase evidence that stacking changes the electronic states.{sic}",
+    "Now keep two descriptions of the same 3C crystal, one with each cell edge doubled. Train on the small cell and test on the large one. The atom count is new to the examiner, yet an electron sees the same infinite lattice. What would a correct prediction tell us about new materials?{carbon mb}",
+    "These errors run in opposite directions. One discards distinct materials. The other turns a repeat into an apparent new test. To draw a boundary, we need to identify both the crystal and the structural changes that matter to the property.{hit ood}",
+    "## What changes beyond the tetrahedron?",
+    "Around a silicon atom sit four carbon neighbours at the corners of a nearly regular tetrahedron. Carbon likewise has four silicon neighbours. Counting species in this shell cannot distinguish the three forms. Imagine ideal tetrahedra with small distortions in lengths and angles removed.{ch more}",
+    "Count a silicon–carbon bilayer as one step. Successive layers occupy laterally displaced positions A, B and C. Repeating ABC gives cubic 3C. Hexagonal sequences can repeat in four or six steps. Forms distinguished by stacking at fixed composition are called polytypes.{ch more}",
+    "@stack",
+    "Repeat each stack periodically and compare the two layers immediately above and below each layer. The neighbours occupy the same position in zero layers of 3C, two of four in 4H and two of six in 6H. The C layer of 4H, for example, has B on both sides. The fraction of these sites, called hexagonality, distinguishes these three polytypes. Equal fractions need not imply equal sequences in general.{ch more}",
+    "Look between the atoms. Calculations by Matsushita and Oshiyama showed substantial amplitude of conduction-band-edge states in the interstitial space. A channel can run straight or change direction depending on the stacking. Its length affects the energy of the state available to an excited electron.{ch more}",
+    "=box",
+    "A one-dimensional box with zero wavefunction at both ends explains the direction of the effect. The longest allowed half-wave has wave number π divided by length L. Near a parabolic band edge of effective mass m*, the equation gives the confinement contribution. ℏ is Planck’s constant divided by 2π.{more}",
+    "Halving the length at fixed mass quadruples this contribution alone. In a crystal the wavefunction penetrates barriers and couples to neighbouring channels. Polarisation fields may also matter in hexagonal regions. The simple box cannot uniquely infer a stacking sequence from a gap.{ch more}",
+    "## Two crystals indistinguishable to the model",
+    "Give equal weight to 3C and 4H in a deterministic model that sees only the formula. Its answer must be identical for both. Between 2.36 and 3.23 eV, taking 0.1 eV off one absolute error adds exactly that much to the other. Their sum cannot fall below 0.87 eV.{sic}",
+    "=bound",
+    "With reference values u and v and a common prediction y, the minimum mean absolute error is 0.435 eV. This is a bound caused by the representation, not experimental uncertainty. A test containing only 3C could give a memorised 3C value a perfect score.{sic}",
+    "A crystal graph network passes information along edges between nearby atoms. Repeated exchanges can convey information from atoms beyond direct neighbours. But if every ideal tetrahedron is identical and the edges carry only nearest-neighbour distances, every silicon site receives the same first message.{ood ch}",
+    "The next round again brings messages from four indistinguishable carbon neighbours. Mean pooling over sites cannot rescue this restricted graph by adding more layers. Try longer-range distances, directional geometry across layers or explicit stacking labels one at a time. This reveals which missing information matters.{ood more}",
+    "## Where are the relatives of each test crystal?",
+    "Even a model capable of resolving the structures faces another problem. A database can hold slightly strained cells, entries before and after relaxation, and near repeats from other groups. Given a randomly chosen test row, what is the chance a relative is already in training?{hit carbon}",
+    "=kin",
+    "Let a family contain n rows including the query. Assign each row independently to training with probability p and to testing otherwise. Condition on one test row and subtract the probability that all n−1 remaining rows miss training from one. At p = 0.8 the chances are 80%, 96% and 99.84% for families of two, three and five. Fixed split sizes require a different calculation.{hit}",
+    "@draw",
+    "The 99.84% is the probability of having a relative in training, not predictive accuracy. Neighbours may be realistic when estimating the response of a known crystal to small strain. The problem comes when that score is presented as performance on unseen stacking patterns.{ood}",
+    "Group cells equivalent under shifts of origin, changes of basis and integer repetition. Record tolerances on lattice lengths, angles and site displacements. Too tight a tolerance treats rounding during relaxation as novelty. Too loose a tolerance erases physically important symmetry-breaking distortions.{carbon mb}",
+    "In 2025 Martirossyan and colleagues estimated that roughly 40% of carbon-24 structures were unique under their matching procedure. They also released a variant retaining mirror-image pairs. Discarding a partner purely on mirror equivalence would be risky for a handedness-sensitive optical response.{carbon}",
+    "Deleting a duplicate and keeping both records on one side of the split are different operations. Independent observations may quantify repeatability. Hold them out together, then compare the same prediction with both measurements to preserve that information.{hit mb}",
+    "## Testing on alloys added three years later",
+    "Kangming Li and colleagues applied a model trained on the June 2018 Materials Project release to new materials in the November 2021 version. The target here changes from band gap to formation energy, the energy change relative to elemental references.{old}",
+    "ALIGNN encodes bond angles as well as distances. The original report split 69,239 structures into 60,000 for training, 5,000 for validation and 4,239 for testing. The test mean absolute error was 0.022 eV per atom. Should an alloy designer budget for that same error three years later?{old}",
+    "@later",
+    "The newer release contained 7,800 entries within the authors’ space of 34 metallic elements. Of those, 2,261 were already in the earlier release, leaving 5,539 additions. Mean absolute error on those additions was 0.297 eV per atom, a ratio of 13.5 to the earlier figure. Both the time window and the material population changed.{old}",
+    "High-formation-energy examples were scarce in the earlier set. More appeared later. Underprediction at the high end can promote an unfavourable structure onto the shortlist for further calculation. The direction of ranking mistakes matters alongside their average magnitude.{old mb}",
+    "As a control, restrict a test within the old release to the same 34 elements. Then compare the releases over their common energy range. A smaller discrepancy would implicate the target distribution. For the remaining errors examine distances to the nearest training structure. This distinguishes exposure to unusual structures from exposure to large target values.{old ood}",
+    "## Set the test by tomorrow’s search",
+    "An unfamiliar crystal may contain an unseen element on familiar sites or familiar elements in a novel arrangement. Test those cases separately. The difference in scores can help decide which data to acquire next.{ood hit}",
+    "@tests",
+    "To predict 4H given 3C and 6H, hold out the entire 4H family across lattice constants and record IDs. Use separate groups for decisions such as network depth. Score 4H once after selection. This probes transfer to a different stacking pattern at fixed chemistry.{sic ood}",
+    "Include a composition-only baseline. Matching it even with structural inputs suggests that the stacking signal may be lost. Next hold out 3C and 4H together and predict the difference. Distinguish a shared offset from a reversal of ordering. Taking the difference can cancel systematic errors shared by that chemistry.{ch ood}",
+    "Excluding the entire Si–C system asks a different question about transfer from other chemistries. In the December 2026 revision of their preprint, Xiao and Tadano held training size fixed and removed compounds containing the six elements ranked highest for transfer by a pretrained encoder. On the OQMD dataset, formation-energy errors rose by 100–110 meV per atom and gap errors by 42–85 meV. The effect of removing six low-ranked elements was small.{xiao}",
+    "These are results for particular rankings. Elemental descriptors and a learned crystal representation need not define the same neighbours. State how distance is measured and check whether the same groups remain difficult when the representation changes.{xiao hit}",
+    "Choose the averaging rule too. If 100 examples of one type each miss by 0.01 eV and the only example of another misses by 1 eV, the row average is about 0.020 eV. Equal weight per type gives 0.505 eV. Publish counts and errors by type to expose both the rare failure and the lack of evidence about that family.{hit ood}",
+    "Keep all three SiC rows and their stacking information. Report row-wise and family-held-out results side by side. A wide gap makes a measurement on another polytype valuable. Decide which test resembles tomorrow’s sample before seeing the scores.{sic ood}"
+  ],
+  "figures": {
+    "stack": {
+      "kind": "diagram",
+      "title": [
+        "同じ四面体を積み重ねる順序",
+        "Different sequences of the same tetrahedra"
+      ],
+      "caption": [
+        "A、B、Cは二重層を真上から見た位置。周期の起点や見方で表記は変わる。ギャップは300 Kの表の値。",
+        "A, B and C mark lateral positions of bilayers. The origin and viewing direction can change the notation. Gaps at 300 K."
+      ],
+      "refs": "sic ch more",
+      "args": []
+    },
+    "draw": {
+      "kind": "trial",
+      "title": [
+        "試験の一件に仲間が残る確率",
+        "Chance of a relative in training"
+      ],
+      "caption": [
+        "各行を独立に80％の確率で学習に使う仮定。試験の一件も組内の件数に含む。",
+        "Independent assignments with 80% training probability. Include the test row in the family count."
+      ],
+      "refs": "hit",
+      "args": [
+        "同じ組の件数|Family size",
+        1,
+        8,
+        1,
+        3
+      ]
+    },
+    "later": {
+      "kind": "bars",
+      "title": [
+        "旧版での試験と、新たに加わった合金",
+        "Earlier test versus later alloys"
+      ],
+      "caption": [
+        "生成エネルギーの平均絶対誤差。棒の母集団は異なり、重複だけの効果を測った実験ではない。",
+        "Formation-energy MAE. Different populations. This comparison cannot isolate duplication."
+      ],
+      "refs": "old",
+      "args": [
+        0.32,
+        " eV/atom",
+        [
+          [
+            "旧版の試験|Original test",
+            0.022
+          ],
+          [
+            "追加の合金群|New alloy set",
+            0.297
+          ]
+        ]
+      ]
+    },
+    "tests": {
+      "kind": "table",
+      "title": [
+        "試験から何を取り分けるか",
+        "What to hold out"
+      ],
+      "caption": [
+        "提案する比較設計。試験用の一群は調整にも使わない。",
+        "Proposed controls. Do not use held-out groups for tuning."
+      ],
+      "refs": "ood mb",
+      "args": [
+        [
+          "問い|Question",
+          "試験に回す単位|Hold out",
+          "許す重なり|May share"
+        ],
+        [
+          [
+            "同じ系で補間|Interpolation",
+            "独立した試料|Specimen",
+            "型と組成|Type and composition"
+          ],
+          [
+            "新しい積層|Unseen stacking",
+            "積層の型|Stacking type",
+            "組成|Composition"
+          ],
+          [
+            "新しい元素の組|New chemical system",
+            "元素の組|Element set",
+            "結晶の型|Structure type"
+          ]
+        ]
+      ]
+    }
+  }
+}

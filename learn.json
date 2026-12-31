@@ -493,5 +493,35 @@
     ["section-3","一層の厚さが容量と電場に及ぼす影響を比べます。","We compare how one thin layer affects capacitance and electric field."],
     ["section-4","内部電極の金属を変えると寿命はどう変わるでしょうか。","How does changing the electrode metal affect lifetime?"],
     ["section-6","故障ゼロから分かる範囲は試験個数で変わります。","What we can infer from zero failures depends on the sample size."]
+  ],
+  "ai-discovery/fidelity": [
+    ["fig-gap","シリコンの吸収端が動く理由を探ります。","See why the absorption edge of silicon shifts."],
+    ["fig-pool","計算の件数を増やすと予測はどう動くでしょうか。","See what happens when calculations outnumber measurements."],
+    ["section-6","実験値を予測する精度の確かめ方を学びます。","Learn how to test predictions against measurements."]
+  ],
+  "ai-discovery/negative-results": [
+    ["fig-layer","異相が次の原料になる例を見てみましょう。","See how an unwanted phase can become a precursor."],
+    ["fig-notes","失敗の記録を減らすと成功率はどう見えるでしょうか。","Explore how lost records change apparent success rates."],
+    ["section-5","回折で見えない相をどう記録するか学びます。","Learn how to report a phase below the diffraction detection limit."]
+  ],
+  "ai-discovery/crystal-split": [
+    ["fig-stack","同じ組成でも電子の広がりは変わります。","See how stacking changes where electrons can spread."],
+    ["fig-draw","似た結晶が学習側に残る確率を計算します。","Calculate the chance of finding a relative in training."],
+    ["section-6","新しい結晶に適した評価の方法を選べます。","Choose a test for the type of new crystal you want to predict."]
+  ],
+  "industry/formability": [
+    ["fig-hole","穴広げ率から割れたときの直径を計算します。","Convert a hole expansion ratio to a diameter at failure."],
+    ["section-3","伸びを保つために加工硬化がどう働くか学びます。","Explore how strain hardening delays necking."],
+    ["fig-phase","割れの起点と硬い組織の形を照合します。","Relate damage sites to the shape of hard regions."]
+  ],
+  "industry/electrical-steel": [
+    ["fig-angle","鉄の磁化しやすさが向きで変わる理由を探ります。","Explore how direction affects magnetisation in iron."],
+    ["section-4","磁束と磁界の一周期から鉄損を読み取ります。","Read energy loss from a cycle of flux density and field."],
+    ["fig-test","圧縮応力と測定方向の影響を切り分けます。","Separate the effects of compression and test direction."]
+  ],
+  "industry/bearing-steel": [
+    ["fig-origin","小さな粒からき裂が伸びる理由を探ります。","See how a crack can grow from a small particle."],
+    ["fig-extreme","試験片の数と最大寸法の関係を読み解きます。","Find out why the expected maximum depends on the number of specimens."],
+    ["fig-volume","検査でゼロ個なら何が言えるでしょうか。","Explore what a count of zero implies."]
   ]
 }

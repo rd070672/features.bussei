@@ -1007,3 +1007,112 @@ Node.js 24 で `node build.mjs`、`node --test tests/comparisons.test.mjs` の�
 | 12 | [Toray · Carbon Fiber Prepreg for Aircraft Primary Structure, p. 22, thermoplastic particles at ply interfaces](https://www.toray.com/ir/pdf/lib/lib_a067.pdf#page=22) | 航空機向けプリプレグの例。繊維単体と層間の性能を分ける。 |
 
 **表紙**　[川崎市扇島のJFEスチール製鉄所](https://commons.wikimedia.org/wiki/File:JFE_Keihin_Steel_works_%2C_Ohgishima_%2C_Kawasaki_-_panoramio.jpg)、Kaz Ish（2011）、[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。既存の予告用画像を部分表示。製鉄所は特集全体の表紙。コンデンサの製造拠点とは区別した。
+
+## 第5回・第6回　第1章の各論
+
+確認日 2026年12月31日。各記事の番号は本文の初出順。論文・技報・特許は書誌と参照箇所を示し、数値の一部を読み取って再計算した。模式図、表、棒グラフと操作図は独自に作成した。原図やデータベースは転載していない。公開抄録だけを参照した資料は抄録で確認できる範囲に限った。原資料の利用条件は各リンク先による。未査読稿の結果は暫定的なものとして扱う。操作図の実装は [chapter-models.mjs](chapter-models.mjs) にある。
+
+### 第5回　何を学習したのか
+
+表紙は序章と同じ[写真](https://commons.wikimedia.org/wiki/File:Robotic_installations_for_sample_transfer_in_the_A-Lab_%28inorganic_chemistry_autonomous_laboratory%29.webp)を使用。N. J. Szymanski et al.（2023）、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。画像を切り抜き、紺色を重ねた。各実験の現場を示すものではない。
+
+#### [実測値と計算値を一緒に学習してよいか](https://features.bussei.jp/ai-discovery/fidelity/)
+
+Siの光吸収と基本ギャップ、固有値差を区別。図1はフォノン吸収。図2は表IVで実験値からPBEを引く。温度式は 1.17 − 0.000473 T²/(T + 636)。図3は実験を一件に固定し (1.17 + 0.72 n)/(1 + n) eV。n = 0、1、9、12 で 1.170、0.945、0.765、0.755。図4は同じ目的変数を単独で学んだ場合からの平均絶対誤差の減少率。31/73 は実験窓内の回収率。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Y. Mo et al. · Assessment of the Tao–Mo nonempirical semilocal density functional in applications to solids and surfaces (2017), Table IV, compilation of 30 semiconductors](https://www.osti.gov/servlets/purl/1535827#page=12) | §1、§3、§4、図02、§5、図03 |
+| 2 | [P. C. Carvalho et al. · A data-driven approach for systematic correction of electronic bandgaps (2026), Fig. 2, application window and Supplementary S1, S7, preprint](https://arxiv.org/pdf/2611.10889) | §1、§7 |
+| 3 | [Ioffe Institute · NSM Archive, Si, Band structure and carrier concentration, Basic parameters and temperature dependence](https://www.ioffe.ru/SVA/NSM/Semicond/Si/bandstr.html) | §1、§2、図01、§3、§4、§7 |
+| 4 | [J. Noffsinger et al. · Phonon-assisted optical absorption in silicon from first principles (2012), Figs. 1–3](https://arxiv.org/abs/1202.3454) | §2、図01、§3 |
+| 5 | [J. P. Perdew et al. · Understanding Band Gaps of Solids in Generalized Kohn–Sham Theory (2017), fundamental and orbital gaps](https://arxiv.org/abs/1608.06715) | §2、§4、§5 |
+| 6 | [M. Großmann et al. · Many-body perturbation theory vs. density functional theory (2025), Table 1, DOI 10.1038/s41524-025-01855-4](https://arxiv.org/abs/2508.05247) | §2、§6 |
+| 7 | [C. Chen et al. · Learning properties of ordered and disordered materials from multi-fidelity data, Nature Computational Science 1 (2021), Figs. 1–2, supplementary dataset 1, DOI 10.1038/s43588-020-00002-x](https://arxiv.org/pdf/2005.04338) | §5、§6、図04、§7 |
+| 8 | [H. Wang et al. · Benchmarking bandgap prediction in semiconductors under experimental and realistic evaluation settings (2026), Fig. 2 and Supplementary Tables 11–12, preprint](https://arxiv.org/pdf/2604.25568) | §6、§7 |
+
+#### [合成に失敗した記録が抜けると何が変わるか](https://features.bussei.jp/ai-discovery/negative-results/)
+
+BaTiO₃の異相と原料選択、記録が残る確率を区別。図1はBa・Ti各3個と酸素9個の保存。図2は実験1、4、6。図3は仮想100件中の合格40件を固定し40/(40+n)。不合格を0、6、60件残すと100、87.0、40％。18,869/80,806は文献抽出行の割合。図4はvan Tilborgらの表6の全体列から72、68、56％。本文中の差0.137からの逆算値とは混ぜない。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [M. J. McDermott et al. · Assessing Thermodynamic Selectivity of Solid-State Reactions for the Predictive Synthesis of Inorganic Materials, ACS Central Science 9 (2023) 1957–1975, Table 4 and Figs. 5–7](https://doi.org/10.1021/acscentsci.3c01051) | §1、§2、図01、図02、§6 |
+| 2 | [Formation of BaTiO₃ from BaCO₃ and TiO₂ in Air and in CO₂, Journal of the American Ceramic Society (1959), abstract](https://ceramics.onlinelibrary.wiley.com/doi/abs/10.1111/j.1151-2916.1959.tb15455.x) | §2、§3 |
+| 3 | [V. Karan et al. · Ion correlations explain kinetic selectivity in diffusion-limited solid state synthesis reactions, Nature Materials (2026), Ba–Ti–O, DOI 10.1038/s41563-026-02596-5](https://arxiv.org/abs/2501.08560) | §2、§3、§6 |
+| 4 | [Lee et al. · Text-mined dataset of solid-state syntheses with impurity phases using Large Language Model, Scientific Data (2025), Abstract, Methods, DOI 10.1038/s41597-025-06222-y](https://pmc.ncbi.nlm.nih.gov/articles/PMC12717135/) | §4、図03 |
+| 5 | [P. Raccuglia et al. · Machine-learning-assisted materials discovery using failed experiments, Nature 533 (2016), 73–76](https://www.nature.com/articles/nature17439) | §4、図03、§6 |
+| 6 | [L. N. Walters et al. · The Precursor Genome (2026), abstract, data records and quality scale, preprint](https://arxiv.org/abs/2607.09903) | §4、§6 |
+| 7 | [L. León-Reina et al. · Accuracy in Rietveld quantitative phase analysis, Journal of Applied Crystallography (2016), Figs. 3–4](https://journals.iucr.org/j/issues/2016/03/00/kc5030/) | §5 |
+| 8 | [NIST/SEMATECH e-Handbook, 1.3.6.6.19, Poisson Distribution](https://itl.nist.gov/div898/handbook/eda/section3/eda366j.htm) | §5 |
+| 9 | [D. van Tilborg et al. · What Do LLMs Use to Judge Synthesis Recipes? (2026), Tables 1, 5–6 and Fig. 2, preprint](https://arxiv.org/abs/2611.22623) | §6、図04 |
+
+#### [似た結晶を学習用と評価用に分けると何が起きるか](https://features.bussei.jp/ai-discovery/crystal-split/)
+
+SiCの積層とデータ分割、組成だけに縮約した予測の下限。図1は3C、4H、6Hを一周期描き、ギャップは300 K。二つの値だけを同じ重みで使う下限は (3.23 − 2.36)/2。図2は1 − 0.2^(n−1)、n = 1、3、5、8で0、96、99.84、99.99872％。図3の新版は7,800 − 2,261 = 5,539件。図4は評価設計の提案。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Ioffe Institute · NSM Archive, SiC, Basic parameters, 300 K gaps for 3C, 4H and 6H](https://www.ioffe.ru/SVA/NSM/Semicond/SiC/bandstr.html) | §1、図01、§3、§6 |
+| 2 | [M. M. Martirossyan et al. · All that structure matches does not glitter, NeurIPS (2025), Sec. 3.1 and Fig. 2](https://arxiv.org/abs/2509.12178) | §1、§4 |
+| 3 | [J. Riebesell et al. · Matbench Discovery, Nature Machine Intelligence (2025), Note S1.1, DOI 10.1038/s42256-025-01055-1](https://arxiv.org/abs/2308.14920) | §1、§4、§5、図04 |
+| 4 | [Q. Li et al. · MD-HIT, npj Computational Materials (2024), redundancy control, DOI 10.1038/s41524-024-01426-z](https://arxiv.org/abs/2307.04351) | §1、§4、図02、§6 |
+| 5 | [S. S. Omee et al. · Structure-based out-of-distribution materials property prediction, npj Computational Materials (2024), Sec. 2, DOI 10.1038/s41524-024-01316-4](https://arxiv.org/abs/2401.08032) | §1、§3、§4、§5、§6、図04 |
+| 6 | [Y. Matsushita and A. Oshiyama · Interstitial channels that control band gaps and effective masses in tetrahedrally bonded semiconductors (2014), Figs. 1–3](https://arxiv.org/abs/1404.3588) | §2、図01、§3、§6 |
+| 7 | [Y. Matsushita and A. Oshiyama · Comprehensive study on band-gap variations in sp³-bonded semiconductors (2017), Sec. III and Figs. 1–3](https://arxiv.org/abs/1701.00235) | §2、図01、§3 |
+| 8 | [K. Li et al. · A critical examination of robustness and generalizability of machine learning prediction of materials properties, arXiv:2210.13597v1 (2022), Tables I–II and Fig. 1, journal DOI 10.1038/s41524-023-01012-9](https://arxiv.org/pdf/2210.13597) | §5、図03 |
+| 9 | [E. Xiao and T. Tadano · Materials Representations Reveal Which Training Data Support Chemical Extrapolation, arXiv:2611.23837v2 (29 Dec 2026), OQMD, preprint](https://arxiv.org/abs/2611.23837) | §6 |
+
+### 第6回　鉄鋼と自動車
+
+表紙は序章と同じ[写真](https://commons.wikimedia.org/wiki/File:JFE_Keihin_Steel_works_%2C_Ohgishima_%2C_Kawasaki_-_panoramio.jpg)を使用。Kaz Ish（2011）、[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。画像を切り抜き、紺色を重ねた。各実験の現場を示すものではない。
+
+#### [自動車用鋼板の強さと成形性をどう両立するか](https://features.bussei.jp/industry/formability/)
+
+自動車鋼板の一様な伸びと穴縁の損傷を別に評価。図1は初期径10 mm、目標10、13、16 mmで必要な穴広げ率0、30、60％。割れの径は10 × (1 + λ/100) mm。図2はTojiら表2の400 ℃保持条件。300 ℃停止で1 − exp(−0.011 × 85) ≈ 0.61。図3は引張破断近傍の模式図。図4はJFEの別鋼種の代表値。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Y. Toji et al. · Effect of Microstructure on Mechanical Properties of Quenching & Partitioning Steel, ISIJ International 63 (2023) 758–765, Tables 1–2, Figs. 8–12, Eqs. 1 and 3](https://www.jstage.jst.go.jp/article/isijinternational/63/4/63_ISIJINT-2022-508/_html/-char/en) | §1、§2、図01、§4、図02、§5、図03、§7 |
+| 2 | [Nippon Steel Technical Report 135 (March 2026), report 04, hot-rolled steel sheets and suspension components](https://www.nipponsteel.com/en/tech/report/pdf/135-04s.pdf#page=5) | §1 |
+| 3 | [WorldAutoSteel · AHSS Application Guidelines, Hole Expansion Testing, Figs. 1–4](https://ahssinsights.org/forming/testing-characterization-forming/hole-expansion-testing/) | §1、§2、§6、§7 |
+| 4 | [WorldAutoSteel · AHSS Application Guidelines, Engineering Stress-Strain vs. True Stress-Strain](https://ahssinsights.org/forming/formability/engineering-stress-strain-true-stress-strain/) | §2、§3 |
+| 5 | [JFEスチール · JEFORMA 高成形性高強度鋼板シリーズ、冷延鋼板の代表値、図2](https://www.jfe-steel.co.jp/products/usuita/catalog/b1j-014.pdf) | §2、§6、図04 |
+| 6 | [WorldAutoSteel · AHSS Application Guidelines, Global vs Local Formability](https://ahssinsights.org/forming/formability/global-vs-local-formability/) | §2、§3、§6 |
+| 7 | [Effects of Microstructure on Stretch-flange-formability of 980 MPa Grade Cold-rolled Ultra High Strength Steel Sheets, ISIJ International 44 (2004) 603, DOI 10.2355/isijinternational.44.603](https://www.jstage.jst.go.jp/article/isijinternational1989/44/3/44_3_603/_article/-char/ja/) | §2、§5、§7 |
+| 8 | [日本製鉄技報 425（2025）車体軽量化に貢献する自動車用高強度鋼板の開発、冷延・めっき鋼板](https://www.nipponsteel.com/common/secure/tech/report/pdf/425-04.pdf#page=4) | §4、§7 |
+| 9 | [Mechanical and Metallurgical Characterization of Advance High Strength Steel Q&P1180 Produced by Two Different Suppliers, Metals 15 (2025) 301, Table 2 and Fig. 7](https://www.mdpi.com/2075-4701/15/3/301) | §4、§6 |
+
+#### [電磁鋼板の結晶方位はモーターの鉄損にどう響くか](https://features.bussei.jp/industry/electrical-steel/)
+
+単結晶の磁気異方性と多結晶板の散逸、固定子への加工の影響を区別。図1は一体打抜きの歯の方位。図2は sin²(2θ)/4 で 0、45、90° の順に0、0.25、0。図3はWO 2024/210210 A1請求項1と実施例。斜め二方向の上限は1.0 T、400 Hzの平均。圧縮比較は1.0 T、50 Hz。図4は打抜き・締結を分ける検証案。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [WO 2024/210210 A1 · 無方向性電磁鋼板、コア、及び回転電機、請求項1・実施例の磁気測定](https://patents.google.com/patent/WO2024210210A1/ja) | §1、図01、§2、§5、図03、§6 |
+| 2 | [Examination of magnetic properties of nonoriented electrical steels using ring-type specimens, Journal of Magnetism and Magnetic Materials (2022), Fig. 2](https://www.sciencedirect.com/science/article/abs/pii/S0304885322004012) | 図01、§1、§2、§3 |
+| 3 | [瀬々・戸高・榎園 · ベクトル磁気特性の応力依存性を考慮した解析の基礎的検討（2011）、図2–3](https://www.jstage.jst.go.jp/article/jceeek/2011/0/2011_348/_pdf/-char/en#page=1) | §1、§6、図04 |
+| 4 | [梶原ほか · ベクトル磁気特性制御材の開発、日本AEM学会誌 23 (2015)、式1](https://www.jstage.jst.go.jp/article/jsaem/23/1/23_2/_pdf#page=1) | §1、§3、§4、§6 |
+| 5 | [無方向性電磁鋼板の最近の開発動向 · 鉄と鋼 106 (2020)、集合組織と応力依存性](https://www.jstage.jst.go.jp/article/tetsutohagane/106/10/106_TETSU-2020-005/_html/-char/en) | §2、図02、§3、§4、§6 |
+| 6 | [E. Y. Tsymbal · Physics 927, University of Nebraska–Lincoln, Section 16, Magnetic anisotropy in cubic crystals](https://unlcms.unl.edu/cas/physics/tsymbal/teaching/SSP-927/Section%2016_Magnetic_Properties_2.pdf#page=16) | §2、図02、§3、§4 |
+| 7 | [Material Design for Low-Loss Non-Oriented Electrical Steel for Energy Efficient Drives, Materials 14 (2021) 6588, Figs. 7 and 13](https://www.mdpi.com/1996-1944/14/21/6588) | §3、§6、図04 |
+| 8 | [Minimizing losses in electrical steel via process optimization using 3MA micromagnetic nondestructive testing, ICBM (2026), Figs. 2–3, conference paper](https://www.ndt.net/article/icbm26/papers/08_ICBM16_Gabi_Minimizing_losses_in_electrical_steel_via_process_optimization_using_3MA.pdf#page=1) | §4、§6、図04 |
+
+#### [軸受鋼の介在物をどこまで小さくできるか](https://features.bussei.jp/industry/bearing-steel/)
+
+軸受鋼の投影面積、危険体積、検出範囲を区別。図1は人工空孔。図2・4は村上・鳥山の図2、4と表2、4。0.075 mm² × 40 = 3 mm²。HE試験片の表示値から1.56 × (754 + 120)/7.8^(1/6) ≈ 968 MPa。図3は一様ポアソンの仮定で exp(−0.01 V)。V = 10、300、600 mm³ で90.48、4.98、0.25％。ゼロ観測の片側上限は −ln(0.05)/V。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [村上・鳥山『鉄と鋼』79 (1993) 1380、式1・図2、4・表2、4](https://www.jstage.jst.go.jp/article/tetsutohagane1955/79/12/79_12_1380/_article) | §1、§3、§4、図02、図04、§7 |
+| 2 | [日本精工、NSK Technical Review No.2601 (2026)、図10〜13](https://www.nsk.com/jp-ja/tools-resources/research-and-development/technical-review/2026/micro-ut/) | §1、§2、§6、§7 |
+| 3 | [高炭素クロム軸受鋼の転がり疲れにおける内部欠陥からのき裂発生挙動『鉄と鋼』94 (2008) 13](https://www.jstage.jst.go.jp/article/tetsutohagane/94/1/94_1_13/_article) | §2、図01、§3 |
+| 4 | [Confirming Debonding of Non-Metallic Inclusions, Metals 13 (2023) 1113, Figs. 8, 11–12](https://www.mdpi.com/2075-4701/13/6/1113) | 図01、§2、§6 |
+| 5 | [Ju et al., Metallurgical Analysis 46 (2026) 61–67, extreme values on 24 inspection surfaces, abstract](https://doi.org/10.13228/j.boyuan.issn1000-7571.012978) | §4 |
+| 6 | [日本精工、NSK Technical Review No.2623 (2026)、図5、7、8](https://www.nsk.com/jp-ja/tools-resources/research-and-development/technical-review/2026/nsk-ut/) | §5、§6 |
+| 7 | [Effects of Al and Ca Addition on Nonmetallic Inclusions and Rolling Contact Fatigue Life in GCr15 Bearing Steel, Steel Research International (2026), abstract](https://doi.org/10.1002/srin.70460) | §5 |
+| 8 | [Role of Interfacial Properties in the Evolution of Non-metallic Inclusions in Liquid Steel, ISIJ International 62 (2022)](https://www.jstage.jst.go.jp/article/isijinternational/62/8/62_ISIJINT-2022-079/_html/-char/en) | §5 |
+| 9 | [Chen et al., China Metallurgy 34 (2024) 103–112, inclusion types in rotating bending](https://www.chinamet.cn/zgyj/en/article/doi/10.13228/j.boyuan.issn1006-9356.20240144) | §5 |
+| 10 | [NIST/SEMATECH e-Handbook, 1.3.6.6.19, Poisson Distribution](https://itl.nist.gov/div898/handbook/eda/section3/eda366j.htm) | §6、図03 |
+| 11 | [日本精工「転がり軸受の基本定格寿命（計算寿命）を延長」2024年7月1日](https://www.nsk.com/jp-ja/company/news/2024/nsk-extends-basic-rating-life-estimated-life-of-rolling-bearings/) | §7 |
+| 12 | [日本精工「基本動定格荷重と疲れ寿命」](https://www.nsk.com/jp-ja/tools-resources/abc-bearings/dynamic-load-ratings-and-fatigue-life/) | §7 |

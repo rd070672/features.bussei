@@ -1,0 +1,85 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {chapterPages,pagePath} from '../routes.mjs'
+import {reading} from '../chapter-models.mjs'
+import learn from '../learn.json' with {type:'json'}
+
+const read=p=>readFileSync(p,'utf8')
+const pages=chapterPages.filter(p=>p.index===0&&['ai-discovery','industry'].includes(p.series.id))
+const paths=pages.map(p=>'/'+pagePath(p.article))
+test('Both chapters have three separately indexed topics in the planned order',()=>{
+ assert.deepEqual(paths,[
+  '/ai-discovery/fidelity/','/ai-discovery/negative-results/','/ai-discovery/crystal-split/',
+  '/industry/formability/','/industry/electrical-steel/','/industry/bearing-steel/'
+ ])
+ const all=JSON.parse(read('dist/catalog.json')).map(([p])=>p).filter(p=>paths.includes(p))
+ assert.deepEqual(all,paths)
+})
+
+for(const {article,series,slug,index} of pages)test('First chapter · '+slug,()=>{
+ const paper=JSON.parse(read('introductions/'+slug+'.json'))
+ const chapter=series.chapters[index]
+ const pos=chapter.articles.indexOf(article)
+ const path=pagePath(article)
+ const prose=paper.ja.filter(line=>!/^[#@=]/.test(line)).join('').replace(/\s|\{[^}]*\}/gu,'')
+ assert.ok(prose.length>=4500&&prose.length<=5500)
+ const markers=lines=>lines.filter(line=>/^[@=]/.test(line))
+ assert.deepEqual(markers(paper.ja),markers(paper.en))
+ assert.equal(Object.keys(paper.figures).length,4)
+ assert.ok(Object.keys(paper.sources).length>=8)
+ const rows=learn[path.slice(0,-1)]
+ assert.equal(rows.length,3)
+ for(const lang of ['ja','en']){
+  const root=lang==='ja'?'/':'/en/'
+  const html=read('dist'+root+path+'index.html')
+  const body=html.split('<article>')[1].split('</article>')[0]
+  const toc=read('dist'+root+pagePath(series.id)+'index.html')
+  assert.ok(toc.includes('href="'+root+path+'"'))
+  const link=(id,rel)=>assert.ok(body.includes('rel="'+rel+'" href="'+root+pagePath(id)+'"'))
+  link(chapter.articles[pos-1]??series.introArticle,'prev')
+  if(chapter.articles[pos+1])link(chapter.articles[pos+1],'next')
+  assert.ok(body.includes('href="'+root+pagePath(series.id)+'#'+chapter.id+'"'))
+  assert.match(body,/<section id="section-1"><h2>[^<]+<\/h2>\s*<p>[^\n]+?<\/p><div class="learn">/)
+  for(const [target,ja,en] of rows){
+   assert.ok(body.includes('href="#'+target+'">'+(lang==='ja'?ja:en)+'</a>'))
+   assert.ok(body.includes('id="'+target+'"'))
+  }
+  const equations=[...body.matchAll(/<math display="block">(.*?)<\/math><small>\((\d+)\)<\/small>/gs)]
+  assert.equal(equations.length,paper[lang].filter(s=>s.startsWith('=')).length)
+  equations.forEach(([,formula,n],i)=>{
+   assert.equal(+n,i+1)
+   assert.doesNotMatch(formula,/[ぁ-んァ-ヶ一-龥]/)
+  })
+  assert.equal((body.match(/class="fig-no"/g)||[]).length,4)
+  assert.equal((body.match(/class="refs figure-sources"/g)||[]).length,4)
+  assert.equal((body.match(/id="ref-\d+"/g)||[]).length,Object.keys(paper.sources).length)
+  assert.doesNotMatch(body,/[\s。！？.!?]<sup class="data-cite">|<\/sup>[^。！？.!?]/u)
+  assert.equal((body.match(/data-model="/g)||[]).length,1)
+  const model=Object.entries(paper.figures).find(([,f])=>f.kind==='trial')
+  const [id,{args:[,lo,hi,step,start]}]=model
+  const [values]=reading(id,start)
+  assert.deepEqual([...body.matchAll(/<output [^>]+>(.*?)<\/output>/g)].map(x=>x[1]),values.map(String))
+  for(const value of [lo,start,(lo+hi)/2,hi-step,hi]){
+   const [output,widths]=reading(id,value)
+   assert.doesNotMatch(output.join(''),/NaN|Infinity|undefined/)
+   assert.ok(widths.every(w=>w>=0&&w<=100))
+  }
+ }
+})
+
+test('Recalculate published control values independently of the rendered markup',()=>{
+ const result=(id,x)=>reading(id,x)[0]
+ assert.equal(result('pool',0)[1],'1.170 eV')
+ assert.equal(result('pool',1)[1],'0.945 eV')
+ assert.equal(result('pool',12)[1],'0.755 eV')
+ assert.equal(result('notes',6)[1],'87.0%')
+ assert.equal(result('notes',60)[1],'40.0%')
+ assert.equal(result('draw',1)[1],'0%')
+ assert.equal(result('draw',5)[1],'99.84%')
+ assert.deepEqual(result('hole',13),['13.0 mm','30.0%','-1.1 mm','+1.0 mm'])
+ assert.equal(result('angle',45)[1],'0.2500')
+ assert.equal(result('angle',15)[1],result('angle',75)[1])
+ assert.equal(result('angle',90)[1],'0.0000')
+ assert.deepEqual(result('volume',300),['300 mm³','4.98%','0.0100 mm⁻³'])
+})

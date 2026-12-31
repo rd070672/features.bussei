@@ -1,3 +1,4 @@
+import {chapterMath,chapterChart} from './chapter-paper.mjs'
 import {readFileSync} from 'node:fs'
 import {seriesRail} from './series-rail.mjs'
 
@@ -70,11 +71,17 @@ function chart(id,c,refs){
  throw Error('Unknown chart '+id)
 }
 
-export function introduction(page,{t,c,en,href,shareOnX}){
- const {id,photo,introArticle:article}=page
+function introProse(text){
+ return esc(text).replace(/([ny])([ₑ꜀])/gu,(_,x,y)=>x+'<sub>'+(y==='ₑ'?'e':'c')+'</sub>')
+   .replaceAll('Eɡ','E<sub>g</sub>').replaceAll('σw','σ<sub>w</sub>').replaceAll('Hᵥ','H<sub>V</sub>')
+}
+
+export function introduction(page,{t,c,en,href,shareOnX},entry){
+ const {id,photo}=page
+ const article=entry?.article??page.introArticle
  const lang=en?'en':'ja'
- const data=JSON.parse(readFileSync(new URL('./introductions/'+id+'.json',import.meta.url),'utf8'))
- const title=t(page.intro), label=t(page.title), description=c(...page.introSummary)
+ const data=JSON.parse(readFileSync(new URL('./introductions/'+(entry?.slug??id)+'.json',import.meta.url),'utf8'))
+ const title=t(entry?.title??page.intro), label=t(page.title), description=c(...(data.summary??page.introSummary))
  const toc=c('この記事の目次','In this article')
  const links=[]
  const refs=(str,tag='div')=>{
@@ -92,21 +99,21 @@ export function introduction(page,{t,c,en,href,shareOnX}){
      links.push('<a href="#'+section+'">'+heading+'</a>')
      return close+'<section id="'+section+'"><h2>'+heading+'</h2>'
    }
-   if(s.startsWith('='))return equation(s.slice(1))
-   if(s.startsWith('@'))return chart(s.slice(1),c,refs)
+   if(s.startsWith('='))return entry?chapterMath(s.slice(1)):equation(s.slice(1))
+   if(s.startsWith('@'))return entry?chapterChart(s.slice(1),data,c,refs):chart(s.slice(1),c,refs)
    const [,prose,keys]=s.match(/^(.+?)(?:\{([\w ]+)\})?$/)
-   return '<p>'+esc(prose)+'</p>'+refs(keys)
+   return '<p>'+(entry?introProse(prose):esc(prose))+'</p>'+refs(keys)
  }).join('\n')+'</section>'
- const heading=en?title:title.replace(/(新しい結晶構造と、|試作で得た性能を、|量産でどう)/g,'$1<wbr>')
+ const heading=en?title:title.replace(/(新しい結晶構造と、|試作で得た性能を、|量産でどう|実測値と計算値を|合成に失敗した|記録が抜けると|似た結晶を|学習用と評価用に|分けると|自動車用鋼板の|強さと成形性を|電磁鋼板の|結晶方位は|モーターの鉄損に|軸受鋼の介在物を|どこまで)/g,'$1<wbr>')
  const credit='<p>'+c('表紙','Cover')+' · <a href="'+photo.source+'">'+esc(photo[lang])+'</a> · '+esc(photo.author)+' ('+photo.year+') · Wikimedia Commons · <a href="'+photo.terms+'">'+photo.license+'</a>'+c('（切り抜き、紺色の重ね合わせ）',' (cropped with a navy overlay)')+'</p>'
- return {description,html:`<main class="bussei-frame story issue-intro ${id} reader">
+ return {description,html:`<main class="bussei-frame story issue-intro ${id} reader${entry?' chapter-paper':''}">
  <div class="reader-tools">
  <details class="series-index"><summary>${c('記事一覧','Articles')}</summary><nav aria-label="${label}"><a class="rail-title" href="${href(id)}">${label}</a>${seriesRail(id,article,t,c,href)}</nav></details>
  <details class="outline"><summary>${toc}</summary><nav aria-label="${toc}"><div class="rail-title">${toc}</div>${links.join('')}<a href="#related">${c('関連ページ','Related reading')}</a><a href="#sources">${c('出典','Sources')}</a></nav></details>
  </div>
  <div class="story-content">
  <!--article-path-->
- <article><div class="feature-cover"><div class="copy"><div class="kicker" data-number="0"><b>${page.introDate.replaceAll('-','.')}</b></div><h1>${heading}</h1><p>${esc(description)}</p></div><img src="/${page.art}" width="${photo.width}" height="${photo.height}" alt="${esc(photo[lang])}">${shareOnX(article,title)}</div>
+ <article><div class="feature-cover"><div class="copy"><div class="kicker" data-number="${entry?entry.index+1:0}"><b>${(entry?.date??page.introDate).replaceAll('-','.')}</b></div><h1>${heading}</h1><p>${esc(description)}</p></div><img src="/${page.art}" width="${photo.width}" height="${photo.height}" alt="${esc(photo[lang])}">${shareOnX(article,title)}</div>
  <div class="column">
  ${sections}
  <aside><h2 id="sources">${c('出典','Sources')}</h2><!--bibliography--><p>${c('資料は2026年12月31日に確認しました。図表は独自に作成し、条件と計算手順を本文と図注に示しました。','Sources checked on 31 December 2026. Original diagrams and charts. The text and captions give the assumptions and calculations.')}</p>${credit}</aside>

@@ -1,0 +1,256 @@
+{
+  "summary": [
+    "検査で見つけたどの粒よりも大きい粒が、鋼の割れ目に残っていました。車輪を支える軸受を例に、鋼の清浄度をどう測るか考えます。",
+    "A steel sample broke at a particle larger than any seen in the inspection. What does it take to measure the cleanliness of steel for wheel bearings?"
+  ],
+  "sources": {
+    "mu": [
+      "https://www.jstage.jst.go.jp/article/tetsutohagane1955/79/12/79_12_1380/_article",
+      "村上・鳥山『鉄と鋼』79 (1993) 1380、式1・図2、4・表2、4",
+      "Murakami & Toriyama, Tetsu-to-Hagané 79 (1993) 1380, Eq. 1, Figs. 2, 4 and Tables 2, 4"
+    ],
+    "pore": [
+      "https://www.jstage.jst.go.jp/article/tetsutohagane/94/1/94_1_13/_article",
+      "高炭素クロム軸受鋼の転がり疲れにおける内部欠陥からのき裂発生挙動『鉄と鋼』94 (2008) 13",
+      "Crack initiation from internal defects under rolling contact, Tetsu-to-Hagané 94 (2008) 13"
+    ],
+    "wec": [
+      "https://www.mdpi.com/2075-4701/13/6/1113",
+      "Confirming Debonding of Non-Metallic Inclusions, Metals 13 (2023) 1113, Figs. 8, 11–12"
+    ],
+    "chem": [
+      "https://doi.org/10.1002/srin.70460",
+      "Effects of Al and Ca Addition on Nonmetallic Inclusions and Rolling Contact Fatigue Life in GCr15 Bearing Steel, Steel Research International (2026), abstract"
+    ],
+    "types": [
+      "https://www.chinamet.cn/zgyj/en/article/doi/10.13228/j.boyuan.issn1006-9356.20240144",
+      "Chen et al., China Metallurgy 34 (2024) 103–112, inclusion types in rotating bending"
+    ],
+    "ju": [
+      "https://doi.org/10.13228/j.boyuan.issn1000-7571.012978",
+      "Ju et al., Metallurgical Analysis 46 (2026) 61–67, extreme values on 24 inspection surfaces, abstract"
+    ],
+    "ut": [
+      "https://www.nsk.com/jp-ja/tools-resources/research-and-development/technical-review/2026/nsk-ut/",
+      "日本精工、NSK Technical Review No.2623 (2026)、図5、7、8",
+      "NSK Technical Review No. 2623 (2026), Figs. 5, 7, 8"
+    ],
+    "micro": [
+      "https://www.nsk.com/jp-ja/tools-resources/research-and-development/technical-review/2026/micro-ut/",
+      "日本精工、NSK Technical Review No.2601 (2026)、図10〜13",
+      "NSK Technical Review No. 2601 (2026), Figs. 10–13"
+    ],
+    "rate": [
+      "https://www.nsk.com/jp-ja/tools-resources/abc-bearings/dynamic-load-ratings-and-fatigue-life/",
+      "日本精工「基本動定格荷重と疲れ寿命」",
+      "NSK, Basic dynamic load ratings and fatigue life"
+    ],
+    "release": [
+      "https://www.nsk.com/jp-ja/company/news/2024/nsk-extends-basic-rating-life-estimated-life-of-rolling-bearings/",
+      "日本精工「転がり軸受の基本定格寿命（計算寿命）を延長」2024年7月1日",
+      "NSK, Extension of basic rating life, July 1, 2024"
+    ],
+    "drag": [
+      "https://www.jstage.jst.go.jp/article/isijinternational/62/8/62_ISIJINT-2022-079/_html/-char/en",
+      "Role of Interfacial Properties in the Evolution of Non-metallic Inclusions in Liquid Steel, ISIJ International 62 (2022)"
+    ],
+    "pois": [
+      "https://itl.nist.gov/div898/handbook/eda/section3/eda366j.htm",
+      "NIST/SEMATECH e-Handbook, 1.3.6.6.19, Poisson Distribution"
+    ]
+  },
+  "ja": [
+    "## 顕微鏡に映らなかった大きな粒",
+    "鋼の断面を磨き、顕微鏡で40か所を調べた。鋼に混じった異物の大きさは、どれも6 µm以下だった。ところが同じ種類の鋼で試験片を作り、繰り返し曲げて折ってみると、破面に7.8 µmの粒が残っていた。検査で見落としたのだろうか。{mu}",
+    "車のタイヤと一緒に回る車輪の中心部を支える軸受には、鋼の輪と、その間を転がる玉やころがある。車の重さを受け止めるのは、玉やころが輪に触れるごく小さな面だ。タイヤが回るたびに、鋼の中の同じ場所が何度も荷重を受ける。そこにある一粒からき裂が伸び、やがて表面がうろこ状にはがれることがある。これが軸受の寿命を決める損傷の一つ、内部を起点とするはく離だ。{micro}",
+    "鋼の中に残った酸化物や硫化物などを非金属介在物という。冒頭の数字は、村上敬宜と鳥山寿之が調べた高炭素クロム軸受鋼、SUJ2の超清浄鋼に出てくる。顕微鏡の一視野は0.075 mm²。40視野を合わせても3 mm²しかない。しかも研磨面を出すとき、一粒のちょうど真ん中を切れるとは限らない。大きな球でも端をかすめて切れば、小さな円に見える。{mu}",
+    "破面には別の偏りがある。破壊のきっかけになった粒を選んで見ているのだ。破面に魚の目のような丸い模様が現れ、その中心を拡大すると粒が見える。二つの検査が同じ答えになる理由はない。では、車輪を支える鋼の品質を知りたいとき、どちらの大きさを使えばよいのか。{mu}",
+    "## 玉に押された鋼の中で、き裂はどこに開くか",
+    "玉を鋼板に押しつけると接触部はへこむ。表面を押す力は圧縮だから、き裂の両側もぴたりと閉じそうに思える。ところが、深さの違う二つの層が同じだけ横に広がれるわけではない。周囲の鋼が変形を拘束するからだ。面に垂直な力に加えて、隣り合う層をずらそうとするせん断応力が生じる。玉が近づいて通り過ぎると、一点で受けるせん断応力の向きも変わる。{pore micro}",
+    "そこに小さな空孔を置いてみよう。空孔の内壁から向こうへは力を伝えられない。力はその縁を回り込み、場所によっては縁に沿って鋼を引き伸ばす。SUJ2の内部に人工的に空孔を作った実験では、転がり接触を繰り返したあとで試験片を割り、隠れていたき裂の面を露出させた。応力解析と突き合わせると、空孔の周りに生じた引張応力で、き裂の両面が離れる向きに割れ始めていた。これをモードⅠと呼ぶ。{pore}",
+    "@origin",
+    "実物の粒は空孔とは違い、鋼に密着している間は界面を通じて力を伝えられる。粒と鋼の弾性率が違えば、同じだけひずませるのに必要な応力も違う。界面の一部が離れると、残った接合部が力を負担し、離れた部分の端に応力が集中する。粒の外形が同じでも、界面がどこまでつながっているかで、き裂の起点となる欠陥の大きさが変わる。{pore wec}",
+    "転がり接触を受けた軸受の断面を調べた2023年の研究には、組織を腐食して観察すると白く見える領域を伴うき裂が登場する。長いき裂の起点とみられた介在物は長さがわずか2〜5 µmで、多くが軌道面から350〜500 µmの深さに集まっていた。これは断面に現れた長さで、冒頭の寸法とは測り方が違う。小さな粒ならどの深さにあっても無害だとは言えない。{wec}",
+    "## 粒の投影面積が4倍なら、疲労限度はどうなるか",
+    "細長い粒を端から見れば点に、横から見れば棒に近い。破壊に効く大きさを考えるには、どちらを向いて力を受けるかを決めなければならない。村上らが回転曲げ試験で使ったのは、引張りの主応力に垂直な面に粒を投影したときの面積Aだ。その平方根を一辺とする正方形に置き換えれば、形がいびつな粒にも、長さの単位を持つ一つの数字を割り当てられる。冒頭の6 µmと7.8 µmはこの一辺に相当する。{mu}",
+    "長さをsとする。引張りと圧縮の振幅が等しく、欠陥が鋼の内部にあるとき、ビッカース硬さHᵥと疲労限度の推定値σwの関係を原報から書き出すと次のようになる。単位はsがµm、硬さには通常のHVの数値を使い、応力はMPaで得る。{mu}",
+    "=size",
+    "=limit",
+    "例えば硬さを750に固定し、sが10 µmから20 µmに倍増したとする。投影面積は100 µm²から400 µm²になる。式から得る疲労限度は約925 MPaから約824 MPaへ下がる。差は約11％だ。面積の変化に比べて小さく見えるが、仮に850 MPaの応力を繰り返し加えるなら、一方では推定した限度の下に、他方では上に来る。{mu}",
+    "冒頭の7.8 µmの粒でも確かめてみよう。原報の表2にある試験片HEは硬さ754で、表面から250 µmのところに粒があった。丸めた数値を式に入れると約968 MPa、表にある推定値は969 MPaだ。実際に折れたときの表面の公称応力は1,029 MPaだが、曲げでは中心に近いほど応力が小さい。粒の位置での値は965 MPaだった。推定した限度をわずかに下回っていても、この試験片は折れている。{mu}",
+    "六乗根という弱い依存性は実験から得られた。鋼を硬くすると、き裂の先端で塑性変形が起こりにくくなる。一方、同じ応力でもき裂が長いほど先端の狭い領域に変形が集中し、先へ伸びやすくなる。硬さだけで疲労強度を整理しにくい高強度鋼で、両者を一緒に扱う意味がここにある。{mu}",
+    "この計算で求めたのは回転曲げの応力振幅の目安だ。実際の試験片には研磨などによる残留応力があり、深さで応力振幅も変わる。論文の疲労試験でも、何回で折れるかには大きなばらつきがあった。玉の下を移動する三次元の応力場に850 MPaを当てはめて、軸受が何回転もつと読み替えることはできない。{mu pore}",
+    "## 100本の中で一番大きな粒を予測する",
+    "冒頭の40視野に戻ろう。視野の中で最大の粒を一つ選び、40個の値を小さい順に並べる。例えば値が小さい方から数えて36番目なら、視野のおよそ9割では最大の粒がその値以下だったと読める。注目するのは一粒ずつの分布から、同じ広さの区画ごとの最大値の分布へと変わった。ここから先は、広い面積を調べるほど大きな粒に出会いやすくなることを利用する。{mu}",
+    "ある大きさ以下に収まる確率が一視野で99％だったとしよう。互いに独立な100視野ですべてが収まる確率は、0.99を100回掛けた約37％。一つでもそれを超える確率は約63％に上る。鋼の製法を少しも変えていないのに、検査する範囲を変えただけで「まれにしか現れない粒」の意味が変わる。",
+    "村上らは、視野ごとの最大値が極値確率紙の上でほぼ直線に並ぶことを利用し、高い応力を受ける試験片の体積に合わせて予測を延ばした。表の左は鋼中の酸素量が8 ppmの清浄鋼、右は5 ppmの超清浄鋼だ。いずれも1本当たりの危険体積、すなわち破壊に関わるとみなした領域の体積は274.5 mm³でそろえてある。{mu}",
+    "@extreme",
+    "同じ本数なら、酸素量の少ない鋼で最大寸法の予測値は小さい。ところが超清浄鋼を100本まとめて見ると22.5 µmに達し、清浄鋼1本の20.1 µmを上回る。工場の出荷量が100倍になったとき、最大寸法の記録が更新されたというだけでは、鋼の品質が落ちたとは判断できない。{mu}",
+    "極値を遠くまで予測するほど、直線を延ばしてよいかが問題になる。2026年にJuらは24の検査面から予測し、再帰期間が50の場合を抜き取りで確かめた。この期間は時間の単位ではなく、目安の寸法を超える最大値が平均何区画に一度現れるかを表す。点状の粒では予測した直径28.77 µmに対し、実測は約28.2 µm。ところが酸化アルミニウム系の介在物の長さは予測151.07 µmに対して約188 µmだった。粒の種類と寸法の定義を分けて初めて、どこで予測が外れたのかが見える。{ju}",
+    "## 鋼をきれいにしたのに大きな酸化物が残る",
+    "製鋼所では、溶けた鋼の中で酸素と反応しやすい元素を加え、できた酸化物を浮かせて取り除く。アルミニウムを使えばアルミナが生じる。酸素が鋼に溶けた状態から酸化物になった時点では、まだ鋼の中にある。反応で生まれた粒が浮き上がり、鋼の上のスラグに取り込まれて初めて鋼から離れる。{ut chem}",
+    "小さくすれば解決するとも限らない。静かな液体の中で球が十分ゆっくり浮くとき、浮力と重力の差は半径の3乗に比例する。粘性による抵抗は半径と速さに比例するので、両者が釣り合う速さは半径の2乗に比例する。半径が半分の粒は、同じ高さまで浮くのに4倍の時間がかかる。実際の溶鋼には流れがあり、粒は衝突して集まる。小さいまま鋼に残したいのか、集めて浮かせて取り除きたいのかで、望ましい大きさは逆にもなる。{drag}",
+    "2026年に発表された軸受鋼GCr15の実験では、カルシウムとアルミニウムの合金を加えた二つの溶鋼で、硫化マンガンがカルシウムを含む丸い硫化物に変わり、介在物の平均寸法が小さくなった。それでも転がり疲労の寿命を制限したと著者らが考えたのは、外から混入した大きな粒、特に酸化物だった。多くの小さな粒の姿を変える処理が、別の経路で入ってきた少数の大きな粒にも効くとは限らない。{chem}",
+    "同じ鋼種でも、Chenらが2024年に報告した回転曲げ試験では、数が多く粗大な硫化物が破面の起点には現れず、酸化物と硫化物が複合した粒が最も多くの破壊に関わった。母材を調べて得た粒の種類別の内訳と、破面の起点で調べた内訳を見比べると、工程のどこを先に改良するかを絞り込める。{types}",
+    "## ゼロ個という検査結果には体積が要る",
+    "では、ある寸法以上の粒が一つも見つからなかったら、どれほど安心できるだろう。試しに、その粒が1 mm³当たり平均λ個の割合で一様に、互いに独立に現れると仮定する。体積Vの中の個数Nがポアソン分布に従うとき、一つもない確率は次のようになる。{pois}",
+    "=zero",
+    "仮に100 mm³に平均1個なら、10 mm³を調べても約90％の確率でゼロ個だ。300 mm³まで広げるとその確率は約5％になる。検出できる粒をすべて数えたとしても、何も見つからないことがこれほどある。下の図では、検査する体積だけを変えてみよう。",
+    "@volume",
+    "逆にゼロ個だったとき、どの程度の密度までなら観測と両立するかを考える。ゼロ個になる確率がちょうど5％のところに線を引くと、密度の片側95％信頼上限は、約3を検査体積で割った値となる。例えば300 mm³を検査したときは約0.010個/mm³だ。粒が特定の場所に群れていたり、深い場所で見落としたりすれば、この上限をそのまま使う根拠が崩れる。",
+    "日本精工の技術報告には、水中で棒鋼を回し、長手方向に探触子を動かして超音波を入れる方法が登場する。介在物と鋼との境界では音の伝わり方が変わり、一部が反射して戻る。同じ大きさの粒でも、焦点からずれたり、深くまで往復して音が弱まったりすれば、画面に現れる像は変わってしまう。そこで反射を記録した位置で棒鋼を切り、磨いて現物と照合した。{ut micro}",
+    "報告にある検出例は約50 µmで、調べた体積は小形軸受の数千個分に及ぶ。冒頭の7.8 µmの粒まで一つ残らず見えるという意味ではない。広い範囲でまれな大きな粒を探す超音波と、数µmの粒の組成や界面まで追う顕微鏡では、得意な仕事が違う。{micro wec}",
+    "## 車輪を支える軸受の何を保証するのか",
+    "日本精工は、棒鋼の検査で得た分布を軸受1個分の最大寸法の分布に変換し、微小な穴を設けた軌道輪の試験などから得た寿命との関係を使った。そこから玉軸受6206を30個作った場合の寿命のばらつきを予測し、同じ鋼材から実際に製作した30個の耐久試験と比べた。照合したのは集団の中でどのくらい早くはく離するものがあるかであって、特定の1個がいつ壊れるかを当てたわけではない。{micro release}",
+    "カタログに出てくる基本定格寿命L₁₀は、同じ条件で使った同じ軸受の90％が転がり疲れによるはく離を起こさずに回れる総回転数だ。2024年に日本精工が発表したラジアルころ軸受の「最大2倍」は、荷重の定格を改めた結果、計算上の寿命がどう変わるかを表す。玉軸受30個の実験で寿命が倍になったという数字ではない。{rate release}",
+    "@sizes",
+    "軸受鋼の介在物はどこまで小さくできたのか。冒頭の鋼で答えるなら、3 mm²の研磨面では6 µm以下、回転曲げで割れた一例では7.8 µm、試験片100本に含まれる最大寸法の予測は22.5 µmだ。製鋼の工程を改めたら、まず観察面積と試験片の本数をそろえて、三つの数字を測り直したい。研磨面で粒が小さくなったとき、同じ荷重で割れた試験片の起点まで小さくなっているだろうか。{mu}"
+  ],
+  "en": [
+    "## A particle larger than any in the survey",
+    "A survey of 40 fields on polished steel found no particles larger than 6 µm. Yet a specimen of the same grade fractured under repeated bending at a particle measuring 7.8 µm. Did the inspector miss it?{mu}",
+    "A wheel bearing carries the weight of a car through small patches where balls or rollers touch steel rings. Each pass loads the steel beneath the track again. A crack can grow from a particle below the surface until a flake breaks away. This form of damage, known as subsurface-initiated spalling, can end a bearing’s service life.{micro}",
+    "Oxides, sulfides and other nonmetallic particles left in steel are known as inclusions. The opening example comes from Murakami and Toriyama’s high-cleanliness SUJ2 bearing steel. Each field covered 0.075 mm², for a total of just 3 mm². A polished plane can also graze the edge of a large sphere and leave a small circle in the image.{mu}",
+    "A fracture surface selects particles in a different way. The particle at the centre of a circular “fish-eye” mark is there because a crack started at it. Which measurement should we use to judge the quality of the steel in a wheel bearing?{mu}",
+    "## How can a crack open under compression?",
+    "A ball pressing into a steel plate might seem certain to squeeze a crack shut. But adjacent layers cannot spread sideways by the same amount. The surrounding material constrains them. The stress field includes shear as well as compression, and a component of that shear reverses as a ball approaches and passes.{pore micro}",
+    "Imagine a pore in that field. Its free wall cannot carry traction across the gap. The load flows around the rim and can put part of it in tension. Researchers introduced pores into SUJ2, applied repeated rolling contact, then broke the specimens open to expose the early cracks. Comparison with a stress analysis indicated that local tension had opened the cracks in mode I.{pore}",
+    "@origin",
+    "An inclusion can transmit load while it remains bonded. A difference in elastic modulus means that matching the strain requires different stresses. Partial separation transfers load to the remaining bond and concentrates stress at the end of the gap. Equally large particles can therefore present cracks with different starting conditions.{pore wec}",
+    "A 2023 study of a bearing under rolling contact examined cracks bordered by material that appeared white after etching. Inclusions associated with the longest of these cracks were only 2–5 µm long. Most lay 350–500 µm below the raceway. The authors measured lengths in a section, a different quantity from the one in the opening example. Even small particles merit attention at particular depths.{wec}",
+    "## What if the projected area quadruples?",
+    "A slender inclusion looks like a dot end-on and a rod from the side. In rotating bending, Murakami and Toriyama used the area A projected onto a plane normal to the maximum tensile principal stress. The side of a square with that area gives an irregular particle a single length. The 6 and 7.8 µm values in the opening are lengths of this kind.{mu}",
+    "Let s denote this length. For a fully reversed cycle at an internal defect, the original empirical relation estimates the fatigue limit from s in µm and the numerical Vickers hardness. It gives stress in MPa.{mu}",
+    "=size",
+    "=limit",
+    "At HV 750, increasing s from 10 to 20 µm raises the projected area from 100 to 400 µm². The estimated limit falls by about 11%, from roughly 925 to 824 MPa. A stress amplitude of 850 MPa would lie below one estimate and above the other.{mu}",
+    "Try the 7.8 µm inclusion from the opening. Specimen HE in Table 2 had HV 754 and an inclusion 250 µm below the surface. Substituting the rounded inputs gives about 968 MPa, close to the tabulated estimate of 969 MPa. The nominal surface amplitude at fracture was 1,029 MPa. Because bending stress decreases towards the centre, the amplitude at the inclusion was only 965 MPa. This specimen failed even slightly below the estimated limit.{mu}",
+    "The weak, sixth-root dependence is empirical. A harder matrix resists plastic flow at the crack tip. At a given applied stress, a longer crack intensifies the local stress field and can drive further growth. The competition helps explain why hardness alone is a poor guide to the fatigue strength of these steels.{mu}",
+    "This estimate concerns stress amplitude in rotating bending. Residual stress from finishing and the change in amplitude with depth both matter. The experiments showed substantial scatter in cycles to fracture. An amplitude of 850 MPa cannot tell us how many revolutions a bearing will survive under a moving three-dimensional contact field.{mu pore}",
+    "## The largest inclusion in a hundred specimens",
+    "Return to the 40 fields. Take the largest inclusion in each one and sort those 40 values. At the 36th value about nine fields out of ten had a maximum at or below it. This is a distribution of maxima over equal fields. Its tail tells us how the odds of finding a large inclusion change when we inspect more material.{mu}",
+    "Suppose a field has a 99% chance of containing nothing above a given size. Across 100 independent fields the chance that all meet the condition is 0.99 to the power of 100, about 37%. The chance of at least one exceedance is about 63%, even though the steelmaking process has not changed.",
+    "The field maxima lay close to straight lines on extreme-value probability paper. The authors extrapolated to the volume of steel exposed to high stress. Both grades had a stressed volume of 274.5 mm³ per specimen. The steels contained 8 and 5 ppm oxygen, respectively.{mu}",
+    "@extreme",
+    "At equal counts the lower-oxygen heat has the smaller predicted maximum. Across 100 specimens of that cleaner steel, however, the estimate reaches 22.5 µm, above the 20.1 µm for a single specimen of the other grade. A new record after a hundredfold increase in shipments need not signal a decline in quality.{mu}",
+    "How far can the line be extended? In 2026 Ju and colleagues used 24 inspection surfaces and checked a return period of 50 by further sampling. A return period counts how many fields on average separate maxima exceeding the target. For point-like inclusions the predicted diameter was 28.77 µm and the observation about 28.2 µm. For alumina inclusions the predicted length was 151.07 µm and the observation about 188 µm. Keeping the two size definitions separate reveals where the extrapolation missed.{ju}",
+    "## Why large oxides can survive refining",
+    "Steelmakers add elements that bind dissolved oxygen. Aluminium, for example, forms alumina. The oxygen has changed chemical form but is still in the steel until the particles float out and enter the overlying slag.{ut chem}",
+    "For a sphere rising slowly through a still liquid, the net buoyant force scales with the cube of the radius. Viscous drag scales with radius times speed. Balancing the two gives a terminal speed proportional to radius squared. Halving the radius quadruples the time to rise the same distance. Molten steel also flows and particles collide. Small particles may be preferable in the final product, yet larger aggregates can be easier to float out during processing.{drag}",
+    "A 2026 study of GCr15 bearing steel examined two heats treated with a calcium–aluminium alloy. Manganese sulfide gave way to globular calcium-bearing sulfides and the mean size fell. The authors still identified large exogenous particles, particularly oxides, as limiting rolling contact fatigue life. A treatment that changes numerous small particles may leave a few large ones from a different source intact.{chem}",
+    "In a 2024 rotating-bending study of the same steel grade, Chen and colleagues found no fracture origins at the abundant, coarse sulfides. Mixed oxide–sulfide inclusions accounted for the most failures. Comparing the populations in the stock and at fracture origins helps identify which process to improve first.{types}",
+    "## A zero count needs a volume",
+    "Suppose inclusions above a specified size occur independently and uniformly at a mean rate λ per cubic millimetre. If their count N in a volume V is Poisson distributed, the probability of observing none takes a simple form.{pois}",
+    "=zero",
+    "At one particle per 100 mm³ on average, a survey of 10 mm³ has about a 90% chance of finding none. At 300 mm³ the chance drops to about 5%, even with perfect detection. Change the inspection volume below.",
+    "@volume",
+    "We can invert the calculation after a zero count. Setting the probability of zero to 5% gives a one-sided 95% upper confidence limit on density of about three divided by the inspected volume. At 300 mm³ that is about 0.010 per mm³. Clustering or missed particles at depth would invalidate the calculation.",
+    "NSK describes rotating a steel bar under water while a probe moves along its length. A change in acoustic properties at an interface reflects part of the sound. Defocus or attenuation along a deeper return path alters the echo from a particle of a given size. Engineers cut and polished the bar at recorded positions to compare echoes with the actual inclusions.{ut micro}",
+    "The report describes detection at around 50 µm and a surveyed volume equivalent to thousands of small bearings. It does not establish detection of every 7.8 µm inclusion. Ultrasound surveys large volumes for rare, large particles. Microscopy resolves the chemistry and interfaces of much smaller particles.{micro wec}",
+    "## What a bearing life rating tells us",
+    "NSK converted bar inspection data into a distribution of maximum sizes per bearing and drew on tests of rings with small drilled holes to relate defects to life. The team predicted the life distribution for 30 type 6206 ball bearings and compared it with tests on 30 bearings made from the same steel. The comparison concerns early failures in a population. It cannot date the failure of a particular bearing.{micro release}",
+    "Basic rating life L₁₀ is the number of revolutions that 90% of identical bearings under identical conditions can complete without rolling fatigue spalling. NSK’s 2024 announcement of up to twice the calculated life concerned revised load ratings for radial roller bearings. It was not a doubling of the measured lives of the 30 ball bearings.{rate release}",
+    "@sizes",
+    "How small were the inclusions in our opening steel? At most 6 µm on 3 mm² of polished sections, 7.8 µm at one fatigue origin and a predicted maximum of 22.5 µm across 100 specimens. After a change in steelmaking, repeat the comparison at the same inspection area and specimen count. If the largest particles on polished sections shrink, do the ones at fracture origins under the same load shrink too?{mu}"
+  ],
+  "figures": {
+    "origin": {
+      "kind": "diagram",
+      "title": [
+        "鋼の内部で力が回り込む",
+        "How a pore redirects the load"
+      ],
+      "caption": [
+        "軌道面に垂直な断面の模式図。空孔の縁の局所的な引張りを拡大した。寸法と応力は縮尺によらない。",
+        "Schematic section normal to the raceway with local tension at a pore. Geometry and stress are illustrative."
+      ],
+      "refs": "pore wec",
+      "args": []
+    },
+    "extreme": {
+      "kind": "table",
+      "title": [
+        "本数に応じた最大寸法の予測",
+        "Estimated maxima by specimen count"
+      ],
+      "caption": [
+        "村上・鳥山の表4。試験片群の中で最も大きな介在物の投影面積の平方根。",
+        "Table 4 of Murakami and Toriyama. Square root of the projected area of the largest inclusion across each group."
+      ],
+      "refs": "mu",
+      "args": [
+        [
+          "試験片|Specimens",
+          "SUJ2 (N) · 8 ppm",
+          "SUJ2 (H) · 5 ppm"
+        ],
+        [
+          [
+            "1",
+            "20.1 µm",
+            "17.5 µm"
+          ],
+          [
+            "10",
+            "22.8 µm",
+            "20.0 µm"
+          ],
+          [
+            "100",
+            "25.5 µm",
+            "22.5 µm"
+          ]
+        ]
+      ]
+    },
+    "volume": {
+      "kind": "trial",
+      "title": [
+        "粒に出会わない確率",
+        "The chance of finding no inclusions"
+      ],
+      "caption": [
+        "計算例。平均密度は0.01個/mm³。上限値はゼロ個を観測したと仮定して別に計算する。",
+        "Illustration at a density of 0.01/mm³. The upper bound is calculated separately for an observed count of zero."
+      ],
+      "refs": "pois",
+      "args": [
+        "検査体積|Volume inspected",
+        10,
+        600,
+        10,
+        300
+      ]
+    },
+    "sizes": {
+      "kind": "bars",
+      "title": [
+        "同じ鋼の三つの大きさ",
+        "Three sizes for the same steel"
+      ],
+      "caption": [
+        "SUJ2 (H)。初めの二つは実測で、一つ目は上限。100本分は極値統計による予測。",
+        "SUJ2 (H). The first value bounds the survey observations. The second is a measured origin. The third is an extrapolation."
+      ],
+      "refs": "mu",
+      "args": [
+        25,
+        " µm",
+        [
+          [
+            "40視野で6以下|40 fields, at most",
+            6
+          ],
+          [
+            "破面の一例|One fracture origin",
+            7.8
+          ],
+          [
+            "100本の予測|100 specimens, predicted",
+            22.5
+          ]
+        ]
+      ]
+    }
+  }
+}

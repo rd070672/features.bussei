@@ -124,7 +124,13 @@
           "実測値と計算値を一緒に学習してよいか",
           "合成に失敗した記録が抜けると何が変わるか",
           "似た結晶を学習用と評価用に分けると何が起きるか"
-        ]
+        ],
+        "articles": [
+          "ai-discovery-fidelity",
+          "ai-discovery-negative-results",
+          "ai-discovery-crystal-split"
+        ],
+        "date": "2026-12-31"
       },
       {
         "id": "prediction",
@@ -187,7 +193,13 @@
           "自動車用鋼板の強さと成形性をどう両立するか",
           "電磁鋼板の結晶方位はモーターの鉄損にどう響くか",
           "軸受鋼の介在物をどこまで小さくできるか"
-        ]
+        ],
+        "articles": [
+          "industry-formability",
+          "industry-electrical-steel",
+          "industry-bearing-steel"
+        ],
+        "date": "2026-12-31"
       },
       {
         "id": "chips",

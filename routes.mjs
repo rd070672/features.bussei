@@ -32,6 +32,9 @@ for(const {article,id} of futureStories)add(article,'future/'+id)
 const planned=read('preview-plan.json')
 export const introductions=planned.filter(s=>s.id!=='products'&&s.introArticle)
 for(const s of introductions)add(s.introArticle,s.id+'/introduction')
+export const chapterPages=introductions.flatMap(series=>series.chapters.flatMap((ch,index)=>
+  (ch.articles||[]).map((article,i)=>({series,article,index,date:ch.date,title:ch.topics[i],slug:article.slice(series.id.length+1)}))))
+for(const {series,article,slug} of chapterPages)add(article,series.id+'/'+slug)
 const products=planned.find(s=>s.id==='products')
 export const productIntro={article:products.introArticle,id:'introduction',title:products.intro,intro:true,index:-1}
 export const productChapters=products.chapters.filter(c=>c.article||c.articles)
@@ -43,7 +46,7 @@ export const route=id=>routes.get(id)??id
 export const pagePath=id=>id?route(id)+'/':''
 // A path now occupied by an index must never be emitted as a redirect.
 const occupied=new Set(routes.values())
-export const moved=[...routes.keys()].filter(id=>id!=='numbers'&&!introductions.some(s=>s.introArticle===id)&&!numberStories.includes(id)&&!productPages.some(c=>c.article===id)&&id!==introId&&id!==futureIntro&&!futureStories.some(t=>t.article===id)&&!standalone.includes(id)&&!occupied.has(id))
+export const moved=[...routes.keys()].filter(id=>id!=='numbers'&&!introductions.some(s=>s.introArticle===id)&&!chapterPages.some(p=>p.article===id)&&!numberStories.includes(id)&&!productPages.some(c=>c.article===id)&&id!==introId&&id!==futureIntro&&!futureStories.some(t=>t.article===id)&&!standalone.includes(id)&&!occupied.has(id))
 
 export function redirectPage(lang,dest,targets=null){
   const redirect=targets

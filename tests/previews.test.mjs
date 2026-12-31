@@ -4,14 +4,14 @@ import {readFileSync} from 'node:fs'
 import previews from '../preview-plan.json' with {type:'json'}
 
 const read=file=>readFileSync('dist/'+file,'utf8')
-for(const prefix of ['','en/'])test('第4回は全5章を公開、第5・6回は序章を公開 /'+prefix,()=>{
+for(const prefix of ['','en/'])test('第4回は全5章を公開、第5・6回は序章と第1章を公開 /'+prefix,()=>{
   const hub=read(prefix+'index.html')
   const paths=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
   assert.deepEqual(previews.map(p=>p.id),['products','ai-discovery','industry'])
   for(const [i,{id,art,photo,chapters}] of previews.entries()){
     const url='/'+prefix+id+'/'
-    const live=chapters.flatMap(c=>c.article?[c]:c.articles?.map(article=>({id:article.slice(9)}))??[])
-    assert.equal(live.length,id==='products'?15:0)
+    const live=chapters.flatMap(c=>c.article?[c]:c.articles?.map(article=>({id:article.slice(id.length+1)}))??[])
+    assert.equal(live.length,id==='products'?15:3)
     assert.deepEqual(paths.filter(p=>p.startsWith(url)).sort(),[url,url+'introduction/',...live.map(c=>url+c.id+'/')].sort())
     assert.doesNotMatch(hub,/class="shortcuts|章から探す|Browse by chapter/)
     const main=read(prefix+id+'/index.html').split('<main ')[1].split('</main>')[0]
@@ -48,7 +48,7 @@ for(const prefix of ['','en/'])test('第4回は全5章を公開、第5・6回は
         }
       }else if(c.articles){
         assert.equal(c.articles.length,c.topics.length)
-        for(const article of c.articles)assert.ok(main.includes('href="'+url+article.slice(9)+'/"'))
+        for(const article of c.articles)assert.ok(main.includes('href="'+url+article.slice(id.length+1)+'/"'))
       }else assert.ok(!main.includes('href="'+url+c.id+'/'))
       assert.ok(main.includes('id="'+c.id+'"'))
     }

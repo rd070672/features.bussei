@@ -87,6 +87,28 @@
 .issue-intro .feature-cover img{position:absolute;height:100%;width:51%;max-height:none;right:0;top:0;transform:none;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#0009 45%,#000);z-index:-1}
 .issue-intro .feature-cover .copy{width:62%}
 .issue-intro .feature-cover h1:lang(ja){word-break:keep-all}
+.chapter-paper .feature-cover h1:lang(ja){overflow-wrap:anywhere;line-break:strict}
+.chapter-paper figure svg{border-radius:8px;max-width:510px}
+.chapter-paper .numbered-eq math{font-size:clamp(16px,3.55vw,21px)}
+.chapter-paper .column sub{font-size:.72em;line-height:0}
+.chapter-paper table.paper-table{display:table;width:100%;min-width:0;border-collapse:collapse;border:0;margin:12px auto;font-size:16px;line-height:1.55;white-space:normal}
+.chapter-paper .paper-table :is(th,td){text-align:left;padding:11px 12px;border:0;border-bottom:1px solid var(--edge);overflow-wrap:break-word;vertical-align:middle}
+.chapter-paper .paper-table thead th{background:var(--frost);color:var(--sea)}
+.chapter-paper .paper-table tbody th{font-weight:600}
+.chapter-paper :is(#fig-levels,#fig-extreme,#fig-history) :is(th,td):not(:first-child){text-align:right}
+.chapter-paper .paper-flow{padding:0;margin:0;counter-reset:process}
+.chapter-paper .paper-flow li{display:grid;grid-template-columns:32px minmax(100px,20%) 1fr;align-items:baseline;gap:4px 14px;padding:12px 4px;border-bottom:1px solid var(--line);counter-increment:process}
+.chapter-paper .paper-flow li:before{content:counter(process,decimal-leading-zero);color:var(--sea);font-weight:700}
+.chapter-paper .trial label{align-items:center}
+.chapter-paper .trial input:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+@media(max-width:550px){
+ .chapter-paper table.paper-table{font-size:14px}
+ .chapter-paper .paper-table :is(th,td){padding:9px 4px}
+ .chapter-paper #fig-levels .paper-table{font-size:13px}
+ .chapter-paper .paper-flow li{grid-template-columns:26px 1fr}
+ .chapter-paper .paper-flow li:before{grid-row:span 2}
+ .chapter-paper .numbered-eq math{font-size:clamp(14px,4.25vw,19px)}
+}
 .issue-intro .feature-cover h1{width:auto}
 .issue-intro .feature-cover p{width:auto}
 .issue-intro .feature-cover .copy .kicker{display:flex;flex-wrap:wrap;gap:4px 12px}

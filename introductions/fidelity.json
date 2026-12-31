@@ -1,0 +1,238 @@
+{
+  "summary": [
+    "シリコンのバンドギャップに二つの値が並びます。測定温度と計算法をたどり、実験で確かめる候補をどう選ぶか考えます。",
+    "Silicon has two different band gaps in the same table. How do temperature and the choice of calculation affect which solar absorbers we decide to test?"
+  ],
+  "sources": {
+    "mo": [
+      "https://www.osti.gov/servlets/purl/1535827#page=12",
+      "Y. Mo et al. · Assessment of the Tao–Mo nonempirical semilocal density functional in applications to solids and surfaces (2017), Table IV, compilation of 30 semiconductors"
+    ],
+    "si": [
+      "https://www.ioffe.ru/SVA/NSM/Semicond/Si/bandstr.html",
+      "Ioffe Institute · NSM Archive, Si, Band structure and carrier concentration, Basic parameters and temperature dependence"
+    ],
+    "ph": [
+      "https://arxiv.org/abs/1202.3454",
+      "J. Noffsinger et al. · Phonon-assisted optical absorption in silicon from first principles (2012), Figs. 1–3"
+    ],
+    "ks": [
+      "https://arxiv.org/abs/1608.06715",
+      "J. P. Perdew et al. · Understanding Band Gaps of Solids in Generalized Kohn–Sham Theory (2017), fundamental and orbital gaps"
+    ],
+    "chen": [
+      "https://arxiv.org/pdf/2005.04338",
+      "C. Chen et al. · Learning properties of ordered and disordered materials from multi-fidelity data, Nature Computational Science 1 (2021), Figs. 1–2, supplementary dataset 1, DOI 10.1038/s43588-020-00002-x"
+    ],
+    "bench": [
+      "https://arxiv.org/abs/2508.05247",
+      "M. Großmann et al. · Many-body perturbation theory vs. density functional theory (2025), Table 1, DOI 10.1038/s41524-025-01855-4"
+    ],
+    "real": [
+      "https://arxiv.org/pdf/2604.25568",
+      "H. Wang et al. · Benchmarking bandgap prediction in semiconductors under experimental and realistic evaluation settings (2026), Fig. 2 and Supplementary Tables 11–12, preprint"
+    ],
+    "corr": [
+      "https://arxiv.org/pdf/2611.10889",
+      "P. C. Carvalho et al. · A data-driven approach for systematic correction of electronic bandgaps (2026), Fig. 2, application window and Supplementary S1, S7, preprint"
+    ]
+  },
+  "ja": [
+    "## シリコンに二つの正解がある",
+    "太陽電池の吸収層を探している。光を吸って電流を生む半導体の候補を、バンドギャップが1.0〜1.5 eVのものに絞るとしよう。論文の表でシリコンの行を横に読むと、実験の列には1.17 eV、計算の一つには0.72 eVとある。前者なら残り、後者なら落ちる。二つを同じ重みで平均すると0.945 eVだ。私たちは、太陽電池に広く使ってきた材料を、学習データを丁寧にそろえたつもりで候補から外してしまう。{mo corr}",
+    "ここで決めた範囲は候補を選ぶための仮の窓で、太陽電池の合否を分ける規格ではない。それでも、どの列を使ったかで次に作る試料が変わる。しかも、室温のシリコンを測るのなら、実験の列にある1.17 eVもそのままでは高い。まず、装置の前で何を測るつもりなのかを決めよう。{si}",
+    "## 光を当てると何が動くか",
+    "シリコンの薄い板に、波長を少しずつ変えながら光を当てる。長い波長の側から短い方へ進むと、あるところから透過光が弱くなってくる。試料の厚さを測り、表面で反射した分や内部で何度も往復した分を考慮して、光の強さが単位長さ当たりにどれだけ減るかを表す吸収係数を求める。この曲線のどこに印を付けるかが、最初の問題になる。{ph}",
+    "結晶の中で電子がとれる状態を、エネルギーと波数で並べたものがバンド図だ。低温で電子が詰まっている価電子帯の上端と、その上で空いている伝導帯の下端のエネルギー差を考える。電子を励起したあと、もとの場所には電子が一個足りない状態、正孔が残る。この電子と正孔を十分遠くへ離すのに必要なエネルギーが基本ギャップに対応する。{ks}",
+    "ところが、シリコンでは価電子帯の頂上と伝導帯の谷底が、波数の異なる場所にある。近赤外光の光子は、エネルギーを渡せても、二点を結ぶだけの結晶運動量をほとんど渡せない。そこで結晶格子の振動を量子として数えたフォノンが関わる。格子から一つ受け取るか、格子へ一つ放出すれば、電子は波数も変えて谷底の近くに移れる。こうした遷移を間接遷移と呼ぶ。{ph si}",
+    "=phonon",
+    "光子のエネルギーを hν、基本ギャップを Eɡ、関与する振動のエネルギーを ℏΩ とした。バンドの端を結ぶ遷移に限り、電子と正孔の引力をひとまず省いた。格子からエネルギーをもらう場合はマイナス、格子に渡す場合はプラスを使う。低温では、もらえるフォノンの数が少ない。温度を変えると、吸収が始まる位置に加え、低エネルギー側の立ち上がり方も変わる。{ph}",
+    "@gap",
+    "吸収の実験で作る電子と正孔は、互いに引き合ったまま結び付くこともある。この対を励起子という。束縛された分だけ、離れた電子と正孔を作るときよりも小さなエネルギーで光に応答できる。装置で最初に信号が見えた波長をそのまま基本ギャップに読み替えるには、少なくとも、どの遷移を見たか、励起子の寄与をどう扱ったかを知る必要がある。{ph bench}",
+    "## 低温の表を室温で読む",
+    "格子が温まれば原子間隔の平均が変わり、原子が平衡位置のまわりを動く振幅も変わる。電子が感じるポテンシャルが変化するため、バンドの端そのものも動く。フォノンの数が変わって遷移の起こりやすさが変わる効果と、準位の間隔が変わる効果を分けて考えると、温度を記録する意味がよく分かる。{ph si}",
+    "イオッフェ研究所の物性表に、シリコンのギャップの温度依存性を表す経験式が載っている。絶対温度 T をケルビンで入れ、エネルギーを電子ボルトで読む。ゼロ温度への外挿値を E₀、係数を a、温度の尺度を b と書く。{si}",
+    "=varshni",
+    "E₀を1.17 eV、aを毎ケルビン0.000473 eV、bを636 Kとすると、300 Kで引く量は約0.0455 eVになる。したがって室温の目安は約1.125 eVだ。最初の表の実験値と計算値の差は0.45 eVある。仮に温度の取り違えがあったとしても、この式で説明できるのは差の一割ほどにすぎない。{si mo}",
+    "この換算は、最初の表で実験に使った試料の温度を特定したことにはならない。同じ数値が載っていても、低温への外挿、光吸収の解析、別の文献からの転載は別々に記録したい。出典をたどっても温度が見つからない行に、室温を自動で補ってしまうと、あとで温度効果を学習するときに、存在しなかった測定点を一つ増やしてしまう。{si mo}",
+    "## 計算が答えた問いをたどる",
+    "温度の記録がどれだけ効くかは、予測の精度にもよる。同じ式を使うと290 Kで約1.127 eV、310 Kで約1.122 eV。実験ノートにどちらも「室温」とだけ書けば、約5 meVの違いが隠れる。候補を0.1 eV刻みで探す段階では気にならなくても、二つの試料の差が数meVしかないなら話は別だ。同じ温度に戻してもう一度測れば、試料を替えた効果と温度の効果を切り分けられる。{si}",
+    "次に計算の列をたどる。表のPBEは、密度汎関数理論で電子の交換と相関のエネルギーを近似する方法の一つだ。多数の電子が互いに力を及ぼしながら動く問題を、同じ電子密度を与える補助的な一電子問題に写す。こうして得た空の準位の一番下と、占有された準位の一番上の差は計算しやすい。だが、試料に電子を出し入れするときのエネルギー差と、二つの固有値の差を同じものとしてよいだろうか。{ks mo}",
+    "=fund",
+    "式の E は、原子核の位置を固定した系の基底状態の全エネルギーで、括弧の中は電子数だ。中性の系から電子を一個取り出す費用から、同じ中性の系に電子を一個加えたときに得られるエネルギーを引いた。結晶では系を十分に大きくした極限を考える。実際に小さい周期セルを帯電させて計算する場合には、繰り返し置いた電荷の相互作用にも注意が要る。{ks}",
+    "電子数を整数の左右でほんの少し変えたとき、正確な全エネルギーの傾きは一般に左右で違う。通常のコーン・シャム理論では、交換相関ポテンシャルに生じる不連続な変化が、固有値の差だけでは足りない分を担う。局所的な密度とその勾配から作るPBEのような近似には、この飛びを十分に表せないという限界がある。波数空間の分割を細かくしたり、計算の収束条件を厳しくしたりしても解消しない種類の差だ。{ks}",
+    "別の列にあるHSE06は、短距離で非局所的な交換を一部取り込む。軌道に直接作用する演算子を使う一般化コーン・シャム理論になるため、通常の局所ポテンシャルについての議論をそのまま当てはめられない。同じシリコンでこちらは1.21 eVだ。実験に近づいてはいるが、次の物質でも上から同じ幅だけずれるとは限らない。{mo ks}",
+    "@levels",
+    "ガリウムヒ素では、実験の列からPBEの列を引くと1.16 eVになる。シリコンで求めた0.45 eVを一律に足しても、なお0.71 eV足りない。さらにヒ化インジウムのPBEの欄はゼロだ。表を読み込むとき、ゼロをすべて欠測扱いにすれば、この難しい例は消える。逆にゼロをすべて金属の証拠とみなせば、実験では半導体であるものに誤った分類をすることになる。{mo}",
+    "## 件数の多い列が答えを決める",
+    "同じ結晶構造を入力するといつも一つの値を返すモデルを考えよう。実験の行か計算の行かを知らせずに、予測の外れを二乗して足した値が最小になるように調整する。ほかの結晶から受ける制約を無視して、この入力だけならモデルがいちばん好む答えは何か。{mo}",
+    "=pool",
+    "実験値を yₑ、計算値を y꜀、それぞれの件数を nₑ、n꜀ とした。予測値を動かし、二乗誤差の和の傾きがゼロになる点を求めると、式のように件数で重みを付けた平均になる。平均の取り方は損失関数で決まる。絶対値を足すなら中央値なので、多数派の値へもっと急に切り替わる。いずれにも実験を優先するという条件は入っていない。{mo}",
+    "@pool",
+    "計算が九件、実験が一件なら答えは0.765 eVになる。計算の入力ファイルを九つ複製するだけでも数値は同じように動くが、シリコンについて新たに知ったことは何もない。この小さな実験で見ているのは、同じ構造に異なる目的変数を与えた結果だ。本物のニューラルネットワークの予測値を再現する図ではない。{mo}",
+    "そこで、原子の並びに加えて、どの方法で得る値を求めているのかも入力する。Chenらの材料グラフでは、原子を点、近隣との関係を辺として表し、計算法や実験を識別する番号を、学習できる16個の数の組に変換した。番号の大小に精度の順を仮定せず、各方法の特徴を学ぶ仕組みだ。予測のときに実験を指定できるので、計算例を増やしても出力を計算値そのものに合わせる必要はない。{chen}",
+    "原子間距離の変化で軌道の重なりが変わり、結合性と反結合性の状態の分裂が変わる。こうした構造と電子状態の関係の一部は、異なる方法にも共通する。多数の計算でその手がかりを拾い、少数の実験から方法による違いを調整できる余地がある。一方、測定した薄膜のひずみや欠陥が理想結晶の入力から抜けていれば、方法を表す番号だけでその試料の履歴まで知ることはできない。{chen ks}",
+    "## 実験値を隠して試す",
+    "ChenらはPBEの52,348件を利用した。実験データには規則構造の2,703件に加えて、複数の元素が同じ結晶学的な位置を分け合うような不規則構造の278件がある。まず規則構造で、各方法のデータを学習、調整、試験に8対1対1で無作為に分け、試行を六回繰り返した。性能を読むときに見落としやすいのは、試験に使った列がどれかだ。{chen}",
+    "@error",
+    "四種類を併用したモデルで平均絶対誤差の減少幅が約45％に達したのは、HSEの計算値を当てる試験だった。実験値を当てる試験での減少は約22％だ。さらに五種類目として472件のSCANの計算を加えたモデルは、四種類のモデルに及ばなかった。件数の少なさ、材料の偏り、計算条件のどれが効いたかは、同じ結晶に計算を追加するなどして切り分ける必要がある。{chen}",
+    "比較の母集団だけでも順番は変わる。Großmannらのベンチマークでは、計算できた全件で見ると、電子の相互作用を遮蔽まで含めて扱う一回のGW計算の一部が、より軽い近似のmBJより大きな平均絶対誤差を示した。全手法がそろう94物質に限ると、この二つの優劣は逆になった。難しい物質がある列にだけ多ければ、列の平均は計算法の腕前以外も映す。{bench}",
+    "2026年のWangらのプレプリントでは、計算で先に学んでから実験に合わせ直す方法を調べた。無作為分割で、結晶の幾何を扱うLEFTNetなどには事前学習の利点があったが、CGCNNでは多くの学習データ量で最初から実験値を学ぶ方が良かった。この図の指標は相対的な誤差を使う。先ほどの22％と数字だけを並べて勝敗を決めることはできない。{real}",
+    "## もう一枚、どの試料を測るか",
+    "冒頭の窓に戻ろう。Carvalhoらが2026年11月に公開したプレプリントは、計算と実験の差を予測して計算値を補った。実験値が1.0〜1.5 eVに入り、その物質を学習に使わずに予測できた73物質のうち、補正後のPBEで同じ範囲に残ったものは31物質だった。拾えた割合は約42％。残り42物質は、窓を厳密に守ると実験の順番が回ってこない。{corr}",
+    "この31を、予測で選んだもののうち何個当たったか、という問いの分子に使うなら、分母には予測だけが窓に入った物質も加える。先ほどの73からは計算できない。測定の予算が十枚しかないときに知りたいのは上位十枚のうち何枚が使えそうかで、見落としてよい候補が少ないときには、窓の外からも測る必要がある。{corr}",
+    "同じ報告で、実験値が複数あった249物質について、物質ごとの最大値と最小値の差の中央値は0.20 eVだった。温度や試料、解析法をまたぐ文献の幅であり、同じ装置で繰り返したときの測定誤差ではない。そこで、窓の端に近い試料について、同じ板の温度を変えて吸収スペクトルを取り直し、同じ解析手順で差がどれだけ縮むかを調べたい。{corr si}",
+    "新しい材料を探すなら、同じ試料に由来する行をひとまとめにし、評価用の結晶を計算側の学習データからも外す。逆に、すでに計算した候補から実験の順番を決めるなら、その計算値を入力に使える。どちらの場合も同じ実験の集合で、実験だけで学んだ予測と比べる。計算と実験は、一緒に学べる。最後まで消してはいけないのは、何を計算し、どんな試料で何を測ったかという二つの記録だ。{chen real}"
+  ],
+  "en": [
+    "## Two answers for silicon",
+    "Suppose we want an absorber for a solar cell and shortlist semiconductors with a band gap between 1.0 and 1.5 eV. Read across the row for silicon in a published comparison. The experimental column says 1.17 eV. One calculation gives 0.72 eV. Silicon passes the first screen and fails the second. Giving the two entries equal weight yields 0.945 eV. A seemingly careful attempt to reconcile the data would discard the very material used in so many solar cells.{mo corr}",
+    "This window is a screening choice, not a device specification. Yet the choice of column already changes which sample we make next. Even the experimental entry of 1.17 eV is high for silicon at room temperature. What, exactly, would we measure in the laboratory?{si}",
+    "## What has to move when silicon absorbs light?",
+    "Illuminate a wafer and scan from long to short wavelengths. The transmitted intensity begins to fall. Measure the thickness, account for surface reflections and multiple passes through the slab, and infer the absorption coefficient, the attenuation per unit length. The first question is where to place a mark on that curve.{ph}",
+    "A band diagram sorts electronic states by energy and wave vector. Consider the highest occupied valence states and the lowest empty conduction states at low temperature. Excitation leaves a vacancy, a hole, in the valence band. The cost of producing an electron and a hole far apart corresponds to the fundamental gap.{ks}",
+    "In silicon the valence maximum and conduction minimum occur at different wave vectors. A near-infrared photon can provide energy but carries very little of the crystal momentum required. A quantum of lattice vibration, a phonon, makes up the difference. By absorbing or emitting one, an electron can reach a state near the valley minimum. This is an indirect transition.{ph si}",
+    "=phonon",
+    "Here hν is the photon energy, Eɡ the fundamental gap and ℏΩ the phonon energy. We connect the band extrema and temporarily neglect electron–hole attraction. Use the minus sign if the lattice supplies energy and the plus sign if it takes energy away. Few phonons are available for absorption at low temperature. Temperature therefore changes the shape of the low-energy onset as well as its position.{ph}",
+    "@gap",
+    "The electron and hole can also bind to form an exciton. Binding reduces the energy needed for an optical response relative to a separated pair. To infer a fundamental gap from the first detectable optical signal one must identify the transition and account for excitonic effects.{ph bench}",
+    "## Reading a low-temperature table at room temperature",
+    "Heating a lattice changes its average spacing and the amplitude of vibrations about equilibrium. This modifies the potential felt by electrons and shifts the band edges themselves. The shift is distinct from the change in transition probability caused by phonon occupation. Both are reasons to keep the temperature with the spectrum.{ph si}",
+    "The Ioffe Institute tabulates an empirical temperature law for silicon. Enter absolute temperature T in kelvin and read energy in electronvolts. E₀ is the extrapolation to zero temperature, a is the coefficient and b sets a temperature scale.{si}",
+    "=varshni",
+    "With E₀ of 1.17 eV, a of 0.000473 eV per kelvin and b of 636 K, the subtraction at 300 K is about 0.0455 eV. The room-temperature estimate is about 1.125 eV. The two entries we started with differ by 0.45 eV. Even a mix-up between zero and room temperature would explain only a tenth of the discrepancy on this estimate.{si mo}",
+    "This conversion does not identify the temperature of the sample behind the original table. A low-temperature extrapolation, an optical fit and a value copied from another paper need separate provenance. Automatically filling a missing temperature with room temperature would silently add a fictitious observation to a later temperature study.{si mo}",
+    "## What did the calculation actually predict?",
+    "The required temperature precision depends on the task. The same relation gives about 1.127 eV at 290 K and 1.122 eV at 310 K. Calling both “room temperature” conceals a 5 meV shift. That may matter little in a 0.1 eV screening bin but matters greatly when two films differ by just a few meV. Remeasuring both at the same temperature tests whether the difference persists.{si}",
+    "PBE denotes an approximation to exchange and correlation in density functional theory. A system of interacting electrons is mapped to an auxiliary one-electron problem reproducing the density. Subtracting the highest occupied level from the lowest empty level is straightforward. Does that difference equal the cost of adding and removing charge?{ks mo}",
+    "=fund",
+    "E is the ground-state total energy at fixed nuclear positions and the argument counts electrons. Subtract the energy gained on adding one electron to the neutral system from the cost of removing one. The crystal result concerns the large-system limit. A small charged periodic cell also raises the problem of interactions with its periodic images.{ks}",
+    "The exact total energy generally has different slopes just below and just above an integer electron count. In ordinary Kohn–Sham theory a discontinuity in the exchange–correlation potential contributes to the difference between the fundamental and orbital gaps. A semilocal approximation such as PBE misses this jump. Tightening numerical convergence alone cannot supply it.{ks}",
+    "HSE06 mixes in a fraction of short-range nonlocal exchange. Its orbital-dependent operator belongs to generalised Kohn–Sham theory, for which the local-potential argument needs modification. Its silicon value is 1.21 eV, close to experiment. The next compound need not show the same small overshoot.{mo ks}",
+    "@levels",
+    "For gallium arsenide the experiment–PBE difference is 1.16 eV. Adding the 0.45 eV silicon correction still leaves a shortfall of 0.71 eV. PBE gives zero for indium arsenide. Treating every zero as missing removes a difficult case. Treating it as proof of metallic behaviour misclassifies an experimental semiconductor.{mo}",
+    "## When the larger column wins",
+    "Imagine a model forced to give one answer for a structure. Hide whether each row is measured or calculated and minimise the sum of squared errors. Ignoring constraints from all other crystals, which answer best suits this one input?{mo}",
+    "=pool",
+    "Write the experimental and calculated labels as yₑ and y꜀ and their counts as nₑ and n꜀. Setting the derivative of the summed squared errors to zero gives the count-weighted mean. Minimising absolute errors instead gives a median and can switch abruptly to the majority value. Neither rule encodes a preference for experiment.{mo}",
+    "@pool",
+    "Nine calculated rows and one measurement give 0.765 eV. Copying a calculation into nine records would shift the result just as effectively without adding knowledge about silicon. The exercise isolates conflicting targets for a single input. It does not simulate the output of a trained network.{mo}",
+    "Chen and colleagues represented atoms as nodes and neighbour relations as edges, translating the method identifier into a trainable vector of 16 numbers. The numerical identifier imposes no ranking. At prediction time one can ask for the experimental output while using a representation informed by many calculations.{chen}",
+    "Spacing affects orbital overlap and the splitting of bonding and antibonding states. Different methods share some of that physics. Abundant calculations can teach useful structural patterns and a smaller experimental sample can help calibrate the differences. A method identifier cannot reconstruct strain and defect histories omitted from an ideal crystal input.{chen ks}",
+    "## Testing against withheld measurements",
+    "Chen and colleagues used 52,348 PBE gaps. Experimental data covered 2,703 ordered and 278 disordered crystals, including cases with shared sites. For ordered crystals they split each fidelity at random into training, validation and test sets in an 80:10:10 ratio and repeated the exercise six times. Which column supplied the test labels matters.{chen}",
+    "@error",
+    "The roughly 45% reduction in mean absolute error with four fidelities concerned the HSE target. The reduction for experiment was about 22%. A fifth source, 472 SCAN calculations, did not improve on the four-source model. To separate data volume, material selection and method, one could add calculations for a matched set of crystals.{chen}",
+    "The comparison set alone can reverse a ranking. In the benchmark by Großmann and colleagues, two one-shot GW variants treating screened interactions had larger mean absolute errors than mBJ on their respective full sets. On the 94 solids common to all methods the ordering reversed. A column mean reflects the difficulty of its materials as well as the method.{bench}",
+    "A 2026 preprint by Wang and colleagues tested computational pretraining followed by adaptation to experiment. Under random splitting, geometry-aware models including LEFTNet benefited. For CGCNN, training from scratch performed better at most training fractions. Their figure uses a relative error metric, so its values cannot be ranked directly against the earlier 22% reduction.{real}",
+    "## Which sample deserves another measurement?",
+    "Return to the screening window. In a November 2026 preprint, Carvalho and colleagues learned a correction to computed gaps. Of 73 materials with measured gaps in the 1.0–1.5 eV range and predictions from models that had not trained on them, corrected PBE placed 31 inside. That is about 42% recall. A hard filter would leave the other 42 off the measurement list.{corr}",
+    "To estimate the fraction of predictions that proved correct we also need materials predicted inside but measured outside. The 73 do not supply that denominator. A budget of ten wafers calls for the fraction of hits among the top ten. Checking for overlooked candidates requires measurements outside the window as well.{corr}",
+    "Among 249 materials with multiple experimental reports, the median range within a material was 0.20 eV. That spread spans samples, methods and conditions. It is not instrumental repeatability. For a wafer near a boundary, repeat the spectrum at controlled temperatures and fit the curves with the same procedure to see how much of the discrepancy remains.{corr si}",
+    "For a new-material test, keep rows from the same specimen together and remove the test crystals from computational training as well. For ranking previously calculated candidates, those calculations can be legitimate inputs. Compare against an experiment-only baseline on identical measurements. Joint learning makes sense when the record preserves both what was computed and what was measured on which sample.{chen real}"
+  ],
+  "figures": {
+    "gap": {
+      "kind": "diagram",
+      "title": [
+        "フォノンを吸収して伝導帯へ移る",
+        "An indirect transition with phonon absorption"
+      ],
+      "caption": [
+        "縦軸は電子のエネルギー、横軸は波数。光子とフォノンを一つずつ吸収する場合の模式図。矢印はエネルギーと波数の収支を示し、中間状態は省いた。",
+        "Electron energy versus wave vector for absorption of one photon and one phonon. Arrows show the energy and wave vector balance. Virtual states are omitted."
+      ],
+      "refs": "ph si",
+      "args": []
+    },
+    "levels": {
+      "kind": "table",
+      "title": [
+        "同じ表で比べる三つの半導体",
+        "Three semiconductors in one compilation"
+      ],
+      "caption": [
+        "単位はeV。原表の値を抜粋し、最右列は実験値からPBEの値を引いた。計算のゼロも数値として残す。",
+        "All values in eV. The last column is experiment minus PBE. Zero is a reported calculation."
+      ],
+      "refs": "mo",
+      "args": [
+        [
+          "結晶|Crystal",
+          "実験|Expt.",
+          "PBE",
+          "HSE06",
+          "差|Δ"
+        ],
+        [
+          [
+            "Si",
+            "1.17",
+            "0.72",
+            "1.21",
+            "0.45"
+          ],
+          [
+            "GaAs",
+            "1.52",
+            "0.36",
+            "1.11",
+            "1.16"
+          ],
+          [
+            "InAs",
+            "0.41",
+            "0.00",
+            "0.57",
+            "0.41"
+          ]
+        ]
+      ]
+    },
+    "pool": {
+      "kind": "trial",
+      "title": [
+        "出所を隠すと、どこへ近づくか",
+        "Where does the prediction go if we hide the source?"
+      ],
+      "caption": [
+        "実験1件と同じ計算の複製を等しい重みで数えた例。候補に残す条件は1.0〜1.5 eV。",
+        "One measurement and repeated copies of a calculation, all weighted equally. The screening window is 1.0–1.5 eV."
+      ],
+      "refs": "mo",
+      "args": [
+        "計算の件数|Calculation count",
+        0,
+        12,
+        1,
+        1
+      ]
+    },
+    "error": {
+      "kind": "bars",
+      "title": [
+        "四種類で学ぶ効果は、何を予測するかによる",
+        "The benefit depends on the target"
+      ],
+      "caption": [
+        "単独で学んだ各モデルに対する平均絶対誤差の減少率。規則構造に対する原報の概数。",
+        "Approximate reductions in mean absolute error relative to the respective single-fidelity models for ordered structures."
+      ],
+      "refs": "chen",
+      "args": [
+        50,
+        "%",
+        [
+          [
+            "実験値|Experiment",
+            22
+          ],
+          [
+            "HSE",
+            45
+          ]
+        ]
+      ]
+    }
+  }
+}

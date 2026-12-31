@@ -1,0 +1,251 @@
+{
+  "summary": [
+    "引張試験では同じくらい伸びる二枚の鋼板。穴の縁を押し広げると、割れるまでの変形量に大きな差が出ました。",
+    "Two steels stretch almost equally in tension. Expand a punched hole, however, and one edge takes much more deformation before it cracks."
+  ],
+  "sources": {
+    "toji": [
+      "https://www.jstage.jst.go.jp/article/isijinternational/63/4/63_ISIJINT-2022-508/_html/-char/en",
+      "Y. Toji et al. · Effect of Microstructure on Mechanical Properties of Quenching & Partitioning Steel, ISIJ International 63 (2023) 758–765, Tables 1–2, Figs. 8–12, Eqs. 1 and 3"
+    ],
+    "ns": [
+      "https://www.nipponsteel.com/en/tech/report/pdf/135-04s.pdf#page=5",
+      "Nippon Steel Technical Report 135 (March 2026), report 04, hot-rolled steel sheets and suspension components"
+    ],
+    "jfe": [
+      "https://www.jfe-steel.co.jp/products/usuita/catalog/b1j-014.pdf",
+      "JFEスチール · JEFORMA 高成形性高強度鋼板シリーズ、冷延鋼板の代表値、図2",
+      "JFE Steel · JEFORMA, representative properties of cold-rolled sheet and Fig. 2"
+    ],
+    "her": [
+      "https://ahssinsights.org/forming/testing-characterization-forming/hole-expansion-testing/",
+      "WorldAutoSteel · AHSS Application Guidelines, Hole Expansion Testing, Figs. 1–4"
+    ],
+    "true": [
+      "https://ahssinsights.org/forming/formability/engineering-stress-strain-true-stress-strain/",
+      "WorldAutoSteel · AHSS Application Guidelines, Engineering Stress-Strain vs. True Stress-Strain"
+    ],
+    "edge": [
+      "https://www.jstage.jst.go.jp/article/isijinternational1989/44/3/44_3_603/_article/-char/ja/",
+      "Effects of Microstructure on Stretch-flange-formability of 980 MPa Grade Cold-rolled Ultra High Strength Steel Sheets, ISIJ International 44 (2004) 603, DOI 10.2355/isijinternational.44.603"
+    ],
+    "compare": [
+      "https://www.mdpi.com/2075-4701/15/3/301",
+      "Mechanical and Metallurgical Characterization of Advance High Strength Steel Q&P1180 Produced by Two Different Suppliers, Metals 15 (2025) 301, Table 2 and Fig. 7"
+    ],
+    "local": [
+      "https://ahssinsights.org/forming/formability/global-vs-local-formability/",
+      "WorldAutoSteel · AHSS Application Guidelines, Global vs Local Formability"
+    ],
+    "jp": [
+      "https://www.nipponsteel.com/common/secure/tech/report/pdf/425-04.pdf#page=4",
+      "日本製鉄技報 425（2025）車体軽量化に貢献する自動車用高強度鋼板の開発、冷延・めっき鋼板",
+      "Nippon Steel Technical Report, Japanese edition 425 (2025), high-strength automotive sheet, cold-rolled and coated steels"
+    ]
+  },
+  "ja": [
+    "## 直径10 mmの穴をどこまで広げられるか",
+    "二枚の自動車用鋼板がある。引張強さは一方が1,209 MPa、もう一方が1,201 MPa。切れるまでの伸びも15.4％と15.1％で、差はわずかだ。ところが直径10 mmの穴を打ち抜き、縁を押し広げると、板厚を貫く割れが入るときの直径は、試験値から換算して片方が14 mm、もう片方は11.9 mmになる。必要な直径が13 mmだったら、どちらを金型に載せたいだろう。{toji}",
+    "車輪の動きを支えるサスペンションのロアアームには、平らな鋼板を立体的に曲げ、端を伸ばしながら立ち上げる部分がある。日本製鉄が2026年に発行した技術報告でも、こうした部品で延性と伸びフランジ性の両方が求められることが説明されている。穴の縁は、切り出した板の端を引き伸ばすときに何が起きるかを、小さな円周に沿って調べる場所になる。{ns her}",
+    "冒頭の数字はJFEスチールのTojiらが、同じ化学組成の冷延鋼板に二通りの熱処理を施して得たものだ。ロアアームの実機試験や、特定の車種に使われた鋼板の保証値ではない。強さをほぼそろえたこの二枚で、引張試験のどの段階までが似ていて、どこから変形の仕方が分かれたのかを追ってみよう。{toji}",
+    "## 板の真ん中を伸ばす試験と、切り口を伸ばす試験",
+    "引張試験では平行な二本の印を付け、印の間の長さが破断後にどれだけ増えたかを測る。今回の標点距離は50 mmだ。15.4％なら長さの増分は7.70 mm、15.1％なら7.55 mm。その差は0.15 mmにすぎない。しかも、この数字には板の広い範囲が一緒に伸びた分と、最後に一か所が細くくびれて伸びた分の両方が入る。{toji true}",
+    "穴広げ試験は、穴を開けるところから始まる。直径10.0 mmの打抜き工具と、内径10.3 mmの受け型を使うと、片側のすき間は0.15 mmだ。板厚1.4 mmに対して約11％になる。この狭い領域で金属は強いせん断を受け、工具が滑った比較的滑らかな面と、最後に破断して離れた粗い面とが板厚方向に並ぶ。穴の縁は、すでに大きな変形を経験している。{toji her}",
+    "=hole",
+    "次に、先端の角度が60度の円すいを穴に押し込む。縁から始まった割れが板の表から裏までつながった時点で試験を止める。初めの直径を d₀、試験後の直径を d とし、増えた分を元の直径で割って百分率にしたものが穴広げ率 λ だ。真円なら円周は直径に比例するので、縁を一周した長さの増加率にもなる。{toji jfe}",
+    "@hole",
+    "円周が40％伸びたからといって、切り口のどの場所も40％ずつ伸びたとは限らない。圧延方向に対する向きは円周上で連続的に変わり、硬い相が集まる場所や打抜き傷の深さも一定ではない。最も早く割れが厚さを横切った場所で試験が終わる。標点間で平均した伸びと同じ物差しを当てると、局所の弱点を見落とす。{local edge}",
+    "## 伸びて細くなっても、荷重を支えられる理由",
+    "引張試験の途中で、一部分だけがわずかに細くなったとする。どの断面にも同じ力がかかるので、細い場所ではその時点の断面積で割った真応力が高くなり、さらに変形しやすい。ところが、金属は変形すると強くなる。結晶中のすべりを運ぶ転位が増え、互いの動きを妨げ合うからだ。この加工硬化が十分に大きい間は、先に伸びた場所に変形が集中し続けるのを防げる。{true local}",
+    "=load",
+    "初めの断面積を A₀、長さの比の自然対数を真ひずみ ε とする。一様に塑性変形し体積が変わらなければ、今の断面積は初めの値に指数関数の因子を掛けたものになる。これに真応力 σ を掛けると荷重 F になる。引張強さの計算で使う面積は、試験の前に測った面積で一定だ。したがって、公称応力が最も高くなる時刻と、荷重が最大になる時刻は同じである。{true}",
+    "一様に伸びている途中で、ある区間の長さが今の値からさらに1％増えたとする。体積が一定なら断面積は直前の約99.01％だ。真応力がちょうど1％高くなって、ようやく元の荷重を保てる。0.5％の上昇にとどまれば、その区間が支えられる荷重は約0.5％小さくなる。断面が減る効果と硬化する効果が競り合う境目を、もっと細かな伸びについて書いたのが次の式だ。{true}",
+    "=neck",
+    "荷重の式を真ひずみで微分してゼロと置くと、左辺の加工硬化率と右辺の真応力が等しくなる。これが、ひずみ速度の影響を無視した一軸引張りで、くびれが始まる目安になる。初めから強くても、変形の途中で応力を上積みする余力が早く尽きれば、広い範囲が一緒に伸びる時期は短い。逆に、必要なところで新たな硬化を引き出せれば、高い強さと均一な伸びを両立できる。{true local}",
+    "## 冷やしてから炭素を移す",
+    "硬化を途中で引き出す仕掛けの一つが、残留オーステナイトだ。鉄を高温にすると、鉄原子が面心立方格子に並ぶオーステナイトになる組成と温度の範囲がある。急速に冷やすと、炭素が遠くへ拡散する時間をとれないまま、鉄原子の集団が協調して動く変態が起きる。こうしてできるマルテンサイトは、炭素を過飽和に抱え込み、高い密度の転位も含む硬い組織だ。{toji jp}",
+    "冷却の途中で、全体がマルテンサイトになる前に止める。次いで、炭素が移動できる温度で保持する。マルテンサイトに過剰に入っていた炭素の一部が、隣に残ったオーステナイトへ移る。鉄原子の並びが大きく変わるよりも速く、格子の隙間を通って炭素が動けることを利用した熱処理である。英語の焼入れと分配の頭文字を取り、Q&Pと呼ばれる。{toji compare}",
+    "炭素を受け取ったオーステナイトは、室温まで冷やしても一部が残る。引張りの途中で応力が加わると、その一部が新たにマルテンサイトへ変わる。周囲の組織との間で力の分担が変わり、変態に伴う形状の変化にも周りの結晶が対応する。変形しながら硬い相を増やせるこの働きを利用するのが、変態誘起塑性、いわゆるTRIP効果である。{jp toji}",
+    "変態が早すぎれば、大きく伸ばしたい時点には変わる相が残っていない。安定すぎれば、プレスが終わるまでほとんど変わらない。同じ体積率の残留オーステナイトを用意しても、炭素濃度の分布、粒の大きさ、周囲の組織から受ける拘束によって、どのひずみで変わるかは違ってくる。室温に何％残ったかと、変形中にどれだけずつ変わるかは別々に測る必要がある。{toji}",
+    "@history",
+    "比較した鋼は質量で炭素0.19％、シリコン1.5％、マンガン2.9％を含む。850 ℃でオーステナイトにしたあと、一方は300 ℃まで冷やし、400 ℃に戻して180秒保持した。もう一方は400 ℃まで冷やして、その温度で1,800秒保持した。後者を原報ではTRIP鋼と呼ぶ。Q&P鋼でも変態誘起塑性は起こりうるので、ここでの二つの名称は熱処理経路を区別するために使う。{toji}",
+    "=km",
+    "この鋼でマルテンサイトができ始める温度 Mₛ は約385 ℃だ。冷却停止温度を T、経験係数 k を毎ケルビン0.011とし、Mₛ より低温まで冷やしたときの変態割合 f を見積もる。温度差85度を入れると約0.61になる。これだけの体積が、炭素を分ける前にマルテンサイトになったと見込まれる。400 ℃で止めた側は開始温度に届いていないので、負の割合が出るまで式を延長してはいけない。{toji}",
+    "この二枚で降伏強さは904 MPaと689 MPaだった。塑性変形を始める段階では215 MPaも差があるのに、荷重が最大になるころには差が8 MPaまで縮まる。最高点だけで材料の変形抵抗を代表させると、プレスが動き始めてからどれだけの力が必要かを見積もる手がかりが欠ける。{toji}",
+    "一方、最終的に残ったオーステナイトはX線回折によると9.9％と10.7％だ。最初の冷却後に残る約四割と、最終的な約一割の間には、保持中に進むベイナイト変態や最後の冷却で起こる変態がある。熱処理の途中の推定値と、完成した板で測った相の割合を引き算するだけでは、いつ何ができたかまでは分からない。{toji}",
+    "## 割れの手前で、どこに空洞ができたか",
+    "二枚の均一伸びは9.7％と9.9％でほぼ同じだ。ところが、破断した場所で板厚がどれだけ減ったかを比べると、Q&P鋼が49％、TRIP鋼が33％だった。切れる寸前までごく狭い領域で変形を受け持つ能力には、引張試験の中でも差が現れていた。標点に付けた印の間隔だけを測っていると見落とす情報だ。{toji}",
+    "@phase",
+    "研究チームは破断した試験片の断面を電子顕微鏡で観察した。細長い板状の領域と母相の境界には見当たらなかった微小な空洞が、塊状の領域の境界には見つかった。ここで区別した領域は、最終冷却などでできた新しいマルテンサイトと残留オーステナイトを含み、論文ではMAと表記される。大きな塊状のMAが多かったTRIP鋼の方に、空洞も多く観察された。{toji}",
+    "軟らかい母相が変形しても、硬い塊は同じだけ伸びにくい。両者がつながったまま形を変えるには、境界近くでひずみの差を引き受ける場所が必要になる。そこで界面が離れたり硬い相が割れたりすると、空洞が生まれる。空洞が成長し、隣の空洞との間に残った薄い金属が引きちぎられれば、目で見えるき裂につながる。相の量だけでなく、大きさや並び方まで気にする理由である。{toji edge}",
+    "ただし、この断面写真は引張試験片で得られたものだ。穴の縁の割れが同じ順番で進んだと断定するには、別の観察が要る。980 MPa級鋼板の穴を直接調べた研究では、打抜き直後の空洞の密度だけでは性能差を説明できず、広げる途中で切り口の破断面から生じたき裂が深く進むことへの抵抗が重要だった。最初の傷の数と、その傷が成長する速さを分ける必要がある。{edge toji}",
+    "## 部品のどの場所で鋼板を選ぶか",
+    "製品のカタログにも、同じ強度で違う性能を狙った選択肢がある。JFEスチールの冷延鋼板の資料で、板厚1.4 mmの980 MPa級を見てみよう。タイプ2とタイプ3は代表値の引張強さがともに1,040 MPaで、伸びは順に18％と23％、穴広げ率は60％と30％だ。伸びの大きい方を選んだつもりでも、端を広げる余裕は逆の順になる。{jfe}",
+    "@catalog",
+    "例えば、広い面に丸みを付ける張出し成形なら、材料が一か所に集中して薄くなり始めるまでの余裕を知りたい。幅方向にも引っ張られる場合と、幅がほとんど変わらない場合とでは限界が違う。板の表面に細かい模様を付けて変形を追い、互いに直交する二つの主ひずみを読み取る。くびれが始まる組み合わせを集めた成形限界線図に、部品の各点がたどる道を重ねると、危ない場所を絞り込める。{local compare}",
+    "一方で、せん断された縁では、板の中央部がこの限界線に届く前に割れが進むことがある。ここで調べるのは、輪郭を切り出すときのすき間、切り口の粗さ、かえりをどちらに向けて曲げたかだ。打抜きの条件を変えるだけで伸ばせる量が違ってくれば、材料の熱処理を変える前に、切断工程を見直す余地がある。{her local}",
+    "2025年に公表された二社のQ&P1180鋼の比較にも、試験による順位の違いが表れた。各社30枚を使った穴広げ試験では一社目の平均がやや高かったのに対し、張出し試験による成形限界では二社目がやや高かった。ただし板厚はそれぞれ1.67 mmと2.0 mmで、著者らも板厚の影響を指摘している。差を製鋼会社ごとの組織制御の優劣に帰すには、同じ厚さで比較し直す必要がある。{compare}",
+    "## 13 mmの穴を量産できるか",
+    "最初の穴を直径13 mmにするのに必要な穴広げ率は30％である。まずは40％まで広がったQ&P鋼を試す。差の10ポイントをそのまま量産の余裕に見込むのは早い。円すいで押す試験と部品の縁を立ち上げる工程とでは、板が曲がりながら受ける力も、端から離れるにつれてひずみが減る度合いも違う。工具が摩耗し、切り口の状態が変わることもある。{toji her}",
+    "そこで同じコイルから隣り合う試験片を切り出し、打ち抜いたままの穴と、縁を機械加工で仕上げた穴を同じ初期径で比べる。工具が新しいときと使用後に分け、割れた位置を圧延方向からの角度とともに記録する。仕上げた穴で材料間の差が縮めば、打抜きの影響が大きい。差が残れば、同じ穴広げ率で途中止めし、塊状のMAの周辺と、切り口から続くき裂の深さを断面で照合する。{edge her toji}",
+    "鋼板を強くしながら成形するには、板全体が伸びる間の硬化を保ち、最後にひずみが集まる場所で空洞とき裂の成長を遅らせる。二つの役割を、残留オーステナイトの安定性と硬い相の形、そして切断条件に分けて設計できる。二枚の引張強さの差がわずか8 MPaだったとき、どちらを選ぶかを決めたのは、部品の端にある小さな穴だった。{toji jp}"
+  ],
+  "en": [
+    "## How far can a 10 mm hole stretch?",
+    "Two automotive sheets have tensile strengths of 1,209 and 1,201 MPa. Their elongations to fracture are equally close at 15.4% and 15.1%. Yet after a 10 mm hole is punched and expanded, the reported ratios imply diameters of 14 and 11.9 mm at through-thickness cracking. Which sheet would you try in a die that calls for 13 mm?{toji}",
+    "A suspension lower arm can require forming a flat blank into a three-dimensional part while stretching its edge into a flange. A 2026 Nippon Steel report describes the need for both ductility and stretch flangeability here. A punched circumference is a convenient test of how a cut edge tolerates stretching.{ns her}",
+    "Toji and colleagues at JFE Steel obtained these numbers by heat treating cold-rolled sheet of one chemistry in two ways. They are laboratory results, not ratings for a particular vehicle. Matching tensile strength lets us ask when the two sheets start to behave differently.{toji}",
+    "## Stretching the interior and stretching a cut edge",
+    "In the tensile test the marks started 50 mm apart. Elongations of 15.4% and 15.1% correspond to increases of 7.70 and 7.55 mm. The difference is just 0.15 mm. This measurement combines stretching across the gauge section with extension concentrated in the final neck.{toji true}",
+    "Preparing the hole is part of the test. A 10.0 mm punch in a 10.3 mm die leaves 0.15 mm clearance per side, about 11% of the 1.4 mm thickness. Intense shearing produces a relatively smooth burnished zone and a rough fracture zone through the thickness. The edge is already heavily deformed.{toji her}",
+    "=hole",
+    "A cone with a 60-degree included angle expands the hole until an edge crack penetrates the thickness. The hole expansion ratio λ is the increase from initial diameter d₀ to final diameter d as a percentage of d₀. For a circular hole the circumference increases by the same fraction.{toji jfe}",
+    "@hole",
+    "A 40% circumference increase does not imply 40% strain everywhere. Orientation to the rolling direction changes around the hole, as do concentrations of hard phases and the depth of punch damage. The first location to crack through ends the test. Gauge-length averages can miss that weak spot.{local edge}",
+    "## Why a thinning strip can carry more load",
+    "A slightly thinner part of a tensile strip experiences higher true stress because it carries the same force on a smaller area. That promotes further deformation. Plastic flow also multiplies dislocations, the defects that carry slip, and they impede one another. Sufficient strain hardening can stabilise the thinner region.{true local}",
+    "=load",
+    "Let A₀ be the initial area and ε the logarithm of the length ratio. Uniform plastic flow at constant volume reduces the area by an exponential factor. Multiply by true stress σ to get load F. Engineering stress uses the initial area, so its maximum coincides with maximum load.{true}",
+    "Suppose a length of uniformly deforming sheet grows by a further 1%. At constant volume its cross section falls to about 99.01% of the preceding value. The true stress must rise by 1% just to maintain the load. A rise of only 0.5% would reduce the load carried by about 0.5%. Taking the limit of an infinitesimal extension gives the balance below.{true}",
+    "=neck",
+    "Differentiate F with respect to true strain and set the derivative to zero. The work-hardening rate equals true stress. This estimates the onset of diffuse necking in a rate-insensitive uniaxial test. A strong sheet can neck early if it exhausts its hardening capacity. Sustained additional hardening can preserve uniform extension at high stress.{true local}",
+    "## Moving carbon after a partial quench",
+    "Retained austenite provides another source of hardening. At suitable compositions and temperatures iron forms face-centred cubic austenite. Rapid cooling allows a coordinated change in iron positions before carbon can diffuse far. The resulting hard martensite can contain supersaturated carbon and a high dislocation density.{toji jp}",
+    "Interrupt cooling while some austenite remains, then hold where carbon is mobile. Some excess carbon moves from martensite into adjacent austenite. Interstitial carbon can move rapidly compared with substitutional redistribution. This is the principle of quenching and partitioning, or Q&P.{toji compare}",
+    "Carbon enrichment helps austenite survive final cooling. During straining some transforms into fresh martensite. The phases redistribute load and surrounding grains accommodate the shape change. Transformation-induced plasticity, or TRIP, exploits this evolving microstructure.{jp toji}",
+    "Transform too early and the reserve is exhausted. Too stable a phase barely transforms in the press. Equal retained fractions can differ in carbon distribution, grain size and constraint. Measure both the initial fraction and its evolution with strain.{toji}",
+    "@history",
+    "The alloy contained 0.19% carbon, 1.5% silicon and 2.9% manganese by mass. After austenitising at 850 °C one sheet was quenched to 300 °C and held at 400 °C for 180 seconds. The other went directly to 400 °C for 1,800 seconds. We follow the paper in calling the latter TRIP steel. The names distinguish routes, since Q&P steel can also exhibit TRIP.{toji}",
+    "=km",
+    "The martensite start temperature Mₛ was about 385 °C. With an empirical k of 0.011 per kelvin, quenching to T below Mₛ by 85 degrees gives an estimated transformed fraction f of 0.61 before partitioning. The 400 °C route did not reach Mₛ. Extrapolating to negative fractions would be unphysical.{toji}",
+    "Yield strengths of 904 and 689 MPa differ by 215 MPa, yet only 8 MPa separates the ultimate strengths. The peak alone misses much of the information needed to estimate the force early in a press stroke.{toji}",
+    "X-ray diffraction found final retained austenite fractions of 9.9% and 10.7%. Between roughly 40% remaining after the partial quench and about 10% finally retained, bainite can form during holding and further transformation can occur on cooling. Subtraction alone cannot reconstruct the sequence.{toji}",
+    "## Where voids appeared before fracture",
+    "Uniform elongations were 9.7% and 9.9%. Yet at the fracture location thickness fell by 49% in the Q&P sheet and 33% in the TRIP sheet. The tensile test itself contained evidence of a difference in local deformation. Gauge marks alone concealed it.{toji}",
+    "@phase",
+    "Electron microscopy of fractured tensile sections revealed microvoids at the boundaries of blocky martensite–austenite constituents, or MA. They were not observed at the examined lath-shaped MA interfaces. The TRIP sheet had more large blocky regions and more voids.{toji}",
+    "A softer matrix strains more readily than a hard island. Compatibility demands accommodation near the interface. Separation or fracture can nucleate voids. As these grow, the ligaments between them can tear. Size and spatial arrangement therefore matter alongside phase fractions.{toji edge}",
+    "These sections came from tensile specimens. Establishing the sequence at a hole requires separate evidence. Direct observations on 980 MPa grade steels found that void density immediately after punching was insufficient to explain performance. Resistance to deepening cracks from the fracture zone during expansion mattered. Initial damage and subsequent growth are distinct.{edge toji}",
+    "## Where on the part should we compare steels?",
+    "A JFE catalogue gives representative values for two 1.4 mm cold-rolled 980 MPa grades. Types 2 and 3 both reach 1,040 MPa tensile strength. Their elongations are 18% and 23%, but their hole expansion ratios are 60% and 30%. Ranking by elongation reverses the edge-stretching order.{jfe}",
+    "@catalog",
+    "For a broad dome we want the margin before local thinning. Simultaneous stretching in two directions differs from straining at nearly constant width. Track surface patterns to obtain the two principal strains and compare local paths with a forming limit curve marking the onset of necking.{local compare}",
+    "A sheared edge can fail before the interior reaches that curve. Check cutting clearance, surface quality and which way the burr faces during bending. If changing the cut changes the attainable strain, review blank preparation before specifying another heat treatment.{her local}",
+    "A 2025 comparison of Q&P1180 from two suppliers found slightly higher mean hole expansion for the first supplier in tests on 30 samples per supplier. Forming limits were slightly higher for the second. The sheets were 1.67 and 2.0 mm thick, a possible explanation the authors identify. Compare equal gauges before attributing the ranking to microstructural control.{compare}",
+    "## Can the 13 mm hole survive production?",
+    "The 13 mm hole requires 30% expansion. Start with the Q&P sheet that reached 40%. The ten-point difference is not a production allowance. Bending loads and strain gradients in a flange differ from those under a cone. Tool wear can change edge quality as well.{toji her}",
+    "Take adjacent coupons from each coil. Compare as-punched and machined holes of equal initial diameter, recording tool wear and crack orientation relative to rolling. If finishing narrows the material difference, punching is implicated. If the difference persists, interrupt tests at matched expansion and compare damage near blocky MA with the depth of edge cracks.{edge her toji}",
+    "A strong sheet needs sustained hardening during distributed strain and resistance to void and crack growth where strain concentrates. Austenite stability, hard-phase morphology and edge preparation offer separate controls. With just 8 MPa between the sheets in tension, a small hole at the edge decided which one to try.{toji jp}"
+  ],
+  "figures": {
+    "hole": {
+      "kind": "trial",
+      "title": [
+        "10 mmからどこまで広げるか",
+        "Expanding a 10 mm hole"
+      ],
+      "caption": [
+        "仮定した目標径と、穴広げ率19％と40％から換算した割れの直径。量産の合否は示さない。",
+        "A target diameter and crack diameters inferred from 19% and 40% expansion, not production limits."
+      ],
+      "refs": "toji",
+      "args": [
+        "目標の直径|Target diameter",
+        10,
+        16,
+        0.1,
+        13
+      ]
+    },
+    "history": {
+      "kind": "table",
+      "title": [
+        "同じ組成の二枚を比較する",
+        "Comparing sheets of identical chemistry"
+      ],
+      "caption": [
+        "原報の表2。保持はいずれも400 ℃。引張強さを近づけるため時間も変えており、冷却停止温度だけの比較ではない。",
+        "Table 2. Holding at 400 °C. Time was also adjusted to match tensile strengths."
+      ],
+      "refs": "toji",
+      "args": [
+        [
+          "測定項目|Quantity",
+          "Q&P",
+          "TRIP"
+        ],
+        [
+          [
+            "冷却停止|Quench",
+            "300 ℃",
+            "400 ℃"
+          ],
+          [
+            "保持時間|Hold",
+            "180 s",
+            "1,800 s"
+          ],
+          [
+            "引張強さ|Tensile strength",
+            "1,209 MPa",
+            "1,201 MPa"
+          ],
+          [
+            "全伸び|Elongation",
+            "15.4%",
+            "15.1%"
+          ],
+          [
+            "穴広げ率|Hole expansion",
+            "40%",
+            "19%"
+          ],
+          [
+            "残留γの体積率|Retained γ",
+            "9.9%",
+            "10.7%"
+          ]
+        ]
+      ]
+    },
+    "phase": {
+      "kind": "diagram",
+      "title": [
+        "硬い領域の形と微小な空洞",
+        "Hard islands and microvoids"
+      ],
+      "caption": [
+        "引張破断面近傍の観察を基にした模式図。矢印は引張方向。空洞の位置は概念的に示した。",
+        "Schematic based on sections near tensile fracture. Arrows show tension. Void positions are illustrative."
+      ],
+      "refs": "toji",
+      "args": []
+    },
+    "catalog": {
+      "kind": "bars",
+      "title": [
+        "同じ引張強さでも違う穴広げ率",
+        "Different hole expansion at the same tensile strength"
+      ],
+      "caption": [
+        "980 MPa級の冷延材、板厚1.4 mm。括弧内は全伸び。カタログの代表値で、原報の実験材とは別の鋼板。",
+        "Representative 980 MPa grade cold-rolled sheets, 1.4 mm thick. Elongation in parentheses. Different from the laboratory alloy."
+      ],
+      "refs": "jfe",
+      "args": [
+        70,
+        "%",
+        [
+          [
+            "Type 2 (18%)",
+            60
+          ],
+          [
+            "Type 3 (23%)",
+            30
+          ]
+        ]
+      ]
+    }
+  }
+}

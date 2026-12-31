@@ -1,0 +1,232 @@
+{
+  "summary": [
+    "縦と横に磁化しやすい鋼板を打ち抜いたら、斜めの歯では何が起きるでしょうか。鉄の単結晶から、固定子を組み上げたときの損失まで追います。",
+    "A steel sheet is easy to magnetise along and across the rolling direction. What happens at the diagonal teeth of a stator stamped from that sheet?"
+  ],
+  "sources": {
+    "pat": [
+      "https://patents.google.com/patent/WO2024210210A1/ja",
+      "WO 2024/210210 A1 · 無方向性電磁鋼板、コア、及び回転電機、請求項1・実施例の磁気測定",
+      "WO 2024/210210 A1 · Non-oriented electrical steel sheet, core and rotary electric machine, claim 1 and measurement methods"
+    ],
+    "rev": [
+      "https://www.jstage.jst.go.jp/article/tetsutohagane/106/10/106_TETSU-2020-005/_html/-char/en",
+      "無方向性電磁鋼板の最近の開発動向 · 鉄と鋼 106 (2020)、集合組織と応力依存性",
+      "Recent trends in non-oriented electrical steel, Tetsu-to-Hagané 106 (2020), texture and stress dependence"
+    ],
+    "cub": [
+      "https://unlcms.unl.edu/cas/physics/tsymbal/teaching/SSP-927/Section%2016_Magnetic_Properties_2.pdf#page=16",
+      "E. Y. Tsymbal · Physics 927, University of Nebraska–Lincoln, Section 16, Magnetic anisotropy in cubic crystals"
+    ],
+    "ring": [
+      "https://www.sciencedirect.com/science/article/abs/pii/S0304885322004012",
+      "Examination of magnetic properties of nonoriented electrical steels using ring-type specimens, Journal of Magnetism and Magnetic Materials (2022), Fig. 2"
+    ],
+    "design": [
+      "https://www.mdpi.com/1996-1944/14/21/6588",
+      "Material Design for Low-Loss Non-Oriented Electrical Steel for Energy Efficient Drives, Materials 14 (2021) 6588, Figs. 7 and 13"
+    ],
+    "vect": [
+      "https://www.jstage.jst.go.jp/article/jsaem/23/1/23_2/_pdf#page=1",
+      "梶原ほか · ベクトル磁気特性制御材の開発、日本AEM学会誌 23 (2015)、式1",
+      "T. Kajiwara et al. · Development of a vector magnetic characteristic controlled electrical steel sheet, JSAEM 23 (2015), Eq. 1"
+    ],
+    "stress": [
+      "https://www.jstage.jst.go.jp/article/jceeek/2011/0/2011_348/_pdf/-char/en#page=1",
+      "瀬々・戸高・榎園 · ベクトル磁気特性の応力依存性を考慮した解析の基礎的検討（2011）、図2–3",
+      "S. Sese et al. · Stress dependence of vector magnetic properties (2011), Figs. 2–3"
+    ],
+    "ndt": [
+      "https://www.ndt.net/article/icbm26/papers/08_ICBM16_Gabi_Minimizing_losses_in_electrical_steel_via_process_optimization_using_3MA.pdf#page=1",
+      "Minimizing losses in electrical steel via process optimization using 3MA micromagnetic nondestructive testing, ICBM (2026), Figs. 2–3, conference paper"
+    ]
+  },
+  "ja": [
+    "## 縦と横のほかに、斜めにも切る理由",
+    "モーターの鉄心に使う薄い鋼板から、磁気特性を調べるための正方形を切り出す。一辺は55 mm。まず、圧延機で板を延ばした向きに一辺を合わせる。もう一枚は、同じ板の上で正方形を45度回してから切る。無方向性と呼ぶ鋼板の試験に、なぜわざわざ斜めの試験片を加えるのだろう。{pat}",
+    "この切り方は、日本の電磁鋼板に関する国際公開特許の実施例に出てくる。最初の試験片で圧延方向とその直角方向、次の試験片で45度と135度の特性を調べる。四方向の数字を最初から一つに平均せず、後の二方向を一組として性能を指定している。どんな場所でこの二方向が問題になるのか、モーターを軸の端からのぞいてみよう。{pat}",
+    "@teeth",
+    "固定子は、内側に向かって歯が並ぶ輪の形をしている。歯に沿って磁束が通ると考えると、右端の歯では板の横方向、真上では縦方向を向く。右上の歯を通る磁束は斜めだ。輪の背に当たるヨークでは、磁束は円周に沿って隣の歯へ向かう。鋼板の上で一本の矢印を引いても、すべての場所をその向きにそろえて打ち抜くことはできない。{ring stress}",
+    "ここで二つの回転を分けておく。モーターの中で磁界の分布が周方向へ回ることと、鋼板のある点で磁束密度の矢印が一周することは同じではない。歯の中央では、矢印は細長い歯に沿って向きを反転するだけかもしれない。磁束が曲がって分かれる歯の根元では、一周期の間に矢印の先が楕円を描くこともある。{vect stress}",
+    "## 鉄の立方体にある三本の軸",
+    "無方向性電磁鋼板は、さまざまな方向に磁束が通る機器に使う。これは、中の鉄の結晶がどちらを向いても同じ磁気エネルギーを持つという意味ではない。室温の鉄は体心立方構造をとる。立方体の辺と平行な三本の軸は、磁化が向きやすい方向で、結晶学では同等な方向をまとめて〈100〉と書く。体対角線に沿う〈111〉は磁化しにくい。{rev cub}",
+    "磁化の向きに結晶の形が関わる背景には、電子のスピンと軌道運動との結び付きがある。結晶中の電子の軌道は、周囲の原子の配置に制約されている。スピンの向きを格子に対して変えると、スピン軌道相互作用を通してエネルギーが少し変わる。強磁性を支える、隣り合うスピンをそろえようとする働きとは役割が異なる。{cub}",
+    "=cubic",
+    "磁化の向きを単位ベクトルで表し、立方体の三つの軸への成分を α₁、α₂、α₃ とした。式は結晶磁気異方性のエネルギー密度 E のうち、向きに依存する最初の項で、K₁ は材料と温度で決まる異方性定数だ。立方体を90度回して軸を入れ替えてもエネルギーは変わらない。磁化を反転しても同じになる。これが二乗した成分が対称に並ぶ理由だ。{cub}",
+    "辺に沿えば成分は一つだけが1で、式の値はゼロになる。面の対角線では二つの成分の二乗がそれぞれ二分の一で、エネルギーは K₁ の四分の一。体対角線では三つとも三分の一になり、三組の積を足して K₁ の三分の一だ。K₁ が正の鉄で、ほかの項を無視したときの順序が見えてくる。{cub rev}",
+    "@angle",
+    "仮に、鋼板の面と立方体の一つの面が平行で、一辺が圧延方向にぴったり一致した結晶粒だけを集める。縦と横の試験は、どちらも磁化容易軸に沿う。二方向で同じ良い値が出ても、その中間の45度にはエネルギーの山がある。冒頭の斜めの試験片は、縦横だけの試験がちょうど見落とす場所を拾っている。{pat ring}",
+    "## 結晶の向きを一枚の板に集計する",
+    "実際の鋼板では、顕微鏡で見分けられる結晶粒ごとに立方体の向きが違う。圧延で個々の粒がすべりを起こすと、粒の向きは偏ってくる。焼鈍で、ひずみの少ない新しい粒が生まれ、周りの粒を取り込んで育つと、その偏りも変わる。こうして製造履歴が残った結晶方位の分布を、集合組織という。{rev design}",
+    "板の面に垂直な方向に〈100〉の一本がそろえば、残りの二本を板の中で使える。それらが圧延方向にそろう場合と、板の中でいろいろな方位角を向く場合とを比べよう。後者では、ある粒にとって難しい方向が別の粒の容易軸に近づくので、板全体の方向差を小さくできる。一方、面の法線が〈111〉なら、三本とも面から傾く。面内で向きをばらばらにしても、容易軸そのものが面内にある場合と同じにはならない。{rev ring}",
+    "極端な例として、板の半分を占める結晶粒だけを、板面内で45度回してみる。全粒の磁化を強い磁界で同じ向きにそろえたと仮定しよう。操作図で一方が山の頂上に来ると、もう一方は谷底に来る。二種類の体積が等しければ、先ほどの式の範囲で平均のエネルギー密度はどの面内方向でも K₁ の八分の一だ。粒ごとには明瞭な異方性があるのに、平均すると消える例である。{cub rev}",
+    "この差を数にする方法がある。まずX線回折や、電子顕微鏡の中で一つ一つの場所の方位を測る電子後方散乱回折を使い、どの向きの結晶粒がどれだけ含まれるかを求める。次に、磁化を向けたい方向に対し、各粒で一番近い容易軸までの角度を選ぶ。反対向きも同じ軸として扱い、粒の占める割合で重みを付けて平均する。この角度が小さいほど、容易軸の近くを使える粒が多い。{rev design}",
+    "2021年の電磁鋼板の設計研究では、この角度を使った指標を圧延方向から直角方向まで5度刻みで評価した。シリコンを質量で3.2％含む鋼で、圧延方向と直角方向の指標の違いが、磁束密度1.0 T、周波数50 Hzの試験で必要な磁界の違いとおおむね同じ傾向を示した。ところが試料番号2dから2fはその傾向から外れている。{design}",
+    "集計で数えたのは、磁化が最後にどちらを向きたがるかだ。そこへ至るまでに何回引っ掛かり、どれほどのエネルギーを失うかは、まだ数えていない。磁化しやすさと鉄損を結ぶには、磁界をゼロに戻し、反対向きにかけ、再び元の状態へ戻すところまで測る必要がある。{vect design}",
+    "## 磁界を戻しても同じ道を帰らない",
+    "鉄の結晶の中には、磁化のそろった領域である磁区がある。小さな磁界を加えたとき、磁化が一斉に回転するよりも、磁界に有利な磁区が隣へ広がる方が容易な場合がある。境界の磁壁は結晶粒界や微細な析出物、変形で入った転位の周囲のひずみによって動きを妨げられる。磁界を強めると障害を越え、弱めても直ちに元の場所に戻るとは限らない。{rev cub ndt}",
+    "=loss",
+    "一周期で単位体積当たりに失われるエネルギーは、磁界 H と磁束密度 B の微小な変化との内積を、一周分足して求める。周波数 f を掛けて毎秒に直し、質量密度 ρ で割ると、単位質量当たりの鉄損 P になる。閉じた経路を表す積分記号は、行きだけでなく戻りも含めるという意味だ。磁束が一方向に往復し、同じ方向の磁界成分を使う場合、積分値はこの二つを軸に描いたループの面積になる。{vect}",
+    "たとえば、ある向きで測ったループの面積を一立方メートル当たり200 J、仮の質量密度を一立方メートル当たり7,650 kgと置く。400 Hzの測定なら、割り算をして約10.46 W/kgになる。磁界の最大値がそろった二枚でも、一方が戻り道で余分に磁界を必要とすれば、ループは太くなって損失は増える。先ほどの異方性エネルギーは、向きを戻せば回収できる部分も含むため、その値をこの200 Jに代入することはできない。{vect cub}",
+    "=vector",
+    "歯の根元のように磁束密度が面内で曲がるときは、圧延方向を x、直角方向を y とし、二成分それぞれの積分を符号付きで足す。片方の向きの磁束だけが増えていても、磁界は別の方向を向いていることがある。磁界と磁束密度の大きさだけを記録した計器では、どの時刻にどちら向きに仕事をしたかが抜け落ちる。{vect}",
+    "仮に x 方向の積分が一立方メートル当たり150 J、y 方向が50 Jなら、先ほどと同じ合計200 Jになる。ここで測定軸を回すと二成分への配分は変わるが、内積の和は変わらない。測定器が返す二方向の値を足し、座標軸を取り直しても合計が一致するかを調べれば、片方の検出コイルの符号を取り違えるような計算上の誤りを点検できる。{vect}",
+    "極端な例として、磁束密度が一定の大きさを保って円を描き、磁界も大きさが一定で少し先行するとしよう。二つの大きさだけを軸に描くと図は一点になる。ところが、磁束密度の先端が動く接線の方向に磁界の成分があるので、積分はゼロにならない。異方性を調べるときに試験片の向きを変えることと、回転する磁束を再現することには、それぞれ独立した意味がある。{vect}",
+    "## 斜めの特性を指定した特許を読む",
+    "冒頭の国際公開WO 2024/210210の請求項1には、45度と135度で測った磁束密度の平均が1.70 T以上という条件がある。さらに、この二方向で測った鉄損の平均について、10.4 W/kg以下という数値が並ぶ。ここでの鉄損は、最大磁束密度1.0 T、周波数400 Hzの条件だ。1.70 Tで測ったと読み替えると、二種類の試験を混ぜてしまう。{pat}",
+    "@test",
+    "平均の条件を具体的に見てみよう。仮に45度が9.8 W/kg、135度が11.0 W/kgなら、二つの平均はちょうど10.4 W/kgだ。後者だけを見ると平均の条件に使われた数字を超えている。したがって一つの歯の発熱を計算するときに、この上限をどの方向にも使える保証値だと扱うのは危険だ。この二つの仮定値は、特許に掲載された試料の実測値ではない。{pat}",
+    "同じ公報の実施例には、45度の試験片に10 MPaの圧縮応力を加え、無荷重に対してどれだけ鉄損が増えたかを調べる項目もある。こちらの励磁条件は1.0 T、50 Hzだ。劣化率を百分率で表すなら、圧縮時の値から無荷重時の値を引き、無荷重時の値で割って百を掛ける。400 Hzで得た値を分母に入れれば、応力による増加と周波数による変化の区別がつかない。{pat}",
+    "## 輪に組んでから増えた損失を追う",
+    "板を打ち抜いた後に話を進めよう。固定子を形づくる薄板は、何枚も重ねて固定し、外側からケースにはめ込む。鉄が磁化すると、ごくわずかに寸法が変わる。これを磁歪という。逆に外から応力をかけると、ある向きに磁化した状態と別の向きに磁化した状態のエネルギー差が変わる。結晶の向きが同じでも、締め付ける前と後では、どの磁区が広がりやすいかが変わりうる。{rev stress}",
+    "瀬々らは固定子に残った応力をX線で測定した。報告された半径方向の応力分布では、歯の先端側に圧縮、歯の根元や巻線を収める溝の外周側に引張りが見られた。一つの鉄心の中に符号の異なる応力がある。試験片全体を均等に圧縮して求めた補正率を、実機のすべての場所に掛けると、損失の分布を取り違える可能性がある。{stress}",
+    "さらに、外からの力を取り去っても影響が残る場合がある。2026年の非破壊評価に関する会議報告では、鉄とシリコンを主成分とする試験片に、ゼロから13％まで段階的に異なる塑性ひずみをあらかじめ与えた。ひずみを与えた向きとその直角方向のどちらでも、変形が進むと磁化の反転のしにくさを表す保磁力に関係する測定値が増えた。荷重を受けた状態と、塑性変形の履歴が残った状態は別の試験で調べたい。{ndt}",
+    "同じ方向で測って鉄損が大きかったときに、結晶方位以外にも確認したいものがある。例えば、薄板の中で磁束が変化すると、その変化を妨げる向きに渦電流が流れ、電気抵抗によって熱が出る。厚い一枚を、電気的に絶縁した薄板に分けて電流の経路を狭めるのはこの損失を減らすためだ。切り口のかえりが板同士をつないでいたら、材料の集合組織が同じでも電流の経路は変わる。{design rev}",
+    "@path",
+    "実際、先ほどの設計研究では、厚さ0.30 mmで結晶粒径を80 µmに設定した設計材と、厚さ0.25 mmの二つの実験材の特性を使って、モーターの損失を計算している。選んだ四つの運転点で、設計材は一方の薄板より低損失で、他方より高損失だった。特に高速側で渦電流損失が差に響いた。これはシミュレーションの結果であり、厚さだけを変えた実験でもない。{design}",
+    "冒頭の問いに答えるには、まず同じ板から採った四方向の試験片で、同じ磁束密度の波形を再現する。それから試験片を回す代わりに応力の向きを変え、最後に同じ材料を打ち抜いて積層した鉄心を測る。方向差が組み立て前からあるのか、切断後に広がるのか、締め付けるときに大きくなるのかを一段ずつ追う。斜めの一枚は、無方向性という名の下に隠れたばらつきを、製造のどこまでさかのぼればよいかを教えてくれる。{pat vect stress}"
+  ],
+  "en": [
+    "## Why cut a specimen on the diagonal?",
+    "Cut a 55 mm square from steel sheet for a motor core, aligning an edge with the rolling direction. Then turn the square through 45 degrees on the same sheet and cut a second piece. Why go to the trouble of testing a diagonal on steel sold as non-oriented?{pat}",
+    "This cut appears in a published international patent application on electrical steel. The first specimen covers the rolling and transverse directions, the next 45 and 135 degrees. The patent specifies performance for the diagonal pair separately. Look along the motor shaft to see where that distinction might matter.{pat}",
+    "@teeth",
+    "A stator is a ring with inward teeth. Radial flux in the rightmost tooth runs horizontally, in the top tooth vertically and in a tooth between them diagonally. In the back iron, or yoke, it follows the circumference. One arrow on the parent sheet cannot align with all these paths in a single punching.{ring stress}",
+    "Distinguish a field pattern travelling around a machine from a flux-density vector rotating at a point. In the middle of a tooth it may just reverse along the tooth. Near a junction where flux turns and divides, its tip can trace an ellipse over a cycle.{vect stress}",
+    "## Three axes in a cube of iron",
+    "Non-oriented sheet serves machines with many flux directions. Individual iron crystals still favour certain directions. In body-centred cubic iron at room temperature the three cube-edge axes are easy axes, equivalent members of the family ⟨100⟩. The body diagonals ⟨111⟩ are hard directions.{rev cub}",
+    "Spin–orbit coupling connects magnetisation to the lattice. Neighbouring atoms constrain the electronic orbitals. Rotating the spin direction relative to the lattice changes the energy slightly. This sets a preferred direction, distinct from the exchange interaction that favours alignment of nearby moments.{cub}",
+    "=cubic",
+    "The direction cosines α₁, α₂ and α₃ are the components of a unit magnetisation vector along the cube axes. E is the leading orientation-dependent term in the energy density, with anisotropy constant K₁. Permuting the axes by cubic symmetry or reversing magnetisation leaves the energy unchanged, hence the symmetric squared terms.{cub}",
+    "Along an edge just one component is unity, giving zero. A face diagonal has two squared components of one half, giving K₁/4. A body diagonal has three of one third, giving K₁/3. Positive K₁ in iron gives this ordering when higher terms are neglected.{cub rev}",
+    "@angle",
+    "Consider grains with a cube face parallel to the sheet and a cube edge along rolling. Both orthogonal tests follow easy axes. Even equally favourable axial results miss a peak at 45 degrees. The diagonal specimen probes that blind spot.{pat ring}",
+    "## From individual grains to the sheet",
+    "Individual grains have different orientations. Slip during rolling rotates them preferentially. Annealing creates relatively unstrained grains that grow at the expense of neighbours, changing the distribution. This record of processing in the orientation distribution is crystallographic texture.{rev design}",
+    "With one ⟨100⟩ axis normal to the sheet, two remain in the plane. Spreading their azimuths allows one grain’s hard direction to coincide with another’s easy direction. In contrast, with a ⟨111⟩ normal all three easy axes tilt out of plane. Randomising azimuth alone cannot restore in-plane easy axes.{rev ring}",
+    "As a limiting case, rotate the crystal axes through 45° in the sheet plane in half the volume. Suppose a strong field aligns all magnetisations. When one population is at the peak of the interactive curve, the other is at its minimum. With equal volumes, the leading term averages to one eighth of K₁ for every in-plane direction. Strong anisotropy in individual grains can disappear in the average.{cub rev}",
+    "Determine orientations by X-ray diffraction or map them locally with electron backscatter diffraction. For each grain find the smallest angle to an easy axis, treating the two senses of an axis as equivalent. Average with weights corresponding to the grain fractions. A small value indicates favourable alignment for the chosen direction.{rev design}",
+    "A 2021 design study sampled this angular parameter every five degrees between rolling and transverse directions. For steel with 3.2% silicon by mass, the directional change generally tracked the field needed at 1.0 T and 50 Hz. Samples 2d through 2f were exceptions.{design}",
+    "The angle describes preferred directions. It does not count obstacles along the way or energy dissipated in passing them. To connect magnetisability to iron loss we must reverse the field and complete the cycle.{vect design}",
+    "## Why magnetisation takes a different way back",
+    "Within a magnetic domain moments align. At low field favourable domains may grow rather than all moments rotating together. Grain boundaries, precipitates and strain around dislocations can pin the walls. A stronger field dislodges them, but reducing the field need not restore their previous positions.{rev cub ndt}",
+    "=loss",
+    "Integrate the dot product of field H with the increment in flux density B around the full cycle. The result is energy per volume. Multiply by frequency f and divide by mass density ρ to obtain specific loss P. For alternating flux along a line, the loop area in B and the parallel field component gives the integral.{vect}",
+    "For illustration, take a measured loop area of 200 J per cubic metre at 400 Hz and assume a density of 7,650 kg per cubic metre. The result is about 10.46 W/kg. Equal peak fields can enclose different areas if the return branches differ. The anisotropy energy includes recoverable work and cannot replace the dissipated energy in this calculation.{vect cub}",
+    "=vector",
+    "When flux turns in plane, call the rolling direction x and the transverse direction y. Add the signed work in both components. Field and induction need not point in the same direction. Magnitudes alone omit the direction of energy transfer at each instant.{vect}",
+    "For instance, 150 and 50 J per cubic metre in x and y give the same total of 200. Rotating both coordinate axes changes the shares but preserves the dot product. Comparing that sum with a measurement in a rotated basis can help expose an inconsistent pickup-coil sign.{vect}",
+    "Imagine circular induction at constant magnitude with a constant-magnitude field leading it slightly. A plot of the two magnitudes would collapse to a point. Yet the field has a component along the tangent to the circular path, so work remains finite. Rotating a specimen between tests and rotating the flux within a cycle answer different questions.{vect}",
+    "## Reading a patent that specifies diagonal properties",
+    "Claim 1 of WO 2024/210210 specifies at least 1.70 T for the mean flux density measured at 45° and 135°. The paired loss limit is 10.4 W/kg at a peak induction of 1.0 T and 400 Hz. Treating 1.70 T as the induction of that loss test would conflate two measurements.{pat}",
+    "@test",
+    "Hypothetical losses of 9.8 W/kg at 45° and 11.0 W/kg at 135° average exactly 10.4 W/kg. The second direction individually exceeds that figure. A limit on the average cannot serve as a guaranteed bound for every tooth. These two numbers are an illustration, not patent measurements.{pat}",
+    "The patent examples also compare 45-degree loss without load and under 10 MPa compression, this time at 1.0 T and 50 Hz. For a percentage rise, subtract the unloaded loss, divide by the unloaded loss and multiply by 100. Using a 400 Hz denominator would mix stress and frequency effects.{pat}",
+    "## Tracking the loss added by assembly",
+    "Stampings are stacked, fastened and fitted into a housing. Magnetising iron changes its dimensions slightly through magnetostriction. Conversely, stress changes the energy difference between magnetisation directions. Even with identical grain orientations, fastening can change which domains grow most readily.{rev stress}",
+    "An X-ray stress map by Sese and colleagues showed radial compression near tooth tips and tension at roots and near the outer side of winding slots. A correction measured under uniform compression could therefore misrepresent the loss distribution in a stator containing stresses of opposite signs.{stress}",
+    "A 2026 conference study used iron–silicon specimens with prior plastic strains ranging from zero to 13%. The coercivity-related signal rose with plastic strain along and across the deformation direction. Testing under load and testing after permanent deformation probe different effects.{ndt}",
+    "Another variable is eddy current heating. Changing induction drives circulating currents that dissipate heat through resistance. Insulated laminations restrict the current paths. Burrs bridging the insulation can change these paths without changing texture.{design rev}",
+    "@path",
+    "The design study simulated a motor with a proposed 0.30 mm sheet of 80 µm grain size and two experimental 0.25 mm grades. At four operating points the design beat one thinner sheet but trailed the other. Eddy currents mattered especially at high speed. This was a simulation varying more than thickness.{design}",
+    "Start with four directions on one sheet and reproduce the same induction waveform. Then vary stress direction with the specimen fixed and finally measure a stamped stack of that material. A directional difference may predate stamping, grow after cutting or emerge on clamping. The diagonal square is the first control for tracing it back through manufacture.{pat vect stress}"
+  ],
+  "figures": {
+    "teeth": {
+      "kind": "diagram",
+      "title": [
+        "固定子の歯の向きと圧延方向",
+        "Stator teeth and the rolling direction"
+      ],
+      "caption": [
+        "板を一体で打ち抜いた場合の模式図。角度は圧延方向から測る。矢印は歯の向きで、ある瞬間の磁束分布ではない。",
+        "A stator stamped from a single sheet. Angles are measured from the rolling direction. Arrows mark tooth axes, not flux."
+      ],
+      "refs": "ring pat",
+      "args": []
+    },
+    "angle": {
+      "kind": "trial",
+      "title": [
+        "単結晶を面内で回す",
+        "Turn a single crystal in plane"
+      ],
+      "caption": [
+        "板面を（001）、0度を［100］とした計算。表示は異方性エネルギー密度をK₁で割った量。損失や鋼板の実測値ではない。",
+        "For (001) with [100] at zero, energy density normalised by K₁. Neither measured sheet data nor loss."
+      ],
+      "refs": "cub rev",
+      "args": [
+        "磁化の角度|Magnetisation angle",
+        0,
+        90,
+        1,
+        45
+      ]
+    },
+    "test": {
+      "kind": "table",
+      "title": [
+        "同じ公報に出てくる三つの条件",
+        "Three distinct tests in the patent"
+      ],
+      "caption": [
+        "公開公報の請求項と実施例から磁気特性だけを抜粋。製品の実測例ではない。",
+        "Selected claim criteria and an example protocol. These are not product measurements."
+      ],
+      "refs": "pat",
+      "args": [
+        [
+          "量|Quantity",
+          "方向|Direction",
+          "条件|Condition"
+        ],
+        [
+          [
+            "B₅₀",
+            "45°, 135°",
+            "平均 ≥ 1.70 T|Mean ≥ 1.70 T"
+          ],
+          [
+            "鉄損|Loss",
+            "45°, 135°",
+            "1.0 T, 400 Hz · 平均 ≤ 10.4 W/kg|1.0 T, 400 Hz · mean ≤ 10.4 W/kg"
+          ],
+          [
+            "圧縮の影響|Compression",
+            "45°",
+            "1.0 T, 50 Hz · 0 / 10 MPa"
+          ]
+        ]
+      ]
+    },
+    "path": {
+      "kind": "steps",
+      "title": [
+        "鉄心に仕上げるまでの比較実験",
+        "Controls from sheet to stator"
+      ],
+      "caption": [
+        "切断、積層、締結の各段階で同じ部位に着目する検証案。",
+        "Proposed comparison of matching regions after each process."
+      ],
+      "refs": "stress ndt design",
+      "args": [
+        [
+          [
+            "単板|Sheet",
+            "四方向の磁界と鉄損を別々に記録|Measure field and loss in four directions"
+          ],
+          [
+            "打抜き後|Stamping",
+            "切断縁からの距離と保磁力を対応付ける|Map coercivity against distance from cut"
+          ],
+          [
+            "組立後|Assembly",
+            "締結前後で局所の応力と磁束の軌跡を照合|Compare stress and flux paths before and after clamping"
+          ]
+        ]
+      ]
+    }
+  }
+}
