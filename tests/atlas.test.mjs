@@ -66,7 +66,8 @@ for(const en of [false,true])test('金属資源の科学の序章・章目次と
     assert.doesNotMatch(chapter,/<span>\d+-\d+<\/span>/)
   }
   assert.doesNotMatch(body,/type="range"|data-cu=|rel="prev"/)
-  assert.equal(body.match(/<math display="block" aria-label=/g).length,5)
+  assert.equal(body.match(/<math display="block" aria-label=/g).length,6)
+  for(const value of ['4.39 kWh','439 kW','2075-163X/10/9/817'])assert.ok(body.includes(value),value)
   assert.equal(body.match(/<figure /g).length,7)
   assert.equal(body.match(/<figcaption>/g).length,7)
   assert.match(body,/<figcaption>.*href="#ref-/)

@@ -33,6 +33,9 @@ export function figures(L,refs,chapters,t,index){
     L('断面は模式図。橙色は加熱側、水色は冷却水。1 MW/m²＝100 W/cm²。棒は受熱部直線部への負荷と試験チップの除熱量を面積あたりで示します。試験時間と面積は異なります。','Schematic sections. Orange marks the heated side, blue the water. 1 MW/m² = 100 W/cm². The bars show applied loads on the straight section and heat removed on the chip per unit area. Test areas and durations differ.'),'fusion cooling')
   const thermal=`<div class="probe-eq">${formula('q = Q dot / A, ΔT = q R double prime',`<mi>q</mi><mo>=</mo>${fraction('<mover><mi>Q</mi><mo>˙</mo></mover>','<mi>A</mi>')}<mspace width="2em"/><mi>ΔT</mi><mo>=</mo><mi>q</mi><msup><mi>R</mi><mo>″</mo></msup>`)}
     <p>${L('単位時間に移動する熱量 Q̇（W）を面積 A（m²）で割ると、熱流束 q が得られます。熱が一方向に定常的に流れる近似では、表面と冷却水の温度差 ΔT は、熱流束と面積基準の熱抵抗 R″（m² K/W）の積です。','Divide the heat transfer rate Q̇ (W) by area A (m²) for heat flux q. For steady one-dimensional flow, the surface-to-coolant temperature rise ΔT equals the heat flux times the area-specific thermal resistance R″ (m² K/W).')}</p></div>`
+  const contact=formula('ΔT = q (L/k + R″c)',
+    '<mi>Δ</mi><mi>T</mi><mo>=</mo><mi>q</mi><mo>(</mo>'+fraction('<mi>L</mi>','<mi>k</mi>')+
+    '<mo>+</mo><msubsup><mi>R</mi><mi>c</mi><mo>″</mo></msubsup><mo>)</mo>')
   const press=fig(2,L('一辺を変えると、押さえる力は？','Change the side length and find the force'),
     `<div class="press-demo">
       <div class="press-grid" aria-hidden="true"><i></i></div>
@@ -62,5 +65,5 @@ export function figures(L,refs,chapters,t,index){
     const [a,b,x,y]=probes[3*i+j]
     return `<a href="${index}#${item.id}"><b>${L(a,x)}</b><span>${L(b,y)} →</span></a>`
   }).join('')}</div>`).join('')}</div>`
-  return {flux,thermal,press,bits,gas,clock,atlas}
+  return {flux,thermal,contact,press,bits,gas,clock,atlas}
 }

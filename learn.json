@@ -302,7 +302,7 @@
   "nobel/introduction": [
     ["section-1","論文の発表順と受賞順で発見の時系列を比べます。","Which discoveries fall together when papers are ordered by publication date?"],
     ["section-7","抵抗が急に下がった試料を磁場に入れる理由を探ります。","Why test a sample in a magnetic field after its resistance drops?"],
-    ["section-14","同じ物理量を測った二つの図を選び、発見の根拠を比べます。","Compare two figures that use the same quantity as evidence for different discoveries."]
+    ["section-12","電圧を変えると原子像の明暗が逆転する理由を探ります。","Why do the same sites change from bright to dark when the voltage changes?"]
   ],
   "nobel/lithium-ion-voltage": [
     ["section-1","正極の電位を示すには、比較の基準となる電極が必要です。","An electrode potential only has meaning relative to a reference."],

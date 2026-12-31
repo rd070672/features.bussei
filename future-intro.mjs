@@ -21,6 +21,8 @@ const labels={
 }
 const sources={
   ...Object.fromEntries(topics.map(row=>[row.id,[labels[row.id],row.url]])),
+  contact:['ASTM D5470-17 (2024) · Significance and Use, zero-thickness intercept','https://store.astm.org/d5470-17r24.html'],
+  indium:['Thermal interfaces for space cameras · Applied Sciences 16 (2026), 4411, pressure and thickness tests','https://www.mdpi.com/2076-3417/16/9/4411'],
   penalty:['Kravchyk et al. · Communications Chemistry (2026), Figs. 1–2','https://www.nature.com/articles/s42004-026-02293-z'],
   dielectric:['Xiao et al. · Nature Electronics (2026), abstract','https://www.nature.com/articles/s41928-026-01724-y'],
   orion2:['NASA · Artemis II, 2026.10.15, post-flight analysis','https://www.nasa.gov/missions/artemis/artemis-2/rigorous-analysis-confirms-nasas-artemis-ii-heat-shield-performance/'],

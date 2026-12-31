@@ -30,7 +30,9 @@ for(const base of ['/','/en/'])test('序章は独立した記事。本文と5図
     assert.ok(article.includes('href="'+row.url+'"'))
   }
   assert.equal(article.match(/<figure /g).length,5)
-  assert.equal(article.match(/<math /g).length,3)
+  assert.equal(article.match(/<math /g).length,4)
+  for(const value of [120,30])assert.ok(article.includes(value+' K'))
+  assert.ok(article.includes('d5470-17r24'))
   for(const c of article.matchAll(/<figcaption>(.*?)<\/figcaption>/gs))assert.match(c[1],/href="#ref-/)
   for(const marker of ['s42004-026-02293-z','s41928-026-01724-y','20260006849','409 Wh/kg','0.649 mW','25,000 N'])assert.ok(article.includes(marker),marker)
 })
