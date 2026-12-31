@@ -6,18 +6,23 @@ import {reading} from '../chapter-models.mjs'
 import learn from '../learn.json' with {type:'json'}
 
 const read=p=>readFileSync(p,'utf8')
-const pages=chapterPages.filter(p=>p.index===0&&['ai-discovery','industry'].includes(p.series.id))
-const paths=pages.map(p=>'/'+pagePath(p.article))
-test('Both chapters have three separately indexed topics in the planned order',()=>{
- assert.deepEqual(paths,[
+const pages=chapterPages.filter(p=>p.index<=1&&['ai-discovery','industry'].includes(p.series.id))
+const paths=index=>pages.filter(p=>p.index===index).map(p=>'/'+pagePath(p.article))
+test('Three standalone articles per chapter, with the second chapters first in the catalogue',()=>{
+ assert.deepEqual(paths(0),[
   '/ai-discovery/fidelity/','/ai-discovery/negative-results/','/ai-discovery/crystal-split/',
   '/industry/formability/','/industry/electrical-steel/','/industry/bearing-steel/'
  ])
- const all=JSON.parse(read('dist/catalog.json')).map(([p])=>p).filter(p=>paths.includes(p))
- assert.deepEqual(all,paths)
+ assert.deepEqual(paths(1),[
+  '/ai-discovery/polymorphs/','/ai-discovery/synthesizability/','/ai-discovery/uncertainty/',
+  '/industry/crystal-pulling/','/industry/planarization/','/industry/photoresist/'
+ ])
+ const published=[...paths(1),...paths(0)]
+ const all=JSON.parse(read('dist/catalog.json')).map(([p])=>p).filter(p=>published.includes(p))
+ assert.deepEqual(all,published)
 })
 
-for(const {article,series,slug,index} of pages)test('First chapter · '+slug,()=>{
+for(const {article,series,slug,index} of pages)test('Chapter '+(index+1)+' · '+slug,()=>{
  const paper=JSON.parse(read('introductions/'+slug+'.json'))
  const chapter=series.chapters[index]
  const pos=chapter.articles.indexOf(article)
@@ -26,7 +31,13 @@ for(const {article,series,slug,index} of pages)test('First chapter · '+slug,()=
  assert.ok(prose.length>=4500&&prose.length<=5500)
  const markers=lines=>lines.filter(line=>/^[@=]/.test(line))
  assert.deepEqual(markers(paper.ja),markers(paper.en))
- assert.equal(Object.keys(paper.figures).length,4)
+ const count=index===1?5:4
+ assert.equal(Object.keys(paper.figures).length,count)
+ if(index===1){
+  const schematics=Object.entries(paper.figures).filter(([key,f])=>f.kind==='diagram'&&!['hull','odds'].includes(key))
+  assert.ok(schematics.length>=2)
+  for(const [key] of schematics)assert.equal(paper.ja.filter(x=>x==='@'+key).length,1)
+ }
  assert.ok(Object.keys(paper.sources).length>=8)
  const rows=learn[path.slice(0,-1)]
  assert.equal(rows.length,3)
@@ -37,11 +48,13 @@ for(const {article,series,slug,index} of pages)test('First chapter · '+slug,()=
   const toc=read('dist'+root+pagePath(series.id)+'index.html')
   assert.ok(toc.includes('href="'+root+path+'"'))
   const link=(id,rel)=>assert.ok(body.includes('rel="'+rel+'" href="'+root+pagePath(id)+'"'))
-  link(chapter.articles[pos-1]??series.introArticle,'prev')
-  if(chapter.articles[pos+1])link(chapter.articles[pos+1],'next')
+  link(chapter.articles[pos-1]??series.chapters[index-1]?.articles?.at(-1)??series.introArticle,'prev')
+  const next=chapter.articles[pos+1]??series.chapters[index+1]?.articles?.[0]
+  if(next)link(next,'next')
   assert.ok(body.includes('href="'+root+pagePath(series.id)+'#'+chapter.id+'"'))
   assert.match(body,/<section id="section-1"><h2>[^<]+<\/h2>\s*<p>[^\n]+?<\/p><div class="learn">/)
   for(const [target,ja,en] of rows){
+   assert.match(ja.replaceAll(/\s/g,''),/^[^。！？]{9,29}[。！？]$/u)
    assert.ok(body.includes('href="#'+target+'">'+(lang==='ja'?ja:en)+'</a>'))
    assert.ok(body.includes('id="'+target+'"'))
   }
@@ -51,8 +64,8 @@ for(const {article,series,slug,index} of pages)test('First chapter · '+slug,()=
    assert.equal(+n,i+1)
    assert.doesNotMatch(formula,/[ぁ-んァ-ヶ一-龥]/)
   })
-  assert.equal((body.match(/class="fig-no"/g)||[]).length,4)
-  assert.equal((body.match(/class="refs figure-sources"/g)||[]).length,4)
+  assert.equal((body.match(/class="fig-no"/g)||[]).length,count)
+  assert.equal((body.match(/class="refs figure-sources"/g)||[]).length,count)
   assert.equal((body.match(/id="ref-\d+"/g)||[]).length,Object.keys(paper.sources).length)
   assert.doesNotMatch(body,/[\s。！？.!?]<sup class="data-cite">|<\/sup>[^。！？.!?]/u)
   assert.equal((body.match(/data-model="/g)||[]).length,1)
@@ -82,4 +95,24 @@ test('Recalculate published control values independently of the rendered markup'
  assert.equal(result('angle',15)[1],result('angle',75)[1])
  assert.equal(result('angle',90)[1],'0.0000')
  assert.deepEqual(result('volume',300),['300 mm³','4.98%','0.0100 mm⁻³'])
+})
+
+test('Chapter two controls agree with Bragg, curvature, Gaussian, growth, CMP and photon calculations',()=>{
+ const result=(id,x)=>reading(id,x)[0].slice(1)
+ assert.deepEqual(result('bragg',-3),['3.150 Å','28.31°'])
+ assert.deepEqual(result('bragg',0),['3.248 Å','27.44°'])
+ assert.deepEqual(result('bragg',3),['3.345 Å','26.63°'])
+ assert.deepEqual(result('melt',-2),['-100 µeV/atom'])
+ assert.deepEqual(result('melt',0),['0 µeV/atom'])
+ assert.deepEqual(result('melt',4),['+200 µeV/atom'])
+ assert.deepEqual(result('gain',.028),['0.00600','0.00460'])
+ assert.deepEqual(result('gain',.033),['0.00108','0.00153'])
+ assert.deepEqual(result('gain',.040),['0.00000','0.00012'])
+ assert.deepEqual(result('radial',.6),['0.375','0.167'])
+ assert.deepEqual(result('step',0),['0 nm','50 nm'])
+ assert.deepEqual(result('step',40),['40 nm','70 nm'])
+ assert.deepEqual(result('step',100),['100 nm','100 nm'])
+ assert.deepEqual(result('shots',10),['8.2','35.0%'])
+ assert.deepEqual(result('shots',40),['32.6','17.5%'])
+ assert.deepEqual(result('shots',120),['97.9','10.1%'])
 })

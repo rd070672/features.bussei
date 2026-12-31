@@ -523,5 +523,35 @@
     ["fig-origin","小さな粒からき裂が伸びる理由を探ります。","See how a crack can grow from a small particle."],
     ["fig-extreme","試験片の数と最大寸法の関係を読み解きます。","Find out why the expected maximum depends on the number of specimens."],
     ["fig-volume","検査でゼロ個なら何が言えるでしょうか。","Explore what a count of zero implies."]
+  ],
+  "ai-discovery/polymorphs": [
+    ["fig-links","酸素の共有の仕方で結晶を見分けます。","Distinguish structures by the oxygen atoms they share."],
+    ["fig-bragg","格子が伸びると回折線はどちらへ動くでしょうか。","See how lattice expansion shifts a diffraction peak."],
+    ["fig-xr","計算と実測で予測の成績を比べます。","Compare predictions from calculated and measured patterns."]
+  ],
+  "ai-discovery/synthesizability": [
+    ["fig-hull","分解の相手を変えて安定性を判定します。","See how competing phases change the stability test."],
+    ["fig-melt","結晶が生まれる前の液体に注目します。","Examine what happens in the liquid before crystallisation."],
+    ["fig-compete","原料同士の反応から合成の難しさを読みます。","Compare competing reactions at the precursor interface."]
+  ],
+  "ai-discovery/uncertainty": [
+    ["fig-films","予測を上回った薄膜の実測値を読みます。","Compare the winning film with its forecast."],
+    ["fig-odds","予測の幅が選択をどう変えるかを見ます。","See how the spread of a forecast affects the choice."],
+    ["fig-gain","目標を動かすと候補の順位は変わるでしょうか。","Find out when a different target changes the ranking."]
+  ],
+  "industry/crystal-pulling": [
+    ["fig-lattice","空孔と格子間原子が出会うとどうなるでしょうか。","See what happens when an interstitial reaches a vacancy."],
+    ["fig-radial","同じ速さで育つ中心と縁の違いを計算します。","Calculate how the centre and rim differ at one growth speed."],
+    ["fig-nitrogen","窒素を加えた結晶で速度の許容範囲を比べます。","Compare growth windows with and without nitrogen."]
+  ],
+  "industry/planarization": [
+    ["fig-contact","研磨布が凸部を強く押す理由をたどります。","Trace how a pad concentrates its load on ridges."],
+    ["fig-step","凹部の削れ方で残る段差がどう変わるでしょうか。","See how removal in a recess affects the remaining step."],
+    ["fig-slurry","酸化膜と窒化膜の削れ方を比べます。","Compare measured oxide and nitride removal."]
+  ],
+  "industry/photoresist": [
+    ["fig-edges","線の蛇行と幅の揺らぎを見分けます。","Distinguish a wandering line from a changing width."],
+    ["fig-shots","露光量を変えて光子数の揺らぎを計算します。","Vary exposure to estimate photon fluctuations."],
+    ["fig-noise","光と材料の影響を分けた計算を読みます。","Interpret a simulation that separates optical and material effects."]
   ]
 }

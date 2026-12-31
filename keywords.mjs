@@ -117,10 +117,16 @@ ai-discovery/introduction ai structure mechanics
 ai-discovery/fidelity ai data semiconductors light
 ai-discovery/negative-results ai data structure
 ai-discovery/crystal-split ai structure semiconductors
+ai-discovery/polymorphs ai structure data
+ai-discovery/synthesizability ai structure interfaces
+ai-discovery/uncertainty ai transport heat
 industry/introduction interfaces failure data
 industry/formability steel mechanics structure
 industry/electrical-steel steel magnets power
 industry/bearing-steel steel failure interfaces imaging
+industry/crystal-pulling semiconductors structure heat
+industry/planarization semiconductors mechanics interfaces
+industry/photoresist chips light polymers imaging
 `
 export const articleTags=new Map(assignments.trim().split('\n').map(line=>{
   const [key,...tags]=line.trim().split(' ')

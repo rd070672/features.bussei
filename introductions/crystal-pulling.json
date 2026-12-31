@@ -1,0 +1,266 @@
+{
+  "summary": [
+    "一日に十数センチ余計に育てられるなら、なぜ速く引き上げないのでしょうか。結晶の中心と縁で違う熱の逃げ方を、ウエハーに残る欠陥の分布からたどります。",
+    "Why pass up another ten centimetres of silicon a day? Defect patterns in a wafer reveal how differently heat leaves a crystal at its centre and rim."
+  ],
+  "sources": {
+    "sumco": [
+      "https://www.sumcosi.com/products/process/",
+      "SUMCO「シリコンウェーハの製造方法」単結晶引上工程・ウェーハ加工工程。",
+      "SUMCO. How silicon wafers are made, crystal pulling and wafer processing (Japanese)."
+    ],
+    "v": [
+      "https://doi.org/10.1016/0022-0248(82)90386-4",
+      "V. V. Voronkov. The mechanism of swirl defects formation in silicon. Journal of Crystal Growth 59 (1982), near-interface balance."
+    ],
+    "bands": [
+      "https://doi.org/10.1016/j.jcrysgro.2007.11.100",
+      "Voronkov, Grown-in defects in silicon produced by agglomeration of vacancies and self-interstitials. Journal of Crystal Growth (2008), spatial distribution of defects."
+    ],
+    "dop": [
+      "https://doi.org/10.1149/1.1435361",
+      "Voronkov & Falster, Intrinsic Point Defects and Impurities in Silicon Crystal Growth. Journal of The Electrochemical Society 149 (2002), impurity trapping."
+    ],
+    "cz": [
+      "https://doi.org/10.3390/coatings13091637",
+      "Sun et al., Effects of Nitrogen Doping on Pulling Rate Range of Defect-Free Crystal in CZ Silicon. Coatings 13, 1637 (2023), §§2–3, Figs. 1–8 & Table 2."
+    ],
+    "heat": [
+      "https://doi.org/10.1016/j.matlet.2025.139613",
+      "Yang et al., Achieving the defect-free window in CZ silicon: A process optimization approach guided by integrated FEM-experiment analysis. Materials Letters (2026), Fig. 1b, simulated thermal gradients."
+    ],
+    "pat": [
+      "https://patents.google.com/patent/JP5161169B2/ja",
+      "特許第5161169号「シリコン単結晶引上げ装置及び引上げ方法」背景技術、温度勾配の定義。",
+      "JP5161169B2. Silicon single crystal pulling apparatus and method. Background, definition of the axial gradient."
+    ],
+    "oxy": [
+      "https://www.sciopen.com/article/10.14062/j.issn.0454-5648.20250221",
+      "Wu, Yu & Yang, Oxygen-Related Defects in Large-Diameter Czochralski Silicon. Journal of the Chinese Ceramic Society 53 (2025), 3506–3519."
+    ],
+    "cross": [
+      "https://doi.org/10.1016/j.jcrysgro.2026.128708",
+      "Nakajima, Zero cross-point (Cp = 0) condition for realizing point-defect-free silicon ingots in Czochralski crystal growth. Journal of Crystal Growth (2026), abstract, numerical concentration profiles."
+    ],
+    "skin": [
+      "https://patents.google.com/patent/JP2003002785A/ja",
+      "特開2003-2785「表層部にボイド無欠陥層を有する直径300 mm以上のシリコン単結晶ウエーハおよびその製造方法」温度勾配の評価区間。",
+      "JP2003002785A. Silicon wafers of at least 300 mm with a void-free surface layer. Temperature range for the gradient."
+    ]
+  },
+  "ja": [
+    "## 一日に結晶をあと十四センチ伸ばせたら",
+    "直径をそろえたシリコンの円柱を毎分0.55 mmずつ引き上げる。丸一日続ければ長さは79.2 cmになる。毎分0.65 mmに上げれば93.6 cmだ。同じ炉を使って余分に14.4 cmも育てられる。それでも、速い方が多くの良品を出荷できるとは限らない。円柱を輪切りにすると、同じ速さで育てたはずの中心と外周に、違う種類の欠陥が現れることがあるからだ。{bands cz}",
+    "日本のウエハーメーカー、SUMCOが紹介する単結晶の製造工程は、石英のるつぼで高純度の多結晶シリコンを溶かすところから始まる。液面に小さな種結晶を触れさせ、回転させながら引き上げる。液体から固体に移る原子が種の並び方を引き継ぐので、一本の円柱の端から端まで結晶の向きをそろえられる。チョクラルスキー法、略してCZ法と呼ばれる。{sumco}",
+    "@puller",
+    "引き上げを始めた直後は細く絞り、やがて肩を広げて所定の直径にする。冒頭で一日分を計算したのは、その先の直胴部だ。実際には原料を溶かす時間も、径を整える時間も要る。切り出すときには刃の通った分が失われる。ここで問いたいのは、一定の直径を保てたとしても残る、結晶の中身の違いである。{sumco cz}",
+    "## 単結晶にも原子の過不足がある",
+    "結晶の向きがそろっていることと、すべての格子点に一つずつ原子が収まっていることは違う。あるべき場所が一つ空いていれば空孔、その場所の数より余分にシリコン原子が入っていれば自己格子間原子と呼ぶ。どちらも結晶のごく狭い範囲で配列が乱れる点欠陥だ。融点に近い高温では、純粋なシリコンでも両方が熱平衡のもとで存在する。{v dop}",
+    "@lattice",
+    "原子を規則正しい位置から取り除くにはエネルギーが要る。それでも高温で空孔が現れる理由の一つは、空ける位置の選び方が膨大にあり、配置のエントロピーが増えることにある。互いに影響しないほど薄い濃度で、原子の出入りができる場合を考える。格子点のうち空孔が占める平衡割合 cᵥ は、次の形に近づく。{v dop}",
+    "=vacancy",
+    "gは配置の寄与を別にした空孔一個の形成自由エネルギー、kはボルツマン定数、Tは絶対温度だ。冷えていくと、形成に必要なエネルギーに比べて熱の揺らぎが小さくなり、平衡で許される空孔の割合は急に小さくなる。ところが空孔がなくなるには、原子が移動して穴を埋めるか、穴が表面などにたどり着く必要がある。温度が下がるほど、その移動も遅くなる。{v dop}",
+    "自己格子間原子が空孔に出会えば、過剰な原子と空いた位置が一つずつ消える。これを再結合という。ある領域に空孔が百個、自己格子間原子が九十個あり、外から出入りがないとしよう。何対が再結合しても、空孔が十個多いという差は変わらない。冷えた後にどちらの欠陥が残りやすいかを知るには、出会いの頻度に加えて、両者がその領域にどれだけ出入りしたかを知りたい。{v bands}",
+    "## 境界から離れる二つの道筋",
+    "液体と固体の境界に立って、できたての結晶を見送るとしよう。欠陥は結晶に乗って上へ運ばれる。それと同時に、欠陥自体も位置を変える。空孔の横の原子が空いた場所に飛び込めば、穴の方は原子と逆に一こま動いたことになる。こうした動きをならして、引き上げ方向の単位面積を単位時間に通る欠陥の数を流束Jで表そう。{v}",
+    "=deflux",
+    "上向きの距離をz、界面に対する結晶の速さをv、欠陥の数密度をC、拡散係数をDとした。初めの項は結晶に運ばれる分で、後の項は濃度の高い所から低い所へ拡散する分だ。濃度が上に行くほど下がるなら微分は負だから、拡散も上向きになる。ここでは径方向の拡散や応力が生む流れを省き、二種類の欠陥にそれぞれ同じ形を使う。{v dop}",
+    "Voronkovが1982年に提案した説明の要点は、二つの運び方で優位に立つ欠陥が違うことだ。融点近くで空孔の平衡濃度の方が少し高ければ、結晶に乗って移動する分では空孔が勝つ。一方、自己格子間原子の拡散が十分に速ければ、濃度が低くても拡散で先へ進む数では逆転できる。途中で両者が再結合すると、差し引きの過不足が残る。{v}",
+    "界面に近く、濃度がまだ局所的な平衡値を追う場所なら、距離当たりの濃度変化を、温度当たりの変化と距離当たりの温度変化の積で見積もれる。後者の大きさをGとする。拡散で流れる分はおおよそGに、結晶に乗る分はvに比例する。両者の綱引きを表す目安として、次の比 ξ が現れる。{v}",
+    "=growthratio",
+    "比が臨界値より大きい側で空孔、小さい側で自己格子間原子が優勢になりやすい。速さを半分にしても、同時に温度勾配まで半分にすれば比は変わらない。ゆっくり育てれば必ず欠陥が減るという直感が外れるのは、速さだけで両者の過不足が決まらず、しかも遅すぎる側には別の欠陥が待っているからだ。{v bands}",
+    "## 中心と縁で熱の逃げ方が違う",
+    "円柱の表面からは周囲へ熱が放射される。中心から出た熱は結晶の中を通り抜けなければ外へ逃げられない。下にある融液の対流も界面に熱を運び込む。引き上げ機の速度表示は一つでも、結晶の中で温度計を上に1 mmずらしたときに何度下がるかは、測る半径によって変わる。{heat cz}",
+    "炉内の熱の流れを有限要素法で解き、実験と照らし合わせた研究に、中心で約1.6 K/mm、外周で約3.6 K/mmという計算例がある。この勾配を借り、界面が静止して結晶が毎分0.60 mmで上がると仮定しよう。中心の比は0.375、外周では約0.167となる。単位はいずれもmm²/(min K)だ。{heat}",
+    "@radial",
+    "中心は外周の2.25倍だ。両者の間に臨界値があり、途中で勾配が滑らかに変われば、円の中に空孔優勢と格子間原子優勢の境目ができる。軸の周りで条件が同じなら境目は輪になる。全面を同時に臨界値の近くへ持っていくには、引き上げ速度のつまみを回すだけでは足りない。{bands heat}",
+    "勾配の差を何割まで縮めればよいか、逆に考えることもできる。仮に比の許容範囲が基準値の上下各一割なら、許される最大の比を最小の比で割った値は1.1を0.9で割った約1.22だ。速度が共通なら、勾配の最大値と最小値の比もこの値以下でなければ、同時に範囲に入る速さが見つからない。先ほどの2.25はこの条件を満たさない。まず熱の逃げ方をそろえ、その上で速さを合わせるという設計の順序が見えてくる。{v heat}",
+    "この試算では速さを変えても温度勾配を固定した。実機では固まるときに放出される潜熱を逃がす必要がある。速く育てれば単位時間に処理する熱も増す。融液の液面が動いたり、固液界面が反ったりすると、局所で結晶が厚くなる速さも引き上げ機の表示からずれる。中心と縁のどちらで勾配が大きいかさえ、炉の構造や対流しだいで変わりうる。{heat cz pat}",
+    "## 穴が見えなくなる速度を探す",
+    "残った空孔が冷却中に集まると、原子一個分の空席は小さな空洞、ボイドに育つ。ウエハーの表面がボイドを横切るとくぼみが現れ、表面検査ではちりが付いた場合と同じように光を散乱しうる。結晶に起源を持つこうした散乱点をCOPと呼ぶ。表面の異物を洗い落とす工程と、もともと結晶中にある穴を減らす工程は違う。{bands cz}",
+    "反対側で余った自己格子間原子は、余分な原子面を局所的につくることがある。その縁を囲む線状の欠陥が転位ループだ。速さを落として光を散乱するくぼみが消えても、転位ループの集まりまで消えたとは限らない。両方を見分ける検査があって初めて、速すぎる側と遅すぎる側に境界を引ける。{bands cz}",
+    "2023年に報告された実験では、直径200 mm、面方位（100）のp型結晶を二本育て、一方に窒素を加えた。直胴部の長さは700 mm。引き上げ速度を毎分0.67 mmから0.50 mmまで徐々に落とし、結晶の長さ方向の位置を手掛かりに、どの速さでどの欠陥が現れたかを調べた。{cz}",
+    "@nitrogen",
+    "著者らは銅を欠陥の位置に析出させて分布を浮かび上がらせる方法に、選択的に表面を溶かして跡を調べる方法や光散乱による検査を組み合わせた。窒素を意図的に加えない結晶の高速側では、銅を使った判定で目立たなくても、光散乱検査で少数のCOPが見つかった。論文でいう無欠陥の範囲には、こうした境界の判定も含まれる。{cz}",
+    "窒素を加えると、上下限の差は毎分0.09 mmから0.11 mmへ、約22％広がった。上限はむしろ毎分0.02 mm下がった。広がった理由は、下限が毎分0.04 mm下がり、さらに遅い側まで使えたことにある。毎分0.56 mmは窒素を加えた方だけが範囲内で、0.66 mmでは位置関係が逆転する。{cz}",
+    "窒素が空孔と結び付くと、動き回って再結合したり、空洞の成長に使われたりする空孔の数が変わる。研究グループは窒素添加側でボイドの寸法が15〜20 nm小さくなったとも報告した。空孔が少なくなった場合と、同じ数の空孔が小さな集まりに分かれた場合は、寸法だけでは区別できない。個数と大きさの分布を一緒に測りたい。{dop cz}",
+    "## 温度勾配は何度から何度までか",
+    "温度勾配の定義にも落とし穴がある。国内の公開特許を二件読むと、一方の背景技術には融点から1300 ℃まで、もう一方には融点から1400 ℃までの平均勾配が出てくる。界面すぐ上の一点で求めた傾きと、長い区間の両端を結んだ傾きは、温度分布が直線でない限り一致する保証がない。{pat skin}",
+    "=meanG",
+    "二点の温度差の大きさを軸方向の距離で割る式だ。例えば界面から5 mmで15 K下がり、その先の15 mmでもう15 K下がったら、最初の区間だけでは3 K/mm、全区間なら1.5 K/mmになる。引用先の単位を丁寧に合わせても、区間を見落とせば速さと勾配の比は二倍違ってしまう。{pat skin}",
+    "@bounds",
+    "2026年の数値研究では、成長界面での比を選んだ上で、空孔と自己格子間原子の濃度曲線が冷却の途中でどこで交わるかを追った。著者らが臨界条件とした場合にも、両者の差を評価する温度として1420 Kが現れる。これはその計算が与えた温度で、シリコンを溶かす温度でも、どの炉でも共通に使える設定温度でもない。{cross}",
+    "## 引き上げてから変わるものをどう見分けるか",
+    "もう一つ、速さを変えると同時に動いてしまう量がある。固まった結晶が、欠陥の集まりやすい温度域を通り抜ける時間だ。長さ60 mmの区間を通過するとき、毎分0.60 mmなら100分、0.50 mmなら120分かかる。温度分布を固定した仮の計算でも、集まりが育つための時間に二十分の差がつく。{bands cz}",
+    "速さと勾配の比が同じ二本でも、冷却の速さは同じにならない。温度分布が定常で結晶が上がっていくなら、一分間に進む距離と、その距離当たりの温度低下を掛けたものが一分間の温度低下になる。vとGをそろって二割増やすと、比は保たれる一方で、積は1.44倍になる。界面でどちらの欠陥が余りそうかという問いと、どの大きさまで育つかという問いがここで分かれる。{v bands}",
+    "そこで、界面付近の比をできるだけそろえたまま、上部の遮熱条件を変えて冷却の履歴を変える実験を考える。比較するのは円板全体の散乱点数だけでなく、中心から何mmで欠陥の種類が変わるか、その位置の両側で空洞の大きさがどう分布するかだ。境目は動かず寸法だけが変われば、冷却中に集まりが育つ時間の違いが一つの説明になる。{heat bands}",
+    "逆に境目も動いたら、上部の変更が界面の温度分布まで変えていないかを調べ直す。石英るつぼに由来する酸素も、結晶中で析出し、欠陥の観察結果を変えうる。窒素添加の実験で窒素濃度は偏析係数から推定され、一本の中でも位置によって変化した。速度だけを順に落とした試験に、別の結晶で速度を上げていく試験を組み合わせれば、長さ方向の変化と速度の効果を区別しやすい。{oxy cz}",
+    "検査の感度もそろえる必要がある。窒素を加えた実験の表2には、散乱を調べた条件として0.065 µmという値が記されている。これをそのまま空洞の直径と読むことはできない。表面にどの形で穴が開いたかによって光の散り方は違うからだ。散乱点の座標と顕微鏡で確認した形状を対応させれば、検出数の減少が小型化だけで説明できるかを調べられる。{cz}",
+    "最初の一日に戻ると、速い条件で使える部分の割合が遅い条件の約85％を割れば、長さで稼いだ分は消える。79.2を93.6で割った単純な損益分岐点だ。切り出す厚さも加工の損失も同じと仮定している。炉を出た円柱の長さに、検査を通る円板の割合を掛けて初めて、毎分0.10 mmの値打ちが決まる。{sumco cz}"
+  ],
+  "en": [
+    "## An extra fourteen centimetres a day",
+    "Pull a cylinder of silicon at 0.55 mm a minute for a day at constant diameter and it grows 79.2 cm. At 0.65 mm a minute it grows 93.6 cm. Will the extra 14.4 cm yield more saleable wafers from the same furnace? Slice the cylinder across its axis and the effect of changing speed may look quite different near the centre and the rim.{bands cz}",
+    "Japanese wafer maker SUMCO describes melting high-purity polycrystalline silicon in a quartz crucible. A small seed touches the melt, rotates and rises. Atoms joining the solid inherit the ordering of the seed, carrying its orientation along the cylinder. This is the Czochralski or CZ process.{sumco}",
+    "@puller",
+    "A narrow neck gives way to a widening shoulder before the full diameter is reached. Our arithmetic covers only the cylindrical body. Melting the feedstock and establishing diameter take time, and slicing removes material. Even after matching diameter, however, the insides of two cylinders can differ.{sumco cz}",
+    "## A single crystal can be short of atoms or have too many",
+    "Uniform orientation does not guarantee one atom on every lattice site. A missing atom leaves a vacancy. An extra silicon atom forms a self-interstitial. Both are point defects, local disturbances in the lattice. Near the melting point, even pure silicon in thermal equilibrium contains both.{v dop}",
+    "@lattice",
+    "Removing an atom costs energy. At high temperature the many possible arrangements of vacant sites also contribute configurational entropy. For dilute, independent vacancies with a reservoir for atoms, the equilibrium fraction cᵥ of empty sites approaches the following expression.{v dop}",
+    "=vacancy",
+    "Here g is the vacancy formation free energy excluding configurational mixing, k is Boltzmann’s constant and T is absolute temperature. On cooling, thermal energy falls relative to the formation cost. The equilibrium vacancy fraction drops steeply. Eliminating a vacancy, though, takes atomic motion to fill the site or bring the vacancy to a sink such as a surface. That motion slows as the crystal cools.{v dop}",
+    "When a self-interstitial reaches a vacancy they can recombine, removing one of each. Imagine a closed region with a hundred vacancies and ninety interstitials. However many pairs annihilate, the excess stays at ten vacancies. To predict which species survives cooling, we need to account for the transport of each species across the boundary as well as encounters within it.{v bands}",
+    "## Two ways to leave the growth front",
+    "Stand at the solid–liquid interface and watch new crystal move away. Defects ride with the solid. They also move relative to it. When an atom jumps into an adjacent vacancy, the vacancy has moved one site in the opposite direction. Averaging over such events gives a flux J, the net number of defects per unit area and time along the pulling axis.{v}",
+    "=deflux",
+    "Let z increase upward, v be the solid speed relative to the interface, C the number density and D the diffusivity of one species. The first term moves defects with the solid. The second takes them down a concentration gradient. A concentration falling with height gives a negative derivative and an upward diffusive flux. We omit radial and stress-driven transport here and apply this form separately to each species.{v dop}",
+    "In Voronkov’s 1982 picture the two routes favour different species. A slightly higher equilibrium vacancy concentration near melting gives vacancies the advantage in transport with the crystal. Faster interstitial diffusion can reverse that advantage in the diffusive flux, even at lower concentration. Recombination then leaves a net excess.{v}",
+    "Where concentrations still follow local equilibrium near the interface, the concentration gradient is approximately the temperature derivative of the equilibrium concentration times the temperature gradient. Call the magnitude of the latter G. The diffusive contribution then scales roughly with G and the contribution carried by the crystal scales with v. Their competition suggests a ratio ξ.{v}",
+    "=growthratio",
+    "Above a critical ratio vacancies tend to dominate. Below it self-interstitials tend to dominate. Halving both speed and gradient leaves the ratio unchanged. Slower pulling alone is no guarantee of fewer defects, and at sufficiently low speed a different family of defects can appear.{v bands}",
+    "## The centre and rim lose heat differently",
+    "The cylindrical surface radiates heat to its surroundings. Heat from the centre must travel through the crystal to leave it. Convection in the melt supplies heat to the interface from below. A puller has one speed readout, but the temperature drop over a millimetre of height depends on radial position.{heat cz}",
+    "One study combining finite element analysis with experiments reports calculated gradients of about 1.6 K/mm at the centre and 3.6 K/mm at the rim. Borrow these gradients and assume a stationary interface with the crystal moving at 0.60 mm/min. The ratios are 0.375 at the centre and about 0.167 at the rim, both in mm²/(min K).{heat}",
+    "@radial",
+    "The centre value is 2.25 times the rim value. If a critical value lies between them and the gradient varies continuously, there must be a boundary between vacancy and interstitial dominance. With rotational symmetry it forms a ring. Changing one speed setting cannot bring both regions close to the same critical ratio.{bands heat}",
+    "Work backwards from a hypothetical tolerance of 10% either side of a reference ratio. The largest acceptable ratio divided by the smallest is 1.1 divided by 0.9, about 1.22. With a common speed, the largest gradient divided by the smallest must also be at most 1.22 for a feasible speed to exist. The example at 2.25 fails this test. First even out heat extraction, then tune the speed.{v heat}",
+    "The calculation holds the gradients fixed. In a furnace, faster solidification releases more latent heat per unit time. A moving melt level or curved front can also make local normal growth speed differ from the puller reading. Furnace geometry and flow can change even the radial ordering of gradients.{heat cz pat}",
+    "## Finding where the holes disappear",
+    "Excess vacancies can aggregate during cooling into tiny cavities called voids. A wafer surface intersecting one can expose a pit that scatters light much like dust. Such crystal-originated particles are known as COPs. Cleaning loose particles off a surface and suppressing voids inside a growing crystal are different jobs.{bands cz}",
+    "On the other side, excess interstitials can form local extra planes of atoms bounded by dislocation loops. Slower growth may eliminate scattering pits while leaving clusters of loops. Tests sensitive to both families are needed to draw the fast and slow limits.{bands cz}",
+    "In a study published in 2023, researchers grew two 200 mm diameter p-type crystals with (100) wafers, one with added nitrogen. The cylindrical bodies were 700 mm long. They gradually reduced the speed from 0.67 to 0.50 mm/min, using axial position to relate defects to the growth speed.{cz}",
+    "@nitrogen",
+    "The team combined copper decoration, which maps where copper precipitates, with preferential etching and light scattering. At the fast end in the crystal without intentional nitrogen, scattering revealed a few COPs even where copper decoration suggested few defects. The reported defect-free window includes that judgement at its boundary.{cz}",
+    "With nitrogen the width grew from 0.09 to 0.11 mm/min, about 22%. The ceiling actually fell by 0.02 mm/min. The window widened because the floor fell twice as far, by 0.04 mm/min. Only the nitrogen-doped window contains 0.56 mm/min. The reverse holds at 0.66 mm/min.{cz}",
+    "Nitrogen binding to vacancies changes how many are mobile and available for recombination or void growth. The group also reported voids 15–20 nm smaller with nitrogen. Size alone cannot distinguish fewer vacancies from the same inventory divided among smaller clusters. Number density and the size distribution need to be measured together.{dop cz}",
+    "## Which temperature interval defines the gradient?",
+    "Two Japanese patent documents illustrate an ambiguity. The background of one describes an average gradient from the melting point to 1,300 °C. The other uses the interval down to 1,400 °C. Unless the profile is linear, the tangent at the interface and a secant over a long interval can differ.{pat skin}",
+    "=meanG",
+    "Divide the magnitude of the temperature drop between two points by their axial separation. Suppose temperature falls 15 K over the first 5 mm and another 15 K over the next 15 mm. The first interval gives 3 K/mm, the whole length 1.5 K/mm. Even perfect unit conversion would leave a factor of two in the speed-to-gradient ratio.{pat skin}",
+    "@bounds",
+    "A 2026 numerical study followed the crossing of vacancy and interstitial concentration profiles during cooling for selected interface ratios. Even under the authors’ critical condition, their calculation identified 1,420 K as a relevant temperature for the balance. This temperature belongs to that model. It is neither the melting point nor a universal furnace setting.{cross}",
+    "## Separating growth from what happens later",
+    "Speed also changes how long solid silicon spends in the temperature range where defects aggregate. Traversing 60 mm takes 100 minutes at 0.60 mm/min and 120 minutes at 0.50 mm/min. Even with a fixed temperature profile, clusters have an extra twenty minutes to grow in this example.{bands cz}",
+    "Two crystals with the same ratio can cool at different rates. In a stationary temperature profile, multiply the distance travelled in one minute by the local temperature drop per unit length. Raising v and G together by 20% preserves their ratio but increases their product by a factor of 1.44. The identity of the excess defect near the interface and the eventual size of its clusters are distinct questions.{v bands}",
+    "One test would alter shielding higher in the furnace while matching the near-interface ratio as closely as possible. Alongside total scatter counts, map the radius at which the defect family changes and the void size distributions on either side. A fixed boundary with changing sizes would support an explanation based on time for aggregation during cooling.{heat bands}",
+    "If the boundary moves too, check whether the shielding also altered the growth front. Oxygen from the quartz crucible can precipitate and affect defect maps. In the nitrogen study, dopant levels were estimated from segregation and varied along the crystal. A second run with an increasing speed ramp would help separate the effect of speed from changes along the length.{oxy cz}",
+    "Match inspection sensitivity too. Table 2 of the nitrogen study specifies 0.065 µm for scattering inspection. That setting is not a direct void diameter. Light scattering depends on how a cavity opens at the surface. Matching scattering coordinates to microscope images could test whether smaller features alone explain fewer detections.{cz}",
+    "Return to the first day. If the usable fraction at high speed falls below about 85% of the fraction at low speed, the length advantage disappears. Divide 79.2 by 93.6, assuming the same slicing pitch and processing losses. The value of another 0.10 mm per minute depends on the fraction of slices that pass inspection.{sumco cz}"
+  ],
+  "figures": {
+    "lattice": {
+      "kind": "diagram",
+      "title": [
+        "空いた位置を余分な原子が埋める",
+        "An extra atom fills an empty site"
+      ],
+      "caption": [
+        "再結合を二次元で模式化。実際の結晶構造や原子の移動経路は省いた。点線の輪は空孔。",
+        "Schematic recombination in two dimensions. The dashed circle is a vacancy. Lattice geometry and atomic trajectories are simplified."
+      ],
+      "refs": "v dop",
+      "args": []
+    },
+    "radial": {
+      "kind": "trial",
+      "title": [
+        "一つの速さで二つの勾配を比べる",
+        "One speed, two gradients"
+      ],
+      "caption": [
+        "中心1.6 K/mm、縁3.6 K/mmを固定した試算。棒の上限は0.50 mm²/(min K)。欠陥を判定する閾値は置いていない。",
+        "Fixed gradients of 1.6 and 3.6 K/mm. Full scale is 0.50 mm²/(min K). No defect threshold is assumed."
+      ],
+      "refs": "heat v",
+      "args": [
+        "引き上げ速度|Pulling speed",
+        0.4,
+        0.8,
+        0.01,
+        0.6
+      ]
+    },
+    "nitrogen": {
+      "kind": "table",
+      "title": [
+        "二本の結晶で報告された速度範囲",
+        "Reported speed windows in two crystals"
+      ],
+      "caption": [
+        "単位はmm/min。銅による観察を基にした著者らの区分で、試験した全範囲は0.50〜0.67。",
+        "All speeds in mm/min. Author classifications based on copper decoration over the range 0.50–0.67."
+      ],
+      "refs": "cz",
+      "args": [
+        [
+          "結晶|Crystal",
+          "下限|Lower",
+          "上限|Upper",
+          "幅|Width"
+        ],
+        [
+          [
+            "窒素添加なし|No added N",
+            "0.58",
+            "0.67",
+            "0.09"
+          ],
+          [
+            "窒素添加|Added N",
+            "0.54",
+            "0.65",
+            "0.11"
+          ]
+        ]
+      ]
+    },
+    "bounds": {
+      "kind": "table",
+      "title": [
+        "同じ温度分布のどこを読むか",
+        "Sampling one temperature profile"
+      ],
+      "caption": [
+        "仮の二段階の温度分布で、速度は毎分0.60 mmとした。比の単位はmm²/(min K)。",
+        "Illustrative two-slope profile at 0.60 mm/min. Ratios in mm²/(min K)."
+      ],
+      "refs": "pat skin",
+      "args": [
+        [
+          "区間|Span",
+          "温度差|Drop",
+          "平均勾配|Mean gradient",
+          "比|Ratio"
+        ],
+        [
+          [
+            "0–5 mm",
+            "15 K",
+            "3 K/mm",
+            "0.20"
+          ],
+          [
+            "0–20 mm",
+            "30 K",
+            "1.5 K/mm",
+            "0.40"
+          ]
+        ]
+      ]
+    },
+    "puller": {
+      "kind": "diagram",
+      "title": [
+        "液面から結晶が伸びる場所",
+        "Where the crystal grows"
+      ],
+      "caption": [
+        "引き上げ炉の断面。融液から結晶になる境界で熱が出て、結晶を通って上方や側方に逃げる。温度分布は炉により異なる。",
+        "Section through a puller. Solidification releases heat at the interface. Heat flows up and out through the crystal. Temperature profiles depend on the furnace."
+      ],
+      "refs": "sumco heat",
+      "args": []
+    }
+  }
+}

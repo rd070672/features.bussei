@@ -104,7 +104,7 @@ export function introduction(page,{t,c,en,href,shareOnX},entry){
    const [,prose,keys]=s.match(/^(.+?)(?:\{([\w ]+)\})?$/)
    return '<p>'+(entry?introProse(prose):esc(prose))+'</p>'+refs(keys)
  }).join('\n')+'</section>'
- const heading=en?title:title.replace(/(新しい結晶構造と、|試作で得た性能を、|量産でどう|実測値と計算値を|合成に失敗した|記録が抜けると|似た結晶を|学習用と評価用に|分けると|自動車用鋼板の|強さと成形性を|電磁鋼板の|結晶方位は|モーターの鉄損に|軸受鋼の介在物を|どこまで)/g,'$1<wbr>')
+ const heading=en?title:title.replace(/(新しい結晶構造と、|試作で得た性能を、|量産でどう|実測値と計算値を|合成に失敗した|記録が抜けると|似た結晶を|学習用と評価用に|分けると|自動車用鋼板の|強さと成形性を|電磁鋼板の|結晶方位は|モーターの鉄損に|軸受鋼の介在物を|どこまで|同じ組成から|どんな結晶構造を|分解に対する|安定性は|合成のしやすさを|予測の確かさと|性能のどちらを|シリコン単結晶の|引き上げ速度で|研磨粒子は|ウエハーの段差を|フォトレジストの|線幅は)/g,'$1<wbr>')
  const credit='<p>'+c('表紙','Cover')+' · <a href="'+photo.source+'">'+esc(photo[lang])+'</a> · '+esc(photo.author)+' ('+photo.year+') · Wikimedia Commons · <a href="'+photo.terms+'">'+photo.license+'</a>'+c('（切り抜き、紺色の重ね合わせ）',' (cropped with a navy overlay)')+'</p>'
  return {description,html:`<main class="bussei-frame story issue-intro ${id} reader${entry?' chapter-paper':''}">
  <div class="reader-tools">

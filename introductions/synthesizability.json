@@ -1,0 +1,241 @@
+{
+  "summary": [
+    "鉄とホウ素の化合物は、計算では常圧でも安定になるはずでした。結晶を得るのに高い圧力が役立った理由を、結晶が生まれる直前の液体に探ります。",
+    "A calculation favoured iron tetraboride even at ambient pressure. Why did high pressure help grow the crystal? A clue lies in the liquid from which it formed."
+  ],
+  "sources": {
+    "gou": [
+      "https://arxiv.org/pdf/1304.5106",
+      "H. Gou et al., Discovery of a superhard iron tetraboride superconductor (2013), pp. 2–4, Fig. 1 and Table 1"
+    ],
+    "kol": [
+      "https://arxiv.org/pdf/1104.2135",
+      "A. N. Kolmogorov et al., New superconducting and semiconducting Fe–B compounds predicted with an ab initio evolutionary search (2010), Fig. 1 and p. 3"
+    ],
+    "pressure": [
+      "https://arxiv.org/pdf/1104.2136",
+      "Bialon et al., Possible routes for synthesis of new boron-rich Fe–B and Fe₁₋ₓCrₓB₄ compounds (2011), Fig. 1d–f"
+    ],
+    "mp": [
+      "https://docs.materialsproject.org/methodology/materials-methodology/thermodynamic-stability/phase-diagrams-pds",
+      "Materials Project, Phase Diagrams, convex hull construction and energy above hull"
+    ],
+    "sun": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5262468/",
+      "W. Sun et al., The thermodynamic scale of inorganic crystalline metastability, Science Advances (2016), Figs. 1 and 3"
+    ],
+    "zhang": [
+      "https://arxiv.org/abs/2606.22885v2",
+      "Z. Zhang et al., Interfacial melting as a thermodynamic indicator of solid-state synthesizability (24 September 2026), preprint v2, Figs. 1–2."
+    ],
+    "g": [
+      "https://www.doitpoms.ac.uk/tlplib/solid-solutions/free-energy.php",
+      "University of Cambridge, DoITPoMS, Solid solutions, Free energy"
+    ],
+    "select": [
+      "https://arxiv.org/abs/2602.04075v2",
+      "J. Schlesinger et al., Thermodynamic assessment of machine learning models for solid-state synthesis prediction (2026), preprint v2, Figs. 1–2"
+    ],
+    "miura": [
+      "https://doi.org/10.1002/adma.202100312",
+      "A. Miura et al., Observing and Modeling the Sequential Pairwise Reactions that Drive Solid-State Ceramic Synthesis, Advanced Materials (2021), Figs. 2–3"
+    ]
+  },
+  "ja": [
+    "## 結晶が見つかったのは、圧力を上げた試料だった",
+    "鉄にホウ素を混ぜて熱し、冷めた試料を割って断面を見る。探しているのは、鉄一個にホウ素四個が組み合わさった結晶、FeB₄だ。計算では、常圧でも温度を上げると、ほかの結晶に分かれているより安定になると予測された。ところが、実験で単独で切り分けられる結晶を得るのに役立ったのは、温度に加えて圧力を大きく変えることだった。{kol gou}",
+    "@pressure",
+    "Gouらが調べた低圧側の試料では、1,973 Kまでの温度範囲で見つかったのは既知のホウ化物だった。高圧側では目的の結晶が現れた。温度範囲は一部重なる。しかも、高圧側でもFeB₄だけがきれいに固まっていたわけではない。隣にはFe₂B₇が入り組んで成長し、切り分けられた純粋なFeB₄の大きなものでも、およそ150 µm四方、厚さ100 µmだった。{gou}",
+    "これから合成を試す結晶を、AIが千個提案してきたとしよう。すべてに高圧装置を使う時間はない。分解しにくいと計算された順に試料を作れば、限られた実験回数で多くの結晶に出会えるだろうか。その判断には、計算が比べた相手を、原子の数までさかのぼって確かめる必要がある。{mp select}",
+    "## 鉄一個とホウ素四個の行き先をそろえる",
+    "FeB₄を作らずに同じ原子を収める方法はいくつもある。鉄とホウ素を単体のままにしておく。鉄一個とホウ素一個でFeBを作り、余ったホウ素三個を単体にする。もしFeB₂という結晶も候補に含めるなら、そちらにホウ素二個を使い、二個を残すこともできる。比較するたびに原子を足したり捨てたりしてはならない。{kol mp}",
+    "@partition",
+    "横軸にホウ素の原子分率 x を取る。FeBは0.5、FeB₂は3分の2、FeB₄は0.8だ。縦軸には、同じ温度と圧力で単体を基準にした原子当たりの生成自由エネルギーを取る。二つの相を混ぜたときの値は、全原子のうちそれぞれの相に何割入ったかで重みを付けた平均になる。界面の寄与が無視できるほど大きな結晶を想定している。{mp g}",
+    "=mix",
+    "混合物の原子当たりの値を gₘ、左の相のホウ素原子分率を a、右を b、それぞれの原子当たりの自由エネルギーを gₐ、gᵦ と書いた。例えばFeBとホウ素なら、五個のうち二個がFeBに入り、三個が単体のホウ素だ。FeB₂とホウ素なら重みは五分の三と五分の二に変わる。式に二組の端点を入れ、組成0.8のところでどちらの線が下を通るかを見ればよい。{mp}",
+    "@hull",
+    "すべての候補を点にして、下側から糸を張ったように結ぶと、どんな混ぜ方をしてもそれより低くできない折れ線ができる。これを下側の凸包と呼ぶ。化合物を一個追加しただけで糸が下に移り、昨日まで線上にあった点が浮くことがある。新しい計算が古い結晶を不安定にしたように見えても、古い点の高さは変わっていない。{mp}",
+    "=above",
+    "候補の値を g、候補自身も含めて作った下端を gₕ とし、その差を D とした。D は負にはならない。候補が線上にあるときはすべてゼロで、競合する混合物よりどれだけ有利かまでは読み取れない。一方、候補をいったん外して、特定の分解先を結ぶ線との差を取るなら負にもなりうる。同じ「安定性」という言葉で、この二種類の差が語られる。{mp kol}",
+    "## 3 meV上にあった点が、10 meV下へ移る",
+    "Kolmogorovらが鉄とホウ素の構造を探索したとき、まさにこの比較相手が問題になった。彼らが見つけた斜方晶のFeB₄は、既知のFeBとホウ素を結ぶ線より低かった。ところが、同じ探索で別の候補、ホウ素が鎖状につながる斜方晶のFeB₂も出てきた。そこで、ホウ素の多い側の比較相手を、このFeB₂とホウ素の組に替えた。{kol}",
+    "格子振動の寄与まで入れた計算で、FeB₄は絶対零度ではその線より原子当たり3 meV上、900 Kでは10 meV下に来た。後者のマイナス10という値は、特定の二相の組み合わせに対する余裕を示す。FeB₄を候補に戻したあとの凸包からの距離として、マイナス10をデータベースに書き込むと意味が変わってしまう。{kol mp}",
+    "温度を上げると、なぜ線の上下が入れ替わるのか。気体を出し入れせず圧力を一定に保つ場合を考えよう。自由エネルギーを下げるには、結合を作ってエンタルピーを下げる方法に加えて、原子が取りうる微視的な状態を増やし、エントロピーを大きくする方法がある。結晶が規則正しく並んだままでも、原子は平衡位置の周りで振動できる。{kol g}",
+    "=gibbs",
+    "ここで G はギブズ自由エネルギー、H はエンタルピー、T は絶対温度、S はエントロピーだ。振動数の低いモードは、隣り合う振動のエネルギー準位の間隔が小さい。同じ温度でいくつもの準位を使えるため、エントロピーに効きやすい。分解前と分解後のどちらに、熱で励起できる振動が多いかで、温度を上げたときの差の広がり方が変わる。{kol g}",
+    "二つの温度だけから読み取れる量もある。同じ圧力で自由エネルギーを温度で微分すると、符号を反転したエントロピーになる。差が900 Kの間に13 meV小さくなったから、この区間で平均したFeB₄側のエントロピーの上乗せは、原子当たり毎ケルビン約0.014 meVだ。わずかな差でも積み重なると順位を変える。二点を直線でつないだ交点を、そのまま相転移温度と呼べないのは、振動の励起のされ方も温度とともに変わるからだ。{kol}",
+    "## 圧力は結晶ができる前にも効く",
+    "高い圧力をかけると、同じ原子数をより小さな体積に収める構造が有利になる。FeB₄の合成経路を検討した計算では、FeBとホウ素を混ぜた場合に比べてFeB₄の原子当たりの体積は約5％小さかった。これと比較相手を区別しておきたいのが、FeB₂とホウ素に対する安定性だ。同じ研究では10 GPaを超えると、調べた温度でFeB₄がこちらの組み合わせよりも有利になった。{pressure}",
+    "大きさの見当をつけてみよう。仮に相の間で原子一個当たりの体積が0.2立方オングストローム違い、その差が圧力によって変わらないとする。10 GPaを掛ければ一個当たり2×10⁻²¹ J、約12.5 meVに当たる。先ほどの13 meVに近い。これは単位をそろえて比べるための仮定で、実際の二相の圧縮率を測った値ではない。{pressure}",
+    "ところで、実験者が高圧容器を開けて見たのは、すでに固まった結晶だ。では、冷却中に鉄とホウ素の混じった液体から結晶が生まれると仮定しよう。結晶として安定な組成でも、その組成の液体が均一に混じったままでいられるとは限らない。ここに着目したのが、Zhangらが2026年に公表した計算研究だ。{gou zhang}",
+    "二つの隣り合う小さな領域を考え、どちらにも同じ数の原子を入れる。初めはホウ素の割合が両方とも0.8だ。少しだけ原子を交換して、片方を0.79、もう一方を0.81にしてみる。平均の組成は変わらない。液体の自由エネルギー曲線の形によって、こうして濃淡をつけた方が全体の自由エネルギーが下がる場合がある。{g zhang}",
+    "=curve",
+    "液体の原子当たりの自由エネルギーを g、組成のずれを δ とした。二領域の平均から一様な状態の値を引いた差が Δg だ。ずれが小さいと、増やした分と減らした分の一次の変化は打ち消し合い、二次の変化が残る。そこで組成に対する二階微分が負なら、わずかな濃淡は均一に戻るよりも広がる方が有利になる。これがスピノーダル分解の起きる条件だ。{g zhang}",
+    "@melt",
+    "この図は曲線の曲がり方だけを変える計算例だ。濃度を急に変えると境界で余分なエネルギーを要するので、実際にはどれほど短い波長の濃淡でも育つわけではない。反対に、非常に長い波長の濃淡を育てるには原子が遠くまで動かなければならない。どちらへ進めば自由エネルギーが下がるかを知っても、冷えるまでにどこまで進むかは別に調べる必要がある。{zhang g}",
+    "## 液体の濃淡をどう確かめるか",
+    "Zhangらは原子に働く力を機械学習で近似し、計算機の中で鉄とホウ素を溶かしてから冷やした。圧力を0 GPaとした1,500 Kの計算では、ホウ素が八割を占める付近で液体の自由エネルギー曲線の曲率が負になった。1,800 Kではその傾向は弱まる。10 GPaまで加圧すると、1,500 Kでも負の曲率は大幅に弱まった。1,800 Kでは曲線を当てはめたときの誤差の範囲に収まり、曲率が負だとは言い切れない。{zhang}",
+    "二階微分は、点の間をどんな曲線でつないだかに敏感だ。そこで著者らは、原子配置から鉄とホウ素がどの距離で集まりやすいかを求め、濃度の揺らぎを波長ごとに分けて調べた。使った量は濃度・濃度構造因子と呼ばれる。隣り合う二個の原子の配置だけに変化があるのか、もっと遠くにわたってホウ素の濃い領域ができやすいのかを区別できる。{zhang}",
+    "とくに見たいのは波数が小さい側、つまり長い波長の揺らぎだ。ほとんど自由エネルギーを払わずに組成を変えられる領域では、熱運動だけでも大きな濃淡が生じやすい。曲線の当てはめと原子配置という二方向から同じ傾向が出れば、単に近似の曲線を曲げすぎた可能性は低くなる。ただし両方とも同じ原子間力のモデルに基づく。実際の融液を独立に観察した証拠にはならない。{zhang}",
+    "結晶になれば安定な組成でも、その前に液体が組成の異なる二つの領域に分かれれば、結晶核に必要な割合で鉄とホウ素を集めにくい。圧力が固体の体積差を通して働くという説明と、液体が均一にとどまるのを助けるという説明は両立する。後者は現時点では計算から提案された仮説だ。FeB₄ができたという最終結果だけでは、どちらが強く効いたかは決まらない。{zhang pressure gou}",
+    "## 先に別の結晶が原料を使ってしまう",
+    "粉末同士を反応させるときにも、出発点を無視できない。例えばランタンとニオブの酸化物LaNb₃O₉を作るつもりで、酸化ランタンと酸化ニオブを混ぜる。全体を合計すれば必要な比になっていても、粒の接点ではニオブを三個待たずに、ランタンとニオブが一対一のLaNbO₄が先にできる可能性がある。{select}",
+    "Schlesingerらは2026年のプレプリントで、目的相よりも別の相が原料からできるときにどれだけ有利か、さらに目的相が残りの原料と反応して別の相になるときにどれだけ有利かを分けて評価した。これをまとめた指標が小さいほど、競合する反応に原料や副反応に原料を奪われにくい。{select}",
+    "@compete",
+    "比較の相手はガリウムを含むLaGaO₃だ。凸包からの距離は原子当たり31と33 meVで、差は2 meVしかない。ところが、文献に記録された合成経路について競合を評価した値は102と40 meVまで開いた。どちらも合成例があることが重要だ。102という大きな値は、その経路のどこで副反応に注意すればよいかを調べるきっかけになる。合成不能の印を押す根拠にはできない。{select}",
+    "実際に原料を替えて反応を追った例が、Miuraらの銅酸化物の研究だ。イットリウム、バリウム、銅を含む同じ結晶を狙って、バリウムの供給源を炭酸塩から過酸化物に替えた。炭酸塩では30分間の観察中に目的相が現れなかったのに対し、過酸化物では同じ時間内に現れた。先に生じたバリウムと銅の酸化物が、酸化銅とともに約900 ℃で液体を作り、離れた粒の間にも物質を運べるようになる。{miura}",
+    "## 千個の候補から、まず何を試すか",
+    "Sunらが由来を確かめた既知の無機結晶29,902件を調べると、計算で準安定と判定されたものが15,097件あった。計算上の最低点から少し離れていても、実際には作られ、構造が記録されていた。逆向きの問いには注意したい。これから出す未知の候補を同じ数だけ選んだときに、半分が作れるという統計ではない。分母に、過去に試して得られなかった物質が入っていない。{sun}",
+    "そこで、まず凸包を作るときに加えた相と温度をそろえる。次に、使える原料の組み合わせごとに競合する結晶を挙げ、反応の途中でその結晶を見つけられる測定を選ぶ。分解の余地が小さい候補が二つ残ったら、手元の装置で反応を途中まで追える方から試す。得られなくても、次に変えるべき条件が分かるからだ。{mp select miura}",
+    "FeB₄なら、結晶の回折線が出る前の液体が焦点になる。同じ組成と温度で圧力を変え、長い波長の濃度の揺らぎが弱まる時点と、結晶の線が現れる時点を比べたい。結晶になった後に分解するかという問いから、結晶になる直前に必要な原子が同じ場所にいられるかという問いへ移ると、測るべき時間が変わる。{zhang gou}"
+  ],
+  "en": [
+    "## The crystal turned up at high pressure",
+    "Heat iron with boron, cool the sample and open it up. We are looking for FeB₄, a crystal with four boron atoms per iron. Calculations suggested that at elevated temperature even ambient pressure could favour it over a particular combination of other crystals. In practice, pressure helped researchers obtain crystals large enough to separate.{kol gou}",
+    "@pressure",
+    "In the lower-pressure series of Gou and colleagues, temperatures as high as 1,973 K gave known borides. FeB₄ appeared in the higher-pressure series over a partly overlapping temperature range. Even there it grew interwoven with Fe₂B₇. The largest pure pieces they isolated were roughly 150 µm across and 100 µm thick.{gou}",
+    "Imagine a model proposing a thousand crystals and a laboratory with very little high-pressure instrument time. Would testing the candidates most resistant to decomposition maximise the number of crystals recovered? Start by reconstructing what was compared, down to the number of atoms.{mp select}",
+    "## Keep the same five atoms on both sides",
+    "There are several ways to accommodate the atoms of FeB₄. Keep iron and boron separate. Make FeB with one boron atom and retain the remaining three as elemental boron. If a structure of FeB₂ is allowed, it can take two boron atoms and leave two. Each alternative must use precisely the same inventory.{kol mp}",
+    "@partition",
+    "Plot boron atomic fraction x horizontally. It is 0.5 for FeB, two thirds for FeB₂ and 0.8 for FeB₄. Plot formation free energy per atom relative to the elements at the same temperature and pressure vertically. For large crystals with negligible interfacial contributions, a mixture is an average weighted by the fraction of atoms in each phase.{mp g}",
+    "=mix",
+    "For the mixture energy per atom gₘ, let a and b be the boron fractions of the two phases and gₐ and gᵦ their free energies per atom. With FeB, two of the five atoms are in the compound. With FeB₂, three of the five are. Insert the two pairs of endpoints and compare the heights of the lines at x = 0.8.{mp}",
+    "@hull",
+    "Imagine stretching a thread under the set of points. The resulting lower convex hull traces the lowest value attainable by mixing those candidates. Adding a compound can pull the line down and leave a former vertex above it. The original crystal’s own energy has not changed.{mp}",
+    "=above",
+    "Write g for the candidate value and gₕ for the hull including that candidate. Their difference D is nonnegative. Every point on the hull scores zero regardless of its margin over alternatives. A signed comparison against a specified decomposition line excluding the candidate, in contrast, can be negative.{mp kol}",
+    "## From 3 meV above a line to 10 meV below it",
+    "The competing phases mattered in the search by Kolmogorov and colleagues. Their orthorhombic FeB₄ lay below a line between known FeB and elemental boron. But the same search proposed an orthorhombic FeB₂ containing boron chains. This gave a new comparison on the boron-rich side, FeB₂ plus boron.{kol}",
+    "Including lattice vibrations put FeB₄ 3 meV per atom above that line at zero kelvin and 10 meV below it at 900 K. The latter signed margin is relative to a specific two-phase mixture. Recording minus ten as a distance above a hull that already contains FeB₄ would be an error.{kol mp}",
+    "Why can temperature reverse the ranking? Consider a closed system at fixed pressure. A phase can lower its Gibbs energy through favourable bonding that lowers enthalpy or through a larger number of accessible microscopic states that increases entropy. Even a fully ordered array of atoms vibrates about its equilibrium positions.{kol g}",
+    "=gibbs",
+    "G denotes Gibbs free energy, H enthalpy, T absolute temperature and S entropy. A low-frequency vibration has closely spaced energy levels. More levels are thermally accessible at fixed temperature, contributing to entropy. The relative populations of such modes in a compound and its decomposition products affect how the gap evolves on heating.{kol g}",
+    "At constant pressure the temperature derivative of Gibbs energy is minus the entropy. A decrease of 13 meV per atom over 900 K implies an average excess entropy of about 0.014 meV per atom per kelvin for FeB₄ over that interval. A small advantage adds up. A straight line through the two points would give an unreliable transition temperature because vibrational populations change with temperature.{kol}",
+    "## Pressure acts before a crystal exists",
+    "Pressure favours structures that accommodate the same atoms in less volume. A study of synthesis routes found the atomic volume of FeB₄ to be about 5% smaller than that of an FeB–boron mixture. A separate comparison involved FeB₂ plus boron. Above 10 GPa, the authors predicted that FeB₄ would beat this second combination throughout the temperature range considered.{pressure}",
+    "For scale, take a hypothetical volume difference of 0.2 Å³ per atom, independent of pressure. Multiplying by 10 GPa gives 2 × 10⁻²¹ J, about 12.5 meV per atom, comparable to the 13 meV above. This is a unit conversion with an assumed volume difference, not a measurement of the compressibilities.{pressure}",
+    "The experimenter sees a solid when the pressure vessel is opened. Suppose crystals nucleate in an iron–boron liquid as it cools. A favourable solid composition need not remain uniformly mixed in the liquid. This is the question addressed in a 2026 computational preprint by Zhang and colleagues.{gou zhang}",
+    "Take two neighbouring regions with equal atom counts and a boron fraction of 0.8 in each. Exchange atoms until one is at 0.79 and the other at 0.81. The average remains unchanged. Depending on the curvature of the liquid free energy, that fluctuation can lower the total free energy.{g zhang}",
+    "=curve",
+    "Here g is the liquid free energy per atom and δ is the composition shift. Δg is the average over both regions minus the uniform value. For small shifts the linear terms cancel and the quadratic term remains. Negative curvature favours growth of a small fluctuation, the thermodynamic condition for spinodal decomposition.{g zhang}",
+    "@melt",
+    "The figure isolates the effect of curvature. A steep composition gradient costs energy, suppressing very short wavelengths. At very long wavelengths atoms must travel farther. Identifying the direction of decreasing free energy still leaves open how far the system can evolve before it cools.{zhang g}",
+    "## Looking for fluctuations in the liquid",
+    "Zhang and colleagues used a machine-learned interatomic potential to melt and cool iron and boron in a simulation. Near 80 atomic percent boron the liquid free energy showed negative curvature at 0 GPa and 1,500 K. This weakened at 1,800 K. At 10 GPa the concavity was much weaker at 1,500 K. At 1,800 K it lay within the uncertainty of the fit, so the calculation could no longer resolve a negative curvature.{zhang}",
+    "Second derivatives are sensitive to the curve fitted through discrete points. The authors therefore used the atomic configurations to analyse the spatial scales of chemical fluctuations. The concentration–concentration structure factor separates local chemical ordering from a tendency to form boron-rich regions over much longer distances.{zhang}",
+    "At small wave vectors, corresponding to long wavelengths, thermally driven fluctuations can grow large if changing composition costs very little free energy. Agreement between the fit and the structural analysis reduces concern about the fitting procedure. Both still use the same interaction model and cannot replace an independent measurement on the melt.{zhang}",
+    "A stable crystal may have trouble nucleating if the liquid moves away from its required composition. Pressure can stabilise the solid through its volume and may also help the liquid stay mixed. The liquid mechanism remains a computational hypothesis. Recovering FeB₄ alone cannot establish the relative importance of these effects.{zhang pressure gou}",
+    "## When another crystal consumes the precursors",
+    "Starting conditions matter in powder reactions too. A mixture of lanthanum and niobium oxides can have exactly the overall ratio needed for LaNb₃O₉. Yet where two grains meet, LaNbO₄ can form with just one niobium atom per lanthanum.{select}",
+    "In a 2026 preprint, Schlesinger and colleagues separated the driving force favouring competing products directly from the precursors from that favouring further reactions of the target with leftover precursors. Smaller values of their combined metric indicate less competition.{select}",
+    "@compete",
+    "The comparison is LaGaO₃. The distances above the hull differ by just 2 meV per atom, 31 versus 33. The competition scores for the reported routes are 102 versus 40 meV per atom. Both routes have experimental precedents. The larger value identifies a reason to look for side reactions. It cannot justify declaring synthesis impossible.{select}",
+    "Miura and colleagues followed a change of barium source during preparation of a yttrium–barium cuprate. No target appeared during a 30-minute observation with the carbonate. It appeared within that time with the peroxide. A barium copper oxide formed early and produced a liquid with copper oxide around 900 °C, opening a transport route between grains.{miura}",
+    "## Which of a thousand candidates should we try?",
+    "Of 29,902 entries screened for provenance by Sun and colleagues, 15,097 were classified as metastable in the calculations. These structures had been observed. The fraction cannot estimate the yield from a new pool of predictions because failed attempts are absent from the denominator.{sun}",
+    "Start with consistent phases and temperatures for the hull. Then list the competitors for each available precursor pair and choose measurements capable of seeing them during reaction. Between similarly stable candidates I would start with the one whose path can be followed in the available apparatus. Even failure can tell us which condition to change.{mp select miura}",
+    "For FeB₄, look at the liquid before Bragg peaks appear. Vary pressure at fixed composition and temperature. Does the long-wavelength composition fluctuation subside before the first crystal reflections emerge? Asking whether the necessary atoms can remain together shifts the measurement to a time before the crystal exists.{zhang gou}"
+  ],
+  "figures": {
+    "pressure": {
+      "kind": "diagram",
+      "title": [
+        "圧力を変えると回収できる相が変わる",
+        "Different phases recovered under pressure"
+      ],
+      "caption": [
+        "Gouらが試料から同定した相の例。色分けは相の種類を示す。面積や形は実測を表さず、高圧側でも単相とは限らない。",
+        "Examples of phases identified by Gou et al. Colours distinguish phases. Shapes and fractions are schematic. High pressure did not guarantee phase purity."
+      ],
+      "refs": "gou",
+      "args": []
+    },
+    "hull": {
+      "kind": "diagram",
+      "title": [
+        "同じ組成で二本の線を比べる",
+        "Two mixtures at the same composition"
+      ],
+      "caption": [
+        "模式図。組成だけを実際の比に合わせ、高さは説明用に設定した。候補を含む凸包からの距離は常にゼロ以上。",
+        "Schematic with exact compositions and illustrative heights. Distance above the hull including the candidate is nonnegative."
+      ],
+      "refs": "mp kol",
+      "args": []
+    },
+    "melt": {
+      "kind": "trial",
+      "title": [
+        "濃度の揺らぎは育つか",
+        "Can a composition fluctuation lower the free energy?"
+      ],
+      "caption": [
+        "x = 0.8、δ = 0.01で二次までの計算。曲率は仮定値で、Fe–Bの測定値ではない。",
+        "Quadratic approximation at x = 0.8 and δ = 0.01. Assumed curvatures, not measured Fe–B data."
+      ],
+      "refs": "g zhang",
+      "args": [
+        "自由エネルギーの曲率|Free-energy curvature",
+        -4,
+        4,
+        0.1,
+        -2
+      ]
+    },
+    "compete": {
+      "kind": "table",
+      "title": [
+        "分解と副反応は別々に比べる",
+        "Decomposition and competing reactions"
+      ],
+      "caption": [
+        "Schlesingerらの図1と本文。単位は原子当たりmeV。Γは報告された原料に対する複合指標で、二つの競合の単純な和ではない。",
+        "Schlesinger et al., Fig. 1 and text, meV per atom. Γ combines several contributions for the reported precursors."
+      ],
+      "refs": "select",
+      "args": [
+        [
+          "量|Quantity",
+          "LaNb₃O₉",
+          "LaGaO₃"
+        ],
+        [
+          [
+            "凸包からの距離|Above hull",
+            "31",
+            "33"
+          ],
+          [
+            "一次競合|Primary competition",
+            "115",
+            "57"
+          ],
+          [
+            "二次競合|Secondary competition",
+            "186",
+            "55"
+          ],
+          [
+            "経路の評価 Γ|Route score Γ",
+            "102",
+            "40"
+          ]
+        ]
+      ]
+    },
+    "partition": {
+      "kind": "diagram",
+      "title": [
+        "五個の原子を二つの相に振り分ける",
+        "Partition five atoms between two phases"
+      ],
+      "caption": [
+        "囲みがそれぞれの相に入る原子を示す。結晶内の並びや分子の形を表すものではない。",
+        "Each enclosure groups atoms by phase. Positions are for counting, independent of crystal geometry."
+      ],
+      "refs": "kol mp",
+      "args": []
+    }
+  }
+}

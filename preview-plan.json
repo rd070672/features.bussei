@@ -140,7 +140,13 @@
           "同じ組成からどんな結晶構造を生成できるか",
           "分解に対する安定性は合成のしやすさを表すか",
           "予測の確かさと性能のどちらを優先するか"
-        ]
+        ],
+        "articles": [
+          "ai-discovery-polymorphs",
+          "ai-discovery-synthesizability",
+          "ai-discovery-uncertainty"
+        ],
+        "date": "2027-01-01"
       },
       {
         "id": "synthesis",
@@ -209,7 +215,13 @@
           "シリコン単結晶の引き上げ速度で何が変わるか",
           "研磨粒子はウエハーの段差をどう平らにするか",
           "フォトレジストの線幅はなぜばらつくのか"
-        ]
+        ],
+        "articles": [
+          "industry-crystal-pulling",
+          "industry-planarization",
+          "industry-photoresist"
+        ],
+        "date": "2027-01-01"
       },
       {
         "id": "ceramics",

@@ -1,0 +1,261 @@
+{
+  "summary": [
+    "二酸化チタンの粉末に銅の特性X線を当てると、別の結晶でも同じ角度に強い線が出ます。原子の並べ方をいくつ提案すれば、見落とした結晶を拾えるでしょうか。",
+    "Two forms of titanium dioxide give strong X-ray peaks at almost the same angle. How can a structure search recover both?"
+  ],
+  "sources": {
+    "xt": [
+      "https://doi.org/10.1039/D4DD00269E",
+      "S. Racioppi et al., Powder X-ray diffraction assisted evolutionary algorithm for crystal structure prediction, Digital Discovery (2025), §3.1, Fig. 2 and Table 1"
+    ],
+    "edge": [
+      "https://doi.org/10.1016/j.saa.2014.08.082",
+      "Kadam et al., Structural characterization of titania by X-ray diffraction, photoacoustic, Raman spectroscopy and electron paramagnetic resonance spectroscopy, Spectrochimica Acta A (2015), Introduction"
+    ],
+    "cell": [
+      "https://doi.org/10.1039/d6ra01453d",
+      "Hoval et al., TiO₂-based multifunctional catalytic systems for green and sustainable organic transformations, comparative table of crystal structures and lattice parameters, p. 4 (2026)"
+    ],
+    "units": [
+      "https://doi.org/10.3390/molecules29215156",
+      "Ivanova et al., Crystallization and Optical Behaviour of Nanocomposite Sol-Gel TiO₂:Ag Films (2024), crystallographic cell contents"
+    ],
+    "bragg": [
+      "https://dictionary.iucr.org/Bragg%27s_law",
+      "IUCr, Online Dictionary of Crystallography, Bragg’s law"
+    ],
+    "factor": [
+      "https://dictionary.iucr.org/Structure_factor",
+      "IUCr, Online Dictionary of Crystallography, Structure factor"
+    ],
+    "diff": [
+      "https://arxiv.org/abs/2309.04475",
+      "R. Jiao et al., Crystal Structure Prediction by Joint Equivariant Diffusion, NeurIPS (2023), §3"
+    ],
+    "pareto": [
+      "https://arxiv.org/pdf/2506.11332",
+      "S. S. Omee et al., Polymorphism Crystal Structure Prediction with Adaptive Space Group Diversity Control (2025), preprint, Table 2"
+    ],
+    "xr": [
+      "https://arxiv.org/pdf/2606.14003",
+      "N. Segal et al., XRDiff (2026), preprint, §§4.1–4.2 and Fig. 6"
+    ],
+    "match": [
+      "https://arxiv.org/abs/2509.12178v2",
+      "M. M. Martirossyan et al., All that structure matches does not glitter (2025), §3, Fig. 2"
+    ]
+  },
+  "ja": [
+    "## 25度付近の一本の線では結晶を見分けられない",
+    "二酸化チタンの白い粉末が二袋ある。片方はアナターゼ、もう片方はブルッカイトだ。袋のラベルにはどちらもTiO₂としか書かれていない。粉末に銅の特性X線を当て、強く散乱される角度を調べると、どちらにも25.3度付近に目立つ線が出る。いちばん強い線の位置さえ分かれば袋を区別できる、と期待していた人には困った結果だ。{xt}",
+    "結晶構造を予測するAIに、この化学式だけを渡してみよう。返事がアナターゼなら、実在する結晶を言い当てたことになる。では、手元にあるのがブルッカイトの袋だったらどうだろう。化学式から作りうる構造を挙げる問題と、目の前の粉末に入っている結晶を決める問題が、ここで二つに分かれる。{xt xr}",
+    "二酸化チタンには、もう一つ身近な結晶がある。ルチルだ。この三種類はどれもチタン原子一個に対して酸素原子二個という割合を守る。しかも、チタンのすぐ近くにある酸素を数えても六個で同じだ。違いはその六個を隣のチタンとどう分け合うかに表れる。そこから、計算機にいくつ原子を渡すべきかという、意外に難しい問題が見えてくる。{edge units}",
+    "## 隣り合う八面体は酸素をいくつ共有するか",
+    "真ん中にチタンを置き、その周りの六つの酸素を頂点として線で結ぶ。上下に一つずつ頂点があり、残る四つが胴回りに並ぶ八面体ができる。実際には上下の距離と横の距離がそろわず、角度も少しずつ違う。ひとまず形のひずみには目をつぶり、八面体のつながりをたどろう。{edge}",
+    "@links",
+    "隣の八面体と頂点だけでつながれば、二つのチタンに共通する酸素は一個だ。辺でつながれば、両端の酸素二個が共通になる。ルチルでは一つの八面体が向かい合う二辺を隣と共有し、結晶の一方向に鎖が伸びる。ブルッカイトでは共有する辺が三本、アナターゼでは四本ある。チタンの周りを一周して六個と数えただけでは、この区別はできない。{edge}",
+    "六個も酸素を使って、どうして化学式はTiO₂のままなのか。この三つの構造では、一つの酸素が三つのチタンの隣にいる。八面体を一つずつ切り出して酸素を数えると、同じ酸素を三回数えている。六を三で割れば二だ。化学式を満たすという条件は、この帳尻を合わせるところまでで、どの二つの酸素を同時に隣と共有するかまでは教えてくれない。{edge cell}",
+    "つなぎ方が違うと、原子を同じだけ集めたときに占める体積も変わる。これを比べるために、三方向に繰り返し並べると結晶全体ができる箱、単位胞を一つ取り出す。辺の長さを a、b、c とする。ここで扱う三種類の慣用単位胞は、どれも隣り合う辺が直角だ。中に入っているTiO₂の組数を Z とすれば、一組当たりの体積 v を求められる。{cell units}",
+    "=unitvol",
+    "@cells",
+    "アナターゼの箱はルチルの箱の二倍を超える体積を持つ。これだけ見ると、ずいぶん隙間の多い結晶に思える。けれども、中に入るチタンの数も二個から四個に増えている。一組当たりでは、ルチルが約31.2、アナターゼが約34.1立方オングストロームで、差は約9％だ。同じ質量ならルチルの方が小さな体積に収まる。{cell units}",
+    "ここで四本もの辺を共有する方が、なぜかさばるのかと疑問が湧く。二つの八面体が辺を共有すれば、頂点を共有するだけの場合に比べて、中心同士を近づけられる。しかし、その次の八面体がどちらを向くかによって、何個も並べたときの隙間の形が変わる。部分的に近づけることと、三次元で隙間なく詰めることは別の条件なのだ。{cell edge}",
+    "## 原子を何個並べるかは、すでに一つの予測だ",
+    "入力欄にTiO₂と書いたとき、計算機にはチタン一個と酸素二個を並べてほしいのだろうか。それとも、組数は任せるから比だけ守ってほしいのだろうか。原子数を三個に固定し、小さな箱を平行移動で繰り返す計算なら、最初の一組を置いた瞬間に、隣の箱の原子の位置まで決まる。隣の八面体だけ向きを変える自由はない。{diff units}",
+    "表の Z は慣用単位胞で数えた。結晶の対称性を見やすくするために、繰り返しに必要な最小の箱よりも大きい箱を選ぶことがある。アナターゼは体心格子を持つ。箱の三辺に沿ってそれぞれ半分ずつ移動すれば、同じ原子の並びが重なる。この移動も使って切り直した最小の箱、原始単位胞には二組が入る。{xt units}",
+    "一方、ブルッカイトの慣用単位胞はそれ自体が原始単位胞で、八組、計24原子を必要とする。六原子までしか許さない探索では、ルチルとアナターゼが出てきてもブルッカイトは出てこない。生成を百万回に増やしても変わらない。逆に24原子を許せば、小さい方の結晶を何回か繰り返した箱も作れる。大きな箱で計算した結果から重複を取り除く手間が生じる。{xt units match}",
+    "AIは箱の形と箱の中の点をどのように動かすのか。結晶の三本の格子ベクトルを列に並べた行列を L とし、各方向のどのあたりに原子がいるかを辺の長さに対する割合で書く。これが分率座標 x だ。原子の実際の位置 r は、格子ベクトルにそれぞれの割合を掛けて足すと得られる。{diff}",
+    "=fracpos",
+    "@periodic",
+    "例えば一方向の座標が0.99から1.01へ動いたとする。隣の箱に移った点を元の箱に戻して書けば0.01だ。普通の数直線上で0.99と0.01の差を取れば0.98だが、結晶では境界を越えてわずか0.02しか動いていない。ノイズを加えたり取り除いたりするときも、このつながりを切らない仕組みが要る。{diff}",
+    "JiaoらのDiffCSPは、学習用の結晶の格子と分率座標を少しずつ乱し、そこから規則的な並びへ戻る方向を学ぶ。分率座標に加えた乱れは、箱の外へ出た分を反対側から入れ直す。生成時には元素の種類と個数を決め、乱れた状態から出発する。出発点や途中の乱れを変えられるので、一つの入力から異なる配置が出てくる。{diff}",
+    "同じ粒を回転させて机に置き直しただけなら、別の結晶を発見したことにはならない。原点の移動や同種の原子の番号の振り直しでも、座標の一覧は変わる。計算した原子間力を使って局所的にエネルギーが下がる方向に緩和すると、別々に生まれた候補が同じ構造に落ち着くこともある。生成したファイルの数、緩和後に区別できた構造の数、既知の多形を取り戻した数を分けて数えたい。{match pareto}",
+    "## 回折線の位置を候補から計算する",
+    "袋の中身を当てる方へ戻ろう。候補の原子を並べられたら、次は実験と同じ条件でX線を当てたときの回折パターンを計算できる。結晶内で間隔 d を隔てて平行に並ぶ面に、波長 λ のX線が角度 θ で入る。隣の面まで入って戻る波は、余分に進んだ距離がちょうど一波長のときに手前の面から来る波と強め合う。{bragg}",
+    "=bragg",
+    "装置が横軸に出すのは、入ってきたX線の進行方向と、出ていくX線のなす角、つまり θ の二倍だ。ルチルの（110）面は、正方形の底面の対角線に平行で、隣の面との間隔は底辺 a を2の平方根で割った値になる。先ほどの表なら約3.248 Å。波長を1.5406 Åとすると、2θ は約27.44度だ。{cell bragg}",
+    "@bragg",
+    "アナターゼの（101）面は a 軸と c 軸を切る。直角三角形の斜辺に下ろした垂線の長さを使えば、面間隔は二辺の積を斜辺の長さで割った値になる。約3.516 Åだから、同じ波長では25.31度。冒頭の角度が計算から出てくる。面間隔が広がれば、同じ一波長の道のりの差を得るのに必要な角度は小さくなる。{cell bragg}",
+    "では、同じ角度の線がある二つの結晶をどう区別するのか。Racioppiらが室温の構造解析結果から計算したブルッカイトの参照パターンには、25.3度のすぐ隣の25.7度、さらに30.8度にも強い線がある。隣り合う二本の間隔はわずか0.4度。微細な結晶で線幅が大きくなると、二本が重なって一本のように見える場合がある。だからこそ、離れたところにある三本目を調べたくなる。{xt}",
+    "線の強弱にも原子の位置が現れる。二つの同じ原子から出る波が逆位相になれば、互いに打ち消し合う。原子 j が一つの反射に寄与する波の振幅を fⱼ、原子の位置で決まる位相を φⱼ とし、複素数を使って足し合わせたものが構造因子 F だ。ここで i は虚数単位である。{factor}",
+    "=sf",
+    "例えばアナターゼの体心の移動で対応する二原子を考える。面の番号を表す三つの整数を足して奇数になる反射では、移動で生じる位相差が半波長の奇数倍に相当し、二原子の寄与が消える。（100）はこの条件に当たり、（101）は当たらない。強度を計算するには、さらに残る原子の寄与も足して、和の絶対値を二乗する。線が出るはずの位置に出ないことも、構造を絞る手がかりになる。{factor xt}",
+    "## エネルギーだけで探すと何を見逃すか",
+    "ここまで計算した回折線を、構造を作り終わってから答え合わせに使う代わりに、探索の途中で使ったらどうなるか。Racioppiらは、いくつもの候補を競わせ、評価の高い候補の一部を組み合わせたり変形させたりして次の世代を作る進化的な探索に、この工夫を加えた。学習済みのモデルが一度に構造を提案する方法とは、次の一手の決め方が違う。{xt diff}",
+    "この計算で採用したPBEという電子状態の近似では、三つのうちアナターゼのエネルギーが最も低い。これを基準にすると、ブルッカイトは原子当たり13.5 meV、ルチルは26.7 meV高かった。別の原子間相互作用のモデルを使うと順番が変わることもある。ここで知りたいのは、低エネルギーの構造を優先して親に選ぶ仕組みが、二番目のブルッカイトを探すときにどう働くかだ。{xt}",
+    "ブルッカイトも入る八組の箱を使い、エネルギーを目安にした二回の探索では、それぞれ千構造を調べてもブルッカイトに届かなかった。回折パターンの類似性も評価に加えて五百構造ずつ調べると、その重みを0.3としたときは見つからず、0.6と0.9では見つかった。最初の集団に偶然ブルッカイトが入った場合は、探索をやり直している。{xt}",
+    "0.6が普遍的な境界だと結論するには、試した回数が足りない。しかもこの実験で与えた回折パターンは、粉末を新しく測った生のデータではなく、既知の構造から作ったものだ。どの角度に余分な線が重なるかを知らない現場で同じ方法が働くかは、まだ別の試験を要する。{xt}",
+    "## 実験の粉末を前にすると成績が変わる",
+    "2026年のSegalらのプレプリントでは、回折パターンを条件に原子配置を提案する拡散モデルXRDiffを調べた。学習と評価を分けるとき、同じ組成の多形はひとまとめにしてある。組成ごとに代表的な結晶を一つ覚えて答えるだけの近道を防ぎ、回折パターンに含まれる情報をどう使えたかを試すためだ。{xr}",
+    "@xr",
+    "組成と計算した回折曲線全体を与えた試験の一つでは、一回の提案で59.0％が参照構造と一致した。同じ学習データで鉱物の実測データに移ると、曲線全体をそのまま使った一回の一致率は1％を下回った。対象の鉱物も変わるので、この差のすべてを装置の雑音に帰すことはできない。{xr}",
+    "そこで、ピークの位置、高さ、周囲からの突出の程度、幅に情報を絞った。同じ実測の試験で一回なら12.84％、十回まで候補を認めると36.56％になった。十回で三倍近くに伸びたのは、正解を含む候補の組を返せた割合だ。十個を机に並べたとき、どれを最初に合成すればよいかを当てた割合ではない。{xr}",
+    "もう一つ、何種類まで取り戻せたかを尋ねよう。空間群が一種類に偏らないように探索するOmeeらの研究では、二硫化チタンについても調べている。チタン一個と硫黄二個を単位胞に含む四つの参照構造のうち、原子配置の照合で拾えたのは二つだった。一つでも当たればよい採点なら成功でも、残る二つに目当ての性質があれば見落としてしまう。どこまでのずれを同じ結晶と判定したかも、成績と一緒に読みたい。{pareto match}",
+    "冒頭の二袋なら、まず原子数の制限を変えて、三つの多形を表せる条件をそろえる。次に25度付近だけで候補を選び、使わずに残した30.8度付近にどんな線が出るかを予告してから測る。予告した線が予想より弱ければ、粉末を詰め直し、粒の向きに偏りがないかも確かめる。一つの組成からいくつもの構造を出せることの価値は、次にどこを測れば候補を区別できるかを、測る前に考えられる点にある。{xt factor}"
+  ],
+  "en": [
+    "## One peak near 25 degrees fits two crystals",
+    "Two bags of white powder, one anatase and the other brookite, carry the same label, TiO₂. With copper X-rays, both give a prominent line near 25.3 degrees. Relying on the position of a single strong line would leave us guessing which bag was which.{xt}",
+    "Ask a model for a crystal structure given just that formula. Anatase is a perfectly good answer. But what if we are holding the bag of brookite? Enumerating possible structures and identifying the phase in a particular sample are two different problems.{xt xr}",
+    "Rutile is a third common form. All three have two oxygen atoms per titanium, and in all three a titanium atom has six nearest oxygen neighbours. How neighbouring titanium atoms share those oxygens will determine even how many atoms we should ask a program to arrange.{edge units}",
+    "## Sharing one oxygen or two",
+    "Connect the six oxygen sites around titanium. Four form a belt and two sit above and below it, making an octahedron. The real distances and angles depart from the ideal values. Set those distortions aside for a moment and follow the connections.{edge}",
+    "@links",
+    "Octahedra meeting at a corner have one oxygen in common. Along a shared edge they have two. In rutile, sharing two opposite edges produces chains along one crystal axis. Brookite shares three edges per octahedron and anatase four. Counting six neighbours around each titanium misses the distinction.{edge}",
+    "Why does an octahedron with six oxygens give TiO₂? In these forms each oxygen neighbours three titanium atoms. Counting the vertices of every octahedron counts each oxygen three times. Six divided by three gives two, but that accounting leaves many possible ways to pair the shared oxygens.{edge cell}",
+    "Different connections also change the volume occupied by a fixed amount of material. Take the conventional cell that repeats along three crystal axes. Its edges a, b and c meet at right angles in these three cases. Divide by the number Z of TiO₂ formula units in that cell to find the volume v per unit.{cell units}",
+    "=unitvol",
+    "@cells",
+    "An anatase cell occupies more than twice the volume of a rutile cell, but also contains twice as much titanium. The volumes per formula unit are about 31.2 Å³ for rutile and 34.1 Å³ for anatase, a difference of roughly 9%. At equal mass, rutile occupies less space.{cell units}",
+    "Why does the form with four shared edges take up more room? Sharing an edge can bring two centres closer than sharing a corner. The orientation of the next octahedron also determines how much space remains when many of them pack together. Local proximity alone does not fix bulk density.{cell edge}",
+    "## Choosing the atom count already narrows the answer",
+    "Does typing TiO₂ request a box containing exactly three atoms or merely a 1-to-2 ratio? In a periodic calculation with three atoms, placing the first formula unit fixes every translated copy. The octahedron next door cannot turn independently.{diff units}",
+    "Z in the table refers to conventional cells chosen to display symmetry. Anatase has a body-centred lattice. A translation by half of each of the three cell vectors maps the crystal onto itself. Using this translation gives a smaller primitive cell with two formula units.{xt units}",
+    "Brookite has a primitive conventional cell with eight units, or 24 atoms. A six-atom limit admits rutile and anatase but excludes brookite even after a million attempts. A 24-atom cell can also represent repeated copies of the smaller crystals. We must then recognise and remove duplicates.{xt units match}",
+    "How does a model move both the box and the points inside it? Put the lattice vectors into the columns of a matrix L. The fractional coordinates x specify how far to go along each vector. Adding those contributions gives a real-space position r.{diff}",
+    "=fracpos",
+    "@periodic",
+    "Move a fractional coordinate from 0.99 to 1.01. Wrapped back into the cell, it becomes 0.01. The two numbers differ by 0.98 on a line but describe a move of only 0.02 across the boundary. Adding and removing noise must preserve this connection.{diff}",
+    "DiffCSP, introduced by Jiao and colleagues, learns to reverse perturbations to the lattice and fractional coordinates of training crystals. The coordinate noise wraps around the cell. At generation time the species and their counts are supplied. Different noisy starts and trajectories can produce different structures for one input.{diff}",
+    "Rotating a grain, shifting the origin or permuting identical atoms changes the coordinate list without creating a new crystal. Relaxing trial structures along the calculated forces can also bring distinct proposals to the same local minimum. Count files, distinct relaxed structures and recovered reference polymorphs separately.{match pareto}",
+    "## From a proposed lattice to a diffraction angle",
+    "To identify the powder we can predict what each proposed crystal would diffract. Take parallel planes separated by d and X-rays of wavelength λ incident at an angle θ to those planes. In first order the extra distance travelled to the next plane and back is one wavelength. The waves then interfere constructively.{bragg}",
+    "=bragg",
+    "The instrument reports twice θ, the angle between incident and outgoing beams. Rutile (110) planes intersect the square base along a diagonal direction. Their spacing is a divided by the square root of two, about 3.248 Å. At a wavelength of 1.5406 Å, that gives 2θ close to 27.44°.{cell bragg}",
+    "@bragg",
+    "Anatase (101) planes intercept the a and c axes. Their spacing is the altitude to the hypotenuse of a right triangle with sides a and c. The product of those sides divided by the hypotenuse gives 3.516 Å, hence 25.31° at the same wavelength. Increasing the spacing reduces the angle needed for the same path difference.{cell bragg}",
+    "The brookite reference pattern calculated by Racioppi and colleagues from a room-temperature structure contains strong lines at 25.7° and 30.8° as well as 25.3°. The first pair is only 0.4° apart. Broadening in fine crystallites can merge the pair, making the more distant third line particularly useful.{xt}",
+    "Intensities also encode positions. Waves from identical atoms can cancel if they arrive in opposite phase. For one reflection, let atom j contribute an amplitude fⱼ with phase φⱼ set by its position. Their complex sum is the structure factor F, with i the imaginary unit.{factor}",
+    "=sf",
+    "Translation to the body centre of anatase produces an odd number of half-wavelengths of path difference when the three reflection indices sum to an odd number. Paired atoms cancel for (100). They do not cancel by this rule for (101). We must still add all the other contributions before taking the squared magnitude for an intensity. A missing line can be informative too.{factor xt}",
+    "## What an energy ranking can miss",
+    "What if diffraction guides the search itself? Racioppi and colleagues used an evolutionary algorithm that combines or modifies promising candidates to make a new generation. Each round can respond to the diffraction fit of the previous one. This provides a useful comparison with sampling a trained generator.{xt diff}",
+    "With the PBE approximation used in this calculation, anatase has the lowest energy of the three. Brookite lies 13.5 meV per atom higher and rutile 26.7 meV higher. Other interaction models can change the ordering. How well does selecting low-energy parents recover second-ranked brookite?{xt}",
+    "The authors allowed eight formula units. Neither of two energy-only runs found brookite among 1,000 structures per run. With a budget of 500 per run and diffraction included in the score, a weight of 0.3 missed it while 0.6 and 0.9 found it. Runs with brookite in the initial random population were restarted.{xt}",
+    "These few runs cannot establish a universal threshold at 0.6. The reference pattern was calculated from a known structure. Performance on fresh powders with unpredictable extra peaks requires a separate test.{xt}",
+    "## Testing against real powder patterns",
+    "A 2026 preprint by Segal and colleagues tests XRDiff, a diffusion model conditioned on powder patterns. All polymorphs of a composition stay on the same side of the train–test split. That makes it harder to rely on a remembered structure for each formula and easier to assess the contribution of diffraction.{xr}",
+    "@xr",
+    "On one computational benchmark, supplying stoichiometry and the full simulated pattern gave a 59.0% single-attempt match rate. With the same training source but measured mineral patterns, the full-spectrum rate fell below 1%. The mineral population also changed, so measurement noise alone cannot be blamed for the difference.{xr}",
+    "Encoding peak position, intensity, prominence and width gave 12.84% on the same experimental test with one attempt and 36.56% with ten. The nearly threefold increase measures whether a set contains a match. It says little about which member a laboratory should synthesise first.{xr}",
+    "Omee and colleagues encouraged diversity across space groups. For another compound, titanium disulfide, with one Ti and two S atoms per cell, their structure matcher recovered half of four reference structures. A single hit would pass a less demanding test, yet the desired property might belong to one of the two missed forms. Matching tolerances matter as well.{pareto match}",
+    "For our two bags, first allow cells that can represent all three forms. Select candidates using the region near 25°, then predict the withheld region around 30.8° before measuring it. If the expected peak is weak, repack the powder to check for preferred orientation. Multiple structures for one composition are useful precisely because they tell us where a new measurement can distinguish them.{xt factor}"
+  ],
+  "figures": {
+    "links": {
+      "kind": "diagram",
+      "title": [
+        "二つの八面体が共有する酸素",
+        "Oxygen shared by two octahedra"
+      ],
+      "caption": [
+        "八面体の結合を示す模式図。共通の頂点だけを強調した。実結晶の結合角や距離は再現していない。",
+        "Schematic of connectivity. Highlighted vertices are shared. Bond angles and distances are illustrative."
+      ],
+      "refs": "edge",
+      "args": []
+    },
+    "cells": {
+      "kind": "table",
+      "title": [
+        "繰り返しの箱を一組分に直す",
+        "From conventional cells to formula units"
+      ],
+      "caption": [
+        "格子定数はÅ、体積はTiO₂一組当たりのÅ³。正方晶では b = a。ブルッカイトの軸の順番は格子定数の比較表に従った。",
+        "Cell lengths in Å and volume in Å³ per TiO₂. For tetragonal cells b = a. Brookite axes follow the comparative table."
+      ],
+      "refs": "cell xt units",
+      "args": [
+        [
+          "結晶|Phase",
+          "a, b, c",
+          "Z",
+          "v"
+        ],
+        [
+          [
+            "アナターゼ|Anatase",
+            "3.784, 3.784, 9.514",
+            "4",
+            "34.1"
+          ],
+          [
+            "ルチル|Rutile",
+            "4.593, 4.593, 2.959",
+            "2",
+            "31.2"
+          ],
+          [
+            "ブルッカイト|Brookite",
+            "9.184, 5.447, 5.145",
+            "8",
+            "32.2"
+          ]
+        ]
+      ]
+    },
+    "bragg": {
+      "kind": "trial",
+      "title": [
+        "ルチルの面間隔を変える",
+        "Change the rutile plane spacing"
+      ],
+      "caption": [
+        "ルチル（110）を起点とした計算例。波長1.5406 Å、一次反射。格子定数の変化率だけを指定する。",
+        "First-order rutile (110) at 1.5406 Å. Only the fractional change in a is varied."
+      ],
+      "refs": "bragg cell",
+      "args": [
+        "格子定数 a の変化|Change in a",
+        -3,
+        3,
+        0.1,
+        0
+      ]
+    },
+    "xr": {
+      "kind": "bars",
+      "title": [
+        "実測パターンから構造を拾えた割合",
+        "Recovering structures from measured patterns"
+      ],
+      "caption": [
+        "XRDiffの図6。Alex-MP-20-Polyで学習し、RRUFFの実測ピークと組成を入力。少なくとも一度一致した割合。",
+        "XRDiff Fig. 6. Trained on Alex-MP-20-Poly, given experimental RRUFF peaks and stoichiometry. At least one match."
+      ],
+      "refs": "xr",
+      "args": [
+        40,
+        "%",
+        [
+          [
+            "1回|1 attempt",
+            12.84
+          ],
+          [
+            "3回|3 attempts",
+            25.67
+          ],
+          [
+            "10回|10 attempts",
+            36.56
+          ]
+        ]
+      ]
+    },
+    "periodic": {
+      "kind": "diagram",
+      "title": [
+        "単位胞の境を越えた原子を追う",
+        "Track an atom across a cell boundary"
+      ],
+      "caption": [
+        "同じ箱を横に二つ並べた。下段は境界付近の拡大図。隣の箱の0.01と、元の箱から見た1.01は同じ点を指す。",
+        "Two copies of a cell, with a magnified view below. The position 0.01 in the neighbour is 1.01 measured from the original origin."
+      ],
+      "refs": "diff",
+      "args": []
+    }
+  }
+}

@@ -1,7 +1,38 @@
+// Normal expected improvement. Evaluate the smaller tail directly (A&S 26.2.17).
+function improvement(mean,sd,best){
+ const d=mean-best,z=d/sd,t=1/(1+.2316419*Math.abs(z))
+ const density=Math.exp(-z*z/2)/Math.sqrt(2*Math.PI)
+ const tail=density*t*(.319381530+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))))
+ return Math.max(0,d*(z<0?tail:1-tail)+sd*density)
+}
 // Used both when rendering the static fallback and when the reader moves a slider.
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'bragg':{
+   const d=4.593*(1+v/100)/Math.SQRT2,angle=360/Math.PI*Math.asin(1.5406/(2*d))
+   return [[pct(v),d.toFixed(3)+' Å',angle.toFixed(2)+'°'],[(d-3.1)*100/.3,(angle-26)*100/3]]
+  }
+  case 'melt':{
+   const delta=Math.round(50*v)
+   return [[v.toFixed(1)+' eV/atom',(delta>0?'+':'')+delta+' µeV/atom'],[(delta+200)/4]]
+  }
+  case 'gain':{
+   const gains=[improvement(.034,.001,v),improvement(.032,.005,v)]
+   return [[v.toFixed(3),...gains.map(x=>x.toFixed(5))],gains.map(x=>x*100/.0065)]
+  }
+  case 'radial':{
+   const values=[v/1.6,v/3.6]
+   return [[v.toFixed(2)+' mm/min',...values.map(x=>x.toFixed(3))],values.map(x=>x*200)]
+  }
+  case 'step':{
+   const mean=(100+v)/2
+   return [[v+' nm/min',v+' nm',mean+' nm'],[v,mean]]
+  }
+  case 'shots':{
+   const count=.3*v*10*4e-18*13.5e-9/(6.62607015e-34*299792458),spread=100/Math.sqrt(count)
+   return [[v+' mJ/cm²',count.toFixed(1),pct(spread)],[count,spread*2.5]]
+  }
   case 'pool':{
    const y=(1.17+v*.72)/(1+v)
    return [[v,y.toFixed(3)+' eV',(1.17-y).toFixed(3)+' eV'],[(y-.7)*200,(1.17-y)*200]]

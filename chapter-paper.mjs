@@ -14,7 +14,34 @@ const total=x=>i('E')+'<mo lspace="0" rspace="0" stretchy="false">(</mo>'+i('N')
 const weighted=x=>sub('n',x)+sub('y',x)
 const comp=x=>o('∮')+sub('H',x)+i('d')+sub('B',x)
 const P=i('P')+eq+frac(i('f'),i('ρ')),abs=x=>o('|')+x+o('|')
+const vec=x=>'<mi mathvariant="bold">'+x+'</mi>',sqrt=x=>'<msqrt>'+x+'</msqrt>'
+const z=i('z'),d=i('d'),g=i('g'),x=i('x'),q=i('q'),a=i('a'),b=i('b')
+const Nbar='<mover><mi>N</mi><mo>¯</mo></mover>'
 const formulas={
+ unitvol:i('v')+eq+frac(a+b+i('c'),i('Z')),
+ fracpos:vec('r')+eq+vec('L')+vec('x'),
+ bragg:two+d+i('sin')+i('θ')+eq+i('λ'),
+ sf:i('F')+eq+'<munder>'+o('∑')+i('j')+'</munder>'+sub('f','j')+exp(i('i')+sub('φ','j')),
+ mix:sub('g','m')+eq+frac(br(b+minus+x)+sub('g','a')+plus+br(x+minus+a)+sub('g','b'),b+minus+a),
+ above:i('D')+eq+g+minus+sub('g','h'),
+ gibbs:i('G')+eq+i('H')+minus+T+i('S'),
+ curve:i('Δ')+g+o('≈')+frac(one,two)+pow(g,o('″'))+br(x)+sq(i('δ')),
+ merit:i('Z')+T+eq+frac(sq(i('S'))+sigma+T,i('κ')),
+ lorenz:sub('κ','e')+eq+i('L')+sigma+T,
+ positive:i('I')+eq+i('𝔼')+o('[')+i('max')+br(i('Y')+minus+b+o(',')+n(0))+o(']'),
+ normalgain:i('I')+eq+d+i('Φ')+br(z)+plus+s+i('φ')+br(z),
+ vacancy:sub('c','v')+o('≈')+exp(minus+frac(g,i('k')+T)),
+ deflux:i('J')+eq+i('v')+i('C')+minus+i('D')+frac(o('∂')+i('C'),o('∂')+z),
+ growthratio:i('ξ')+eq+frac(i('v'),i('G')),
+ meanG:'<mover>'+i('G')+o('¯')+'</mover>'+eq+frac(abs(i('Δ')+T),abs(i('Δ')+z)),
+ preston:i('R')+eq+i('K')+p+i('u'),
+ steprate:frac(d+i('h'),d+i('t'))+eq+sub('R',2)+minus+sub('R',1),
+ stepfade:i('h')+br(i('t'))+eq+sub('h',0)+exp(minus+frac(i('t'),i('τ'))),
+ selectivity:i('S')+eq+frac(sub('R','o'),sub('R','n')),
+ widthvar:sq(sub('σ','w'))+eq+sq(sub('σ',1))+plus+sq(sub('σ',2))+minus+two+i('ρ')+sub('σ',1)+sub('σ',2),
+ photons:Nbar+eq+frac(a+i('D')+i('A')+i('λ'),i('h')+i('c')),
+ shotnoise:frac(sub('σ','N'),Nbar)+eq+frac(one,sqrt(Nbar)),
+ edgeblur:abs(i('δ')+x)+o('≈')+frac(abs(i('δ')+q),abs(d+q+o('/')+d+x)),
  phonon:i('h')+i('ν')+o('≈')+Eg+o('±')+i('ℏ')+i('Ω'),
  varshni:Eg+br(T)+eq+sub('E',0)+minus+frac(i('a')+sq(T),T+plus+i('b')),
  fund:Eg+eq+total(plus+one)+plus+total(minus+one)+minus+two+total(''),
@@ -43,6 +70,12 @@ export function chapterMath(id){
 }
 
 const labels={
+ bragg:[['面間隔 d|Spacing d','3.1','3.4 Å'],['回折角 2θ|Angle 2θ','26','29°']],
+ melt:[['自由エネルギー差 Δg|Change Δg','−200','200 µeV/atom']],
+ gain:[['A · 期待改善量|A · Expected gain','0','0.0065'],['B · 期待改善量|B · Expected gain','0','0.0065']],
+ radial:[['中心の比|Centre ratio','0','0.50'],['外周の比|Rim ratio','0','0.50']],
+ step:[['残る段差|Remaining step','0','100 nm'],['平均除去量|Mean removal','0','100 nm']],
+ shots:[['平均吸収数|Mean absorbed count','0','100'],['相対標準偏差|Relative spread','0','40%']],
  pool:[['予測値|Prediction','0.70','1.20 eV'],['実験値からの低下|Drop from experiment','0','0.50 eV']],
  notes:[['記録上の合格率|Pass rate on record','0','100%'],['全実験での合格率|Pass rate across all runs','0','100%']],
  draw:[['学習用に仲間がいる|At least one in training','0','100%'],['仲間が一つもいない|None in training','0','100%']],

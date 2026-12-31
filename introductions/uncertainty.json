@@ -1,0 +1,272 @@
+{
+  "summary": [
+    "次に作れる薄膜が一枚なら、どの条件を選びますか。熱電材料の実験記録から、記録を破る確率と、破ったときの伸び幅を比べます。",
+    "With one film left to grow, which recipe would you try? Thermoelectric experiments reveal how the odds of beating a record differ from the size of the gain."
+  ],
+  "sources": {
+    "film": [
+      "https://www.nature.com/articles/s41427-024-00536-w",
+      "Ishiyama et al. Bayesian optimization-driven enhancement of the thermoelectric properties of polycrystalline III-V semiconductor thin films. NPG Asia Materials 16, 17 (2024), Figs. 4–6 & Methods."
+    ],
+    "log": [
+      "https://d-nb.info/1330129016/34#page=5",
+      "Ishiyama et al. NPG Asia Materials 16, 17 (2024), p. 5, Table 1. Full text deposited with the German National Library."
+    ],
+    "transport": [
+      "https://doi.org/10.1038/npjcompumats.2015.15",
+      "Yang et al., On the tuning of electrical and thermal transport in thermoelectrics: an integrated theory–experiment perspective. npj Computational Materials 2, 15015 (2016), coupled transport."
+    ],
+    "bo": [
+      "https://arxiv.org/abs/1807.02811",
+      "P. I. Frazier. A Tutorial on Bayesian Optimization (2018), §§2–4, expected improvement and noisy observations."
+    ],
+    "bench": [
+      "https://doi.org/10.1038/s41524-021-00656-9",
+      "Liang et al., Benchmarking the performance of Bayesian optimization across multiple experimental materials science domains. npj Computational Materials (2021), acquisition functions and benchmarks."
+    ],
+    "cal": [
+      "https://www.oaepress.com/articles/jmi.2025.70",
+      "Jiang et al., Uncertainty estimation affects predictor selection and its calibration improves materials optimization. Journal of Materials Informatics (2026), DOI 10.20517/jmi.2025.70, alloy benchmarks."
+    ],
+    "alloy": [
+      "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202515054",
+      "Jang et al., Active Learning-Guided Accelerated Discovery of Ultra-Efficient High-Entropy Thermoelectrics. Advanced Materials, online 2025, DOI 10.1002/adma.202515054, experimental search."
+    ],
+    "review": [
+      "https://doi.org/10.1016/j.aichem.2026.100113",
+      "Athar & Jund, Beyond predicted zT: Machine learning strategies for the experimental discovery of thermoelectric materials (2026), review."
+    ],
+    "gollum": [
+      "https://doi.org/10.1038/s42256-026-01283-z",
+      "Ranković et al., Large language models as uncertainty-calibrated optimizers for experimental discovery. Nature Machine Intelligence (2026), 23-task benchmark."
+    ]
+  },
+  "ja": [
+    "## 最高記録を出した薄膜の予想は低かった",
+    "次に作る薄膜の成績は、今の最高記録を二割下回りそうだ。そんな予測を受け取ったら、貴重な成膜装置の予約をその試料に使うだろうか。Ishiyamaらが熱を電気に変える半導体の薄膜を作ったとき、実際にそんな一枚があった。それまでの最高値は0.025、次の一枚の予測値は0.020。ところが作って測ると0.033に達し、最後までこの記録を破る膜は現れなかった。{film log}",
+    "ここで競ったのは熱電材料の性能を示す無次元量、ZTだ。薄膜の両端に温度差をつけると電圧が生じる。小さな温度差でセンサーの電源をまかなうなら、同じ温度差で大きな電圧を取り出し、負荷に電流を流しながら、熱がすぐには逃げないようにしたい。三つの望みを一つの数にまとめたのがZTである。{film transport}",
+    "=merit",
+    "Sは開放端で測る温度差当たりの起電力、σは電気伝導率、κは熱伝導率、Tは評価する絶対温度だ。例えば300 KでSの大きさが200 µV/K、σが5万 S/m、κが2 W/(m K)なら、Sの二乗とσの積である出力因子は0.002 W/(m K²)、ZTは0.30になる。これは桁をつかむための仮の例だ。成膜時に基板を何度に熱したかは、式に入れる温度とは別に記録しておく。{transport}",
+    "## 電流を増やすと熱も運んでしまう",
+    "@thermal",
+    "高温側から低温側へ拡散する電子は、どれだけのエネルギーを運ぶだろう。電流を担う電子のエネルギーが化学ポテンシャルの上下にほぼ対称に分布していると、その上下から熱起電力に寄与する成分は打ち消し合う。伝導帯の端に化学ポテンシャルが近づくと、端より下には電流を運べる状態が乏しくなり、釣り合いが崩れる。熱起電力には、電子の頭数だけでは分からない情報が入っている。{transport}",
+    "電子を供給する不純物を加えれば、移動度が同じならσは大きくなる。一方、電子が増えて化学ポテンシャルが伝導帯の奥に移ると、一般にSの絶対値は小さくなる。しかも電子は電荷とともに熱を運ぶ。電子による熱伝導率をκₑ、ローレンツ数をLとして、その関係を表したのが次の式である。{transport}",
+    "=lorenz",
+    "金属に近い縮退した電子系で散乱のエネルギー依存性が弱いとき、Lはほぼ一定とみなせる。半導体で組成や電子濃度を広く変えれば、この近似も怪しくなる。結晶粒を細かくして格子振動の伝わり方を変える手もあるが、粒界が電子を散乱すれば移動度まで落ちる。最も電気を通す配合を探すだけでは、熱電性能の山頂を通り過ぎかねない。{transport}",
+    "Ishiyamaらはインジウム、ガリウム、ヒ素、アンチモンを含む多結晶膜にスズを添加した。動かしたのは基板の温度と、ガリウム、ヒ素、アンチモン、スズを供給する四つの蒸発源の温度だ。蒸発源を熱すれば、基板に届く原子の数が変わる。基板の温度は、その場に残る割合や表面で原子が動ける距離に響く。同じ組成に近づけても、結晶粒や欠陥まで同じになるとは限らない。{film}",
+    "例えばスズの供給を増やした二枚目の膜でσがほとんど変わらなかったら、添加したスズは役に立たなかったのだろうか。電子が主な担い手で一種類とみなせるなら、ホール効果の測定を加えて濃度と移動度を見積もれる。濃度が二倍、移動度が半分なら、積で決まるσは変わらない。前者は電子を供給できたという情報で、後者は散乱が強まった手掛かりになる。同点だった二枚にも、次の実験を選ぶ材料は残っている。{transport film}",
+    "## 予測の外れ方を実験順に追う",
+    "初めの五枚は探索範囲の中から無作為に条件を選んだ。成績は順に0.001、0.000、0.013、0.007、0.005。六枚目からは、測定結果を一つ追加するたびに五つの温度とZTの関係を推定し直し、次の組み合わせを決めた。こうして実験と予測を交互に繰り返す手法をベイズ最適化という。{film log bo}",
+    "@films",
+    "六枚目と七枚目では、予測を上回る値が続いた。わずか二回で初期の記録をほぼ二倍にした直後、八枚目が表の精度でゼロに落ちた。九枚目では予測値が上がったにもかかわらず、実測値はまだ0.003だった。予測の誤差が一回ごとに小さくなり、その結果として記録が伸びたという筋書きにはならない。{log}",
+    "十一枚目は初期五枚の最高値の約2.54倍に達した。ところが、予測値が0.030まで上がった十四枚目の実測値は0.017にとどまる。十一枚目と十四枚目では予測が逆方向に同じ0.013だけ外れた。絶対誤差を平均する評価では二枚は同点になる。どちらかの膜を手元に残したい実験者にとっては、決定的な違いだ。{log}",
+    "追試には注意点がある。論文の表1は十一枚目の基板温度を165 ℃と記し、本文と結論は最適条件を205 ℃としている。二つの温度を平均しても、実際に使った温度は復元できない。ここでは試行番号で成績を照合した。成膜処方として使うには、試料番号と装置に残る温度の履歴を著者に確かめる必要がある。{film log}",
+    "## 予測に幅を持たせる",
+    "研究グループが使ったガウス過程回帰では、まだ測っていない場所で値がどれくらい外れそうかも予測する。似た設定なら似た値になりやすいという仮定を、二つの設定の間の相関として書く。どれほど温度が離れれば相関が弱まるかを表す長さを、変数ごとに異なる値にできる。ある蒸発源の5 ℃と、基板の5 ℃を同じ重みで扱う必要はない。{bo film}",
+    "実測値を与えると、候補ごとに予測の中心μと標準偏差sが得られる。条件のよく似た試料を何枚も測った場所では、ふつう未知の平均値に関する幅は狭まる。離れた場所では広く残る。途中で結晶相が急に切り替わるのに滑らかな変化を仮定したらどうだろう。境界の両側に測定点があっても、境界の位置を見誤ったまま幅だけが狭くなる恐れがある。{bo cal}",
+    "ここからは、膜の実験とは切り離した二候補の思考実験だ。再現性よく測れるZTを想定し、Aの予測を平均0.034、標準偏差0.001、Bを平均0.032、標準偏差0.005の正規分布とする。最高記録を0.033と置く。真ん中を比べればAだ。記録の右側にどれほどの面積があるかで比べても、やはりAが勝つ。{bo}",
+    "@odds",
+    "Aでは記録が平均より標準偏差一つ分だけ低い。超える確率は約84％だ。Bの記録更新の確率は約42％にすぎない。ところが0.040を超えるには、Aでは平均から標準偏差六つ分も上に行く必要がある。Bなら1.6個分で届く。わずかな更新でも合格なのか、一気に性能を上げることに価値があるのかで、同じ分布の読み方が変わる。{bo}",
+    "## 記録を破ったときの伸び幅も数える",
+    "実験のあとで一番良い試料だけを持ち帰れるとしよう。今の最高値をb、新しい試料の未知の値をYとする。新しい試料が劣っていたら手持ちの試料を残せるから、改善量はゼロだ。勝ったら差の分だけ得をする。この差を予測分布全体で平均した値を期待改善量 I と呼ぶ。{bo}",
+    "=positive",
+    "角括弧の外の記号は平均を取る操作を表す。記録を超えた場合だけを集めて平均するのとは違い、外れた回もゼロとして分母に含める。正規分布なら平均と標準偏差からこの値を計算できる。平均と記録の差をd、その差を標準偏差で割った値をzと置こう。{bo}",
+    "=normalgain",
+    "Φは標準正規分布の累積分布関数、φは確率密度だ。第一項には記録を超える確率が掛かり、第二項には分布の幅が掛かる。Bではdが負なので第一項も負になる。それでも記録から遠く離れた右裾で大きく伸びる分を含めると、得の平均は正になる。予測の幅がゼロなら、平均が記録を超えた分だけをそのまま数えればよい。{bo}",
+    "@gain",
+    "記録が0.033なら、Aの期待改善量は約0.00108、Bは約0.00153となる。実験の費用が同じで、得をこの通りに評価するなら、勝つ見込みがAの半分しかないBを選ぶ。Bが勝った回に限れば、平均の伸びは約0.00365だ。Aの約0.00129に比べて十分大きく、成功の少なさを補う。{bo}",
+    "ところが、手持ちの最高値がまだ0.028なら、Aは平均的な出来でも大きく伸ばせる。Aの期待改善量は約0.00600、Bは約0.00460と順位が入れ替わる。二つの膜の予測はまったく変えていない。昨日どの試料ができたかによって、今日どこを探すかが変わる仕組みである。{bo}",
+    "実際の薄膜の論文には、選ばれた条件の期待改善量も載っている。だが、採用しなかった全候補の予測分布はこの表からは読めない。十一枚目を選んだ決め手が予測の幅だったかを、実測値が大きく伸びたという事実から逆算することはできない。選択時点の候補一覧を残す理由がここにある。{film log}",
+    "## 広い予測と、ばらつく製造工程",
+    "まだ試していないから幅が広いのか、何度作っても値がそろわないのか。期待改善量に入れたい幅は、何を持ち帰るかで違ってくる。工場で同じ条件を百回使うなら、偶然よくできた一枚を選ぶことにさほど価値はない。同じ試料を繰り返し測る、同じ条件で作り直す、装置を替えて作る。この三つを分けてはじめて、どこにばらつきがあるかを問える。{bo review}",
+    "@repeat",
+    "例えば熱伝導率の測定に共通のずれがあり、どの膜でも真の値より一割低く出るとする。他の量が正しければ、計算したZTは真の値の約1.11倍になる。読み取りを百回繰り返すと平均値の偶然の揺れは小さくなるが、このずれは消えない。膜厚の見積もりを複数の測定に共用すれば、誤差の間に相関も生じる。性能値だけを学習用に残すと、その手掛かりを捨ててしまう。{transport review}",
+    "予測の幅そのものも点検できる。新たな成膜日に試す条件を先に決め、各条件で次の測定値を九割の確率で含むという区間を保存する。後日、その区間に入った件数を数える。百件のうち六十件しか入らなければ、少なくともその条件群でモデルは強気すぎた。全件入ったとしても、ほとんどの試料を覆えるほど区間が広ければ選別には役立たない。幅と的中率は対で読む。{cal}",
+    "全体で九割に届いても、実験者が本当に使う上位候補で外れては困る。予測値の高い群、未経験の組成に近い群、既知の条件を少し変えた群に分け、何件中何件が入ったかを示したい。同じ膜を切り分けた破片を学習用と試験用に振り分けると、初めて作る膜への予測力を高く見積もってしまう。{cal review}",
+    "ニッケル系、鉄系、チタン系の三つの合金データと三種類の回帰手法を組み合わせた研究では、不確かさの見積もりを実際の外れ方に合わせて補正すると、九通りのうち八通りで探索成績が向上した。どれも同程度の予測精度を示した手法の比較だ。誤差の小さなモデルを選ぶ作業とは別に、選択に使う幅の妥当性を確かめる価値がある。{cal}",
+    "## もう一枚をどこに使うか",
+    "高エントロピーのカルコゲン化物を探した研究では、九元素からなる設計空間の候補1万6206通りのうち80通りを実験し、ZTが2を超える材料を三つ見いだした。試した割合は約0.49％だ。熱電輸送に関係する物理量を手掛かりに探索した結果で、残りの候補にもっと優れた材料がないと証明したわけではない。試料の形や評価温度の異なる薄膜と、数値の大小だけで優劣を競うこともできない。{alloy}",
+    "2026年には、低い成績の実験十件を出発点に、言語モデルとガウス過程を組み合わせる手法を材料科学や合成化学などの計23課題で比較した研究も発表された。出発点が悪いときに立て直せるかを調べる工夫だ。探索手法の成績は、初めから最高値に近い例を何件知っているかにも左右される。機械と熟練者を比べるなら、初期の五枚も使える時間もそろえておきたい。{gollum bench}",
+    "では十一枚目の翌朝に戻ろう。発電素子の試作に進む予定なら、まず成膜記録を確かめて同じ条件でもう一枚作り、電気伝導率、熱起電力、熱伝導率を別々に測り直したい。出力因子の伸びが再現しても、熱の逃げやすさまで再現するとは限らない。量産に渡すべきものは、記録を出した膜の写真ではなく、次の担当者が作ってもどの程度の性能が出るかを示すデータだ。{film review}",
+    "一方、今ある膜を保管して、さらに上を狙える条件を一度だけ試すなら、予測の中心が低い候補にも出番がある。実験ノートの次の一行に、選んだ条件とともに「何を超えれば、どれほどの得になるか」を書いておく。値が外れた翌日にも、予測が悪かったのか、そもそも実験の目標を取り違えたのかを振り返れる。{bo}"
+  ],
+  "en": [
+    "## The record film had a modest forecast",
+    "Would you use a scarce slot on a deposition system for a film expected to fall 20% short of your best result? Ishiyama and colleagues did. In their search for a semiconductor film that converts heat into electricity, the record stood at 0.025. The model predicted 0.020 for the next film. It delivered 0.033, a result that held up for the rest of the run.{film log}",
+    "They were comparing ZT, a dimensionless measure of thermoelectric performance. A temperature difference across a film produces a voltage. To power a sensor from a small difference, we want a large voltage, enough current through the load and little heat leakage. ZT combines these three aims.{film transport}",
+    "=merit",
+    "S is the open-circuit voltage per unit temperature difference with the chosen sign convention. σ and κ are the electrical and thermal conductivities. T is the absolute temperature at evaluation. For example, at 300 K, take a magnitude of 200 µV/K for S, 50,000 S/m for σ and 2 W/(m K) for κ. The power factor, S squared times σ, is 0.002 W/(m K²), giving ZT of 0.30. These are illustrative values. The substrate temperature during growth belongs in a separate column.{transport}",
+    "## More current can also mean more heat leakage",
+    "@thermal",
+    "How much energy do electrons carry as they diffuse from hot to cold? If the states carrying current are distributed symmetrically in energy about the chemical potential, the contributions to thermopower from either side tend to cancel. Near the conduction band edge, few conducting states are available below the edge. That breaks the symmetry. Thermopower reveals something a carrier count alone cannot tell us.{transport}",
+    "Adding donors raises σ at fixed mobility. But as the chemical potential moves deeper into the conduction band, the magnitude of S often falls. Electrons also carry heat. The Wiedemann–Franz relation links their thermal conductivity κₑ to σ through the Lorenz number L.{transport}",
+    "=lorenz",
+    "For strongly degenerate carriers with weak energy dependence of scattering, L can be nearly constant. That approximation may fail across a wide range of semiconductor compositions and carrier densities. Smaller grains can impede lattice vibrations, but grain boundaries may scatter electrons and lower mobility too. A search for the highest conductivity can easily go past the peak in ZT.{transport}",
+    "The team doped polycrystalline indium gallium arsenide antimonide films with tin. They varied the substrate temperature and the temperatures of the gallium, arsenic, antimony and tin sources. Source temperatures regulate the flux of atoms. Substrate temperature affects how many stay and how far they can move on the surface. Even films with similar compositions can differ in grain structure and defects.{film}",
+    "If adding more tin hardly changes σ, did the dopant do nothing? With a single dominant electron population, a Hall measurement helps estimate density and mobility. Doubling the density while halving mobility leaves their product, and hence σ, unchanged. The first change suggests donor activity, the second stronger scattering. Two films with identical conductivity can offer different leads for the next trial.{transport film}",
+    "## Follow the errors in the order the films were grown",
+    "For the first five films the team drew settings at random within the search space. The scores were 0.001, 0.000, 0.013, 0.007 and 0.005. From film six on, each measurement updated an estimate of how ZT depended on the five temperatures. A decision rule then picked another combination. This alternating cycle is Bayesian optimization.{film log bo}",
+    "@films",
+    "Films six and seven exceeded their forecasts and nearly doubled the initial record in two trials. Then film eight dropped to zero at the reported precision. The forecast rose for film nine, yet its measured score was just 0.003. The record did not improve through a steady decline in prediction error.{log}",
+    "Film eleven reached 2.54 times the best of the first five. For film fourteen the forecast rose to 0.030, but the film delivered 0.017. The errors on films eleven and fourteen have opposite signs and the same magnitude, 0.013. They contribute equally to mean absolute error. They are far from equivalent if you want to keep one of them.{log}",
+    "There is a complication for replication. Table 1 gives 165 °C as the substrate temperature for film eleven, while the text and conclusion identify 205 °C as optimal. Averaging them cannot recover the setting. We compare results by trial number. Anyone planning a repeat would need to check sample identifiers and the temperature log with the authors.{film log}",
+    "## Give the forecast a spread",
+    "Gaussian process regression, used here, supplies more than a fitted curve. It expresses the tendency of similar settings to give similar results through their covariance. Each input can have its own length scale over which that correlation decays. A 5 °C shift at a source need not carry the same weight as 5 °C at the substrate.{bo film}",
+    "Conditioning on the data gives a mean μ and standard deviation s for each candidate. Nearby measurements generally narrow uncertainty about the underlying mean. Farther away it can stay wide. Imagine a sharp change of crystal phase in a model that assumes a smooth response. Data on both sides can narrow the forecast even as the model misplaces the boundary.{bo cal}",
+    "Now consider two hypothetical candidates, separate from the film data. Assume reproducible measurements and normal forecasts. A has mean 0.034 and standard deviation 0.001, B has mean 0.032 and standard deviation 0.005. The record is 0.033. A wins on the mean. It also has more probability to the right of the record.{bo}",
+    "@odds",
+    "For A the record lies one standard deviation below the mean, giving an 84% chance of beating it. B has about a 42% chance. But reaching 0.040 takes six standard deviations above the mean for A and only 1.6 for B. Reading the same curves leads to different choices depending on whether a narrow win is enough or a large gain carries extra value.{bo}",
+    "## What is a large win worth?",
+    "Suppose you can take home the best sample available after the experiment. Call the current best value b and the unknown value of the next sample Y. A loss leaves you with the incumbent and zero gain. A win earns the difference. Averaging this payoff over the forecast distribution gives the expected improvement I.{bo}",
+    "=positive",
+    "The symbol outside the brackets takes an expectation. Losses count as zeros in the average. Averaging only over wins would produce a larger number. For a normal forecast, let d be the mean minus the record and z be d divided by the positive standard deviation.{bo}",
+    "=normalgain",
+    "Φ is the standard normal cumulative distribution function and φ its density. The first term weights the mean advantage by the chance of a win. The second scales with the forecast width. For B, d is negative. The contribution from large gains in the right tail still gives a positive total. At zero spread, simply take the positive part of the difference between mean and record.{bo}",
+    "@gain",
+    "At a record of 0.033, expected improvement is about 0.00108 for A and 0.00153 for B. At equal cost and with this payoff, B wins despite having half the chance of success. Conditional on winning, B gains about 0.00365 on average. That beats A’s 0.00129 by enough to offset fewer wins.{bo}",
+    "With a record of just 0.028, even an ordinary result from A offers a substantial gain. Expected improvements are now about 0.00600 for A and 0.00460 for B. The rankings switch without any change to the two forecasts. Yesterday’s best sample helps decide where to look today.{bo}",
+    "The film paper reports expected improvement for the selected settings. The table does not show the forecasts for every rejected alternative. A large realized gain cannot tell us whether spread tipped the decision for film eleven. That is a good reason to keep a snapshot of the choices available before each experiment.{film log}",
+    "## A wide forecast or an erratic process?",
+    "Does the forecast spread reflect a lack of data or a process that never produces two films alike? The relevant uncertainty depends on what we take home. A lucky film means little if a factory must reuse a recipe a hundred times. Repeat readings on one film, new depositions at fixed settings and transfers to another instrument each probe a different source of variation.{bo review}",
+    "@repeat",
+    "Suppose every thermal conductivity measurement is 10% low. With everything else correct, the reported ZT would be about 1.11 times the true value. A hundred readings may narrow the scatter of the mean without removing this bias. Sharing one thickness estimate across measurements can also correlate their errors. Saving only the final score loses the clues needed to trace them.{transport review}",
+    "The spread itself is testable. Fix a set of recipes for a future deposition day and save 90% prediction intervals for the next measurements. Count how often they cover those measurements. If only 60 of 100 fall inside, the forecasts were overconfident for this group. Covering every outcome with intervals spanning practically the whole range also makes for poor screening. Check both coverage and width.{cal}",
+    "Even 90% overall coverage can mask misses on the shortlist that matters. Report counts and denominators for high forecasts, unfamiliar compositions and small variations on known recipes. Splitting fragments from one film across training and testing can overstate performance on a fresh deposition.{cal review}",
+    "A study of three regressors on nickel-, iron- and titanium-based alloy datasets found that calibrating uncertainty against observed errors improved optimization in eight of nine combinations. The regressors had comparable predictive accuracy. The spreads used for decisions deserve their own validation alongside errors in the mean.{cal}",
+    "## Where should the next film go?",
+    "A search for high-entropy chalcogenides tested 80 of 16,206 candidates in a nine-element design space and found three with ZT above 2. That is about 0.49% tested. The search used a descriptor informed by transport physics. A better candidate could still remain among the rest. Ranking these materials against films on ZT alone also ignores specimen form and operating temperature.{alloy}",
+    "A 2026 study combined a language model with a Gaussian process and compared strategies across 23 tasks in materials science, synthesis and other fields, starting with ten low-performing experiments. That design tests recovery from poor starting points. The number of near-record examples available at the outset matters. Give a model and an experienced grower the same five initial films and the same instrument time for a fair comparison.{gollum bench}",
+    "Go back to the morning after film eleven. If the next step is a prototype generator, check the growth log and repeat the recipe. Measure conductivity, thermopower and heat transport separately. A repeatable power factor need not imply repeatable heat leakage. The production team needs data on what the next operator can expect to make.{film review}",
+    "If you can keep the film and have one chance to aim higher, a lower forecast may deserve that slot. Record the threshold and the value of beating it alongside the chosen settings. Even after a miss, you can then ask whether the forecast was poor or whether the experiment rewarded the wrong outcome.{bo}"
+  ],
+  "figures": {
+    "films": {
+      "kind": "table",
+      "title": [
+        "予測と実測が入れ替わる二枚",
+        "When the forecast ranking reverses"
+      ],
+      "caption": [
+        "表1から抜粋。ZTは無次元。差は実測値から予測値を引いた値で、0.000は原表の表示精度による。",
+        "Selected entries in Table 1. ZT is dimensionless. Differences are measured minus predicted. Zeros reflect the published precision."
+      ],
+      "refs": "log",
+      "args": [
+        [
+          "試行|Run",
+          "予測|Forecast",
+          "実測|Measured",
+          "差|Error"
+        ],
+        [
+          [
+            "3",
+            "—",
+            "0.013",
+            "—"
+          ],
+          [
+            "6",
+            "0.005",
+            "0.016",
+            "+0.011"
+          ],
+          [
+            "7",
+            "0.010",
+            "0.025",
+            "+0.015"
+          ],
+          [
+            "8",
+            "0.015",
+            "0.000",
+            "−0.015"
+          ],
+          [
+            "9",
+            "0.020",
+            "0.003",
+            "−0.017"
+          ],
+          [
+            "11",
+            "0.020",
+            "0.033",
+            "+0.013"
+          ],
+          [
+            "14",
+            "0.030",
+            "0.017",
+            "−0.013"
+          ],
+          [
+            "18",
+            "0.031",
+            "0.029",
+            "−0.002"
+          ]
+        ]
+      ]
+    },
+    "odds": {
+      "kind": "diagram",
+      "title": [
+        "同じ記録を二つの分布で超える",
+        "Two ways to beat one record"
+      ],
+      "caption": [
+        "仮想例。縦軸は確率密度。着色部の面積が記録を超える確率で、右に行くほど一回の改善幅が大きい。",
+        "Illustrative probability densities. Shaded area gives the chance of a win. Farther to the right means a larger gain."
+      ],
+      "refs": "bo",
+      "args": []
+    },
+    "gain": {
+      "kind": "trial",
+      "title": [
+        "今の記録を動かして選び直す",
+        "Change the record and choose again"
+      ],
+      "caption": [
+        "二候補の予測は固定。棒の上限はZTの増分0.0065。記録を破れなかった場合もゼロとして平均する。",
+        "Forecasts stay fixed. Full scale is a ZT gain of 0.0065. Losses enter the average as zero."
+      ],
+      "refs": "bo",
+      "args": [
+        "現在の最高値|Current best",
+        0.028,
+        0.04,
+        0.001,
+        0.033
+      ]
+    },
+    "repeat": {
+      "kind": "diagram",
+      "title": [
+        "どこまで作り直して比較するか",
+        "What to repeat in a reproducibility test"
+      ],
+      "caption": [
+        "AとBは成膜装置。同じ膜で電極を付け直す、同じ装置で別の日に作る、装置を替える。温度と測定方向をそろえて原因を絞り込むための試験案。",
+        "A and B denote deposition tools. Proposed tests with matched temperature and direction. Remount the contacts, repeat deposition on another day or transfer the recipe to another instrument."
+      ],
+      "refs": "film review",
+      "args": []
+    },
+    "thermal": {
+      "kind": "diagram",
+      "title": [
+        "薄膜の中を電子と熱が移動する",
+        "Electron and heat transport in a film"
+      ],
+      "caption": [
+        "n型の例。高温側からの電子の拡散で電位差が生じる。開放端での定常状態では、電場による逆向きの流れと釣り合う。",
+        "In an n-type film, electron diffusion from the hot end builds a voltage. Under steady open-circuit conditions, drift balances diffusion."
+      ],
+      "refs": "transport film",
+      "args": []
+    }
+  }
+}

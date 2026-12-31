@@ -72,7 +72,183 @@ function pore(c){
   path('M317 160l-3 -10l5 -6l-3 -10',warm,3)+arrow(306,146,274,146,warm,2)+arrow(327,146,359,146,warm,2)+
   label(316,194,c('空孔','Pore'),navy,14)+label(318,243,c('局所引張り','Local tension'),warm,14)+label(111,245,c('断面','Section'))
 }
-const views={gap:[bands,280],layer:[reaction,247],stack:[stack,312],phase:[islands,275],teeth:[motor,338],origin:[pore,280]}
+function octahedra(c){
+ // Equatorial squares. Two axial vertices project inside each square.
+ const unit=(x,y,col,tilted)=>{
+  const pts=tilted?[[x-35,y-35],[x+35,y-35],[x+35,y+35],[x-35,y+35]]:[[x-50,y],[x,y-50],[x+50,y],[x,y+50]]
+  const v=pts.map(p=>p.join(' ')).join(' ')
+  return '<polygon points="'+v+'" fill="'+col+'" fill-opacity=".10" stroke="'+col+'" stroke-width="2"/>'+
+   [-1,1].map(sign=>pts.map(([a,b])=>line(x+sign*12,y-sign*17,a,b,col,1,sign<0?guide:'')).join('')+dot(x+sign*12,y-sign*17,5,col)).join('')+
+   pts.map(([a,b])=>dot(a,b,5,col)).join('')+dot(x,y,12,navy)+label(x,y+5,'Ti','white',13)
+ }
+ const shared=(x,y)=>dot(x,y,10,warm)+label(x,y+5,'O','white',13)
+ return label(111,32,c('頂点を共有','Corner sharing'))+label(325,32,c('辺を共有','Edge sharing'))+
+  unit(61,109,sea,false)+unit(161,109,purple,false)+shared(111,109)+
+  unit(290,109,sea,true)+unit(360,109,purple,true)+shared(325,74)+shared(325,144)+
+  label(111,198,c('酸素 1 個','1 oxygen'),warm)+label(325,198,c('酸素 2 個','2 oxygens'),warm)
+}
+function envelope(c){
+ const X=x=>43+360*(x-.5)/.5,U=X(2/3),H=X(.8)
+ return arrow(35,247,35,16)+arrow(35,247,415,247)+label(17,28,'g')+
+  line(43,99,403,44,purple,2.6,guide)+path('M43 99L'+U+' 211L403 44',sea,3.8)+
+  line(H,59,H,247,navy,1.2,guide)+dot(43,99,6,sea)+dot(U,211,6,sea)+dot(403,44,6,sea)+
+  arrow(H,101,H,137,warm,2)+dot(H,96,7,warm)+label(226,99,'FeB₄',warm)+
+  label(70,85,'FeB')+label(U,235,'FeB₂')+label(402,29,'B')+
+  label(160,50,'FeB + B',purple)+label(341,174,'FeB₂ + B',sea)+
+  label(43,270,'0.5')+label(H,270,'0.8')+label(403,270,'1')+label(213,298,c('ホウ素の原子分率 x','Boron atomic fraction x'))
+}
+function density(c){
+ const X=t=>42+(t-16)*12.6,x0=X(33)
+ const curve=(m,s,y,color)=>{
+  const value=t=>y-85*Math.exp(-.5*((t-m)/s)**2)/s
+  const points=(lo,n)=>series(n,j=>'L'+X(lo+j/10).toFixed(2)+' '+value(lo+j/10).toFixed(2))
+  return '<path d="M'+x0+' '+y+points(33,121)+'V'+y+'Z" fill="'+color+'" opacity=".25"/>'+
+   line(42,y,412,y,navy,1.5)+path('M42 '+value(16)+points(16,291),color,3)+
+   label(66,y-34,m===34?'A':'B',color,22)+label(343,y-37,s===1?'84%':'42%',color,20)
+ }
+ return curve(34,1,134,sea)+curve(32,5,216,purple)+
+  line(x0,35,x0,220,navy,1.6,guide)+label(x0,25,c('記録 0.033','Record 0.033'))+
+  [20,30,40].map(t=>label(X(t),241,'0.0'+t)).join('')+label(404,241,'ZT')
+}
+function sites(c){
+ const crystal=(x,empty)=>box(x,62,170,145,'#e4edf4')+series(12,j=>{
+  const a=x+25+(j%4)*40,b=90+Math.floor(j/4)*44
+  return j===6&&empty?'<circle cx="'+a+'" cy="'+b+'" r="13" stroke="'+warm+'" stroke-width="2" fill="white" '+guide+'/>':dot(a,b,12,j===6?warm:sea)
+ })
+ return label(103,34,c('再結合の前','Before'))+label(327,34,c('再結合の後','After'))+
+  crystal(18,true)+crystal(242,false)+dot(83,111,10,warm)+arrow(93,116,109,125,warm,2)+
+  arrow(195,135,235,135)+label(103,237,c('余分な原子と空孔','Interstitial + vacancy'),warm)+label(327,237,c('格子点が埋まる','Site occupied'),sea)
+}
+function pads(c){
+ const section=(x,late)=>{
+  const top=late?157:123
+  const pad=late?'M0 55H186V136H143Q127 136 119 149T93 162Q72 162 66 149T43 136H0Z':'M0 55H186V102H0Z'
+  return '<g transform="translate('+x+' 0)">'+box(0,193,186,24,navy,0)+
+   box(0,181,186,12,sea,0)+box(0,top,56,182-top,sea,0)+box(130,top,56,182-top,sea,0)+
+   '<path d="'+pad+'" fill="'+purple+'" opacity=".8"/>'+
+   [26,160].map(a=>dot(a,top-10,10,warm)+arrow(a,40,a,top-28,navy,3)).join('')+
+   (late?arrow(93,40,93,146,navy,3):dot(75,153,10,warm))+dot(93,171,10,warm)+'</g>'
+ }
+ return label(106,25,c('研磨初期','Early'))+label(324,25,c('終盤','Later'))+
+   section(13,false)+section(231,true)+label(106,245,c('凸部で支える','Ridge contact'),sea)+label(324,245,c('凹部にも接触','Recess contact'),sea)
+}
+function edges(c){
+ const band=(x,same,color)=>{
+  const f=(r,j)=>x+r*37+14*Math.sin(j*.24)*(same?1:-r)
+  const coords=(r,j)=>f(r,j).toFixed(1)+' '+(46+j*2)
+  const points=series(91,j=>'L'+coords(-1,j))+series(91,j=>'L'+coords(1,90-j))
+  return '<path d="M'+coords(-1,0)+points+'Z" fill="'+color+'" opacity=".2" stroke="'+color+'"/>'+
+   [-1,1].map(r=>path('M'+coords(r,0)+series(91,j=>'L'+coords(r,j)),color,3)).join('')+
+   line(x,43,x,231,navy,1.2,guide)+[7,20,33].map(j=>{
+    const l=f(-1,j),right=f(1,j),y=46+2*j
+    return line(l,y,right,y,navy,2)+dot(l,y,4,navy)+dot(right,y,4,navy)
+   }).join('')
+ }
+ return label(112,26,c('同じ向き','Together'))+label(322,26,c('反対向き','Opposite'))+
+  band(112,true,sea)+band(322,false,purple)+label(112,255,c('幅は一定','Fixed width'),sea)+label(322,255,c('幅が変化','Changing width'),purple)
+}
+function periodic(c){
+ const tile=x=>box(x,48,172,70,'#e6f2f0',0)+series(4,j=>dot(x+24+j*41,70,5,sea)+dot(x+36+j*41,98,5,sea))
+ return label(128,30,c('元の単位胞','First cell'))+label(302,30,c('隣の単位胞','Next cell'))+
+  tile(43)+tile(215)+[43,215,387].map(x=>line(x,48,x,118,sea,2)).join('')+
+  dot(213.28,84,4,navy)+dot(216.72,84,4,warm)+
+  path('M211 68H219V104H211Z',warm,2)+line(211,104,36,157,navy,1,guide)+line(219,104,394,157,navy,1,guide)+
+  box(36,157,358,97)+line(215,157,215,254,sea,2)+
+  label(215,144,c('拡大','Detail'))+label(120,187,'0.99')+label(310,187,'1.01',warm)+
+  dot(120,207,7,navy)+dot(310,207,7,warm)+arrow(131,207,299,207,warm)+
+  label(120,239,'Δx = 0.02')+label(310,239,c('隣では 0.01','0.01 next door'),warm)
+}
+function pressure(c){
+ const phase=(x,y,r,col,v)=>dot(x,y,r,col)+label(x,y+5,v,'white')
+ const chamber=(x,high)=>{
+  const y=161
+  return box(x-81,84,162,154,'#d4e2ed',14)+box(x-68,96,136,130,'#fff',13)+
+   (high?arrow(x-98,y,x-72,y,warm,5)+arrow(x+98,y,x+72,y,warm,5)+
+    phase(x-28,133,25,sea,'FeB')+phase(x+29,146,29,warm,'FeB₄')+phase(x-14,194,31,purple,'Fe₂B₇'):
+    phase(x-31,133,28,sea,'FeB')+phase(x+19,186,35,navy,'FeBₓ'))
+ }
+ return label(111,30,'≤ 3 GPa')+label(318,30,'8–18 GPa',warm)+
+  label(111,59,'1,323–1,973 K')+label(318,59,'1,523–2,023 K')+chamber(111,false)+chamber(318,true)+
+  label(111,266,'x ≈ 49')+label(318,266,c('FeB₄ を検出','FeB₄ detected'),warm)
+}
+function partition(c){
+ const groups=(y,k)=>{
+  const cut=86+62*k
+  return box(56,y-26,cut-25,52,'#e0efed',14)+box(cut+36,y-26,338-cut,52,'#e8e5f4',14)+
+   series(5,j=>dot(86+j*62,y,17,j?sea:warm)+label(86+j*62,y+5,j?'B':'Fe','white'))+
+   label((86+cut)/2,y+50,k===1?'FeB':'FeB₂',navy,18)+label((cut+62+334)/2,y+50,'B',purple,18)
+ }
+ return label(215,28,c('鉄 1 個、ホウ素 4 個','One iron and four boron atoms'))+
+  groups(76,1)+groups(179,2)
+}
+function thermal(c){
+ const grad=series(28,j=>box(68+j*10.5,116,10.8,88,'hsl('+(15+j*6)+',45%,87%)',0))
+ return path('M76 116V40H354V116',navy,3)+dot(215,40,21,navy)+label(215,46,'V','white',19)+
+  label(76,29,'+',warm,20)+label(354,29,'−',sea,20)+
+  box(20,93,45,133,warm)+box(365,93,45,133,sea)+grad+
+  label(42,167,c('高温','Hot'),'white')+label(387,167,c('低温','Cold'),'white')+
+  arrow(89,142,336,142,sea,3)+arrow(336,180,89,180,purple,3)+
+  label(215,103,c('電子の拡散','Electron diffusion'),sea)+
+  [106,148,234,269].map(x=>dot(x,142,9,sea)+label(x,147,'−','white')).join('')+
+  label(215,226,c('電場による電子の流れ','Electron drift'),purple)+
+  arrow(72,247,356,247,warm,4)+label(215,274,c('熱の流れ','Heat flow'),warm)
+}
+function repeat(c){
+ const film=(x,y,col,offset)=>box(x,y+20,78,13,navy,1)+box(x,y+8,78,12,col,1)+
+  [x+13+offset,x+61-offset].map(a=>line(a,y-11,a,y+8,navy,3)+dot(a,y+8,5,warm)).join('')
+ return [0,1,2].map(j=>{
+  const y=48+j*88
+  return box(10,y-40,410,82,j===1?'#e2f0ee':pale)+
+   label(215,y-17,c(['電極を付け直す','別の日に成膜','装置を替える'][j],['Remount the contacts','Deposit on another day','Change growth tool'][j]))+
+   film(64,y,sea,0)+arrow(178,y+17,250,y+17)+film(288,y,j===2?purple:sea,j===0?9:0)+
+   label(33,y+24,'A')+label(395,y+24,j===2?'B':'A')+
+   (j===1?label(214,y+7,c('翌日','Day 2'),sea,13):'')
+ }).join('')
+}
+function puller(c){
+ const vessel='M70 150V241Q70 284 116 284H314Q360 284 360 241V150'
+ return path(vessel,navy,9)+
+  '<path d="M75 172H355V241Q355 279 314 279H116Q75 279 75 241Z" fill="#fbdcc3"/>'+
+  '<path d="M201 10H229V44L279 83V190Q215 208 151 190V83L201 44Z" fill="#87c9c1" stroke="'+sea+'" stroke-width="2"/>'+
+  path('M151 190Q215 208 279 190',warm,4)+arrow(273,65,273,12,navy,3)+
+  label(286,31,c('引き上げ','Pull'),navy,16,'start')+
+  label(190,24,c('種結晶','Seed'),navy,16,'end')+
+  label(215,114,c('単結晶','Crystal'))+label(215,258,c('融液','Melt'),warm,19)+
+  arrow(180,175,111,112,warm)+arrow(250,175,319,112,warm)+arrow(215,180,215,134,warm)+
+  label(83,98,c('放熱','Heat'),warm)+label(347,98,c('放熱','Heat'),warm)+
+  label(215,224,c('固液界面','Growth front'))+label(215,311,c('石英るつぼ','Quartz crucible'))
+}
+function bridge(c){
+ const atom=(x,y,t,col)=>dot(x,y,16,col)+label(x,y+5,t,'white')
+ const cluster=(x,y)=>{
+  const shift=x===102?0:27
+  return box(x-77,41,154,38,'#e6e2f2')+label(x,65,c('セリア粒子','Ceria particle'),purple)+
+   box(x-77,240,154,37,'#d6ebe5')+label(x,264,c('シリカ膜','Silica film'),sea)+
+   line(x,79,x+shift,y,navy,3)+line(x,205,x,240,navy,3)+
+   (shift?line(x+shift,y,x,205,warm,2,guide):line(x,y,x,205,navy,3))+
+   atom(x,90,'Ce',purple)+atom(x+shift*.5,(90+y)/2,'O',warm)+atom(x+shift,y,'Si',sea)+atom(x,205,'O',warm)
+ }
+ return cluster(102,166)+cluster(321,155)+arrow(185,147,241,147)+
+  label(102,26,c('橋をつくる','Bond formation'))+arrow(278,21,372,21,warm,3)+
+  path('M323 174L339 187M339 174L323 187',warm,3)
+}
+function cascade(c){
+ const pack=x=>box(x,83,186,149,'#e4e1f1',4)+box(x,230,186,18,navy,2)+
+  series(20,j=>dot(x+19+(j%5)*36,103+Math.floor(j/5)*35,6,'#b7aed5'))
+ const points=[[70,145],[140,179],[99,203]]
+ const circles=points.map(([x,y])=>dot(x+210,y,30,'#f2c7ac')+dot(x+210,y,8,warm)).join('')
+ return label(110,25,c('露光','Exposure'))+label(320,25,c('加熱','Bake'))+
+  pack(17)+pack(227)+arrow(143,43,106,111,purple,4)+label(76,62,'EUV',purple)+dot(106,111,7,purple)+
+  arrow(106,111,100,154,sea)+points.map(([x,y])=>arrow(100,154,x,y,sea)+dot(x,y,7,warm)).join('')+
+  label(168,138,'e⁻',sea,20)+circles+label(320,62,c('酸が作用する範囲','Acid action'),warm)+
+  label(110,275,c('二次電子の経路','Secondary electrons'),sea)+label(320,275,c('反応領域の広がり','Reaction spread'),warm)
+}
+const views={
+ periodic:[periodic,271],pressure:[pressure,284],partition:[partition,248],thermal:[thermal,292],repeat:[repeat,276],
+ puller:[puller,326],bridge:[bridge,295],cascade:[cascade,294],
+ gap:[bands,280],layer:[reaction,247],stack:[stack,312],phase:[islands,275],teeth:[motor,338],origin:[pore,280],
+ links:[octahedra,220],hull:[envelope,315],odds:[density,260],lattice:[sites,260],contact:[pads,264],edges:[edges,272]
+}
 export function diagram(id,c,title){
  const [draw,h]=views[id]
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 '+h+'" role="img" aria-label="'+title+'" font-weight="600">'+box(0,0,430,h,'#f6f9fc')+draw(c)+'</svg>'

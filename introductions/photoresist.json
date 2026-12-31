@@ -1,0 +1,280 @@
+{
+  "summary": [
+    "線の縁が波打っていても、幅は一定かもしれません。左右の縁を別々に追い、光子の数や膜の中の化学反応が、数nmの差になるまでをたどります。",
+    "A line can wander without changing width. Track each edge separately to see how photon counts and reactions in a film translate into nanometre differences."
+  ],
+  "sources": {
+    "corr": [
+      "https://www.cerc.utexas.edu/utda/publications/J26.pdf#page=3",
+      "Ban, Sundareswaran & Pan. Electrical impact of line-edge roughness on sub-45nm node standard cells. JM3 9, 041206 (2010), edge correlation and width variance."
+    ],
+    "irds": [
+      "https://irds.ieee.org/images/files/pdf/2021/LER_white_paper.pdf#page=1",
+      "IEEE IRDS. LER White Paper (2021), definitions, metrology and resolution–roughness–sensitivity trade-offs."
+    ],
+    "tok": [
+      "https://www.tok.co.jp/eng/news/2026/261008",
+      "Tokyo Ohka Kogyo. Notice Regarding the Completion of a New Manufacturing Building at the Koriyama Plant (8 October 2026)."
+    ],
+    "asml": [
+      "https://www.asml.com/en/technology/lithography-principles/light-and-lasers",
+      "ASML. Light & lasers, lithography principles, EUV wavelength."
+    ],
+    "imec": [
+      "https://www.imec-int.com/en/press/imec-achieves-new-milestones-single-patterning-high-na-euv-lithography-both-damascene-and",
+      "imec. High NA EUV single-patterning milestones (22 September 2025), Fig. 2, direct metal etch."
+    ],
+    "electron": [
+      "https://doi.org/10.2494/photopolymer.26.625",
+      "Torok et al., Secondary Electrons in EUV Lithography. Journal of Photopolymer Science and Technology 26 (2013), 625, photoelectron cascade."
+    ],
+    "blur": [
+      "https://doi.org/10.2494/photopolymer.23.631",
+      "Thackeray et al., Understanding the Role of Acid vs. Electron Blur in EUV Resist Materials. Journal of Photopolymer Science and Technology 23 (2010), 631, reaction and diffusion."
+    ],
+    "sim": [
+      "https://doi.org/10.1038/s41598-025-29021-2",
+      "Park et al., Unraveling the relative impact of material and optical stochastic effects on EUV LWR. Scientific Reports (2025), 36 nm pitch simulations, Figs. 1–6."
+    ],
+    "oxygen": [
+      "https://www.imec-int.com/en/press/imec-unlocks-lever-euv-dose-reduction-oxygen-injection-during-metal-oxide-resist-post",
+      "imec. Oxygen injection during metal-oxide resist post-exposure bake (25 February 2026), photo-speed results."
+    ],
+    "tin": [
+      "https://doi.org/10.2494/photopolymer.39.67",
+      "D. De Simone, Engineering the Future of EUV Lithography: A Collaborative Journey in Metal-Oxide Resist Innovation. Journal of Photopolymer Science and Technology 39 (2026), 67, materials and integration."
+    ],
+    "met": [
+      "https://www.lithoguru.com/scientist/litho_papers/2013_Systematic_Errors_in_PSD_Measurement.pdf",
+      "Mack, Systematic errors in the measurement of power spectral density. JM3 12, 033016 (2013), sampling and SEM noise."
+    ],
+    "blend": [
+      "https://doi.org/10.1021/acsanm.5c03131",
+      "Li et al., Enhanced Edge Etching Resistance and EUV Lithographic Performance of a Tin-Oxide Photoresist via a Blend Strategy. ACS Applied Nano Materials 8 (2025), Fig. 4c."
+    ]
+  },
+  "ja": [
+    "## 蛇行しても幅の変わらない線がある",
+    "紙の上に二本の平行な線を引いて、その間を塗りつぶす。両方の線が同じ場所で右に寄り、次にそろって左に戻れば、帯は蛇行しても幅は変わらない。片方が右へ、もう片方が左へ寄ればどうだろう。今度は帯の中心がまっすぐでも、途中に細い首ができる。半導体の回路の写真を見ても、線の縁がどれだけ荒れて見えるかだけでは、最も細い場所の幅は分からない。{corr irds}",
+    "2026年10月、東京応化工業は福島県の郡山工場で半導体用フォトレジストの新しい製造棟が完成したと発表した。同工場が手掛けるのは、極端紫外線を使うEUV露光用などの感光材料だ。工場から届くのは液体だが、性能が問われるのは、ウエハーに塗って乾かし、光を当て、現像液で一部を取り去った後に残る細い線である。{tok irds}",
+    "ベルギーの研究機関imecは、開口数の大きなEUV露光機で一度露光し、加工を経てルテニウムの配線を18 nmのピッチで並べた例を公開している。ピッチとは隣の線までの繰り返し間隔で、線の幅と隙間が等しければ幅は9 nmになる。その場合、局所的に2 nm細くなるだけで幅の二割以上を失う。実際の線幅とピッチを区別して読む必要がある。{imec}",
+    "## 左右の縁を対にして測る",
+    "線に沿う位置をyとし、左端と右端の横方向の座標をそれぞれx₁、x₂と書く。どちらも右向きを正とし、同じyで二つの座標を引けば幅wになる。縁ごとの位置の揺らぎをラインエッジラフネス、略してLERと呼び、幅の揺らぎを線幅粗さ、LWRと呼ぶ。{corr irds}",
+    "@edges",
+    "直線の傾きを取り除き、各座標の標準偏差をσ₁とσ₂、同じ位置での両者の相関係数をρとする。幅の分散は差を二乗して平均することで求まる。ここでは平均からのずれを二乗するので、左右がどちら向きにずれたかを表す積の項が残る。{corr}",
+    "=widthvar",
+    "両端の標準偏差がともに0.5 nmなら、完全に一緒に動く場合に幅の標準偏差はゼロだ。無相関なら約0.71 nm、同じ大きさで正反対に動けば1 nmになる。どの場合も片側だけの揺れは同じだ。蛇行している方は幅を保っていても隣の配線に近づくおそれがあり、幅がそろっただけで安心はできない。{corr}",
+    "例えば左端だけが1 nm右に動き、右端が動かなかった区間では、幅は1 nm減る一方で、中心は0.5 nmしか動かない。中心は二つの座標の平均で決まり、幅は差で決まるからだ。左右の元の座標を捨てて幅だけを保存すると、隣の線との間隔を後から計算し直すことはできない。{corr}",
+    "報告値には標準偏差そのものを使う流儀と、その三倍で示す流儀がある。無相関の例なら同じデータが約0.71 nmにも約2.12 nmにもなる。三倍の値は、観察した中で最も太い所と最も細い所の差でも、必ずその範囲に収まるという保証でもない。{irds met}",
+    "## 一辺2 nmの場所に光子はいくつ届くか",
+    "光源がどれほど安定しても、小さな領域に毎回同じ数の光子が落ちるとは限らない。EUV露光で使う波長13.5 nmの光は、一個の光子が約92 eV、ジュールに直すと約1.47×10⁻¹⁷ Jのエネルギーを持つ。光子のエネルギーはプランク定数と光速の積を波長で割った値だ。波長を短くして細かな模様を写せるようにすると、同じエネルギーを注いでも使える光子は少なくなる。{asml electron}",
+    "照射面の単位面積当たりに届くエネルギーを露光量D、考える場所の面積をA、波長をλとする。膜の中で吸収される割合をaとすれば、吸収される光子数の平均は次のように見積もれる。hはプランク定数、cは光速だ。{asml electron}",
+    "=photons",
+    "40 mJ/cm²は400 J/m²に相当する。縦横2 nmの領域なら、面積は4×10⁻¹⁸ m²だから、入射するエネルギーは1.6×10⁻¹⁵ Jだ。割り算をすると入射光子は平均約109個。ここで仮に三割を吸収する膜なら、膜の中で数えられるのは約33個に減る。吸収率は材料や膜厚で変わり、三割は製品の仕様ではない。{electron irds}",
+    "@shots",
+    "単位の換算で見落としやすいのは、面積の換算だ。1 cmは1 mの百分の一だから、1 cm²は1 m²の一万分の一になる。ミリジュールをジュールに直した千分の一と合わせると、露光量をJ/m²で書いたときの数値は十倍になる。ウエハーの面積全体で平均した光量が分かっていても、暗い線の端の計算には、その場所での光の強さが別に要る。{asml sim}",
+    "光子が独立に到着し、一個ずつ同じ確率で吸収されると考えよう。到着数がポアソン分布なら吸収された数もポアソン分布に従い、分散が平均に等しい。式では吸収された光子数Nの平均を上線で示した。標準偏差を平均で割った相対的な揺らぎは、平均個数の平方根に反比例する。{irds sim}",
+    "=shotnoise",
+    "平均が約33個なら一回ごとの標準偏差は約5.7個、割合で約18％になる。露光量を二倍にしても揺らぎの割合は約12％までしか下がらない。半分に抑えるには四倍の光子が必要だ。光源の出力が一定なら照射に必要な時間も増え、同じ装置で一時間に処理できる枚数に響く。{irds oxygen}",
+    "2 nm四方という区切り方は計算のために選んだ。露光機が一辺2 nmの升目を一つずつ塗っていくわけではない。線の端では投影された光の強さが場所によって変わり、隣で吸収されたエネルギーがこちらの反応を進めることもある。光子数が18％揺れたというだけで、幅9 nmに18％を掛けて線幅の誤差を出すことはできない。{electron sim}",
+    "## 光の揺らぎを長さに変えるもの",
+    "現像で残る側と溶ける側の境目を考えよう。化学反応の進み具合を表す量をqとし、ある値を越えると膜の溶けやすさが急に変わるとする。平均の反応量がその値に達する位置の近くで、横方向の変化を直線で近似する。反応量に小さなずれが加わったとき、境目が動く距離の大きさは次のようになる。{irds sim}",
+    "=edgeblur",
+    "分母は横に1 nm動いたときに反応量がどれほど変わるかという傾きだ。反応の進んだ割合が0.04だけずれたとして、1 nm当たりの傾きが0.20なら端のずれは0.2 nm、傾きが0.05なら0.8 nmになる。同じ光子数の揺らぎがあっても、像の端を急に立ち上げられる条件では、位置への影響を小さくできる。{irds sim}",
+    "化学増幅型のレジストを例に取ろう。膜がEUV光子を吸収すると光電子が飛び出し、周囲と衝突してさらに電子を生む。これらの電子を介して酸発生剤が反応する。露光の後に加熱すると、発生した酸が触媒になって高分子の保護基を外し、露光した部分を現像液に溶けやすくする。これは露光部が溶けるポジ型の一例だ。{electron blur sim}",
+    "@cascade",
+    "一つの酸が何か所も反応させられるので、少ない光で大きな変化を起こせる。ただし一個の光子から生まれた電子の一群は、互いに無関係な場所で別々の光子が吸収されたのと同じではない。酸が広がれば細かなむらは平均化されても、反応が隣まで進んで境界の傾きも緩くなる。式の分子と分母が一緒に小さくなると、位置の揺らぎが減るかどうかは比を取るまで決まらない。{blur electron}",
+    "## 光だけを揺らす計算と材料だけを揺らす計算",
+    "光子の到着をそろえて、材料分子の配置だけを変えてみる。次は分子によるばらつきを抑え、光の側だけを揺らす。実験で片方だけを止めるのは難しいが、計算ならこの比較ができる。2025年に発表された研究では、36 nmピッチの線と空間を写す有機化学増幅型レジストを想定し、確率的な要因を切り替えて線幅の変化を調べた。{sim}",
+    "@noise",
+    "マスクの縁の荒れを省いた条件で、露光量が40 mJ/cm²のときは、材料側だけを揺らしても光学側だけを揺らしても、報告されたLWRは約2.1 nmでほとんど見分けがつかない。半分の20 mJ/cm²にすると、それぞれ3.79 nmと7.89 nmに分かれる。同じ露光量で一度測って一致した二つの説明を、露光量を変えることで区別できた例だ。{sim}",
+    "光学側だけの計算で幅の揺らぎは約3.67倍に増えた。光子数を半分にしたときの相対的な揺らぎは2の平方根、約1.41倍に増える。この差は矛盾ではない。前者は現像後に残った形の統計で、後者は反応前に数えた粒の統計だ。平均の線幅や、現像の境目に当たる場所の傾きまで変われば、露光量に対する二つの応答は一致しない。{sim}",
+    "さらに、論文では60 mJ/cm²で材料側の揺らぎだけを入れたときの線幅が30.33 nm、LWRが7.52 nmだったのに対し、光学側も加えると線幅は27.11 nm、LWRは4.53 nmになった。要因を増やした計算でかえって幅のばらつきが小さくなった。二つを別々に求めて二乗和の平方根を取るやり方は、この条件では通用しない。{sim}",
+    "ただし、同じ太さの線を保って比較した結果ではない。製造条件を選ぶには、材料ごとに目標の太さを得られる露光量を探してから、左右の縁がどれほど揺らぐかを比べる必要がある。線が太って隙間が閉じた部分や、途中で切れた部分では、そもそも同じ方法で幅を測れるかどうかも怪しくなる。{sim irds}",
+    "## 露光を終えてからも感度は変わる",
+    "スズを含む金属酸化物系のレジストでは、金属原子が光を吸収しやすいことと、薄くしても下の層を加工する際にマスクとして使えることが研究の動機になる。高分子の保護基を酸で外す説明を、反応経路の異なるこれらの膜にそのまま移すことはできない。{tin blend}",
+    "スズ系の材料を混ぜた研究には、ハーフピッチ18 nmで、露光量54 mJ/cm²、LERが2.9 nmという報告がある。ハーフピッチは一周期の半分だから、周期は36 nmだ。先ほどの計算と周期はそろうが、今度は線の縁の位置を評価した実験値である。2.9という数字を計算の表に書き足して、どの材料が優れるかを順位付けすることはできない。{blend sim}",
+    "2026年2月のimecの発表では、金属酸化物レジストを露光した後、現像する前の加熱工程で、周囲の酸素濃度を大気中の約21％から50％に上げると、感光速度が15〜20％向上した。試験用の材料と市販材料の両方で同じ傾向があったという。光を当てた時点で光子の数は決まっていても、その後の環境で反応の行方は変わる。{oxygen}",
+    "感度の向上率を線幅のばらつきの改善率と読み替えてはいけない。少ない光で同じ幅を出せるなら、その分だけ光子数の相対的な揺らぎは大きくなる。先ほどの境界の傾きも含めて変化を調べ、材料の反応の改善がどこまで補うかを知りたい。{oxygen irds}",
+    "## 画像を拡大する前に測る長さを決める",
+    "左右の縁を走査電子顕微鏡で読み取ると、電子を数えるときの雑音も輪郭に重なる。画像を滑らかに処理すれば見た目のぎざぎざは減るが、本物の細かな凹凸まで消えかねない。逆に短い範囲だけを拡大すると、長い距離をかけた緩やかな蛇行を見落とす。何nmおきに何µmを測り、どんな方法で縁を決めたかを、粗さの値と一緒に残す必要がある。{met irds}",
+    "@readout",
+    "縁の座標を波長の長い成分と短い成分に分け、どの空間周波数にどれだけの分散が含まれるかを表すのがパワースペクトル密度だ。同じ幅の標準偏差でも、短い間隔で細くなったり太くなったりする線と、長く細い部分を一つ持つ線では、強く現れる周波数が違う。測定できる周波数の範囲を合わせて積分すると、共通の長さ尺度に限った分散を比較できる。{met irds}",
+    "酸素濃度の効果を確かめるなら、同じ厚さと下地で、まず露光量を固定した組と、平均線幅をそろえた組を用意する。前者は反応の進み方の違いを、後者は同じ寸法を作るときの代償を調べられる。両端の座標を対にして残せば、線の位置のずれと幅の揺らぎのどちらが減ったかも区別できる。{oxygen corr}",
+    "さらに現像後のレジストと、下の材料へ模様を移した後の同じ場所を比べる。現像直後の短い波長の凹凸が、下の層を削る間に丸くなる場合を考えよう。見た目は滑らかになっても、長く続くくびれは残りうる。工程の前後でスペクトルのどの部分が変わったかを見れば、感光材料の配合と、その後の加工条件のどちらに手を入れるべきかを絞り込める。{met tin}",
+    "最後に、橋のようにつながった場所と途切れた場所を、調べた線の総延長と一緒に数える。幅の測れた部分だけで作った平均値から、そもそも二本の縁を見つけられなかった場所は抜けてしまう。工場から届いた感光液が回路をどこまで正確に写せるかを判定するとき、最も知りたいのは、平均を取る前に除かれたその場所かもしれない。{irds tin}"
+  ],
+  "en": [
+    "## A line can wander and still keep its width",
+    "Draw two parallel lines and fill the strip between them. Move both edges right, then back left together. The strip wanders but keeps its width. Move the edges towards one another and a neck forms even if the centreline stays straight. In a micrograph of a circuit pattern, the roughness of either edge alone tells us little about the narrowest point.{corr irds}",
+    "In October 2026 Tokyo Ohka Kogyo announced completion of a new photoresist manufacturing building at its Koriyama plant in Fukushima. The plant makes materials for extreme ultraviolet lithography among other processes. A liquid leaves the supplier. One test of its performance is the fine line left after coating, drying, exposure and development on a wafer.{tok irds}",
+    "Belgian research centre imec demonstrated ruthenium lines at an 18 nm pitch after one high numerical aperture EUV exposure and subsequent pattern transfer. Pitch is the repeat distance. Equal lines and spaces would mean a 9 nm width. In that example a local loss of 2 nm would take away more than a fifth of the width. Pitch alone does not establish the actual width.{imec}",
+    "## Measure the edges in pairs",
+    "Use y for distance along the line and x₁ and x₂ for the lateral coordinates of the left and right edges. Both increase to the right. Subtract at matched y positions to get width w. Fluctuations of individual edges are line-edge roughness, LER. Fluctuations of width are linewidth roughness, LWR.{corr irds}",
+    "@edges",
+    "Remove the overall tilt. Let σ₁ and σ₂ be the standard deviations of the edge positions and ρ their correlation at matching locations. Squaring and averaging the deviations of the width from its mean leaves a cross term that remembers which way the two edges moved.{corr}",
+    "=widthvar",
+    "With 0.5 nm for both edges, perfect tracking gives zero width variation. Uncorrelated edges give about 0.71 nm and equal opposite motion gives 1 nm. Each edge has the same roughness in all three cases. A wandering line can still approach its neighbour, so constant width alone is no guarantee of adequate spacing.{corr}",
+    "If only the left edge moves 1 nm to the right, width falls by 1 nm and the centre moves by just 0.5 nm. The centre is an average and width is a difference. Saving widths alone discards the coordinates needed to reconstruct gaps to neighbouring lines.{corr}",
+    "Some reports use one standard deviation, others three. The same uncorrelated example yields about 0.71 or 2.12 nm. Three standard deviations give neither the observed range nor a guaranteed bound.{irds met}",
+    "## Count photons on a two-nanometre square",
+    "A stable source need not deliver identical photon counts to a tiny patch every time. At 13.5 nm, each EUV photon carries about 92 eV or 1.47 × 10⁻¹⁷ J. Its energy is Planck’s constant times the speed of light divided by wavelength. Shorter wavelengths can resolve finer details but buy fewer photons for a given energy budget.{asml electron}",
+    "Let D be exposure energy per unit area at the patch, A its area, λ the wavelength and a the fraction absorbed in the film. The mean number absorbed follows, with h for Planck’s constant and c for light speed.{asml electron}",
+    "=photons",
+    "A dose of 40 mJ/cm² equals 400 J/m². An area of 2 nm by 2 nm is 4 × 10⁻¹⁸ m² and receives 1.6 × 10⁻¹⁵ J. Divide by the photon energy to obtain about 109 incident photons on average. A hypothetical film absorbing 30% would register about 33. Absorption depends on composition and thickness. The assumed fraction is illustrative.{electron irds}",
+    "@shots",
+    "Area is the easy conversion to miss. One centimetre is a hundredth of a metre, so one square centimetre is a ten-thousandth of a square metre. Combining that with the factor of a thousand for millijoules multiplies the numerical dose by ten. A wafer-wide average still cannot replace local intensity at a dark feature’s edge.{asml sim}",
+    "Assume independent arrivals with Poisson counts and the same absorption probability for every photon. The absorbed count is then Poisson too, with variance equal to the mean. The bar denotes the mean of the count N. Its standard deviation relative to the mean falls as the inverse square root of the mean count.{irds sim}",
+    "=shotnoise",
+    "At about 33 absorbed photons the standard deviation is roughly 5.7 photons, or 18%. Doubling the dose brings the relative figure down to about 12%. Halving it takes four times as many photons. With a fixed source power, more exposure time can reduce the number of wafers processed per hour.{irds oxygen}",
+    "The 2 nm square is a counting window. An exposure tool does not fill in a grid of tiny squares one by one. At the edge, projected intensity varies with position and energy absorbed nearby can drive a reaction here. Multiplying a 9 nm width by 18% would not estimate the linewidth error.{electron sim}",
+    "## How fluctuations become distances",
+    "Consider the boundary between film that dissolves and film that stays. Suppose solubility changes sharply at a threshold in a reaction coordinate q. Approximate its mean profile by a straight line near the crossing. A small perturbation in q then shifts the boundary by roughly the following distance.{irds sim}",
+    "=edgeblur",
+    "The denominator is the lateral slope. For a change of 0.04 in reacted fraction, a slope of 0.20 per nanometre gives a 0.2 nm displacement. A slope of 0.05 gives 0.8 nm. For a given photon fluctuation, a steeper reaction profile can reduce the positional error.{irds sim}",
+    "In a chemically amplified resist, EUV absorption ejects a photoelectron. Collisions generate secondary electrons that help activate photoacid generators. In one positive-tone process, a bake after exposure lets acid catalyse removal of protecting groups on the polymer, making the exposed material more soluble in developer.{electron blur sim}",
+    "@cascade",
+    "One acid can catalyse many reactions. Yet a family of electrons from one photon is different from many independent absorption events. Acid spreading can average fine variations while also softening the boundary as reaction extends into neighbouring material. When both numerator and denominator shrink, the change in positional noise depends on their ratio.{blur electron}",
+    "## Switching sources of variation on and off",
+    "Keep photon arrival uniform and let the material vary. Then suppress material fluctuations and vary the light. Such switches are hard to implement in a laboratory but possible in simulation. A 2025 study used parameters for an organic chemically amplified resist printing lines and spaces at 36 nm pitch to separate sources of variability.{sim}",
+    "@noise",
+    "With mask roughness omitted at 40 mJ/cm², the reported LWR values were nearly indistinguishable at about 2.1 nm for material-only and optical-only fluctuations. At 20 mJ/cm² they separated to 3.79 and 7.89 nm. Changing the dose distinguishes explanations that would agree at a single setting.{sim}",
+    "In the optical-only calculation width variation rose about 3.67-fold. Halving the photon count raised relative counting noise only by a factor of about 1.41. The former describes a developed shape, the latter discrete arrivals before reaction. Mean width and the profile slope at the development boundary can also change with dose.{sim}",
+    "At 60 mJ/cm² the study reports width 30.33 nm and LWR 7.52 nm with material fluctuations alone. Adding optical fluctuations changed the width to 27.11 nm and LWR to 4.53 nm. The simulation with another source of randomness gave lower roughness. Adding two independent variance contributions cannot explain this case.{sim}",
+    "The comparison does not hold mean width fixed. To choose a process, find the dose that prints the target width for each material, then evaluate the two edges. Where lines merge or break, even defining a width by the same method becomes questionable.{sim irds}",
+    "## Sensitivity can change after exposure",
+    "Tin-based metal oxide resists offer strong absorption and useful etch resistance even in thin films. Their reaction pathways differ from acid-catalysed removal of polymer protecting groups. A model for the latter cannot simply be transferred to these films.{tin blend}",
+    "An experimental tin-based blend gave LER of 2.9 nm at 54 mJ/cm² and 18 nm half pitch. Doubling the half pitch gives the same 36 nm period as the simulation. But the measurement concerns edges. Ranking materials by appending 2.9 to the simulated width data would mix unlike quantities.{blend sim}",
+    "In February 2026 imec reported a 15–20% increase in photo-speed when oxygen during the post-exposure bake rose from atmospheric levels of about 21% to 50%. Both model and commercial metal oxide resists followed the trend. Photon delivery is over by that point, yet the subsequent environment still affects the outcome.{oxygen}",
+    "A gain in photo-speed is not a percentage reduction in width roughness. Fewer photons for the same width increase relative counting noise. Measuring the boundary slope as well would help establish how far the changed chemistry compensates.{oxygen irds}",
+    "## Choose the measurement length before zooming in",
+    "A scanning electron microscope adds electron counting noise to the apparent edges. Smoothing can erase real texture, while a short field at high magnification misses long meanders. Record the sampling interval, total measured length and edge algorithm with every roughness value.{met irds}",
+    "@readout",
+    "Power spectral density describes how the variance is distributed over spatial frequency. Rapid width oscillations and one long narrow stretch can have the same standard deviation and concentrate their power at very different frequencies. Integrating over a shared frequency band compares variance on the same length scales.{met irds}",
+    "To test the oxygen effect, match thickness and underlayer. Run one comparison at fixed dose and another at matched mean width. The first probes differences in reaction, the second the cost of printing the same size. Keeping paired edge coordinates reveals whether placement or width variation improved.{oxygen corr}",
+    "Revisit the same locations after transferring the pattern into the layer below. Short-wavelength texture might be rounded during etching while long necks persist. Identifying which spectral bands change across the transfer helps decide whether to work on resist formulation or the etch process.{met tin}",
+    "Finally, count bridges and breaks alongside the total length examined. An average restricted to measurable widths misses places where two edges could not be found at all. For a fab evaluating a batch of resist, those excluded locations may be the most important result.{irds tin}"
+  ],
+  "figures": {
+    "edges": {
+      "kind": "diagram",
+      "title": [
+        "同じ縁の揺れから違う幅が生まれる",
+        "Similar edges, different widths"
+      ],
+      "caption": [
+        "左は両端が同じ向きに動き、右は反対向きに動く。線に沿って上から下へ読む模式図。",
+        "Read down the lines. The two edges move together on the left and in opposite directions on the right."
+      ],
+      "refs": "corr",
+      "args": []
+    },
+    "shots": {
+      "kind": "trial",
+      "title": [
+        "膜が吸収する光子を数える",
+        "Count photons absorbed in the film"
+      ],
+      "caption": [
+        "波長13.5 nm、面積4 nm²、吸収率30％と仮定。棒は吸収数の平均と相対標準偏差。上限はそれぞれ100個、40％。",
+        "Assume 13.5 nm light, 4 nm² area and 30% absorption. Full scale is 100 absorbed photons and 40% relative standard deviation."
+      ],
+      "refs": "electron irds",
+      "args": [
+        "露光量|Dose",
+        10,
+        120,
+        5,
+        40
+      ]
+    },
+    "noise": {
+      "kind": "table",
+      "title": [
+        "露光量を半分にしたときのLWR",
+        "LWR on halving the dose"
+      ],
+      "caption": [
+        "原報の計算値。マスクの縁の荒れは除外。列は露光量（mJ/cm²）、数値はLWR（nm）。",
+        "Simulation excluding mask edge roughness. Columns are doses in mJ/cm². Entries are reported LWR in nm."
+      ],
+      "refs": "sim",
+      "args": [
+        [
+          "揺らぎを与えた側|Variation enabled",
+          "40",
+          "20",
+          "倍率|Factor"
+        ],
+        [
+          [
+            "材料のみ|Material only",
+            "2.14",
+            "3.79",
+            "1.77"
+          ],
+          [
+            "光学のみ|Optical only",
+            "2.15",
+            "7.89",
+            "3.67"
+          ]
+        ]
+      ]
+    },
+    "readout": {
+      "kind": "table",
+      "title": [
+        "同じ線を四通りに読む",
+        "Four readings of one pattern"
+      ],
+      "caption": [
+        "座標は同一方向を正に取る。観測条件をそろえて比べるための測定案。",
+        "A proposed comparison using a common positive direction and matched acquisition settings."
+      ],
+      "refs": "corr met irds",
+      "args": [
+        [
+          "知りたい量|Quantity",
+          "使うデータ|Data",
+          "単位の例|Example unit"
+        ],
+        [
+          [
+            "線の位置|Placement",
+            "両端の座標の平均|Mean of the two coordinates",
+            "nm"
+          ],
+          [
+            "線の太さ|Width",
+            "右端と左端の座標の差|Right minus left",
+            "nm"
+          ],
+          [
+            "隙間|Space",
+            "隣の線の左端と手前の右端の差|Next left minus current right",
+            "nm"
+          ],
+          [
+            "断線の頻度|Break frequency",
+            "切れた数を総延長で割る|Break count per length",
+            "件/mm|breaks/mm"
+          ]
+        ]
+      ]
+    },
+    "cascade": {
+      "kind": "diagram",
+      "title": [
+        "光子の吸収点から反応が広がる",
+        "Reactions spread from an absorption event"
+      ],
+      "caption": [
+        "化学増幅型レジストの断面の模式図。左は露光時の電子の動き、右は露光後の加熱で酸の作用が及ぶ範囲。実際の飛程や分子数は示していない。",
+        "Schematic cross section of a chemically amplified resist. Electron paths at exposure and regions affected by acid during bake are illustrative."
+      ],
+      "refs": "electron blur",
+      "args": []
+    }
+  }
+}

@@ -7,10 +7,16 @@ const clean=s=>s.replace(/<wbr>|<\/?s(?:ub|up)>/g,'').replace(/<[^>]+>/g,' ').re
 const text=s=>clean(s).replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"')
 // Selected bilingual reading and calculators from the portal catalogue.
 const resources=[
+  ['ai-discovery/polymorphs','ai','/generation','結晶構造生成AIの比較','Crystal Generation Benchmarks'],
+  ['ai-discovery/polymorphs','notes','/data/crystal-screening','結晶構造生成AIの比較と材料候補の検証','Crystal Structure Generation and Validation'],
+  ['ai-discovery/synthesizability','ai','/equilibrium','有限温度の相平衡','Finite-Temperature Phase Equilibria'],
+  ['ai-discovery/uncertainty','ai','/thermoelectric','熱電材料の性能指数','Thermoelectric Figure of Merit'],
+  ['industry/crystal-pulling','tools','/tools/nucleation-growth','核生成・結晶成長シミュレーション','Nucleation and Crystal Growth'],
+  ['industry/planarization','tools','/tools/md-mc','MD x MC | ナノ粒子の表面偏析','MD x MC | Surface segregation in nanoparticles'],
   ['future/fusion future/introduction','review','/topic/2612/2026-12-18_hydrogen-scattering-from-tungsten-surfaces','水素で覆われたタングステンでは水素原子はどこで跳ね返るか','Where Hydrogen Atoms Scatter from Hydrogen-Covered Tungsten'],
   ['research-map title-trends nobel/introduction','ai','/papers','arXiv 論文マップ','arXiv Research Map'],
   ['future/quantum future/cable','ai','/supercon','超伝導体の転移温度','Superconducting Transition Temperatures'],
-  ['future/photonics','tools','/tools/fdtd','FDTDシミュレーション','FDTD simulation'],
+  ['future/photonics industry/photoresist','tools','/tools/fdtd','FDTDシミュレーション','FDTD simulation'],
   ['industry/bearing-steel steel aluminium-energy','tools','/tools/ellingham','エリンガム図','Ellingham Diagram'],
   ['metals/rare-metal-scarcity metals/tellurium-supply metals/metal-reserve-life future/cooling products/flask products/pan products/glass products/graphite-sheet products/touch-panel','tools','/tools/elements','元素周期表と物性データ','Periodic Table and Material Properties'],
   ['industry/formability future/electrolysis electrolysis future/moon','tools','/tools/composition','組成の換算（at.%・wt.%）','Composition Converter'],

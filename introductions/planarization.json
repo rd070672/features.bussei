@@ -1,0 +1,274 @@
+{
+  "summary": [
+    "表面を100 nm削っても、段差がそのまま残ることがあります。半導体の溝を埋めた酸化膜を例に、研磨布の変形と砥粒の表面で起きる反応を追います。",
+    "Remove 100 nm and a step can stay exactly as high. In the oxide covering isolation trenches, both pad deformation and reactions at an abrasive surface shape the result."
+  ],
+  "sources": {
+    "sti": [
+      "https://doi.org/10.1149/2.0071511jss",
+      "Srinivasan et al., Shallow Trench Isolation Chemical Mechanical Planarization: A Review. ECS Journal of Solid State Science and Technology (2015), STI and selectivity."
+    ],
+    "hit": [
+      "https://doi.org/10.2493/jjspe.83.655",
+      "日立化成株式会社 山崎事業所 研磨材料開発部「日立化成における半導体用CMPスラリーの開発」精密工学会誌83（2017）655–656頁。",
+      "Development of semiconductor CMP slurries at Hitachi Chemical. JSPE 83 (2017), p. 655 ff. (Japanese)."
+    ],
+    "load": [
+      "https://mtlsites.mit.edu/researchgroups/Metrology/PAPERS/CAMP2001-NonPrestonian.pdf#page=12",
+      "MIT, Modeling Non-Prestonian Pressure Effects in CMP (2001), contact height and local pressure, p. 12."
+    ],
+    "dish": [
+      "https://doi.org/10.1016/j.surfcoat.2005.08.047",
+      "Lim et al., The effect of CeO₂ abrasive size on dishing and step height reduction of silicon oxide film in STI–CMP. Surface and Coatings Technology (2005), patterned wafer results."
+    ],
+    "bond": [
+      "https://doi.org/10.1021/acs.langmuir.3c00304",
+      "Brugnoli et al., New Atomistic Insights on the Chemical Mechanical Polishing of Silica Glass with Ceria Nanoparticles (2023), reactive simulations and siloxane dissociation."
+    ],
+    "ceria": [
+      "https://doi.org/10.1016/j.ceramint.2024.08.444",
+      "Venkataswamy et al., Atomic-level insights into CeO₂ performance: Chemical interactions in CMP explored through CeO₂-SiO₂ studies. Ceramics International (2024), particle chemistry."
+    ],
+    "paa": [
+      "https://doi.org/10.3390/polym18151899",
+      "Hwang et al., Poly(acrylic acid)-Containing Ceria Slurries for Shallow Trench Isolation Chemical Mechanical Polishing. Polymers 18, 1899 (2026), methods, Eqs. 1–2 and Fig. 13."
+    ],
+    "hs": [
+      "https://eu.resonac.com/project/ultra-low-defect-nano-ceria-slurry/",
+      "Resonac. Ultra-low Defect Nano Ceria Slurry, HS-1 series, STI application and specifications."
+    ],
+    "uv": [
+      "https://doi.org/10.1038/s41467-026-80268-3",
+      "Qi et al., Photochemical-co-mechanical polishing of silicon wafers using dual-functional CeO₂ abrasive. Nature Communications (2026), Fig. 2 and Figs. S13–S20."
+    ],
+    "wash": [
+      "https://doi.org/10.1016/j.apsusc.2026.166112",
+      "Zhang et al., Overcoming Ce–O–Si bonding: A pre-cleaning strategy for removing ceria particles on wafer surface after chemical mechanical polishing. Applied Surface Science (2026)."
+    ]
+  },
+  "ja": [
+    "## 山も谷も同じだけ削ったら",
+    "溝を埋めた酸化膜に高さ100 nmの段差が残っている。酸化膜を毎分100 nm削れる研磨液があると聞いたら、一分で平らになると思うかもしれない。ところが高い所を100 nm削る間に、低い所も100 nm削れば、残る段差は元の100 nmだ。よく削れるかどうかと、平らにできるかどうかは、測る場所を二つに分けた途端に別の問いになる。{sti load}",
+    "シリコンの表面にトランジスタを並べるとき、隣どうしを電気的に分けるために浅い溝を掘る。溝を二酸化ケイ素で満たすには、溝の外にも余分に膜を積むことになる。埋めた部分を残して余分な部分を取り、次の細かな模様を描ける面に戻したい。浅い溝を使う素子分離法は、英語の頭文字を取ってSTIと呼ばれる。{sti hit}",
+    "ウエハーを研磨布に押し当て、砥粒を分散させた液を流しながら両者を動かす。研磨液はスラリー、研磨布はパッドと呼ばれ、布という名でも発泡樹脂などが使われる。薬液が表面の結合を変え、粒子が力を伝えて表面の一部を取り去る。この二つの作用を組み合わせるのが化学機械研磨、CMPだ。{hit sti paa}",
+    "## 小さな凸部に荷重が集まる",
+    "乾いた机に硬い板を置いても、机に掘った細い溝の底には板が届かない。軟らかい消しゴムなら強く押すと溝に入り込む。研磨パッドの表面にも細かな突起があり、その先がつぶれて荷重を支える。突起が高い所だけに届く間は、低い所を通る粒子の多くは強く挟まれずに通り抜けられる。{load dish}",
+    "@contact",
+    "見かけの面積1 cm²に2 Nの力をかけると、平均圧力は20 kPaになる。凸部が面積の四分の一を占め、そこだけで全荷重を支えると仮定すれば、凸部の平均は80 kPaだ。凸部の面積を半分まで増やすと40 kPaに下がる。回路の模様が密な場所と疎な場所で仕上がりが異なる一因が、荷重を分け合う面積にある。{load}",
+    "実際には液体も圧力を受け持ち、どの突起が当たるかは時間とともに入れ替わる。平均の80 kPaを、直径十数nmの粒子一つにかかる圧力とは読めない。粒子の曲率、相手の弾性、押し込まれた深さで接触する面積が変わる。小さな接触面に力が集中すると、装置に表示される圧力からは予想しにくい大きな変形が局所的に起こる。{load bond}",
+    "同じ面積率でも、幅1 µmの線と空きが交互に続く模様と、100 µmの線と空きが交互に続く模様では、パッドが支えを失う距離に百倍の違いがある。細い溝の両岸をまたいだままのパッドも、広い溝では中央が沈みうる。面積率だけで仕上がりを予測するモデルを試すなら、この二つの模様を隣に置くだけでも有力な試験になる。{load dish}",
+    "局所の圧力pと滑りの速さuが分かれば、単位時間に薄くなる厚さRを見積もる出発点として、プレストンの経験式がある。{load}",
+    "=preston",
+    "係数Kには砥粒、薬液、膜、パッドの状態がまとめて入る。速さをm/s、圧力をPa、除去速度もm/sで表せば、Kの単位はPaの逆数だ。一定距離を滑る間に取れる厚さが荷重に比例する範囲では使いやすい。反応した層ができるのを待つ時間が長ければ、二倍の速さで通過しても新たに取れる層がまだ育っていない。{load bond}",
+    "## 段差を縮めるのは二つの速さの差",
+    "凸部の表面の高さから凹部の高さを引いてhとする。凸部と凹部の除去速度をどちらも正の値で表し、添字1を凸部、2を凹部とすれば、残る段差は次の速さで変わる。{load dish}",
+    "=steprate",
+    "右辺の順番に注目したい。凸部の方が速く削れれば右辺は負になり、段差は小さくなる。二つの速さが等しくなった瞬間には、膜は薄くなり続けていても段差は縮まらない。装置から流れ出る削りかすの量だけを調べても、この瞬間は分からない。{load}",
+    "@step",
+    "図では元の段差を100 nm、凸部の除去速度を毎分100 nmに固定した。凹部で毎分40 nm削れれば、一分後に残る段差は40 nmになる。面積が半々なら平均の除去量は70 nmだ。同じ平均70 nmでも両側を均等に削った場合には段差が100 nm残る。平均膜厚の地図を作るとき、測定点の間隔が模様より粗いと、この二つの仕上がりを取り違える。{load dish}",
+    "ただし、研磨を続けて高さの差が小さくなると、パッドの突起が凹部にも届き始める。凹部の負担が増し、その分だけ凸部の圧力は下がる。除去速度の差が半分になるまでに一定時間かかるような系なら、終盤の数nmに思いのほか時間を取られる。酸化セリウムの粒径を変えて実際にパターンを研磨した研究でも、調べたどのスラリーでも段差の減り方は時間に比例しなかった。{dish load}",
+    "例えば圧力の差が残った段差に比例し、ほかの条件が一定なら、段差の減る速さもその時点の段差に比例する。最初の高さをh₀、変化の時間尺度をτとすると、先ほどの微分方程式は次の形に解ける。{load}",
+    "=stepfade",
+    "時間τで段差は元の約37％になる。一割にするには約2.3τ、百分の一には約4.6τかかる。最初の九割を取り去る時間と、そこからさらに元の九％を取り去る時間が同じになる。接触状態が変わらない初期や、別の膜が顔を出した後まで、この近似を延ばすことはできない。{load dish}",
+    "## 砥粒が一瞬だけ膜とつながる",
+    "力を伝えるだけなら硬い粒ほどよさそうに思える。ところが二酸化ケイ素の研磨には、酸化セリウムという、表面での反応が重要な砥粒が使われる。水に触れた二酸化ケイ素の表面には、ケイ素に酸素を介して水素がついたシラノール基ができる。内部では酸素が二つのケイ素をつなぎ、四面体が連なる網目を支えている。{sti bond}",
+    "二つの表面が近づくと、砥粒のセリウムと膜のケイ素が酸素を介してつながることがある。この橋ができた状態で砥粒が横に動くと、力は膜の中の結合にまで伝わる。膜に何本もの橋でつながれた部分と、残り一本でぶら下がっている部分では、粒子側に持っていかれるまでに切る必要のある結合の数が違う。{bond ceria}",
+    "@bridge",
+    "結合の生成と切断を扱う分子動力学計算では、シリカの表面に水酸基が多い場合に反応が進みやすく、網目とのつながりが一本だけの最外層の四面体が取り去られる様子が捉えられた。原子が動く計算から分かるのは、どの結合を経由できるかだ。面積数cm²の膜で一分間にその過程が何回起きるかを決めるには、実際に荷重を担う粒子の数も要る。{bond}",
+    "酸化セリウムの側でも、表面の酸素が一つ抜けると電荷の分布が変わる。単純なイオンの数え方なら、酸素イオンが占めていた場所から中性の酸素原子が抜けたとき、電子二個が固体に残る。近くの四価のセリウム二個が一個ずつ電子を受け取れば三価になる。表面にどのような原子が並び、水がどう吸着するかを変えうるため、粒の大きさだけそろえても同じ反応性になるとは限らない。{ceria uv}",
+    "強い結び付きには後始末が要る。研磨を終えた後も砥粒が酸素を介して表面に残れば、次に描く細い線の邪魔になる。2026年には、この結合を手掛かりに、残ったセリア粒子を取り除く前洗浄も研究された。研磨中に欲しかった結び付きを、工程が終わったら解きたい。砥粒の設計と洗浄の設計が切り離せない理由だ。{wash}",
+    "## 削りたい酸化膜と残したい窒化膜",
+    "STIでは、溝の外側に残した窒化ケイ素の膜を、研磨の進みすぎを抑えるために使える。酸化膜の余分な部分がなくなると窒化膜が現れ、そこで除去が遅くなるようにスラリーを選ぶ。レゾナックのセリア系研磨材の製品資料でも、砥粒を小さくして傷を抑えることと、酸化膜を優先して取り去ることが同じ用途の課題として挙がっている。{sti hs}",
+    "酸化膜と窒化膜をそれぞれ単独で研磨し、除去速度の比を取ったものを選択比 S と呼ぶ。酸化膜を添字o、窒化膜をnとすれば、次の無次元量になる。分子と分母は同じ条件で測る。{sti paa}",
+    "=selectivity",
+    "2026年に発表された研究では、ポリアクリル酸を含む二種類のスラリーで、高密度プラズマを使って堆積した酸化膜と窒化膜を研磨した。パッドは同じポリウレタン製で、定盤は毎分300回転、ウエハーを保持する側は毎分150回転。圧力は4 psi、約28 kPaで、研磨時間は60秒だ。中心から外周に向かう十か所で研磨前後の膜厚を光の反射から求めている。{paa}",
+    "@slurry",
+    "HNU15で酸化膜は毎分11.44 nm、窒化膜は毎分1.43 nm薄くなった。割るとちょうど8になる。もう一方のHC10では酸化膜が毎分5.75 nm、窒化膜が毎分1.23 nmで、比は約4.67だ。HNU15では窒化膜も少し速く削れる。選択比が高いのは、それ以上に酸化膜の除去が速くなったためだ。{paa}",
+    "例えば先に窒化膜が露出した場所があって、隣に酸化膜があと8 nm残ったとする。単独膜の速さがそのまま続けば、HNU15で酸化膜を取り切る間に失う窒化膜は1 nm、HC10なら約1.71 nmとなる。逆にどちらでも同じ一分だけ余分に磨く決まりなら、失う窒化膜はHNU15の方が多い。何をそろえて比べるかで答えが入れ替わる。{paa}",
+    "残った酸化膜の厚さをどう見積もるかも、この比較を左右する。仮に膜厚の読み取りが2 nmずれれば、HNU15の速度で約10秒、HC10なら約21秒の研磨時間に相当する。短時間で削れる液ほど、同じ厚さの範囲に仕上げるために停止時刻を細かく制御する必要がある。実際には膜が切り替わると摩擦も変わりうるので、膜厚と研磨中の摩擦の記録を突き合わせて停止時刻を決めたい。{paa sti}",
+    "溝の上に残したい部分も同じ酸化膜だ。パッドが幅の広い溝にたわみ込めば、窒化膜がほとんど減らない間に溝の中央だけが低くなる。皿状のくぼみはディッシングと呼ばれる。選択比が高いほど窒化膜を守りやすくても、その値に溝の幅やパッドの曲がりやすさは入っていない。{dish sti}",
+    "## 粒の大きさには三通りの答えがある",
+    "同じ論文には、HNU15の粒径として10.2 nm、12.2 nm、111 nmという三つの値が登場する。桁の違う数値が並ぶのは、測定法ごとに粒子のどの部分を見ているかが異なるからだ。{paa}",
+    "@sizes",
+    "X線が位相をそろえて散乱する領域は、一つの粒子の中にいくつかあってよい。電子顕微鏡で見える粒子の輪郭と、回折線の広がりから求めた結晶子の寸法は必ずしもそろわない。さらに液中では、分散剤をまとった粒や複数の粒が一緒に動く。光の散乱強度の揺らぎから拡散の速さを求め、同じ速さで動く球に置き換えて得た径には、その影響も含まれる。{paa}",
+    "液中の中央値を一次粒子径で割って約九倍だからといって、九粒が一列につながった証拠にはならない。研磨傷を調べるときは、中央値の右に少数だけ存在する大きな凝集体にも目を向けたい。両液はポリアクリル酸の添加量が同じで、無添加の対照もない。除去速度の差を分散剤だけの効果と結論することもできない。{paa hs}",
+    "## 次の模様を描く前に何を測るか",
+    "HNU15で磨いた酸化膜では、十か所の除去速度の最大値と最小値の差を平均値の二倍で割った面内不均一性が33％と報告されている。平均の毎分11.44 nmを使って戻すと、最大と最小の差は毎分約7.55 nmだ。平均値から上下にちょうど半分ずつ離れているとまでは言えない。局所の粗さが小さくても、ウエハーの一方で膜が先に尽きる余地はある。{paa}",
+    "同じ2026年には、紫外光を使ったセリア研磨で毎分585.8 ± 7.8 nmという報告も出た。こちらはシリコン（100）の表面を酸化しながら取り去る実験で、光のほかに液の組成や圧力なども調整している。この数値を先ほどの酸化膜の毎分11.44 nmで割っても、素子分離の工程が何倍速くなるかは分からない。{uv paa}",
+    "表面粗さを測る場所にも注意が要る。うねりのある広い板から、ほぼ平らな小片を切り出せるのと同じで、顕微鏡で見た小さな領域が滑らかでも、離れた二つの配線の高さが合うとは限らない。測定範囲を変えても残る差かどうかを確かめるには、段差をまたぐ長い断面と、溝の底だけを拡大した短い断面を対にして残すとよい。{sti paa}",
+    "二つの液を選ぶためなら、同じウエハー上に幅の違う溝を置き、凸部の酸化膜を同じ厚さだけ取った時点で比べたい。研磨前後の同じ測線で、残った段差、溝中央のくぼみ、露出した窒化膜の損失を別々に記録する。広い溝だけでくぼみが深ければ、粒の種類を替える前にパッドの硬さを変えて確かめる。次の露光で焦点を合わせる相手は、平均膜厚ではなく、こうして残った一つ一つの高さだからだ。{sti load dish}"
+  ],
+  "en": [
+    "## What if peaks and valleys wear equally?",
+    "An oxide coating over filled trenches has a 100 nm step. Would a slurry rated at 100 nm per minute flatten it in a minute? If the low region loses 100 nm while the high region loses 100 nm, the step is still 100 nm high. Measuring at two locations makes the distinction between removal and planarization clear.{sti load}",
+    "To isolate neighbouring transistors, fabricators etch shallow trenches into silicon. Filling them with silicon dioxide leaves extra film outside the trenches. The aim is to retain the fill, clear the excess and restore a surface ready for the next fine pattern. The process is known as shallow trench isolation, or STI.{sti hit}",
+    "A wafer moves against a polishing pad under load while a slurry carries suspended abrasive particles into the contact. Pads can be made of foamed polymers. Chemistry changes surface bonds and particles transmit forces that detach material. Together these actions constitute chemical mechanical polishing, or CMP.{hit sti paa}",
+    "## A small ridge carries a large load",
+    "A rigid plate on a desk bridges a narrow groove. Press a soft eraser down and it can enter the groove. On a pad, microscopic asperities compress and carry load. While only the high regions touch those asperities, many particles in a recess pass through without being squeezed hard.{load dish}",
+    "@contact",
+    "A force of 2 N on a nominal square centimetre gives 20 kPa. If ridges cover one quarter of the area and carry all the load, they average 80 kPa. Increase the ridge fraction to one half and that falls to 40 kPa. Load sharing helps explain why dense and sparse patterns polish differently.{load}",
+    "In practice fluid carries some load and the contacting asperities change with time. The average of 80 kPa is no measure of the stress on an individual particle a few tens of nanometres across. Particle curvature, compliance and indentation depth set the contact area. Forces concentrated into small contacts can cause local deformation far beyond what the machine pressure suggests.{load bond}",
+    "Equal areas need not mean equal support. Alternating lines and spaces each 1 µm wide leave unsupported spans a hundred times shorter than a 100 µm pattern at the same density. A pad that bridges the narrow grooves may sink into the wider ones. Placing the two patterns side by side tests a model that uses density alone.{load dish}",
+    "Given local pressure p and relative sliding speed u, Preston’s empirical law offers a first estimate of the thickness removed per unit time, R.{load}",
+    "=preston",
+    "K collects the effects of the particles, solution, film and pad. With both speeds in m/s and pressure in Pa, K has units of inverse pascals. This law works best when removal per sliding distance scales with pressure. If a reacted layer forms slowly, doubling the sliding speed can bring a particle back before fresh material is ready to detach.{load bond}",
+    "## The difference that flattens a step",
+    "Let h be the upper surface height minus the lower one. Define both removal rates as positive, using subscript 1 for the ridge and 2 for the recess. The step changes at the following rate.{load dish}",
+    "=steprate",
+    "The order on the right matters. Faster removal at the ridge gives a negative derivative and a shrinking step. The instant the rates match, the step stops shrinking even as the film gets thinner. Measuring only how much material leaves the machine cannot identify that instant.{load}",
+    "@step",
+    "The figure starts with a 100 nm step and removes 100 nm/min from the ridge. Removing 40 nm/min in the recess leaves a 40 nm step after a minute. Equal areas give 70 nm mean removal. Uniformly removing the same mean thickness leaves the full 100 nm step. A thickness map sampled too coarsely to resolve the pattern can confuse these outcomes.{load dish}",
+    "As the step shrinks, pad asperities start to reach the recess. The recess takes more load and the ridge pressure falls. If the rate difference keeps halving at regular intervals, the last few nanometres can take surprisingly long. A patterned-wafer study varying ceria abrasive size found nonlinear step reduction with time in every slurry tested.{dish load}",
+    "Suppose the pressure difference is proportional to the remaining step and all else stays constant. The removal-rate difference then scales with the step itself. With initial height h₀ and time constant τ, the differential equation has this solution.{load}",
+    "=stepfade",
+    "One time constant leaves about 37%. Reaching one tenth takes about 2.3 times τ and reaching one hundredth takes 4.6 times τ. Removing the first 90% takes as long as removing the next 9% of the original height. The approximation can fail early on before contact changes and later when a different film is exposed.{load dish}",
+    "## An abrasive briefly bonds to the film",
+    "Hardness might seem the obvious criterion for transmitting force. For silica, however, cerium oxide is valuable for its surface chemistry. Water produces silanol groups on silica, with hydrogen linked to silicon through oxygen. In the bulk, oxygen bridges neighbouring silicon atoms in a network of connected tetrahedra.{sti bond}",
+    "When the surfaces approach, oxygen can bridge cerium on the abrasive and silicon in the film. A sliding particle then transmits force into the network. A unit hanging by a single bridge has fewer bonds to break before it leaves with the particle than one attached through several bridges.{bond ceria}",
+    "@bridge",
+    "Reactive molecular dynamics found greater reactivity on more hydroxylated silica and identified removal of outer tetrahedra attached to the network by a single bridge. Atomic trajectories reveal possible bond pathways. To turn them into events per minute over square centimetres of film also requires the number of load-bearing particles.{bond}",
+    "Removing oxygen from ceria also redistributes charge. In simple ionic bookkeeping, taking a neutral oxygen atom from an oxide ion site leaves two electrons behind. If each reduces a nearby Ce(IV) ion, two Ce(III) ions result. Changes to surface sites and water adsorption can therefore alter reactivity even at fixed particle size.{ceria uv}",
+    "Strong attachment has a cost. Particles left bonded through oxygen can obstruct the next fine pattern. A 2026 study targeted this linkage in a pre-cleaning step for residual ceria. The bond that helps during polishing must be undone afterwards, linking abrasive design to cleaning chemistry.{wash}",
+    "## Clear the oxide, protect the nitride",
+    "In STI a silicon nitride film outside the trench can act as a polishing stop. Choose a slurry that slows down when excess oxide clears and nitride appears. Resonac’s ceria slurry literature lists both small particles for scratch control and preferential removal of oxide as design goals for this application.{sti hs}",
+    "Polish oxide and nitride separately under the same conditions. The oxide rate divided by the nitride rate gives a dimensionless selectivity S, using subscripts o and n respectively.{sti paa}",
+    "=selectivity",
+    "A 2026 study compared two slurries containing polyacrylic acid on high-density plasma oxide and on nitride. The researchers used the same polyurethane pad type, a platen at 300 rpm and a carrier at 150 rpm. Pressure was 4 psi, about 28 kPa, and polishing lasted 60 seconds. Optical reflectometry measured film thickness before and after polishing at ten positions from centre to rim.{paa}",
+    "@slurry",
+    "HNU15 removed 11.44 nm/min of oxide and 1.43 nm/min of nitride. Their ratio is 8. HC10 removed 5.75 and 1.23 nm/min, respectively, giving about 4.67. HNU15 actually removes nitride a little faster too. Its higher selectivity comes from a much greater increase in oxide removal.{paa}",
+    "Imagine that nitride is exposed while 8 nm of oxide remains nearby. If the separate rates persisted, clearing the oxide would cost 1 nm of nitride with HNU15 and about 1.71 nm with HC10. But a fixed extra minute would remove more nitride with HNU15. The choice depends on what we hold constant.{paa}",
+    "The estimate of residual oxide thickness matters too. A 2 nm discrepancy corresponds to about ten seconds at the HNU15 rate and 21 seconds at the HC10 rate. A faster slurry demands finer timing to meet the same thickness tolerance. A change of film can alter friction, so comparing thickness with friction traces could help establish the stopping point.{paa sti}",
+    "The fill we want to keep is oxide too. If the pad bows into a wide trench, the middle can sink even while the nitride hardly wears. This bowl-shaped depression is called dishing. High selectivity can help protect nitride, but the rate ratio contains no explicit information about trench width or pad compliance.{dish sti}",
+    "## Three different particle sizes",
+    "The same study gives three sizes for HNU15, 10.2, 12.2 and 111 nm. Their order-of-magnitude difference reflects what each instrument measures.{paa}",
+    "@sizes",
+    "One particle can contain several coherently scattering domains. The outline in an electron micrograph need not match the crystallite size inferred from diffraction broadening. In liquid, particles can move with an adsorbed polymer layer or in groups. Dynamic light scattering infers a diffusion coefficient from intensity fluctuations and reports an equivalent sphere size that reflects those effects.{paa}",
+    "The roughly ninefold ratio of hydrodynamic median to primary size does not imply chains of nine particles. Rare large aggregates in the upper tail may matter for scratches. The two slurries had equal polymer loadings and no polymer-free control. The rate difference therefore cannot be assigned to the dispersant alone.{paa hs}",
+    "## What to measure before the next pattern",
+    "For oxide polished with HNU15 the reported within-wafer nonuniformity was 33%, defined as the range of the ten rates divided by twice their mean. At 11.44 nm/min that implies a range of about 7.55 nm/min. The extremes need not lie symmetrically about the mean. Even a locally smooth film can clear early in one region.{paa}",
+    "Another 2026 paper reports 585.8 ± 7.8 nm/min using ultraviolet-assisted ceria polishing. Its substrate was Si(100), with surface oxidation accompanying removal. Slurry chemistry and pressure were optimized too. Dividing by 11.44 nm/min for deposited oxide cannot tell us how much faster an isolation process might run.{uv paa}",
+    "Roughness depends on the area surveyed. A small patch on a bowed plate can look flat. A smooth microscope image likewise says little about the relative heights of distant features. Pair a long profile across the step with a short one confined to the trench bottom to separate these scales.{sti paa}",
+    "To choose a slurry, put several trench widths on one wafer and match oxide removal at the ridges. Revisit the same profile lines to record remaining steps, central dishing and exposed nitride loss separately. If wide trenches alone dish deeply, test pad stiffness before switching abrasives. The next exposure must bring each remaining surface height into focus.{sti load dish}"
+  ],
+  "figures": {
+    "contact": {
+      "kind": "diagram",
+      "title": [
+        "段差が縮むと谷にも荷重がかかる",
+        "As the step shrinks, the valley takes load"
+      ],
+      "caption": [
+        "接触の模式図。矢印は荷重、丸は研磨液中の砥粒。膜厚や粒径の縮尺は任意。",
+        "Arrows show load and circles represent abrasives. Film thickness and particle size are schematic."
+      ],
+      "refs": "load dish",
+      "args": []
+    },
+    "step": {
+      "kind": "trial",
+      "title": [
+        "一分間に凹部をどれだけ削るか",
+        "How fast does the recess wear?"
+      ],
+      "caption": [
+        "元の段差100 nm。凸部は毎分100 nm、面積は半々とし、速度一定で一分間研磨。棒の上限は100 nm。",
+        "Initial step 100 nm. Equal areas, ridge rate 100 nm/min, fixed rates for one minute. Bars span 100 nm."
+      ],
+      "refs": "load",
+      "args": [
+        "凹部の除去速度|Recess removal rate",
+        0,
+        100,
+        5,
+        40
+      ]
+    },
+    "slurry": {
+      "kind": "table",
+      "title": [
+        "同じ60秒で磨いた二つの膜",
+        "Two films polished for 60 seconds"
+      ],
+      "caption": [
+        "原報図13の平均値をÅ/minからnm/minに換算。単独膜での速度比で、パターンの段差とは別の量。",
+        "Mean rates from Fig. 13 converted from Å/min to nm/min. Selectivity compares separate films, independent of step height."
+      ],
+      "refs": "paa",
+      "args": [
+        [
+          "研磨液|Slurry",
+          "酸化膜|Oxide",
+          "窒化膜|Nitride",
+          "選択比|Selectivity"
+        ],
+        [
+          [
+            "HNU15",
+            "11.44",
+            "1.43",
+            "8.00"
+          ],
+          [
+            "HC10",
+            "5.75",
+            "1.23",
+            "4.67"
+          ]
+        ]
+      ]
+    },
+    "sizes": {
+      "kind": "table",
+      "title": [
+        "何を粒径と呼ぶか",
+        "What counts as particle size?"
+      ],
+      "caption": [
+        "単位はnm。動的光散乱の値は5時間の粉砕後の中央値。±は原報表記。",
+        "All sizes in nm. Light scattering medians after five hours of milling. Uncertainty as reported."
+      ],
+      "refs": "paa",
+      "args": [
+        [
+          "手法|Method",
+          "対象|Measured size",
+          "HNU15",
+          "HC10"
+        ],
+        [
+          [
+            "X線回折|Diffraction",
+            "結晶子|Crystallite",
+            "10.2",
+            "8.7"
+          ],
+          [
+            "透過電子顕微鏡|TEM",
+            "一次粒子|Primary particle",
+            "12.2 ± 1.5",
+            "14.6 ± 1.4"
+          ],
+          [
+            "動的光散乱|Light scattering",
+            "流体力学径|Hydrodynamic",
+            "111",
+            "122"
+          ]
+        ]
+      ]
+    },
+    "bridge": {
+      "kind": "diagram",
+      "title": [
+        "酸素を介して砥粒が膜の一部を引く",
+        "An oxygen bridge transmits force into the film"
+      ],
+      "caption": [
+        "セリアとシリカの界面で起こりうる反応の一例。力を伝える原子だけを抜き出した。周囲の配位や水分子は省略。",
+        "One possible path at a ceria–silica interface. Only atoms along the force path are shown. Other neighbours and water molecules are omitted."
+      ],
+      "refs": "bond ceria",
+      "args": []
+    }
+  }
+}

@@ -1116,3 +1116,117 @@ SiCの積層とデータ分割、組成だけに縮約した予測の下限。�
 | 10 | [NIST/SEMATECH e-Handbook, 1.3.6.6.19, Poisson Distribution](https://itl.nist.gov/div898/handbook/eda/section3/eda366j.htm) | §6、図03 |
 | 11 | [日本精工「転がり軸受の基本定格寿命（計算寿命）を延長」2024年7月1日](https://www.nsk.com/jp-ja/company/news/2024/nsk-extends-basic-rating-life-estimated-life-of-rolling-bearings/) | §7 |
 | 12 | [日本精工「基本動定格荷重と疲れ寿命」](https://www.nsk.com/jp-ja/tools-resources/abc-bearings/dynamic-load-ratings-and-fatigue-life/) | §7 |
+
+## 第5回・第6回　第2章の各論
+
+確認日 2026年12月31日〜2027年1月1日。番号は各記事の引用順。原報の数値を抜粋し、代表値を再計算した。模式図や表、操作図は独自に作成し、原図やデータベースを転載していない。公開抄録のみを参照した論文は抄録で確認できる範囲に限り、未査読の数値は暫定的なものとして扱った。資料の利用条件は各原典による。操作図の計算は [chapter-models.mjs](chapter-models.mjs)、検算は [tests/chapter-paper.test.mjs](tests/chapter-paper.test.mjs) を参照。
+
+### 第5回　候補をどう選ぶのか
+
+表紙は序章と同じ[写真](https://commons.wikimedia.org/wiki/File:Robotic_installations_for_sample_transfer_in_the_A-Lab_%28inorganic_chemistry_autonomous_laboratory%29.webp)を使用。N. J. Szymanski et al.（2023）、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。画像を切り抜き、紺色を重ねた。各実験の現場を示すものではない。
+
+#### [同じ組成からどんな結晶構造を生成できるか](https://features.bussei.jp/ai-discovery/polymorphs/)
+
+TiO₂の三多形で、組成からの候補生成と回折による同定を分けた。図1は頂点と辺の酸素共有数、図3は周期境界の模式図。図2は式(1)で格子定数の積を慣用単位胞の組数で割る。図4は波長1.5406 Å、一次のルチル（110）。格子定数を−3、0、+3％変えたときの面間隔は3.150、3.248、3.345 Å、式(3)の2θは28.31、27.44、26.63度。図5はXRDiffの実測ピークに対する1、3、10回の試行での回収率。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [S. Racioppi et al., Powder X-ray diffraction assisted evolutionary algorithm for crystal structure prediction, Digital Discovery (2025), §3.1, Fig. 2 and Table 1](<https://doi.org/10.1039/D4DD00269E>) | §1、図02、§3、§4、§5、§6 |
+| 2 | [N. Segal et al., XRDiff (2026), preprint, §§4.1–4.2 and Fig. 6](<https://arxiv.org/pdf/2606.14003>) | §1、§6、図05 |
+| 3 | [Kadam et al., Structural characterization of titania by X-ray diffraction, photoacoustic, Raman spectroscopy and electron paramagnetic resonance spectroscopy, Spectrochimica Acta A (2015), Introduction](<https://doi.org/10.1016/j.saa.2014.08.082>) | §1、§2、図01 |
+| 4 | [Ivanova et al., Crystallization and Optical Behaviour of Nanocomposite Sol-Gel TiO₂:Ag Films (2024), crystallographic cell contents](<https://doi.org/10.3390/molecules29215156>) | §1、§2、図02、§3 |
+| 5 | [Hoval et al., TiO₂-based multifunctional catalytic systems for green and sustainable organic transformations, comparative table of crystal structures and lattice parameters, p. 4 (2026)](<https://doi.org/10.1039/d6ra01453d>) | §2、図02、§4、図04 |
+| 6 | [R. Jiao et al., Crystal Structure Prediction by Joint Equivariant Diffusion, NeurIPS (2023), §3](<https://arxiv.org/abs/2309.04475>) | §3、図03、§5 |
+| 7 | [M. M. Martirossyan et al., All that structure matches does not glitter (2025), §3, Fig. 2](<https://arxiv.org/abs/2509.12178v2>) | §3、§6 |
+| 8 | [S. S. Omee et al., Polymorphism Crystal Structure Prediction with Adaptive Space Group Diversity Control (2025), preprint, Table 2](<https://arxiv.org/pdf/2506.11332>) | §3、§6 |
+| 9 | [IUCr, Online Dictionary of Crystallography, Bragg’s law](<https://dictionary.iucr.org/Bragg%27s_law>) | §4、図04 |
+| 10 | [IUCr, Online Dictionary of Crystallography, Structure factor](<https://dictionary.iucr.org/Structure_factor>) | §4、§6 |
+
+#### [分解に対する安定性は合成のしやすさを表すか](https://features.bussei.jp/ai-discovery/synthesizability/)
+
+FeB₄の生成を固相間の比較、液体の濃度揺らぎ、経路の競合に分けた。図1はGouらの圧力と温度範囲。図2は原子数を保った分配で、FeB₂とBの原子比は3対2。図3の縦座標は仮定。比較相からの符号付き差と凸包距離は別。図4は式(4)の組成差0.01で、曲率を−4、−2、0、4 eV/原子とすると、差は−200、−100、0、200 µeV/原子。図5はSchlesingerらの図1から比較。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [A. N. Kolmogorov et al., New superconducting and semiconducting Fe–B compounds predicted with an ab initio evolutionary search (2010), Fig. 1 and p. 3](<https://arxiv.org/pdf/1104.2135>) | §1、§2、図02、図03、§3 |
+| 2 | [H. Gou et al., Discovery of a superhard iron tetraboride superconductor (2013), pp. 2–4, Fig. 1 and Table 1](<https://arxiv.org/pdf/1304.5106>) | §1、図01、§4、§5、§7 |
+| 3 | [Materials Project, Phase Diagrams, convex hull construction and energy above hull](<https://docs.materialsproject.org/methodology/materials-methodology/thermodynamic-stability/phase-diagrams-pds>) | §1、§2、図02、図03、§3、§7 |
+| 4 | [J. Schlesinger et al., Thermodynamic assessment of machine learning models for solid-state synthesis prediction (2026), preprint v2, Figs. 1–2](<https://arxiv.org/abs/2602.04075v2>) | §1、§6、図05、§7 |
+| 5 | [University of Cambridge, DoITPoMS, Solid solutions, Free energy](<https://www.doitpoms.ac.uk/tlplib/solid-solutions/free-energy.php>) | §2、§3、§4、図04 |
+| 6 | [Bialon et al., Possible routes for synthesis of new boron-rich Fe–B and Fe₁₋ₓCrₓB₄ compounds (2011), Fig. 1d–f](<https://arxiv.org/pdf/1104.2136>) | §4、§5 |
+| 7 | [Z. Zhang et al., Interfacial melting as a thermodynamic indicator of solid-state synthesizability (24 September 2026), preprint v2, Figs. 1–2.](<https://arxiv.org/abs/2606.22885v2>) | §4、図04、§5、§7 |
+| 8 | [A. Miura et al., Observing and Modeling the Sequential Pairwise Reactions that Drive Solid-State Ceramic Synthesis, Advanced Materials (2021), Figs. 2–3](<https://doi.org/10.1002/adma.202100312>) | §6、§7 |
+| 9 | [W. Sun et al., The thermodynamic scale of inorganic crystalline metastability, Science Advances (2016), Figs. 1 and 3](<https://pmc.ncbi.nlm.nih.gov/articles/PMC5262468/>) | §7 |
+
+#### [予測の確かさと性能のどちらを優先するか](https://features.bussei.jp/ai-discovery/uncertainty/)
+
+熱電薄膜の輸送係数と予測分布から、次の成膜条件の選び方を考えた。図1はn型の例、図2はIshiyamaらの表1から抜粋。最大値の倍率は0.033/0.013。図3と4は原報と独立な正規分布。式(4)で記録が0.028、0.033、0.040の順に期待改善量はAが0.00600、0.00108、0.00000、Bが0.00460、0.00153、0.00012。小数点以下5桁に丸めた。図5は測定と成膜と装置間の再現性を分ける提案。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Ishiyama et al. Bayesian optimization-driven enhancement of the thermoelectric properties of polycrystalline III-V semiconductor thin films. NPG Asia Materials 16, 17 (2024), Figs. 4–6 & Methods.](<https://www.nature.com/articles/s41427-024-00536-w>) | §1、図01、§2、§3、§4、§5、図05、§7 |
+| 2 | [Ishiyama et al. NPG Asia Materials 16, 17 (2024), p. 5, Table 1. Full text deposited with the German National Library.](<https://d-nb.info/1330129016/34#page=5>) | §1、§3、図02、§5 |
+| 3 | [Yang et al., On the tuning of electrical and thermal transport in thermoelectrics: an integrated theory–experiment perspective. npj Computational Materials 2, 15015 (2016), coupled transport.](<https://doi.org/10.1038/npjcompumats.2015.15>) | §1、図01、§2、§6 |
+| 4 | [P. I. Frazier. A Tutorial on Bayesian Optimization (2018), §§2–4, expected improvement and noisy observations.](<https://arxiv.org/abs/1807.02811>) | §3、§4、図03、§5、図04、§6、§7 |
+| 5 | [Jiang et al., Uncertainty estimation affects predictor selection and its calibration improves materials optimization. Journal of Materials Informatics (2026), DOI 10.20517/jmi.2025.70, alloy benchmarks.](<https://www.oaepress.com/articles/jmi.2025.70>) | §4、§6 |
+| 6 | [Athar & Jund, Beyond predicted zT: Machine learning strategies for the experimental discovery of thermoelectric materials (2026), review.](<https://doi.org/10.1016/j.aichem.2026.100113>) | §6、図05、§7 |
+| 7 | [Jang et al., Active Learning-Guided Accelerated Discovery of Ultra-Efficient High-Entropy Thermoelectrics. Advanced Materials, online 2025, DOI 10.1002/adma.202515054, experimental search.](<https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.202515054>) | §7 |
+| 8 | [Ranković et al., Large language models as uncertainty-calibrated optimizers for experimental discovery. Nature Machine Intelligence (2026), 23-task benchmark.](<https://doi.org/10.1038/s42256-026-01283-z>) | §7 |
+| 9 | [Liang et al., Benchmarking the performance of Bayesian optimization across multiple experimental materials science domains. npj Computational Materials (2021), acquisition functions and benchmarks.](<https://doi.org/10.1038/s41524-021-00656-9>) | §7 |
+
+### 第6回　半導体と加工材料
+
+表紙は序章と同じ[写真](https://commons.wikimedia.org/wiki/File:JFE_Keihin_Steel_works_%2C_Ohgishima_%2C_Kawasaki_-_panoramio.jpg)を使用。Kaz Ish（2011）、[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。画像を切り抜き、紺色を重ねた。各実験の現場を示すものではない。
+
+#### [シリコン単結晶の引き上げ速度で何が変わるか](https://features.bussei.jp/industry/crystal-pulling/)
+
+CZシリコンで成長速度と温度勾配の比、冷却速度と欠陥検出の違いを追った。図1は炉断面、図2は再結合。図3は中心と外周の勾配1.6、3.6 K/mmを固定した試算。式(3)で速度0.40、0.60、0.80 mm/minの中心は0.250、0.375、0.500、外周は0.111、0.167、0.222 mm²/(min K)。図4の範囲の幅は0.09と0.11 mm/min。図5の温度分布は仮定。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Voronkov, Grown-in defects in silicon produced by agglomeration of vacancies and self-interstitials. Journal of Crystal Growth (2008), spatial distribution of defects.](<https://doi.org/10.1016/j.jcrysgro.2007.11.100>) | §1、§2、§3、§4、§5、§7 |
+| 2 | [Sun et al., Effects of Nitrogen Doping on Pulling Rate Range of Defect-Free Crystal in CZ Silicon. Coatings 13, 1637 (2023), §§2–3, Figs. 1–8 & Table 2.](<https://doi.org/10.3390/coatings13091637>) | §1、§4、§5、図04、§7 |
+| 3 | [SUMCO「シリコンウェーハの製造方法」単結晶引上工程・ウェーハ加工工程。](<https://www.sumcosi.com/products/process/>) | §1、図01、§7 |
+| 4 | [Yang et al., Achieving the defect-free window in CZ silicon: A process optimization approach guided by integrated FEM-experiment analysis. Materials Letters (2026), Fig. 1b, simulated thermal gradients.](<https://doi.org/10.1016/j.matlet.2025.139613>) | 図01、§4、図03、§7 |
+| 5 | [V. V. Voronkov. The mechanism of swirl defects formation in silicon. Journal of Crystal Growth 59 (1982), near-interface balance.](<https://doi.org/10.1016/0022-0248(82)90386-4>) | §2、図02、§3、図03、§4、§7 |
+| 6 | [Voronkov & Falster, Intrinsic Point Defects and Impurities in Silicon Crystal Growth. Journal of The Electrochemical Society 149 (2002), impurity trapping.](<https://doi.org/10.1149/1.1435361>) | §2、図02、§3、§5 |
+| 7 | [特許第5161169号「シリコン単結晶引上げ装置及び引上げ方法」背景技術、温度勾配の定義。](<https://patents.google.com/patent/JP5161169B2/ja>) | §4、§6、図05 |
+| 8 | [特開2003-2785「表層部にボイド無欠陥層を有する直径300 mm以上のシリコン単結晶ウエーハおよびその製造方法」温度勾配の評価区間。](<https://patents.google.com/patent/JP2003002785A/ja>) | §6、図05 |
+| 9 | [Nakajima, Zero cross-point (Cp = 0) condition for realizing point-defect-free silicon ingots in Czochralski crystal growth. Journal of Crystal Growth (2026), abstract, numerical concentration profiles.](<https://doi.org/10.1016/j.jcrysgro.2026.128708>) | §6 |
+| 10 | [Wu, Yu & Yang, Oxygen-Related Defects in Large-Diameter Czochralski Silicon. Journal of the Chinese Ceramic Society 53 (2025), 3506–3519.](<https://www.sciopen.com/article/10.14062/j.issn.0454-5648.20250221>) | §7 |
+
+#### [研磨粒子はウエハーの段差をどう平らにするか](https://features.bussei.jp/industry/planarization/)
+
+STI用研磨液の局所的な除去速度と膜種別の選択比を分けた。図1は荷重分担、図3はSi–O–Ceの結合経路。図2は式(2)に元の段差100 nm、凸部100 nm/minと等面積を仮定。凹部が0、40、100 nm/minなら1分後の残りは0、40、100 nm、平均除去量は50、70、100 nm。図4は原報図13のÅ/minを10で割り、酸化膜と窒化膜の比を算出。図5は粒径の測定法を対比した。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Srinivasan et al., Shallow Trench Isolation Chemical Mechanical Planarization: A Review. ECS Journal of Solid State Science and Technology (2015), STI and selectivity.](<https://doi.org/10.1149/2.0071511jss>) | §1、§4、§5、§7 |
+| 2 | [MIT, Modeling Non-Prestonian Pressure Effects in CMP (2001), contact height and local pressure, p. 12.](<https://mtlsites.mit.edu/researchgroups/Metrology/PAPERS/CAMP2001-NonPrestonian.pdf#page=12>) | §1、§2、図01、§3、図02、§7 |
+| 3 | [日立化成株式会社 山崎事業所 研磨材料開発部「日立化成における半導体用CMPスラリーの開発」精密工学会誌83（2017）655–656頁。](<https://doi.org/10.2493/jjspe.83.655>) | §1 |
+| 4 | [Hwang et al., Poly(acrylic acid)-Containing Ceria Slurries for Shallow Trench Isolation Chemical Mechanical Polishing. Polymers 18, 1899 (2026), methods, Eqs. 1–2 and Fig. 13.](<https://doi.org/10.3390/polym18151899>) | §1、§5、図04、§6、図05、§7 |
+| 5 | [Lim et al., The effect of CeO₂ abrasive size on dishing and step height reduction of silicon oxide film in STI–CMP. Surface and Coatings Technology (2005), patterned wafer results.](<https://doi.org/10.1016/j.surfcoat.2005.08.047>) | §2、図01、§3、§5、§7 |
+| 6 | [Brugnoli et al., New Atomistic Insights on the Chemical Mechanical Polishing of Silica Glass with Ceria Nanoparticles (2023), reactive simulations and siloxane dissociation.](<https://doi.org/10.1021/acs.langmuir.3c00304>) | §2、§4、図03 |
+| 7 | [Venkataswamy et al., Atomic-level insights into CeO₂ performance: Chemical interactions in CMP explored through CeO₂-SiO₂ studies. Ceramics International (2024), particle chemistry.](<https://doi.org/10.1016/j.ceramint.2024.08.444>) | §4、図03 |
+| 8 | [Qi et al., Photochemical-co-mechanical polishing of silicon wafers using dual-functional CeO₂ abrasive. Nature Communications (2026), Fig. 2 and Figs. S13–S20.](<https://doi.org/10.1038/s41467-026-80268-3>) | §4、§7 |
+| 9 | [Zhang et al., Overcoming Ce–O–Si bonding: A pre-cleaning strategy for removing ceria particles on wafer surface after chemical mechanical polishing. Applied Surface Science (2026).](<https://doi.org/10.1016/j.apsusc.2026.166112>) | §4 |
+| 10 | [Resonac. Ultra-low Defect Nano Ceria Slurry, HS-1 series, STI application and specifications.](<https://eu.resonac.com/project/ultra-low-defect-nano-ceria-slurry/>) | §5、§6 |
+
+#### [フォトレジストの線幅はなぜばらつくのか](https://features.bussei.jp/industry/photoresist/)
+
+EUV露光の光子統計を反応境界の傾きと左右の縁の相関に結び付けた。図1は位相が異なる縁、図3は二次電子と酸の作用域。図2は式(2)と(3)に波長13.5 nm、面積4 nm²、仮の吸収率30％を使用。10、40、120 mJ/cm²で平均吸収数は8.2、32.6、97.9個、相対標準偏差は35.0、17.5、10.1％。図4の計算上のLWRの増加率は3.79/2.14、7.89/2.15。図5は測定方法の提案。
+
+| 番号 | 資料・参照箇所 | 使用した節・図 |
+|---:|---|---|
+| 1 | [Ban, Sundareswaran & Pan. Electrical impact of line-edge roughness on sub-45nm node standard cells. JM3 9, 041206 (2010), edge correlation and width variance.](<https://www.cerc.utexas.edu/utda/publications/J26.pdf#page=3>) | §1、§2、図01、図05、§7 |
+| 2 | [IEEE IRDS. LER White Paper (2021), definitions, metrology and resolution–roughness–sensitivity trade-offs.](<https://irds.ieee.org/images/files/pdf/2021/LER_white_paper.pdf#page=1>) | §1、§2、§3、図02、§4、§5、§6、§7、図05 |
+| 3 | [Tokyo Ohka Kogyo. Notice Regarding the Completion of a New Manufacturing Building at the Koriyama Plant (8 October 2026).](<https://www.tok.co.jp/eng/news/2026/261008>) | §1 |
+| 4 | [imec. High NA EUV single-patterning milestones (22 September 2025), Fig. 2, direct metal etch.](<https://www.imec-int.com/en/press/imec-achieves-new-milestones-single-patterning-high-na-euv-lithography-both-damascene-and>) | §1 |
+| 5 | [Mack, Systematic errors in the measurement of power spectral density. JM3 12, 033016 (2013), sampling and SEM noise.](<https://www.lithoguru.com/scientist/litho_papers/2013_Systematic_Errors_in_PSD_Measurement.pdf>) | §2、§7、図05 |
+| 6 | [ASML. Light & lasers, lithography principles, EUV wavelength.](<https://www.asml.com/en/technology/lithography-principles/light-and-lasers>) | §3 |
+| 7 | [Torok et al., Secondary Electrons in EUV Lithography. Journal of Photopolymer Science and Technology 26 (2013), 625, photoelectron cascade.](<https://doi.org/10.2494/photopolymer.26.625>) | §3、図02、§4、図03 |
+| 8 | [Park et al., Unraveling the relative impact of material and optical stochastic effects on EUV LWR. Scientific Reports (2025), 36 nm pitch simulations, Figs. 1–6.](<https://doi.org/10.1038/s41598-025-29021-2>) | §3、§4、§5、図04、§6 |
+| 9 | [imec. Oxygen injection during metal-oxide resist post-exposure bake (25 February 2026), photo-speed results.](<https://www.imec-int.com/en/press/imec-unlocks-lever-euv-dose-reduction-oxygen-injection-during-metal-oxide-resist-post>) | §3、§6、§7 |
+| 10 | [Thackeray et al., Understanding the Role of Acid vs. Electron Blur in EUV Resist Materials. Journal of Photopolymer Science and Technology 23 (2010), 631, reaction and diffusion.](<https://doi.org/10.2494/photopolymer.23.631>) | §4、図03 |
+| 11 | [D. De Simone, Engineering the Future of EUV Lithography: A Collaborative Journey in Metal-Oxide Resist Innovation. Journal of Photopolymer Science and Technology 39 (2026), 67, materials and integration.](<https://doi.org/10.2494/photopolymer.39.67>) | §6、§7 |
+| 12 | [Li et al., Enhanced Edge Etching Resistance and EUV Lithographic Performance of a Tin-Oxide Photoresist via a Blend Strategy. ACS Applied Nano Materials 8 (2025), Fig. 4c.](<https://doi.org/10.1021/acsanm.5c03131>) | §6 |
