@@ -24,6 +24,11 @@ for(const chapter of issue.chapters)for(const key of chapter.articles??[]){
 }
 test('The two editions follow the same evidence and figures',()=>{
   const markers=rows=>rows.map(line=>line.match(/^[@=].*|\{[\w ]+\}$/)?.[0]??(line.startsWith('## ')?'##':''))
+  for(const slug of ['introduction',...issue.chapters.flatMap(c=>c.articles??[]).map(key=>key.slice(issue.id.length+1))]){
+    const html=readFileSync('dist/cold-fusion/'+slug+'/index.html','utf8')
+    assert.doesNotMatch(html.match(/<h1>.*?<\/h1>/)[0],/<wbr>|<br>/)
+    assert.ok(html.includes('src="/'+issue.art+'"'))
+  }
   assert.deepEqual(markers(intro.ja),markers(intro.en))
   assert.deepEqual(issue.chapters.map(c=>c.topics.length),[4,4,4,4,4,4,4,4,4,3])
   for(const lang of ['ja','en']){
@@ -44,7 +49,9 @@ test('The two editions follow the same evidence and figures',()=>{
     for(const particle of ['p','n'])assert.equal(fusion.split('>'+particle+'</text>').length-1,7)
     for(const value of ['15.6%','11.4%','18.5%'])assert.ok(article.includes('>'+value+'</td>'))
     for(const ch of issue.chapters)assert.ok(page.includes('href="/'+prefix+'cold-fusion/#'+ch.id+'"'))
-    assert.doesNotMatch(article,/Wikimedia Commons|undefined|NaN/)
+    assert.doesNotMatch(article,/undefined|NaN/)
+    assert.ok(article.includes(issue.photo.source)&&article.includes(issue.photo.terms))
+    assert.ok(contents.includes(issue.photo.source)&&contents.includes(issue.photo.terms))
     if(lang==='en')assert.doesNotMatch(article,/[ぁ-んァ-ヶ一-龥]/)
   }
 })

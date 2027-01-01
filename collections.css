@@ -413,7 +413,11 @@ a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline
 }
 
 .features .cold-fusion,.features.cold-fusion{--spot:var(--gold);--tint:#ffd18c}
-.features .upcoming.cold-fusion img{object-position:62% 45%}
+.features .upcoming.cold-fusion img{object-position:50% 48%;mask-image:linear-gradient(90deg,transparent,#0002 38%,#000b 76%,#000e)}
+.features .upcoming.cold-fusion .series-title :is(h1,h2,p):lang(ja){word-break:auto-phrase;line-break:strict;text-wrap:balance}
+@media(max-width:700px){
+ .features .upcoming.cold-fusion .series-title :is(h1,h2):lang(ja){width:100%;font-size:clamp(18px,5.2vw,24px)}
+}
 .cold-fusion .chapter-guide{grid-template-columns:1fr;gap:16px}
 .cold-fusion .chapter-part{grid-column:auto}
 .cold-fusion .chapter-part>div{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -427,5 +431,4 @@ a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline
 .archive-more:is(:hover,:focus-visible){text-decoration:underline}
 #past-features .series-grid{margin-bottom:24px}
 
-.cold-fusion .collection-nav a:lang(ja){word-break:auto-phrase;text-wrap:balance}
-.cold-fusion .chapter :is(h2,h3,p):lang(ja){word-break:auto-phrase;line-break:strict;text-wrap:pretty}
+.cold-fusion .collection-nav a:lang(ja),.features.cold-fusion .planned .chapter :is(h2,h3,p):lang(ja){word-break:auto-phrase;line-break:strict;text-wrap:balance}

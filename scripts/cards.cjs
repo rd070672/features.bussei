@@ -47,7 +47,7 @@ const read=f=>fs.readFileSync(f,'utf8')
        header span{color:#95e6da;letter-spacing:4px;font-size:28px;text-transform:uppercase}
        header b{margin-left:auto;color:#ffda92;font-size:${en&&n.length>40?26:34}px}
        main{display:flex;align-items:center;height:386px;padding-left:65px;gap:15px}
-       h1{margin:0;font-weight:700;width:590px;font-size:${en?58:65}px;line-height:1.35;letter-spacing:${en?'-1px':'0'};text-wrap:balance;word-break:keep-all}
+       h1{margin:0;font-weight:700;width:590px;font-size:${en?58:65}px;line-height:1.35;letter-spacing:${en?'-1px':'0'};text-wrap:balance;word-break:${preview?.id==='cold-fusion'?'auto-phrase':'keep-all'}}
        svg{width:515px;overflow:visible}
        ${productPages.some(c=>(c.chapter||c.intro)&&c.article===slug)?'svg{width:456px;margin-left:22px;max-height:350px}header b{font-size:24px;text-align:right}':''}
        ${photo?'body{background:#0b2138}':''}

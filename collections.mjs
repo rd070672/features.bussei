@@ -44,7 +44,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
   const archiveTitle=t(numbers.title)
   const wrap=s=>choose(s.replace(/(鉱山から|リサイクルまで、|金属の供給を|左右する|技術と経済を|ノーベル賞に|つながった|発見を、|原著論文の|図と実験から|金星探査機で|材料の性能を、|つながりを、)/g,'$1<wbr>'),s)
   // Soft breaks keep the scientific terms together whenever the available width allows.
-  const phraseBreaks=s=>choose(s.replace(/(ボールペンや|スマートフォンを分解し、|使い心地を決める|AIが提案した結晶を、|既知物質との照合や|合成、構造解析、|鋼板、シリコンウエハー、|炭素繊維を例に、|製造工程が|金属と水素の|実験を手がかりに、|常温核融合の|論争と世界の|研究開発を|半導体メモリから|磁気記録まで、|材料が情報を記憶する)/g,'$1<wbr>'),s)
+  const phraseBreaks=s=>choose(s.replace(/(ボールペンや|スマートフォンを分解し、|使い心地を決める|AIが提案した結晶を、|既知物質との照合や|合成、構造解析、|鋼板、シリコンウエハー、|炭素繊維を例に、|製造工程が|半導体メモリから|磁気記録まで、|材料が情報を記憶する)/g,'$1<wbr>'),s)
   const chapterName=s=>choose(s.replace(/(フラッシュメモリは|材料そのものに)/,'$1<wbr>'),s)
   function banner(section,i,index){
     const h=index?'h2':'h1', tag=index?'a':'div'
@@ -55,7 +55,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
         <div class="series-title">
           ${mark(section,i,index)}
           <${h}>${t(section.title).replace(/(身近な製品の|AIは新材料を|日本の産業を|1ビットの)/,'$1<wbr>')}</${h}>
-          <p>${phraseBreaks(t(section.description))}</p>
+          <p>${section.id==='cold-fusion'?t(section.description):phraseBreaks(t(section.description))}</p>
           ${index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:''}
         </div>
         <img src="/${section.art}" width="${photo.width}" height="${photo.height}" alt="${choose(photo.ja,photo.en)} · ${photo.author}${photo.original?'':' · '+photo.license}">

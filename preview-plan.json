@@ -564,8 +564,8 @@
   },
   {
     "id": "cold-fusion",
-    "title": "常温核融合の現在地",
-    "description": "金属と水素の実験を手がかりに、常温核融合の論争と世界の研究開発をたどります。",
+    "title": "常温核融合は起こるのか",
+    "description": "金属と水素をめぐる論争から、世界の研究開発をたどります。",
     "parts": [
       {
         "start": "origins",
@@ -584,14 +584,17 @@
         "name": "最新研究と実用化への条件"
       }
     ],
-    "art": "cold-fusion.svg",
+    "art": "palladium-crystals.jpg",
     "photo": {
-      "original": true,
-      "width": 960,
-      "height": 640,
-      "ja": "金属格子の隙間に入った水素の模式図",
-      "en": "Hydrogen at interstitial sites in a metal lattice",
-      "author": "Bussei.jp"
+      "width": 1004,
+      "height": 1004,
+      "ja": "パラジウムの微結晶",
+      "en": "Palladium crystals",
+      "author": "Hi-Res Images of Chemical Elements",
+      "year": 2010,
+      "source": "https://commons.wikimedia.org/wiki/File:Palladium_crystals.jpg",
+      "license": "CC BY 3.0",
+      "terms": "https://creativecommons.org/licenses/by/3.0/"
     },
     "intro": "金属から余分な熱が出たら、何を疑うか",
     "introSummary": [

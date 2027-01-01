@@ -2192,9 +2192,9 @@ DuらのFig. 1の条件を参照し、指数緩和を仮定。現入力を含め
 
 撮影は序章と同じ合成例。先読みは仮想課題。内積−1、長さ√3から分極回転109.47°を計算。図4は無次元の自作例で学習・検証・試験の順に四組ずつ。重み0.4/(0.04+λ)を学習用から求め、二乗誤差の平均の平方根を表示。λは0、0.04、0.06、0.16から検証用で選択し0.06に固定。試験用RMSEは√0.1、正則化なしは√2.875、直近値の持続は1。Sunらの図4と方法・考察を照合。原著の0.1秒×50＝5秒、50×(30+1)＝1,550、2,500−600−1,220＝680。原著の式3に基づき、全評価組の二乗誤差の平均の平方根を正解の標準偏差で割った。Chenらの話者分類は7×8＝56、500録音、20回の平均で、時系列予測とは別の指標。 原著の図表は転載せず、模式図と試算を独自に作成した。
 
-## 第8回　常温核融合の現在地　序章　金属から余分な熱が出たら、何を疑うか
+## 第8回　常温核融合は起こるのか　序章　金属から余分な熱が出たら、何を疑うか
 
-2027年1月2日確認。表紙・解説図・操作図は独自作図。原図の転載なし。原著記載の数値・書誌事項のみを引用し、技術報告は著者による検証範囲を明記した。
+2027年1月2日確認。表紙：[Palladium crystals](https://commons.wikimedia.org/wiki/File:Palladium_crystals.jpg) · Hi-Res Images of Chemical Elements (2010) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。原写真を掲載枠で切り抜き、紺色を重ねた。本文の解説図は独自作図。原著記載の数値・書誌事項のみを引用し、技術報告は著者による検証範囲を明記した。
 
 - [Project Callisto · Technical reports, Electrochemical loading: replication tests and 60-day experiment (8 September 2026)](<https://callisto.report/>)
 - [NIST Chemistry WebBook · Water, condensed phase thermochemistry, ΔfH° (liquid), Chase (1998)](<https://webbook.nist.gov/cgi/formula?ID=C7732185&Mask=2>)
