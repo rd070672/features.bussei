@@ -1509,7 +1509,28 @@ function axPeak(c){
  })
 }
 
+function dvCouple(c){
+ return series(2,k=>{
+  const x=108+k*214
+  return label(x,24,c('試料 ','Device ')+(k?'B':'A'),navy,18)+box(x-79,40,158,34,navy)+label(x,63,'+20 mV','#fff',17)+series(3,j=>line(x+(j-1)*17,78,x+(j-1)*17,133,purple,k?5:2,guide))+dot(x,150,30,'#e9b759')+label(x,156,k?'+5 mV':'+2 mV',navy,15)+label(x,213,'Cⱼ / CΣ = '+(k?'0.25':'0.10'),purple,17)
+ })+line(215,19,215,223,navy,1,guide)
+}
+function dvPaired(c){
+ return box(16,51,398,114,pale,7)+series(20,j=>{
+  const x=34+j*19,a=j<8,b=j<7||j>=8&&j<17
+  const point=(y,ok)=>ok?dot(x,y,7,sea):box(x-7,y-3,14,6,warm,1)
+  return line(x,76,x,140,a===b?'#acbdca':navy,a===b?1:2)+point(76,a)+point(140,b)
+ })+label(215,33,c('共通の電圧','Common settings')+'   8 / 20',navy,18)+label(215,192,c('個別に調整','After tuning')+'   16 / 20',navy,18)+box(20,96,390,25,pale,1)+label(88,114,c('維持 7','Kept 7'),navy,14)+label(167,114,'−1',warm,16)+label(262,114,'+9',sea,16)+label(376,114,c('残り 3','Fail 3'),navy,14)+label(215,222,c('改善 9個　悪化 1個','9 gained, 1 lost'),purple,16)
+}
+function dvMix(c){
+ return label(20,28,c('先に平均すると','Averaging first'),navy,17,'start')+label(20,149,c('素子ごとに60回試すと','60 attempts on each device'),navy,17,'start')+series(2,j=>{
+  const y=43+j*122
+  return box(20,y,291,26,pale,4)+box(20,y,291*(j?.606835:.812338),26,j?sea:warm,4)+label(332,y+21,j?'61%':'81%',j?sea:warm,22,'start')+label(20,y+54,j?'(95.39% + 25.97%) / 2':'(5% + 0.5%) / 2 → 2.75%',navy,16,'start')
+ })+line(18,114,410,114,navy,1,guide)
+}
+
 const views={
+ dvcouple:[dvCouple,238],dvpaired:[dvPaired,239],dvmix:[dvMix,248],
  axplane:[axPlane,235],axorder:[axOrder,269],axpeak:[axPeak,267],
  aunet:[auNet,280],augap:[auGap,240],aulevel:[auLevel,270],
  eipaths:[eiPaths,263],eicharge:[eiCharge,252],

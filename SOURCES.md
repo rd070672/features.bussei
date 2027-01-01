@@ -2047,3 +2047,20 @@ Boseらの図3の温度変化と、総容量10 aFの単一島の例を分離。e
 - [A Polymorphic Reconfigurable Multi-Electrode Device Based on Electrically Bistable Nanostructured Metallic Films, Adv. Electron. Mater. 12, e00636 (2026), abstract](https://doi.org/10.1002/aelm.202500636)
 
 真理値と二出力の半加算器はBoseらの図2、4を参照。10、46、42、78 pAは架空の基準値。11だけを0〜72 pA下げ、四入力の最小高電流と最大低電流の差を比較した。Tertiltらの著者稿の表1のD1で五次元の体積比を再計算。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第8章 第3節　同じ構造を二度作れなくても計算機になるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/device-variation/) ／ [English](https://features.bussei.jp/en/memory/device-variation/)
+
+- [S. K. Bose et al., Evolution of a designless nanoparticle network into reconfigurable Boolean logic, Nature Nanotechnology 10, 1048–1052 (2015), Figs. 1–4 and Methods. DOI 10.1038/nnano.2015.207](https://ris.utwente.nl/ws/files/6469975/nnano.2015.207.pdf)
+- [R. J. C. Cool et al., Tenfold power consumption reduction in reconfigurable nonlinear-processing units through capacitive control, Front. Nanotechnol. 8, 1823858 (2026), Figs. 2–4](https://www.frontiersin.org/journals/nanotechnology/articles/10.3389/fnano.2026.1823858/full)
+- [T. Chen et al., Classification with a disordered dopant-atom network in silicon, Nature 577, 341–345 (2020), Figs. 1–3](https://research.tue.nl/files/146447006/s41586_019_1901_0.pdf)
+- [J. Mensing, W. G. van der Wiel and A. Heuer, A kinetic Monte Carlo approach for Boolean logic functionality in gold nanoparticle networks, Front. Nanotechnol. 6, 1364985 (2024)](https://www.frontiersin.org/journals/nanotechnology/articles/10.3389/fnano.2024.1364985/full)
+- [T. Chen et al., 1/f Noise and Machine Intelligence in a Nonlinear Dopant Atom Network, Small Science 1, 2000014 (2021), Fig. 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC11935790/)
+- [H. Tertilt et al., Critical nonlinear aspects of hopping transport for reconfigurable logic in disordered dopant networks, Table I, arXiv:2312.16037v1. Published in Phys. Rev. Applied 22, 024063 (2024)](https://ris.utwente.nl/ws/portalfiles/portal/480252904/2312.16037v1.pdf)
+- [NIST, Dataplot Reference Manual, Proportion Confidence Interval, Wilson score method](https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/propconf.htm)
+- [Gradient descent in materia through homodyne gradient extraction, Nature Communications 16, 10272 (2025), Fig. 4 and Methods](https://www.nature.com/articles/s41467-025-65155-7)
+- [M. Escudero et al., Physical Analogue Kolmogorov-Arnold Networks based on Reconfigurable Nonlinear-Processing Units, arXiv:2602.07518 (2026), preprint, Fig. 2d,e](https://arxiv.org/abs/2602.07518)
+- [An in-materia neural-network hardware accelerator, npj Unconventional Computing (2026), RNPU architecture, local buffers and control](https://www.nature.com/articles/s44335-026-00101-4)
+
+金粒子のNAND探索11/12とシリコン12素子の電界効果を区別。素子の合否20個は仮定。独立な試行で少なくとも一回成功する確率を各群で計算。Wilson 95%区間は0.6461–0.9851。室温の活性化エネルギー差の例は300 K。 原著の図表は転載せず、模式図と試算を独自に作成した。

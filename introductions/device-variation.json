@@ -1,0 +1,254 @@
+{
+  "summary": [
+    "一個目の素子で見つけた設定を、次の素子に移しても動くでしょうか。十二回試した実験と十二個を測った実験から、調整と歩留まりの関係を考えます。",
+    "Will the settings from one device work on its replacement? Twelve searches and twelve devices tell different stories about calibration and manufacturing yield."
+  ],
+  "sources": {
+    "bose": [
+      "https://ris.utwente.nl/ws/files/6469975/nnano.2015.207.pdf",
+      "S. K. Bose et al., Evolution of a designless nanoparticle network into reconfigurable Boolean logic, Nature Nanotechnology 10, 1048–1052 (2015), Figs. 1–4 and Methods. DOI 10.1038/nnano.2015.207"
+    ],
+    "cool": [
+      "https://www.frontiersin.org/journals/nanotechnology/articles/10.3389/fnano.2026.1823858/full",
+      "R. J. C. Cool et al., Tenfold power consumption reduction in reconfigurable nonlinear-processing units through capacitive control, Front. Nanotechnol. 8, 1823858 (2026), Figs. 2–4"
+    ],
+    "si": [
+      "https://research.tue.nl/files/146447006/s41586_019_1901_0.pdf",
+      "T. Chen et al., Classification with a disordered dopant-atom network in silicon, Nature 577, 341–345 (2020), Figs. 1–3"
+    ],
+    "kmc": [
+      "https://www.frontiersin.org/journals/nanotechnology/articles/10.3389/fnano.2024.1364985/full",
+      "J. Mensing, W. G. van der Wiel and A. Heuer, A kinetic Monte Carlo approach for Boolean logic functionality in gold nanoparticle networks, Front. Nanotechnol. 6, 1364985 (2024)"
+    ],
+    "noise": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11935790/",
+      "T. Chen et al., 1/f Noise and Machine Intelligence in a Nonlinear Dopant Atom Network, Small Science 1, 2000014 (2021), Fig. 3"
+    ],
+    "crit": [
+      "https://ris.utwente.nl/ws/portalfiles/portal/480252904/2312.16037v1.pdf",
+      "H. Tertilt et al., Critical nonlinear aspects of hopping transport for reconfigurable logic in disordered dopant networks, Table I, arXiv:2312.16037v1. Published in Phys. Rev. Applied 22, 024063 (2024)"
+    ],
+    "interval": [
+      "https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/propconf.htm",
+      "NIST, Dataplot Reference Manual, Proportion Confidence Interval, Wilson score method"
+    ],
+    "grad": [
+      "https://www.nature.com/articles/s41467-025-65155-7",
+      "Gradient descent in materia through homodyne gradient extraction, Nature Communications 16, 10272 (2025), Fig. 4 and Methods"
+    ],
+    "kan": [
+      "https://arxiv.org/abs/2602.07518",
+      "M. Escudero et al., Physical Analogue Kolmogorov-Arnold Networks based on Reconfigurable Nonlinear-Processing Units, arXiv:2602.07518 (2026), preprint, Fig. 2d,e"
+    ],
+    "array": [
+      "https://www.nature.com/articles/s44335-026-00101-4",
+      "An in-materia neural-network hardware accelerator, npj Unconventional Computing (2026), RNPU architecture, local buffers and control"
+    ]
+  },
+  "ja": [
+    "## 取り替えたのは、粒の並びだけのはずだった",
+    "金の微粒子を電極の間に集め、六つの電圧を調整して、二つの入力が違うときだけ大きな電流が出るようにした。前節で見たXORという回路だ。電圧の設定を記録しておき、新しい試料にそっくり書き写す。もし答えが合わなければ、二個目の試料は不良品だろうか。{bose}",
+    "交換部品を差し込んですぐ使いたい人には困った事態だ。一方、工場で一個ずつ電圧を合わせて出荷できるなら、二個目にも使い道があるかもしれない。では、何個作って何個が動いたら、再現できたと言えるか。二つの研究に出てくる「十二」という数字を手掛かりに考えてみよう。{bose cool}",
+    "## 十二回試した実験と、十二個作った実験",
+    "2015年にボースらが金粒子の回路で探した論理の一つに、NANDがある。二本の入力が両方とも1のときだけ0を返す。制御電圧の候補をいくつも作り、正解に近いものを選び、組み合わせを少しずつ変えていく。研究者が同じ条件でこの探索を十二回やり直したところ、十一回で探索が収束した。{bose}",
+    "一見すると、約92％の確率で回路を作れたように思える。しかし、ここで一からやり直したのは、制御電圧を探す計算と測定だ。電子線で電極を描き、液の中から金粒子を集めて冷やす工程までを十二回繰り返したという数字ではない。分母が探索の回数なら、分かるのはその条件で探索をやり直したときの見通しだ。{bose}",
+    "仮に十二回が互いに独立で、収束する確率がどの回も同じとすれば、十一回の成功から求めたウィルソン法の95％信頼区間は約65〜99％になる。観測値は九割を超えていても、まだ幅が広い。しかも、繰り返しを百回に増やしてこの幅を狭めても、隣のチップで成功する確率は別に測る必要がある。{bose interval}",
+    "もう一つは、2026年にクールらが報告したシリコンの素子である。別々に作製した三枚のチップから合計十二個を調べ、どの素子でも、近くの電極に電圧をかけると電流の流れやすさが変わることを確かめた。電界効果と呼ぶ。今度の分母は確かに十二個の素子だ。ただし、何をもって合格としたかが違う。{cool}",
+    "@dvcounts",
+    "同じ論文には、四通りの入力を与えて論理演算の性能を調べた結果もある。無作為に選んだ制御電圧の組は一万通り。ここで増やしたのは、素子の数ではなく、使える設定を探すために試した電圧の組の数だ。さらに、性能の比較には、電極ごとの効き方の偏りが小さい素子を選んでいる。一連の計算性能を検証したのは二個で、主な数値は一個から、もう一個の結果は補足図に示した。この結果から、十二個すべてで同じ設定のXORが動いたと読み取ることはできない。{cool}",
+    "## 電極の位置が少し違うと、何が変わるか",
+    "金の粒は、同じ溶液から集めても同じ位置には並ばない。粒の間の分子層がわずかに厚いだけで、電子がトンネル効果でそこを通り抜ける確率は急に小さくなる。粒の位置が違えば、どの電極に近いかも変わる。こちらは、その粒の電位をどのつまみで動かせるかに効く。{bose kmc}",
+    "一粒に注目して、周りの電極の電圧をわずかに変えてみる。粒子が関わる静電容量の総和をCΣ、電極jとの容量をそれぞれCjとする。粒子の電荷と隣の粒子の電位を固定した間に、注目する粒子の電位が動く量は、電極電圧の変化を容量の比で重み付けした和になる。{kmc}",
+    "=dvpot",
+    "例えば、一つの電極の電圧だけを20 mV上げたとしよう。この電極が総容量の一割を占める粒子なら、電位は2 mV動く。同じ役割を担う粒子でも、別の試料で比率が四分の一なら5 mV動く。電子一個のエネルギーの変化にして3 meVの差である。金粒子の実験温度に近い0.3 Kで、熱エネルギーの目安は約0.026 meVだ。この仮定例でどちらの電極も20 mVに正確に合わせるだけでは、粒子を同じ状態にできそうにない。{bose kmc}",
+    "@dvcouple",
+    "実際には隣の粒子の電位も動く。電子が一つ移れば、二つの粒子の電荷が変わり、周りの粒子にも電位の変化が伝わる。前節で見たように、電流の山を少し越しただけで、入力に対して電流が増える側から減る側に回り込むこともある。試料ごとに電圧を合わせるとは、この連鎖の結果を電流で見ながら、四つの入力を正しい順に並べる条件を探すことだ。{bose kmc}",
+    "シリコンなら電極を精密に描けるから解決するだろうか。クールらの素子には、電流を流す電極が四本、絶縁層を介して電場を加える電極が四本ある。二組は別々の工程で作る。著者らは、上下の電極の位置合わせのずれが、どの電極でどれだけ電流を変えられるかにばらつきが出た原因だと考えた。微小な粒の配置に加え、電場をどこに届けるかという加工の精度が問われる。{cool}",
+    "## ばらつきが電流に現れるまで",
+    "室温で動くこのシリコン素子では、電荷が流れる領域を加工するときに生じる欠陥も関わる。研究者は同じ工程でトランジスタに似た試験構造を作り、温度を280 Kから320 Kの間で変え、ごく小さな電圧での電流の流れやすさを測った。{cool}",
+    "電荷が熱の助けを借りてエネルギーの壁を越えるとき、コンダクタンスGは、近似的に次の温度依存性を示す。分子にあるのが活性化エネルギー、分母のkはボルツマン定数、Tは絶対温度である。前に掛かる係数の温度変化が小さければ、Gの自然対数を温度の逆数に対して描いた直線の傾きから、壁の高さを見積もれる。{cool}",
+    "=dvact",
+    "ゲート電圧を変えると、見積もった活性化エネルギーは約0.35 eVから0.45 eVまで動いた。300 Kで熱エネルギーは約0.026 eVだから、0.10 eVの差はその約四倍だ。指数の前の係数を同じと仮定すると、壁の低い方が約48倍も流れやすくなる。この倍率は試験構造で得たエネルギーからの換算で、十二素子の電流の最大値と最小値の比を表すわけではない。{cool}",
+    "金のすき間では距離に、シリコンの試験構造ではエネルギーの壁に、電流は指数関数的に敏感だった。入力の小さな違いをはっきりした電流差に変える性質が、同時に、作り方のわずかな違いを増幅する。電極を動かして応答を制御できる範囲と、加工で生じるずれの大きさを一緒に測りたいのはそのためだ。{kmc cool}",
+    "## 同じ二十個を、調整の前と後で比べる",
+    "量産を考えるなら、どんな試験をすればよいだろう。ここからは、二十個の素子を作ったと仮定して、同じ素子に二度答えてもらう実験を組み立てよう。二十個は説明のための架空の集団である。",
+    "最初に、評価する二十個とは別の試料で、XORを実現する電圧の組を一つだけ決める。これを二十個にそのままかけ、四通りの入力を順番を変えて何度も与える。入力の電圧、判定のしきい値、信号を読みに行く時刻は統一する。二回目は一個ずつ、決めた回数だけ制御電圧を調整してよい。それ以外の条件を変えずに、調整に使わなかった入力の並びで試す。",
+    "@dvpaired",
+    "初めに八個が合格し、調整後には十六個が合格したとする。合格率は40％から80％に上がった。差の八個が調整で使えるようになった、と言い切ってよいだろうか。図では、初めに落ちた十二個のうち九個が合格に変わった。一方、最初に通った八個のうち一個が新たに落ちた。差の八個は、九個を救って一個を失った結果だ。",
+    "最初に通った素子には触れず、落ちた十二個だけを調整する手もある。もとの合格が保たれ、同じ九個を救えるなら、合格は十七個に増える。一回ずつの測定なら偶然よい答えが出た可能性もあるため、元の電圧を保存しておき、調整後にもう一度その電圧を呼び出して比べる。時間がたっただけで答えが変わる場合を見つける対照実験にもなる。",
+    "## 何回まで探せばよいか",
+    "試料ごとに設定を探すにも、時間と測定費用がかかる。見つかるまで探すことにすれば、いつまでたっても出荷できない素子が残るかもしれない。そこで、製造後に一個当たり何通りの電圧を試せるかを先に決めておこう。",
+    "一個の素子について、あらかじめ定めた範囲から制御電圧の組を無作為に一つ選んだとき、基準を満たす確率をpとする。毎回、前の結果と独立に同じ分布から引くなら、N回とも失敗する確率は、一回の失敗確率をN回掛ければよい。少なくとも一度成功する確率は、その残りだ。{crit cool}",
+    "=dvprob",
+    "@dvsearch",
+    "一回の試行で5％の確率を持つ素子なら、六十回までに約95％の確率で設定が見つかる。ところが、使える設定が全体の0.5％しかない素子では、同じ六十回で約26％にとどまる。95％に届くのは五百九十八回目だ。試す電圧の範囲、試行の回数、合格の条件を明示しなければ、再調整の効果を公平には比べられない。",
+    "ここで、二つの種類の素子が半分ずつ混じっていたとしよう。無作為に一個を取り上げて電圧の組を一度だけ試すなら、平均の成功確率は2.75％になる。この平均値を先に式へ入れると、六十回で約81％が成功する計算だ。しかし、素子を取り替えずに六十回試すのが工場の検査である。一種類ずつ成功率を求めてから平均すると、約61％にしかならない。",
+    "@dvmix",
+    "何度か探しても当たらなかった素子には、もともと良い設定が見つかりにくいものが多く残る。試行回数を増やすほど、こうした素子の性質が最終的な歩留まりを左右する。電極が切れて出力が読めない素子なら、何通り電圧を試しても救えない。調整を試みる前に除外した個数も記録しなければ、製造全体の歩留まりを高く見積もってしまう。",
+    "## 電圧を少し揺らして、進む方向を知る",
+    "無作為な探索に使った確率の式は、以前の試行を手掛かりに次の設定を選ぶ手法には直接使えない。例えば、いまの設定から、どの電極の電圧をどちらへ動かせばよいかを素子自身に聞く方法がある。2025年にブーンらが発表した実験では、制御電極の電圧にごく小さな交流信号を重ねた。電極ごとに周波数を変えれば、出力電流の中から同じ周波数の成分を探すことで、どの電極がどれほど効いたかを同時に調べられる。{grad}",
+    "一つの電極の電圧を振幅Aで揺らすと、電流の変化は振幅が小さい範囲で次のようになる。偏微分は、ほかの電圧を動かさずにこの電極だけを動かしたときの電流の傾きである。{grad}",
+    "=dvgrad",
+    "出力に、入れたのと同じ正弦波を掛けて何周期か平均すると、同じ周波数で同じ位相の成分は正に、逆位相なら負に出る。周波数を適切に選び、十分な長さを測れば、ほかの電極に由来する成分は平均でほぼ消える。入力の組ごとにこうして得た傾きと、目標からのずれを組み合わせて、誤差を減らす方向へ制御電圧を動かす。{grad}",
+    "交流を大きくすれば信号は拾いやすい。だが、電流の山をまたぐほど大きく振れば、出発点の傾きを調べたことにはならない。逆に振幅が小さすぎると、もともとある電流の揺らぎに埋もれる。研究者はこうした制約を調べ、77 Kで動く素子を使い、二入力の真理値表十六通りすべてに対応する設定を見つけた。ここでの十六は、達成した課題の数だ。{grad noise}",
+    "## 出荷後も電圧を合わせ直すのか",
+    "一度決めた電圧の組を、いつまで使えるかという問題もある。金粒子の実験では、低温で動かしながら百時間にわたって論理の働きを調べた。15 Kまで温めて冷やしても、元の反転動作が戻った。一方、室温を経て冷やし直すと、まったく同じ電圧設定では元の論理を見つけられず、もう一度探索が必要になった。時間と、途中で経験した温度の両方が効く。{bose}",
+    "クールらの室温での測定にも、実験を再現するための条件が一つある。測定中は窒素を流し続けた。高い電圧をかけ続けると電流が時間とともにずれる現象を防ぐのに重要だったという。著者らは残留水分に由来する水素を含む物質の移動を候補に挙げているが、原因の特定には至っていない。素子を交換する前に、温度とともに周囲の雰囲気も記録しておきたい。{cool}",
+    "2020年に報告されたシリコン中の不純物を使う素子では、液体窒素中で二か月を超えて論理の設定が保たれた。温度を往復させた後にも素子の特性がほとんど変わらなかったという。材料を比較するときには、長く保管した後で同じ答えが返ることと、電源を切っても電圧設定そのものを素子が記憶していることを区別したい。{si}",
+    "多数の素子を並べるなら、個体別に測った電流の応答を数式や小さな学習モデルに写しておき、計算機の上で調整を進める手もある。2026年のプレプリントでは、異なる六素子からそれぞれ作ったモデルを使い、同じモデルを繰り返し使う場合と、別々のモデルを組み合わせた場合で、関数を近似する精度を比べた。調べた課題では、組み合わせても精度が落ちなかった。個々の違いを測って計算に取り込んだ例である。{kan}",
+    "こうした装置には、どの素子にどの電圧を与えるかという記録が要る。電圧をかけ続けて使う方式なら、設定値を保管するメモリと、それを電圧に戻す回路も必要になる。2026年に示された計算機の設計でも、素子の近くに設定を置くための記憶回路が組み込まれている。作り方のばらつきをどこまで許すかは、一個ずつ測って記録し直す負担まで含めて決まる。{array}",
+    "同じ粒の並びを再現できなくても、必要な電流が得られる条件を毎回見つけ、使っている間はそこにとどめられれば、同じ論理を実行できる。これまでは、前の入力が次の答えに影響しないように測ってきた。では、前の刺激の効果がほんの少しずつ残り、何回かたまったときだけ電流が急に流れる材料があったらどうか。次章では、その変化を神経細胞の発火に見立てる。"
+  ],
+  "en": [
+    "## A replacement with the same settings",
+    "Gather gold nanoparticles between electrodes and adjust six voltages until the current is high only when two inputs differ. This is the XOR gate from the previous article. Save the settings and copy them to a fresh sample. If the answers come out wrong, should we reject the second device?{bose}",
+    "Someone expecting a drop-in replacement has a problem. A factory that can tune each unit before shipping it may still have a use for the device. How many working units out of how many attempts would establish reproducibility? The number twelve appears in two experiments and offers a clue.{bose cool}",
+    "## Twelve searches and twelve devices",
+    "One of the functions Bose and colleagues sought in their gold network in 2015 was NAND. It returns 0 only when both inputs are 1. The researchers generated candidate control voltages, selected those giving responses close to the target and varied the combinations. When they repeated the search twelve times under identical conditions, it converged eleven times.{bose}",
+    "It is tempting to conclude that about 92% of the circuits worked. What the team repeated was the computation and measurement involved in finding control voltages. They did not pattern the electrodes, assemble the particles from suspension and cool a fresh sample for each of those twelve trials. With searches in the denominator, the result tells us about repeating a search under those conditions.{bose}",
+    "Assume for illustration that the twelve trials were independent with a common probability of convergence. Eleven successes give a 95% Wilson confidence interval of about 65% to 99%. Even with an observed proportion above 90%, the interval is wide. Repeating the search a hundred times could narrow it, but the probability of success on the next chip still needs a separate measurement.{bose interval}",
+    "In 2026 Cool and colleagues reported a different experiment in silicon. They tested twelve devices across three independently fabricated chips. In every device a nearby electrode could change the conductance by applying an electric field. Here the denominator really is twelve devices. The question is what counted as a pass.{cool}",
+    "@dvcounts",
+    "The paper also reports logic tests using all four input combinations. The researchers sampled 10,000 control voltage combinations at random. Each new combination tested another setting on a device. For benchmarking they selected devices with relatively balanced responses to the electrodes. They ran the full computational benchmarks on two devices, reporting the main numbers for one and validation results for the other in a supplementary figure. This leaves open whether all twelve would implement XOR at a common setting.{cool}",
+    "## What changes when an electrode shifts?",
+    "Even particles drawn from the same suspension settle at different sites. A slightly thicker molecular layer between two grains can sharply reduce the probability of electron tunnelling. A shift also changes which electrodes lie near a grain. That determines how strongly each control can move its potential.{bose kmc}",
+    "Focus on one grain and make small changes to the surrounding electrode voltages. Denote the total capacitance of the grain by CΣ and its capacitance to electrode j by Cj. As long as its charge and the potentials of adjacent grains stay fixed, its change in potential is a sum of voltage changes weighted by capacitance ratios.{kmc}",
+    "=dvpot",
+    "Raise just one electrode by 20 mV. A grain that couples to that electrode through a tenth of its total capacitance shifts by 2 mV. If the corresponding grain on another sample has a coupling fraction of one quarter, it shifts by 5 mV. For one electron, those energy shifts differ by 3 meV. Near the operating temperature of the gold network, 0.3 K, the thermal scale is about 0.026 meV. In this example setting both electrodes to precisely 20 mV above their starting values hardly ensures equivalent grain states.{bose kmc}",
+    "@dvcouple",
+    "Neighbouring potentials move too. A single hop changes the charge on two grains, shifting potentials nearby. As we saw in the previous article, moving just beyond a current peak can turn a rising response into a falling one. Tuning a device means watching the net effect of this chain of events and finding settings that put the currents for the four inputs in the right order.{bose kmc}",
+    "Would accurately patterned electrodes on silicon solve the problem? The devices made by Cool and colleagues had four electrodes that carried current and four that applied fields through an insulator. The two sets were fabricated in separate steps. The authors attributed variation in the effectiveness of individual controls to misalignment between these layers. The accuracy with which a process places the field matters alongside the arrangement of microscopic constituents.{cool}",
+    "## How variation reaches the output",
+    "Defects created while processing the conducting region also matter in these room-temperature silicon devices. The team made transistor-like test structures by the same process and measured low-bias conductance between 280 and 320 K.{cool}",
+    "When thermal energy helps carriers cross a barrier, conductance G can follow the temperature dependence below. The numerator in the exponent contains the activation energy. In the denominator k is the Boltzmann constant and T the absolute temperature. If the prefactor varies little with temperature, the slope of a plot of the natural logarithm of G against inverse temperature gives the barrier height.{cool}",
+    "=dvact",
+    "Varying the gate voltage tuned the inferred activation energy from about 0.35 to 0.45 eV. At 300 K the thermal scale is about 0.026 eV. The 0.10 eV difference is almost four times as large. Keeping the prefactor constant gives roughly 48 times the conductance for the lower barrier. This conversion uses energies from test structures. It tells us nothing directly about the ratio of maximum to minimum current among the twelve devices.{cool}",
+    "The gold gaps show exponential sensitivity to distance, and the silicon test structures to barrier energy. The very property that turns small input differences into clear current changes can amplify small fabrication differences. That is why we want to measure both the range of electrical control and the spread introduced by processing.{kmc cool}",
+    "## Test the same twenty units twice",
+    "What experiment would help a manufacturer? Imagine fabricating twenty devices and asking the same twenty to perform the task twice. The population in this example is hypothetical.",
+    "Choose one set of XOR voltages on a reference sample outside the twenty. Apply those settings unchanged to each unit. Present all four inputs repeatedly in varying orders. Keep the input levels, readout threshold and sampling time fixed. For the second run give each device a fixed budget of attempts to tune its controls. Leave all other conditions unchanged and test on input sequences held out during tuning.",
+    "@dvpaired",
+    "Suppose eight pass initially and sixteen after adjustment. The pass rate rises from 40% to 80%. Does the net gain of eight mean we rescued eight units? In the diagram, nine of the twelve initial failures now pass. One of the original eight passes has become a failure. We gained nine and lost one.",
+    "We could leave the original successes untouched and tune only the twelve failures. If the original eight still work and we recover the same nine, seventeen pass. A single reading can also be lucky. Save the original settings and try them again after tuning. This gives a control for changes due simply to the passage of time.",
+    "## How long should a search run?",
+    "Tuning each device takes time and costs money. An open-ended search can leave some units indefinitely on the test bench. Set a budget for the number of voltage combinations we can afford to try per unit.",
+    "For one device let p be the probability that a randomly chosen control setting in a specified range meets the criterion. If each choice is independent and drawn from the same distribution, the chance of failing N times is the product of N single-trial failure probabilities. Its complement is the chance of at least one success.{crit cool}",
+    "=dvprob",
+    "@dvsearch",
+    "For a device with a 5% chance per trial, sixty attempts give about a 95% chance of finding a good setting. On a device where only 0.5% of the settings work, the same sixty attempts give about 26%. It takes 598 attempts to reach 95%. A fair comparison needs a voltage range, a search budget and a pass criterion.",
+    "Imagine an equal mix of these two kinds of device. Pick one device at random and try one setting. The average success probability is 2.75%. Putting this average straight into the equation predicts about 81% success in sixty attempts. But the factory keeps the same device on the bench for all sixty. Compute the two probabilities separately, then average them, and the result is only about 61%.",
+    "@dvmix",
+    "Devices still waiting for a successful setting after several attempts are enriched in those that were difficult to tune in the first place. As the search continues, these devices increasingly determine the final yield. No number of voltage combinations will rescue a broken output contact. Omitting units rejected before tuning even starts can inflate the yield reported for the overall process.",
+    "## A small oscillation tells us which way to move",
+    "The independent-trial calculation no longer applies directly when a search uses previous results to pick its next setting. For instance, we can ask the device which way to move each voltage. In an experiment published in 2025, Boon and colleagues added tiny AC signals to the control voltages. Giving each electrode a distinct frequency allowed them to measure several sensitivities simultaneously by finding those frequencies in the output current.{grad}",
+    "For a small sinusoidal perturbation of amplitude A on one electrode, the current changes approximately as follows. The partial derivative is the slope of the current with respect to that voltage with the others held fixed.{grad}",
+    "=dvgrad",
+    "Multiply the output by a reference sine wave and average over several cycles. At the same frequency an in-phase response contributes a positive value and an opposite-phase response a negative one. Suitable frequency spacing and a sufficiently long measurement suppress components from other electrodes. Combining the slopes measured for each input with the errors relative to the target gives a direction in which to adjust the voltages.{grad}",
+    "A larger oscillation is easier to measure, but swinging across a current peak no longer gives the local slope at the starting point. Too small an amplitude disappears into current fluctuations. The researchers studied these constraints and found settings for all sixteen two-input truth tables on hardware operating at 77 K. Sixteen here counts tasks achieved.{grad noise}",
+    "## Will we need to retune after shipping?",
+    "How long can a set of control voltages remain useful? The gold experiment followed logic functions for a hundred hours at low temperature. Inversion returned after warming to 15 K and cooling again. After an excursion to room temperature and back, the researchers could no longer find the gates at exactly the same voltages and had to repeat the search. Time and thermal history both matter.{bose}",
+    "The room-temperature experiments by Cool and colleagues had another important condition. Nitrogen flowed continuously during measurements to prevent drift under sustained high bias. The authors suggested that hydrogen-containing species derived from residual water might be moving, but the mechanism remains uncertain. Before swapping devices it is worth recording the atmosphere along with temperature.{cool}",
+    "The silicon dopant network reported in 2020 retained its gate settings for over two months in liquid nitrogen. Its characteristics also changed very little on thermal cycling. Reproducing the same answer after storage and having a device store its own voltage settings without power are separate capabilities.{si}",
+    "For large arrays we could measure each response and represent it with equations or a small trained model, then tune in software. A 2026 preprint compared function approximation with repeated copies of one model and with a mix of models calibrated to six different devices. Combining models caused no loss of approximation performance on the tasks examined. The approach incorporates measured differences into the computation.{kan}",
+    "Such machines need a record of which voltages belong to which device. A system requiring continuous bias needs storage for the settings and circuits to turn them back into voltages. A computer architecture proposed in 2026 includes local storage near the devices. How much fabrication variation we can accept depends partly on the cost of measuring and recording each response again.{array}",
+    "We need not reproduce an exact arrangement of grains to reproduce a logic function if we can consistently find and maintain conditions that give the required currents. So far, we have tried to keep previous inputs from affecting the next answer. What if a material retained a little of each stimulus and suddenly began to conduct after several arrived? In the next chapter we will see how such a change can mimic a neuron firing."
+  ],
+  "figures": {
+    "dvcounts": {
+      "kind": "table",
+      "title": [
+        "何を一回と数えたか",
+        "What counts as one trial?"
+      ],
+      "caption": [
+        "上段は金粒子、下三段は室温のシリコン素子。調べた単位が異なるので、各行の割合は直接比べられない。",
+        "The first row concerns gold particles and the others silicon at room temperature. The units differ, so the proportions cannot be compared directly."
+      ],
+      "refs": "bose cool",
+      "args": [
+        [
+          "対象|Unit",
+          "規模|Count",
+          "調べたこと|Test"
+        ],
+        [
+          [
+            "探索|Search",
+            "12回|12 runs",
+            "11回収束|11 converged"
+          ],
+          [
+            "素子|Device",
+            "12個|12 units",
+            "全て電界効果あり|All responded to field"
+          ],
+          [
+            "素子|Device",
+            "2個|2 units",
+            "計算性能を検証|Full benchmarks"
+          ],
+          [
+            "電圧の組|Setting",
+            "10,000",
+            "各論理の出現率|Fraction passing"
+          ]
+        ]
+      ]
+    },
+    "dvcouple": {
+      "kind": "diagram",
+      "title": [
+        "同じ20 mVでも、粒の電位は違って動く",
+        "The same 20 mV step produces different potential shifts"
+      ],
+      "caption": [
+        "電極と粒の間の容量が総容量に占める割合を変えた例。太い線は強い容量結合を示す。ほかの電位と粒の電荷は固定した。",
+        "Illustrative capacitance fractions. Thicker lines represent stronger capacitive coupling. Other potentials and the island charge stay fixed."
+      ],
+      "refs": "bose kmc"
+    },
+    "dvpaired": {
+      "kind": "diagram",
+      "title": [
+        "調整の前後で、同じ個体をたどる",
+        "Follow each device through retuning"
+      ],
+      "caption": [
+        "架空の20個。各列が同じ素子で、緑の丸は合格、橙の線は不合格。上段が共通設定、下段が個別設定。",
+        "Twenty hypothetical devices. Each column tracks one unit. Green dots pass and orange dashes fail. The top row uses common settings and the bottom row individual settings."
+      ],
+      "refs": "bose cool"
+    },
+    "dvsearch": {
+      "kind": "trial",
+      "title": [
+        "設定を一つでも見つけられる確率",
+        "Probability of finding at least one good setting"
+      ],
+      "caption": [
+        "独立な無作為抽出を仮定した試算。二種類の素子の数値は仮定。過去の応答を利用して次の候補を選ぶ手法には直接適用できない。",
+        "Independent draws for two hypothetical device types. This model does not directly apply to a search that learns from earlier responses."
+      ],
+      "refs": "crit cool",
+      "args": [
+        "一個当たりの試行数|Attempts per device",
+        1,
+        650,
+        1,
+        60
+      ]
+    },
+    "dvmix": {
+      "kind": "diagram",
+      "title": [
+        "平均の順序による20ポイントの差",
+        "Averaging too early adds 20 percentage points"
+      ],
+      "caption": [
+        "二種類を同数混ぜた仮想例。60回の途中で素子を交換しない場合は下段。各種の確率を丸めずに計算し、最後に整数表示。",
+        "Equal numbers of two hypothetical device types. The lower result keeps each unit for all 60 trials. Only final percentages are rounded."
+      ],
+      "refs": "crit cool"
+    }
+  }
+}

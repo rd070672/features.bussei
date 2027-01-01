@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ dvpot:i('Δ')+i('φ')+eq+sum('j',frac(sub('C','j'),sub('C','Σ'))+i('Δ')+sub('V','j')),
+ dvact:i('G')+eq+sub('G',0)+exp(minus+frac(sub('E','a'),i('k')+i('T'))),
+ dvprob:sub('P','N')+eq+one+minus+pow(br(one+minus+i('p')),i('N')),
+ dvgrad:i('Δ')+i('I')+br(i('t'))+o('≈')+frac(o('∂')+i('I'),o('∂')+i('V'))+i('A')+o('sin')+br(i('ω')+i('t')),
  axlin:i('I')+eq+i('c')+plus+i('a')+i('P')+plus+i('b')+i('Q'),
  axdiff:i('D')+eq+br(sub('I','11')+minus+sub('I','01'))+minus+br(sub('I','10')+minus+sub('I','00')),
  axmix:i('I')+eq+i('c')+plus+i('a')+i('P')+plus+i('b')+i('Q')+plus+i('D')+i('P')+i('Q'),
@@ -254,6 +258,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ dvsearch:[['p = 5%','0','100%'],['p = 0.5%','0','100%']],
  axsweep:[['AND · M','0','32 pA'],['XOR · M','0','32 pA']],
  autune:[['追加に必要な量|Addition energy','0','8.1 meV'],['5 Kの熱エネルギー|Thermal scale at 5 K','0','8.1 meV']],
  eibatch:[['装置A|System A','0','800 µJ'],['装置B|System B','0','800 µJ']],

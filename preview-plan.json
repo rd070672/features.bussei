@@ -505,9 +505,11 @@
         ],
         "articles": [
           "memory-gold-nanoparticles",
-          "memory-and-xor"
+          "memory-and-xor",
+          "memory-device-variation"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01",
           "2027-01-01"
         ]

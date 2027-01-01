@@ -778,5 +778,10 @@
     ["fig-axlogic","二進法の足し算を二つの論理に分けます。","Split binary addition into two logic operations."],
     ["fig-axplane","XORを直線で分けられない理由を探ります。","Why can’t a straight line separate XOR?"],
     ["fig-axsweep","四つの電流から読み出しの余裕を求めます。","Find the available readout margin from four currents."]
+  ],
+  "memory/device-variation": [
+    ["fig-dvcounts","探索の成功率と製造歩留まりを区別します。","Distinguish a successful search from manufacturing yield."],
+    ["fig-dvpaired","再調整で使えるようになった素子を数えます。","Count how many devices tuning recovers."],
+    ["fig-dvsearch","電圧を何通り試すと設定が見つかるでしょうか。","How many voltage combinations should we try?"]
   ]
 }
