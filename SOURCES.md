@@ -1846,3 +1846,20 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [Z. Sun et al., High-resistance-state tunneling in 25 nm TiOₓ/Y-doped HfO₂/Pt nanocrossbar ferroelectric tunnel junctions. Nanoscale 18, 2525–2535 (2026), Figs. 3–6 and Experimental methods.](https://doi.org/10.1039/D5NR04010H)
 
 図1～4は酸素のサイト移動、Abedin図4b、W. Sunの断面観察、熱の広がり。酸素原子分率xの両端を1−x/[2(1−x)]に代入しても原著の空孔率は再現しないため、EELSの原子百分率だけを採用。表面の熱像からの直径はモデル推定。図5は一様な円柱発熱の仮定。直径dをnmで入れると800/(πd²) × 10²⁰ W/m³、4 nmで15.92、13 nmで1.51。比は10.56。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第5章 第2節　交差した配線から、一つのセルだけをどう選ぶのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/selectors/) ／ [English](https://features.bussei.jp/en/memory/selectors/)
+
+- [キオクシア「64 GbitクロスポイントMRAMにおける信頼性の高いセル動作」（2025年4月）、図1・2。H. AikawaらのIEDM 2024報告に基づく。](https://www.kioxia.com/ja-jp/rd/technology/topics/topics-80.html)
+- [キオクシア「国際会議IEDM 2024において3件の論文が採択」（2024年10月）、発表2。](https://www.kioxia.com/ja-jp/about/news/2024/20241021-1.html)
+- [S. Kim et al., Numerical study of read scheme in one-selector one-resistor crossbar array. Solid-State Electronics 114, 80–86 (2015), Figs. 1–3.](https://doi.org/10.1016/j.sse.2015.08.001)
+- [Ban et al., Advances in ovonic threshold switch selector technologies for storage class memory. Advanced Electronic Materials (2025), Fig. 2.](https://doi.org/10.1002/aelm.202400665)
+- [Jaafar et al., Integrated ovonic threshold switching selector and resistive switching memory 1S1R in electrodeposited ZnTe thin films. Advanced Materials Technologies (2025), Figs. 3 and 6.](https://doi.org/10.1002/admt.202500168)
+- [L. Wang et al., Performance improvement of GeTeₓ-based ovonic threshold switching selector by C doping. IEEE Electron Device Letters 42, 688–691 (2021), Fig. 3e.](https://doi.org/10.1109/LED.2021.3064857)
+- [J. Keukelier et al., Study of the temperature dependent trap-dominated conduction in GeSe and GeSe₂ Ovonic threshold switching selectors. Journal of Applied Physics 138, 135101 (2025), Eq. 1 and temperature series.](https://doi.org/10.1063/5.0279599)
+- [W.-X. Song et al., Non-Arrhenius threshold switching by field-driven dipolar ordering. Nature Communications 17, 6404 (2026), Figs. 1–3.](https://doi.org/10.1038/s41467-026-72970-z)
+- [H. K. Seo et al., Selector-only-memory device using chalcogenide thin film in a 4k crossbar array. Materials Science and Engineering R 168, 101169 (2026).](https://doi.org/10.1016/j.mser.2025.101169)
+- [SanDisk Technologies, Cross-point array leakage compensation. US 12,825,330 B2 (8 December 2026), background and claims 1–4.](https://patents.google.com/patent/US12825330B2/en)
+
+図1～3は等価回路、電位固定、ZnTe直列実験の動作を模式化。浮遊端で4×4なら三群の合成抵抗はr/3+r/9+r/3＝7r/9、0.3 Vで38.87または30.39 µA。図4 Wang図3e。図5はVth/2での測定範囲を借りて(N−1)iを試算、1,024行で2.046と5.115 µA。実配線のV/2と区別。電場0.04 V/Å＝0.4 V/nm。10 fF×1 V÷0.1 ns＝100 µAは独自の仮定。 原著の図表は転載せず、模式図と試算を独自に作成した。

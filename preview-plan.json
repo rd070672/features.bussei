@@ -425,9 +425,11 @@
           "相変化メモリは、なぜ書いた情報が変化するのか"
         ],
         "articles": [
-          "memory-reram"
+          "memory-reram",
+          "memory-selectors"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01"
         ]
       },

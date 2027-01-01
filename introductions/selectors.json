@@ -1,0 +1,265 @@
+{
+  "summary": [
+    "隣の記録が変わるだけで、読みたいセルの抵抗と測った電流の関係が逆転します。選択素子が電流を通し始める瞬間まで追います。",
+    "Changing the neighboring bits can make a high-resistance cell appear to conduct more than a low-resistance cell. Follow the current right up to the instant a selector turns on."
+  ],
+  "sources": {
+    "ki": [
+      "https://www.kioxia.com/ja-jp/rd/technology/topics/topics-80.html",
+      "キオクシア「64 GbitクロスポイントMRAMにおける信頼性の高いセル動作」（2025年4月）、図1・2。H. AikawaらのIEDM 2024報告に基づく。",
+      "Kioxia, Reliable memory cell operation in 64 Gbit cross-point MRAM (April 2025), Figs. 1 and 2, reporting Aikawa et al., IEDM 2024."
+    ],
+    "press": [
+      "https://www.kioxia.com/ja-jp/about/news/2024/20241021-1.html",
+      "キオクシア「国際会議IEDM 2024において3件の論文が採択」（2024年10月）、発表2。",
+      "Kioxia, Three papers accepted at IEDM 2024 (October 2024), announcement 2, in Japanese."
+    ],
+    "km": [
+      "https://doi.org/10.1016/j.sse.2015.08.001",
+      "S. Kim et al., Numerical study of read scheme in one-selector one-resistor crossbar array. Solid-State Electronics 114, 80–86 (2015), Figs. 1–3."
+    ],
+    "ban": [
+      "https://doi.org/10.1002/aelm.202400665",
+      "Ban et al., Advances in ovonic threshold switch selector technologies for storage class memory. Advanced Electronic Materials (2025), Fig. 2."
+    ],
+    "zn": [
+      "https://doi.org/10.1002/admt.202500168",
+      "Jaafar et al., Integrated ovonic threshold switching selector and resistive switching memory 1S1R in electrodeposited ZnTe thin films. Advanced Materials Technologies (2025), Figs. 3 and 6."
+    ],
+    "wg": [
+      "https://doi.org/10.1109/LED.2021.3064857",
+      "L. Wang et al., Performance improvement of GeTeₓ-based ovonic threshold switching selector by C doping. IEEE Electron Device Letters 42, 688–691 (2021), Fig. 3e."
+    ],
+    "pf": [
+      "https://doi.org/10.1063/5.0279599",
+      "J. Keukelier et al., Study of the temperature dependent trap-dominated conduction in GeSe and GeSe₂ Ovonic threshold switching selectors. Journal of Applied Physics 138, 135101 (2025), Eq. 1 and temperature series."
+    ],
+    "dip": [
+      "https://doi.org/10.1038/s41467-026-72970-z",
+      "W.-X. Song et al., Non-Arrhenius threshold switching by field-driven dipolar ordering. Nature Communications 17, 6404 (2026), Figs. 1–3."
+    ],
+    "som": [
+      "https://doi.org/10.1016/j.mser.2025.101169",
+      "H. K. Seo et al., Selector-only-memory device using chalcogenide thin film in a 4k crossbar array. Materials Science and Engineering R 168, 101169 (2026)."
+    ],
+    "pat": [
+      "https://patents.google.com/patent/US12825330B2/en",
+      "SanDisk Technologies, Cross-point array leakage compensation. US 12,825,330 B2 (8 December 2026), background and claims 1–4."
+    ]
+  },
+  "ja": [
+    "## 読んだだけで、ビットが反転した",
+    "記憶素子に「0」を書き、何度も読み出す。同じ素子を調べているのに、ある回路につなぐとすぐに「1」に変わった。別の回路につなぐと、百万回読んでも「0」のままだった。二つの回路で違っていたのは、電荷をどれだけため込むかという、ごく身近な性質だった。{ki}",
+    "これはキオクシアとSK hynixが共同で開発した、64 Gbitの磁気メモリの試験結果だ。記録を担うのは直径20 nmの磁気トンネル接合である。二枚の磁石の間に薄い絶縁膜を挟み、二枚の磁化の向きがそろうか、反対を向くかで電流の通りやすさが変わる。読み出しではこの違いを見分けたい。{ki press}",
+    "厄介なのは、小さな磁石を一個選び出すためのスイッチを入れた瞬間だ。なぜ、読む前にスイッチが要るのか。素子を四個だけ並べたところから考えよう。{ki km}",
+    "## 左上のセルを通らずに左の列へ",
+    "上の階に横向きの配線を二本、下の階に縦向きの配線を二本敷く。上下の配線が交差する四か所に、電気抵抗の違いで情報を持つ素子を挟む。上から見ると格子の形になる。この配線をクロスバー、交差点に置いた記憶の単位をセルと呼ぶ。{km ban}",
+    "左上のセルを読みたい。上の行に電圧をかけ、左の列の端を電位ゼロに保って、そこに流れ込む電流を測る。残りの二本はどこにもつながず、電位を成り行きに任せよう。すると、上の行から左の列へ行く道が二本できる。{km}",
+    "@selpath",
+    "一つは、左上のセルを縦に通り抜ける近道だ。もう一つは、右上のセルから右の列に下り、右下のセルを逆向きに通って下の行に上がり、左下のセルで左の列に下りる道である。外部の回路につないでいない配線も、別のセル同士を結んでいる。これが回り込み電流の通り道になる。{km ban}",
+    "四つのセルを、電流をどちら向きにも通す普通の抵抗に置き換えよう。配線の抵抗は無視する。選んだセルの抵抗をR、残り三つの抵抗をすべてrとする。遠回りする電流は三つの抵抗を順に通るので、経路の抵抗は3rである。電圧Vをかけたとき、左の列で測る電流Iは二つの経路の電流の和だ。",
+    "=selparallel",
+    "例えばVを0.3 V、Rを1 MΩ、rを10 kΩとしよう。近道には0.3 µAしか流れない。ところが遠回りする電流は10 µAにもなり、電流計は10.3 µAを示す。目的のセルより、周りのセルがどんな値を記憶していたかの方が、読み出しの結果に強く表れる場合がある。",
+    "次に四つの記録をすべて反転させ、Rを10 kΩ、rを1 MΩにする。近道には30 µA、遠回りには0.1 µAが流れる。合計は30.1 µAだ。四個では大小をまだ判定できるが、遠回りの影響で、二つの読みの差は近道だけの場合の三分の二になる。",
+    "四行四列に増やすと、大小が逆転する。選んだ一個以外をすべて同じ抵抗rにすると、対称性から、選ばなかった三本の行は互いに同じ電位になり、三本の列も互いに同じ電位になる。遠回りの経路は、入口の三個を並列にした部分、中間の九個を並列にした部分、出口の三個を並列にした部分の直列とみなせる。",
+    "遠回りの抵抗は、rの三分の一、九分の一、三分の一を足して、rの九分の七だ。同じ二通りの記録で計算すると、目的のセルが高抵抗のときは約38.9 µA、低抵抗のときは約30.4 µAになる。大きい電流を低抵抗と判断したら、読み違えてしまう。",
+    "## 隣の配線を半分の電位に保つ",
+    "そこで、使わない配線の電位も外から決めてみよう。選んだ行をV、選んだ列をゼロとし、ほかはすべてVの半分に保つ。二つの配線の間に挟まれたセルにかかるのは、行と列の電位の差だ。{km}",
+    "@selgrid",
+    "選んだ交差点にはVがかかる。そこから行も列も離れたセルは、上下とも同じ電位になるので電圧はゼロだ。ところが、選んだ行か列のどちらか一方を共有するセルには、半分の電圧が残る。この状態を半選択と呼ぶ。{km ban}",
+    "今度は、先ほどのように三個の抵抗を直列につないだ式は使えない。途中の配線を一定の電位に保つ回路が、必要に応じて電流を出し入れするからだ。先ほどの四つのセルに戻ると、左の列で測れば、左下のセルを通る電流が直接加わる。右上のセルにも電流が流れるが、その電流は右の列の回路が引き受ける。{km}",
+    "行も列もN本の正方形を考える。半選択のセルは、選んだ行にN−1個あり、選んだ列にも同じ数だけある。そのうち読み出す列に直接つながるのは半数だ。各セルが半分の電圧で同じ電流iを通すなら、測定に加わる漏れ電流の合計は次のようになる。添字のℓは漏れを表す。{km ban}",
+    "=selleak",
+    "普通の抵抗なら、電圧を半分にしても電流は半分にしかならない。千個近いセルが一列につながっていたらどうだろう。半分の電圧では電流をほとんど通さず、電圧を倍にしたときだけ急に通し始める材料が欲しくなる。{ban}",
+    "## 選ぶ層と覚える層を重ねる",
+    "一つの方法は、各セルにトランジスタを一個ずつ置き、別の端子から電流を制御することだ。一方、縦横二本の配線だけで交差点を選べれば、二枚の配線層の間に素子を積み上げやすい。二つの端子で電圧を受け、その二端子の間で電流を通すかどうかを決める素子をセレクタと呼ぶ。記録用の抵抗素子と一つずつ直列につないだ構成を1S1Rと書く。{ban zn}",
+    "セレンやテルルなどを含む化合物をカルコゲナイドという。非晶質のカルコゲナイドの中には、ある電圧を超えると電流が急に増え、電流を十分に下げると元の通りにくい状態に戻るものがある。この現象をオボニックしきい値スイッチング、略してOTSと呼ぶ。{ban}",
+    "ジャアファルらは、亜鉛とテルルの比をほぼ一対一にしたテルル化亜鉛の膜と、テルルを多く含む膜を同じ溶液から電気化学的に作り分けた。前者は電流を止めると元に戻る。後者は電源を切っても抵抗の違いを保つ。この二つを配線で直列につないだ。{zn}",
+    "@selpair",
+    "初めは両方とも高抵抗だが、選択素子の方がさらに抵抗が高い。直列では二つの素子を流れる電流は同じなので、かけた電圧の大部分を選択素子が受け持つ。電圧を負の向きに増していくと、全体で約−1.6 Vのところで選択素子が電流を通し始めた。すると今度は記録素子に大きな電圧がかかり、こちらも低抵抗になった。{zn}",
+    "電圧をゼロへ戻す途中、約−0.9 Vのところで選択素子は再び高抵抗になる。記録素子は低抵抗のままだ。スイッチが入るしきい値と、入ったままでいられる限界の保持電圧が違うので、端子間の電圧が同じでも、上げてきたときと下げてきたときとでは、電流が違うことがある。{zn}",
+    "この実験で示されたのは、二つの素子をつないで書き込みと選択の役割を分けられることだ。数千の交差点に同じ仕組みを設けたとき、どのセルでも隣を選ばずに済むかどうかは、改めて調べる必要がある。{zn}",
+    "## 数ナノアンペアが何本集まるか",
+    "ワンらは、炭素を加えたゲルマニウムとテルルの化合物で、同じチップの上に作った複数の選択素子を調べた。電圧をゆっくり変えて測ると、スイッチの入る電圧にも、そこに達する前の小さな電流にも、素子によって差があった。{wg}",
+    "@selrange",
+    "仮に、スイッチが入るまでは全電圧がそのまま選択素子にかかるとしよう。1.5 Vで初めて入る素子も選びたい。一方、半分の電圧では、1.2 Vで入る素子さえオフに保ちたい。しきい値の最小値をV₁、最大値をV₂とすれば、全電圧Vの範囲は次のようになる。{wg}",
+    "=selwindow",
+    "先ほどの値を入れると、1.5 V以上、2.4 V未満となる。ただし、強い電場がかかる時間や温度、直列に入れた記録素子での電圧降下は考えていない。実際に読める電圧の範囲を決めるには、記録が書き換わってしまう条件も調べなくてはならない。{ban ki}",
+    "次に、半選択のセルからの漏れを見積もろう。ワンらの電流値は、それぞれの素子がオンになる電圧を測り、その半分の電圧で読んだ値だ。例えば、しきい値が1.2 Vなら0.6 Vである。一方、配線に1.6 Vをかける方式なら、どの半選択セルにも0.8 Vがかかる。二つの「半分」は必ずしも一致しない。{wg km}",
+    "@selcount",
+    "図では測定範囲の両端の値を借り、一個当たり一律2 nA、あるいは一律5 nAが漏れると仮定した。1,024行では、一列の合計は約2.05 µAと約5.12 µAだ。一個当たり3 nAの違いで、信号と比べるべき電流が数µAも違ってくる。{wg}",
+    "漏れがいつも同じなら、あらかじめ測って差し引くことも考えられる。しかし、配線そのものにも抵抗があり、電流が増えると途中で電圧が下がる。すると遠い交差点では、選びたいセルのスイッチが入らないことがある。電流計の目盛りを補正しても、届かなかった電圧は取り戻せない。{km ban}",
+    "## スイッチが入る前に電子はどこを通るか",
+    "原子が周期的に並んでいない非晶質では、結合の相手や角度が場所ごとに違う。電子が狭い領域にとどまりやすい場所をトラップと呼ぶ。そこから広い範囲を動ける状態に移るにはエネルギーが要る。熱を受け取って抜け出す電子があれば、スイッチが切れていても小さな電流が流れる。{pf}",
+    "電場をかけると、電子を引き留める力に逆らって抜け出すための障壁が片側で低くなる。電場の強さをE、電場がないときの障壁の高さをU、絶対温度をTとする。プール・フレンケル効果を用いた単純なモデルでは、電流密度Jを次のように表す。{pf}",
+    "=selpf",
+    "ここでkはボルツマン定数、βは材料の誘電率で決まる係数、Aは電子の移動度やトラップの密度を含む係数だ。指数の中では、電場の平方根に比例して低くなったあとの障壁を、熱エネルギーの目安と比べている。例えば300 Kでの熱エネルギーは約0.026 eVだ。障壁が0.060 eV下がると、指数関数の部分だけでも約十倍になる。{pf}",
+    "このモデルを確かめるには、電場を固定し、電流密度を電場で割った値の自然対数を、絶対温度の逆数に対して描く。係数も障壁も一定なら直線になる。その傾きから障壁を求め、電場の異なる測定を使って電場ゼロまで外挿すれば、もとの深さが求まる。{pf}",
+    "電場を一定にして冷やすと、深いトラップから電子は抜けにくくなる。異なる深さのトラップが混在していれば、低温では浅いものの寄与が目立つはずだ。2025年に報告された厚さ20 nmのセレン化ゲルマニウム（GeSe）の解析では、高温側で見積もった深さが約0.64 eV、中間で約0.48 eV、低温側では約0.28 eVだった。低温で測定限界に近づいたため、173 K未満のデータはこの解析から外している。異なる深さのトラップが電流に寄与するという解釈に合う結果だ。{pf}",
+    "では、電流が急に増える瞬間も同じ説明で足りるだろうか。2026年、ソンらは、窒化チタンで挟んだ厚さ約20 nmの非晶質GeSeを百回動作させ、断面に細い電子線を当てた。一部の領域で、もとの非晶質に見られるぼやけた回折の環に代わって、はっきりした斑点が見えた。原子の並びに局所的な規則性が残っていた。{dip}",
+    "研究グループは、二百個の原子からなる模型に電場をかけ、動きを計算した。1 nm当たり0.4 Vの電場のもとで、Geは平均で0.023 nm、Seは逆向きに0.021 nmずれた。結合の両端にある電荷の偏りを電気双極子と呼ぶ。双極子の向きがそろって原子の鎖ができ、電流の通りやすい領域が育つと提案した。回折を測ったのは動作後だ。計算で見た原子の動く順序まで、実験で直接見えたわけではない。{dip}",
+    "## 消える電流と、残るしきい値",
+    "電圧を切れば電流の通りやすさが元に戻る。このことから、次にスイッチが入る電圧も必ず同じだと言えるだろうか。ソらが2026年に報告した約四千セルの試作例では、ゲルマニウム、アンチモン、セレン、テルルを含む一枚の膜に、過去に加えたパルスに応じて違うしきい値が残った。二つのしきい値の間の電圧をかければ、電流が急に増えるかどうかで読める。選択素子そのものに情報を持たせる方法だ。{som}",
+    "冒頭の磁気メモリでは、記録を受け持つのはあくまで磁石だ。ここで重要なのは、選択素子がオンになる直前まで配線や回路にたまっていた電荷である。容量Cにかかる電圧がΔVだけ下がると、放出される電荷の大きさQは次のようになる。{ki press}",
+    "=selcharge",
+    "仮に10 fFの容量で1 V下がると、電荷は10 fC動く。これが0.1 nsの間に流れれば、平均電流は100 µAに達する。容量を半分にできれば、同じ条件で平均は50 µAだ。これは規模をつかむための仮定で、試作機の実測値ではない。",
+    "同じ電圧の変化でも、容量が大きいほど多くの電荷が動く。電荷が短い時間に磁気トンネル接合を通れば、電流のピークが大きくなり、磁化を反転させることがある。試作機では、素子がオンになる途中の応答を利用する読み出し方法と、回路の容量を減らす工夫を組み合わせた。百万回という結果は、64 Gbitの中の代表的な一ビットについて得られた。{ki}",
+    "パルスを切るときにも工夫の余地がある。サンディスクの2026年の米国特許には、選択素子と磁気トンネル接合をつないだセルの劣化の度合いに応じて、パルスの終わりの電圧の下げ方を緩やかにする設計がある。この特許と冒頭の試験は別々のものだ。{pat}",
+    "一個だけを選ぶには、隣では電流を抑え、目的のセルでは電流が流れ始める瞬間まで制御する必要がある。確かめるなら、配線の手前と奥で、周りの記録を入れ替えながら、電流の立ち上がりと読み出したあとの磁化を一緒に調べたい。",
+    "では選んだ一個の中で、意図して大きな電流を流し、合金をいったん溶かしたらどうだろう。電流を切ってからの冷え方によって、原子の並び方を選び分けられるだろうか。"
+  ],
+  "en": [
+    "## When a read flips a bit",
+    "Write a zero into a memory cell and read it repeatedly. Connect one circuit and the zero soon becomes a one. Use a different circuit and the zero survives a million reads. The circuits differed in a familiar property, their capacity to store electric charge.{ki}",
+    "This result comes from tests on a 64 Gbit magnetic memory developed by Kioxia and SK hynix. A magnetic tunnel junction just 20 nm in diameter stores the bit. A thin insulator separates two magnets. How easily current passes depends on whether their magnetizations point in the same or opposite directions. A read needs to tell these states apart.{ki press}",
+    "The risk comes the instant a switch turns on to select one tiny magnet. Why do we need a switch before we can read? Start with just four memory elements.{ki km}",
+    "## Getting to the left column without passing through the top left cell",
+    "Lay two horizontal wires on an upper level and two vertical wires on a lower level. At each of the four crossings, connect the wires through a device that stores information in its resistance. The grid seen from above is a crossbar. The memory unit at each crossing is a cell.{km ban}",
+    "To read the top left cell, apply a voltage to the top row, hold the left column at zero potential and measure the current entering it. Leave the two remaining wires floating, free to settle at whatever potentials the circuit dictates. Current now has two routes from the top row to the left column.{km}",
+    "@selpath",
+    "The short route goes straight down through the top left cell. The other route goes down through the top right cell to the right column, back up through the bottom right cell to the lower row, then down through the bottom left cell to the left column. Even wires disconnected from the outside world still link cells to each other. This detour is called a sneak path.{km ban}",
+    "Replace all four cells with ordinary resistors that conduct in either direction. Ignore wire resistance. Let R be the selected resistance and r the resistance of each of the other three cells. Current on the detour crosses three resistors in series, giving 3r. At voltage V, the current I measured in the left column is the sum of the two contributions.",
+    "=selparallel",
+    "Take V of 0.3 V, R of 1 MΩ and r of 10 kΩ. The direct path carries only 0.3 µA. The detour carries 10 µA, giving a reading of 10.3 µA. What the surrounding cells remember can dominate the reading.",
+    "Now reverse all four bits, making R equal to 10 kΩ and r equal to 1 MΩ. The direct path carries 30 µA and the detour 0.1 µA, for a total of 30.1 µA. With four cells we can still tell which reading is larger, but the gap has shrunk to two thirds of the gap for the direct path alone.",
+    "In a four-by-four array the readings change places. Give every cell except the target the same resistance r. By symmetry the three unselected rows share a potential and the three unselected columns share a potential of their own. The detour reduces to three groups in series. Three cells in parallel lead in, nine in parallel connect the two groups of floating wires, and three in parallel lead out.",
+    "Adding a third, a ninth and a third of r gives seven ninths of r. Repeat the two cases above. We read about 38.9 µA with the target at high resistance and 30.4 µA with it at low resistance. Interpreting the larger current as the lower resistance would give the wrong bit.",
+    "## Holding neighboring wires at half the voltage",
+    "Now let us set the potentials of the unused wires too. Keep the selected row at V, the selected column at zero and all the other wires at half of V. The voltage across a cell is the potential difference between its row and column.{km}",
+    "@selgrid",
+    "The selected crossing gets V. A cell sharing neither wire with it has both ends at the same potential, so the voltage across it is zero. Cells sharing just one of the two wires still receive half the voltage. These cells are half-selected.{km ban}",
+    "The earlier formula with three series resistors no longer applies. The circuits holding the intermediate wires at fixed potentials supply or absorb current as needed. In the four-cell example, current through the bottom left cell now adds directly to the reading in the left column. The top right cell also conducts, but the circuit on the right column takes that current.{km}",
+    "Consider a square with N rows and N columns. There are N−1 half-selected cells in the selected row and as many in the selected column. Only half of them connect directly to the column being read. If each passes the same current i at half voltage, the total leakage added to the measurement is given below. The subscript ℓ denotes leakage.{km ban}",
+    "=selleak",
+    "Halving the voltage across an ordinary resistor merely halves the current. Imagine nearly a thousand such cells on a column. What we need is a material that passes very little current at half voltage and suddenly conducts when that voltage doubles.{ban}",
+    "## Stacking a selector and a storage layer",
+    "One solution is to give each cell a transistor with a separate control terminal. If the two crossing wires can handle selection on their own, it becomes easier to stack devices between wiring levels. A two-terminal switch controlled by the voltage across those same terminals is called a selector. One selector in series with one resistive memory element makes a 1S1R cell.{ban zn}",
+    "Compounds containing elements such as selenium or tellurium are called chalcogenides. In some amorphous chalcogenides, current surges above a certain voltage. Lower the current far enough and the material returns to its poorly conducting state. This effect is called ovonic threshold switching, or OTS.{ban}",
+    "Jaafar and colleagues used one electrolyte to deposit two films. One contained zinc and tellurium in nearly equal proportions. The other was rich in tellurium. The first recovered its original resistance when the current stopped. The second retained its programmed resistance without power. The team wired the two devices in series.{zn}",
+    "@selpair",
+    "Both started at high resistance, but the selector had the higher resistance of the two. The same current flows through both devices in series, so the selector took most of the voltage. As the team swept the voltage in the negative direction, the selector turned on at about −1.6 V across the pair. Much of the voltage then shifted to the memory element, which also switched to low resistance.{zn}",
+    "On the way back to zero, the selector returned to high resistance at about −0.9 V. The memory element stayed at low resistance. The turn-on threshold differs from the holding voltage needed to keep the switch on. The same terminal voltage can therefore give different currents on the outward and return sweeps.{zn}",
+    "This experiment separated the roles of selection and storage in two connected devices. Avoiding accidental selection of neighbors at every one of thousands of crossings requires another test.{zn}",
+    "## How many nanoamps reach the sense circuit?",
+    "Wang and colleagues examined multiple selectors made from carbon-doped germanium telluride on a single chip. Slow voltage sweeps revealed device-to-device differences in both turn-on voltage and the small current flowing before turn-on.{wg}",
+    "@selrange",
+    "Suppose the entire cell voltage appears across the selector until it turns on. We want to select even a device that needs 1.5 V, while keeping even a 1.2 V device off at half voltage. Let V₁ and V₂ be the minimum and maximum thresholds. Then the full voltage V must satisfy the following condition.{wg}",
+    "=selwindow",
+    "With these numbers, the range starts at 1.5 V and ends just short of 2.4 V. This calculation ignores pulse duration, temperature and voltage lost across the memory element in series. To find the usable read range we also need to know when reading would overwrite the bit.{ban ki}",
+    "Now estimate leakage from the half-selected cells. Wang and colleagues measured current at half of each device’s own switching threshold. For a 1.2 V device that means 0.6 V. In an array driven at 1.6 V, however, every half-selected cell would see 0.8 V with ideal wires. The two halves need not coincide.{wg km}",
+    "@selcount",
+    "The illustration borrows the endpoints of the measured range, assuming a uniform 2 nA or 5 nA of leakage per cell. At 1,024 rows the column totals are about 2.05 µA and 5.12 µA. Just 3 nA of difference per cell changes the background against which we must detect the signal by several microamps.{wg}",
+    "If leakage were constant we might measure it beforehand and subtract it. But wires have resistance too. More current costs more voltage along the way. At a distant crossing the selected switch may never turn on. Correcting the current reading cannot restore the missing voltage.{km ban}",
+    "## Where do electrons go before turn-on?",
+    "In an amorphous material, atoms have no periodic arrangement. Bonding partners and angles vary locally. A site that confines an electron to a small region is called a trap. It takes energy to move from there to a state in which the electron can travel farther. Thermal escape allows a small current even when the switch is off.{pf}",
+    "An electric field lowers the escape barrier on one side of the trap. Write E for the field strength, U for the barrier at zero field and T for absolute temperature. A simple model based on the Poole–Frenkel effect gives the following current density J.{pf}",
+    "=selpf",
+    "Here k is the Boltzmann constant, β depends on the permittivity and A includes carrier mobility and trap density. The exponent compares the barrier, lowered by an amount proportional to the square root of the field, with the thermal energy scale. At 300 K that scale is about 0.026 eV. A drop of 0.060 eV in the barrier increases the exponential factor alone about tenfold.{pf}",
+    "To test this model, hold the field fixed and plot the natural logarithm of current density divided by field against reciprocal temperature. Constant coefficients and a fixed barrier give a straight line. The slope yields the barrier. Repeat at different fields and extrapolate to zero field to recover the trap depth.{pf}",
+    "Cooling at a fixed field makes escape from deep traps harder. If depths vary, shallow traps should dominate at low temperatures. A 2025 analysis of a 20 nm germanium selenide (GeSe) film yielded about 0.64 eV at the high end of the temperature range, 0.48 eV in the middle and 0.28 eV at the low end. Data below 173 K were excluded as currents approached the measurement limit. This pattern is consistent with traps of different depths contributing to conduction.{pf}",
+    "Does the same picture explain the sudden jump in current? In 2026 Song and colleagues cycled an approximately 20 nm amorphous GeSe layer between titanium nitride electrodes 100 times. They scanned a thin cross section with a narrow electron beam. In some areas sharp diffraction spots appeared in place of the diffuse rings typical of the pristine glass. Local atomic order had survived the switching cycles.{dip}",
+    "The group also simulated 200 atoms in an electric field. At 0.4 V per nanometer, Ge shifted by an average of 0.023 nm and Se by 0.021 nm in the opposite direction. The separation of charge across a bond forms an electric dipole. The team proposed that aligned dipoles form atomic chains that guide the growth of conducting regions. Diffraction was recorded after cycling. The sequence of atomic motions comes from the simulation.{dip}",
+    "## Current fades, but a threshold can persist",
+    "If conductivity returns to its original value when the voltage is removed, must the next turn-on voltage also be the same? In a 2026 demonstration on roughly four thousand cells, Seo and colleagues used a single film containing germanium, antimony, selenium and tellurium. Different thresholds persisted depending on the preceding pulses. A voltage between two thresholds can distinguish the states by whether the current jumps. The selector itself stores information.{som}",
+    "In the magnetic memory we started with, the magnet stores the bit. What matters at readout is the charge held in the wiring and circuitry just before the selector turns on. When the voltage across a capacitance C falls by ΔV, the magnitude of the charge released is Q.{ki press}",
+    "=selcharge",
+    "Suppose the voltage across 10 fF falls by 1 V. That releases 10 fC. If the charge moves in 0.1 ns, the average current reaches 100 µA. Halving the capacitance under the same conditions gives 50 µA. These illustrative values give a sense of scale. They are independent of the prototype measurements.",
+    "For a given change in voltage, a larger capacitance moves more charge. A short surge through the magnetic tunnel junction can flip the magnetization. The prototype combined a read method that exploits the selector’s transient response with a lower-capacitance circuit. The million-read result came from one representative bit in the 64 Gbit array.{ki}",
+    "The end of a pulse offers another opportunity. A 2026 US patent from SanDisk describes a selector in series with a magnetic tunnel junction. As the estimated wear of the cell increases, the circuit can make the trailing edge of the pulse less steep. This proposal is separate from the prototype experiment above.{pat}",
+    "Selecting one cell requires suppressing current through its neighbors and controlling the instant current begins to flow in the target. One test would be to vary the surrounding bits and compare near and distant crossings, recording both the leading edge of the current pulse and the magnetization after each read.",
+    "What if we deliberately drove enough current through the selected cell to melt an alloy? Could the rate of cooling after the pulse determine how the atoms arrange themselves?"
+  ],
+  "figures": {
+    "selpath": {
+      "kind": "diagram",
+      "title": [
+        "四つの交差点を回り込む",
+        "A detour through three other cells"
+      ],
+      "caption": [
+        "同じ行や列につながる端子を一点にまとめた等価回路。四本の辺が四個のセル。緑が目的のセル、橙が遠回り。右の列と下の行は外部から切り離した。",
+        "Equivalent circuit with each wire reduced to a node. The four sides are cells. Green marks the target and orange the detour. The right column and bottom row float."
+      ],
+      "refs": "km ban"
+    },
+    "selgrid": {
+      "kind": "diagram",
+      "title": [
+        "半選択の六個のうち、左の列に入るのは三個",
+        "Six half-selected cells, three on the measured column"
+      ],
+      "caption": [
+        "縦横の配線の端に電位、丸の中に各セルの電圧を示した。緑が選択、橙が半選択。左端の列だけを読む。線の抵抗はゼロと仮定。",
+        "Wire ends show potentials. Circles give the voltage across each cell. Green is selected, orange half-selected. Only the left column is sensed. Wires are ideal."
+      ],
+      "refs": "km"
+    },
+    "selpair": {
+      "kind": "diagram",
+      "title": [
+        "選択素子だけが高抵抗に戻る",
+        "Only the selector returns to high resistance"
+      ],
+      "caption": [
+        "ZnTeの二素子を直列につないだ試験の模式図。電圧は二素子の合計。中央は選択素子がオンになり、記録素子も書き換わったあと。",
+        "Two ZnTe devices wired in series. Voltages refer to the pair. The middle stage follows turn-on and programming of the storage element."
+      ],
+      "refs": "zn"
+    },
+    "selrange": {
+      "kind": "table",
+      "title": [
+        "同じチップでも違うしきい値と漏れ電流",
+        "Thresholds and leakage across one chip"
+      ],
+      "args": [
+        [
+          "測定条件|Condition",
+          "測定値|Measured"
+        ],
+        [
+          [
+            "しきい値|Threshold",
+            "1.2–1.5 V"
+          ],
+          [
+            "保持電圧|Holding voltage",
+            "約1 V|≈1 V"
+          ],
+          [
+            "しきい値の半分|Half threshold",
+            "2–5 nA"
+          ],
+          [
+            "しきい値の三分の一|One third of threshold",
+            "0.8–1 nA"
+          ]
+        ]
+      ],
+      "caption": [
+        "炭素添加GeTeₓの選択素子を個別に測った値。各素子のしきい値に対する割合で比較した。",
+        "Individual carbon-doped GeTeₓ selectors. Current measurements use a fraction of each device’s own threshold."
+      ],
+      "refs": "wg"
+    },
+    "selcount": {
+      "kind": "trial",
+      "title": [
+        "行を増やすと読み出す列にいくら漏れるか",
+        "How much leakage enters one column?"
+      ],
+      "args": [
+        "行数|Rows",
+        64,
+        4096,
+        64,
+        1024
+      ],
+      "caption": [
+        "各行に同じ一個当たりの漏れを仮定。選んだ一個の電流は含めない。配線抵抗、電圧分担、素子間のばらつきを無視した例。",
+        "Uniform leakage per half-selected cell. Excludes the selected cell, wire resistance, voltage division and device variation."
+      ],
+      "refs": "wg km"
+    }
+  }
+}

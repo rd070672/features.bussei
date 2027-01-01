@@ -22,6 +22,11 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ selparallel:i('I')+eq+frac(i('V'),i('R'))+plus+frac(i('V'),n(3)+i('r')),
+ selleak:sub('I','ℓ')+eq+br(i('N')+minus+one)+i('i'),
+ selwindow:sub('V',2)+o('≤')+i('V')+o('&lt;')+two+sub('V',1),
+ selpf:i('J')+eq+i('A')+i('E')+exp(frac(i('β')+'<msqrt>'+i('E')+'</msqrt>'+minus+i('U'),i('k')+i('T'))),
+ selcharge:i('Q')+eq+i('C')+i('Δ')+i('V'),
  rrcond:i('G')+eq+frac(i('I'),i('V')),
  rrarea:i('A')+eq+frac(i('π')+sq(i('d')),n(4)),
  rrdensity:i('J')+eq+frac(i('I'),i('A'))+o(',')+'<mspace width="1em"/>'+i('q')+eq+frac(i('P'),i('A')+i('L')),
@@ -200,6 +205,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ selcount:[['各2 nA|2 nA each','0','21 µA'],['各5 nA|5 nA each','0','21 µA']],
  rrlocal:[['発熱密度|Power density','0','16'],['基準の発熱密度|Reference','0','16']],
  sowidth:[['電流|Current','0','150%'],['配線の発熱|Track heating','0','150%']],
  stzero:[['試行回数の逆数|Reciprocal of trial count','0','3 ppm'],['95%信頼上限|95% upper bound','0','3 ppm']],

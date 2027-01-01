@@ -1129,7 +1129,40 @@ function rrHeat(c){
   label(215,262,c('下部電極','Bottom electrode'),navy,16)
 }
 
+function selPath(c){
+ const branch=(x,y,ang,t,col)=>'<g transform="translate('+x+' '+y+') rotate('+ang+')">'+
+  arrow(0,0,141,0,col,3.6)+box(36,-14,70,28,col,3)+
+  '<g transform="translate(71 0) rotate('+(-ang)+')">'+label(0,6,t,'#fff',16)+'</g></g>'
+ return branch(135,54,90,'R',sea)+branch(135,54,0,'r',warm)+branch(276,54,90,'r',warm)+branch(276,195,180,'r',warm)+
+  dot(135,54,5,navy)+dot(276,54,5,navy)+dot(135,195,5,navy)+dot(276,195,5,navy)+
+  label(131,28,c('上の行','Top row'),navy,16)+label(280,28,c('右の列','Right column'),navy,16)+
+  label(131,229,c('左の列','Left column'),navy,16)+label(280,229,c('下の行','Bottom row'),navy,16)+
+  arrow(53,54,127,54,navy,2.6)+label(34,60,'V',navy,18)+arrow(133,195,53,195,navy,2.6)+label(30,201,'0',navy,18)
+}
+function selGrid(c){
+ return series(4,j=>{
+  const x=107+84*j,y=61+57*j
+  return label(48,y+6,j?'V/2':'V',navy,17)+line(72,y,391,y,navy,2)+
+   label(x,23,j?'V/2':'0',navy,17)+line(x,31,x,263,navy,2)
+ })+series(16,j=>{
+  const a=Math.floor(j/4),b=j%4,x=107+84*b,y=61+57*a
+  return dot(x,y,21,j===0?sea:a*b?pale:warm)+label(x,y+5,j===0?'V':a*b?'0':'V/2',a*b?navy:'#fff',15)
+ })+arrow(107,258,107,286,sea,3.3)+label(130,281,c('読み出し電流','Sensed current'),sea,16,'start')
+}
+function selPair(c){
+ const panel=(x,k)=>{
+  const layer=(y,on,t)=>box(x-58,y,116,60,on?'#c4ebe4':pale,4)+label(x,y+23,t,navy,15)+
+   label(x,y+47,on?c('低抵抗','Low R'):c('高抵抗','High R'),on?sea:navy,16)
+  return label(x,23,[c('書く前','Before'),c('書き込み','Write'),c('戻した後','After')][k],navy,16)+
+   line(x,49,x,224,navy,3)+dot(x,48,4,navy)+dot(x,224,4,navy)+
+   layer(61,k===1,c('選択素子','Selector'))+layer(149,k>0,c('記録素子','Memory'))+
+   label(x,256,k===1?'≈ −1.6 V':'0 V',navy,17)
+ }
+ return panel(71,0)+panel(215,1)+panel(359,2)+arrow(113,135,166,135,warm,2.8)+arrow(262,135,314,135,warm,2.8)
+}
+
 const views={
+ selpath:[selPath,251],selgrid:[selGrid,294],selpair:[selPair,278],
  rrsites:[rrSites,246],rrbridge:[rrBridge,283],rrheat:[rrHeat,282],
  sofork:[soFork,277],soaxes:[soAxes,264],sotilt:[soTilt,258],
  sttorque:[stTorque,264],stlayer:[stLayer,263],sttest:[stTest,277],

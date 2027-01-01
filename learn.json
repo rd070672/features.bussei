@@ -718,5 +718,10 @@
     ["fig-rrsites","酸素と空孔が逆向きに動く様子を追います。","Follow an oxygen ion and a vacancy in opposite directions."],
     ["fig-rrbridge","結晶がつながると抵抗はどこまで下がりますか。","Does a continuous crystal guarantee the lowest resistance?"],
     ["fig-rrlocal","道の太さを変え、発熱の集中を比べます。","Vary the diameter to see how tightly heating is confined."]
+  ],
+  "memory/selectors": [
+    ["fig-selpath","目的のセルを通らない電流をたどります。","Trace a current that bypasses the target."],
+    ["fig-selpair","電源を切っても記録が残るのはどちらの膜ですか。","Which film retains its state after power is removed?"],
+    ["fig-selcount","行数を変えて一列に集まる電流を調べます。","Change the row count to see how leakage adds up in one column."]
   ]
 }

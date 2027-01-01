@@ -137,6 +137,7 @@ memory/magnetic-tunnel-junction chips interfaces data
 memory/stt-mram chips data interfaces
 memory/sot-mram chips data interfaces
 memory/reram chips semiconductors interfaces data
+memory/selectors chips data semiconductors interfaces
 memory/introduction semiconductors interfaces data imaging
 industry/introduction interfaces failure data
 industry/formability steel mechanics structure
