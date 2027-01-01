@@ -958,7 +958,48 @@ function ftTwo(c){
  return row(14,false)+row(228,true)
 }
 
+function tjFaces(c){
+ const panel=(x,on)=>{
+  const e=(a,b)=>dot(a,b,7,sea)+line(a-4,b,a+4,b,'white',2)
+  return label(x+95,23,on?c('オン','On'):c('オフ','Off'),navy,17)+
+   box(x,36,190,30,navy,3)+label(x+95,57,'Ti','white',16)+box(x,66,190,49,'#d8eeec',0)+
+   (on?'':box(x,90,190,25,'#f7dfbd',0))+
+   label(x+24,85,'TiOₓ',navy,15)+series(5,k=>e(x+57+28*k,79))+
+   (on?series(6,k=>e(x+24+28*k,102)):label(x+95,109,c('空乏層','Depletion'),warm,15))+
+   box(x,115,190,111,'#e6e3f6',0)+
+   series(6,k=>label(x+20+30*k,137,on?'+':'−',purple,21)+label(x+20+30*k,218,on?'−':'+',purple,21))+
+   series(3,k=>arrow(x+23+29*k,on?191:148,x+23+29*k,on?148:191,purple,3))+
+   label(x+136,175,'Y:HfO₂',purple,18)+box(x,226,190,32,navy,2)+label(x+95,248,'Pt','white',16)
+ }
+ return panel(13,true)+panel(227,false)
+}
+function tjWidth(c){
+ const row=(y,off)=>{
+  const end=off?351:315
+  return box(90,y+34,225,53,'#d9eeeb',0)+(off?box(315,y+34,36,53,'#f7dfbd',0)+line(315,y+33,315,y+88,navy,1.3,guide):'')+
+   label(14,y+22,off?c('オフ','Off'):c('オン','On'),navy,16,'start')+
+   line(90,y+15,end,y+15,navy,1.6)+line(90,y+8,90,y+22,navy,1.6)+line(end,y+8,end,y+22,navy,1.6)+
+   box(161,y+1,99,28,'#fff',0)+label(210,y+21,off?'3.48 nm':'3.00 nm',navy,16)+
+   path('M15 '+(y+99)+' H90 V'+(y+34)+' H'+end+' V'+(y+99)+' H415',sea,3)+
+   line(15,y+87,415,y+87,navy,1.4,guide)+label(201,y+67,'Φ = 1.7 eV',navy,16)+
+   label(49,y+79,'Pt',navy,16)+label(387,y+79,'TiOₓ',navy,16)+
+   (off?label(331,y+121,'+0.48 nm',warm,16):'')
+ }
+ return row(5,false)+row(134,true)
+}
+function tjPaths(c){
+ const grid=series(100,k=>box(13+18*(k%10),52+18*Math.floor(k/10),16,16,k===44?sea:'#ddd9f3',2))
+ return grid+label(102,27,c('分域の分布','Domain map'),navy,16)+label(102,255,'f = 0.01',sea,16)+
+  label(317,27,c('電流の内訳','Current contributions'),navy,16)+
+  line(225,60,408,60,navy,4)+line(225,191,408,191,navy,4)+
+  arrow(269,67,269,130,sea,6)+arrow(364,67,364,130,purple,2)+
+  label(269,155,'1%',sea,16)+label(364,155,'99%',purple,16)+
+  label(269,178,'10',sea,17)+label(364,178,'0.99',purple,17)+
+  arrow(317,195,317,226,navy,3)+label(317,255,'10 + 0.99 = 10.99',navy,16)
+}
+
 const views={
+ tjfaces:[tjFaces,275],tjwidth:[tjWidth,272],tjpaths:[tjPaths,262],
  ftstack:[ftStack,275],ftread:[ftRead,270],fttwo:[ftTwo,262],
  frcell:[frCell,306],frpulse:[frPulse,252],frcyl:[frCylinder,244],
  hfox:[hfOxygen,246],hfaxis:[hfAxis,252],hfthin:[hfThin,249],

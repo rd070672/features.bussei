@@ -693,5 +693,10 @@
     ["fig-ftstack","捕まった電子が分極の効果を弱める理由を探ります。","Why can a trapped electron weaken the effect of polarization?"],
     ["fig-fttwo","同じ素子で二種類の電流を測り分けます。","Compare two currents measured on the same device."],
     ["fig-ftscale","分極の低下だけで信号の減り方を説明できますか。","Can a fall in polarization alone explain the signal loss?"]
+  ],
+  "memory/ferroelectric-tunnelling": [
+    ["fig-tjfaces","分極を反転すると、どちらの電極に電子が集まりますか。","Which electrode attracts electrons when polarization reverses?"],
+    ["fig-tjcalc","障壁の幅を変えて電流比を計算します。","Vary the barrier width to calculate the current ratio."],
+    ["fig-tjarea","面積を小さくすると読み取りは楽になりますか。","Does shrinking a junction make it easier to read?"]
   ]
 }

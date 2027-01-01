@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ tjk:i('κ')+eq+frac(sqrt(two+pow(i('m'),o('∗'))+i('Φ')),i('ℏ')),
+ tjmult:frac(sub('I',1),sub('I',2))+o('≈')+exp(two+i('κ')+i('Δ')+i('d')),
+ tjheat:i('I')+o('∝')+exp(minus+frac(i('E'),i('k')+i('T'))),
+ tjpar:i('I')+eq+i('f')+sub('I',1)+plus+br(one+minus+i('f'))+sub('I',2),
  ftwin:i('W')+eq+sub('V',1)+minus+sub('V',2),
  ftseries:frac(one,i('C'))+eq+frac(one,sub('C',1))+plus+frac(one,sub('C',2)),
  ftcharge:i('q')+eq+i('C')+abs(sub('V','t')+minus+sub('V',0)),
@@ -179,6 +183,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ tjcalc:[['指数項の計算|Exponential estimate','0','170×'],['室温の測定値|Measured at 300 K','0','170×']],
  ftscale:[['比を固定した予測|Fixed-ratio estimate','0','0.75 µC/cm²'],['1万回後の報告値|After 10,000 cycles','0','0.75 µC/cm²']],
  frcap:[['電圧差|Voltage separation','0','1.6 V'],['基準までの余裕|Margin to midpoint','0','1.6 V']],
  hfshare:[['全て上向き|All aligned','0','34 µC/cm²'],['平均成分が80％|80% alignment','0','34 µC/cm²']],

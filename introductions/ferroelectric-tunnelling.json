@@ -1,0 +1,255 @@
+{
+  "summary": [
+    "配線の交差点を小さくすると、二つの電流の比は広がり、差は縮みました。厚さ3 nmの強誘電体で、電子が通り抜ける距離を調べます。",
+    "Narrowing a wire crossing increased the ratio between two currents while shrinking their difference. How far do electrons tunnel in a 3 nm ferroelectric film?"
+  ],
+  "sources": {
+    "sun": [
+      "https://doi.org/10.1039/D5NR04010H",
+      "Z. Sun et al., High-resistance-state tunneling in 25 nm TiOₓ/Y-doped HfO₂/Pt nanocrossbar ferroelectric tunnel junctions. Nanoscale 18, 2525–2535 (2026), Figs. 3–6 and Experimental methods."
+    ],
+    "tokyo": [
+      "https://www.jst.go.jp/pr/announce/20260107/index.html",
+      "東京科学大学・JST「強誘電トンネル接合メモリーのTER比は微細化により向上」（2026年1月7日）、図1–3。",
+      "Institute of Science Tokyo and JST, Scaling of tunneling electroresistance in ferroelectric tunnel junctions (7 January 2026, in Japanese), Figs. 1–3."
+    ],
+    "zh": [
+      "https://doi.org/10.1103/PhysRevLett.94.246802",
+      "M. Y. Zhuravlev et al., Giant electroresistance in ferroelectric tunnel junctions. Physical Review Letters 94, 246802 (2005), asymmetric screening model."
+    ],
+    "si": [
+      "https://www.rsc.org/suppdata/d5/nr/d5nr04010h/d5nr04010h1.pdf#page=6",
+      "Z. Sun et al., Supporting information for High-resistance-state tunneling (2026), Fig. S5, p. 6. Fit to a junction of 896 nm² at 300 K."
+    ],
+    "sim": [
+      "https://doi.org/10.1063/1.1702682",
+      "J. G. Simmons, Generalized formula for the electric tunnel effect between similar electrodes separated by a thin insulating film. Journal of Applied Physics 34, 1793–1803 (1963), rectangular barriers."
+    ],
+    "dom": [
+      "https://arxiv.org/abs/1206.3397",
+      "A. Chanthbouala et al., A ferroelectric memristor (2012), author manuscript, Fig. 1b. Domain imaging and parallel conductance."
+    ],
+    "sul": [
+      "https://doi.org/10.1002/aelm.201900852",
+      "M. Cervo Sulzbach et al., Unraveling ferroelectric polarization and ionic contributions to electroresistance in epitaxial Hf₀.₅Zr₀.₅O₂ tunnel junctions. Advanced Electronic Materials 6, 1900852 (2020), Figs. 2–3."
+    ],
+    "two": [
+      "https://doi.org/10.1021/acsaelm.1c00604",
+      "M. Cervo Sulzbach et al., Polarization and resistive switching in epitaxial 2 nm Hf₀.₅Zr₀.₅O₂ tunnel junctions. ACS Applied Electronic Materials 3, 3657–3666 (2021), thickness comparison."
+    ],
+    "you": [
+      "https://doi.org/10.1002/advs.202516478",
+      "J. You et al., Tunable switching mechanisms in HfZrO₂-based tunnel junctions for high-performance synaptic arrays. Advanced Science (2026), Fig. 1 and dual switching in the Ti stack."
+    ]
+  },
+  "ja": [
+    "## 電流の比は開いたのに、差は縮んだ",
+    "電源を切る前に書いたビットを、もう一度読みたい。二本の細い配線が交わるところに、厚さ3 nmの絶縁膜が挟んである。ここに0.1 Vをかけると、書き込んだ値によって800 nAと0.36 nAのどちらかの電流が流れた。二つの値は約2,200倍も離れている。ところが、この交差点をもっと広く作った素子の方が、電流の差は大きかった。読み出しやすいのはどちらだろう。{sun tokyo}",
+    "東京科学大学の真島豊らのグループが2026年に報告した、強誘電体トンネル接合（FTJ）の測定結果だ。このメモリが記録するのは、膜の中で正負の電荷の重心がずれる向き、すなわち分極の向きである。電圧を切ってもずれが残る。読み出す側が受け取るのは、その膜を通ってきた電子だ。{sun tokyo}",
+    "絶縁膜を通る電流と聞くと、まず漏電を疑いたくなる。実際、小さな傷を通る電流でも同じ電流値を示すことがある。ここでは分極を反転させたとき、電子が膜を通り抜ける確率がどう変わるかを見ていこう。それがわかると、漏れ道が一本増えるだけで、読み出した値の意味がどう変わるかも見えてくる。{zh sul}",
+    "## 電子を引き寄せるのはどちらの面か",
+    "接合の底には白金の配線があり、その上に酸化イットリウムを7%加えた酸化ハフニウムの薄膜が載っている。上からチタンの配線を交差させる。チタンは酸素と結びつきやすい。膜から酸素を取り込むと、薄膜に接したところに酸化チタンの層ができる。酸素の量が変わりうるのでTiOₓと書く。{sun tokyo}",
+    "まず白金側に正の電圧をかけ、分極を上の配線に向ける。電圧を下げてから電流を読む。次に逆向きの電圧を書き込みに使い、同じ小さな正の電圧で読む。読み出すときに電子にかかる力の向きは二回とも同じだ。この実験では書き込みにも読み出しにも200 msのパルスを使った。二つの状態で違うのは、分極の先端に現れる正の電荷がどちらの電極に面しているかにある。{sun}",
+    "@tjfaces",
+    "上面に正の電荷が現れると、酸化チタン側から負の電荷を持つ電子が集まる。逆に上面が負になれば、電子は遠ざかる。ここで酸化チタンは主に電子が電流を運ぶn型半導体として働く。電子が去った跡には結晶中に固定された正の電荷が残り、動ける電子の乏しい空乏層ができる。後者の方が電流の小さいオフ状態だ。{sun}",
+    "反対側の白金は金属で、電子の出入りに使える状態がフェルミ準位の近くに多い。表面電荷の符号がどちらでも、薄い領域で電子の密度を調整して電場を弱められる。この働きを遮蔽という。片側だけで空乏層が広がるところに、この電極の組み合わせを選ぶ意味がある。{zh sun}",
+    "両面に全く同じ電極を使い、原子の並びも含めて上と下が鏡写しだったらどうなるか。分極を反転させても、電子の感じるエネルギーの地形は左右を入れ替えたものになる。電圧をゼロに近づけたときの電流の流れやすさは等しい。分極が十分に大きくても、向きを読み分ける手掛かりが消えてしまう。{zh}",
+    "## 0.48 nmを電子の波で測る",
+    "電子のエネルギーが絶縁膜の中で伝導に必要な値に届かないとする。古典的な粒子ならここで行き止まりだ。電子を波として扱うと、波の振幅は膜の中で距離とともに指数関数的に減っていく。反対側まで振幅が残り、そこに電子を受け入れる状態があれば、電子が向こう側に現れる確率がある。これがトンネル効果だ。{sim}",
+    "下の図は膜に垂直な方向の距離を横軸に取った。白金側から順に材料を並べ、電子のエネルギーからどれだけ高いところに障壁の上端があるかを縦に示す。電子の波が減衰する区間は、どこで終わるだろう。{sun si}",
+    "@tjwidth",
+    "オン状態では、酸化ハフニウムを抜けたところに電子が豊富にいる。オフ状態ではその先の空乏層まで障壁が延びる。サンらは室温での電流と電圧の関係を、シモンズのトンネル電流の式に当てはめた。二状態の障壁を同じ高さで表すと、幅は3.00 nmと3.48 nmになった。{si sim}",
+    "この0.48 nmは電流から見積もった有効幅の差だ。電圧をかけたら絶縁膜そのものが16%膨らんだ、という意味にはならない。空乏層内では電位も場所によって変わる。斜面を含む実際の障壁を、同程度に波を減衰させる長方形に置き換えたと考えよう。{sun si}",
+    "長方形の高さをΦ、膜中の電子の有効質量をm*とする。波の振幅がもとの約37%に減るまでの距離の逆数κは次のようになる。ℏはプランク定数を2πで割った量だ。{sim}",
+    "=tjk",
+    "原著に合わせてΦに1.7 eV、有効質量に真空中の電子質量の0.3倍を使う。エネルギーをJ、質量をkgに直すと、κは約3.66×10⁹ m⁻¹、すなわち3.66 nm⁻¹になる。わずか0.27 nm進むだけで波の振幅は約37%になる。確率には振幅の絶対値の二乗が効く。したがって、確率が同じ割合まで落ちる距離はその半分しかない。{si sim}",
+    "読み出し電圧が小さいとき、幅に最も敏感な指数関数の部分だけを残してみる。幅が狭い状態の電流をI₁、広い状態の電流をI₂とし、広い方から狭い方を引いた幅の差をΔdと書く。同じ面積の接合で電流の大きさを割ると、共通する膜厚の効果が消える。{sim}",
+    "=tjmult",
+    "幅の差を変えて、電流比を計算してみよう。比較するのは有効幅を求めた32 nm×28 nmの接合である。面積は896 nm²。冒頭の約2,200倍を記録した素子より少し大きい。{sun si}",
+    "@tjcalc",
+    "0.48 nmに合わせると約34倍で、同じ接合の室温での測定値、約71倍の半分ほどだ。逆に71倍に合うように幅の差を動かすと約0.58 nmになる。たった0.1 nmの違いが、電流比ではおよそ2倍の開きになる。{sun si}",
+    "原著の当てはめでは電圧によって電子が通れるエネルギーの範囲が変わる効果や、幅に依存する係数も計算している。ここでの概算ではどちらも省いた。高さを大きくしても、有効質量を重くしてもκは増える。電流比が精密に測れたとしても、そこから幅だけを原子一層の精度で決めるには、別の測定で高さや質量を絞る必要がある。{si sim}",
+    "## 9 Kまで冷やしても残る電流",
+    "絶縁膜を越えるのに熱の助けが必要なら、試料を冷やすと電流は急に減るはずだ。オン状態では電子がトンネルしても、障壁が広がったオフ状態では、熱で励起された少数の電子が電流の大部分を運んでいるかもしれない。そこで研究グループは両方の状態を室温の300 Kと、絶対零度に近い9 Kで比べた。{sun tokyo}",
+    "一つの活性化エネルギーEが決める過程を考え、ほかの係数は温度によらないとする。温度Tでの電流をI、ボルツマン定数をkとすると、熱励起による電流の温度依存性は次のように書ける。",
+    "=tjheat",
+    "例えばEを仮に20 meVと置く。熱エネルギーは300 Kで約26 meV、9 Kでは約0.78 meVだ。9 Kの電流を300 Kの電流で割ると約1.4×10⁻¹¹になる。室温で1 µAなら、冷やしたあとは1秒に電子が百個ほど通る勘定だ。",
+    "ところが896 nm²の接合で測った電流比は、300 Kで71倍、9 Kでも48倍だった。両方の電流が同じ割合で激減すれば、比だけは残る。そこで個々の抵抗を確かめると、低抵抗側は約7.8万Ωから8.9万Ωへ、高抵抗側は約550万Ωから430万Ωへと変わった。どちらにも桁違いの増加は見られない。{sun}",
+    "小さな電圧の範囲で、電流はどちらの温度でもほぼ電圧に比例した。オフ状態でも電子が直接トンネルするという解釈を、温度と電圧の両方が支える。ただし、膜に欠陥があり、その近くの障壁が局所的に低ければ、そこでも電子は熱を借りずに通りうる。冷やしてわかったのは、主な電流を熱励起だけで説明するのが難しいというところまでだ。{sun sul}",
+    "## 面積を66分の1に絞ると",
+    "同じ材料を使い、膜厚と読み出し電圧をそろえたまま、配線の交差点を小さくする。どの場所も同じように電流を通すなら、電流は面積に比例して減る。オンとオフの電流が同じ割合で減れば、比は変わらないはずだ。室温での測定値を、どちらの状態もnAに直して比べてみよう。{sun}",
+    "@tjarea",
+    "ここでいう倍率は同じ電圧で測ったオン電流をオフ電流で割った値だ。トンネル電気抵抗効果（TER）の大きさを、低抵抗からの増加率で示す流儀もある。例えば電流比が4.9倍なら、抵抗の増加率は1を引いて100をかけた390%になる。原著では本文と測定方法の節で表記が異なる。ここでは原著の図5に対応する電流から倍率を計算し直した。{sun}",
+    "面積は約66分の1になった。オン電流は約5分の1にしか減らず、オフ電流は約2,200分の1にまで落ちた。約2,200という数字が二度出るが、片方は大小の素子で比べたオフ電流の違いで、もう片方は小さい素子の中で比べた二状態の違いだ。{sun}",
+    "この結果をどう説明するか。多結晶の膜では、結晶粒の境目に欠陥が集まることがある。広い接合ほど電流を通しやすい境目を含みやすい。一方、狭い接合では、少数の結晶粒で分極の向きがよくそろえば、オンに書いたときに面積の大半が電流を通しやすくなる。原著が挙げた二つの可能性だ。{sun}",
+    "部分的に分極が反転した接合を上からのぞいてみよう。異なる向きの分極を持つ領域を分域という。各分域には共通の電極から同じ電圧がかかる。電子は膜を横切る際に、隣の分域を順に通る必要がない。{dom}",
+    "@tjpaths",
+    "通りやすい領域が面積に占める割合をf、全面が通りやすいときの電流をI₁、全面が通りにくいときの電流をI₂とする。境目で余分な電流は流れないとすれば、各領域の電流は並列に足し合わされる。{dom}",
+    "=tjpar",
+    "仮に一様な二状態で1,000倍の比が得られる膜を考える。オフに書いたつもりでも面積の1%がオンのまま残ると、電流は理想的なオフ電流の10.99倍だ。全面をオンにしたときとの比は約91倍に縮む。99%の面積で分極がそろったという観察と、読み取りの信号が一桁悪くなったという測定は両立する。",
+    "こうした並列の足し算は、チタン酸バリウムの薄膜で、探針を使って分域を観察した実験とよく合った。今回の酸化ハフニウムの素子でも同じ割合の分域が反転せずに残ったかはわからない。電圧を変えても動かない漏れ道が一本あるだけでも、オフ電流は増える。分域の地図と電流の集中する場所を重ねれば、二つの説明を試せる。{dom sun}",
+    "## 書き込む電圧を上げすぎると",
+    "酸化ハフニウムにジルコニウムを加えた別の薄膜で、Cervo Sulzbachらは分極反転の電流が現れる電圧と、接合抵抗が変わる電圧を比べた。厚さ4.6 nmの膜の別々の接合で測った結果を重ねた。抵抗を測る接合では100 µsのパルスで書き、0.5秒待って0.9 Vで値を読んだ。書き込みの振幅を4.5 Vまでに抑えると、どちらの変化も約2 Vから始まった。ところが振幅を6 Vまで広げると、抵抗の変化は大きくなり、元に戻らない成分が現れた。{sul}",
+    "膜中で酸素原子が抜けた場所を酸素空孔という。電場の下で隣の酸素イオンが空いた場所に移れば、空孔は逆向きに一つ移る。これが重なると、局所的な電荷分布も、電子が通る障壁も変わる。2026年にユーらは電極や界面層を変えた接合を比較し、電流が二段に増える構造で、最初の変化を分極反転、次の変化を強い電場による空孔の再分布と解釈した。{you}",
+    "電流を大きくする手段はほかにもある。Cervo Sulzbachらが別に調べた厚さ2 nmの膜では、抵抗と面積の積が、厚さ5 nmの同種の接合より約二桁小さかった。分極と抵抗の変化もよく対応した。電流を増やしたいとき、書き込み電圧を上げるか、電子が通る距離を短くするかで、どの性質を測り直すべきかが変わる。{two sul}",
+    "## 回路は何を手掛かりに読むのか",
+    "冒頭の二つの素子に戻ろう。電流の差は、広い方で3,020 nA、狭い方で約800 nAだ。回路に同じ大きさの電流雑音が加わるなら、広い方が有利だ。一方、電流が製造条件の違いで数倍ずつばらつき、読み出し回路が小さな電流まで測れるなら、倍率に余裕のある狭い方が有利になる。{sun}",
+    "実際に決め手となるのは、多数の素子で測ったオン電流の小さい側と、オフ電流の大きい側がどれだけ離れているかだ。書いた直後に離れていても、時間がたつと変わる。896 nm²の接合では、1,000秒までの観測中にオフ抵抗が下がった。原著の10年後の値は、この短い観測からの外挿である。{sun}",
+    "数nmの膜を通る電流から分極の向きを読めるのは、二つの界面で分極に対する応答が異なり、分極の反転と電流の切り替わりが繰り返し対応する範囲だ。次に確かめたいのは、同じ接合で書き込みパルスの幅と読み出しまでの時間を固定し、振幅を一段ずつ上げて、反転する電荷と書き込み後の電流を対にして測った結果だ。電荷がもう増えないのに電流だけが増え続けたら、界面の変化を疑う理由になる。{sul you}",
+    "では、薄い絶縁膜の両側に磁石を置いたらどうだろう。片方の磁石の向きが変わったことを、膜を通り抜けた電子はどう伝えるのだろう。"
+  ],
+  "en": [
+    "## A larger ratio, a smaller gap",
+    "How would you read back a bit written before the power went off? At the crossing of two narrow wires sits a 3 nm layer of insulator. Apply 0.1 V and it passes either 800 nA or 0.36 nA, depending on the stored bit. The two currents differ by a factor of about 2,200. Yet a device with a wider crossing produced a larger difference in current. Which bit would be easier to read?{sun tokyo}",
+    "Yutaka Majima and colleagues at the Institute of Science Tokyo reported these measurements on ferroelectric tunnel junctions (FTJs) in 2026. The bit records the direction in which the centers of positive and negative charge are displaced relative to each other inside the film. This polarization persists when the voltage is removed. The read circuit detects electrons that have crossed the film.{sun tokyo}",
+    "Current through an insulator might suggest leakage. A small flaw could indeed produce the same reading on an ammeter. To see what a single leakage path can do to the signal, we first need to understand how reversing the polarization changes the probability of an electron making it through the film.{zh sul}",
+    "## Which face attracts electrons?",
+    "A platinum wire forms the bottom contact. It carries a film of hafnium oxide doped with 7% yttrium oxide. A titanium wire crosses it on top. Titanium readily binds oxygen. As it takes up oxygen from the film, a thin layer of titanium oxide forms at the interface. Its oxygen content can vary, hence the notation TiOₓ.{sun tokyo}",
+    "Apply a positive voltage to the platinum to point the polarization toward the top wire. Lower the voltage and measure the current. Now write with the opposite polarity and read at the same small positive voltage. The applied force on electrons during the two reads points the same way. In this experiment both write and read pulses lasted 200 ms. What changes between states is which electrode faces the positive charge at the head of the polarization arrow.{sun}",
+    "@tjfaces",
+    "Positive charge on the upper face draws negatively charged electrons to the surface of the titanium oxide. Negative charge drives them away. The oxide behaves as an n-type semiconductor, with electrons as the main current carriers. Departing electrons leave behind fixed positive charges in the crystal. A region with few mobile electrons forms, called a depletion layer. This is the low-current or off state.{sun}",
+    "Platinum, the other electrode, is a metal with many electronic states near the Fermi level. For either sign of surface charge it can adjust its electron density over a short distance to reduce the electric field. This response is called screening. The key to this choice of electrodes is that only one develops a wide depletion region.{zh sun}",
+    "Imagine two identical electrodes with interfaces that mirror each other down to the atomic arrangement. Reversing the polarization would simply reflect the energy landscape seen by an electron. As the applied voltage approaches zero the two conductances would be equal. Even a large polarization would leave no clue to its direction in that measurement.{zh}",
+    "## Measuring 0.48 nm with an electron wave",
+    "Consider an electron with less energy than it needs to propagate in the insulating film. A classical particle could go no farther. For an electron wave, the amplitude decays exponentially with distance inside the film. If some amplitude reaches the far side and an available state awaits, the electron has a finite probability of appearing there. This is quantum tunneling.{sim}",
+    "The horizontal axis below runs across the film from the platinum side. The vertical axis shows how high the barrier rises above the electron’s energy. Where does the region of decay end?{sun si}",
+    "@tjwidth",
+    "In the on state electrons are plentiful just beyond the hafnium oxide. In the off state the barrier extends into the depletion layer. Sun and colleagues fitted the room-temperature current–voltage curves with the Simmons expression for tunneling current. Assigning both barriers the same height gave widths of 3.00 and 3.48 nm.{si sim}",
+    "The 0.48 nm difference is an effective width inferred from current. It would be a mistake to infer that the insulator swelled by 16% under bias. The potential varies with position in the depletion layer. Think of replacing a sloping barrier with a rectangle that attenuates the wave by a similar amount.{sun si}",
+    "Let Φ be the height of this rectangle and m* the electron effective mass in the film. The inverse distance over which the amplitude falls to about 37% of its initial value is κ. Here ℏ is Planck’s constant divided by 2π.{sim}",
+    "=tjk",
+    "Using the paper’s values of 1.7 eV for Φ and 0.3 times the free electron mass for m*, we convert energy to joules and mass to kilograms. This gives κ of about 3.66 × 10⁹ m⁻¹, or 3.66 nm⁻¹. Just 0.27 nm of travel brings the amplitude down to 37%. Probability depends on the squared magnitude of the amplitude, so the distance for the same fractional drop in probability is only half as long.{si sim}",
+    "At a small read voltage, keep just the exponential term most sensitive to width. Call the current magnitudes through the narrow and wide barriers I₁ and I₂, respectively. Let Δd be the wider barrier’s width minus the narrower one’s. For equal junction areas, the common thickness drops out of the ratio.{sim}",
+    "=tjmult",
+    "Vary the extra width to see the predicted current ratio. The fit was made on a 32 nm by 28 nm junction with an area of 896 nm², slightly larger than the device that reached a ratio of about 2,200.{sun si}",
+    "@tjcalc",
+    "At 0.48 nm the estimate is about 34, roughly half the measured room-temperature ratio of 71 for this junction. Work backward from 71 and the width difference comes out to about 0.58 nm. Just 0.1 nm can account for a factor of two in the ratio.{sun si}",
+    "The original fit includes a width-dependent prefactor and accounts for changes in the energy range accessible to electrons under bias. We left both out. Either a higher barrier or a heavier effective mass would also raise κ. Even a precise current ratio would need independent constraints on height and mass to pin down width to within an atomic layer.{si sim}",
+    "## The current that survives at 9 K",
+    "If electrons need heat to cross the insulator, cooling the sample should sharply reduce the current. Electrons might tunnel in the on state while a few thermally excited electrons carry most of the current in the off state, where the barrier extends farther. The team compared both states at room temperature, 300 K, and close to absolute zero, at 9 K.{sun tokyo}",
+    "Suppose a single activation energy E governs transport and all other factors are temperature independent. The current I at absolute temperature T would then follow this relation, where k is Boltzmann’s constant.",
+    "=tjheat",
+    "Take a hypothetical E of 20 meV. The thermal energy is about 26 meV at 300 K and 0.78 meV at 9 K. The current at 9 K would be about 1.4 × 10⁻¹¹ times its room-temperature value. Starting from 1 µA, that would leave only about a hundred electrons crossing each second.",
+    "In the 896 nm² junction, the measured current ratio went from 71 at 300 K to 48 at 9 K. A ratio could survive even if both currents fell enormously by the same factor. The individual resistances tell us more. The lower one went from about 78,000 to 89,000 Ω and the higher one from about 5.5 million to 4.3 million Ω. Neither rose by orders of magnitude.{sun}",
+    "At small voltages the currents were nearly proportional to voltage at both temperatures. Together the voltage and temperature tests support direct tunneling even in the off state. A defect that lowers the barrier locally could also let electrons through without thermal assistance. Cooling makes a purely thermally activated explanation for the dominant current difficult to sustain.{sun sul}",
+    "## Shrinking the area by a factor of 66",
+    "Narrow the crossing while keeping the materials, thickness and read voltage fixed. With uniform conduction the current should fall in proportion to area. If both states scale alike, their ratio should stay constant. Here are the room-temperature currents in the same unit, nA.{sun}",
+    "@tjarea",
+    "We divide the on current by the off current at the same voltage. Tunneling electroresistance (TER) can also be expressed as a percentage increase over the low resistance. A current ratio of 4.9, for example, becomes a resistance increase of 390% after subtracting one and multiplying by 100. The paper uses different conventions in the main discussion and methods. We recalculated the ratios from the currents reported for its Fig. 5.{sun}",
+    "With a roughly 66-fold reduction in area, the on current fell by a factor of only about five and the off current by about 2,200. The number 2,200 comes up twice. One comparison is between off currents in two devices. The other is between states in the smaller device alone.{sun}",
+    "Why should this happen? In a polycrystalline film, defects can collect at grain boundaries. A larger junction has more chances to include a particularly conductive boundary. In a small junction, the few grains present might polarize in concert, making most of the area conductive when written on. The authors suggest both effects.{sun}",
+    "Look down on a junction where only part of the polarization has reversed. Regions with distinct polarization directions are called domains. Common electrodes apply the same voltage to each domain. Electrons crossing the film need never pass through a neighboring domain.{dom}",
+    "@tjpaths",
+    "Let f be the fraction of the area in the conducting state. I₁ and I₂ are the currents if the entire film is in the more or less conducting state, respectively. With no extra current at the boundaries, the contributions add in parallel.{dom}",
+    "=tjpar",
+    "Suppose a uniform film gives a ratio of 1,000 between the two states. If 1% of its area stays on after an off write, the current reaches 10.99 times the ideal off current. The ratio relative to a fully on film falls to about 91. Seeing 99% of the area aligned is entirely consistent with losing an order of magnitude in read contrast.",
+    "This parallel model agreed well with measurements on barium titanate films where researchers imaged domains with a scanning probe. How much of the hafnium oxide junction remained unswitched is unknown. One persistent leakage path could also raise the off current. Overlaying maps of domains and local current would help distinguish the two explanations.{dom sun}",
+    "## What changes at higher write voltages?",
+    "In a separate study of zirconium-doped hafnium oxide, Cervo Sulzbach and colleagues compared the voltages at which polarization switched and junction resistance changed. They overlaid results from separate junctions on a 4.6 nm film. For the resistance measurement they wrote with a 100 µs pulse, waited 0.5 s and read at 0.9 V. With write amplitudes up to 4.5 V both changes began around 2 V. Extending the amplitude to 6 V produced a larger resistance change with an irreversible component.{sul}",
+    "An oxygen vacancy is a site missing its oxygen atom. When a neighboring oxygen ion moves into that site under an electric field, the vacancy moves one site the other way. Repeated hops alter the local charge distribution and the barrier for electrons. In 2026 You and colleagues compared junctions with different electrodes and interlayers. In a stack with two current steps, they attributed the first to polarization reversal and the second to vacancy redistribution under a strong field.{you}",
+    "There is another way to increase current. In a separate study of 2 nm films, Cervo Sulzbach and colleagues found that resistance times area fell by about two orders of magnitude compared with similar 5 nm junctions. Polarization and resistance switching tracked each other closely. Raising the write voltage and shortening the tunneling distance each call for different checks on the resulting current.{two sul}",
+    "## What can the read circuit use?",
+    "Return to the opening example. The current gap is 3,020 nA in the wider junction and about 800 nA in the narrower one. For the same absolute current noise in the read circuit, the wider junction has the advantage. If fabrication produces severalfold variations in current and the circuit can resolve small currents, the narrower junction’s generous ratio could help.{sun}",
+    "What ultimately matters across many devices is the separation between the low end of the on currents and the high end of the off currents. The gap can change after writing. In the 896 nm² junction the off resistance fell over an observation period of 1,000 seconds. The paper’s ten-year value is an extrapolation from that short observation.{sun}",
+    "Current through a film a few nanometers thick can reveal polarization direction when the interfaces respond differently and the current switches reproducibly with polarization. A useful next test would keep pulse width and read delay fixed on one junction, increase write amplitude step by step and pair the switched charge with the subsequent read current. If charge saturates while current continues to rise, the interface deserves a closer look.{sul you}",
+    "What if we put magnets on either side of a thin insulator? How could electrons that make it across tell us that one magnet had turned around?"
+  ],
+  "figures": {
+    "tjfaces": {
+      "kind": "diagram",
+      "title": [
+        "分極の先に集まる電子",
+        "Electrons gather at the head of the arrow"
+      ],
+      "caption": [
+        "上下の電極に挟まれた膜の断面。紫は分極、緑は酸化チタン側の電子、橙は空乏層。酸化ハフニウムの上下の符号は分極による束縛電荷。電極内の遮蔽電荷の一部を省いた模式図。",
+        "Cross section with polarization in purple, electrons in titanium oxide in green and depletion in orange. Signs on the hafnium oxide denote bound charge. Some screening charges are omitted."
+      ],
+      "refs": "sun zh"
+    },
+    "tjwidth": {
+      "kind": "diagram",
+      "title": [
+        "空乏層の分だけ延びる障壁",
+        "Depletion extends the barrier"
+      ],
+      "caption": [
+        "白金から酸化チタンに向かう断面を横に描いた。高さは電子のエネルギーから測る。300 Kでの当てはめを長方形に単純化した模式図。橙は余分に減衰する区間。",
+        "Distance runs from platinum toward titanium oxide. Height is measured from the electron energy. Rectangles illustrate the 300 K fit. Orange marks the extra distance over which the wave decays."
+      ],
+      "refs": "si sun"
+    },
+    "tjcalc": {
+      "kind": "trial",
+      "title": [
+        "幅が少し変わると、電流は何倍変わるか",
+        "How strongly does the current depend on width?"
+      ],
+      "args": [
+        "有効幅の差|Extra width",
+        0,
+        0.7,
+        0.01,
+        0.48
+      ],
+      "caption": [
+        "上はκを3.66 nm⁻¹とした指数項の計算。下は896 nm²、300 Kの測定値で固定した。論文の電圧依存の当てはめとは近似の範囲が異なる。",
+        "Top, exponential estimate with κ fixed at 3.66 nm⁻¹. Bottom, measurement at 896 nm² and 300 K. The published voltage-dependent fit includes additional factors."
+      ],
+      "refs": "si sun sim"
+    },
+    "tjarea": {
+      "kind": "table",
+      "title": [
+        "室温で測った二つの電流",
+        "Two currents measured at room temperature"
+      ],
+      "args": [
+        [
+          "面積|Area",
+          "約41,300 nm²|≈41,300 nm²",
+          "624 nm²"
+        ],
+        [
+          [
+            "オン|On",
+            "3,800 nA",
+            "800 nA"
+          ],
+          [
+            "オフ|Off",
+            "780 nA",
+            "0.36 nA"
+          ],
+          [
+            "比|Ratio",
+            "≈4.9",
+            "≈2,200"
+          ],
+          [
+            "差|Gap",
+            "3,020 nA",
+            "≈800 nA"
+          ]
+        ]
+      ],
+      "caption": [
+        "膜厚3 nm、読み出し0.1 V。原著の図5の説明から電流を抜き出し、比と差を再計算した。個別の素子の比較で、量産時の分布は不明。",
+        "3 nm film read at 0.1 V. Ratio and gap recalculated from the currents reported for Fig. 5. These are individual junctions. A manufacturing distribution is unavailable."
+      ],
+      "refs": "sun"
+    },
+    "tjpaths": {
+      "kind": "diagram",
+      "title": [
+        "一つの分域だけがオンに残ると",
+        "One domain left on"
+      ],
+      "caption": [
+        "左は等面積の100区画を上から見た仮想例。緑の1区画だけがオン。右は並列に流れる電流を二つにまとめた図。全面オンと全面オフの比を1,000と仮定し、全面オフの電流で割った。",
+        "Left, one green region stays on among 100 equal areas in an illustrative top view. Right, summed parallel contributions relative to the fully off current, assuming a uniform on/off ratio of 1,000."
+      ],
+      "refs": "dom"
+    }
+  }
+}

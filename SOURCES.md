@@ -1763,3 +1763,19 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [R. Entner · Charge Pumping Method, TU Wien, doctoral thesis, §4.1](https://www.iue.tuwien.ac.at/phd/entner/node17.html)
 
 図1〜3は電荷の位置、一定電流法、PUNDの測定端子を模式化。図2は0.9−0.1＝0.8、0.55−0.45＝0.10 V。本文の式2、3、4はDasら（ACS Applied Electronic Materials 2026）の式7、6（絶対値）、15に対応。3と6の直列合成は2 µF/cm²。図4、5は同報の図1〜3、式16、17に基づく概算。0.09/0.71＝12.68%、0.09/12＝0.75%。10、12、15、20 µC/cm²での固定比予測は0.355、0.426、0.5325、0.710 µC/cm²。測定誤差は含めない。2報のストレス時間、別素子の電圧を区別。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第3章 第4節　数nmの膜を通る電流で、分極の向きがわかるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/ferroelectric-tunnelling/) ／ [English](https://features.bussei.jp/en/memory/ferroelectric-tunnelling/)
+
+- [Z. Sun et al., High-resistance-state tunneling in 25 nm TiOₓ/Y-doped HfO₂/Pt nanocrossbar ferroelectric tunnel junctions. Nanoscale 18, 2525–2535 (2026), Figs. 3–6 and Experimental methods.](https://doi.org/10.1039/D5NR04010H)
+- [東京科学大学・JST「強誘電トンネル接合メモリーのTER比は微細化により向上」（2026年1月7日）、図1–3。](https://www.jst.go.jp/pr/announce/20260107/index.html)
+- [M. Y. Zhuravlev et al., Giant electroresistance in ferroelectric tunnel junctions. Physical Review Letters 94, 246802 (2005), asymmetric screening model.](https://doi.org/10.1103/PhysRevLett.94.246802)
+- [Z. Sun et al., Supporting information for High-resistance-state tunneling (2026), Fig. S5, p. 6. Fit to a junction of 896 nm² at 300 K.](https://www.rsc.org/suppdata/d5/nr/d5nr04010h/d5nr04010h1.pdf#page=6)
+- [J. G. Simmons, Generalized formula for the electric tunnel effect between similar electrodes separated by a thin insulating film. Journal of Applied Physics 34, 1793–1803 (1963), rectangular barriers.](https://doi.org/10.1063/1.1702682)
+- [A. Chanthbouala et al., A ferroelectric memristor (2012), author manuscript, Fig. 1b. Domain imaging and parallel conductance.](https://arxiv.org/abs/1206.3397)
+- [M. Cervo Sulzbach et al., Unraveling ferroelectric polarization and ionic contributions to electroresistance in epitaxial Hf₀.₅Zr₀.₅O₂ tunnel junctions. Advanced Electronic Materials 6, 1900852 (2020), Figs. 2–3.](https://doi.org/10.1002/aelm.201900852)
+- [M. Cervo Sulzbach et al., Polarization and resistive switching in epitaxial 2 nm Hf₀.₅Zr₀.₅O₂ tunnel junctions. ACS Applied Electronic Materials 3, 3657–3666 (2021), thickness comparison.](https://doi.org/10.1021/acsaelm.1c00604)
+- [J. You et al., Tunable switching mechanisms in HfZrO₂-based tunnel junctions for high-performance synaptic arrays. Advanced Science (2026), Fig. 1 and dual switching in the Ti stack.](https://doi.org/10.1002/advs.202516478)
+
+図1の極性は原著図4、図2は図S5。図3は式1のκ＝3.66 nm⁻¹を用いた指数項のみ。Δd＝0、0.35、0.48、0.70 nmで1、12.96、33.57、168.0倍。9 Kと300 KでE＝20 meVの熱活性化電流比は1.37×10⁻¹¹。図4は原著図5の説明の電流のみで再計算（3800/780、800/0.36）。同論文の方法では百分率、本文では倍率が使われ、図3d付近の絶対抵抗の組は商が48となり2,200倍と整合しないため採用しない。896 nm²は図3c、624 nm²と約41,300 nm²は図5から。図5は1000×0.01＋0.99＝10.99の仮定計算。 原著の図表は転載せず、模式図と試算を独自に作成した。

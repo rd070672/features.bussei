@@ -384,9 +384,11 @@
         "articles": [
           "memory-ferroelectric-hafnia",
           "memory-feram",
-          "memory-fefet"
+          "memory-fefet",
+          "memory-ferroelectric-tunnelling"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01",
           "2027-01-01",
           "2027-01-01"
