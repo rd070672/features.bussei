@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'rrlocal':{
+   const a=800/(Math.PI*v*v),b=800/(Math.PI*169)
+   return [[v.toFixed(1)+' nm',a.toFixed(2),b.toFixed(2)],[a*6.25,b*6.25]]
+  }
   case 'sowidth':{
    const a=57*v,b=0.57*a
    return [[v.toFixed(2)+'×',a.toFixed(1)+'%',b.toFixed(1)+'%'],[a/1.5,b/1.5]]

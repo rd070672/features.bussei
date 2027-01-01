@@ -1096,7 +1096,41 @@ function soTilt(c){
  return panel(108,30,50)+panel(322,75,76)
 }
 
+function rrSites(c){
+ const row=(y,empty)=>series(6,k=>{
+  const x=50+66*k
+  return k===empty?'<circle cx="'+x+'" cy="'+y+'" r="17" stroke="#b14a18" stroke-width="2.5" stroke-dasharray="5 3" fill="none"/>':dot(x,y,17,sea)+label(x,y+6,'O','#fff',16)
+ })
+ return label(215,24,c('移動前','Before'),navy,17)+row(57,3)+
+  arrow(182,82,248,160,sea,3.4)+arrow(248,82,182,160,warm,3.4)+
+  label(151,126,c('酸素イオン','Oxygen ion'),sea,16,'end')+label(279,126,c('酸素空孔','Vacancy'),warm,16,'start')+
+  row(186,2)+label(215,232,c('移動後','After'),navy,17)
+}
+function rrBridge(c){
+ const panel=(x,t,k)=>label(x,23,t,navy,17)+
+  box(x-62,38,124,24,'#c5d7e6',1)+label(x,55,'TiN',navy,15)+
+  box(x-62,62,124,32,'#cee8e2',0)+label(x,84,'TaOₓ',navy,16)+
+  box(x-62,94,124,122,'#eaeafa',0)+box(x-19,k?94:128,38,k?122:88,k===2?'#f3bf8a':'#f7dfca',1)+
+  series(k?9:6,r=>series(3,j=>dot(x-12+j*12,207-r*13,3.6,purple)))+
+  (k===0?line(x-20,126,x+20,126,warm,2,guide)+label(x,115,'2–3 nm',warm,15):'')+
+  box(x-62,216,124,24,'#c5d7e6',1)+label(x,233,'TiN',navy,15)
+ return panel(76,'R1',0)+panel(215,'R4 / R5',1)+panel(354,'R8',2)+label(215,269,c('中央の層は HfOₓ  8.4 nm','Middle layer   HfOₓ   8.4 nm'),navy,16)
+}
+function rrHeat(c){
+ return label(50,36,'ΔT',navy,16)+arrow(49,96,49,48)+
+  path('M50 97C140 97 148 29 215 29S290 97 380 97',warm,3.8)+
+  line(49,104,381,104,navy,1.5)+
+  path('M82 97H348',warm,1.5,guide)+
+  box(36,115,358,49,'#c2d9e7',1)+box(36,164,358,78,'#e7e4f6',1)+
+  box(36,242,358,28,'#c2d9e7',1)+box(201,164,28,78,'#e6804a',1)+
+  arrow(205,187,139,122,warm,3)+arrow(225,187,291,122,warm,3)+arrow(215,181,215,120,warm,3)+
+  label(52,150,c('電極','Electrode'),navy,15,'start')+label(55,209,'HfOₓ',navy,17,'start')+
+  line(225,205,258,205,navy,1.8)+label(267,210,c('導電路','Filament'),navy,16,'start')+
+  label(215,262,c('下部電極','Bottom electrode'),navy,16)
+}
+
 const views={
+ rrsites:[rrSites,246],rrbridge:[rrBridge,283],rrheat:[rrHeat,282],
  sofork:[soFork,277],soaxes:[soAxes,264],sotilt:[soTilt,258],
  sttorque:[stTorque,264],stlayer:[stLayer,263],sttest:[stTest,277],
  mjpair:[mjPair,267],mjcount:[mjCount,262],mjsym:[mjSym,260],

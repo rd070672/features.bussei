@@ -713,5 +713,10 @@
     ["fig-sofork","書き込み電流が絶縁膜を迂回する道をたどります。","Trace how the write current bypasses the insulator."],
     ["fig-sotilt","磁石の置き方で配線の幅はどう変わりますか。","How does rotating the magnet change the width of the track?"],
     ["fig-sowidth","幅を変えて電流と発熱を比べます。","Compare current and heating as track width changes."]
+  ],
+  "memory/reram": [
+    ["fig-rrsites","酸素と空孔が逆向きに動く様子を追います。","Follow an oxygen ion and a vacancy in opposite directions."],
+    ["fig-rrbridge","結晶がつながると抵抗はどこまで下がりますか。","Does a continuous crystal guarantee the lowest resistance?"],
+    ["fig-rrlocal","道の太さを変え、発熱の集中を比べます。","Vary the diameter to see how tightly heating is confined."]
   ]
 }

@@ -1830,3 +1830,19 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [Y. Xiang et al., SOT-MRAM bitcell scaling with BEOL read selectors. IEEE Transactions on Electron Devices (2025), cell layout study at a representative 7 nm node.](https://doi.org/10.1109/TED.2025.3617043)
 
 図1～3は3端子、スピンホール効果、楕円の投影を模式化。図4は東北大学の表1。断面積換算(953/1068)/(12.4/23.6)＝1.698。0.64×1068×0.35＝239.232、0.46×953×0.35＝153.433 fJと公表値を区別。図5は0.8 ns、WER＝10⁻⁴の電流密度比だけを引用。仮想の幅比1、1.7、2.5で電流57、96.9、142.5%、配線発熱32.49、55.233、81.225%。駆動回路は含まない。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第5章 第1節　酸化物の中に、どう電流の通り道ができるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/reram/) ／ [English](https://features.bussei.jp/en/memory/reram/)
+
+- [早川幸夫ほか「セキュリティLSI向け高速・低消費電力ReRAM」パナソニック技報63巻2号（2017年）、図1・2・5・6・8。](https://tech.panasonic.com/jp/phd/pdf/technology-journal/v6302/p0112.pdf)
+- [ヌヴォトン テクノロジージャパン「不揮発性メモリReRAMとそのCiM応用」応用物理学会関西支部講演資料（2025年）、図1。](https://jsap-kansai.jp/wp-content/uploads/2025/06/0bbd3d413137373d68615ce00a1c8b2a.pdf#page=12)
+- [M. Abedin et al., Material to system-level benchmarking of CMOS-integrated RRAM with ultra-fast switching for low power on-chip learning. Scientific Reports 13 (2023), Fig. 4b and forming conditions.](https://doi.org/10.1038/s41598-023-42214-x)
+- [W. Sun et al., Atomic-scale mechanisms of multi-resistance states in HfOₓ-based RRAM. Advanced Science 13, e18252 (2026), Figs. 1–5 and §§4.1–4.6.](https://doi.org/10.1002/advs.202518252)
+- [Flynn-Hepford et al., Direct visualization of charge migration in bilayer tantalum oxide films by multimodal imaging. Advanced Electronic Materials (2024), Fig. 3 and supporting Figs. S7–S9.](https://doi.org/10.1002/aelm.202300589)
+- [S. Deshmukh et al., Direct measurement of nanoscale filamentary hot spots in resistive memory devices. Science Advances 8, eabk1514 (2022), Figs. 3–4 and Supplementary Section S6.](https://doi.org/10.1126/sciadv.abk1514)
+- [M. West et al., Thermal environment impact on HfOₓ RRAM operation. Journal of Applied Physics (2023), surface thermometry and modeling of the first reset pulse.](https://doi.org/10.1063/5.0145201)
+- [J. You et al., Tunable switching mechanisms in HfZrO₂-based tunnel junctions for high-performance synaptic arrays. Advanced Science (2026), Fig. 1 and dual switching in the Ti stack.](https://doi.org/10.1002/advs.202516478)
+- [Z. Sun et al., High-resistance-state tunneling in 25 nm TiOₓ/Y-doped HfO₂/Pt nanocrossbar ferroelectric tunnel junctions. Nanoscale 18, 2525–2535 (2026), Figs. 3–6 and Experimental methods.](https://doi.org/10.1039/D5NR04010H)
+
+図1～4は酸素のサイト移動、Abedin図4b、W. Sunの断面観察、熱の広がり。酸素原子分率xの両端を1−x/[2(1−x)]に代入しても原著の空孔率は再現しないため、EELSの原子百分率だけを採用。表面の熱像からの直径はモデル推定。図5は一様な円柱発熱の仮定。直径dをnmで入れると800/(πd²) × 10²⁰ W/m³、4 nmで15.92、13 nmで1.51。比は10.56。 原著の図表は転載せず、模式図と試算を独自に作成した。

@@ -1,0 +1,254 @@
+{
+  "summary": [
+    "酸素が入り込むと記録が消えやすくなるのに、製造時にはわざわざ側面を酸化させます。酸素の動きと電流の通り道を顕微鏡で追います。",
+    "Oxygen entering a cell can erase data. Why deliberately oxidize its edges during fabrication? Microscopy helps track oxygen and the paths that carry current."
+  ],
+  "sources": {
+    "pa": [
+      "https://tech.panasonic.com/jp/phd/pdf/technology-journal/v6302/p0112.pdf",
+      "早川幸夫ほか「セキュリティLSI向け高速・低消費電力ReRAM」パナソニック技報63巻2号（2017年）、図1・2・5・6・8。",
+      "Y. Hayakawa et al., High-speed and low power consumption ReRAM for secure LSI. Panasonic Technical Journal 63(2) (2017), Figs. 1–2, 5–6 and 8."
+    ],
+    "nu": [
+      "https://jsap-kansai.jp/wp-content/uploads/2025/06/0bbd3d413137373d68615ce00a1c8b2a.pdf#page=12",
+      "ヌヴォトン テクノロジージャパン「不揮発性メモリReRAMとそのCiM応用」応用物理学会関西支部講演資料（2025年）、図1。",
+      "Nuvoton Technology Corporation Japan, Non-volatile memory ReRAM and its CiM applications. JSAP Kansai meeting material (2025), Fig. 1."
+    ],
+    "ab": [
+      "https://doi.org/10.1038/s41598-023-42214-x",
+      "M. Abedin et al., Material to system-level benchmarking of CMOS-integrated RRAM with ultra-fast switching for low power on-chip learning. Scientific Reports 13 (2023), Fig. 4b and forming conditions."
+    ],
+    "sun": [
+      "https://doi.org/10.1002/advs.202518252",
+      "W. Sun et al., Atomic-scale mechanisms of multi-resistance states in HfOₓ-based RRAM. Advanced Science 13, e18252 (2026), Figs. 1–5 and §§4.1–4.6."
+    ],
+    "fly": [
+      "https://doi.org/10.1002/aelm.202300589",
+      "Flynn-Hepford et al., Direct visualization of charge migration in bilayer tantalum oxide films by multimodal imaging. Advanced Electronic Materials (2024), Fig. 3 and supporting Figs. S7–S9."
+    ],
+    "hot": [
+      "https://doi.org/10.1126/sciadv.abk1514",
+      "S. Deshmukh et al., Direct measurement of nanoscale filamentary hot spots in resistive memory devices. Science Advances 8, eabk1514 (2022), Figs. 3–4 and Supplementary Section S6."
+    ],
+    "west": [
+      "https://doi.org/10.1063/5.0145201",
+      "M. West et al., Thermal environment impact on HfOₓ RRAM operation. Journal of Applied Physics (2023), surface thermometry and modeling of the first reset pulse."
+    ],
+    "you": [
+      "https://doi.org/10.1002/advs.202516478",
+      "J. You et al., Tunable switching mechanisms in HfZrO₂-based tunnel junctions for high-performance synaptic arrays. Advanced Science (2026), Fig. 1 and dual switching in the Ti stack."
+    ],
+    "ft": [
+      "https://doi.org/10.1039/D5NR04010H",
+      "Z. Sun et al., High-resistance-state tunneling in 25 nm TiOₓ/Y-doped HfO₂/Pt nanocrossbar ferroelectric tunnel junctions. Nanoscale 18, 2525–2535 (2026), Figs. 3–6 and Experimental methods."
+    ]
+  },
+  "ja": [
+    "## 電流を真ん中に集めたい",
+    "二枚の電極で酸化物を挟み、電圧をかける。どこも同じ厚さに作ったはずなのに、電流を通す細い道が一本、端に近いところにできた。別の素子では真ん中にできた。どちらも書いた直後はきちんと読める。しばらく放っておいたとき、先に情報が失われやすいのはどちらだろう。{pa}",
+    "パナソニックが開発したタンタル酸化物のメモリでは、道が素子の側面に近いほど、記録を保つ性能が悪くなった。対策の一つは、側面から酸素が入るのを防ぐことだった。ところが、もう一つの対策として、研究グループはわざわざ側面を酸化させている。{pa}",
+    "これは抵抗変化メモリ、ReRAMと呼ばれる不揮発性メモリの例だ。ヌヴォトン テクノロジージャパンの2025年の報告によれば、同社は40 nm世代のReRAMを組み込んだLSIを、2019年からIoT機器やICカードなどに使っている。電源を切っても情報を残すには、できた道がいつまで、どの程度電流を通すかが問題になる。{nu}",
+    "## 酸素が動くと電子が通れる",
+    "酸化タンタルや酸化ハフニウムの薄膜に電圧をかけ、電圧を切ってから小さな電圧で読み直す。電流が大きければ低抵抗状態、小さければ高抵抗状態だ。二つの状態を行き来させるのに、ここでは酸化物の中で酸素の分布を変える方法を考える。{pa sun}",
+    "まず酸化物の格子を拡大してみよう。酸素原子が本来あるはずの位置を、一つずつ数える。ある位置から酸素イオンが離れ、隣の空いた位置に移ったとする。もといた場所が空くので、空席だけを追えば酸素イオンとは逆向きに一つ移ったように見える。これを酸素空孔の移動と呼ぶ。{pa fly}",
+    "@rrsites",
+    "結晶の中では、金属の原子と周りの酸素が結合している。酸素が一個抜ければ、隣の金属原子が電子を引きつける環境も変わる。理想的な絶縁体で電子が取りうる状態のないエネルギー範囲をバンドギャップと呼ぶ。酸素が不足すると、このギャップの中に、欠陥の近くに広がった電子の状態が現れることがある。{sun}",
+    "こうした状態が離れ離れなら、電子は一か所にとどまりやすい。次の状態が近くにあれば、熱による格子の振動に助けられて、電子が次々に場所を移せる。これがホッピング伝導だ。電子が通るたびに酸素イオンも電極から電極まで動く必要はない。書き込みで動かした酸素の配置が、その後の電子の動きやすさを決める。{pa sun}",
+    "電子の通りやすい場所が狭い範囲に連なったものを導電性フィラメントという。金属の針金のような一本の物体が膜の中に差し込まれていると想像すると、酸素を少し戻すだけで抵抗が大きく変わるのがわかりにくい。電子が渡るのに都合のよい状態が、次の状態に届く距離にあるかどうかを考えたい。{pa sun}",
+    "## 初めの一回で道の育ち方が変わる",
+    "できたばかりの絶縁膜に最初の導電路を作る電気処理をフォーミングと呼ぶ。少しでも電流の流れやすい場所があると、そこに電流が集中して熱が出る。温度が上がれば、原子が周囲との結合を組み替えて移る機会が増える。そこでさらに抵抗が下がると、同じ電圧でも電流は増える。{pa hot}",
+    "この過程がどこまでも進むと、抵抗を元に戻せないほど壊れてしまう。電流が一定の値に達したら、それ以上は流さないようにして道の成長を抑える。電流の上限を決めるため、抵抗変化素子一個にトランジスタ一個をつなぐ方法がある。トランジスタをT、抵抗素子をRと略して1T1Rと書く。{ab sun}",
+    "一度道を作ったあとは、電圧のパルスで抵抗を下げる操作をセット、上げる操作をリセットと呼ぶ。リセットのたびに道の跡を隅から隅まで消す必要はない。途中の短い区間に酸素が戻って電子が渡りにくくなれば、全体の電流を絞ることができる。{pa sun}",
+    "では、その後の書き込みで流す電流の上限をそろえても、最初の一回の違いは残るのか。アベディンらは、4.0 V、10 msのフォーミングで、電流の上限を500 µAと200 µAに分けた。そのあとで両群とも上限を350 µAにして、抵抗を段階的に変えた。{ab}",
+    "@rrlimits",
+    "酸化ハフニウムでは、電流の上限を低くして道を作った方が、後から区別できた状態の数が平均で約5から約13に増えた。酸化タンタルでは約8から約18に増えた。二つの酸化物で書き換え電圧は違う。同じ酸化物の中で、最初の処理だけを変えた二群を見比べるのがよい。{ab}",
+    "もう一つ、最も電流を通しにくい状態での値を比べてみよう。電流Iを読み出し電圧Vで割ると、抵抗の逆数であるコンダクタンスGが求まる。単位はジーメンス（S）だ。{ab}",
+    "=rrcond",
+    "酸化タンタルでは、最初の電流の上限を下げると、書き分けられる段階が増えたうえに、この状態のコンダクタンスは31 µSから17 µSに下がった。仮に読み出し電圧が0.1 Vで、この値がそのまま使えるなら、電流は3.1 µAから1.7 µAに減る。配線がつながったままの隣の素子からも電流が流れ込む場合には、この違いが効く。{ab}",
+    "ただし、書き分けた段階の数が、そのまま製品の記憶容量を決めるわけではない。例えば13段階に調整できたとしても、電源を切って高温で保存したあと、すべての素子で13段階を読み分けられるかは別に確かめる必要がある。最初の電流を抑えて何が変わったのかも、電流値だけでは見えない。{ab}",
+    "## 低抵抗と中間抵抗はどこが違うか",
+    "2026年の論文で、サンらはトランジスタにつないだ1,024個の素子を使い、パルスを与えては読み直す方法で八段階の状態を作った。上下の電極は窒化チタンだ。その間に、抵抗が変わる厚さ8.4 nmの酸化ハフニウムと、酸素をやりとりする厚さ42.2 nmの酸化タンタルがある。酸素量が一定とは限らないので、それぞれHfOₓ、TaOₓと表す。{sun}",
+    "研究グループは、最も抵抗が高いR1、中ほどのR4とR5、最も低いR8に書いた素子を選び、断面を薄く切り出して透過電子顕微鏡で観察した。下の図で注目したいのは、HfOₓの中の結晶が、上のTaOₓに届いているかどうかだ。{sun}",
+    "@rrbridge",
+    "高抵抗のR1では、TaOₓとの境界に近いところで結晶の並びが2〜3 nmにわたって途切れていた。すき間といっても、そこに何もない空洞が写ったわけではない。厚さ8.4 nmの層のうち、四分の一から三分の一ほどで、下から続いてきた結晶の規則性が見えなくなった。{sun}",
+    "これに対し、中間抵抗のR4とR5では、結晶が下の電極から上のTaOₓまでつながっていた。低抵抗のR8も同じだ。結晶がつながったかどうかだけでは、この二つの抵抗の違いを説明できない。さらに、調べた結晶はどの状態でも単斜晶で、抵抗が変わるたびに別の結晶構造が現れたわけでもなかった。{sun}",
+    "次の手掛かりは、電子線を当てたときに、通り抜けた電子がどれだけエネルギーを失ったかだ。原子の内側の電子を励起するのに要るエネルギーは元素ごとに違う。この性質を使う電子エネルギー損失分光法（EELS）で、酸素とハフニウムの信号を位置ごとに比べた。{sun}",
+    "理想的なHfO₂の中でHfとOだけを数えれば、原子三個のうち二個、約67%が酸素である。R8で分析した領域の酸素の原子百分率は、低い場所で39±3%、高い場所で55±3%だった。TaOₓに近い側で低く、下の電極に向かって高くなる傾向があった。道がつながっていても、酸素の分布は一様ではない。{sun}",
+    "この百分率の分母にはハフニウムの原子も入る。もともと酸素が占めるはずの場所を分母にした空孔率とは違う。例えば、Hf二個とO四個があるところから、O一個だけが抜けたとしよう。残った五個の原子のうち三個、つまり60%が酸素だが、空いた位置は四つのうち一つ、25%だ。論文にある酸素の原子百分率の範囲から、この数え方で同じ論文の空孔率の範囲を再現することはできない。ここでは酸素の測定値とその場所による違いに注目した。{sun}",
+    "サンらは、中間抵抗では離れた欠陥の間を電子が移り、低抵抗では酸素がさらに不足して、電子が連続的に進める経路が増えると提案した。実際にR8では電流が電圧にほぼ比例した。ただし、断面はそれぞれ別の素子から作ったものだ。同じ素子の中で、どこから順に酸素が移ったかまではわからない。{sun}",
+    "## 酸素の移動と発熱を別々に追う",
+    "酸素の移動を調べるには、電圧をかける場所を限定し、すぐ隣のかけていない場所を比較の相手として残す方法がある。フリン・ヘプフォードらは、タンタルを含む薄膜に電気を通す探針で電圧をかけた。次に、イオンを当てて表面から少しずつ削り、飛び出してくるイオンを質量で分け、酸素を含む成分がどの深さにあったかを調べた。{fly}",
+    "表面をプラスにすると、0.25 Vの領域では酸素の移動を検出できなかったが、0.5〜1 Vをかけた領域では、酸素が正の電圧をかけた表面の方向に移ったと解釈できる分布が得られた。電圧を逆にして調べたときには、一部で膜が壊れた。電圧の符号を逆にすれば、イオンが来た道をそのまま引き返すとは限らない。{fly}",
+    "一方、電流が通っている瞬間を知りたければ、熱を手掛かりにできる。デシュムクらは酸化ハフニウムを使った素子に電流を流しながら、微小な温度計を備えた探針で上面を走査した。低抵抗状態で、周囲よりも温度の高い小さな領域が見つかった。{hot}",
+    "@rrheat",
+    "探針が見ているのは、熱が電極の中を横にも広がりながら表面まで到達した結果だ。表面の熱い領域の幅から、そのまま導電路の直径を読むことはできない。電極の厚さや熱の伝わりやすさ、さらに導電路と電極の境目で熱がどれだけ通りにくいかが効いてくる。{hot west}",
+    "研究グループは実測した表面の温度分布と電気抵抗を同時に満たすように、内部の発熱と熱伝導を計算した。電力約100 µWで、上部電極が窒化チタンの場合は直径約4 nm、単層グラフェンの場合は約13 nmの導電路が測定結果に合った。ここで直径は計算で推定した値である。{hot}",
+    "この二つの直径を借りて、同じ電力が違う太さの道に集中する場合を考えよう。直径dの円柱を切ったときの断面積をAとする。{hot}",
+    "=rrarea",
+    "電流Iが断面に一様に流れ、長さLの区間で電力Pが一様に熱に変わるとすれば、電流密度Jと単位体積当たりの発熱の速さqは次のように表せる。単位はそれぞれA/m²とW/m³だ。",
+    "=rrdensity",
+    "まずは電力を100 µWに固定する。これを長さ5 nmの円柱全体で消費すると仮定して、太さを変えたときの発熱の集中を見てみよう。比較の基準は直径13 nmの円柱だ。{hot}",
+    "@rrlocal",
+    "直径4 nmでは、単位体積当たりの発熱が約10.6倍になる。電力が同じなら、単位体積当たりの発熱は直径の二乗に反比例するからだ。では温度上昇も10.6倍になるのか。",
+    "熱の流れが落ち着き、外へ逃げる熱と発生する熱がつり合ったとする。発熱部と周囲の温度差をΔT、両者の間の熱抵抗をRとすれば、次の関係がある。Rの単位はK/Wだ。{hot west}",
+    "=rrrise",
+    "同じ電力で温度上昇を決めるのは熱抵抗である。細い道の端から熱が逃げにくくなる一方、周囲の酸化物に横から熱が逃げる割合も変わる。ウェストらが表面温度を使って調整した計算では、熱を伝えやすい膜で覆うと、最初のリセットパルスによる抵抗の変化が小さくなると予測された。配線や保護膜も書き換えの条件を左右する。{west hot}",
+    "## 同じ酸化物でも、何を記憶したか",
+    "酸化ハフニウムの中には、電圧で分極の向きを変え、その向きで電子の通りやすさを変えるものもある。強誘電体トンネル接合だ。こちらでは分極が界面の電荷を変え、電子が通り抜ける障壁が変化する。電圧を切ったあとに二つの抵抗が残る点では、フィラメントを使うメモリとよく似ている。{ft}",
+    "しかも、一つの素子の中で二つの過程が起こることもある。酸化ハフニウムにジルコニウムを加えた接合で、ユーらは電流が二段に増える例を報告した。最初の段差は分極の反転、強い電場で現れる次の段差は酸素空孔の再分布に対応すると解釈した。{you}",
+    "そこで、書き込み電圧を少しずつ上げながら、分極が反転するときに流れる電荷と、書いたあとの電流の地図を一緒に調べたい。反転する電荷が増えなくなったあとも、同じ場所の電流だけが増えれば、その場所の酸素分布を隣と比べる理由ができる。熱い点だけを見て、そこにどんな欠陥があるかまで言い切ることはできない。{you hot fly}",
+    "## 側面を酸化させる理由",
+    "最初のタンタル酸化物の記憶素子に戻ろう。加工した側面に余分な酸素が残ると、そこから導電路まで酸素が拡散し、道の中の酸素空孔を埋める可能性がある。端に近い道ほど、酸素が移動する距離が短い。電流が流れやすい状態を書いたはずが、時間とともに流れにくくなる。{pa}",
+    "研究グループは、側面を保護して後の熱処理で余計な酸化が進むのを抑えた。一方、導電路を作る前には、反応しやすい酸素を使って側面付近だけを高抵抗にした。初めに道ができる場所を中心近くに絞るためだ。電子線を走査し、電極に流れ込む電流を像にする方法で、中央付近に導電路ができたことを確かめた。{pa}",
+    "2 Mbitの試作アレイでは、一万回書き換えたあと、85 ℃で10年間置いた場合に相当する熱処理を加え、情報が読めることを確認した。酸素をいつ、どこまで入れるかを制御して、電流の道と、あとから酸素が動いてくる経路とを離したのである。{pa}",
+    "では、こうして作った素子を縦横の配線の交差点に一つずつ並べたらどうだろう。目的の素子に電圧をかけたとき、隣の素子を回り込んできた電流を、どのように見分ければよいだろうか。"
+  ],
+  "en": [
+    "## Why aim for the middle?",
+    "Sandwich an oxide between two electrodes and apply a voltage. Despite our best efforts to make the film uniform, a narrow conducting path forms near the edge. In another cell it forms in the middle. Both cells read correctly just after programming. Which is more likely to lose its data first as time passes?{pa}",
+    "In a tantalum oxide memory developed by Panasonic, cells retained data less reliably when the path lay close to a sidewall. One remedy was to keep oxygen from entering through the sides. Yet the researchers also took the trouble to oxidize those very same sidewalls. Why?{pa}",
+    "The device is a form of nonvolatile memory called resistive random-access memory, or ReRAM. In a 2025 report, Nuvoton Technology Corporation Japan described the use of chips with embedded 40 nm ReRAM in products such as IoT devices and smart cards since 2019. Whether a bit survives a power cut depends on how well that path continues to conduct and for how long.{nu}",
+    "## How moving oxygen lets electrons through",
+    "Apply a voltage to a thin film of tantalum oxide or hafnium oxide. Remove it and read the cell with a smaller voltage. A large current indicates a low-resistance state, a small current a high-resistance state. One way to switch between the two is to rearrange the oxygen in the oxide.{pa sun}",
+    "Zoom in on the lattice and pick out the sites where oxygen atoms belong. Suppose an oxygen ion hops to an empty site next door. The site it left is now empty. Follow just the empty site and it appears to have moved one step in the opposite direction. This is how an oxygen vacancy moves.{pa fly}",
+    "@rrsites",
+    "Inside a crystal, metal atoms bond to their oxygen neighbors. Removing one oxygen atom changes the forces that nearby metal atoms exert on electrons. An ideal insulator has a range of energies with no available electronic states, called the band gap. An oxygen deficiency can introduce states inside this gap, localized near the defects.{sun}",
+    "When those states are far apart, an electron tends to stay put. Bring the next one closer and thermal vibrations of the lattice can help the electron move from site to site. This is hopping conduction. Oxygen ions need not cross the film each time an electron passes through. The arrangement of oxygen left by a write pulse determines how easily electrons can move later.{pa sun}",
+    "A narrow chain of regions where electrons can move easily is called a conductive filament. Picturing a solid metal wire buried in the film makes it hard to see why restoring even a little oxygen can change the resistance so much. The question to ask is whether each available electronic state is within reach of the next.{pa sun}",
+    "## The first pulse leaves a lasting mark",
+    "The electrical treatment that creates the first path through a fresh insulating film is called forming. A slightly more conductive spot concentrates current and heats up. At higher temperatures, atoms have more opportunities to rearrange their bonds and move. If resistance falls further, the same voltage drives even more current.{pa hot}",
+    "Unchecked, the process can cause irreversible damage. Setting a ceiling on the current limits filament growth. One way to enforce it is to connect a transistor to each resistive element. The combination is called 1T1R for one transistor and one resistor.{ab sun}",
+    "After forming, a pulse that lowers resistance is called a set operation. Raising it is a reset. A reset can leave much of the path intact. Restoring oxygen to just a short stretch can make it hard for electrons to cross and restrict the current through the entire path.{pa sun}",
+    "Does that first pulse still matter if all later writes use the same current limit? Abedin and colleagues formed two groups of cells with 4.0 V pulses lasting 10 ms, limiting the current to 500 µA in one group and 200 µA in the other. They then programmed both groups in steps with a common limit of 350 µA.{ab}",
+    "@rrlimits",
+    "In hafnium oxide, the lower forming limit increased the average number of conductance states the team could program from about five to about thirteen. In tantalum oxide the count rose from about eight to about eighteen. The two oxides required different programming voltages. Compare the two groups within each oxide to isolate the effect of forming.{ab}",
+    "Now consider the state that conducts least. Dividing the current I by the read voltage V gives the conductance G, the reciprocal of resistance. Its unit is the siemens (S).{ab}",
+    "=rrcond",
+    "In tantalum oxide the lower forming limit both increased the number of levels and reduced conductance in this state from 31 µS to 17 µS. If these values apply at a read voltage of 0.1 V, the current drops from 3.1 µA to 1.7 µA. That difference matters when neighboring cells sharing the wiring can contribute current too.{ab}",
+    "The number of steps achieved in a programming experiment tells us only part of what we need to know about storage capacity. Even if a cell can reach thirteen levels, can we still distinguish all thirteen in every cell after unpowered storage at high temperature? Current measurements alone also leave open what physically changed when the forming limit fell.{ab}",
+    "## What separates low from intermediate resistance?",
+    "In a 2026 paper, Sun and colleagues reported eight levels programmed by alternating pulses with readouts in an array of 1,024 transistor-controlled cells. Both electrodes were titanium nitride. Between them sat an 8.4 nm switching layer of hafnium oxide and a 42.2 nm tantalum oxide layer that exchanged oxygen with it. We write HfOₓ and TaOₓ because the oxygen content can vary.{sun}",
+    "The group selected cells programmed to the highest resistance R1, two intermediate levels R4 and R5, and the lowest resistance R8. They cut thin cross sections for transmission electron microscopy. In the sketch below, follow the crystalline region in HfOₓ upward. Does it reach the TaOₓ?{sun}",
+    "@rrbridge",
+    "At R1, crystalline order was interrupted for 2–3 nm near the TaOₓ boundary. The gap is a break in the regular atomic arrangement. There is still material there. The interruption occupies roughly a quarter to a third of the entire 8.4 nm layer.{sun}",
+    "At R4 and R5, the crystal extended from the lower electrode all the way to TaOₓ. The same was true at R8. Continuity alone cannot explain the difference between intermediate and low resistance. The crystals examined at all these levels also shared the same monoclinic structure.{sun}",
+    "The next clue came from how much energy the electrons in the microscope beam lost in passing through the specimen. The energy needed to excite a tightly bound inner electron depends on the element. Electron energy-loss spectroscopy (EELS) uses this property to compare oxygen and hafnium signals from point to point.{sun}",
+    "Counting Hf and O alone in ideal HfO₂, oxygen accounts for two atoms in three, or about 67%. Across the region analyzed at R8 the measured oxygen fraction ranged from 39 ± 3% to 55 ± 3%. It tended to be lower near TaOₓ and higher toward the bottom electrode. Even a continuous path can have an oxygen gradient.{sun}",
+    "The denominator here includes hafnium atoms. A vacancy fraction counts all available oxygen sites instead. Imagine removing one oxygen atom from a group of two Hf and four O atoms. Three of the five remaining atoms are oxygen, or 60%, while one site in four is empty, or 25%. Applying this counting rule to the reported oxygen fractions does not reproduce the paper’s vacancy range. We use the measured oxygen fractions and their spatial variation here.{sun}",
+    "Sun and colleagues proposed that electrons hop between isolated defects at intermediate resistance. At low resistance, a greater oxygen deficiency opens up more continuous routes for electrons. At R8 the current was indeed nearly proportional to voltage. But the cross sections came from separate devices. They cannot tell us the order in which oxygen moved within a single cell.{sun}",
+    "## Tracking oxygen and heat separately",
+    "To trace oxygen motion, apply a voltage to a small area and leave the neighboring film untouched for comparison. Flynn-Hepford and colleagues used a conducting tip to bias selected regions of a tantalum-based film. They then used ions to sputter away the surface a little at a time, sorting the ejected ions by mass to locate oxygen-bearing species at different depths.{fly}",
+    "With a positive surface bias of 0.25 V they detected no oxygen movement. At 0.5–1 V, the distribution suggested that oxygen had migrated toward the positive surface. Reversing polarity caused parts of the film to break down. A change of sign gives no guarantee that the ions will simply retrace their steps.{fly}",
+    "Heat can tell us where current flows while the cell is operating. Deshmukh and colleagues scanned the top of a hafnium oxide device with a tiny thermometer on a probe as current passed through the cell. In the low-resistance state they found a small patch warmer than its surroundings.{hot}",
+    "@rrheat",
+    "Heat spreads sideways in the electrode on its way to the surface. The width of the hot patch therefore gives no direct measure of filament diameter. Electrode thickness, thermal conductivity and the resistance to heat flow across the filament–electrode interface all affect what the probe sees.{hot west}",
+    "The team modeled heat generation and transport inside the cell to match both the measured surface temperature profile and the electrical resistance. At about 100 µW, a filament diameter of about 4 nm fit the data for a titanium nitride top electrode and about 13 nm for a single layer of graphene. Both diameters are model estimates.{hot}",
+    "Let us borrow those diameters and concentrate the same power into paths of different widths. A cylinder of diameter d has cross-sectional area A.{hot}",
+    "=rrarea",
+    "Assume the current I is uniform across that area and power P becomes heat uniformly along a length L. The current density J and the rate of heat generation per unit volume q then follow, in A/m² and W/m³ respectively.",
+    "=rrdensity",
+    "Fix the power at 100 µW and suppose it all dissipates in a cylinder 5 nm long. Vary the diameter and compare the concentration of heat generation with that in a 13 nm cylinder.{hot}",
+    "@rrlocal",
+    "At 4 nm, the power per unit volume is about 10.6 times as high. At fixed power and length it varies inversely with diameter squared. Does the temperature rise also increase by a factor of 10.6?",
+    "Once the flow of heat settles, heat loss balances generation. Let ΔT be the temperature difference between the source and its surroundings and R the thermal resistance between them, in K/W.{hot west}",
+    "=rrrise",
+    "At a given power the thermal resistance determines the temperature rise. Narrow ends impede heat loss, but the fraction escaping sideways into the oxide changes too. In a model calibrated to surface temperatures, West and colleagues predicted a smaller resistance change on the first reset pulse under a more thermally conductive coating. Even the wires and protective layers can affect programming.{west hot}",
+    "## What did the oxide remember?",
+    "Some hafnium oxides let a voltage switch the direction of polarization and thereby alter conduction. In a ferroelectric tunnel junction, polarization changes the interfacial charge and the barrier electrons must tunnel through. As in a filamentary cell, two resistance states can persist after the voltage is removed.{ft}",
+    "Both processes can even occur within one device. In a junction containing zirconium and hafnium oxide, You and colleagues reported a two-step rise in current. They attributed the first step to polarization switching and the second, at a higher field, to redistribution of oxygen vacancies.{you}",
+    "One test would be to increase the write voltage in steps, measuring the charge associated with polarization reversal and mapping local current after each write. If the switched charge levels off while current keeps growing at one spot, we have a reason to compare its oxygen profile with its neighbors. A hot spot alone cannot identify the defects responsible.{you hot fly}",
+    "## Why oxidize the sidewalls?",
+    "Return to the tantalum oxide cell. Excess oxygen left at the sidewalls after processing can diffuse toward a filament and fill vacancies there. A path near the edge leaves oxygen less distance to travel. A cell written to conduct well can gradually lose that ability.{pa}",
+    "The group protected the sidewalls against excess oxidation during subsequent heat treatment. But before forming, they deliberately used reactive oxygen to make just the regions near the sides highly resistive. That confined the first conducting path to the middle. Scanning an electron beam and imaging the current collected at an electrode confirmed that filaments formed near the center.{pa}",
+    "The team cycled a 2 Mbit prototype array 10,000 times and confirmed that data remained readable after accelerated heating equivalent to ten years at 85 °C. By choosing when and how far oxygen could enter, they separated the current path from the places where oxygen could reach it later.{pa}",
+    "Now put one of these cells at every crossing of two sets of wires. When we bias a particular cell, how can we tell its current apart from current taking a detour through its neighbors?"
+  ],
+  "figures": {
+    "rrsites": {
+      "kind": "diagram",
+      "title": [
+        "酸素が一つ隣に移るとき",
+        "When an oxygen ion moves one site"
+      ],
+      "caption": [
+        "酸素の位置だけを抜き出した模式図。緑の丸は酸素イオン、破線の丸は空いた位置。上が移動前、下が移動後。",
+        "Only oxygen sites are shown. Green circles mark ions. A dashed circle marks a vacant site. The top row shows the initial state."
+      ],
+      "refs": "pa fly"
+    },
+    "rrlimits": {
+      "kind": "table",
+      "title": [
+        "最初の電流と、その後に書けた段階の数",
+        "How forming current affects the number of levels"
+      ],
+      "args": [
+        [
+          "酸化物|Oxide",
+          "500 µA",
+          "200 µA"
+        ],
+        [
+          [
+            "HfOₓ",
+            "約5|≈5",
+            "約13|≈13"
+          ],
+          [
+            "TaOₓ",
+            "約8|≈8",
+            "約18|≈18"
+          ]
+        ]
+      ],
+      "caption": [
+        "列はフォーミング電流の上限。数値はコンダクタンスの段階数の平均。後続の書き込みはHfOₓで±1.2 V、TaOₓで±1.3 V、どちらも上限350 µA。",
+        "Columns give forming current limits. Entries are mean counts of programmable conductance levels. Subsequent pulses used ±1.2 V for HfOₓ and ±1.3 V for TaOₓ, both limited to 350 µA."
+      ],
+      "refs": "ab"
+    },
+    "rrbridge": {
+      "kind": "diagram",
+      "title": [
+        "結晶の途中に切れ目があるか",
+        "Where does crystalline order end?"
+      ],
+      "caption": [
+        "断面観察を基にした模式図。紫の点列が結晶の連続性、橙が酸素の乏しい領域のイメージ。TaOₓと電極は厚さを縮めた。点の数は空孔数を表さない。",
+        "Schematic based on cross sections. Purple rows indicate crystalline order. Orange suggests an oxygen-poor region. TaOₓ and electrodes are compressed vertically. Dots do not count vacancies."
+      ],
+      "refs": "sun"
+    },
+    "rrheat": {
+      "kind": "diagram",
+      "title": [
+        "表面に届くまでに熱は広がる",
+        "Heat spreads on its way to the surface"
+      ],
+      "caption": [
+        "上は表面の温度上昇の形、下は断面。橙の矢印は熱の流れの一部を示す。曲線は原理を説明するために描いたもの。",
+        "Illustrative surface temperature rise above a cross section. Orange arrows show some of the paths for heat flow. The curve is schematic."
+      ],
+      "refs": "hot west"
+    },
+    "rrlocal": {
+      "kind": "trial",
+      "title": [
+        "同じ電力を細い道に集中させる",
+        "Concentrating the same power in a narrow path"
+      ],
+      "args": [
+        "導電路の直径|Filament diameter",
+        4,
+        13,
+        0.5,
+        4
+      ],
+      "caption": [
+        "100 µW、長さ5 nmで一様に発熱すると仮定。上段は選んだ直径、下段は13 nm。単位は10²⁰ W/m³。局所温度は熱の逃げ方にも依存する。",
+        "Uniform dissipation of 100 µW along 5 nm. Top bar uses the chosen diameter, lower bar 13 nm. Units of 10²⁰ W/m³. Local temperature also depends on heat loss."
+      ],
+      "refs": "hot"
+    }
+  }
+}
