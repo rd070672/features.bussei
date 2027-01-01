@@ -628,7 +628,47 @@ function coatmix(c){
   keyDot(50,254,navy,c('チタン','Titanium'))+keyDot(224,254,cu,c('アルミニウム','Aluminium'))
 }
 
+function sramCell(c){
+ const switchAt=(x,side)=>line(x,154,x+20*side,154,navy,3)+dot(x+20*side,154,4,warm)+
+  line(x+20*side,154,x+47*side,133,warm,3)+dot(x+47*side,154,4,warm)+line(x+47*side,154,x+71*side,154,navy,3)+line(x+32*side,48,x+32*side,127,warm,1.8,guide)
+ const inv=(x,y,dir)=>'<path d="M'+x+' '+(y-25)+'v50l'+(46*dir)+' -25Z" fill="#d6eceb" stroke="'+sea+'" stroke-width="2.5"/>'+dot(x+52*dir,y,6,sea)+dot(x+52*dir,y,3.5,'white')
+ return label(215,24,c('行を選ぶワード線','Row select · wordline'),warm)+line(25,46,405,46,warm,3)+
+  line(33,78,33,224,navy,4)+line(397,78,397,224,navy,4)+switchAt(33,1)+switchAt(397,-1)+
+  path('M104 154H132V101H185M243 101H298V154H326M298 154V203H245M187 203H132V154',navy,3)+
+  inv(185,101,1)+inv(245,203,-1)+arrow(144,101,178,101)+arrow(285,203,252,203)+
+  dot(132,154,6,sea)+dot(298,154,6,purple)+label(151,160,'A',sea,18)+label(278,160,'B',purple,18)+
+  label(128,78,c('低い','Low'),sea,16)+label(299,78,c('高い','High'),purple,16)+
+  label(48,246,c('ビット線','Bitline'))+label(380,246,c('ビット線','Bitline'))+
+  label(215,160,c('保持','Hold'),navy,16)
+}
+function sramWings(c){
+ // Normalized piecewise inverter with a plateau ending at 0.32 V/V.
+ const a=64
+ return label(45,28,c('Bの電圧','Node B'))+label(368,256,c('Aの電圧','Node A'))+
+  arrow(55,246,55,37)+arrow(50,240,284,240)+label(39,247,'0')+label(36,46,'1')+label(255,261,'1')+
+  box(55,40,a,a,'#f7d89a',0)+box(255-a,240-a,a,a,'#f7d89a',0)+
+  path('M55 104H119V40 M191 240V176H255',warm,2,guide)+
+  path('M55 40H119L191 240H255',sea,3.3)+path('M55 40V104L255 176V240',purple,3.3)+
+  dot(55,40,6,navy)+dot(255,240,6,navy)+dot(155,140,6,warm)+
+  label(86,77,'SNM',navy,15)+label(225,212,'SNM',navy,15)+
+  line(276,62,310,62,sea,3)+label(363,68,'A → B',sea)+
+  line(276,96,310,96,purple,3)+label(363,102,'B → A',purple)+
+  dot(292,143,5,navy)+label(310,149,c('安定','Stable'),navy,15,'start')+
+  dot(292,178,5,warm)+label(310,184,c('不安定','Unstable'),warm,15,'start')+
+  label(168,282,c('電源電圧を1とする','Supply voltage = 1'),navy,14)
+}
+function sramWindow(c){
+ return box(164,12,139,170,'#d4eee9',0)+
+  label(110,35,c('電圧差','Bitline gap'),sea)+path('M24 88C80 87 109 77 164 62S310 38 401 37',sea,3)+
+  line(24,62,404,62,navy,1.5,guide)+label(378,81,'ΔV',navy,15)+dot(164,62,5,navy)+
+  label(95,125,c('節点A','Node A'),warm)+path('M24 170C220 170 251 168 303 135S333 102 401 102',warm,3)+
+  dot(303,135,5,navy)+line(164,10,164,182,sea,1.5,guide)+line(303,10,303,182,warm,1.5,guide)+
+  label(233,96,c('読み取れる','Read window'),navy,15)+label(233,117,c('時間帯',''),navy,15)+
+  arrow(20,185,410,185)+label(152,212,c('差を判別','Sense'),sea)+label(307,212,c('反転の境界','Upset limit'),warm)
+}
+
 const views={
+ sramcell:[sramCell,260],srambutterfly:[sramWings,290],sramwindow:[sramWindow,225],
  wcgrain:[wcgrain,290],wcslip:[wcslip,286],copool:[copool,282],cobridge:[cobridge,285],
  coatrake:[coatrake,280],coatmix:[coatmix,275],
  dryweb:[dryweb,300],dryfront:[dryfront,289],calroll:[calroll,288],calstage:[calstage,288],

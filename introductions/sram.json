@@ -1,0 +1,257 @@
+{
+  "summary": [
+    "水滴の輪郭を隣り合う画素の明るさから探します。すぐに使う値を手元に置くSRAMの中では、速く読むための電流が、覚えていた値を変えることがあります。",
+    "Follow a droplet’s edge one pixel to the right. Inside the SRAM that keeps those pixels close to the processor, the current that speeds up a read can also flip the bit."
+  ],
+  "sources": {
+    "intel": [
+      "https://cdrdv2-public.intel.com/821614/356477-Optimization-Reference-Manual-V2-050.pdf#page=39",
+      "Intel · Optimization Reference Manual, vol. 2, 356477-050, Sandy Bridge, Tables 2-5 and 2-6"
+    ],
+    "mit": [
+      "https://news.mit.edu/2017/new-high-capacity-data-caches-more-efficient-1023",
+      "MIT News · Selective memory (2017), tags and cache lookup"
+    ],
+    "dens": [
+      "https://research.tsmc.com/page/memory/4.html",
+      "T.-Y. J. Chang et al. · A 38.1 Mb/mm² SRAM in a 2 nm CMOS nanosheet technology (2025), TSMC research summary"
+    ],
+    "cell": [
+      "https://lirias.kuleuven.be/retrieve/b678ddf6-09eb-46e7-a73d-8c876310fadb",
+      "E. Grossar et al. · Read Stability and Write-Ability Analysis of SRAM Cells for Nanometer Technologies, IEEE JSSC 41 (2006), §II, Figs. 1–3"
+    ],
+    "six": [
+      "https://pages.hmc.edu/harris/class/e158/lect15-sram.pdf#page=6",
+      "D. Harris · Lecture 15, SRAM, slides 6–9, 6T SRAM cell, read and write"
+    ],
+    "delay": [
+      "https://vlsiweb.stanford.edu/alum/pdf/9908_Amrutur___Design_And_Analysis_Of_Fa.pdf#page=68",
+      "B. S. Amrutur · Design and Analysis of Fast Low Power SRAMs (1999), Chapters 4–5, bitline swing and delay"
+    ],
+    "dyn": [
+      "https://www.cecs.uci.edu/~papers/iccad08/PDFs/Papers/05C.1.pdf",
+      "W. Dong et al. · SRAM Dynamic Stability, ICCAD (2008), Figs. 1, 4, wordline pulse width"
+    ],
+    "toh": [
+      "https://people.eecs.berkeley.edu/~bora/Journals/2011/JSSC11-11Seng.pdf",
+      "S. O. Toh et al. · Characterization of Dynamic SRAM Stability in 45 nm CMOS, IEEE JSSC 46 (2011), Figs. 16–18, 21–23"
+    ],
+    "kola": [
+      "https://www.mdpi.com/2079-4991/15/17/1306",
+      "S. R. Kola & Y. Li · Nanomaterials 15, 1306 (2025), TiN work-function model and Fig. 10"
+    ],
+    "assist": [
+      "https://patents.google.com/patent/US20250308584A1/en",
+      "US20250308584A1 · Flexible SRAM cell assist by combining WL and selective SRAM cell supply (2025), read and write assist embodiments"
+    ],
+    "taka": [
+      "https://doi.org/10.1109/VLSITechnologyandCir65830.2026.11577506",
+      "R. Takamatsu et al. · 2 nm 37.4 Mbit/mm² dual-rail SRAM, VLSI Symposium 2026, C29.1, abstract"
+    ],
+    "dram": [
+      "https://people.inf.ethz.ch/omutlu/pub/dram-retention-time-characterization_isca13.pdf",
+      "J. Liu et al. · An Experimental Study of Data Retention Behavior in Modern DRAM Devices, ISCA (2013), Figs. 2 and 7, §4.1"
+    ]
+  },
+  "ja": [
+    "## 一つ右の画素を調べるとき",
+    "水しぶきの写真を画面いっぱいに拡大すると、明るい水滴と暗い背景の境目が見えてくる。コンピューターでこの輪郭を探すには、例えば、ある画素とその左右の画素の明るさを比べればよい。次に、一つ右の画素に移る。比べる三つの値のうち、二つはたった今、使ったばかりだ。",
+    "一度読んだ値を手元に置いておけば、右端の一つを新たに読み込むだけで済む。この小さな例なら、中央処理装置（CPU）の演算器に直結したレジスタに数値を置ける。ところが、上下の画素とも比べたり、別の処理のために同じ行に戻ったりすると、取っておきたい値がどんどん増える。かといって、毎回主記憶から読んでいては、演算器はしばしば手を止める。",
+    "そこでCPUには、主記憶にあるデータの一部を複製しておくキャッシュがある。演算器に近いところから順に、一次、二次と呼ぶ。先ほど使った場所をもう一度読むときだけでなく、そのすぐ隣を初めて読むときにも、キャッシュが役立つ。近くの値をひとまとまりにして運んであるからだ。{intel mit}",
+    "それなら、使う画像を丸ごと入れられるほど一次キャッシュを大きくすればよさそうだ。ところが、たくさんの値を近くに置こうとすると、遠くのセルを読むための配線が長くなり、信号の判定に時間がかかる。その理由は、キャッシュの中でわずか1ビットを読もうとするときに見えてくる。{delay}",
+    "## 64バイトを一緒に運ぶ",
+    "まず、CPUから見た「近さ」を、何回クロックが刻まれるのを待つかで比べてみよう。構成と待ち時間の両方が公表されている、インテルのSandy Bridge世代を例にとる。写真の処理をこのCPUで測った結果ではない。{intel}",
+    "@cachelevels",
+    "一次データキャッシュの32 KiBは、バイトに直すと3万2768バイト。64バイトずつに区切ると512区画ある。この一区画をキャッシュラインという。画素の明るさを1バイトずつ連続して並べ、先頭が区画の境目に合っていれば、一度の補充で横に64画素分が届く。先ほどの三つの画素を一つずつずらして読むとき、区画の内側なら値を取り直さずに済む。{intel}",
+    "どの区画にも自由に値を置く方式では、目的の値があるかを全区画について調べる必要がある。この例では、アドレスから候補を八つに絞れるように512区画を64組に分けてある。どの番地のデータを入れたかを示すタグを調べ、一致すれば、求めた値がそこで見つかったと分かる。これがヒットだ。違う番地でも同じ組ばかりを使えば、ほかの組に空きがあっても追い出しが起こる。{intel mit}",
+    "いま、一次で見つかれば4周期、外れても必ず二次で見つかり、最初から数えて12周期で値が届くとしよう。一次で見つかる割合をh、二つの到着時刻をそれぞれn₁、n₂と書く。先の結果がないと次の番地が決まらない読み出しを繰り返したとき、平均で何周期待つだろう。待ち時間をN周期とする。{intel}",
+    "=cachemean",
+    "一次のヒット率が90％なら4.8周期、95％なら4.4周期だ。ここで、容量を増やせば95％まで上がるが、一次で値を探すのにもう1周期かかると仮定しよう。二次までの合計を12周期に据え置いても、平均は5.35周期になる。一次で見つける機会は増えたのに、待つ時間は長くなった。",
+    "実際のCPUは、待つ間に独立な命令を進めたり、次に必要になりそうな行を先に読んだりできる。したがって、今の計算を写真一枚の処理時間に換算することはできない。確かめるなら、次の番地が直前の読み出し結果で決まるようにし、たどるデータの総量を徐々に増やす。平均待ち時間が跳ね上がる場所を、キャッシュの容量と照らし合わせたい。{intel}",
+    "## 電源がある間、二つの回路が支え合う",
+    "CPUの近くでこうした仕事を担う代表的なメモリが、SRAMだ。頭のSはスタティック、つまり、電源を供給しておけば周期的に書き直さなくても値を保てることを表す。どうやって電圧を保つのか、まず配線をつなぐ前のセルを見てみよう。{six cell}",
+    "@sramcell",
+    "入力が高いときは低い電圧を、低いときは高い電圧を出す回路をインバーターという。一つのインバーターを、電源につながるp型と接地側のn型、二つのトランジスタで作る。入力が低いとp型が電流を通して出力を電源の電位に近づける。入力が高いとn型が働き、出力は接地電位に近づく。{six}",
+    "インバーターを二つ用意し、互いの出力を相手の入力につなぐ。一方の出力をA、他方をBと呼ぼう。Aが低ければBは高く、そのBがAを低く保つ。逆の組み合わせも同じように保てる。低いはずのAに少し電荷が流れ込んでも、Bが十分に高い間は、接地側のトランジスタがその電荷を逃がし、Aを低く戻してくれる。{cell}",
+    "この四つに、AとBを外の配線につなぐスイッチを一つずつ加えると、トランジスタが六つになる。これが6Tセルだ。行を選ぶ一本のワード線が二つのスイッチを開閉する。列には二本のビット線が走り、どちらの電圧が高いかで0と1を区別する。{six}",
+    "六つのトランジスタをどれほど小さくできるかは、もちろん重要だ。TSMCが2025年に公表した2 nm世代の高密度セルは、一つが0.021 µm²だった。面積1 mm²をこの面積だけで割ると、理想的には約4760万ビットを置ける。ところが、同じ報告にあるSRAMの記憶密度は1 mm²当たり3810万ビットだ。{dens}",
+    "比を取ると約80％になる。セルを並べるだけでは、どれを選ぶかも、小さな電圧差をどう読み取るかも決まらない。行を選ぶ回路や信号を増幅する回路、それらをつなぐ配線も含めて一まとまりのメモリを作る。先ほどの数字は、こうした回路を含む面積の大切さを示す。残りの約20％を何に使うかは、回路の配置図がなければ分からない。{dens delay}",
+    "## 読もうとすると、セルの中の電圧も動く",
+    "二本のビット線をあらかじめ同じ高い電位にそろえ、充電用の回路から切り離す。次にワード線を選び、AとBをそれぞれのビット線につなぐ。Aが低い側では、配線に蓄えた電荷がスイッチと接地側のトランジスタを通って抜け始める。Bが高い側のビット線はほとんど下がらない。{six cell}",
+    "二本の差が十分に開いたら、センスアンプと呼ばれる回路で差を増幅して判定する。片方を完全に放電するまで待つ必要はない。片側の配線の電気容量をC、取り出す電流の大きさをI、判定に必要な差をΔVとしよう。もう一方の電位が変わらず、短い時間のうちに電流がほぼ一定なら、差が生じるまでの時間tを見積もれる。{delay}",
+    "=sramtime",
+    "電気容量に電圧の変化を掛けたものは、動かす電荷の量だ。電流は単位時間に運べる電荷の量だから、割り算で時間が出る。試しに、容量を60 fF、必要な差を50 mV、電流を20 µAと置いてみよう。動かす電荷は3 fCで、それを運ぶには150 ps、つまり0.15 nsかかる。",
+    "@sramline",
+    "同じ列に接続するセルを増やすと、配線が長くなるだけでなく、選んでいないセルのスイッチの端子も増える。オフになっていても、端子と周囲との間に電気容量がある。合計が120 fFになれば、同じ電流で差をつくるのに300 psかかる。列を短く分割すれば容量を減らせるが、今度は読み出し回路を何組も置いたり、その出力を選んだりする必要がある。{delay}",
+    "電流を増やせば速くなる。ところが、どのトランジスタで増やすかによって、セルに起きることが違う。読み出しの間、Aは高い電位のビット線につながっている。接続用のスイッチを強くすると、Aには電荷が流れ込みやすい。逆に接地側を強くすれば、流れ込んだ電荷を逃がしやすい。二つの電流の釣り合うところまで、Aの電位が上がる。{cell}",
+    "上がりすぎると、Aを入力とするインバーターがBを引き下げる。すると、Aを低く保っていたトランジスタの働きまで弱くなる。もとの状態へ戻していた二つの回路が、今度は反対の状態に向かって互いを押す。データを読んだだけでセルの値が反転する、読み出し破壊が起こりうる。{cell dyn}",
+    "## どこまで揺らしても元に戻るか",
+    "Aがどこまで上がれば危ういかを調べるには、二つのインバーターの入出力特性を一枚の図に描く。一つはAを入力、Bを出力とする。もう一つはBを入力、Aを出力とするので、こちらは縦横の軸を入れ替える。二つの曲線の交点では、両方の回路が同時に要求する電圧が一致する。{cell dyn}",
+    "@srambutterfly",
+    "両端の交点は、わずかに動かしても戻ってくる安定な状態だ。中央の交点では、ほんの少しのずれが広がり、左右いずれかの状態に落ち着く。左右の羽に収まる最大の正方形を一つずつ描き、二つのうち短い方の辺の長さを読む。これが静的ノイズマージン（SNM）で、一定の妨害電圧にどれだけ耐えられるかを表す。読み出し中の余裕を知るには、ビット線につないだ条件で曲線を描き直さなければならない。{cell dyn}",
+    "設計図では左右を同じ寸法で描いても、実物の羽はぴたりと重なるとは限らない。例えば、ゲート電極に使う窒化チタンは、多数の小さな結晶粒からなる。結晶のどの面が現れるかで表面の電荷の分布が変わり、電子を外へ取り出すための仕事関数が変わる。小さなゲートでは、一つの結晶粒が占める割合が大きくなる。{kola}",
+    "コラとリーは2025年、シリコンの薄いシートをゲートが囲むトランジスタを上下に積む構造を計算した。n型のゲートに使う窒化チタンの二つの結晶方位に、4.53 eVと4.33 eVの仕事関数を割り当てた。局所的に仕事関数が違うと、ゲートに同じ電圧をかけても、その下のシリコンに電子を集める効果にむらができる。{kola}",
+    "仕事関数のほかに寸法や不純物の配置のばらつきも取り入れると、6TセルのSNMの標準偏差は平均値の約6.8％になった。これは複数の変動要因を重ねたシミュレーションの結果だ。二つの仕事関数の差に相当する0.20 Vがそのままセルの左右のしきい値の差になるわけではない。実際にどんな粒がどの割合で並んだかが効く。{kola}",
+    "## 同じセルでも、読む時間で結果が変わる",
+    "実際のワード線がオンになるのはほんの短い間だ。Aの電位が上がり始めても、反対の状態へ移る前に配線から切り離せば、もとに戻れるかもしれない。逆に、短くしすぎると、今度はビット線に十分な差が生じない。セルを壊さない時間と、外から正しく読める時間が重なる範囲を探す必要がある。{dyn toh}",
+    "@sramwindow",
+    "トーらは45 nm世代の試験チップで、行を選ぶパルスの幅を変えて、記憶が反転する限界を測った。失敗が起こりやすいように、セルの電源をワード線とビット線の充電電圧に対して300 mV下げた。論文の図16で観測された反転までの時間の最小値は630 psだった。{toh}",
+    "ここから先ほどの150 psを引けば、安全な時間が480 psあるのだろうか。150 psは仮定した配線だけの計算値で、630 psは特定のチップを厳しい条件に置いたときの実測値だ。この引き算には意味がない。しかも同じチップで20 ns周期の連続読み出しを試すと、一度だけ読む場合に比べ、反転までの時間が最大で約1 ns短くなるセルもあった。{toh}",
+    "そこで、試したいセルに同じ値を書き直すたびに、少しずつ幅の違うパルスを与えて読む。その直後に、あらかじめ安定に読めると確かめた条件に戻してもう一度読む。最初の答えだけが違うなら、増幅する時刻が早すぎた可能性がある。読み直しても反転したままなら、セルの中身が変わった疑いが強い。連続して読むときは、内部の電位が戻る前に次のパルスが届いていないか、間隔を広げて確かめる。さらに、書き込む値を反転させて同じ試験をすれば、左右のどちらが弱いかも探れる。{dyn toh}",
+    "## 書くときには、反転してほしい",
+    "書き込みでは、まさにその反転を起こしたい。二本のビット線を異なる電位にして、一方の高い節点を低く引き下げる。これまでの状態を守る力が強すぎれば、決められた時間内に書き換えられない。読み出しでセルを守るために接続用のスイッチを弱める工夫が、書き込みでは不利になる。{cell six}",
+    "一つの対策は、動作ごとにスイッチの強さを変えることだ。2025年に公開された米国の特許出願では、ワード線と選んだ列の電源電圧を組み合わせて制御する方法が提案された。同じ行にあっても、実際に書き込む列と、ワード線だけが選ばれる列とがある。後者で元の値を壊さないことも書き込みの条件になる。{assist}",
+    "2026年に高松らが報告した2 nm世代の試作SRAM（539 kbit）では、どの行を選んだかに応じてワード線を切る時刻を調節した。読み出しで必要以上にビット線の電圧が動く分を、最も厳しい条件で45％減らした。読み出し時の動的電力の削減率は平均8.5％だった。前者は余分な電圧変化、後者は回路の電力で、比べる対象も集計の仕方も違う。{taka}",
+    "電圧そのものを下げる効果も見ておこう。充放電する容量をC、電源電圧をV、動作周波数をf、一周期当たりの平均充電回数をαとする。電圧がほぼゼロと電源電圧との間を往復する回路なら、充放電に伴う平均電力は次のように見積もれる。{delay}",
+    "=srampower",
+    "ほかの量を変えずに電源電圧を0.8 Vから0.6 Vに下げると、電力は元の約56％になる。ただし、ビット線は電源電圧の一部しか振らず、待機中にも電流が漏れる。さらに電圧を下げると、予定した時刻までに読み出せないセルや書き込めないセルが現れる。動作を保証できる最低電圧を示すには、周波数、温度、試したビット数、何を失敗と数えたかも要る。{delay cell toh}",
+    "水滴の輪郭を一つ右まで追う。そのたびに大きな画像を往復させずに済むのは、近くに小さな複製を置けるからだ。列を短く抑えて配線から抜く電荷を減らせば、記憶を乱す前に値を読み取る余裕も生まれる。",
+    "では、二つのインバーターを使わず、電極に電荷を置くだけで1ビットを持たせたらどうだろう。セルを小さくできる代わりに、少しずつ電荷が逃げても、自力では取り戻せない。次にDRAMで測りたいのは、書いてから読み出せなくなるまで、補給なしで何秒待てるかだ。{dram}"
+  ],
+  "en": [
+    "## Moving one pixel to the right",
+    "Zoom in on a photograph of a splash. There is a sharp boundary between a bright droplet and the dark background. One way to find that edge is to compare the brightness of a pixel with that of its neighbours on either side. Move one pixel to the right. Of the three values you now need, you have just used two.",
+    "Keep those two values close at hand and only the rightmost pixel needs to be fetched. In this tiny example, the registers connected directly to the processor’s arithmetic units will do. Add rows above and below, or revisit a line for another pass over the image, and the list of values worth keeping grows. Going back to main memory every time could leave the processor waiting.",
+    "A cache holds copies of selected data from main memory. The first level, L1, sits closest to the processor core. L2 is the next level out. A cache can help even the first time you read a neighbouring value. It brings nearby values in together.{intel mit}",
+    "Why not make L1 large enough to hold the entire picture? Putting more values within reach can mean longer wires to the more distant cells and more time to determine what they hold. We can see why by following a single bit out of the cache.{delay}",
+    "## Moving 64 bytes at a time",
+    "How close is close? Count the clock cycles a processor has to wait. Intel gives both cache dimensions and load latencies for its Sandy Bridge generation. We will use those specifications as an example. No image processing times were measured on this processor.{intel}",
+    "@cachelevels",
+    "The 32 KiB L1 data cache has 32,768 bytes, enough for 512 blocks of 64 bytes. Each block is called a cache line. Store consecutive pixels as single bytes of brightness, starting at a line boundary, and one fill brings in 64 pixels along a row. Our sliding group of three can move within that line without another fill.{intel}",
+    "If a value can go anywhere in the cache, the hardware has to check every location to decide whether it is present. In this design the 512 lines form 64 sets of eight. The address picks one set, leaving just eight candidates. A tag records which block of addresses a line holds. A match means a hit. Addresses mapping to the same set can force one another out while other sets still have space.{intel mit}",
+    "Suppose a load that hits in L1 takes four cycles. Every miss hits in L2, taking twelve cycles in all. Let h be the L1 hit fraction, and n₁ and n₂ the two arrival times in cycles. For a chain of loads in which each result gives the address of the next, what is the mean wait N in cycles?{intel}",
+    "=cachemean",
+    "At a 90% hit rate, the mean is 4.8 cycles. At 95% it falls to 4.4. Now imagine that increasing capacity gets us to 95% but adds a cycle to an L1 hit. Even if an L2 hit still takes twelve cycles in total, the average rises to 5.35. We find more values in L1 and wait longer.",
+    "A real processor can execute independent instructions while it waits or fetch the next line ahead of time. The arithmetic above cannot predict how long it takes to process a photograph. To test the effect of capacity, make each address depend on the preceding result and gradually increase the amount of data traversed. Compare the jumps in average latency with the sizes of the caches.{intel}",
+    "## Two circuits hold each other in place",
+    "Static random-access memory, or SRAM, is widely used for these caches. Static means that the memory retains a value without periodic refresh as long as power is supplied. Start with the cell disconnected from the lines that carry data in and out.{six cell}",
+    "@sramcell",
+    "An inverter produces a low voltage for a high input and a high voltage for a low input. A CMOS inverter uses two transistors, a p-channel device connected to the supply and an n-channel device connected to ground. With a low input, the p-channel device pulls the output up towards the supply voltage. With a high input, the n-channel device pulls it down towards ground.{six}",
+    "Connect the output of each of two inverters to the input of the other. Call their outputs A and B. If A is low, B is high, keeping A low. The reverse combination also holds. Suppose a little charge flows into A when it should be low. While B remains high enough, the transistor connected to ground drains the charge and restores A to its low level.{cell}",
+    "Add a switch to each output to connect it to an external wire. The total is now six transistors, hence the name 6T cell. A single wordline selects the row by controlling both switches. Two bitlines run along the column. Which one has the higher voltage tells us which bit is stored.{six}",
+    "The area occupied by the six transistors matters. In 2025 TSMC reported a high-density cell measuring 0.021 µm² in a 2 nm process. Dividing one square millimetre by that area gives an ideal density of about 47.6 million bits per square millimetre. The reported SRAM density was 38.1 million.{dens}",
+    "The ratio is about 80%. A grid of cells alone has no way to select a row or detect a small voltage difference. The complete memory block also needs row selection circuits, amplifiers and wires connecting them. The two densities show how significant the extra area can be. We would need the layout to apportion the remaining 20% among these functions.{dens delay}",
+    "## Reading a bit moves the voltage inside the cell",
+    "Charge both bitlines to the same high potential, then disconnect the charging circuit. Select the wordline to connect A and B to their respective bitlines. On the low side, charge from the wire begins to drain through the access switch and the transistor connecting A to ground. The bitline connected to B, the high side, barely moves.{six cell}",
+    "Once the difference is large enough, a sense amplifier amplifies it and decides which side is high. There is no need to discharge one line completely. Call the capacitance of that line C, the magnitude of the discharge current I and the required voltage difference ΔV. If the other line stays at its initial potential and the current is nearly constant over the short interval, we can estimate the time t to reach the required difference.{delay}",
+    "=sramtime",
+    "Capacitance times voltage change gives the charge that must move. Current gives the charge transported per unit time. Dividing one by the other gives a time. Try 60 fF, 50 mV and 20 µA. Moving the required 3 fC takes 150 ps, or 0.15 ns.",
+    "@sramline",
+    "Adding cells to a column extends the wire and connects more transistor terminals to it. Even an off transistor contributes capacitance. If the total rises to 120 fF, the same current needs 300 ps. Splitting the column into shorter segments cuts capacitance but may require several sets of read circuits and a way to select their outputs.{delay}",
+    "More current would be faster. Yet the effect inside the cell depends on which transistor we strengthen. During a read, A connects to a bitline at a high potential. A stronger access transistor lets charge flow in more easily. A stronger pull-down transistor lets it escape more easily. The potential at A rises towards the point where the two currents balance.{cell}",
+    "If it rises too far, the inverter driven by A pulls B down. That weakens the transistor holding A low. The feedback that once restored the original bit can now drive the cell towards the opposite state. A read alone can flip the bit, an event called a read upset.{cell dyn}",
+    "## How far can the voltages move and still recover?",
+    "To see how far A can rise safely, plot both inverters on one set of axes. One takes A as its input and produces B. For the other, B is the input and A the output, so interchange the axes. At each intersection the voltages satisfy both circuits at once.{cell dyn}",
+    "@srambutterfly",
+    "The two outer intersections are stable. A small disturbance dies away. At the middle intersection, a small imbalance grows until the cell settles in one of the two stable states. Fit the largest possible square into each wing of the plot. The shorter of the two side lengths is the static noise margin, or SNM. It measures tolerance to a sustained voltage disturbance. To find the margin during a read, repeat the measurement with the bitlines connected.{cell dyn}",
+    "Identical dimensions on a drawing do not guarantee identical wings in a real cell. Consider titanium nitride in a gate electrode. It consists of small crystalline grains. The exposed crystal plane affects the surface charge distribution and hence the work function, the energy needed to remove an electron. As the gate shrinks, a single grain can cover a larger fraction of it.{kola}",
+    "In 2025 Sekhar Reddy Kola and Yiming Li simulated vertically stacked transistors with gates wrapped around thin silicon sheets. They assigned work functions of 4.53 and 4.33 eV to two orientations of titanium nitride in the n-channel gate. With a spatially varying work function, a single applied gate voltage draws electrons into the underlying silicon unevenly.{kola}",
+    "Including variations in dimensions and dopant positions as well as work function, the standard deviation of the simulated 6T noise margin was about 6.8% of its mean. The work functions differ by an energy corresponding to 0.20 V per elementary charge. That does not imply a 0.20 V mismatch between transistor thresholds. The distribution and relative areas of the grains matter.{kola}",
+    "## The same cell, a different pulse length",
+    "A real wordline turns on only briefly. Even after A begins to rise, the cell may recover if it is disconnected before it switches. Disconnect too soon and the bitlines will have too little voltage difference. The usable interval is the overlap between times that allow reliable sensing and times that leave the stored value intact.{dyn toh}",
+    "@sramwindow",
+    "Seng Oon Toh and colleagues varied the wordline pulse width on a 45 nm test chip to find how long it took a read to flip a bit. To expose weak cells they lowered the cell supply by 300 mV relative to the wordline and bitline precharge levels. The shortest critical pulse width they observed in Fig. 16 was 630 ps.{toh}",
+    "Can we subtract our 150 ps estimate and claim 480 ps of headroom? The estimate covers only a hypothetical bitline. The 630 ps observation comes from a particular chip under deliberately adverse conditions. Subtraction would tell us nothing about its margin. Even on that chip, repeating reads every 20 ns shortened the critical pulse width by as much as 1 ns for some cells compared with a single read.{toh}",
+    "Try restoring the same initial value before each test and varying the read pulse width. Immediately reread the cell under conditions known to be safe. If only the first answer is wrong, sensing may have started too early. If the bit is still flipped, the read probably changed the stored state. Space repeated pulses farther apart to check whether the internal voltages had time to recover. Invert the starting bit and repeat to see which side is more vulnerable.{dyn toh}",
+    "## A write needs the bit to flip",
+    "A write deliberately produces the change that a read must avoid. Drive the bitlines to different potentials and pull the high node down. If the cell holds its old value too firmly, the write may miss its deadline. Weakening the access switches to protect a read can therefore make a write harder.{cell six}",
+    "One approach is to adjust transistor drive strength for each operation. A US patent application published in 2025 describes coordinating the wordline voltage with the supply to selected columns. A row may include both cells being written and cells whose wordline is active even though their columns were not selected. A successful write must preserve those other bits too.{assist}",
+    "In 2026 Ryo Takamatsu and colleagues reported a 539 kbit SRAM macro in a 2 nm process. They adjusted the time at which the wordline turned off according to the row accessed. Under the worst condition, the excess bitline swing fell by 45%. Average dynamic power during reads fell by 8.5%. One figure concerns excess voltage excursion and the other circuit power. They also summarize different operating conditions.{taka}",
+    "What about lowering the supply voltage itself? Let C be the switched capacitance, V the supply voltage, f the operating frequency and α the mean number of charging events per cycle. For a circuit that swings nearly from zero to the supply and back, the following expression estimates mean switching power.{delay}",
+    "=srampower",
+    "With everything else fixed, cutting the supply from 0.8 V to 0.6 V leaves about 56% of the original switching power. A bitline swings over only part of the supply range, though, and leakage persists in standby. Reduce voltage further and some cells will miss the deadline for a read or write. A minimum operating voltage needs a specified frequency, temperature, number of bits tested and definition of failure.{delay cell toh}",
+    "As we follow the edge of a droplet one pixel to the right, nearby copies save us a trip back to the full image. A short column also means less charge to remove from the wire, leaving more time to read the bit before disturbing it.",
+    "What if we replace the two inverters with charge stored on an electrode? The cell can be smaller, but it cannot replenish the charge it slowly loses. The next question, for DRAM, is how long we can wait after a write and still read the value without refreshing it.{dram}"
+  ],
+  "figures": {
+    "cachelevels": {
+      "kind": "table",
+      "title": [
+        "一次と二次で何周期違うか",
+        "A hit in L1 or a trip to L2"
+      ],
+      "args": [
+        [
+          "階層|Level",
+          "容量|Capacity",
+          "ライン長|Line size",
+          "待ち時間|Latency"
+        ],
+        [
+          [
+            "一次・データ|L1 data",
+            "32 KiB",
+            "64 B",
+            "4周期|4 cycles"
+          ],
+          [
+            "二次・共用|L2 unified",
+            "256 KiB",
+            "64 B",
+            "12周期|12 cycles"
+          ]
+        ]
+      ],
+      "caption": [
+        "Sandy Bridgeの仕様例。二次は命令とデータを共有する。表の値は各階層で見つかった場合の遅延で、4と12を足さない。一次は実行ユニット間のデータ転送条件に依存する。",
+        "Sandy Bridge example. L2 holds both instructions and data. These are load latencies for hits at each level, so the two entries are not additive. Core bypass restrictions apply in L1."
+      ],
+      "refs": "intel"
+    },
+    "sramcell": {
+      "kind": "diagram",
+      "title": [
+        "二つのインバーターを輪につなぐ",
+        "Two inverters form a loop"
+      ],
+      "caption": [
+        "三角と小さな丸の組が電圧を反転する回路で、各2個のトランジスタを使う。左右のスイッチを合わせて6個。矢印は信号の伝わる向き。Aが低い場合の保持状態を示した。",
+        "Each triangle with a bubble is an inverter containing two transistors. The two access switches bring the count to six. Arrows indicate signal flow. The cell is holding A low."
+      ],
+      "refs": "cell six"
+    },
+    "sramline": {
+      "kind": "trial",
+      "title": [
+        "配線の容量と読み出し時間",
+        "How much time does extra capacitance cost?"
+      ],
+      "args": [
+        "ビット線の容量|Bitline capacitance",
+        20,
+        180,
+        10,
+        60
+      ],
+      "caption": [
+        "仮定値。電位差50 mV、電流20 µAで一定。行の選択、増幅、出力にかかる時間を含まない。容量は端子と配線を合わせた値。",
+        "Illustration for 50 mV and a constant 20 µA, including capacitance of the wire and terminals. Row selection, amplification and output delays are excluded."
+      ],
+      "refs": "delay"
+    },
+    "srambutterfly": {
+      "kind": "diagram",
+      "title": [
+        "二つの羽に収まる正方形",
+        "A square inside each wing"
+      ],
+      "caption": [
+        "AとBの電圧を電源電圧で割った模式図。二つの入出力特性を折れ線で近似した対称な例。実測値ではない。正方形の一辺に電源電圧を掛けると、ボルト単位の余裕になる。",
+        "Idealized symmetric, piecewise linear characteristics. Both node voltages are divided by the supply. Multiply the side length by the supply to obtain a margin in volts. No measured data are shown."
+      ],
+      "refs": "cell dyn"
+    },
+    "sramwindow": {
+      "kind": "diagram",
+      "title": [
+        "差がつくまで待つ。反転する前に切る",
+        "Wait for a signal, disconnect before an upset"
+      ],
+      "caption": [
+        "読み出し破壊を起こしうるセルの模式図。二つの境界は同じ素子・同じ条件で測る必要がある。波形の高さも時刻も実測値を表さない。",
+        "Schematic timing for a vulnerable cell. Both limits must be measured on the same device under the same conditions. Signal heights and times are illustrative."
+      ],
+      "refs": "dyn toh"
+    }
+  }
+}

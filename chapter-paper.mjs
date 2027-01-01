@@ -22,6 +22,9 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ cachemean:i('N')+eq+i('h')+sub('n',1)+plus+br(one+minus+i('h'))+sub('n',2),
+ sramtime:i('t')+o('≈')+frac(i('C')+i('Δ')+i('V'),i('I')),
+ srampower:i('P')+o('≈')+i('α')+i('C')+sq(i('V'))+i('f'),
  wcfraction:sub('w','C')+eq+frac(sub('M','C'),sub('M','W')+plus+sub('M','C')),
  wchard:i('H')+eq+frac(i('P'),i('A')),
  wcstress:sigma+eq+frac(i('F'),i('A')),
@@ -149,6 +152,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ sramline:[['動かす電荷|Charge moved','0','9 fC'],['差がつくまで|Signal time','0','450 ps']],
  wcpress:[['柱面|Prismatic','0','0.60 µm²'],['底面|Basal','0','0.60 µm²']],
  coflaw:[['応力拡大係数|Stress intensity','0','13 MPa√m'],['進展開始応力|Onset stress','0','2,600 MPa']],
  coatpower:[['1 GPa','0','75 J/m²'],['2 GPa','0','75 J/m²']],

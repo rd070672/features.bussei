@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'sramline':{
+   const q=v*.05,t=q*1000/20
+   return [[v+' fF',q.toFixed(1)+' fC',t.toFixed(0)+' ps'],[q*100/9,t*100/450]]
+  }
   case 'wcpress':{
    const prism=v/29,basal=v/53
    return [[v+' mN',prism.toFixed(3)+' µm²',basal.toFixed(3)+' µm²'],[100*prism/.6,100*basal/.6]]

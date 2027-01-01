@@ -1597,3 +1597,22 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 写真は [Vidar Løkken, Harddrive platters (2006)](https://commons.wikimedia.org/wiki/File:Harddrive_platters.jpg)（Public domain）。表紙にトリミングと紺色の重ね合わせを施した。本文の図・表は独自の模式図と試算で、原著の文章・画像・原表は転載しない。特許は材料構成の例、メーカーの発表は公表段階と試験条件に限る。図1の撮影例とメモリ構成例は別資料。図2の電子数や膜厚に尺度はない。図3は用途・材料の例で、製造元を特定しない。
 
 画像量は4000×3000画素、1値/画素、12または16ビットを8で割り、十進MBで表示。ビット線の電荷共有は漏れなし、電位差0.5 V、容量比1対9と0.5対9。温度差10 Kで保持時間の比はLiuらの図7の近似係数から exp(−0.498) と exp(−0.625)。最初の100 msは説明用の仮定。Luoらの図7は室温20 ℃、1万回消去・書込後の3D MLCの訂正前の値。図4は仮定した2 msにデータ量（MB）を転送速度（GB/s）で割った値（ms）を足す。実機の遅延測定ではない。図5はSuzukiらの8 Vでのパルス回数の違い。Wangらの10 µsでの振幅依存性と区別した。
+
+## 第7回　第1章 第1節　CPUのすぐそばに、なぜ小さなメモリが要るのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/sram/) ／ [English](https://features.bussei.jp/en/memory/sram/)
+
+- [Intel · Optimization Reference Manual, vol. 2, 356477-050, Sandy Bridge, Tables 2-5 and 2-6](https://cdrdv2-public.intel.com/821614/356477-Optimization-Reference-Manual-V2-050.pdf#page=39)
+- [MIT News · Selective memory (2017), tags and cache lookup](https://news.mit.edu/2017/new-high-capacity-data-caches-more-efficient-1023)
+- [T.-Y. J. Chang et al. · A 38.1 Mb/mm² SRAM in a 2 nm CMOS nanosheet technology (2025), TSMC research summary](https://research.tsmc.com/page/memory/4.html)
+- [E. Grossar et al. · Read Stability and Write-Ability Analysis of SRAM Cells for Nanometer Technologies, IEEE JSSC 41 (2006), §II, Figs. 1–3](https://lirias.kuleuven.be/retrieve/b678ddf6-09eb-46e7-a73d-8c876310fadb)
+- [D. Harris · Lecture 15, SRAM, slides 6–9, 6T SRAM cell, read and write](https://pages.hmc.edu/harris/class/e158/lect15-sram.pdf#page=6)
+- [B. S. Amrutur · Design and Analysis of Fast Low Power SRAMs (1999), Chapters 4–5, bitline swing and delay](https://vlsiweb.stanford.edu/alum/pdf/9908_Amrutur___Design_And_Analysis_Of_Fa.pdf#page=68)
+- [W. Dong et al. · SRAM Dynamic Stability, ICCAD (2008), Figs. 1, 4, wordline pulse width](https://www.cecs.uci.edu/~papers/iccad08/PDFs/Papers/05C.1.pdf)
+- [S. O. Toh et al. · Characterization of Dynamic SRAM Stability in 45 nm CMOS, IEEE JSSC 46 (2011), Figs. 16–18, 21–23](https://people.eecs.berkeley.edu/~bora/Journals/2011/JSSC11-11Seng.pdf)
+- [S. R. Kola & Y. Li · Nanomaterials 15, 1306 (2025), TiN work-function model and Fig. 10](https://www.mdpi.com/2079-4991/15/17/1306)
+- [US20250308584A1 · Flexible SRAM cell assist by combining WL and selective SRAM cell supply (2025), read and write assist embodiments](https://patents.google.com/patent/US20250308584A1/en)
+- [R. Takamatsu et al. · 2 nm 37.4 Mbit/mm² dual-rail SRAM, VLSI Symposium 2026, C29.1, abstract](https://doi.org/10.1109/VLSITechnologyandCir65830.2026.11577506)
+- [J. Liu et al. · An Experimental Study of Data Retention Behavior in Modern DRAM Devices, ISCA (2013), Figs. 2 and 7, §4.1](https://people.inf.ethz.ch/omutlu/pub/dram-retention-time-characterization_isca13.pdf)
+
+図1はIntelの表2-5・2-6から同一世代の値を抜粋。条件付き平均は4.8、4.4、5.35周期。セル面積から1,000,000/0.021＝約4762万個、密度との比は0.8001。図2・4・5は原理を示す独自模式図。図3は容量20～180 fF、電位差50 mV、電流20 µA。60 fFなら3 fC、150 ps。Tohらの図16の630 psは300 mV差を設けた読み出し破壊試験で、配線遅延との比較はできない。6.8％はKolaらの計算の相対標準偏差。2026年の試作値はC29.1の要旨、特許は設計例。電圧を下げたときの動的電力比は他条件一定で(0.6/0.8)²＝0.5625。 原著の図表は転載せず、模式図と試算を独自に作成した。

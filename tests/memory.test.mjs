@@ -31,3 +31,29 @@ for(const prefix of ['','en/'])test('Feature 7 links only published articles /'+
    assert.doesNotMatch(read(file),/\/industry\/(heat-assisted-recording|magnetic-tape|nand-flash|optical-discs|phase-change-memory)\//)
  }
 })
+
+// Every chapter grows by one independently checked article, with its own date.
+for (const chapter of issue.chapters) {
+ assert.equal(chapter.dates?.length??0,chapter.articles.length)
+ for(const [index,id] of chapter.articles.entries()){
+  const slug=id.slice(issue.id.length+1)
+  test('Memory article · '+slug,()=>{
+   const data=JSON.parse(readFileSync('introductions/'+slug+'.json','utf8'))
+   const markers=lines=>lines.map(l=>l.startsWith('## ')?'##':/^[@=]/.test(l)?l:l.match(/\{[\w ]+\}$/)?.[0])
+   assert.deepEqual(markers(data.ja),markers(data.en))
+   assert.ok(Object.values(data.figures).filter(f=>f.kind==='diagram').length>=2)
+   const count=data.ja.filter(l=>!/^[@=#]/.test(l)).join('').replace(/\s|\{[^}]*\}/gu,'').length
+   assert.ok(count>=4500&&count<=5500,String(count))
+   assert.match(chapter.dates[index],/^\d{4}-\d\d-\d\d$/)
+   for(const prefix of ['','en/']){
+    const path=prefix+'memory/'+slug+'/'
+    const article=read(path+'index.html').split('<article>')[1].split('</article>')[0]
+    assert.ok(article.includes('<b>'+chapter.dates[index].replaceAll('-','.')+'</b>'))
+    assert.ok(read(prefix+'memory/index.html').includes('href="/'+path+'"'))
+    assert.equal((article.match(/<li id="ref-/g)||[]).length,Object.keys(data.sources).length)
+    assert.doesNotMatch(article,/[。？！.?!\s]<sup class="data-cite"|<\/sup>\s+<sup class="data-cite"|undefined|NaN|editorial\//)
+    for(const name of Object.keys(data.figures))assert.ok(article.includes('id="fig-'+name+'"'))
+   }
+  })
+ }
+}

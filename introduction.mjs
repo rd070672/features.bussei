@@ -85,6 +85,8 @@ export function introduction(page,{t,c,en,href,shareOnX},entry){
  const {id,photo}=page
  const article=entry?.article??page.introArticle
  const lang=en?'en':'ja'
+ const checked=new Date((entry?.date??page.introDate)+'T00:00:00Z')
+ const stamp=locale=>checked.toLocaleDateString(locale,{dateStyle:'long',timeZone:'UTC'})
  const data=JSON.parse(readFileSync(new URL('./introductions/'+(entry?.slug??id)+'.json',import.meta.url),'utf8'))
  const title=t(entry?.title??page.intro), label=t(page.title), description=c(...(data.summary??page.introSummary))
  const toc=c('この記事の目次','In this article')
@@ -121,7 +123,7 @@ export function introduction(page,{t,c,en,href,shareOnX},entry){
  <article><div class="feature-cover"><div class="copy"><div class="kicker" data-number="${entry?entry.index+1:0}"><b>${(entry?.date??page.introDate).replaceAll('-','.')}</b></div><h1>${heading}</h1><p>${esc(description)}</p></div><img src="/${page.art}" width="${photo.width}" height="${photo.height}" alt="${esc(photo[lang])}">${shareOnX(article,title)}</div>
  <div class="column">
  ${sections}
- <aside><h2 id="sources">${c('出典','Sources')}</h2><!--bibliography--><p>${id==='memory'?c('資料は2027年1月1日に確認しました。図表は独自に作成し、条件と計算手順を本文と図注に示しました。','Sources checked on 1 January 2027. The text and captions give the assumptions and calculations behind the original figures.'):c('資料は2026年12月31日に確認しました。図表は独自に作成し、条件と計算手順を本文と図注に示しました。','Sources checked on 31 December 2026. Original diagrams and charts. The text and captions give the assumptions and calculations.')}</p>${credit}</aside>
+ <aside><h2 id="sources">${c('出典','Sources')}</h2><!--bibliography--><p>${id==='memory'?c('資料は'+stamp('ja-JP')+'に確認しました。図表は独自に作成し、条件と計算手順を本文と図注に示しました。','Sources checked on '+stamp('en-GB')+'. The text and captions give the assumptions and calculations behind the original figures.'):c('資料は2026年12月31日に確認しました。図表は独自に作成し、条件と計算手順を本文と図注に示しました。','Sources checked on 31 December 2026. Original diagrams and charts. The text and captions give the assumptions and calculations.')}</p>${credit}</aside>
  <!--article-trail-->
  </div></article></div></main>`}
 }

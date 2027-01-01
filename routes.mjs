@@ -33,7 +33,7 @@ const planned=read('preview-plan.json')
 export const introductions=planned.filter(s=>s.id!=='products'&&s.introArticle)
 for(const s of introductions)add(s.introArticle,s.id+'/introduction')
 export const chapterPages=introductions.flatMap(series=>series.chapters.flatMap((ch,index)=>
-  (ch.articles||[]).map((article,i)=>({series,article,index,date:ch.date,title:ch.topics[i],slug:article.slice(series.id.length+1)}))))
+  (ch.articles||[]).map((article,i)=>({series,article,index,date:ch.dates?.[i]??ch.date,title:ch.topics[i],slug:article.slice(series.id.length+1)}))))
 for(const {series,article,slug} of chapterPages)add(article,series.id+'/'+slug)
 const products=planned.find(s=>s.id==='products')
 export const productIntro={article:products.introArticle,id:'introduction',title:products.intro,intro:true,index:-1}

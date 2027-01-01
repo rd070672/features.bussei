@@ -123,6 +123,7 @@ ai-discovery/uncertainty ai transport heat
 ai-discovery/precursors ai structure heat
 ai-discovery/phase-mixtures ai structure magnets imaging
 ai-discovery/atomic-order ai magnets structure
+memory/sram chips semiconductors interfaces data
 memory/introduction semiconductors interfaces data imaging
 industry/introduction interfaces failure data
 industry/formability steel mechanics structure

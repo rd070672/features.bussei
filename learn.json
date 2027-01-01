@@ -648,5 +648,10 @@
     ["fig-photo-path","電源を切っても写真が残る場所をたどります。","Trace where a photograph survives a power cut."],
     ["fig-charge-cells","電子をどこに閉じ込めるかで何が変わるのでしょうか。","What changes when electrons are confined in different places?"],
     ["fig-readout","しきい値と分極が別々に変わる例を読み解きます。","See how a threshold can shift without a change in polarization."]
+  ],
+  "memory/sram": [
+    ["fig-cachelevels","一次キャッシュを大きくすると必ず速くなりますか。","Does a larger L1 cache always save time?"],
+    ["fig-sramline","配線の容量から読み出しに必要な時間を求めます。","Use bitline capacitance to estimate how long sensing takes."],
+    ["fig-srambutterfly","電圧が揺れても記憶を保てる範囲を図で読みます。","Read the voltage margin for retaining a bit from a pair of curves."]
   ]
 }

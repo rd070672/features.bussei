@@ -340,7 +340,12 @@
           "DRAMは、なぜ何度も電荷を補うのか",
           "HBMは、積み重ねるとなぜ速くなるのか"
         ],
-        "articles": []
+        "articles": [
+          "memory-sram"
+        ],
+        "dates": [
+          "2027-01-01"
+        ]
       },
       {
         "id": "flash",
