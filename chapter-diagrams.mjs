@@ -1548,7 +1548,31 @@ function pnOrigins(c){
  })
 }
 
+function swRead(c){
+ return label(47,99,'0.1 V',navy,17)+line(47,110,47,166,navy,3)+line(47,110,47,55,navy,3)+series(2,j=>{
+  const y=j?166:55,color=j?purple:sea
+  return line(47,y,118,y,color,3)+box(95,y-21,95,42,color)+label(142,y+6,j?'10 µS':'12 µS','#fff',18)+arrow(190,y,291,y,color,3)+label(238,y-11,j?'1.0 µA':'1.2 µA',color,16)+line(291,y,291,111,navy,3)
+ })+dot(291,111,21,navy)+label(291,118,'−','#fff',25)+arrow(312,111,406,111,warm,3)+label(363,98,'+0.2 µA',warm,17)+label(142,21,c('プラス側','Positive'),sea,15)+label(142,207,c('マイナス側','Negative'),purple,15)
+}
+function swError(c){
+ const marks=['000000','012340','000040','000400','004000','040000','000000']
+ return series(42,k=>{
+  const x=k%6,y=Math.floor(k/6)
+  return box(16+29*x,29+29*y,27,27,['#fff','#fff','#e0e5eb','#8c9daa',navy][+marks[y][x]],2)
+ })+path('M40 54h97v35H40Z',warm,3)+line(137,54,204,35,warm,1.7,guide)+line(137,89,204,205,warm,1.7,guide)+label(269,34,'x',navy,18)+label(363,34,'Δw',navy,18)+series(3,j=>{
+  const y=71+j*56
+  return box(208,y-19,36,36,navy,3)+box(210,y-17,32,32,['#fff','#e0e5eb','#8c9daa'][j],2)+label(269,y+4,['0','0.1','0.5'][j])+arrow(296,y,320,y,sea)+label(365,y+5,['0','0.004','0.020'][j],sea,18)
+ })+label(315,234,c('修正量','Weight update'),sea,16)
+}
+function swIon(c){
+ return box(92,18,246,40,purple)+label(215,44,c('書き込み電極','Write gate'),'#fff',17)+box(92,60,246,84,'#e2ddf3',2)+label(215,107,c('電解質','Electrolyte'),purple)+series(2,j=>{
+  const x=j?303:127
+  return arrow(x,j?139:72,x,j?72:139,purple,3)+dot(x,105,8,purple)
+ })+box(43,146,344,43,sea)+label(215,174,c('酸化タングステン','Tungsten oxide'),'#fff',17)+series(2,j=>box(j?341:39,130,50,75,navy,3))+arrow(66,216,366,216,sea,3)+label(215,242,c('読み出し電流','Read current'),sea,16)
+}
+
 const views={
+ swread:[swRead,231],swerror:[swError,256],swion:[swIon,254],
  pncell:[pnCell,265],pntime:[pnTime,262],pnorigins:[pnOrigins,218],
  dvcouple:[dvCouple,238],dvpaired:[dvPaired,239],dvmix:[dvMix,248],
  axplane:[axPlane,235],axorder:[axOrder,269],axpeak:[axPeak,267],

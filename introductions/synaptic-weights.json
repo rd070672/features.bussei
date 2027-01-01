@@ -1,0 +1,262 @@
+{
+  "summary": [
+    "手書きの「7」を「1」と読み違えたら、どの配線の電流をどれだけ変えますか。小さな誤差を結合の強さに反映させる、人工シナプスの書き込みを追います。",
+    "A 7 looks like a 1. Which current should change, and by how much? Follow a small correction from a misread digit to a physical change in an artificial synapse."
+  ],
+  "sources": {
+    "mix": [
+      "https://arxiv.org/abs/2001.11773",
+      "S. R. Nandakumar et al., Mixed-Precision Deep Learning Based on Computational Memory, Frontiers in Neuroscience (2020), Fig. 3 and Appendix A.2"
+    ],
+    "train": [
+      "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2020.00103/full",
+      "T. Gokmen and W. Haensch, Algorithm for Training Neural Networks on Resistive Device Arrays, Front. Neurosci. 14, 103 (2020)"
+    ],
+    "grad": [
+      "https://web.stanford.edu/class/cs168/l/stochDesc16.pdf",
+      "Stanford CS168, The Modern Algorithmic Toolbox, Gradient Descent and Stochastic Gradient Descent, lecture notes (2016)"
+    ],
+    "sn": [
+      "https://www.nature.com/articles/s41467-018-04485-1.pdf",
+      "Signal and noise extraction from analog memory elements for neuromorphic computing, Nature Communications (2018)"
+    ],
+    "pcm": [
+      "https://poplab.stanford.edu/pdfs/Hamid-LowEnergyNNwithPCM-edl24.pdf",
+      "S. B. Hamid et al., Low-Energy Spiking Neural Network Using Ge₄Sb₆Te₇ Phase Change Memory Synapses, IEEE Electron Device Letters 45 (2024), Figs. 1–2"
+    ],
+    "asym": [
+      "https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.767953/pdf",
+      "Impact of Asymmetric Weight Update on Neural Network Training With Tiki-Taka Algorithm, Front. Neurosci. 15, 767953 (2021)"
+    ],
+    "ecram": [
+      "https://www.nature.com/articles/s41467-023-41958-4.pdf",
+      "Open-loop analog programmable electrochemical memory array, Nature Communications (2023), Figs. 1–2, DOI 10.1038/s41467-023-41958-4"
+    ],
+    "mit": [
+      "https://www.mtl.mit.edu/sites/default/files/media/documents/2026/2026AnnualReport_final.pdf",
+      "L. Xu et al., Quantification of Variability and Symmetry of Protonic Electrochemical Random-access Memory for Hardware Neural Network Training, MIT Microsystems Annual Research Report 2026, p. 118"
+    ],
+    "new": [
+      "https://www.nature.com/articles/s41563-026-02689-1",
+      "Organic synapses with programmable linearity for neuromorphic computing, Nature Materials (2026), abstract"
+    ]
+  },
+  "ja": [
+    "## 同じ画素が、次には強く効く",
+    "手書きの「7」を読み取る装置が、横棒の薄い一枚を「1」と間違えた。画像の上の方を拡大すると、ごく薄い灰色の線が残っている。次に似た字を見せたときは、この線をもう少し重く見てほしい。回路の中のどこを、どのくらい変えればよいだろう。",
+    "一つの画素の濃さを電圧に変え、その信号を受ける回路との間に、電流の流れやすさを変えられる素子を置く。同じ濃さでも、次からは少し大きな電流が流れるようにしておく。ある入力が次のニューロンに及ぼす影響を変える、人工シナプスの働きだ。手書き数字の認識を、実際に数十万個の相変化メモリを使って学習させた研究がある。{mix}",
+    "## 入力がなくなった後にも変化を残す",
+    "前節の人工ニューロンでは、小さな刺激を受けるたびに相変化材料の一部が結晶になった。一定のところまで来ると信号を一発送り出し、材料を最初の状態に戻した。今度は、信号を送った後も変化を残しておく。以前の入力に応じて、次の信号の伝わり方が変わる。{sn pcm}",
+    "例えば、素子のコンダクタンスが10 µSで、画素から0.1 Vが届くと、電流は1 µAになる。コンダクタンスを12 µSに書き換えると、同じ入力でも1.2 µA流れる。変化は0.2 µAだ。もっと薄い線から0.02 Vしか来なければ、変わるのは0.04 µA。画素が白くて入力がゼロなら、どれほど結合を強めても電流は増えない。{mix}",
+    "@swread",
+    "ここで一つ問題がある。ある画素が黒いことを、「7」らしさを下げる手掛かりにしたい場合はどうするか。ふつうの抵抗素子では、小さな正の電圧を加えたときに流れる電流の向きは、書き込みだけでは逆にできない。そこで同じ入力を二つの素子に送り、一方の電流からもう一方を引く方法がよく使われる。{mix train}",
+    "=swdiff",
+    "二つのコンダクタンスをプラス側とマイナス側に分け、その差に換算係数を掛けた値が、計算で使う結合の強さ、すなわち重みwだ。係数は電気の単位を計算上の尺度に合わせる。プラス側を増やせば重みは大きくなり、マイナス側を増やせば小さくなる。二つの値が同じなら、両方に電流が流れていても、重みはゼロになる。{mix}",
+    "## 間違えたとき、どの結合を強めるか",
+    "電流を変えられるだけでは、装置は正答に近づかない。ある「7」の横棒を強調しすぎれば、上端に飾りのある「1」を取り違えるかもしれない。どの入力に、どれだけの責任があったかを考えて、修正する方向と大きさを選ぶ規則が要る。{grad train}",
+    "計算を追えるように、一つの出力だけを考えよう。画素ごとの入力xにそれぞれの重みを掛け、足した値を「7」らしさの得点yとする。目標値をtとし、目標との差の二乗を半分にした値を損失と呼ぶ。この例では、損失が小さくなるように重みを変える。{grad}",
+    "=swloss",
+    "一つの重みだけをほんの少し変える。得点の変化は、重みの変化量と、その結合に入る画素の値との積だ。損失を得点で微分すると、得点から目標を引いた値になる。この二つを掛けたものが、その重みに対する損失の傾きだ。傾きと反対向きに歩幅ηを掛けた分だけ動かすと、修正量は次のようになる。{grad mix}",
+    "=swlearn",
+    "目標1に対して得点が0.6、歩幅が0.1だとしよう。横棒が通る画素の入力が0.5なら、重みは0.02増える。隣のごく薄い画素の入力が0.1なら0.004増える。空白には修正を加えない。逆に「1」を見せたとき、目標が0なのに「7」の得点が高ければ、その字で黒かった画素の重みを下げる。",
+    "横棒の画素一つだけを書き換えて同じ画像をもう一度見せると、得点は0.5に0.02を掛けた分だけ増え、0.61になる。損失は0.08から約0.076へ下がる。たった一か所でも、次の読み取りに現れる差まで見通せる。もちろん、まだ見せていない画像でも間違いが減るかどうかは、別に調べる必要がある。",
+    "@swerror",
+    "同じ画素を通る線でも、正解と装置の答えの組み合わせによって、書き込みの向きが逆転する。一枚ごとの修正を重ね、横棒のどこが二つの数字の区別に役立つのかを多くの例から絞り込む。この規則が決めた小数点以下の値を、材料の中でどこまで忠実に積み上げられるだろうか。{train mix}",
+    "## 一回の書き込みは、一目盛りに当たるか",
+    "一発でコンダクタンスが必ず0.02 µS増えるとする。最初が2 µSなら、五十発で3 µS、百発で4 µSだ。横軸を書き込みの回数、縦軸を読み取ったコンダクタンスにして点を打てば、一直線に並ぶ。必要な変化量からパルス数を逆算できる。これが書き込みの線形性だ。{sn ecram}",
+    "ここで、電圧を倍にしたら読み出し電流も倍になる、という第7章の線形性との違いに気をつけたい。あのときは重みを固定して入力を変えた。いまは読み出し電圧を固定したまま、書き込みの回数を増やして重みそのものを変えている。前者が成立しても、後者が成立する保証はない。{sn ecram}",
+    "相変化メモリでは、初めと終わりで結晶が育つ場所の広さが違う。電流が集中する場所も、熱が伝わる経路も変わる。全く同じパルスを与えても、すでに結晶が多くて残りの非晶質が少なければ、次の一発で変えられる量は小さくなり得る。{sn pcm}",
+    "仮に、毎回、上限まで残った分の4％だけ増えるとしよう。上限を4 µS、出発点を2 µSとする。最初の一発では0.08 µS増えるが、3 µSに達したところでの増加は0.04 µS、3.9 µS付近ではわずか0.004 µSになる。上限までの残りが毎回0.96倍になることを使えば、N発目の値を計算できる。{train asym}",
+    "=swsat",
+    "@swsteps",
+    "同じ2 µSから始めても、最初に3 µSに達するのは、直線なら五十発、後半で増え方が鈍るこの例では十七発だ。速く届いた方が優れたシナプスだろうか。3.9 µSを超えた後でさらに0.02 µS増やしたいときには、今度は後者の方が多くのパルスを必要とする。ちょうど3.9 µSから始めれば、五発後は約3.918 µSで、六発目にようやく3.92 µSを超える。どの範囲を学習に使うかで、必要な書き込み回数は変わる。",
+    "## 強めた後に同じ回数だけ弱める",
+    "もう一つの試験は、書き込みの向きを途中で逆にすることだ。強める一発と弱める一発でコンダクタンスが同じ大きさだけ逆向きに変わる性質を、更新の対称性と呼ぶ。増やす側だけがきれいな直線になっていても、減らす側の一歩が小さいと、往復のたびにずれが残る。{train asym}",
+    "@swbalance",
+    "操作図では、強める一発を20 nSとし、弱める一発が20 nSの場合と18 nSの場合を比べる。1 nSは0.001 µSだ。どちらも強めてから弱めるところまでを一往復と数える。後者は百往復すると、出発点から0.20 µS増えてしまう。読み出し電圧が0.1 Vなら、学習規則が差し引きゼロを要求した入力から、余計な電流が20 nAも流れる。",
+    "学習が進んで正解に近づいても、一枚ずつの画像から来る修正の要求はゼロにはならない。「7」の一枚を見て少し強め、次の「1」で少し弱める。大勢として釣り合っている場所が、求めていた重みかもしれない。そこに素子の側から毎回同じ向きの小さな変化が加わると、学習を続けること自体が重みを押し流す。{train asym}",
+    "実際には一歩の大きさも現在の値に依存する。上限に近いほど増やしにくく、下限に近いほど減らしにくければ、往復させるだけで増減の釣り合う位置へ寄っていく。その位置は材料と書き込み条件が決める。画像の見分け方を最もよくする重みと、一致する理由はない。{train}",
+    "確かめるには、よく使う範囲の何点かに初期値をそろえ、そこから強める一発を与えた場合と、同じ初期値から弱める一発を与えた場合を別々に測る。書き込みから読み出しまでの待ち時間もそろえる。読み出しを遅らせた側だけで抵抗が変われば、時間の経過による変化を、パルスの向きによる差と見誤るからだ。{sn pcm}",
+    "## 結晶を育てる操作を、逆向きにできるか",
+    "よく使われるGe₂Sb₂Te₅では、短い加熱を重ねて結晶化を少しずつ進められる。元に戻すには、一部を溶かして急冷し、原子の並びを乱す必要がある。電流の向きを逆にしてもジュール熱は発生する。結晶が育った道筋をそのまま逆にたどることはできず、弱めようとした一発で電流が急に小さくなりやすい。{pcm sn}",
+    "ここで、冒頭の二素子の差が役に立つ。重みを減らしたいときには、マイナス側の素子で結晶を少し育てればよい。ただし、プラス側とマイナス側の両方が限界まで育ってしまえば、差がどれだけ小さくても次の一歩を踏み出せなくなる。差を記録してから、両方を低い値に戻し、同じ差を作り直すなどの手間がかかる。{mix pcm}",
+    "2024年にハミドらは、組成をGe₄Sb₆Te₇に変えた相変化メモリで、増やす側でも減らす側でも、それぞれの向きで同じ波形のパルスを繰り返して段階的に書き換えられることを示した。原著の図1で重ねたのは、一つの素子での十五回の繰り返しだ。両方向に少しずつ動くことは確かめられたが、同じ発数で同じ幅だけ戻るとは限らない。{pcm}",
+    "同じ研究が示した、シナプスを一素子で表すと二素子の場合に比べて画像一枚の判定に使うシナプスの消費エネルギーが約四割になる、という結果はどうか。素子の応答を測り、その特性を組み込んだモデルで神経回路を動かした比較である。ニューロンや配線も含めて実物のチップ全体で六割節電できたとまでは言えない。{pcm}",
+    "## 書く経路と読む経路を分ける",
+    "材料の中で動かすものを変える方法もある。電気化学メモリ、ECRAMでは、二つの電極の間に電流の通る細い層を置き、その上から第三の電極でイオンを出し入れする。書き込みのときには膜の厚さ方向へイオンを動かし、読むときには層に沿って電子の電流を測る。{ecram mit}",
+    "@swion",
+    "2023年に発表された十行十列の素子配列では、酸化タングステンを電流の流れる層に、イットリアで安定化したジルコニアを電解質に使った。パルスのたびに界面を通る酸素イオンの量がそろうことと、酸素の濃度に対して電気伝導率がほぼ直線的に変わること。この二つがそろうと、パルスの回数に対してコンダクタンスもほぼ一定の割合で変わる。{ecram}",
+    "原著の図2には、±5 V、幅100ミリ秒のパルスを増減それぞれ百発ずつ加えたときの応答が示されている。例えば2〜4 µSという範囲を百発で横切るなら、一発の平均は先ほど使った20 nSになる。これは両端から計算した平均である。途中のどの一発も20 nSだったかどうかを調べるには、隣り合う二点の差を、書き込む前の値ごとに集める必要がある。{ecram sn}",
+    "2026年のマサチューセッツ工科大学の研究報告には、別のイオンを使った比較がある。酸化タングステンに水素イオンを出し入れした素子で、コンダクタンスが低い領域における同一素子の繰り返しのばらつきは3％、素子間のばらつきは15〜21％だった。一個で何度もうまく往復できたとしても、大きな配列で隣の素子に同じ電圧を与えれば同じ一歩になるとは限らない。{mit}",
+    "さらに2026年には、光を当てた有機分子の中で正負の電荷が離れる速さを、分子の構造を変えて調整し、刺激を重ねたときの発光の増え方を制御した研究も発表された。こちらの出力は電流ではなく光の強さだ。一発ごとの変化をどこまで均一にできるかという問いは、何を信号にするかを越えて共通している。{new}",
+    "## 一発より小さな修正を捨てずに済む方法",
+    "冒頭で求めた重みの修正量は0.02や0.004だった。材料で実現できる一歩がそれより大きければ、どうしたらよいだろう。小さな要求を毎回ゼロに丸めると、薄い横棒が何度現れても、結合は一向に強まらない。",
+    "ナンダクマールらは、相変化メモリを使った手書き数字の学習実験で、細かな修正量をまずデジタル回路側にためた。重みの尺度で一発に相当する量は0.096、コンダクタンスの平均変化量に直すと0.77 µSだった。たまった量の絶対値が基準を超えると、符号に応じて二つの素子のどちらかに90 µA、50ナノ秒のパルスを書き込む。使った一発分を引き、端数は残しておく。{mix}",
+    "一例として、同じ向きに0.02の修正が五回続けば、合計0.10だ。一発書き込むと0.004が残る。逆向きの要求が途中で混じれば、ためている間に打ち消し合う。すべての計算結果を直ちに原子の並びへ移す必要がなくなる。ただし実際の一発は平均値からずれる。残した端数は計算上の繰り越しで、実際に書き込めた量を毎回測り直した結果ではない。{mix}",
+    "この実験では、19万8,760個の重みを39万7,520個の相変化素子で表し、手書き数字の画像六万枚を三十回繰り返して学習した。学習に使わなかった画像に対する最高正答率は97.73％だった。材料が電流の通りやすさを覚えることと、計算側が間違いをどう直すかを決めて小さな修正を残すこと。その両方が、薄い線を次の判定に生かす仕組みを作っている。{mix}",
+    "ここまでは正しい数字を教え、答えとの差から修正量を求めた。では、二つのニューロンの間を信号が行き来するだけで、どちら向きに書き換えるかを決められるだろうか。次節では、信号が届く順番を入れ替えてみよう。"
+  ],
+  "en": [
+    "## The same pixel carries more weight next time",
+    "A handwriting recognizer mistakes a 7 with a faint top bar for a 1. Zoom in near the top of the image and a light grey line is just visible. We want that line to count a little more the next time a similar digit appears. What should we change in the circuit, and by how much?",
+    "Convert the darkness of a pixel to a voltage and put an adjustable conductor between it and the receiving circuit. Set it so the same shade of grey sends a little more current next time. Changing the influence of an input on the next neuron is what an artificial synapse does. Researchers have trained a handwriting recognizer using hundreds of thousands of phase-change memory cells in hardware.{mix}",
+    "## A change that outlasts the signal",
+    "In the previous article each weak stimulus crystallized a little more material in an artificial neuron. At a certain point it emitted a pulse and returned to its initial state. This time let the change persist after the signal ends. Past inputs can now influence how the next signal travels.{sn pcm}",
+    "With a conductance of 10 µS and a pixel voltage of 0.1 V, the current is 1 µA. Program the conductance to 12 µS and the same input produces 1.2 µA, a change of 0.2 µA. A faint line supplying only 0.02 V sees a change of just 0.04 µA. For a white pixel with zero input, strengthening the connection adds no current at all.{mix}",
+    "@swread",
+    "What if a dark pixel should count against a 7? With a small positive read voltage, programming an ordinary resistive element cannot reverse the direction of current. A common solution is to send the same input to two devices and subtract their currents.{mix train}",
+    "=swdiff",
+    "Call the two conductances the positive and negative branches. Their difference times a scale factor gives the computational weight w. The factor converts electrical units to the scale used in the calculation. Increasing the positive branch raises the weight and increasing the negative branch lowers it. Equal values give zero weight even when both branches carry current.{mix}",
+    "## Which connection should change after a mistake?",
+    "A circuit capable of changing current still needs a reason to change it in a particular direction. Overemphasize the top of one 7 and the system may misread a 1 with a serif. We need a rule for assigning responsibility to each input and choosing the sign and size of each correction.{grad train}",
+    "Consider a single output. Multiply each pixel input x by its weight and add the results to obtain a score y for the digit 7. With target t, take half the squared difference between score and target as the loss. In this example the goal is to reduce that loss.{grad}",
+    "=swloss",
+    "Change just one weight slightly. The score changes by the weight increment times the value of the corresponding pixel. Differentiating the loss with respect to the score gives the score minus the target. The product of these two sensitivities is the slope of the loss with respect to the weight. Take a step of size η times the slope in the opposite direction to obtain the correction.{grad mix}",
+    "=swlearn",
+    "Suppose the target is 1, the score is 0.6 and the learning rate is 0.1. At a pixel on the bar with input 0.5, the weight increases by 0.02. A faint neighbouring pixel with input 0.1 gets an increase of 0.004. Blank space gets none. Conversely, if the digit is a 1 and the score for 7 is high despite a target of zero, weights on dark pixels decrease.",
+    "Update only that one pixel on the bar and present the same image again. The score rises by 0.5 times 0.02 to reach 0.61. The loss falls from 0.08 to about 0.076. We can trace even a single change through to the next readout. Whether errors also decline on previously unseen images requires a separate test.",
+    "@swerror",
+    "Even for a line through the same pixel, the target and the prediction can reverse the direction of programming. Many such corrections help identify which parts of the top bar distinguish the two digits. How faithfully can a physical device accumulate those small fractions?{train mix}",
+    "## Can each pulse count as one division on a scale?",
+    "Suppose every pulse adds exactly 0.02 µS. Starting at 2 µS gives 3 µS after fifty pulses and 4 µS after a hundred. Plot the measured conductance against the number of writes and the points form a straight line. We can work backwards from a desired change to a pulse count. This is linearity of the write response.{sn ecram}",
+    "Compare this with the linearity in Chapter 7, where doubling the voltage doubled the read current. There we kept the weight fixed and varied the input. Here we keep the read voltage fixed, vary the write count and change the weight itself. A device can satisfy one condition without satisfying the other.{sn ecram}",
+    "In phase-change memory, the area available for crystal growth evolves during programming. So do the paths that concentrate current and carry heat away. Once most of the material has crystallized, the same pulse may have less glass left to transform and produce a smaller change.{sn pcm}",
+    "Suppose each pulse closes 4% of the remaining gap to a ceiling of 4 µS. From a starting value of 2 µS the first pulse adds 0.08 µS. At 3 µS the increment is 0.04 µS and near 3.9 µS it is just 0.004 µS. Multiplying the remaining gap by 0.96 at each step gives the conductance after N pulses.{train asym}",
+    "=swsat",
+    "@swsteps",
+    "Starting at 2 µS, the linear device takes fifty pulses to reach 3 µS and the saturating device takes seventeen. Is the faster one a better synapse? Near 3.9 µS the second device needs more pulses to add another 0.02 µS. Starting at exactly 3.9 µS it reaches about 3.918 µS after five pulses and crosses 3.92 µS only on the sixth. The pulse budget depends on the operating range.",
+    "## Strengthen a connection and undo the same number of steps",
+    "Another test reverses the direction of programming. Update symmetry means that one strengthening pulse and one weakening pulse change conductance by equal magnitudes in opposite directions. Even a perfectly straight rising curve leaves a residual after each round trip if the downward steps are smaller.{train asym}",
+    "@swbalance",
+    "In the interactive example each strengthening pulse adds 20 nS. Compare decreases of 20 and 18 nS. One nanosiemens is 0.001 µS. Count an increase followed by a decrease as one pair. After a hundred pairs the second device has gained 0.20 µS. At a read voltage of 0.1 V, a sequence of updates intended to cancel produces an extra 20 nA.",
+    "Even close to a good solution, individual images still call for changes. A particular 7 asks for a small increase and the next 1 for a small decrease. The weight we want may be where such requests balance on average. Add a small device bias in one direction each time and continued training itself can drive the weight away.{train asym}",
+    "In practice, step sizes also depend on the current state. When increases become harder near the top and decreases harder near the bottom, repeated reversals push the device toward the point where the steps balance. Material properties and programming conditions determine that point. There is no reason it should coincide with the weight that best distinguishes the images.{train}",
+    "To test this, prepare the device at several starting values in its working range. Measure one strengthening pulse from each starting value and, separately, one weakening pulse from the same value. Keep the delay before reading fixed. If one direction gets a longer delay, resistance drift can masquerade as a difference between pulse directions.{sn pcm}",
+    "## Can crystal growth run backwards?",
+    "In the common alloy Ge₂Sb₂Te₅, short heating pulses can crystallize the material gradually. Reversing the change requires melting some of the material and quenching it into disorder. Reversing the current still generates Joule heat. The crystal cannot simply retrace its growth path, and a single pulse intended to weaken a connection can sharply reduce the current.{pcm sn}",
+    "This is where a pair of devices helps. To reduce a weight, grow a little more crystal on the negative branch. Once both branches saturate, however, even a tiny difference leaves no room to move. One way to recover is to record the difference, reset both conductances to low values and restore the difference. That takes additional operations.{mix pcm}",
+    "In 2024 Hamid and colleagues changed the composition to Ge₄Sb₆Te₇ and demonstrated gradual updates in both directions using repeated pulses of a fixed shape for each direction. Figure 1 of the paper combines fifteen cycles on a single device. Gradual motion both ways does not guarantee equal excursions for equal pulse counts.{pcm}",
+    "The same study estimated that one device per synapse required about 40% of the synaptic energy per image compared with two. The researchers measured device responses and ran a neural network model incorporating those characteristics. This result cannot establish a 60% saving for a complete physical chip including neurons and wiring.{pcm}",
+    "## Separate paths for writing and reading",
+    "Another approach changes what moves inside the material. In electrochemical random-access memory, or ECRAM, a thin conducting channel connects two electrodes. A third electrode controls ions entering and leaving the channel from above. Writing moves ions through the film thickness. Reading measures electronic current along the channel.{ecram mit}",
+    "@swion",
+    "A ten-by-ten array reported in 2023 used tungsten oxide as the channel and yttria-stabilized zirconia as the electrolyte. Two conditions help make each conductance step similar. Comparable quantities of oxygen ions must cross the interface on each pulse, and conductivity should vary roughly linearly with oxygen concentration.{ecram}",
+    "Figure 2 shows the response to a hundred pulses in each direction at ±5 V and 100 milliseconds per pulse. Traversing a range of 2 to 4 µS in a hundred steps gives an average increment of 20 nS, the value we used earlier. This average uses only the endpoints. To see whether each pulse really gave 20 nS, group the differences between consecutive readings by the value before the write.{ecram sn}",
+    "A 2026 MIT research report describes a different ion. In devices that exchanged protons with tungsten oxide, variation in the low-conductance regime was 3% from cycle to cycle and 15–21% between devices. A unit that retraces its steps repeatedly may still have a neighbour that takes a different step at the same voltage.{mit}",
+    "Also in 2026, researchers varied organic molecular structures to tune the rate of charge separation under illumination and control how emission grew with repeated stimuli. The output was light intensity. The question of uniform increments carries over even when the physical signal changes.{new}",
+    "## Keeping corrections smaller than one pulse",
+    "Our corrections for the handwritten digit were 0.02 and 0.004. What if the smallest practical step in the material is larger? Round each small request to zero and the connection will never strengthen, however often the faint line appears.",
+    "In a digit recognition experiment with phase-change memory, Nandakumar and colleagues first accumulated small corrections digitally. One step represented 0.096 in weight units, corresponding to a mean conductance change of 0.77 µS. When the magnitude of the accumulated correction exceeded the threshold, the sign selected which of two devices received a 90 µA pulse lasting 50 nanoseconds. The system subtracted one step and retained the remainder.{mix}",
+    "Five corrections of 0.02 in the same direction add to 0.10. After one pulse the system carries forward 0.004. Opposite requests can cancel while they accumulate. Only some of the calculated changes have to reach the atomic structure immediately. Individual pulses still depart from the mean. The remainder is digital bookkeeping, independent of any measurement of what each pulse actually wrote.{mix}",
+    "The experiment used 397,520 phase-change devices to represent 198,760 weights and made thirty passes through 60,000 handwritten digits. Peak accuracy on test images held out from training reached 97.73%. The material retains a conductance, while the computing system decides how to correct errors and preserves small adjustments. Together they allow a faint line to affect a future decision.{mix}",
+    "So far, the correct label supplied a target for computing the correction. Could signals passing between two neurons determine the direction of change on their own? Next we will reverse the order in which those signals arrive."
+  ],
+  "figures": {
+    "swread": {
+      "kind": "diagram",
+      "title": [
+        "二つの素子で正負を表す",
+        "Two devices give a signed response"
+      ],
+      "caption": [
+        "同じ0.1 Vを入力。上の素子を12 µS、下を10 µSとした例。二つを入れ替えると差の符号が逆になる。",
+        "An illustrative pair at 0.1 V. Swapping the 12 and 10 µS devices reverses the sign of the difference."
+      ],
+      "refs": "mix train"
+    },
+    "swerror": {
+      "kind": "diagram",
+      "title": [
+        "横棒のどこを書き換えるか",
+        "Which pixels on the bar change the most?"
+      ],
+      "caption": [
+        "濃さの違う三画素を抜き出した例。目標1、得点0.6、学習率0.1。色の濃い画素ほど今回の修正が大きい。",
+        "Three example pixels for a target of 1, a score of 0.6 and a learning rate of 0.1. Darker pixels receive larger corrections here."
+      ],
+      "refs": "grad mix"
+    },
+    "swsteps": {
+      "kind": "table",
+      "title": [
+        "同じ回数で、どこまで書けるか",
+        "Where does a fixed number of pulses take us?"
+      ],
+      "caption": [
+        "出発点は2 µS。毎回0.02 µS増やす場合と、4 µSまでの残りの4％ずつ増やす場合を計算。実測値ではない。",
+        "Calculated from 2 µS using a constant step of 0.02 µS or 4% of the remaining gap to 4 µS. The values are illustrative."
+      ],
+      "refs": "train asym",
+      "args": [
+        [
+          "発数|Pulses",
+          "一定 (µS)|Fixed (µS)",
+          "飽和型 (µS)|Saturating (µS)"
+        ],
+        [
+          [
+            "0",
+            "2.000",
+            "2.000"
+          ],
+          [
+            "1",
+            "2.020",
+            "2.080"
+          ],
+          [
+            "10",
+            "2.200",
+            "2.670"
+          ],
+          [
+            "17",
+            "2.340",
+            "3.001"
+          ],
+          [
+            "50",
+            "3.000",
+            "3.740"
+          ],
+          [
+            "100",
+            "4.000",
+            "3.966"
+          ]
+        ]
+      ]
+    },
+    "swbalance": {
+      "kind": "trial",
+      "title": [
+        "一往復で残る差を積み上げる",
+        "How a small bias builds up"
+      ],
+      "caption": [
+        "強める一発は20 nS。弱める一発を変えて、初期値からの差を比較する。飽和も雑音もない仮想例。",
+        "Each increase is 20 nS. Compare the residual conductance for two different decreases, assuming no saturation or noise."
+      ],
+      "refs": "train asym",
+      "args": [
+        "往復回数|Pulse pairs",
+        0,
+        200,
+        1,
+        100
+      ]
+    },
+    "swion": {
+      "kind": "diagram",
+      "title": [
+        "イオンを出し入れし、横方向の電流を読む",
+        "Ions move vertically and read current flows laterally"
+      ],
+      "caption": [
+        "三端子の電気化学メモリ。紫はイオンの移動方向、緑は読み出し経路。電解質とイオン種は材料の組み合わせで異なる。",
+        "Three-terminal electrochemical memory. Purple marks ionic motion and green the read path. Electrolyte and ion species vary between devices."
+      ],
+      "refs": "ecram mit"
+    }
+  }
+}

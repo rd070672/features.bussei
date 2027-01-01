@@ -788,5 +788,10 @@
     ["fig-pntime","冷めた後にも残る変化は何でしょうか。","Which changes survive cooling?"],
     ["fig-pntrial","結晶が育つ速さから発火までの回数を考えます。","Relate growth speed to the number of pulses before firing."],
     ["fig-pnpaths","結晶のつながり方で電流がどう変わるか比べます。","See how crystal connectivity affects the current."]
+  ],
+  "memory/synaptic-weights": [
+    ["fig-swread","二つの電流の差で重みの符号を表します。","Represent a signed weight with two currents."],
+    ["fig-swsteps","書き込み一発の効果は一定でしょうか。","Does every pulse produce the same change?"],
+    ["fig-swbalance","強めて弱めた後に残るずれを計算します。","Calculate the residual after reversing an update."]
   ]
 }

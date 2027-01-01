@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ swdiff:i('w')+eq+i('α')+br(sub('G','+')+minus+sub('G','−')),
+ swloss:i('y')+eq+sum('j',sub('w','j')+sub('x','j'))+o(',')+i('L')+eq+frac(sq(br(i('t')+minus+i('y'))),two),
+ swlearn:i('Δ')+sub('w','j')+eq+i('η')+br(i('t')+minus+i('y'))+sub('x','j'),
+ swsat:sub('G','N')+eq+sub('G','m')+minus+br(sub('G','m')+minus+sub('G',0))+pow(n('0.96'),i('N')),
  pnheat:i('C')+frac(i('d')+i('Δ')+i('T'),i('d')+i('t'))+eq+i('V')+i('I')+minus+frac(i('Δ')+i('T'),i('R')),
  pncool:i('Δ')+i('T')+br(i('t'))+eq+i('Δ')+i('T')+br(n(0))+exp(minus+frac(i('t'),i('R')+i('C'))),
  pngrow:i('Δ')+i('x')+eq+o('∫')+i('v')+br(i('T')+br(i('t')))+i('d')+i('t'),
@@ -262,6 +266,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ swbalance:[['+20 / −20 nS','0','0.4 µS'],['+20 / −18 nS','0','0.4 µS']],
  pntrial:[['14 nm','0','60'],['21 nm','0','60']],
  dvsearch:[['p = 5%','0','100%'],['p = 0.5%','0','100%']],
  axsweep:[['AND · M','0','32 pA'],['XOR · M','0','32 pA']],

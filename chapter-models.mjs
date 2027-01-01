@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'swbalance':{
+   const d=.002*v
+   return [[String(v),'0.000 µS',d.toFixed(3)+' µS'],[0,v/2]]
+  }
   case 'pntrial':{
    const dt=Math.round(v*10),r=[200,300].map(x=>Math.ceil(x/dt))
    return [[v.toFixed(1)+' ns',...r.map(String)],r.map(x=>100*x/60)]

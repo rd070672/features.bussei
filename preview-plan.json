@@ -525,9 +525,11 @@
           "発火のばらつきは、計算の邪魔になるのか"
         ],
         "articles": [
-          "memory-phase-change-neuron"
+          "memory-phase-change-neuron",
+          "memory-synaptic-weights"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01"
         ]
       },

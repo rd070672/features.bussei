@@ -2080,3 +2080,19 @@ Boseらの図3の温度変化と、総容量10 aFの単一島の例を分離。e
 - [Signal and noise extraction from analog memory elements for neuromorphic computing, Nature Communications (2018)](https://www.nature.com/articles/s41467-018-04485-1.pdf)
 
 Tumaら図2のパルス条件、Pedrettiらの実測手順、Zhouら著者稿図4の計算を別々に記載。操作図の距離は例示、0.7 nm/nsを仮定し整数比で切り上げ。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第9章 第2節　電流の流れやすさを変えると、なぜ学習できるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/synaptic-weights/) ／ [English](https://features.bussei.jp/en/memory/synaptic-weights/)
+
+- [S. R. Nandakumar et al., Mixed-Precision Deep Learning Based on Computational Memory, Frontiers in Neuroscience (2020), Fig. 3 and Appendix A.2](https://arxiv.org/abs/2001.11773)
+- [T. Gokmen and W. Haensch, Algorithm for Training Neural Networks on Resistive Device Arrays, Front. Neurosci. 14, 103 (2020)](https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2020.00103/full)
+- [Stanford CS168, The Modern Algorithmic Toolbox, Gradient Descent and Stochastic Gradient Descent, lecture notes (2016)](https://web.stanford.edu/class/cs168/l/stochDesc16.pdf)
+- [Signal and noise extraction from analog memory elements for neuromorphic computing, Nature Communications (2018)](https://www.nature.com/articles/s41467-018-04485-1.pdf)
+- [S. B. Hamid et al., Low-Energy Spiking Neural Network Using Ge₄Sb₆Te₇ Phase Change Memory Synapses, IEEE Electron Device Letters 45 (2024), Figs. 1–2](https://poplab.stanford.edu/pdfs/Hamid-LowEnergyNNwithPCM-edl24.pdf)
+- [Impact of Asymmetric Weight Update on Neural Network Training With Tiki-Taka Algorithm, Front. Neurosci. 15, 767953 (2021)](https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2021.767953/pdf)
+- [Open-loop analog programmable electrochemical memory array, Nature Communications (2023), Figs. 1–2, DOI 10.1038/s41467-023-41958-4](https://www.nature.com/articles/s41467-023-41958-4.pdf)
+- [L. Xu et al., Quantification of Variability and Symmetry of Protonic Electrochemical Random-access Memory for Hardware Neural Network Training, MIT Microsystems Annual Research Report 2026, p. 118](https://www.mtl.mit.edu/sites/default/files/media/documents/2026/2026AnnualReport_final.pdf)
+- [Organic synapses with programmable linearity for neuromorphic computing, Nature Materials (2026), abstract](https://www.nature.com/articles/s41563-026-02689-1)
+
+2 µS起点の定幅と飽和の例を対比。往復は20/20と20/18 nSで計算。2023年の酸素型と2026年の水素型は別素子。混合精度学習のパルス条件と画像認識はNandakumarらの実験を参照。 原著の図表は転載せず、模式図と試算を独自に作成した。
