@@ -1,0 +1,62 @@
+// Short navigation labels. The full chapter headings come from the issue plans.
+export const chapterLabels={
+  materials:{
+    ore:['鉱物資源','Mineral resources'],
+    economy:['供給と価格','Supply and prices'],
+    climate:['環境と資源循環','Environment and recycling'],
+    power:['エネルギー','Energy']
+  },
+  'nobel-materials':{
+    'light-power':['発光・蓄電・磁気読出し','Light, batteries and magnetic readout'],
+    electrons:['電子の伝導','Electron transport'],
+    bonding:['化学結合と機能','Bonding and function'],
+    structure:['構造の解析','Structure analysis']
+  },
+  future:{
+    generate:['エネルギー生産','Energy production'],
+    delivery:['貯蔵と輸送','Storage and transport'],
+    computing:['計算と通信','Computing and communication'],
+    extremes:['極限環境','Extreme environments']
+  },
+  products:{
+    writing:['筆記具','Writing tools'],
+    kitchen:['断熱と伝熱','Heat transfer'],
+    movement:['変形と衝撃','Deformation and impact'],
+    surfaces:['表面とぬれ','Surface wetting'],
+    smartphone:['スマートフォン','Smartphones']
+  },
+  'ai-discovery':{
+    data:['学習データ','Training data'],
+    prediction:['候補の選定','Candidate selection'],
+    synthesis:['合成と構造解析','Synthesis and structure'],
+    evidence:['発見の検証','Verifying discoveries']
+  },
+  industry:{
+    steel:['自動車用鋼材','Automotive steels'],
+    chips:['半導体加工','Chip fabrication'],
+    ceramics:['電子セラミックス','Electronic ceramics'],
+    composites:['炭素繊維複合材','Carbon fibre composites'],
+    batteries:['車載電池','EV batteries'],
+    cutting:['超硬工具','Carbide tools']
+  },
+  memory:{
+    working:['作業用メモリ','Working memory'],
+    flash:['フラッシュメモリ','Flash memory'],
+    ferroelectrics:['強誘電体メモリ','Ferroelectric memory'],
+    spin:['磁気メモリ','Magnetic memory'],
+    resistance:['抵抗変化と相変化','Resistive and phase-change memory'],
+    archives:['長期保存','Long-term storage'],
+    computing:['メモリ内演算','In-memory computing'],
+    'in-materio':['材料による論理演算','Logic in materials'],
+    neuromorphic:['脳型計算','Neuromorphic computing'],
+    reservoir:['リザバー計算','Reservoir computing']
+  },
+  numbers:{
+    resources:['鉱物資源と供給','Mineral supply'],
+    performance:['物性測定','Property measurements'],
+    products:['材料選択','Materials selection'],
+    history:['発見と技術史','History of technology'],
+    energy:['エネルギーと循環','Energy and recycling'],
+    research:['研究データ','Research data']
+  }
+}

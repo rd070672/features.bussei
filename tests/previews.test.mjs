@@ -18,7 +18,7 @@ for(const prefix of ['','en/'])test('第4〜6回は序章と全章を公開 /'+p
     const main=read(prefix+id+'/index.html').split('<main ')[1].split('</main>')[0]
     assert.equal(readFileSync('dist/'+art).toString('ascii',8,12),'WEBP')
     for(const value of [photo.source,photo.terms,photo.author,photo.license])assert.ok(main.includes(value))
-    const label='<strong>'+(prefix?'Feature '+(i+4):'特集 第'+(i+4)+'回')+'</strong>'
+    const label='<strong>'+(prefix?'Feature '+(i+4):'第'+(i+4)+'回')+'</strong>'
     for(const html of [hub,main]){
       assert.ok(html.includes(label)&&html.includes('src="/'+art+'"'))
     }

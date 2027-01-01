@@ -96,7 +96,7 @@ test('表紙に回名と掲載日を示し、記事一覧は件数を付けず�
     const paths=['metals','nobel','future','products','ai-discovery','industry','memory']
     assert.equal(marks.length,paths.length)
     for(const [i,path] of paths.entries()){
-      const mark=marks[i],label=prefix?'Feature '+(i+1):'特集 第'+(i+1)+'回'
+      const mark=marks[i],label=prefix?'Feature '+(i+1):'第'+(i+1)+'回'
       assert.ok(mark.startsWith('<strong>'+label+'</strong>'))
       assert.doesNotMatch(mark,/テーマ|topics|予告|Preview|公開/)
       const contentsMark=read(prefix+path+'/index.html').match(/<div class="series-mark">(.*?)<\/div>/)[1]

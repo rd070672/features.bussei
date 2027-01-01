@@ -1,3 +1,4 @@
+import {chapterLabels} from './chapter-labels.mjs'
 import {introId,introTitle} from './routes.mjs'
 import {future,futureChapters,futureContents} from './future.mjs'
 import {mineralContents} from './mineral-index.mjs'
@@ -7,9 +8,9 @@ import previews from './preview-plan.json' with {type:'json'}
 // Chapter positions and article numbers are independent of collection names.
 export const collections=[
   {id:'materials',introAnchor:'prologue',title:'金属資源の科学',art:'chuquicamata.webp',
-    description:'鉱山から先端材料、そして資源循環へ。金属の供給を左右する技術と経済を、実験と統計から読み解きます。'},
+    description:'鉱山からリサイクルまで、金属の供給を左右する技術と経済を読み解きます。'},
   {id:'nobel-materials',title:'物質の常識を変えた発見',art:'nobel-cover.webp',
-    description:'ノーベル物理学賞・化学賞に輝いた研究は、物質の見方をどう変えたのか。原著論文の図と実験からたどります。'},
+    description:'ノーベル賞につながった発見を、原著論文の図と実験からたどります。'},
   future,...previews
 ]
 // First article date. Leave issues with only a prospective contents page undated.
@@ -30,7 +31,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
   const [first,second]=collections
   const groups=[minerals,chapters,futureChapters,...previews.map(p=>p.chapters)]
   function mark({id,introDate},i,index){
-    const label=choose(`特集 第${i+1}回`,`Feature ${i+1}`)
+    const label=choose(`第${i+1}回`,`Feature ${i+1}`)
     const firstDate=issueDates[id]??introDate
     const date=index?(hubDates[id]??firstDate):firstDate
     const stamp=date?`<span class="issue-date">${choose('掲載日','Published')} <time datetime="${date}">${date.replaceAll('-','.')}</time></span>`:''
@@ -38,7 +39,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
   }
   const chapter=i=>choose(`第${i+1}章`,`Chapter ${i+1}`)
   const archiveTitle=t(numbers.title)
-  const wrap=s=>choose(s.replace(/(鉱山から|先端材料、|そして|資源循環へ。|金属の供給を|左右する|技術と経済を、|実験と統計から|ノーベル物理学賞・|化学賞に|輝いた研究は、|物質の見方を|どう変えたのか。|原著論文の|図と実験から|つながりを、|元素の産地や|材料の性能、|研究の動向を|物理学賞と|化学賞の|受賞研究を、|原著論文から)/g,'$1<wbr>'),s)
+  const wrap=s=>choose(s.replace(/(鉱山から|リサイクルまで、|金属の供給を|左右する|技術と経済を|ノーベル賞に|つながった|発見を、|原著論文の|図と実験から|核融合炉や|金星探査機で|必要な|材料の性能を、|実験で得た|値と|つながりを、)/g,'$1<wbr>'),s)
   function banner(section,i,index){
     const h=index?'h2':'h1', tag=index?'a':'div'
     const open=index?` href="${href(section.id)}"`:''
@@ -58,7 +59,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
     return `<${tag} class="series-cover ${section.id}"${open}>
       <div class="series-title">
         ${mark(section,i,index)}
-        <${h}>${index&&i===2?wrap(t(section.title)).replace('阻む','阻む<wbr>'):wrap(t(section.title))}</${h}>
+        <${h}>${index&&i===2?t(section.title).replace('阻む','阻む<wbr>'):t(section.title)}</${h}>
         <p>${wrap(t(section.description))}</p>
         ${action}
       </div>
@@ -77,13 +78,15 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
     <div class="series-grid">${collections.map((s,i)=>banner(s,i,true)).join('')}</div>
     ${legacyLinks}
   </main>`
-  function chapterGuide(section,i){
-    const chapters=groups[i]
-    const links=chapters.map((g,j)=>`<a href="#${g.id}">${chapter(j)} ${t(g.name)}</a>`)
+  function chapterGuide(section,chapters){
+    const labels=chapterLabels[section.id]
+    const links=chapters.map((g,j)=>{
+      const short=labels?.[g.id]
+      const name=short?choose(...short):t(g.name)
+      return `<a href="#${g.id}" title="${t(g.name)}"><span>${chapter(j)}</span> ${name}</a>`
+    })
     const label=t('章から探す')
-    if(!section.parts)return `<nav class="jump-links" aria-label="${label}">
-        ${links.join('')}
-      </nav>`
+    if(!section.parts)return `<nav class="jump-links chapter-guide" id="chapters" aria-label="${label}">${links.join('')}</nav>`
 
     const total=1+chapters.reduce((n,ch)=>n+ch.topics.length,0)
     const published=Number(!!section.introArticle)+chapters.reduce((n,ch)=>n+ch.articles.length,0)
@@ -98,25 +101,35 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
         <span>${choose('公開済み '+published+'本（序章を含む）',published+' published, including the introduction')}</span>
         ${remaining?`<span>${choose('追加予定 '+remaining+'本',remaining+' more planned')}</span>`:''}
       </p>
-      <nav class="jump-links chapter-guide" aria-label="${label}">${parts.join('')}</nav>`
+      <nav class="jump-links chapter-guide" id="chapters" aria-label="${label}">${parts.join('')}</nav>`
+  }
+  function otherFeatures(current){
+    const label=choose('ほかの特集','Other features')
+    const links=collections.map((item,j)=>item===current?'':
+      `<a class="${item.id}" href="${href(item.id)}"><span>${choose('第'+(j+1)+'回','Feature '+(j+1))}</span> ${t(item.title)}</a>`)
+    return `<nav class="other-features" aria-label="${label}">
+      <div><strong>${label}</strong><a href="#chapters">${choose('章一覧へ ↑','Back to chapters ↑')}</a></div>
+      <div class="issue-links">${links.join('')}</div>
+      <div><a href="${home}">${t('特集一覧')}</a>${current===numbers?'':`<a href="${href(numbers.id)}">${choose('過去の特集','Past features')}${arrow}</a>`}</div>
+    </nav>`
   }
   function collection(section,i,body){
-    function adjacent(j,lower=false){
-      if(lower&&j===collections.length)return `<a class="next-past" href="${href(numbers.id)}"><small>${choose('過去の特集','Past features')}</small><strong>${archiveTitle}${arrow}</strong></a>`
+    function adjacent(j){
+      if(j===collections.length)return `<a href="${href(numbers.id)}">${choose('過去の特集','Past features')} →</a>`
       const other=collections[j]
       if(!other)return '<span></span>'
       const label=choose('第'+(j+1)+'回','Feature '+(j+1))+' '+t(other.title)
       return '<a href="'+href(other.id)+'">'+(j<i?'← '+label:label+' →')+'</a>'
     }
-    const links=lower=>adjacent(i-1)+'<a href="'+home+'">'+t('特集一覧')+'</a>'+adjacent(i+1,lower)
+    const links=adjacent(i-1)+'<a href="'+home+'">'+t('特集一覧')+'</a>'+adjacent(i+1)
     return `<main class="bussei-frame features collection ${section.id}">
-      <nav class="collection-nav" aria-label="${t('特集一覧')}">${links(false)}</nav>
+      <nav class="collection-nav" aria-label="${t('特集一覧')}">${links}</nav>
       ${banner(section,i,false)}
-      ${chapterGuide(section,i)}
+      ${chapterGuide(section,groups[i])}
       ${section.id==='industry'?legacy('recording','memory',''):''}
       ${i===0?mineralContents(minerals,t,choose,href):''}
       ${body}
-      <nav class="collection-nav lower" aria-label="${t('特集の目次')}">${links(true)}</nav>
+      ${otherFeatures(section)}
     </main>`
   }
   function previewContents(section){
@@ -168,9 +181,9 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
       <div class="numbers-heading"><div><div class="series-mark"><strong>${choose('過去の特集','Past features')}</strong></div>
       <h1>${archiveTitle.replace('数字で読む','数字で読む<wbr>')}</h1>
       <p>${t(numbers.description)}</p></div>${illustration('alloy-space')}</div>
-      <nav class="jump-links" aria-label="${choose('章から探す','Browse by chapter')}">${plan.map((g,i)=>`<a href="#${g.id}"><span>${chapter(i)}</span> ${t(g.name)}</a>`).join('')}</nav>
+      ${chapterGuide(numbers,plan)}
       ${plan.map(library).join('')}
-      <nav class="collection-nav lower"><a href="${home}">← ${t('特集一覧')}</a><a href="#library">${choose('章一覧へ ↑','Back to chapters ↑')}</a></nav>
+      ${otherFeatures(numbers)}
       ${oldChapters}${formerEntries}
     </main>`,
     ...Object.fromEntries(previews.map(s=>[s.id,collection(s,collections.indexOf(s),previewContents(s))])),

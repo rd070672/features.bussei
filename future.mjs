@@ -1,7 +1,7 @@
 import {futureIntro,futureTitle} from './routes.mjs'
 import {readFileSync} from 'node:fs'
 export const futureChapters=JSON.parse(readFileSync(new URL('./future-plan.json',import.meta.url),'utf8'))
-export const future={id:'future',introAnchor:'overview',title:'未来の技術を阻む材料の壁',art:'west-cover.jpg',description:'核融合炉から量子コンピュータ、金星探査機まで。実験で確かめた性能と、実機で求められる条件を比べます。'}
+export const future={id:'future',introAnchor:'overview',title:'未来の技術を阻む材料の壁',art:'west-cover.jpg',description:'核融合炉や金星探査機で必要な材料の性能を、実験で得た値と比べます。'}
 const subjects={heat:'熱',interface:'界面',wear:'劣化',loss:'損失'}
 const topics=futureChapters.flatMap(c=>c.topics)
 const reference=(id,label)=>`<a href="${topics.find(item=>item.id===id).url}">${label} ↗</a>`

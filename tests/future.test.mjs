@@ -7,7 +7,7 @@ const topics=futureChapters.flatMap(c=>c.topics)
 for(const prefix of ['','en/'])test('3特集の回次と掲載日 /'+prefix,()=>{
   const hub=read(prefix+'index.html')
   for(const [i,slug] of ['metals','nobel','future'].entries()){
-    const label='<strong>'+(prefix?'Feature '+(i+1):'特集 第'+(i+1)+'回')+'</strong><span class="issue-date">'
+    const label='<strong>'+(prefix?'Feature '+(i+1):'第'+(i+1)+'回')+'</strong><span class="issue-date">'
     assert.ok(hub.includes(label)&&read(prefix+slug+'/index.html').includes(label))
   }
   for(const path of ['future/','future/introduction/']){

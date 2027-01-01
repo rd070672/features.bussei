@@ -25,7 +25,7 @@ for(const prefix of ['','en/'])test('Feature 7 links only published articles /'+
  assert.ok(previous.includes('id="recording" data-subject href="'+url+'"'))
  assert.doesNotMatch(previous,/class="recording-plans"/)
  for(const html of [hub,page]){
-   assert.ok(html.includes(prefix?'Feature 7':'特集 第7回'))
+   assert.ok(html.includes(prefix?'Feature 7':'第7回'))
    assert.doesNotMatch(html,/公開日未定|Release date to be announced|1月8日 公開予定|Coming 8 January 2027/)
  }
  const body=page.split('<main ')[1].split('</main>')[0]
