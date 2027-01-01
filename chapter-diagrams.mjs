@@ -1161,7 +1161,49 @@ function selPair(c){
  return panel(71,0)+panel(215,1)+panel(359,2)+arrow(113,135,166,135,warm,2.8)+arrow(262,135,314,135,warm,2.8)
 }
 
+function pcPlug(c){
+ const panel=(x,open)=>{
+  const u=x+(open?-27:0),a=x+(open?21:0)
+  return label(x,25,open?c('結晶が残る','Crystal bypass'):c('全面を覆う','Full coverage'),navy,17)+
+   box(x-90,46,180,29,'#a9cada',1)+box(x-90,75,180,91,'#ddd7f3',1)+
+   box(x-30,166,60,49,'#a9cada',1)+
+   '<path d="M'+(u-45)+' 166a45 45 0 0 1 90 0Z" fill="#f1ae6e"/>'+
+   label(x-77,98,'GST',purple,15,'start')+arrow(a,54,a,204,navy,open?4:1.7)+
+   label(x,240,open?c('大きな電流','Larger current'):c('小さな電流','Smaller current'),navy,15)
+ }
+ return panel(108,true)+panel(322,false)
+}
+function pcPulse(c){
+ return line(64,107,398,107,navy,1.5)+line(64,29,64,107,navy,1.5)+
+  line(64,239,398,239,navy,1.5)+line(64,158,64,239,navy,1.5)+
+  label(35,65,'V',navy,18)+label(35,193,'T',navy,18)+
+  line(216,28,216,242,'#9aaec1',1.4,guide)+
+  path('M67 104H94L104 40H216L342 104H396',warm,3.4)+
+  path('M67 104H94L104 40H216L244 104H396',sea,3.3,guide)+
+  path('M67 236H94C102 188 138 163 216 163C268 163 307 222 342 229S381 235 396 235',warm,3.4)+
+  path('M67 236H94C102 188 138 163 216 163C242 163 245 210 266 223S344 236 396 236',sea,3.3,guide)+
+  line(78,131,115,131,sea,3,guide)+label(125,136,c('速い','Fast fall'),sea,15,'start')+
+  line(241,131,278,131,warm,3)+label(288,136,c('遅い','Slow fall'),warm,15,'start')+
+  arrow(75,263,393,263,navy,2)+label(231,284,c('時間','Time'),navy,16)
+}
+function pcRim(c){
+ const panel=(x,late)=>{
+  const d=late?53:77
+  return label(x,27,late?c('しばらく後','Later'):c('成長の初め','Early growth'),navy,17)+
+   box(x-89,46,178,178,'#e1dbf3',3)+dot(x,135,d,'#fae8d2')+
+   series(169,j=>{
+    const a=j%13-6,b=Math.floor(j/13)-6,p=a*13,q=b*13
+    const outer=Math.hypot(p,q)>d
+    const inside=Math.hypot(p+13,q+13)<(late?24:9)||Math.hypot(p-24,q-18)<(late?19:7)
+    const noise=outer||inside?0:3.8
+    return dot(x+p+noise*Math.sin(23*j+1),135+q+noise*Math.sin(7*j),outer||inside?4:3,outer?purple:inside?sea:warm)
+   })
+ }
+ return panel(105,false)+panel(325,true)+arrow(201,135,230,135,navy,2.6)
+}
+
 const views={
+ pcplug:[pcPlug,247],pcpulse:[pcPulse,289],pcrim:[pcRim,246],
  selpath:[selPath,251],selgrid:[selGrid,294],selpair:[selPair,278],
  rrsites:[rrSites,246],rrbridge:[rrBridge,283],rrheat:[rrHeat,282],
  sofork:[soFork,277],soaxes:[soAxes,264],sotilt:[soTilt,258],

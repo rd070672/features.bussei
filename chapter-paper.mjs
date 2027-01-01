@@ -22,6 +22,12 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ pcpower:i('P')+eq+i('V')+i('I')+eq+sq(i('I'))+i('R'),
+ pcbalance:i('C')+frac(i('d')+i('T'),i('d')+i('t'))+eq+i('P')+minus+frac(i('T')+minus+sub('T',0),sub('R','t')),
+ pctau:i('τ')+eq+sub('R','t')+i('C'),
+ pccool:i('T')+br(i('t'))+eq+sub('T',0)+plus+i('Δ')+i('T')+exp(minus+frac(i('t'),i('τ'))),
+ pcfree:i('Δ')+i('G')+eq+n(4)+i('π')+sq(i('r'))+i('γ')+minus+frac(n(4)+i('π')+pow(i('r'),n(3))+i('g'),n(3)),
+ pcenergy:i('E')+eq+'<msubsup><mo>∫</mo><msub><mi>t</mi><mn>1</mn></msub><msub><mi>t</mi><mn>2</mn></msub></msubsup>'+i('V')+br(i('t'))+i('I')+br(i('t'))+'<mi mathvariant="normal">d</mi>'+i('t'),
  selparallel:i('I')+eq+frac(i('V'),i('R'))+plus+frac(i('V'),n(3)+i('r')),
  selleak:sub('I','ℓ')+eq+br(i('N')+minus+one)+i('i'),
  selwindow:sub('V',2)+o('≤')+i('V')+o('&lt;')+two+sub('V',1),
@@ -205,6 +211,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ pctemp:[['τ = 0.5 ns','300 K','900 K'],['τ = 2 ns','300 K','900 K']],
  selcount:[['各2 nA|2 nA each','0','21 µA'],['各5 nA|5 nA each','0','21 µA']],
  rrlocal:[['発熱密度|Power density','0','16'],['基準の発熱密度|Reference','0','16']],
  sowidth:[['電流|Current','0','150%'],['配線の発熱|Track heating','0','150%']],

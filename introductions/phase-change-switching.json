@@ -1,0 +1,255 @@
+{
+  "summary": [
+    "同じように溶かしても、電圧を下げる最後の数ナノ秒で、記録が残るかどうかが変わります。電極へ逃げる熱と結晶が伸びる速さを比べます。",
+    "Even after the same heating pulse, the last few nanoseconds can decide whether a mark survives. How does heat loss to the electrode compete with crystal growth?"
+  ],
+  "sources": {
+    "sb": [
+      "https://doi.org/10.1038/s41563-018-0110-9",
+      "M. Salinga et al., Monatomic phase change memory. Nature Materials 17, 681–685 (2018), Figs. 2b–d and 3a."
+    ],
+    "st": [
+      "https://newsroom.st.com/media-center/press-item.html/p4749.html",
+      "STMicroelectronics, Stellar P3E automotive microcontroller announcement (10 February 2026), xMemory section."
+    ],
+    "th": [
+      "https://doi.org/10.1063/5.0081016",
+      "K. Stern et al., Temperature-dependent thermal resistance of phase change memory. Applied Physics Letters 120, 113501 (2022), Figs. 1–4."
+    ],
+    "el": [
+      "https://doi.org/10.1038/s41467-019-10980-w",
+      "K. Konstantinou et al., Revealing the intrinsic nature of the mid-gap defects in amorphous Ge₂Sb₂Te₅. Nature Communications 10, 3065 (2019)."
+    ],
+    "wave": [
+      "https://doi.org/10.1002/aelm.202100217",
+      "K. Stern et al., Uncovering phase change memory energy limits by sub-nanosecond probing of power dissipation dynamics. Advanced Electronic Materials 7, 2100217 (2021), Figs. 1–4."
+    ],
+    "wu": [
+      "https://doi.org/10.1038/s41467-023-42792-4",
+      "X. Wu, A. I. Khan et al., Novel nanocomposite-superlattices for low energy and high stability nanoscale phase-change memory. Nature Communications (2024), Fig. 1c,d."
+    ],
+    "sim": [
+      "https://doi.org/10.1002/aelm.202500110",
+      "O. Abou El Kheir and M. Bernasconi, Million-atom simulation of the set process in phase change memories at the real device scale. Advanced Electronic Materials (2025), Figs. 2–4, simulations A and B."
+    ],
+    "in": [
+      "https://doi.org/10.1002/aelm.70552",
+      "Gao et al., Self-limited switching femtojoule-class RESET energy estimate in deep-confine In-doped Sb₂Te₃ phase-change memory. Advanced Electronic Materials (2026), Figs. 3–4 and §4.4."
+    ],
+    "nuc": [
+      "https://doi.org/10.1038/s41578-018-0076-x",
+      "W. Zhang et al., Designing crystallization in phase-change materials for universal memory and neuro-inspired computing. Nature Reviews Materials 4, 150–168 (2019), nucleation and growth."
+    ]
+  },
+  "ja": [
+    "## 最後の七ナノ秒で何が変わるか",
+    "電圧をかけて材料を溶かし、電圧を一定に保つ時間を50 nsにそろえる。そこから3 nsかけて電圧をゼロに落とすと、電気を通しにくいガラスが残った。ところが、落とすのに10 nsかけると、結晶だけを通って電流が流れる道が再びつながった。両者の差は、十億分の七秒しかない。{sb}",
+    "これはザリンガらが、結晶になりやすいアンチモンを単体で使い、周囲を100 K、摂氏でおよそ零下173度に冷やして行った実験だ。ピークの電力をそろえて比べると、電圧を緩やかに下げるほど、操作後に測った電気抵抗は小さくなった。{sb}",
+    "ガラスと聞くと窓ガラスを思い浮かべるかもしれない。ここでいうガラスは、液体を冷やしたとき、原子が結晶のように規則正しく並ぶ前に、場所を入れ替える動きが極端に遅くなった固体を指す。窓の向こうが見えるかどうかは関係ない。{sb}",
+    "結晶とガラスを小さな領域で作り分け、電気抵抗の違いで情報を記録するのが相変化メモリ（PCM）である。STマイクロエレクトロニクスが2026年に発表した車載用マイコンStellar P3Eも、電源を切ったあともプログラムを保つために、相変化を利用したメモリを内蔵する。{st}",
+    "ここからは相変化材料の代表例、ゲルマニウム、アンチモン、テルルを原子数で二対二対五の割合に混ぜた合金、Ge₂Sb₂Te₅を使って、電圧を下げる最後の数ナノ秒を考えよう。三元素の頭文字を取ってGSTと書く。この組成は以下で紹介する基礎実験のもので、車載用製品の発表では膜の組成まで公表していない。{th st}",
+    "## どこまで溶かせば電流を遮れるか",
+    "まず、下の電極を細く、その上に広がるGSTの膜を大きく作る。膜の上にはもう一枚の電極がある。上下の電極の間に電流を流すと、下の電極と合金が触れる狭い場所に電流が集まり、そこが特に熱くなる。熱くなる領域を、材料と電極の形で決められる。{th}",
+    "@pcplug",
+    "電流Iが抵抗Rの部分を通るとき、一秒当たりに熱に変わる電気エネルギー、すなわち電力Pは、電圧をVとすれば次のように書ける。電流の単位はアンペア、電圧はボルト、電力はワットだ。{wave}",
+    "=pcpower",
+    "小さな電流で読めば結晶のままだ。強い電流を流して局所的に900 K前後まで温度を上げると、GSTが溶け始める。ここで電流を切る。周囲に熱を奪われ、溶けたところが結晶に戻るより早く冷えれば、電極の先を覆うように非晶質の部分が残る。この高抵抗の状態を作る操作をリセットと呼ぶ。{th wave}",
+    "ガラスのように、原子の並びに長距離の規則性がない構造を非晶質という。非晶質でも、隣り合う原子の結合がなくなったわけではない。結合の相手や角度が場所ごとに違い、同じ並びが遠くまで続かない。電子が特定の原子の近くにとどまりやすい状態も生じる。GSTのガラスの構造を多数計算した研究では、五個の原子と結合したGeの周辺に、電子を捕まえる状態が多く現れた。{el}",
+    "同じ化学組成でも、こうした局所的な結合と、電子が広い範囲を動ける状態の分布が変わる。結晶のときに数kΩだった素子で、ガラスを作ると数百kΩから数MΩになる例がある。数値の隔たりには、材料固有の電気抵抗率に加えて、電流がどの経路を通れるかも効いている。{wave el}",
+    "例えば、電極の片側に結晶のままの細い通り道が一本残ったとする。ガラスを横切る道と結晶を通る道は、電極から見ると並列だ。途中の抵抗が小さい方に電流が集中するので、たくさん溶かしても結晶の道が残っていれば、抵抗は思うように上がらない。逆に電極の先を完全に覆えば、膜の大部分が結晶でも、電流はガラスを横切ることになる。{sb wu}",
+    "ウーらは組成の違う二つの材料、Sb₂Te₃とGe₄Sb₆Te₇を積み重ねて、下の電極の直径が約40 nmの素子を作った。約五千回動作させたあとで断面を観察すると、高抵抗の素子では電極の上にドーム状の非晶質領域があった。低抵抗にした別の素子では、この辺りにも層の境目が見えた。電極の幅と比べながら、変化した場所を特定できる実験だ。{wu}",
+    "## 電圧を切っても、熱は残る",
+    "パルス発生器の画面には、電圧が上がり、一定になり、やがて下がる波形が表示される。これをそのまま材料の温度のグラフだと思うと、どこで間違えるだろう。{sb wave}",
+    "@pcpulse",
+    "初めは電気エネルギーの一部が材料の温度を上げ、残りが周囲へ逃げる。高温になるにつれて、低温の周囲へ逃げる熱が増える。ついに発熱と放熱が等しくなると、電流を流し続けても温度は上がらない。逆に電流を突然止めたときは、たまった熱が外へ流れ出すまで温度が下がりきらない。{wave th}",
+    "熱くなる部分を、どこも同じ温度Tの小さな物体に置き換えてみる。周囲の温度をT₀、この物体の温度を1 K上げるのに必要な熱量を熱容量Cとする。周囲に毎秒1 Jの熱を逃がすのに何Kの温度差が必要かを表す量が熱抵抗Rₜだ。熱抵抗には添字を付け、先ほどの電気抵抗と区別する。{th wave}",
+    "=pcbalance",
+    "左辺は単位時間当たりに物体の内部にたまる熱、右辺は発熱から放熱を引いたものだ。熱容量はJ/K、熱抵抗はK/Wを単位とする。二つを掛けると秒になる。この時間τを熱時定数と呼ぶ。{th wave}",
+    "=pctau",
+    "電力が一定で十分長く待てば、温度上昇は電力と熱抵抗の積になる。電流を止めた瞬間を時刻ゼロとして、そのときに周囲より高かった分をΔTとしよう。熱容量と熱抵抗を一定とすれば、電流を切ったあとの温度は次のように下がる。",
+    "=pccool",
+    "熱時定数と同じ時間がたつと、周囲との温度差は初めの約37%になる。初めの温度を900 K、周囲を300 Kとすれば、そのときの温度は約521 Kだ。以下では、同じ温度まで加熱した二つの素子が、一方は他方の四倍の熱時定数を持つ場合を比べよう。",
+    "@pctemp",
+    "例えば電流を切って1 ns後、熱時定数が0.5 nsなら約381 K、2 nsなら約664 Kである。高温から低温へ向かう途中、仮に800 Kから500 Kまでの区間に注目すると、通過に要する時間はそれぞれ約0.46 nsと約1.83 nsになる。",
+    "ここで選んだ温度区間は、時間の違いを見るための例だ。実際の合金は溶けるときに熱を吸い、結晶に戻るときに熱を出す。熱を伝えやすい部分も、伝えにくい境界もある。計算にはその違いを入れていないので、この二本の温度変化だけでガラスになるかを判定することはできない。{sim th}",
+    "## 内側で結晶が生まれ、外側からも伸びてくる",
+    "融点を少し下回ったところでは、原子はまだ活発に動ける。それでも、液体の中に結晶の小さな集まりができると、すぐに消えることがある。結晶になった分だけ得られる自由エネルギーの利得に対して、結晶と液体の境目を作るために必要なエネルギーが大きいからだ。{nuc}",
+    "球形の結晶を考えれば、利得は体積に、境目を作る負担は表面積に比例する。半径を二倍にすると、利得は八倍、負担は四倍だ。ある大きさを超えた結晶は、さらに大きくなる方が自由エネルギーを下げられる。成長できる大きさの核が初めてできるまでには、待ち時間がある。{nuc}",
+    "この境目の半径を、界面のエネルギーと結晶化のしやすさから見積もってみる。界面を単位面積だけ増やすのに必要なエネルギーをγ、単位体積が結晶になって下がる自由エネルギーの大きさをgとする。球の半径をrとすると、自由エネルギーの変化ΔGは次のようになる。{nuc}",
+    "=pcfree",
+    "右辺の第一項が表面の負担、第二項が体積の利得だ。半径を少し変えても自由エネルギーが変わらない頂点を求めると、臨界半径はγの二倍をgで割った値になる。融点に近づいてgが小さくなるほど、大きな核を作らないと成長が始まらない。{nuc}",
+    "ところが、周囲に溶け残った結晶があれば、その並びに合わせて原子が順々に収まっていく。内側に新しい核ができるのを待つ必要がない。十分に低温になって原子がほとんど動けなくなるまでに、外からどれだけ結晶が伸びるかが、ガラスとして残る領域を左右する。{sb sim}",
+    "@pcrim",
+    "この二通りの進み方は、記録を消して低抵抗に戻すときにも競い合う。ガラスをいったん作ったあと、結晶が成長しやすい温度に加熱して、電流が通りやすい状態に戻す操作をセットと呼ぶ。リセットのときに急いで通り過ぎたい温度域で、今度は時間をかけて原子を並べたい。{sim wave}",
+    "2025年、アブー・エルヘイルとベルナスコーニは、動ける原子約232万個と、位置を固定した原子約47万個を使ったGSTの計算で、セットの過程を追った。結晶の中に半円柱状の非晶質領域を用意し、結晶ができるときに放出される潜熱を、どこで取り去るかを変えた。{sim}",
+    "@pcgrain",
+    "一つ目の計算では、非晶質の領域全体を600 Kに保った。次の計算では、やはり600 Kから出発し、上の電極に接した厚さ3 nmの部分だけを600 Kに保った。後者では内部で出た熱が電極側まで伝わって初めて外へ逃げる。結晶化の途中に内部の温度が上がった。{sim}",
+    "すると内部にできる結晶粒の数は約55個から6個に減った。ところが外側の結晶が伸びる速さは、毎秒7.1 mから8.4 mへと上がった。核がたくさん生まれる条件と、すでにある結晶が速く伸びる条件は同じとは限らない。後者の計算で結晶に戻った原子の約94%は、周囲から育った結晶に入っていた。{sim}",
+    "毎秒8.4 mは一秒で見ると身近な速さだが、1 nsで8.4 nm進む速さでもある。半径十数nmの領域では、わずかな温度履歴の違いが結晶の行き着く先を変える。ただし、ここでの速さはセットを模した計算の値で、溶けた合金を急冷するときに常にこの速さで進むという意味ではない。{sim}",
+    "## 電力を増やしてエネルギーを減らせるか",
+    "電極からの放熱を抑えると、少ない電力で溶かしやすくなる。しかし、熱が逃げにくい場所を作れば、電流を止めたあとも高温が長く続く。そこで注目したいのが、熱が周囲へ広がる前に、必要な場所だけにエネルギーを渡す方法だ。{wave th}",
+    "スターンらは直径約75 nmの穴にGSTを閉じ込めた素子で、操作後の抵抗が100 kΩを超える条件を調べた。パルスの幅を40 nsから6 nsまで短くしても、リセットに必要な電力はほとんど変わらなかった。しかし2 nsほどを下回ると、短くするほど大きな電力が必要になった。{wave}",
+    "0.3 nsのパルスで必要になった電力は、6 ns以上のときの約三倍から四倍だった。一方、使ったエネルギーは6 nsのときのおよそ五分の一だ。電力の大きさと、電力を供給した時間の両方を見ると、なぜこの二つが両立するかがわかる。{wave}",
+    "=pcenergy",
+    "積分の範囲はパルスの開始時刻t₁から終了時刻t₂までだ。電圧と電流はパルスの途中でも変わる。素子に加わった電圧と流れた電流を同じ時刻に測って掛け合わせ、パルス全体にわたって足し上げると、エネルギーEがジュールで求まる。スターンらは配線で失われる電圧を差し引き、素子でのエネルギーを求めた。{wave}",
+    "一方、2026年にガオらが報告した、インジウムを加えたSb₂Te₃の素子では、二十個の素子でリセットに使うエネルギーを見積もり、その分布から平均約15 fJを得た。結晶になった部分が非晶質の中に限られ、電流の通り道を狭くできたと解釈している。{in}",
+    "この研究では、動作中の電流波形を測っていない。書き込み前に0.15 Vで測った抵抗を使い、パルス電圧の二乗をその抵抗で割って電力とし、パルスの半値幅を掛けている。温度や構造の変化で抵抗が下がれば、同じ電圧でも実際の電力は大きくなる。二つの研究の数値を比較するなら、電流を時間に沿って測る条件をそろえたい。{in wave}",
+    "## 冷やすために何を薄くするか",
+    "冒頭のアンチモンの実験で、研究グループは電圧の下げ方に加えて、下地の酸化シリコンの厚さを変えた。酸化シリコンの下には、熱を受け取る大きなシリコン基板がある。厚さ200 nmでは、周囲を100 Kにしても、ガラスがほとんど残らなかった。{sb}",
+    "下地を100 nm、さらに40 nmと薄くすると、同じ電力でも最高温度が下がり、溶ける部分は小さくなった。にもかかわらず、電圧を多少ゆっくり下げてもガラスを残せるようになった。冷却が速くなり、結晶が元の場所まで伸びてくる時間が短くなったからだ。{sb}",
+    "電流でガラスを作るには、電流の道をふさげるだけの範囲を溶かし、結晶が戻ってくる前に熱を逃がせばよい。二つの条件を切り分けるには、電極や下地を変えた試料で、溶けた範囲が同じになるように電力を調節してから、電圧を下げる時間と残ったガラスの厚さの関係を測りたい。",
+    "こうして結晶に戻るのを食い止めたガラスの中で、原子の動きはどこまで止まっているのだろう。明日もう一度、同じ小さな電圧で読んだとき、抵抗は書いた直後と同じだろうか。"
+  ],
+  "en": [
+    "## What changes in the last seven nanoseconds?",
+    "Apply a voltage to melt a material and hold the pulse at its plateau for 50 ns. Bring the voltage down to zero over 3 ns and a poorly conducting glass remains. Take 10 ns instead and a continuous crystalline path for the current forms again. The difference is just seven billionths of a second.{sb}",
+    "Salinga and colleagues ran this experiment on a single element, antimony, which crystallizes readily. They cooled the surroundings to 100 K, about −173 °C. At a given peak power, the more slowly they reduced the voltage, the lower the resistance measured afterward.{sb}",
+    "Glass may bring a windowpane to mind. Here it means a solid formed by cooling a liquid until atoms become very slow to exchange places, before they can form the regular arrangement of a crystal. Whether we can see through it is beside the point.{sb}",
+    "Phase-change memory (PCM) writes a small region as a crystal or a glass and reads the difference in electrical resistance. The Stellar P3E automotive microcontroller that STMicroelectronics announced in 2026 incorporates phase-change memory to retain programs when power is off.{st}",
+    "To explore the final nanoseconds of a pulse, consider an alloy of germanium, antimony and tellurium in an atomic ratio of two to two to five. We will call this model material Ge₂Sb₂Te₅, or GST for short. The automotive product announcement does not specify the film composition.{th st}",
+    "## How much must melt to block a conducting path?",
+    "Make the bottom electrode narrow, spread a wider GST film over it and put a second electrode on top. Current flowing between them crowds into the small contact between the bottom electrode and the alloy. That region gets particularly hot. The shape of the electrodes and material helps determine where heating occurs.{th}",
+    "@pcplug",
+    "When current I flows through a resistance R with voltage V across it, the rate of electrical energy conversion into heat is the power P. We measure current in amperes, voltage in volts and power in watts.{wave}",
+    "=pcpower",
+    "A small read current leaves the crystal intact. Drive enough current to raise the local temperature to around 900 K and GST begins to melt. Now cut the current. If the surroundings take up heat faster than the melt can recrystallize, an amorphous region remains over the tip of the electrode. Creating this high-resistance state is called reset.{th wave}",
+    "A material such as glass with no long-range order in its atomic arrangement is called amorphous. Neighboring atoms still form bonds, but their partners and bond angles vary locally. Some electronic states confine electrons near particular atoms. In calculations on many structural models of GST glass, sites where Ge bonded to five neighbors were a common source of electron traps.{el}",
+    "Even at fixed composition, local bonding and the distribution of states that allow electrons to travel farther can change. Some devices that measure a few kilohms when crystalline reach hundreds of kilohms or even several megohms after glass formation. The contrast depends on both the resistivity of the material and the paths available to the current.{wave el}",
+    "Suppose a thin crystalline path survives on one side of the electrode. From the electrode the paths through glass and crystal appear in parallel. Current favors the lower resistance, so even melting a large volume may do little to raise the resistance if that crystalline bypass survives. Cover the entire electrode tip and the current must cross glass even if most of the film remains crystalline.{sb wu}",
+    "Wu and colleagues stacked two different compounds, Sb₂Te₃ and Ge₄Sb₆Te₇, above a bottom electrode about 40 nm in diameter. After about five thousand cycles, a cross section of a high-resistance device showed an amorphous dome over the electrode. In another device programmed to low resistance, layer boundaries were visible in this region too. The electrode provides a scale for locating the change.{wu}",
+    "## Heat lingers after the voltage goes to zero",
+    "The pulse generator shows a voltage rising, holding steady and then falling. What would we get wrong if we took that trace to be the temperature of the material?{sb wave}",
+    "@pcpulse",
+    "At first, some electrical energy heats the material while the rest escapes. As the material warms, more heat escapes to its cooler surroundings. Once heat loss balances generation, current can keep flowing without raising the temperature further. Conversely, when current stops abruptly, it takes time for the stored heat to escape.{wave th}",
+    "Represent the hot region as a single body at temperature T. Its surroundings are at T₀. The heat needed to warm the body by 1 K is its heat capacity C. The temperature difference needed to transfer 1 joule of heat per second to the surroundings is its thermal resistance Rₜ. The subscript distinguishes it from electrical resistance.{th wave}",
+    "=pcbalance",
+    "The left side gives the rate at which the body stores energy. The right side subtracts heat loss from heat generation. Heat capacity in J/K times thermal resistance in K/W gives a time in seconds, the thermal time constant τ.{th wave}",
+    "=pctau",
+    "At constant power the temperature rise eventually reaches the product of power and thermal resistance. Set time zero to the instant current stops and let ΔT be the excess temperature at that point. For constant heat capacity and thermal resistance, the temperature then falls as follows.",
+    "=pccool",
+    "After one thermal time constant, about 37% of the original temperature difference remains. Starting at 900 K in surroundings at 300 K gives about 521 K at that instant. Compare two devices heated to the same temperature, one with a thermal time constant four times as long as the other.",
+    "@pctemp",
+    "One nanosecond after switch-off, the device with a 0.5 ns time constant is at about 381 K. The one with a 2 ns time constant is still at about 664 K. On the way down, they take about 0.46 ns and 1.83 ns respectively to cross the interval from 800 K to 500 K.",
+    "We chose that interval to illustrate a timing difference. A real alloy absorbs heat on melting and releases it on crystallizing. Some regions conduct heat readily while interfaces can impede its flow. The model leaves those differences out. These two cooling histories alone cannot tell us whether glass will form.{sim th}",
+    "## Crystals can start inside or grow from the rim",
+    "Just below the melting point the atoms are still mobile. Even so, a small cluster of atoms in crystalline order can appear in the liquid only to disappear again. The cost of making a boundary between crystal and liquid can outweigh the free energy gained by crystallizing that volume.{nuc}",
+    "For a spherical crystal, the gain scales with volume and the cost with surface area. Double the radius and the gain increases eightfold while the cost grows fourfold. Above a certain size the crystal can lower the free energy by growing. It can take time for the first nucleus capable of growth to appear.{nuc}",
+    "We can estimate that critical radius from the energy of the interface and the driving force for crystallization. Let γ be the cost per unit area of new interface and g the magnitude of the free energy decrease per unit volume crystallized. For a sphere of radius r the free energy change ΔG is as follows.{nuc}",
+    "=pcfree",
+    "The first term is the surface cost and the second the volume gain. At the peak the slope with respect to radius is zero. This gives a critical radius of twice γ divided by g. As the melting point approaches and g decreases, a larger nucleus is needed to sustain growth.{nuc}",
+    "A surviving crystal at the edge offers a ready-made pattern that atoms can join one by one. Growth can begin without waiting for a new nucleus inside. The distance the rim advances before atoms lose most of their mobility helps determine how much glass survives.{sb sim}",
+    "@pcrim",
+    "These routes also compete when the cell returns to low resistance. Heating the glass to a temperature favorable for crystal growth restores conductivity in a process called set. Now we want to give atoms time to arrange themselves in the very temperature range we hurried through during reset.{sim wave}",
+    "In 2025 Abou El Kheir and Bernasconi simulated set in GST with about 2.32 million mobile atoms and 470,000 atoms held fixed. They placed a semicylindrical amorphous region inside a crystal and varied where they removed the latent heat released by crystallization.{sim}",
+    "@pcgrain",
+    "In the first simulation they held the entire amorphous region at 600 K. In the second they also started at 600 K but held only a 3 nm layer next to the top electrode at that temperature. Heat released inside had to travel to the electrode side to escape. The interior warmed up as crystallization progressed.{sim}",
+    "The number of crystallites that formed inside fell from about 55 to six. Yet the crystal at the rim grew faster, advancing at 8.4 rather than 7.1 meters per second. Conditions that favor many new nuclei need not favor rapid growth of an existing crystal. In the second simulation, about 94% of the atoms that recrystallized joined the crystal growing from the rim.{sim}",
+    "A speed of 8.4 meters per second sounds familiar on a human scale. It also means 8.4 nm in one nanosecond. In a region with a radius of only a few tens of nanometers, a small change in thermal history can change how far the crystal gets. This speed comes from a set simulation. It would vary during a rapid quench from the melt.{sim}",
+    "## Can more power save energy?",
+    "Limiting heat loss to an electrode makes melting possible at lower power. But a region that retains heat also stays hot longer after the current stops. Another strategy is to deliver energy just where it is needed before much heat has time to spread.{wave th}",
+    "Stern and colleagues confined GST in a hole about 75 nm in diameter and looked for conditions giving a final resistance above 100 kΩ. Shortening the pulse from 40 ns to 6 ns made little difference to the required reset power. Below about 2 ns, however, shorter pulses required more power.{wave}",
+    "A 0.3 ns pulse needed about three to four times the power of pulses lasting 6 ns or longer. Yet it used about a fifth of the energy of a 6 ns pulse. Both the power and the time over which it is delivered matter.{wave}",
+    "=pcenergy",
+    "The integration runs from the start of the pulse at t₁ to its end at t₂. Voltage and current can change during the pulse. Multiplying the voltage across the cell by the current at each instant and integrating over time yields the energy E in joules. Stern and colleagues corrected for voltage lost in the wiring to obtain the energy delivered to the cell.{wave}",
+    "In 2026 Gao and colleagues reported a different device using indium-doped Sb₂Te₃. They estimated reset energies for twenty devices and obtained a mean of about 15 fJ from the distribution. They proposed that partial crystallization in an amorphous matrix confined the conducting path.{in}",
+    "The team did not record the current waveform during switching. They estimated power by dividing the squared pulse voltage by the resistance measured beforehand at 0.15 V, then multiplied by the full width at half maximum of the pulse. If heating or structural change lowers the resistance, the actual power at a given voltage rises. A direct comparison would call for time-resolved current measurements in both experiments.{in wave}",
+    "## Which layer should be thinner for faster cooling?",
+    "In the antimony experiment at the start, the team varied the thickness of the underlying silicon oxide as well as the fall time of the pulse. Beneath the oxide was a large silicon substrate that could absorb heat. With 200 nm of oxide, very little glass survived even at an ambient temperature of 100 K.{sb}",
+    "Thinning the oxide to 100 nm and then 40 nm reduced the peak temperature and melt volume at a given power. Even so, glass could now survive a somewhat slower fall in voltage. Faster cooling left less time for the crystal to grow back.{sb}",
+    "Making glass with a current pulse takes two steps. Melt enough material to block the conducting path, then extract heat before the crystal returns. To separate those requirements, we could vary the electrode or underlying layer and adjust power to match the melted volume. We could then measure how the thickness of surviving glass changes with the pulse fall time.",
+    "How still are the atoms in glass whose crystallization we have arrested? If we apply the same small read voltage tomorrow, will we find the same resistance as we did just after writing?"
+  ],
+  "figures": {
+    "pcplug": {
+      "kind": "diagram",
+      "title": [
+        "結晶の通り道が残るか",
+        "Can current bypass the glass?"
+      ],
+      "caption": [
+        "青が電極、紫が結晶、橙がガラス。矢印は読み出すときの主な電流経路を表す。電極の先を覆った場合も小さな電流は流れる。",
+        "Blue electrodes, purple crystal and orange glass. Arrows sketch the main paths during a read. Some current still flows through a complete glass cap."
+      ],
+      "refs": "th wu sb"
+    },
+    "pcpulse": {
+      "kind": "diagram",
+      "title": [
+        "電圧の波形と温度の変化",
+        "Voltage pulses and thermal response"
+      ],
+      "caption": [
+        "電圧を同じ高さから速く下げた場合と遅く下げた場合の模式図。色の対応は上下で共通。温度は電圧を切ったあとも下がり続ける。",
+        "Schematic fast and slow falls from the same voltage plateau. Colors match across panels. Cooling continues after the voltage reaches zero."
+      ],
+      "refs": "sb wave"
+    },
+    "pctemp": {
+      "kind": "trial",
+      "title": [
+        "電流を切ってから何度まで冷えたか",
+        "How far has the temperature fallen?"
+      ],
+      "args": [
+        "経過時間|Elapsed time",
+        0,
+        4,
+        0.1,
+        1
+      ],
+      "caption": [
+        "初め900 K、周囲300 K。棒の左端は300 K。温度に依存しない熱容量と熱抵抗を仮定し、潜熱を省いた計算例。",
+        "Initially 900 K in 300 K surroundings. Bars start at 300 K. The model assumes constant heat capacity and thermal resistance and neglects latent heat."
+      ],
+      "refs": "th wave"
+    },
+    "pcrim": {
+      "kind": "diagram",
+      "title": [
+        "結晶ができる二つの場所",
+        "Two places where crystals grow"
+      ],
+      "caption": [
+        "紫の点列は周囲から伸びる結晶、緑は内部に生まれた結晶粒、橙の点は非晶質の原子。異なる時刻の断面を模式化した。",
+        "Purple rows grow inward from the rim. Green grains form inside. Orange dots mark amorphous atoms. Schematic sections at two times."
+      ],
+      "refs": "sim nuc"
+    },
+    "pcgrain": {
+      "kind": "table",
+      "title": [
+        "熱の逃がし方を変えたGSTの計算",
+        "Changing where heat leaves GST in a simulation"
+      ],
+      "args": [
+        [
+          "比較項目|Quantity",
+          "領域全体|Whole region",
+          "電極側のみ|Near electrode"
+        ],
+        [
+          [
+            "内部の結晶粒|New grains",
+            "約55個|≈55",
+            "6個|6"
+          ],
+          [
+            "外側からの成長|Rim growth",
+            "7.1 m/s",
+            "8.4 m/s"
+          ],
+          [
+            "外側に加わった割合|Share from rim",
+            "88%",
+            "94%"
+          ]
+        ]
+      ],
+      "caption": [
+        "いずれも600 Kから始めたセット過程。列名は温度を固定した場所。割合の分母は計算終了時までに結晶に戻った原子の総数。",
+        "Both set simulations start at 600 K. Column headings specify where temperature was held fixed. Percentages refer to all atoms that had recrystallized by the end."
+      ],
+      "refs": "sim"
+    }
+  }
+}

@@ -723,5 +723,10 @@
     ["fig-selpath","目的のセルを通らない電流をたどります。","Trace a current that bypasses the target."],
     ["fig-selpair","電源を切っても記録が残るのはどちらの膜ですか。","Which film retains its state after power is removed?"],
     ["fig-selcount","行数を変えて一列に集まる電流を調べます。","Change the row count to see how leakage adds up in one column."]
+  ],
+  "memory/phase-change-switching": [
+    ["fig-pcplug","電極のどこをガラスで覆うと電流が減りますか。","Which part of the electrode must glass cover to reduce current?"],
+    ["fig-pctemp","電流を切ったあとの温度を比べます。","Compare temperatures after the current stops."],
+    ["fig-pcgrain","結晶の数と伸びる速さを区別します。","Distinguish the number of new crystals from the speed of growth."]
   ]
 }

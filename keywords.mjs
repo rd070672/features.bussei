@@ -138,6 +138,7 @@ memory/stt-mram chips data interfaces
 memory/sot-mram chips data interfaces
 memory/reram chips semiconductors interfaces data
 memory/selectors chips data semiconductors interfaces
+memory/phase-change-switching chips data interfaces semiconductors
 memory/introduction semiconductors interfaces data imaging
 industry/introduction interfaces failure data
 industry/formability steel mechanics structure

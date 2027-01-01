@@ -1863,3 +1863,19 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [SanDisk Technologies, Cross-point array leakage compensation. US 12,825,330 B2 (8 December 2026), background and claims 1–4.](https://patents.google.com/patent/US12825330B2/en)
 
 図1～3は等価回路、電位固定、ZnTe直列実験の動作を模式化。浮遊端で4×4なら三群の合成抵抗はr/3+r/9+r/3＝7r/9、0.3 Vで38.87または30.39 µA。図4 Wang図3e。図5はVth/2での測定範囲を借りて(N−1)iを試算、1,024行で2.046と5.115 µA。実配線のV/2と区別。電場0.04 V/Å＝0.4 V/nm。10 fF×1 V÷0.1 ns＝100 µAは独自の仮定。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第5章 第3節　電流で溶かした合金を、どうガラスに変えるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/phase-change-switching/) ／ [English](https://features.bussei.jp/en/memory/phase-change-switching/)
+
+- [M. Salinga et al., Monatomic phase change memory. Nature Materials 17, 681–685 (2018), Figs. 2b–d and 3a.](https://doi.org/10.1038/s41563-018-0110-9)
+- [STMicroelectronics, Stellar P3E automotive microcontroller announcement (10 February 2026), xMemory section.](https://newsroom.st.com/media-center/press-item.html/p4749.html)
+- [K. Stern et al., Temperature-dependent thermal resistance of phase change memory. Applied Physics Letters 120, 113501 (2022), Figs. 1–4.](https://doi.org/10.1063/5.0081016)
+- [K. Konstantinou et al., Revealing the intrinsic nature of the mid-gap defects in amorphous Ge₂Sb₂Te₅. Nature Communications 10, 3065 (2019).](https://doi.org/10.1038/s41467-019-10980-w)
+- [K. Stern et al., Uncovering phase change memory energy limits by sub-nanosecond probing of power dissipation dynamics. Advanced Electronic Materials 7, 2100217 (2021), Figs. 1–4.](https://doi.org/10.1002/aelm.202100217)
+- [X. Wu, A. I. Khan et al., Novel nanocomposite-superlattices for low energy and high stability nanoscale phase-change memory. Nature Communications (2024), Fig. 1c,d.](https://doi.org/10.1038/s41467-023-42792-4)
+- [O. Abou El Kheir and M. Bernasconi, Million-atom simulation of the set process in phase change memories at the real device scale. Advanced Electronic Materials (2025), Figs. 2–4, simulations A and B.](https://doi.org/10.1002/aelm.202500110)
+- [Gao et al., Self-limited switching femtojoule-class RESET energy estimate in deep-confine In-doped Sb₂Te₃ phase-change memory. Advanced Electronic Materials (2026), Figs. 3–4 and §4.4.](https://doi.org/10.1002/aelm.70552)
+- [W. Zhang et al., Designing crystallization in phase-change materials for universal memory and neuro-inspired computing. Nature Reviews Materials 4, 150–168 (2019), nucleation and growth.](https://doi.org/10.1038/s41578-018-0076-x)
+
+図1、2、4は電流経路、温度の遅れと結晶化の模式図。図3は熱容量・熱抵抗一定の仮定で潜熱を除く。1 ns後は381、664 K。800→500 Kはτ ln(500/200)。図5はGSTセット計算A/Bの比較。15 fJはGao §4.4の電圧からの推定。Sb 100 K、GST、超格子、In添加セルの条件を区別。 原著の図表は転載せず、模式図と試算を独自に作成した。

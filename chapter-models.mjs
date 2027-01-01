@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'pctemp':{
+   const a=Math.exp(-2*v),b=Math.exp(-v/2)
+   return [[v.toFixed(1)+' ns',Math.round(300+600*a)+' K',Math.round(300+600*b)+' K'],[100*a,100*b]]
+  }
   case 'selcount':{
    const a=(v-1)*0.002,b=(v-1)*0.005
    return [[v.toLocaleString('en-US'),a.toFixed(2)+' µA',b.toFixed(2)+' µA'],[100*a/21,100*b/21]]
