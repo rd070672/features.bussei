@@ -110,7 +110,7 @@ a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline
 .features :is(.chapter,.metal-chapters section,.subject):target>h2 span:first-child{
   border-bottom:2px solid var(--spot)
 }
-.memory .chapter-guide{grid-template-columns:1fr;margin-top:12px;gap:12px}
+.memory .chapter-guide{grid-template-columns:1fr;gap:12px}
 .chapter-part strong{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:5px}
 .chapter-part>div a:only-child{grid-column:1/-1}
 .other-features{margin-top:38px;padding-top:18px;border-top:1px solid var(--line)}
@@ -365,6 +365,7 @@ a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline
 .planned small,.planned h2 span{color:var(--spot)}
 .planned small{font-size:14px;font-variant-numeric:tabular-nums}
 .planned h3{font-size:clamp(16px,1.4vw,18px);text-wrap:balance}
+.planned .chapter :is(h2,h3,p):lang(ja){text-wrap:wrap;line-break:strict}
 .products .planned .chapter{border-top:2px solid var(--spot);padding-top:15px}
 .ai-discovery .planned{grid-template-columns:1fr;gap:24px}
 .ai-discovery .planned .chapter{border-inline-start:3px solid var(--spot);padding-inline-start:20px}
@@ -383,6 +384,8 @@ a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline
  .features .upcoming.products img{object-position:27% 40%}
  .features .upcoming.ai-discovery img{width:52%;object-position:44% 60%;mask-image:linear-gradient(90deg,transparent,#0003 24%,#000 71%)}
  .planned .chapter p{font-size:14px}
+ .planned .chapter ol:lang(ja){padding-inline-start:0}
+ .features .planned .chapter h3:lang(ja){font-size:15px}
  .industry .planned .chapter{padding:16px}
 }
 .products .planned .chapter :is(h2,h3) a{color:var(--title-ink)}
@@ -394,18 +397,12 @@ a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline
 
 .features .memory,.features.memory{--spot:var(--teal);--tint:var(--teal-light)}
 .features .upcoming.memory img{object-position:50% 50%}
-.features .upcoming.memory .series-title p:lang(ja),
-.memory .planned .chapter :is(h2,h3,p):lang(ja){word-break:auto-phrase;text-wrap:balance}
+.features .upcoming.memory .series-title p:lang(ja){word-break:auto-phrase;text-wrap:balance}
 .memory .planned .chapter{padding:clamp(14px,2vw,22px);background:var(--vp-c-bg-soft)}
 .memory .planned .chapter li{align-items:baseline}
 .memory .planned .chapter li small{white-space:nowrap;margin-inline-start:auto}
 
-/* The three parts of the memory feature share one chapter index. */
-.memory .series-counts{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;margin:18px 0 12px;color:var(--muted);font-size:14px;line-height:1.6}
-.memory .series-counts strong{color:var(--title-ink);font-size:16px}
 @media(max-width:620px){
- .memory .series-counts{column-gap:14px;font-size:13px;margin-block:14px 10px}
- .memory .series-counts strong{flex-basis:100%;font-size:15px}
  .memory .planned .chapter li:has(small){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px}
  .memory .planned .chapter li small{font-size:12px}
 }

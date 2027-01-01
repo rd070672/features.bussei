@@ -88,20 +88,12 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
     const label=t('章から探す')
     if(!section.parts)return `<nav class="jump-links chapter-guide" id="chapters" aria-label="${label}">${links.join('')}</nav>`
 
-    const total=1+chapters.reduce((n,ch)=>n+ch.topics.length,0)
-    const published=Number(!!section.introArticle)+chapters.reduce((n,ch)=>n+ch.articles.length,0)
-    const remaining=total-published
     const starts=section.parts.map(part=>chapters.findIndex(ch=>ch.id===part.start))
     const parts=section.parts.map(({name},j)=>{
       const list=links.slice(starts[j],starts[j+1]).join('')
       return `<div class="chapter-part"><strong>${t(name)}</strong><div>${list}</div></div>`
     })
-    return `<p class="series-counts">
-        <strong>${choose('全'+chapters.length+'章・'+total+'本',chapters.length+' chapters · '+total+' articles')}</strong>
-        <span>${choose('公開済み '+published+'本（序章を含む）',published+' published, including the introduction')}</span>
-        ${remaining?`<span>${choose('追加予定 '+remaining+'本',remaining+' more planned')}</span>`:''}
-      </p>
-      <nav class="jump-links chapter-guide" id="chapters" aria-label="${label}">${parts.join('')}</nav>`
+    return `<nav class="jump-links chapter-guide" id="chapters" aria-label="${label}">${parts.join('')}</nav>`
   }
   function otherFeatures(current){
     const label=choose('ほかの特集','Other features')
@@ -134,6 +126,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
   }
   function previewContents(section){
     const {photo}=section
+    const topicArrow='<span aria-hidden="true">&nbsp;→</span>'
     const credit=`<aside class="photo-credit"><h2>${choose('表紙写真','Cover photograph')}</h2>
       <p><a href="${photo.source}">${choose(photo.ja,photo.en)}</a> · ${photo.author} (${photo.year}) · Wikimedia Commons · <a href="${photo.terms}">${photo.license}</a>
       ${choose('（写真の一部を切り出し、紺色を重ねて表示）','(cropped and displayed with a navy overlay)')}</p></aside>`
@@ -145,7 +138,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
       `<section class="chapter" id="${group.id}">
         <h2><span>${chapter(i)}</span>${group.article?`<a href="${href(group.article)}">${t(group.name)}${arrow}</a>`:t(group.name)}</h2>
         <p>${t(group.focus)}</p>
-        <ol>${group.topics.map((title,j)=>`<li><h3>${group.articles?.[j]?`<a href="${href(group.articles[j])}">${t(title)}${arrow}</a>`:group.article?`<a href="${href(group.article)}#${group.anchors[j]}">${t(title)}${arrow}</a>`:t(title)}</h3>${group.article||group.articles?.[j]?'':`<small>${t('準備中')}</small>`}</li>`).join('')}</ol>
+        <ol>${group.topics.map((title,j)=>`<li><h3>${group.articles?.[j]?`<a href="${href(group.articles[j])}">${t(title)}${topicArrow}</a>`:group.article?`<a href="${href(group.article)}#${group.anchors[j]}">${t(title)}${topicArrow}</a>`:t(title)}</h3>${group.article||group.articles?.[j]?'':`<small>${t('準備中')}</small>`}</li>`).join('')}</ol>
       </section>`).join('')+'</div>'+credit
   }
   function library(group,i){

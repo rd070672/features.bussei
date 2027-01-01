@@ -38,10 +38,7 @@ for(const prefix of ['','en/'])test('Feature 7 links only published articles /'+
  }
  const published=issue.chapters.flatMap(c=>c.articles)
  const planned=35-published.length
- const counts=body.split('<p class="series-counts">')[1].split('</p>')[0]
- assert.ok(counts.includes(prefix?'10 chapters · 36 articles':'全10章・36本'))
- assert.ok(counts.includes(prefix?(published.length+1)+' published, including the introduction':'公開済み '+(published.length+1)+'本（序章を含む）'))
- if(planned)assert.ok(counts.includes(prefix?planned+' more planned':'追加予定 '+planned+'本'))
+ assert.doesNotMatch(body,/series-counts|全10章・36本|公開済み \d+本|10 chapters · 36 articles|published, including the introduction/)
  const guide=body.split('<nav class="jump-links chapter-guide"')[1].split('</nav>')[0]
  const parts=guide.split('<div class="chapter-part">').slice(1)
  assert.deepEqual(parts.map(p=>p.match(/href="#/g).length),[5,1,4])
