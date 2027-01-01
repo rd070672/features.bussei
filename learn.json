@@ -853,5 +853,10 @@
     ["fig-nhBoundary","電極の温度と取り出せる熱はどう違うか。","How does electrode temperature differ from usable heat?"],
     ["fig-nhRods","熱を報告した四本の棒に共通する処理。","What treatment did the four rods have in common?"],
     ["fig-nhTest","既知の熱を加え、装置の感度を調べる。","How a known heat pulse tests sensitivity."]
+  ],
+  "cold-fusion/nickel-hydrogen": [
+    ["fig-niFeed","比較用の水素で何が起こったか。","What happened in the hydrogen control?"],
+    ["section-4","重水素の数から発熱量の上限を考える。","How much energy could the available deuterium supply?"],
+    ["fig-niReadings","棒が温まれば外壁も温まるのか。","Does a hotter rod imply a warmer wall?"]
   ]
 }

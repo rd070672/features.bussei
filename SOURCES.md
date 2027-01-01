@@ -2285,3 +2285,17 @@ DuらのFig. 1の条件を参照し、指数緩和を仮定。現入力を含め
 - [T. A. Green & T. I. Quickenden · Calorimetric studies of highly loaded deuterides and hydrides of palladium, J. Electroanal. Chem. 389 (1995), abstract](<https://doi.org/10.1016/0022-0728(95)03925-7>)
 
 ICCF-6印刷頁47–50の式1・表2・図5、54–58の2.4節・図3〜6を原表で確認。試料1–8をエッチング有無別に再集計、横線を0にしない。最大吸蔵比と同時刻値を区別。10×0.983=9.83 W、10.2×0.983=10.0266 W。予算は計画と回顧資料を区別し、終了時の総括は笠木・岩村の回顧による。模式図は独自作図。
+
+## 第8回 第2章　パラジウムからニッケルへ、何が変わったのか（2027-01-02確認）
+
+- [S. Focardi, R. Habel & F. Piantelli · Anomalous Heat Production in Ni-H Systems, Nuovo Cimento A 107 (1994), §§2–4, Figs. 1–5](<https://www.lenr-canr.org/acrobat/FocardiSanomaloush.pdf>)
+- [Fleischmann & Pons · Electrochemically induced nuclear fusion of deuterium (1989), calorimetry](<https://doi.org/10.1016/0022-0728(89)80006-3>)
+- [E. Cerron-Zeballos et al. · Investigation of anomalous heat production in Ni-H systems, Nuovo Cimento A 109 (1996), §§1–7, Figs. 3–4](<https://www.lenr-canr.org/acrobat/CerronZebainvestigat.pdf>)
+- [J. Divisek, L. Fürst & J. Balej · Energy balance of D₂O electrolysis with a palladium cathode, Part II, J. Electroanal. Chem. 278 (1990), abstract](<https://doi.org/10.1016/0022-0728(90)85126-P>)
+- [H₂ Dissociation on H Precovered Ni(111) Surfaces: Coverage Dependence, Lattice Motion, and Arrangement Effects · J. Phys. Chem. C 122 (2018), pp. 574–583, calculations, abstract](<https://doi.org/10.1021/acs.jpcc.7b10166>)
+- [A. D. Johnson et al. · The Chemistry of Bulk Hydrogen: Reaction of Hydrogen Embedded in Nickel with Adsorbed CH₃, Science 257 (1992), pp. 223–225, abstract](<https://doi.org/10.1126/science.257.5067.223>)
+- [CIAAW · Hydrogen, isotopic abundance intervals and sources of variation](<https://ciaaw.org/hydrogen.htm>)
+- [S. Focardi et al. · Large excess heat production in Ni-H systems, Nuovo Cimento A 111 (1998), Eq. 1, Figs. 1 and 6 and results for cell B on p. 1241](<https://www.lenr-canr.org/acrobat/FocardiSlargeexces.pdf>)
+- [T. Kawarada et al. · Heat Measurement in Hydrogen Absorption into Metal Composite Powder and Thin Films, J. Condensed Matter Nucl. Sci. 41 (2026), Figs. 10–13 and conclusions](<https://jcmns.org/article/163336.pdf>)
+
+1994年と1998年の装置の違い、CERNの比較実験を区別。44×24×86400＝91,238,400 J。CERN §1の仮定による一回の充填量からの概算は約1 MJ。セルBは室温との差、61.8×8.5/22.9＝22.94 W（比例近似）。2026年の照射比較は測温点別の推定変化で、合算しない。独自図。

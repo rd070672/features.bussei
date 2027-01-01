@@ -1918,7 +1918,41 @@ function nhePaths(c){
  label(x+84,236,more?c('熱流が増す','More heat flow'):c('熱流は同じ','Same heat flow'),sea)
  return label(108,32,c('発熱が増す','More power'),warm)+label(322,32,c('熱抵抗が増す','Higher resistance'))+view(24,true)+view(238,false)
 }
+function hydrogenFeed(c){
+ const host=(x,name)=>box(x,156,174,77,'#d6e2ed',3)+series(2,k=>series(5,j=>dot(x+18+34*j,173+36*k,14,'#96b3c9')))+label(x+87,257,name)
+ return host(20,'Pd')+host(236,'Ni')+box(20,35,174,121,'#d3eeee',2)+label(107,24,c('重水','Heavy water'))+
+ dot(100,77,16,'#a34d26')+label(100,83,'O','#fff')+series(2,j=>dot(79+j*42,92,13,sea)+label(79+j*42,97,'D','#fff',14))+
+ arrow(79,108,79,135,sea)+dot(79,146,8,sea)+arrow(83,153,89,187,sea)+dot(89,191,6,sea)+
+ arrow(158,186,158,126,navy)+label(158,116,'e⁻')+
+ label(323,24,c('水素ガス','Hydrogen gas'))+line(309,65,337,65,purple,4)+
+ series(2,j=>dot(309+j*28,65,13,purple)+label(309+j*28,70,'H','#fff',14)+arrow(310+j*26,84,288+j*69,131,purple)+dot(288+j*69,146,8,purple))+
+ arrow(288,154,305,185,purple)+dot(305,191,6,purple)
+}
+function nickelLocations(c){
+ return series(3,k=>series(7,j=>dot(53+j*54,97+53*k,22,'#b5cadc')+dot(46+j*54,89+53*k,7,'#dbe7f1')))+
+ series(3,j=>dot(80+108*j,76,7,sea))+dot(134,123,7,purple)+dot(296,176,7,purple)+
+ label(146,28,c('表面に吸着','Adsorbed'),sea)+arrow(154,37,185,65,sea)+
+ label(245,256,c('内部の隙間','Interstitial site'),purple)+arrow(261,237,293,186,purple)+dot(351,45,7,sea)+label(377,51,'H',sea)+label(377,102,'Ni')
+}
+function nickelWall(c){
+ return box(37,55,356,168,'#e0eaf2',18)+path('M50 55H380Q393 55 393 68V210Q393 223 380 223H50Q37 223 37 210V68Q37 55 50 55Z',navy,8)+
+ box(77,119,276,40,'#91afbf',8)+series(8,j=>path('M'+(90+35*j)+' 102q13 -37 28 0M'+(90+35*j)+' 176q13 37 28 0',warm,5))+
+ label(205,145,c('ニッケル棒','Nickel rod'))+label(122,26,c('加熱コイル','Heater coil'),warm)+path('M105 35V84',purple)+dot(105,84,5,purple)+
+ label(330,26,c('外壁','Wall'))+line(330,34,330,55,purple)+dot(330,55,6,purple)+dot(75,139,6,purple)+
+ arrow(117,116,117,61,warm)+arrow(258,203,258,240,warm)+arrow(354,139,407,139,warm)+label(299,261,c('外への熱流','Heat out'),warm)
+}
+function reflectedLight(c){
+ const sample=(x,bright)=>box(x,146,166,78,bright?'#d5e1ee':'#b8d5d1',4)+
+ series(3,j=>series(6,k=>dot(x+16+k*27,159+j*26,12,bright?'#fff':'#668c98')))+
+ series(3,j=>arrow(x+13+32*j,53,x+45+32*j,141,purple,3.4))+
+ series(bright?2:1,j=>arrow(x+111-32*j,141,x+146-32*j,67,sea,2.8))+
+ series(bright?1:2,j=>arrow(x+45+32*j,148,x+45+32*j,201,warm,3))+
+ label(x+83,251,bright?c('ジルコニア','Zirconia'):c('金属を含む粉末','Metal composite'))
+ return sample(22,true)+sample(241,false)+label(58,31,c('入射光','Incident'),purple)+label(157,31,c('反射光','Reflected'),sea)+label(318,31,'793 nm',purple)+label(345,283,c('吸収','Absorbed'),warm)
+}
 const views={
+ niFeed:[hydrogenFeed,272],niSites:[nickelLocations,273],niShell:[nickelWall,276],niLight:[reflectedLight,295],
+
  nhBoundary:[nheBoundary,277],nhGrains:[nheGrains,250],nhTest:[nheHeater,306],nhPaths:[nhePaths,253],
 
  doeCell:[matchedCells,292],doeArea:[powerAreas,310],doeGas:[gasLedger,288],doeBeam:[foilSides,252],

@@ -1,0 +1,231 @@
+{
+  "summary": [
+    "ニッケルの棒が温まる現象は追試でも起きました。それでも発熱の判断が分かれたのはなぜでしょう。",
+    "A replication also found that the nickel rod warmed. Why did the teams disagree about whether it produced heat?"
+  ],
+  "ja": [
+    "## 比較のために入れた水素",
+    "ニッケルの棒に水素を吸わせると、ヒーターの電力を増やしていないのに、棒の温度が上がった。イタリアの物理学者フォカルディらが1994年に発表した論文は、この異変を伝えている。意外なのは、水素を使った理由だ。研究者たちはもともと重水素を使うつもりで、普通の水素なら何も起きないだろうと、比較のために先に試していた。{first}",
+    "1989年にフライシュマンとポンズが報告したのは、重水を電気分解し、パラジウムに重水素を取り込ませたときの発熱だった。五年後の論文では、金属はニッケルに、重水は水素ガスに、電流を流す電極はヒーターで温める棒に変わった。常温核融合という同じ見出しの下で、実験の中身はこれほど変わっていた。{fp first}",
+    "その後、欧州合同原子核研究機関（CERN）で追試した研究者も、ニッケルの棒の温度が上がるのを見た。それでも彼らは、新たな熱が出たとは結論しなかった。二つの研究室で同じように温度が上がったのに、なぜ解釈が分かれたのか。その手掛かりは、水素が金属に入る場所と、熱が金属から出ていく場所にある。{cern}",
+    "## 水素が金属に届くまで",
+    "重水の中にパラジウムを浸して陰極にすると、外部回路から電子が届く。電極の表面には重水に由来する重水素原子が生じ、一部は金属の中に入る。残りは表面で二個ずつ組になり、分子として離れる。電流を測れば表面の反応に渡った電荷の量は追えるが、そのまま金属に入った原子の数にはならない。{fp balance}",
+    "ニッケルの実験では、最初から水素が分子の形で容器に入ってくる。分子が金属表面で二つの原子に分かれるには、金属と水素の間に新しい結合ができ、水素原子同士の結合が切れる必要がある。すでに水素に覆われた表面では、次の分子が出会う場所が違う。平らなニッケルの結晶面を使った理論研究では、先に吸着した水素の量だけでなく、その並び方も分子の解離に影響する。{surface}",
+    "@niFeed",
+    "電解槽で電流を調節したように、気体を入れた容器では圧力を調節する。ただし、気体の圧力は温度でも変わる。一定体積の容器に閉じ込めた気体を温めれば、分子の数が変わらなくても圧力が上がる。逆に、温めている最中に圧力が下がり始めたときには、気相から分子が減った可能性を考えたくなる。{cern}",
+    "CERNのグループが記録した一例では、最初の水素圧は360 Torrだった。ヒーターに32 Wを入れると、初めのうちは圧力も温度も上がった。ところが約5分後、温度は上がり続けているのに圧力が下がり始めた。圧力の低下がはっきりしたとき、コイルは約145 ℃、棒は約65 ℃。同じ容器の中で、すでに約80 ℃もの開きがあった。{cern}",
+    "このとき気体の温度を棒の温度と同じとみなすか、コイルの温度と同じとみなすかで、気相に残る水素の見積もりは変わる。そこで研究者たちは、一連の加熱と冷却を終え、温度が元に戻ったところでも圧力を比べた。先ほどの例は、途中で水素を取り込んだように見えたが、その後に放出があり、最初と最後を比べると放出側に分類された。{cern}",
+    "## 表面にいるのか、内部にいるのか",
+    "気相から減った水素は、どこにあるのだろう。表面のニッケル原子と結合した水素と、表面より奥の原子の隙間に入り込んだ水素は、圧力計から見ればどちらも消えた分に入る。だが、金属の上で化学反応を起こす相手から見ると、両者は同じではない。{bulk}",
+    "@niSites",
+    "この違いを巧みに見分けたのが、1992年にジョンソンらが報告した触媒の実験だ。ニッケルの結晶の向きをそろえた表面に、炭素一個に水素三個が結びついたメチル基を用意する。あと一個の水素が加われば、メタンになる。その一個は表面に吸着した水素か、それとも金属の内部から来る水素か。{bulk}",
+    "研究者が調べた条件では、メタンをつくる反応に参加したのは内部に埋め込んだ水素で、表面に結合した水素は反応しなかった。これは特定の結晶面と反応相手を選んだ実験で、ニッケルに入った水素はいつでも表面の水素より活発だという法則ではない。まして発熱の起源を核反応とする証拠でもない。総量が同じでも、水素の居場所を区別する意味があることを教えてくれる。{bulk}",
+    "フォカルディらの棒は直径5 mm、長さ90 mm。棒を囲うのはステンレス鋼の容器で、中には白金の加熱コイルもある。容器全体の圧力からでは、どの部品が水素を取り込んだのかも決まらない。CERNのグループは、ここで棒とコイルを一つずつ取り替えた。{first cern}",
+    "ニッケルの棒を残し、コイルを白金からステンレス鋼に替えた装置では、最初の装置と似た吸収が見えた。白金のコイルを残し、棒をステンレス鋼に替えた装置では、吸収を確認できなかった。これならニッケルが関わったと考える理由がある。ただし、同じ操作で毎回吸収が起きたわけではなく、表面と内部にそれぞれ何個入ったかまでは決められない。{cern}",
+    "## 24日間の熱を何で説明するか",
+    "イタリアの論文が報告した数字を、二つに分けて読もう。一つは、同じ温度を保つのに必要な電力の差が最大で約50 Wになったこと。もう一つは、平均で44 Wの差が24日間続いたことである。後者をエネルギーに直すと、論文がなぜこれほどの関心を集めたかが分かる。{first}",
+    "=niEnergy",
+    "Pは期間中の平均の電力差、tは経過時間だ。1 Wは毎秒1 Jだから、44 Wに24日分の秒数を掛けると約9124万 J、すなわち約91 MJとなる。論文の約90 MJと丸めの範囲で一致する。ただし、積算したのは温度から推定した電力差だ。24日間に装置の外に出た熱をすべて集め、電気で入れた分を引いたわけではない。もし毎秒44 Jの差が本当に続いたのなら、水素が入ったときの一時的な発熱とは別に、何日もエネルギーを供給できる仕組みが要る。{first}",
+    "一方で、使ったのは重水素を濃縮した気体ではない。普通の水素の大部分を占める軽水素の原子核は陽子一個で、重水素の原子核にはそれに中性子が一個加わる。重水素同士が出会うという最初の想定は、そのままでは使いにくい。フォカルディらは論文の末尾で、普通の水素にわずかに混じる重水素と陽子との反応を調べていると記した。{first isotope}",
+    "CERNの論文は、反応の起こりやすさを論じる前に、そもそも燃料が足りるかを計算した。元の容器の寸法と圧力から、水素原子の総数をおよそ6×10²¹個と見積もる。そのうち約6000個に一個を重水素と仮定すると、重水素は約10¹⁸個しかない。天然の水素の同位体比は由来によって異なり、これは実験に使ったボンベの分析値ではない。{cern isotope}",
+    "一回の反応で重水素を一個使い、放出エネルギーを概算で10⁻¹² Jとする。すべての重水素が反応し、ガンマ線のエネルギーまで残らず熱として回収したとしても、得られるのは約1 MJだ。約90 MJを説明するには、この見積もりの約90回分の重水素を用意する必要がある。途中で気体を補給したなら、その量と同位体比も含めた収支を示さなければならない。{cern}",
+    "1994年の第一報では、中性子やガンマ線について、背景を上回る信号は検出されていない。1998年の続報では著者らは別の測定で信号を得たと述べているが、発熱との相関は研究中と記している。熱の値が大きいほど核反応らしいと感じるかもしれないが、仮説を一つ選べば、その大きさに応じて消費する原子も、探すべき放射線も増える。では、出発点の44 Wの方は、どうやって決めたのだろう。{first cern later}",
+    "## 容器の外にもう一つ温度計を置く",
+    "フォカルディらは水素を取り込ませる前に、ヒーターの電力を変え、それぞれの電力で棒が何度になるかを調べた。水素を入れた後、少ない電力で同じ温度を保てるようになれば、節約できた分を棒の中で生まれた熱と見積もる。この換算には、棒から周囲へ熱が逃げる道筋が、校正のときと変わっていないという前提がある。{first}",
+    "@niShell",
+    "そこで、棒と外壁の間を熱がどれだけ通りやすいかを考える。温度が落ち着き、一定の電力Pが棒から外壁を通って室内に流れるだけの単純な模型なら、棒と外壁の温度差は次の式で表せる。{cern later}",
+    "=niResistance",
+    "Rは棒と外壁の間の熱抵抗で、単位はK/W。1 Wの熱が流れるときに何ケルビンの温度差が必要かを表す。例えば20 Wが流れていて、熱抵抗が2 K/Wから3 K/Wに増せば、温度差は40 Kから60 Kに広がる。外壁の温度が同じなら、棒だけが20 K温まる。ここでは熱源を一つも増やしていない。",
+    "実際にはコイルから気体や容器に直接流れる熱もあり、すべての熱が棒を通るわけではない。水素が出入りすれば気体を通る熱の流れも変わる。イタリアのグループ自身、ステンレス鋼の棒を使った校正で、真空中と水素を入れた状態では、同じ電力でも棒の温度が違うことを示していた。{first}",
+    "CERNの追試では、水素の吸収に伴う圧力の低下が100 Torrに達した場合、吸収のない場合よりも同じ電力で棒とコイルが高温になった。ところが外壁の温度と入力電力の関係は、吸収の有無で変わらなかった。研究者は、この装置で内部の温度が上がったのは、追加の熱源ではなく、吸収に伴って熱の伝わり方が変化したためと解釈した。{cern}",
+    "## 外壁も温まったという続報",
+    "話はここで終わらない。1998年にフォカルディらは装置を改め、外壁の温度も記録した結果を発表した。セルBと呼んだ装置では、中心軸の周りに四本の棒を配置した。入力を61.8 Wに保ったとき、研究者が状態の変化を報告した前後で、四つの温度計の読みがどう変わったかを比べよう。{later}",
+    "@niReadings",
+    "外壁に置いた四番目の温度計では、室温との差が22.9 Kから31.4 Kに広がっている。温度差の増加は8.5 Kで、棒やコイルの温度だけが変わったという追試の結果とは異なる。研究者は外壁の校正曲線を使って、余分な出力を23.0±1.3 Wと見積もった。{later}",
+    "この値を簡単な比例計算で確かめてみる。最初の61.8 Wがすべて外壁を経て逃げ、外へ熱を渡す能力が変わらなければ、温度差が8.5 K増すのに必要な追加の電力は、61.8 Wに8.5を掛けて22.9で割った約22.9 Wだ。報告値に近い。ただし、同じ温度を使った計算なので、別の測定で23 Wを確認したことにはならない。{later}",
+    "論文には、試料から容器の軸方向に逃げ、外壁の測温点だけでは捉えられない熱があることも書かれている。コイルで加熱したときと、棒そのものが熱を出したときで、外壁を通る割合は同じだろうか。棒の位置に校正用の熱源を置き、同じ電力をコイルに与えた場合と外壁の温度分布を比べれば、この仮定を直接調べられる。{later}",
+    "## レーザーを当てた場所から離れると",
+    "熱をどこで測るかという問題は、棒を粉末に替えた実験にも残る。岩手大学の研究者が2026年に報告したのは、ジルコニアに銅とニッケルの合金を担持した粉末の実験だ。水素を取り込ませながら、試料の温度を測る熱電対の近くに波長793 nmのレーザー光を当てた。対照に使ったのはジルコニアの粒である。{iwate}",
+    "@niLight",
+    "照射に伴い、試料側の二つの温度計から換算した余分な出力は、それぞれ1.7 Wと2.0 W増えた。一方、気体側の温度計から求めた値は約1 W減った。温度計が三つあるからといって、この三つの値を足してはならない。三カ所で別々に熱を集めたわけではなく、同じ装置の発熱量を異なる位置の温度から推定したものだからだ。{iwate}",
+    "同じ強さの光を当てても、対照の粒が光をよく反射し、金属を含む粉末が多く吸収すれば、試料の方が温まる。著者らはこの違いを指摘し、照射時の増加を異常な発熱とは断定できないとした。入射した光の強さだけでなく、反射して外へ出た光を測ることが、熱として残った分を知る手掛かりになる。{iwate}",
+    "パラジウムからニッケルに替わったとき、研究者が確かめるべきことも変わった。重水素を前提とした反応には、まず何個の重水素があったかを問い直さねばならない。熱の推定には、水素が入る前と後で同じ道を通って熱が逃げるかを確かめる必要がある。ニッケルの棒が温まることを再現しても、それだけで新しい熱源を再現したことにならないのは、このためだ。{first cern later}"
+  ],
+  "en": [
+    "## Hydrogen as a control",
+    "A nickel rod warmed as it took up hydrogen without an increase in heater power. That was the observation Italian physicist Sergio Focardi and colleagues reported in 1994. Their reason for using ordinary hydrogen is surprising. They had intended to work with deuterium and tried hydrogen first as a control, expecting no anomaly.{first}",
+    "In 1989 Fleischmann and Pons had reported heat during electrolysis of heavy water as deuterium entered palladium. Five years later nickel had replaced palladium, hydrogen gas had replaced heavy water, and a heated rod had replaced the electrode carrying the electrolysis current. Experiments under the heading of cold fusion had changed substantially.{fp first}",
+    "Researchers at CERN, the European laboratory for particle physics, also saw the nickel rod warm when they repeated the experiment. Yet they did not conclude that it produced extra heat. Why did similar temperature changes lead to different interpretations? Two locations matter: where hydrogen enters the metal and where heat leaves it.{cern}",
+    "## How hydrogen reaches the metal",
+    "When palladium immersed in heavy water serves as a cathode, electrons arrive through an external circuit. Deuterium atoms form on the electrode surface. Some enter the metal, while others pair up and leave as molecules. The current tracks charge transferred to surface reactions but does not by itself count the atoms entering the metal.{fp balance}",
+    "In the nickel experiment, hydrogen enters the vessel as molecules. To separate into atoms at the surface, a molecule must form new bonds with the metal and break the bond between its two hydrogen atoms. A surface already occupied by hydrogen offers different sites to the next molecule. Calculations for a flat nickel crystal face show that dissociation depends on both the amount and arrangement of hydrogen already adsorbed.{surface}",
+    "@niFeed",
+    "Gas pressure provides a control variable much as current does in electrolysis. But pressure also depends on temperature. Heating gas in a fixed volume raises its pressure even at a constant molecule count. A drop in pressure during heating suggests that molecules may be leaving the gas phase.{cern}",
+    "In one CERN run, the initial hydrogen pressure was 360 Torr. With 32 W applied to the heater, pressure and temperature initially rose together. About five minutes later the pressure began to fall while the temperature continued to rise. By the time the drop was clear, the coil was at about 145 °C and the rod at about 65 °C, a difference of some 80 °C inside one vessel.{cern}",
+    "Taking the gas to be at the rod temperature rather than the coil temperature would change the estimated amount remaining. The team therefore also compared pressures after a heating and cooling cycle, once the apparatus had returned to its original temperature. The apparent uptake in this example was followed by release. Comparing the beginning and end put the entire cycle in the net release category.{cern}",
+    "## On the surface or inside the metal?",
+    "Where did the missing hydrogen go? A pressure gauge counts hydrogen bound to nickel atoms at the surface and hydrogen lodged between atoms deeper inside as equally absent from the gas. To a molecule reacting on that metal, the two populations can be quite different.{bulk}",
+    "@niSites",
+    "A catalysis experiment reported by Johnson and colleagues in 1992 neatly distinguished them. The team placed methyl groups, each with three hydrogen atoms bound to a carbon atom, on a well-defined nickel crystal face. One more hydrogen atom would make methane. Would that atom come from the surface or from inside the metal?{bulk}",
+    "Under the conditions studied, hydrogen embedded in the metal participated in methane formation while surface-bound hydrogen did not. This result concerned a particular crystal face and reaction partner. It does not mean that hydrogen inside nickel is always more reactive, much less that a nuclear reaction produced heat. It shows why location matters even when the total hydrogen inventory is known.{bulk}",
+    "The Italian team's rod was 5 mm in diameter and 90 mm long. A stainless steel vessel surrounded it and a platinum heating coil shared the chamber. Pressure alone could not identify even which component had taken up hydrogen. The CERN group changed the rod and the coil one at a time.{first cern}",
+    "Keeping the nickel rod but replacing the platinum coil with stainless steel gave uptake similar to that in the first device. Keeping platinum but substituting a stainless steel rod gave no detectable absorption. That implicated nickel. The same procedure did not produce absorption every time, however, and the measurements could not divide the atoms between the surface and the interior.{cern}",
+    "## Accounting for twenty-four days of heat",
+    "Two figures in the Italian paper deserve separate attention. The difference in power needed to hold the same temperature reached about 50 W. A difference averaging 44 W persisted for twenty-four days. Converting the latter to energy helps explain why the report attracted interest.{first}",
+    "=niEnergy",
+    "P is the mean power difference and t the elapsed time. Multiplying 44 joules per second by the number of seconds in twenty-four days gives about 91.24 million joules, or 91 MJ, consistent with the paper's rounded 90 MJ. What the team integrated was a power difference inferred from temperature. They did not collect all the heat leaving the device over twenty-four days and subtract the electrical input. If an extra 44 J really emerged every second, a transient release during uptake would still leave a sustained energy supply to explain.{first}",
+    "The gas was not enriched in deuterium. The nucleus of protium, the predominant isotope in ordinary hydrogen, is a single proton, while a deuterium nucleus also contains a neutron. A mechanism requiring two deuterium nuclei to meet is harder to invoke here. At the end of the paper the authors raised the possibility of a proton reacting with the small amount of deuterium naturally present in hydrogen.{first isotope}",
+    "Before asking how probable the reaction was, the CERN paper asked whether enough fuel was available. From the original vessel dimensions and pressure, the authors estimated about 6 × 10²¹ hydrogen atoms. Assuming roughly one deuterium atom in 6,000 leaves only about 10¹⁸ deuterium atoms. Natural isotope ratios depend on the source. This was not an analysis of the gas cylinder used.{cern isotope}",
+    "Suppose each reaction consumes one deuterium atom and releases roughly 10⁻¹² J. Even if every deuterium atom reacted and all the energy of the gamma rays appeared as heat, that would supply only about 1 MJ. Explaining 90 MJ would require about ninety such inventories of deuterium. Any gas added along the way would have to enter the balance with its amount and isotope composition.{cern}",
+    "The 1994 paper reported no neutron or gamma signal above background. In 1998 the authors referred to signals in separate measurements but said their correlation with heat was still under study. A large heat signal might suggest a nuclear origin, yet for any specific mechanism it also implies more atoms consumed and more radiation to look for. How, then, was the original 44 W determined?{first cern later}",
+    "## One more thermometer on the wall",
+    "Focardi and colleagues established the relation between heater power and rod temperature before loading. If less input maintained the same temperature after loading, they attributed the difference to heat generated inside the rod. This conversion assumes that the paths by which heat escapes from the rod have not changed since calibration.{first}",
+    "@niShell",
+    "Consider how easily heat travels between the rod and the wall. In a simple steady-state model, a constant power P flows from the rod through the wall to the room. The temperature difference between the rod and wall is then given by the following expression.{cern later}",
+    "=niResistance",
+    "R is the thermal resistance between rod and wall in K/W, the temperature difference needed for each watt of heat flow. If 20 W flows and the resistance rises from 2 to 3 K/W, the difference grows from 40 to 60 K. With the wall at the same temperature, the rod alone warms by 20 K. We have introduced no extra source of heat.",
+    "In the real apparatus, some heat travels directly from the coil to the gas or vessel, bypassing the rod. Admitting or removing hydrogen can change heat transport through the gas. The Italian team had itself shown with a stainless steel rod that the same power gave different temperatures under vacuum and in hydrogen.{first}",
+    "In the CERN replication, when the pressure drop associated with absorption reached 100 Torr, the rod and coil ran hotter than without absorption at the same power. But the relation between wall temperature and input power did not change. The team attributed the internal temperature rise in this apparatus to a change in heat transfer associated with uptake rather than an additional heat source.{cern}",
+    "## A later report of a warmer wall",
+    "In 1998 Focardi and colleagues published measurements with revised equipment that also monitored the outer wall. In one device, cell B, four rods surrounded the central axis. Compare the four thermometer readings before and after the reported change of state with input held at 61.8 W.{later}",
+    "@niReadings",
+    "At the fourth thermometer, on the outer wall, the temperature above ambient rose from 22.9 to 31.4 K. This 8.5 K increase differed from the replication in which only internal components ran hotter. Using their wall calibration, the authors estimated an excess of 23.0 ± 1.3 W.{later}",
+    "A simple proportional estimate checks the scale. Suppose all 61.8 W initially escaped through the wall and its ability to transfer heat to the room stayed constant. The extra power required for an 8.5 K rise would be 61.8 W multiplied by 8.5 and divided by 22.9, or about 22.9 W. The agreement is close, but the estimate uses the same temperatures and provides no independent confirmation of 23 W.{later}",
+    "The paper also notes a thermal path along the axis that a wall probe misses. Does the same fraction pass through the wall when heat comes from the coil and when it comes from the rod? Placing a calibration heater at the rod position and comparing the wall temperature map with that obtained at the same coil power would test this assumption.{later}",
+    "## Away from the laser spot",
+    "Where to measure heat remains an issue when powder replaces the rod. In 2026 researchers at Iwate University reported experiments on a copper–nickel alloy supported on zirconia. As the powder took up hydrogen, they directed a 793 nm laser near a temperature probe at the sample. Zirconia beads served as a reference.{iwate}",
+    "@niLight",
+    "During irradiation the excess powers inferred from two sample probes increased by 1.7 and 2.0 W, respectively. The value inferred from a gas probe fell by about 1 W. Adding the three values would be a mistake. These were not three separate collections of heat. They were estimates of power in the same apparatus based on temperatures at different locations.{iwate}",
+    "Even with the same incident light, a metal-bearing powder that absorbs more light than the more reflective reference beads will warm more. The authors pointed to this difference and could not identify the increase under illumination as anomalous heat. Measuring reflected as well as incident light would help determine how much energy remained as heat.{iwate}",
+    "Replacing palladium with nickel changed what the researchers needed to establish. A mechanism requiring deuterium calls for an inventory of the deuterium actually present. Inferring heat requires checking whether it escapes by the same paths before and after hydrogen uptake. That is why reproducing a rise in nickel temperature does not by itself reproduce a new heat source.{first cern later}"
+  ],
+  "sources": {
+    "first": [
+      "https://www.lenr-canr.org/acrobat/FocardiSanomaloush.pdf",
+      "S. Focardi, R. Habel & F. Piantelli · Anomalous Heat Production in Ni-H Systems, Nuovo Cimento A 107 (1994), §§2–4, Figs. 1–5"
+    ],
+    "fp": [
+      "https://doi.org/10.1016/0022-0728(89)80006-3",
+      "Fleischmann & Pons · Electrochemically induced nuclear fusion of deuterium (1989), calorimetry"
+    ],
+    "cern": [
+      "https://www.lenr-canr.org/acrobat/CerronZebainvestigat.pdf",
+      "E. Cerron-Zeballos et al. · Investigation of anomalous heat production in Ni-H systems, Nuovo Cimento A 109 (1996), §§1–7, Figs. 3–4"
+    ],
+    "balance": [
+      "https://doi.org/10.1016/0022-0728(90)85126-P",
+      "J. Divisek, L. Fürst & J. Balej · Energy balance of D₂O electrolysis with a palladium cathode, Part II, J. Electroanal. Chem. 278 (1990), abstract"
+    ],
+    "surface": [
+      "https://doi.org/10.1021/acs.jpcc.7b10166",
+      "H₂ Dissociation on H Precovered Ni(111) Surfaces: Coverage Dependence, Lattice Motion, and Arrangement Effects · J. Phys. Chem. C 122 (2018), pp. 574–583, calculations, abstract"
+    ],
+    "bulk": [
+      "https://doi.org/10.1126/science.257.5067.223",
+      "A. D. Johnson et al. · The Chemistry of Bulk Hydrogen: Reaction of Hydrogen Embedded in Nickel with Adsorbed CH₃, Science 257 (1992), pp. 223–225, abstract"
+    ],
+    "isotope": [
+      "https://ciaaw.org/hydrogen.htm",
+      "CIAAW · Hydrogen, isotopic abundance intervals and sources of variation"
+    ],
+    "later": [
+      "https://www.lenr-canr.org/acrobat/FocardiSlargeexces.pdf",
+      "S. Focardi et al. · Large excess heat production in Ni-H systems, Nuovo Cimento A 111 (1998), Eq. 1, Figs. 1 and 6 and results for cell B on p. 1241"
+    ],
+    "iwate": [
+      "https://jcmns.org/article/163336.pdf",
+      "T. Kawarada et al. · Heat Measurement in Hydrogen Absorption into Metal Composite Powder and Thin Films, J. Condensed Matter Nucl. Sci. 41 (2026), Figs. 10–13 and conclusions"
+    ]
+  },
+  "figures": {
+    "niFeed": {
+      "kind": "diagram",
+      "title": [
+        "重水から入れるか、気体から入れるか",
+        "Heavy water or gas?"
+      ],
+      "caption": [
+        "左は陰極で生じた重水素、右は分子から分かれた水素の経路。矢印は金属に入る一部の原子を示す模式図。",
+        "Deuterium forms at a cathode on the left; molecular hydrogen dissociates on the right. Arrows show possible routes into the metals."
+      ],
+      "refs": "fp balance surface"
+    },
+    "niSites": {
+      "kind": "diagram",
+      "title": [
+        "表面と内部で水素を分ける",
+        "Two hydrogen populations"
+      ],
+      "caption": [
+        "大きな円はニッケル、小さな円は水素。表面と内部の区別を示す断面で、特定の結晶面の投影図ではない。",
+        "Large circles represent nickel; small ones represent hydrogen. The section distinguishes surface and interior without projecting a particular crystal plane."
+      ],
+      "refs": "bulk"
+    },
+    "niShell": {
+      "kind": "diagram",
+      "title": [
+        "棒、コイル、容器の三カ所を見る",
+        "Rod, coil and vessel wall"
+      ],
+      "caption": [
+        "断面の模式図。紫は測温点。熱は棒だけでなくコイルからも外壁へ伝わる。矢印の長さは熱量を表さない。",
+        "Purple marks sensor positions in a schematic section. Heat reaches the wall from both rod and coil. Arrow lengths do not encode power."
+      ],
+      "refs": "first cern"
+    },
+    "niReadings": {
+      "kind": "table",
+      "title": [
+        "セルBの室温からの温度差",
+        "Temperatures above ambient in cell B"
+      ],
+      "args": [
+        [
+          "測温点|Probe",
+          "変化前|Before",
+          "変化後|After"
+        ],
+        [
+          [
+            "T₁",
+            "381.7 K",
+            "467.4 K"
+          ],
+          [
+            "T₂",
+            "246.0 K",
+            "367.0 K"
+          ],
+          [
+            "T₃",
+            "262.3 K",
+            "325.6 K"
+          ],
+          [
+            "T₄（外壁）|T₄ (wall)",
+            "22.9 K",
+            "31.4 K"
+          ]
+        ]
+      ],
+      "caption": [
+        "入力は61.8 Wで一定。1998年の論文にある室温との差で、絶対温度ではない。",
+        "Input held at 61.8 W. The 1998 paper gives differences from room temperature, not absolute temperatures."
+      ],
+      "refs": "later"
+    },
+    "niLight": {
+      "kind": "diagram",
+      "title": [
+        "同じ光でも吸収する量が違う",
+        "Equal illumination, different absorption"
+      ],
+      "caption": [
+        "同じ光を当てたときの反射と吸収の違いを強調した模式図。著者らが検討した説明で、反射率の実測値ではない。",
+        "Schematic reflection and absorption under equal illumination. The contrast illustrates the authors’ explanation, not measured reflectances."
+      ],
+      "refs": "iwate"
+    }
+  }
+}
