@@ -1,0 +1,239 @@
+{
+  "summary": [
+    "画面に触れない間も、メモリは写真を保つために働いています。7.8マイクロ秒と64ミリ秒の違いを、小さな電極に残る電荷からたどります。",
+    "While a photo sits untouched, the memory holding it is busy. Follow the charge on a tiny electrode to see how a 7.8-microsecond interval fits into a 64-millisecond refresh cycle."
+  ],
+  "sources": {
+    "micron": [
+      "https://www.mouser.com/catalog/specsheets/Micron_8gb_ddr4_sdram.pdf#page=1",
+      "Micron · 8Gb x4, x8, x16 DDR4 SDRAM, MT40A series, Features, p. 1 (8192 cycles)"
+    ],
+    "spec": [
+      "https://semiconductor.samsung.com/resources/data-sheet/8G_B_DDR4_Samsung_Spec_Rev2_1_Feb_17-0.pdf#page=59",
+      "Samsung · 8Gb B-die DDR4 SDRAM, Rev. 2.1 (2017), §14.2, Table 52"
+    ],
+    "read": [
+      "https://www.cs.cmu.edu/~gpekhime/Papers/ChargeCache-HPCA16.pdf#page=3",
+      "H. Hassan et al. · ChargeCache, HPCA (2016), DRAM activation and charge sharing, p. 3"
+    ],
+    "liu": [
+      "https://people.inf.ethz.ch/omutlu/pub/dram-retention-time-characterization_isca13.pdf",
+      "J. Liu et al. · An Experimental Study of Data Retention Behavior in Modern DRAM Devices, ISCA (2013), §§2, 4 and Fig. 7"
+    ],
+    "reaper": [
+      "https://people.inf.ethz.ch/~omutlu/pub/reaper-dram-retention-profiling-lpddr4_isca17.pdf#page=5",
+      "M. Patel et al. · The Reach Profiler (REAPER), ISCA (2017), §§5.3–5.4, Figs. 3–5"
+    ],
+    "choi": [
+      "https://doi.org/10.1016/j.apsusc.2025.164149",
+      "Y. Choi et al. · In₂O₃/TiN bi-layer electrode for ZrO₂-based metal-insulator-metal capacitor, Applied Surface Science (2025)"
+    ],
+    "chung": [
+      "https://doi.org/10.1016/j.surfin.2026.111633",
+      "E.-S. Chung et al. · Molybdenum carbide bottom electrodes for continued EOT scaling of DRAM MIM capacitors, Surfaces and Interfaces (2026)"
+    ],
+    "lv": [
+      "https://doi.org/10.1016/j.chip.2026.100221",
+      "D. Lv et al. · Sandwich-ordered morphotropic phase boundaries decouple permittivity and leakage in Hf₁₋ₓZrₓO₂ capacitors, Chip (2026)"
+    ],
+    "pat": [
+      "https://patents.google.com/patent/US11031066B2/en",
+      "US 11031066 B2 · Methods for adjusting memory device refresh operations based on memory device temperature (2021), abstract"
+    ],
+    "temp": [
+      "https://semiconductor.samsung.com/news-events/tech-blog/samsungs-power-thermal-and-communication-chip-solutions-for-server-ddr5-dimm-pmic-spd-ts/",
+      "Samsung · Power, communication and thermal chip solutions for server DDR5 DIMMs, S2FTD01 temperature sensor"
+    ]
+  },
+  "ja": [
+    "## 写真から指を離したあとも、メモリは働いている",
+    "水滴の写真を拡大し、輪郭がくっきり見えるところで指を離す。画像を編集するアプリが、作業中の画素の値を主記憶に置いたまま、次の操作を待っているとしよう。画面には何の変化もない。ところが、主記憶に使うDRAMの仕様書の一つを開くと、平均でわずか7.8マイクロ秒おきに、記憶を保つための命令を出すとある。人が次に指を動かすまで、同じ画素を書き直し続けているのだろうか。{spec}",
+    "もう一冊、同じ世代の仕様書には、電荷を補って一巡するのに64ミリ秒とある。二つの時間はおよそ八千倍も違う。しかも、電荷の補給を実験で止めてみると、もっと長く待っても元の値が読めるセルがある。どの数字が、写真の一画素を預かれる時間なのか。{micron liu}",
+    "まず、パソコンの主記憶などに使われるDDR4の仕様で二つの時間を比べよう。スマートフォンに多い低消費電力型のLPDDRには別の動作条件がある。両者に共通するのは、たった一つの小さな電極に残った電荷を頼りに、次に読む値を決める仕組みだ。{micron reaper}",
+    "## 読むためにつなぐと、電圧の差が縮む",
+    "画素の明るさを表す数を二進法で書き、そのうちの1ビットを追ってみよう。典型的なDRAMの記憶セルは、スイッチ役のトランジスタが一つと、電荷を蓄えるキャパシタが一つ。合わせて1T1Cと呼ぶ。向かい合った電極の間には電流の流れにくい誘電体を挟み、一方の電極をほぼ一定の電位に保つ。もう一方が、スイッチを介して読み書きの配線につながる記憶電極だ。{read liu}",
+    "書くときは、列に沿う配線に高い電圧か低い電圧を与え、行を選んでスイッチを入れる。記憶電極の電位が決まったところでスイッチを切る。小さなキャパシタが残りの回路から切り離されるので、同じ列の配線を次のセルに使える。二つの反転回路が互いの出力を支え続けるSRAMと違い、ずれた電位を元に引き戻す仕掛けはセルの中にない。{read}",
+    "では、電極に電圧計を当てるように値を確かめられるだろうか。次の図で、スイッチの両側を見てほしい。細長い列の配線、すなわちビット線にも、周囲の導体との間に電荷を蓄える容量がある。スイッチを入れた瞬間、こちらにも電荷が分かれる。{read}",
+    "@dramshare",
+    "セルの容量をCₛ、ビット線の容量をCₗとする。読み出す前は、ビット線と比較用の線を同じ基準電位にそろえておく。記憶電極は基準よりVだけ高いとしよう。増幅器が働き始める前の短い時間に、二つの容量の間だけで電荷が動くと考える。基準電位にあるときに比べて余分な電荷は、接続前にはセルだけにあった。それを接続後は二つの容量で分けるので、ビット線に現れる電圧の変化ΔVは次のようになる。{read}",
+    "=dramshareq",
+    "容量の単位はファラド、電圧の単位はボルトだ。計算例としてセルを10フェムトファラド、ビット線を100フェムトファラドと置く。フェムトは千兆分の一を表す。初めに0.60 Vあった差は、つなぐと11分の1、約55 mVに縮む。低い電位を書いたセルなら、変化は逆向きになる。この小さな変化の符号で、二つの値を見分ける。",
+    "変化を捉えるのがセンスアンプと呼ばれる増幅回路だ。比較用の線よりわずかに高ければさらに高く、低ければさらに低くする。セルのスイッチはまだ入っているので、ビット線が元の高い電位か低い電位に達すると、記憶電極の電位も戻る。読むために崩した値を、読み取った結果で書き戻している。行を開けば、その行で配線につながったセルが一斉にこの動作をする。開いたままの行から別の画素を取り出すときには、増幅器がすでに値を保持している。画素を一つ取り出すたび、そこだけを充電するわけではない。{read}",
+    "## 64ミリ秒で、どれだけ漏れてよいか",
+    "問題は、指を離してから一度も開かなかった行だ。スイッチを切っても電流は完全には止まらない。記憶電極と反対側の電極の間を電子が通ることもあれば、トランジスタの側に電荷が逃げることもある。電源が入り、ほかの行が盛んに読み書きされていても、この行のセルの電位は少しずつずれていく。{liu choi}",
+    "先ほどの例で、待つうちに基準との電位差が0.60 Vから0.40 Vに減ったとしよう。読み出し時の信号は約36 mVまで落ちる。それで十分かどうかは、比較に使う二本の線に乗る雑音や、増幅器を構成する素子のわずかな違いで決まる。増幅器が一方を高いと判定しやすい癖を持てば、信号が小さいうちに逆向きに増幅してしまう。電極から電荷がすべて消えるより先に、書いた値を正しく読み出せる時間は尽きる。{read liu}",
+    "ここでは0.20 Vまでの電位の低下を許す、と仮に決める。この幅をU、電荷を失う向きに流れる正味の平均電流をIと置く。容量が一定なら、失ってよい電荷は容量と電圧幅の積だ。電流は単位時間に移る電荷なので、その量を失う時間tは次のように書ける。",
+    "=dramholdq",
+    "10フェムトファラドのセルなら、失ってよい電荷は2フェムトクーロン。電子に換算して約1万2500個分になる。これが64ミリ秒で動くとき、電流はわずか31.25フェムトアンペアだ。図で電流を変えて、補給まで待てる時間を確かめてみよう。",
+    "@dramleak",
+    "電流が倍の62.5フェムトアンペアになると、許される時間は32ミリ秒になる。同じ変化は、電流を元に戻して容量を半分にしても起こる。保持時間の測定だけで「絶縁膜からの漏れが倍になった」と結論することはできない。実際には漏れ電流そのものも電界とともに変わる。一定電流の計算は、設計で許せる電流の大きさを見積もるためのものだ。",
+    "## 電荷を増やす膜と、逃がさない界面",
+    "セルを小さくするほど、電極を向かい合わせる面積が減る。そこで電極を縦に伸ばし、その側面も使う。平行な電極の間に均一な誘電膜を挟んだとみなせる部分では、面積をA、膜厚をd、真空の誘電率をε₀、膜の比誘電率をκとすると、容量は次の関係に従う。{chung lv}",
+    "=dramcapq",
+    "面積を平方メートル、厚さをメートル、真空の誘電率をファラド毎メートルで表せば、容量はファラドになる。電極の面積が半分になっても、比誘電率を二倍にできれば厚さを変えずに元の容量を保てる。",
+    "同じ電圧をかけたとき、膜の中で正負の電荷の中心がずれ、電極が作る電界を弱める向きに分極する。その分だけ電源から多くの電荷を受け取れるので、分極が電界に敏感に応答する材料ほど大きな容量を得られる。膜を薄くしても容量は増えるが、同じ電圧で電界が強まり、電子が障壁を通り抜けやすくなる。電極に接する数層の原子の並びや組成までが効いてくる。{choi chung lv}",
+    "@drampaths",
+    "例えば窒化チタンの電極と酸化ジルコニウムの膜を重ねると、電極側に酸素を奪われ、酸化物には酸素の抜けた場所ができる。そこに生じた電子の状態が、絶縁膜を横切るときの中継点になりうる。2025年にChoiらは、境目に厚さ1.5 nmの酸化インジウムを入れ、酸素を供給した。プラス0.8 Vで、漏れ電流密度が1平方センチメートル当たり10⁻⁷ Aを下回る条件で、二酸化シリコンに換算した膜厚を0.75 nmまで小さくできた。{choi}",
+    "換算膜厚とは、同じ面積で同じ容量を得るのに必要な二酸化シリコンの厚さだ。実際の膜が0.75 nmという意味ではない。2026年にはChungらが、下側の電極を窒化チタンから炭化モリブデンに替え、換算膜厚が0.9 nmを下回る領域で、漏れ電流密度を一桁以上減らした。こちらは電極から電子を取り出すのに必要なエネルギー、すなわち仕事関数が大きくなり、酸化物へ電子を注入する障壁が高くなったという解釈だ。{chung}",
+    "膜の中で結晶構造をどう並べるかも効く。Lvらは、ハフニウムとジルコニウムの混合酸化物の両側に酸化ニオブを配置し、酸素のやり取りを調節した。正方晶の間に直方晶が入った膜では、比誘電率が64に達し、371 K、約98 ℃で、マイナス0.6 Vからプラス0.6 Vの範囲の漏れ電流密度が1平方センチメートル当たり10⁻⁸ A未満だった。二つの結晶相の安定性が近く、外からの電界で分極が変わりやすいことが高い誘電率に寄与したと著者らは考えている。{lv}",
+    "いずれも電極で膜を挟んだ試料での成果だ。電流密度をセル一つの電流に換算するには、側面を含む実効面積が要る。例えば仮の面積を0.20平方マイクロメートルとすると、これは2×10⁻⁹平方センチメートル。電流密度が1平方センチメートル当たり10⁻⁷ Aなら、膜を通る電流は0.20フェムトアンペアとなる。",
+    "ところが、膜からの漏れを減らした後にも、トランジスタを通る電流が残る。仮に二つの経路が同じだけ漏らしていたら、膜の電流を十分の一にしても、全体は元の55％までしか減らない。電極材料の改善が保持時間を何倍にするかは、もう一方の経路次第だ。{liu chung}",
+    "## 一度の試験では、弱いセルを選びきれない",
+    "漏れやすいセルだけを見つけ、そこを頻繁に補えば、ほかの行は長く休ませられそうだ。そこで、既知の値を書き、補給を止め、時間を置いて読む。書いた値と違った場所を記録し、次の試験でも同じ場所が現れるか確かめる。この最後の手順が意外な結果を生む。{reaper}",
+    "Patelらは3社のLPDDR4チップ計368個を調べた。論文の代表例では周囲温度を45 ℃に保ち、補給を止める時間を2048ミリ秒まで引き延ばし、6日かけて800回の試験を繰り返した。1回ごとに読み誤ったセルの数はほぼ一定だった。ところが、それまで一度も失敗しなかった場所が、十時間ほど経っても新たに現れ続けた。{reaper}",
+    "@dramsets",
+    "失敗したセルの数だけを記録すると、前の試験で失敗したセルが今回は読めたことを見落とす。試験を通じて一度でも失敗した場所の総数は増え続ける。しかも、周囲に何を書いたかで読み出し信号も変わる。試した六種類のうち乱数を使ったパターンが最も多くの失敗箇所を見つけたが、それだけでは全箇所を拾えなかった。長時間の試験で違いを引き出した結果であり、通常の使用中にこれだけ誤るという数字ではない。{reaper liu}",
+    "同じセルの保持時間が、長い状態と短い状態を行き来する現象を可変保持時間と呼ぶ。有力な説明の一つは、切ったはずのトランジスタの中で、電子を捕まえる欠陥の状態が変わることだ。ゲートの端で電界が強い場所では、欠陥を介して電荷が抜ける経路が開くことがある。欠陥が電子を捕まえたり放したりするたび、同じ電圧をかけても漏れる速さが変わりうる。{liu}",
+    "これを見分けるなら、まず周囲に書く値と温度を固定し、同じセルの保持時間を繰り返し測る。次に周囲の値だけを変える。書くパターンに追随する変化と、一定条件で突然起こる変化を分けて記録する。後者が現れても、場所の記録だけでは欠陥の正体までは分からない。対応する試験素子で、スイッチを切ったときの電流も段階的に変わるかを調べたい。",
+    "## 7.8マイクロ秒ごとに、別の行へ",
+    "消える前に行を開き、残った差を増幅して書き戻す。この仕事を、外へデータを送り出さずに行うのがリフレッシュだ。DRAMの内部で対象を順番に替え、一つの命令で複数の行をまとめて処理できる。冒頭の二つの時間を、全バンクを一度に処理する通常のリフレッシュを例に比べてみよう。バンクは、独立に行を選んで使える記憶領域のまとまりを指す。{liu spec micron}",
+    "@dramtime",
+    "64ミリ秒を8192で割ると7.8125マイクロ秒になる。これが仕様書の平均命令間隔7.8マイクロ秒に対応する。1秒に約13万回も命令を出す一方、同じ行が順番を迎えるのはおよそ16回だ。一度も読まれない行も含め、決められた時間内に一巡するように命令を出す。個々のセルの保持時間を平均した値ではない。{micron spec}",
+    "温度が上がると、電子が熱の助けを借りて障壁を越えやすくなる。LiuらがDDR3で測った分布では、温度が10 ℃上がったとき、保持時間の短い側では当てはめた曲線から約46.5％の短縮が見込まれた。この実験で得た短縮率を、世代の違うDDR4の仕様にそのまま当てはめることはできない。{liu}",
+    "温度に応じて補給の頻度を変える制御は特許にも記載されている。サーバー向けのDDR5モジュールでは、温度センサーの情報がリフレッシュ間隔を調節する判断材料になる。{pat temp}",
+    "電荷を補う間は、読み書きにも制約がかかる。表の8ギガビット品では、全バンクへの命令から次に行を開けるまで最低350ナノ秒かかる。これを7.8マイクロ秒で割れば約4.5％、3.9マイクロ秒で割れば約9％になる。ほかのチップが働いたり、もともと要求の来ない時間に済ませたりできるので、アプリがその割合だけ遅くなるとは限らない。{spec}",
+    "指を離していても、写真を置いた行には順番が巡ってくる。読み取れる差が残っているうちに、元の高低をもう一度作る。そのために使える時間を決めるのは、小さな電極から逃げる電荷と、最後に配線の上で見分けられる電圧の差だ。",
+    "では、このDRAMを何層も重ねて大量の画素を一度に送るとき、温まった後も同じ速さが続くだろうか。次は積層メモリのHBMで、同時に使う配線の本数を数え、転送を続けたときの温度と、毎秒実際に受け取れるデータ量を比べたい。"
+  ],
+  "en": [
+    "## The picture is still. The memory is busy.",
+    "Zoom in on a photograph of a water droplet. Lift your finger when the edge comes into focus. Suppose the editing app leaves the working copy of the pixels in main memory while it waits for your next move. Nothing changes on the screen. Yet a data sheet for the DRAM used in main memory calls for a command to preserve the data every 7.8 microseconds on average. Is the chip rewriting that very pixel over and over while you decide what to do next?{spec}",
+    "A second data sheet for the same generation of memory allows 64 milliseconds for a full round of refresh. The two times differ by a factor of about eight thousand. In experiments that suspend refresh altogether, some cells still give the right answer after a much longer wait. Which of these times tells us how long we can leave a pixel in memory?{micron liu}",
+    "We can compare the two specifications using DDR4, a type of main memory found in PCs. The low-power LPDDR common in phones has its own operating requirements. Both technologies rely on the charge left on a tiny electrode to tell them which value to return.{micron reaper}",
+    "## Connecting a cell to read it shrinks the signal",
+    "Write the brightness of one pixel in binary and pick a single bit. A conventional DRAM cell holds that bit with one transistor acting as a switch and one capacitor storing charge. Hence the name 1T1C. An insulating dielectric separates the two electrodes of the capacitor. One electrode stays at an almost constant potential. The other, the storage node, connects through the switch to a wire used for reading and writing.{read liu}",
+    "To write a bit, the circuit drives the wire that runs down a column high or low and selects a row to turn on the switch. Once the storage node reaches the desired potential, the switch turns off. The capacitor is now isolated, freeing the column wire for the next cell. An SRAM cell has two inverters that sustain each other’s output. Here the cell has no circuit of its own to pull a drifting voltage back into place.{read}",
+    "Can we simply check the voltage as we might with a voltmeter? Look at the two sides of the switch in the drawing. The long column wire, called the bitline, has capacitance of its own relative to nearby conductors. When the switch closes, the bitline takes a share of the charge.{read}",
+    "@dramshare",
+    "Let Cₛ be the cell capacitance and Cₗ the bitline capacitance. Before a read, the circuit brings the bitline and a comparison line to the same reference potential. Suppose the storage node is V above that reference. For the brief interval before amplification, assume charge moves only between the two capacitors. Initially, the cell alone carries the excess charge relative to the reference. After connection both capacitors share it. The voltage change ΔV on the bitline follows from charge conservation.{read}",
+    "=dramshareq",
+    "Capacitance is in farads and voltage in volts. Take a cell of 10 femtofarads and a bitline of 100 femtofarads. The prefix femto means one quadrillionth. Connecting them cuts the initial difference of 0.60 V to one eleventh of its value, about 55 mV. A cell written low shifts the bitline the other way. The sign of that small change distinguishes the two possible values.",
+    "A circuit called a sense amplifier picks up the difference. If the bitline is slightly higher than the comparison line, the amplifier drives it higher still. If lower, it drives it down. The switch is still on, so as the bitline reaches the original high or low level, the storage node follows. Reading disturbs the stored voltage, and the result of the read restores it. This happens across the cells connected when a row opens. For another pixel in the same open row, the amplifiers already hold the data. There is no need to charge a single cell afresh for each pixel requested.{read}",
+    "## How much charge can escape in 64 milliseconds?",
+    "Consider a row that has stayed closed ever since you lifted your finger. Turning off a transistor never stops all current. Electrons can cross the film between the electrodes, and charge can also escape through the transistor. Even with power on and other rows busy, the voltages in this row drift.{liu choi}",
+    "Suppose the storage node in our example has drifted from 0.60 to 0.40 V above the reference. The signal on the bitline drops to about 36 mV. Whether that is enough depends on noise on the two lines and on slight mismatches between devices in the amplifier. An amplifier inherently biased toward one side can drive a weak signal in the wrong direction. A bit can become unreadable well before the electrode has lost all its charge.{read liu}",
+    "For illustration, allow the storage voltage to fall by up to 0.20 V. Call this allowance U and the mean net current discharging the cell I. At constant capacitance, the charge the cell can afford to lose is capacitance times voltage allowance. Current is charge transferred per unit time, so we can estimate the time t to reach the limit.",
+    "=dramholdq",
+    "For a 10-femtofarad cell the allowance is 2 femtocoulombs, equivalent to about 12,500 electrons. Moving that charge in 64 milliseconds takes just 31.25 femtoamperes. Vary the current below to see how long the cell can wait.",
+    "@dramleak",
+    "Double the current to 62.5 femtoamperes and the time falls to 32 milliseconds. The same thing happens if you restore the original current and halve the capacitance. A shorter retention time alone cannot tell us that leakage through the dielectric has doubled. In a real cell the current itself varies with the electric field. The constant-current calculation estimates the scale of the current a design can tolerate.",
+    "## A film that stores more charge and interfaces that keep it in",
+    "As the cell footprint shrinks, less area remains for two opposing electrodes. Extending the electrodes vertically puts the sidewalls to work. For a region approximated by parallel plates with a uniform film between them, let A be the area, d the film thickness, ε₀ the vacuum permittivity and κ the relative permittivity of the film. The following expression gives the cell capacitance.{chung lv}",
+    "=dramcapq",
+    "With area in square metres, thickness in metres and vacuum permittivity in farads per metre, the result is in farads. Doubling the relative permittivity offsets a halving of electrode area without any change in thickness.",
+    "Under an applied voltage, the centres of positive and negative charge in the film shift relative to one another. The resulting polarization opposes the field produced by the electrodes. The supply can therefore deliver more charge at a given voltage. A strong polarization response gives a large capacitance. Thinning the dielectric also raises capacitance, but strengthens the field at a given voltage and makes it easier for electrons to tunnel through the barrier. Even the arrangement and composition of the first few atomic layers near the electrode matter.{choi chung lv}",
+    "@drampaths",
+    "When titanium nitride meets zirconium oxide, the electrode can draw oxygen from the oxide. Electronic states associated with the vacancies left behind can provide intermediate steps for electrons crossing the dielectric. In 2025 Choi and colleagues inserted 1.5 nm of indium oxide at the interface as an oxygen source. At a bias of +0.8 V they reached an equivalent oxide thickness of 0.75 nm while keeping leakage current density below 10⁻⁷ A per square centimetre.{choi}",
+    "Equivalent oxide thickness is the thickness of silicon dioxide that would give the same capacitance over the same area. The physical film can be thicker than 0.75 nm. In 2026 Chung and colleagues replaced the titanium nitride bottom electrode with molybdenum carbide. At equivalent thicknesses below 0.9 nm, leakage current density fell by more than an order of magnitude. They attributed the change to the larger work function, the energy needed to remove an electron from the electrode, and the resulting higher barrier to injection into the oxide.{chung}",
+    "The sequence of crystal phases within a film matters too. Lv and colleagues placed niobium oxide on both sides of a mixed hafnium and zirconium oxide film to control oxygen exchange. With an orthorhombic region between two tetragonal regions, the relative permittivity reached 64. At 371 K, about 98 °C, leakage current density stayed below 10⁻⁸ A per square centimetre from −0.6 to +0.6 V. The authors link the high permittivity to the ease with which the field changes the polarization when the two crystal phases are close in stability.{lv}",
+    "All three studies tested dielectric films between electrodes. Converting current density to current per cell requires the effective area, including the sidewalls. For an illustrative area of 0.20 square micrometres, or 2 × 10⁻⁹ square centimetres, a current density of 10⁻⁷ A per square centimetre gives 0.20 femtoamperes through the film.",
+    "Leakage through the transistor remains. If the two paths originally contributed equally, cutting the film current to one tenth would still leave 55% of the original total. How much a better electrode extends retention depends on the other path.{liu chung}",
+    "## A single test misses some of the weakest cells",
+    "If we could identify the cells that leak fastest, perhaps we could refresh them often and let other rows wait. Write a known pattern, suspend refresh, wait, then read. Record the locations that return a different value. Do the same locations fail next time? That last step brings a surprise.{reaper}",
+    "Patel and colleagues studied 368 LPDDR4 chips from three vendors. In a representative example they held the ambient temperature at 45 °C, extended the interval without refresh to 2,048 milliseconds and ran 800 iterations over six days. The number of cells failing in each iteration remained nearly constant. Yet even after about ten hours, locations that had never failed before kept appearing.{reaper}",
+    "@dramsets",
+    "Counting failures alone hides the fact that a cell can fail one test and pass the next. The cumulative number of distinct locations that have ever failed keeps growing. Data in nearby cells can also affect the read signal. Of six patterns tested, a random pattern uncovered the most failing locations but still missed some. The long waits deliberately exposed differences between cells. These counts do not measure the error rate in normal use.{reaper liu}",
+    "The ability of a single cell to switch between long and short retention times is called variable retention time. One explanation involves a defect that can capture an electron inside the nominally off transistor. Where the field is high near the edge of the gate, the defect can enable a leakage path. As it captures or releases an electron, the leakage rate can change even when the applied voltages stay fixed.{liu}",
+    "To separate these effects, first hold the surrounding data and temperature constant and repeatedly measure the same cell’s retention time. Then vary only the surrounding data. Record changes that follow the pattern separately from abrupt changes under fixed conditions. Even the latter cannot identify a particular defect from a list of addresses alone. A useful next measurement would look for steps in the off-state current of a matching test transistor.",
+    "## A different group of rows every 7.8 microseconds",
+    "Open a row while enough signal remains, amplify the difference and restore the stored voltages. Doing this internally without sending data out is refresh. The DRAM cycles through groups of rows, servicing several with a single command. To reconcile our two times, consider ordinary all-bank refresh. A bank is a region of memory in which the chip can select a row independently.{liu spec micron}",
+    "@dramtime",
+    "Divide 64 milliseconds by 8,192 and you get 7.8125 microseconds, corresponding to the specified average command interval of 7.8 microseconds. That works out to about 130,000 commands per second, yet a given row gets only about 16 turns. The schedule covers all rows within a specified window, including those nobody reads. The interval is not an average of the cells’ retention times.{micron spec}",
+    "Heat helps electrons overcome energy barriers. At the short-retention end of a distribution Liu and colleagues measured in DDR3, their fit predicted a reduction of about 46.5% in retention time for a 10 °C rise. That experimental slope cannot simply be carried over to the specifications for a different generation such as DDR4.{liu}",
+    "Patents describe ways of adjusting refresh frequency with temperature. In server DDR5 modules, temperature sensor readings help the system decide when to adjust the refresh interval.{pat temp}",
+    "Refresh also limits access. For the 8-gigabit device in the table, at least 350 nanoseconds must elapse between an all-bank refresh and the next row activation. Divide by 7.8 microseconds and that is about 4.5% of the interval. At 3.9 microseconds it is about 9%. Other chips can be busy during that time, or refresh may fit into an idle period. Neither percentage directly predicts how much an app will slow down.{spec}",
+    "Even while your finger is off the screen, the rows holding the picture get their turn. The chip recreates the high and low voltages while the signal is still readable. How long it can wait depends on how much charge escapes the tiny electrode and how small a difference the circuit can still distinguish on the wire.",
+    "What happens when several layers of DRAM send a great many pixels at once? Will the transfer rate hold as the stack heats up? For high-bandwidth memory, or HBM, the next step is to count the wires in use at once and track temperature alongside the number of bytes actually delivered each second."
+  ],
+  "figures": {
+    "dramshare": {
+      "kind": "diagram",
+      "title": [
+        "二つの容量に電荷を分ける",
+        "Sharing charge between two capacitors"
+      ],
+      "caption": [
+        "増幅が始まる前の等価回路。電圧は基準からの差。10 fFのセルと100 fFのビット線を仮定し、接続後の値は電荷保存から計算した。",
+        "Equivalent circuit before amplification. Voltages are relative to the reference. The final value follows from charge conservation for an assumed 10 fF cell and 100 fF bitline."
+      ],
+      "refs": "read"
+    },
+    "dramleak": {
+      "kind": "trial",
+      "title": [
+        "同じ電荷を失うまで何ミリ秒か",
+        "How long does it take to lose the same charge?"
+      ],
+      "args": [
+        "平均の漏れ電流|Mean leakage current",
+        12.5,
+        125,
+        6.25,
+        31.25
+      ],
+      "caption": [
+        "仮定値。容量10 fF、許容する電位低下0.20 Vで、失える電荷は2 fC。下段は64 ms待ったときに失う電荷で、2 fCを超えた分は仮定した限界を過ぎた後の外挿。",
+        "Illustration for 10 fF and a 0.20 V allowance, or 2 fC. The lower bar shows charge lost in 64 ms. Beyond 2 fC the model extrapolates past the assumed sensing limit."
+      ],
+      "refs": "liu"
+    },
+    "drampaths": {
+      "kind": "diagram",
+      "title": [
+        "スイッチを切っても残る二つの経路",
+        "Two paths for leakage with the switch off"
+      ],
+      "caption": [
+        "記憶電極を高い電位に置いた例。矢印は電極の電荷を減らす電流の向き。酸化物の中の欠陥と、トランジスタ付近での漏れを区別した模式図で、実際の断面寸法は示さない。",
+        "High storage node. Arrows show the direction of discharge current. The drawing distinguishes defects in the dielectric from transistor leakage. Dimensions are schematic."
+      ],
+      "refs": "choi liu"
+    },
+    "dramsets": {
+      "kind": "diagram",
+      "title": [
+        "毎回3か所、通算では5か所",
+        "Three each time, five in all"
+      ],
+      "caption": [
+        "12セルの架空例。色のついた丸が失敗した場所。同じ列は同じセルを表す。LPDDR4での反復実験の読み方を示し、個数や失敗率は実測値を表さない。",
+        "Illustrative set of 12 cells. Coloured dots mark failures. Each column tracks one cell. Counts illustrate how to read a repeated LPDDR4 experiment and are not measurements."
+      ],
+      "refs": "reaper"
+    },
+    "dramtime": {
+      "kind": "table",
+      "title": [
+        "一巡する時間と、命令を出す間隔",
+        "Refresh window and command spacing"
+      ],
+      "args": [
+        [
+          "ケース温度|Case temperature",
+          "一巡（8192回）|Window (8,192 commands)",
+          "平均間隔|Mean interval",
+          "待ち時間の下限|Minimum wait"
+        ],
+        [
+          [
+            "0～85 ℃|0–85 °C",
+            "64 ms",
+            "7.8 µs",
+            "350 ns"
+          ],
+          [
+            "85 ℃超～95 ℃|Above 85 to 95 °C",
+            "32 ms",
+            "3.9 µs",
+            "350 ns"
+          ]
+        ]
+      ],
+      "caption": [
+        "DDR4、8 Gbの例。一巡はMicron、平均間隔（tREFI）と全バンクのリフレッシュ後に次の行を開けるまでの最小時間（tRFC）はSamsungの表52。高温動作に対応する品種に限る。",
+        "8 Gb DDR4 example. The window comes from Micron. Samsung Table 52 gives the mean interval (tREFI) and the minimum delay to activation after all-bank refresh (tRFC). The hotter range applies only to devices rated for it."
+      ],
+      "refs": "micron spec"
+    }
+  }
+}

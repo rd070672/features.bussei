@@ -1616,3 +1616,20 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [J. Liu et al. · An Experimental Study of Data Retention Behavior in Modern DRAM Devices, ISCA (2013), Figs. 2 and 7, §4.1](https://people.inf.ethz.ch/omutlu/pub/dram-retention-time-characterization_isca13.pdf)
 
 図1はIntelの表2-5・2-6から同一世代の値を抜粋。条件付き平均は4.8、4.4、5.35周期。セル面積から1,000,000/0.021＝約4762万個、密度との比は0.8001。図2・4・5は原理を示す独自模式図。図3は容量20～180 fF、電位差50 mV、電流20 µA。60 fFなら3 fC、150 ps。Tohらの図16の630 psは300 mV差を設けた読み出し破壊試験で、配線遅延との比較はできない。6.8％はKolaらの計算の相対標準偏差。2026年の試作値はC29.1の要旨、特許は設計例。電圧を下げたときの動的電力比は他条件一定で(0.6/0.8)²＝0.5625。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第1章 第2節　DRAMは、なぜ何度も電荷を補うのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/dram/) ／ [English](https://features.bussei.jp/en/memory/dram/)
+
+- [Micron · 8Gb x4, x8, x16 DDR4 SDRAM, MT40A series, Features, p. 1 (8192 cycles)](https://www.mouser.com/catalog/specsheets/Micron_8gb_ddr4_sdram.pdf#page=1)
+- [Samsung · 8Gb B-die DDR4 SDRAM, Rev. 2.1 (2017), §14.2, Table 52](https://semiconductor.samsung.com/resources/data-sheet/8G_B_DDR4_Samsung_Spec_Rev2_1_Feb_17-0.pdf#page=59)
+- [H. Hassan et al. · ChargeCache, HPCA (2016), DRAM activation and charge sharing, p. 3](https://www.cs.cmu.edu/~gpekhime/Papers/ChargeCache-HPCA16.pdf#page=3)
+- [J. Liu et al. · An Experimental Study of Data Retention Behavior in Modern DRAM Devices, ISCA (2013), §§2, 4 and Fig. 7](https://people.inf.ethz.ch/omutlu/pub/dram-retention-time-characterization_isca13.pdf)
+- [M. Patel et al. · The Reach Profiler (REAPER), ISCA (2017), §§5.3–5.4, Figs. 3–5](https://people.inf.ethz.ch/~omutlu/pub/reaper-dram-retention-profiling-lpddr4_isca17.pdf#page=5)
+- [Y. Choi et al. · In₂O₃/TiN bi-layer electrode for ZrO₂-based metal-insulator-metal capacitor, Applied Surface Science (2025)](https://doi.org/10.1016/j.apsusc.2025.164149)
+- [E.-S. Chung et al. · Molybdenum carbide bottom electrodes for continued EOT scaling of DRAM MIM capacitors, Surfaces and Interfaces (2026)](https://doi.org/10.1016/j.surfin.2026.111633)
+- [D. Lv et al. · Sandwich-ordered morphotropic phase boundaries decouple permittivity and leakage in Hf₁₋ₓZrₓO₂ capacitors, Chip (2026)](https://doi.org/10.1016/j.chip.2026.100221)
+- [US 11031066 B2 · Methods for adjusting memory device refresh operations based on memory device temperature (2021), abstract](https://patents.google.com/patent/US11031066B2/en)
+- [Samsung · Power, communication and thermal chip solutions for server DDR5 DIMMs, S2FTD01 temperature sensor](https://semiconductor.samsung.com/news-events/tech-blog/samsungs-power-thermal-and-communication-chip-solutions-for-server-ddr5-dimm-pmic-spd-ts/)
+
+図1は10/(100＋10)×600＝54.55 mV。図2は容量10 fF、許容低下0.20 V、電流12.5、31.25、62.5、125 fAのときの時間が160、64、32、16 ms。図3は機構図。Choiら（+0.8 V）、Chungら（換算膜厚0.9 nm未満）、Lvら（371 K、±0.6 V）の電極・膜の試験を区別した。図4はPatelらの図3～5を読むための仮想例。Liuらの図7の分布短時間側は10 ℃で1−exp(−0.625)＝46.47％短縮。表はMicronの8 Gb DDR4の8192回とSamsungの表52。350 nsを7.8、3.9 µsで割ると4.49、8.97％。 原著の図表は転載せず、模式図と試算を独自に作成した。

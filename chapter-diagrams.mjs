@@ -667,7 +667,48 @@ function sramWindow(c){
   arrow(20,185,410,185)+label(152,212,c('差を判別','Sense'),sea)+label(307,212,c('反転の境界','Upset limit'),warm)
 }
 
+function dramShare(c){
+ const branch=(x,y,closed)=>{
+  const col=closed?sea:navy
+  return line(x-57,y,x-16,y,navy,3)+line(x+16,y,x+57,y,navy,3)+
+   dot(x-16,y,4,warm)+dot(x+16,y,4,warm)+line(x-16,y,x+16,y-(closed?0:18),warm,3)+
+   [-1,1].map(d=>{
+    const a=x+d*57
+    return line(a,y,a,y+27,col,2.6)+line(a-18,y+27,a+18,y+27,col,4)+line(a-18,y+37,a+18,y+37,navy,4)+
+     line(a,y+37,a,y+54,navy,2)+line(a-11,y+54,a+11,y+54,navy,2)+label(a,y+78,d===1?'100 fF':'10 fF',navy,16)
+   }).join('')
+ }
+ return box(6,8,191,227,'#e8eef6',12)+box(233,8,191,227,'#daefea',12)+
+  label(102,35,c('接続前','Switch open'),navy,18)+label(329,35,c('接続後','Switch closed'),sea,18)+
+  [102,329].map(x=>label(x-57,70,c('セル','Cell'),navy,15)+label(x+57,70,c('ビット線','Bitline'),navy,15)).join('')+
+  label(45,99,'+0.60 V',purple,16)+label(159,99,'0 V',navy,16)+label(329,99,'+55 mV',sea,19)+
+  branch(102,133,false)+arrow(201,133,228,133,navy)+branch(329,133,true)
+}
+function dramPaths(c){
+ return box(17,14,199,43,'#d7eeeb')+label(116,41,c('記憶電極','Storage node'),sea,18)+
+  box(17,57,199,107,'#e4ddf3',0)+box(17,164,199,43,pale)+label(116,191,c('対向電極','Plate electrode'))+
+  label(33,84,c('誘電膜','Dielectric'),purple,16,'start')+
+  series(3,k=>dot(167,76+k*35,6,'white')+dot(167,76+k*35,3,purple))+
+  arrow(167,47,167,67,warm)+arrow(167,85,167,101,warm)+arrow(167,119,167,137,warm)+arrow(167,154,167,176,warm)+
+  label(33,123,c('欠陥','Defect'),purple,16,'start')+line(88,119,153,112,purple,1.5,guide)+
+  path('M216 35H316V83M316 135V186',navy,3)+dot(316,83,5,navy)+dot(316,135,5,navy)+line(316,83,284,130,navy,3)+
+  label(347,70,c('オフ','Off'),navy,16)+path('M270 35H375V186',warm,2,guide)+arrow(375,149,375,182,warm)+
+  line(238,186,409,186,sea,4)+label(321,210,c('ビット線','Bitline'),sea,16)+
+  label(116,242,c('膜を通る電流','Through the film'),warm,16)+label(320,242,c('スイッチ側の電流','Through the switch'),warm,16)
+}
+function dramSets(c){
+ const a=[1,4,8],b=[3,4,10]
+ return label(256,25,c('セルの位置','Cell position'))+series(12,k=>label(108+k*27,53,k+1,navy,14))+
+   [a,b,[...new Set([...a,...b])]].map((r,i)=>{
+    const y=80+53*i,col=[purple,sea,warm][i]
+    return box(3,y-20,424,41,i===2?'#fae9db':pale,7)+label(45,y+6,[c('1回目','Test 1'),c('2回目','Test 2'),c('通算','Either')][i],col,16)+
+     series(12,k=>dot(108+k*27,y,9,r.includes(k)?col:'white'))+
+     (i===2?'':line(216,y+11,216,y+41,navy,1.8,guide))
+   }).join('')
+}
+
 const views={
+ dramshare:[dramShare,245],drampaths:[dramPaths,258],dramsets:[dramSets,230],
  sramcell:[sramCell,260],srambutterfly:[sramWings,290],sramwindow:[sramWindow,225],
  wcgrain:[wcgrain,290],wcslip:[wcslip,286],copool:[copool,282],cobridge:[cobridge,285],
  coatrake:[coatrake,280],coatmix:[coatmix,275],

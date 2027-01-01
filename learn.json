@@ -653,5 +653,10 @@
     ["fig-cachelevels","一次キャッシュを大きくすると必ず速くなりますか。","Does a larger L1 cache always save time?"],
     ["fig-sramline","配線の容量から読み出しに必要な時間を求めます。","Use bitline capacitance to estimate how long sensing takes."],
     ["fig-srambutterfly","電圧が揺れても記憶を保てる範囲を図で読みます。","Read the voltage margin for retaining a bit from a pair of curves."]
+  ],
+  "memory/dram": [
+    ["fig-dramshare","読むときに電圧の差が縮む理由を図で追います。","See why connecting a cell to read it shrinks the voltage difference."],
+    ["fig-dramleak","漏れ電流から次の補給までの時間を求めます。","Estimate how long a cell can wait for refresh at a given leakage current."],
+    ["fig-dramsets","同じセルが毎回読み出しに失敗するのでしょうか。","Do the same cells fail every time we test them?"]
   ]
 }

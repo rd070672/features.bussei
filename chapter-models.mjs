@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'dramleak':{
+   const t=2000/v,q=v*.064
+   return [[v+' fA',Number(t.toFixed(1))+' ms',Number(q.toFixed(2))+' fC'],[t*100/160,q*100/8]]
+  }
   case 'sramline':{
    const q=v*.05,t=q*1000/20
    return [[v+' fF',q.toFixed(1)+' fC',t.toFixed(0)+' ps'],[q*100/9,t*100/450]]

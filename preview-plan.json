@@ -341,9 +341,11 @@
           "HBMは、積み重ねるとなぜ速くなるのか"
         ],
         "articles": [
-          "memory-sram"
+          "memory-sram",
+          "memory-dram"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01"
         ]
       },
