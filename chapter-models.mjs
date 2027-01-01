@@ -9,6 +9,16 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'odfilm':{
+   const phi=8*Math.PI*v/660,a=-1/3
+   const power=(n,k)=>{
+    const den=(2+n)**2+k*k,x=(4-n*n-k*k)/den,y=-4*k/den
+    const z=2*a*(x*Math.cos(phi)-y*Math.sin(phi)),p=x*x+y*y
+    return 100*(a*a+z+p)/(1+z+a*a*p)
+   }
+   const r=power(4.36,1.79),s=power(4.61,4.01)
+   return [[v+' nm',r.toFixed(2)+'%',s.toFixed(2)+'%'],[r,s]]
+  }
   case 'mtloss':{
    const a=Math.exp(-2*Math.PI*v/100),b=a*a
    return [[v+' nm',(a*100).toFixed(1)+'%',(b*100).toFixed(1)+'%'],[a*100,b*100]]

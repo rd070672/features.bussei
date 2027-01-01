@@ -22,6 +22,12 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ odindex:i('N')+eq+i('n')+plus+i('i')+i('κ'),
+ oddepth:i('δ')+eq+frac(i('λ'),n(4)+i('π')+i('κ')),
+ odreflect:i('R')+eq+frac(sq(br(i('n')+minus+one))+plus+sq(i('κ')),sq(br(i('n')+plus+one))+plus+sq(i('κ'))),
+ odphase:i('φ')+eq+frac(n(4)+i('π')+i('m')+i('d'),i('λ')),
+ odairy:i('R')+eq+sq(abs(frac(i('a')+plus+i('b')+exp(i('i')+i('φ')),one+plus+i('a')+i('b')+exp(i('i')+i('φ'))))),
+ odspot:i('ρ')+o('≈')+frac(n('0.61')+i('λ'),i('u')),
  mtroll:i('L')+i('t')+eq+i('π')+br(sq(i('R'))+minus+sq(i('r'))),
  mtbytes:i('C')+eq+frac(i('η')+i('L')+i('W')+i('b')+i('p'),n(8)),
  mtnoise:frac(sub('σ','S'),sub('μ','S'))+eq+frac(i('σ'),i('μ')+sqrt(i('N'))),
@@ -225,6 +231,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ odfilm:[['非晶質|Amorphous','0','100%'],['結晶|Crystalline','0','100%']],
  mtloss:[['λ = 100 nm','0','100%'],['λ = 50 nm','0','100%']],
  hmdiam:[['4.5 MJ/m³','0','330'],['3.0 MJ/m³','0','330']],
  drtime:[['ν₁ = 0.11','0','230 kΩ'],['ν₂ = 0.04','0','230 kΩ']],

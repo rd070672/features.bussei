@@ -142,6 +142,7 @@ memory/phase-change-switching chips data interfaces semiconductors
 memory/phase-change-memory chips interfaces data semiconductors
 memory/heat-assisted-recording data interfaces magnets
 memory/magnetic-tape data interfaces magnets
+memory/optical-discs data imaging interfaces
 memory/introduction semiconductors interfaces data imaging
 industry/introduction interfaces failure data
 industry/formability steel mechanics structure

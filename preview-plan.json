@@ -449,9 +449,11 @@
         ],
         "articles": [
           "memory-heat-assisted-recording",
-          "memory-magnetic-tape"
+          "memory-magnetic-tape",
+          "memory-optical-discs"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01",
           "2027-01-01"
         ]

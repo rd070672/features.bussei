@@ -743,5 +743,10 @@
     ["fig-mtwind","厚さから一巻きの長さを見積もります。","Estimate the length on a reel from tape thickness."],
     ["fig-mttrack","トラックの左右にはどれだけ余裕が要りますか。","How much clearance does a track need on each side?"],
     ["fig-mtloss","距離を変えて二つの波長の信号を比べます。","Vary the gap and compare two recorded wavelengths."]
+  ],
+  "memory/optical-discs": [
+    ["fig-odwrite","消去するときに原子はどう並びますか。","What happens to the atoms when a mark is erased?"],
+    ["fig-odfilm","透明な膜の厚さを変えて反射率を比べます。","Change the coating thickness and compare reflectances."],
+    ["fig-odread","小さなマークが続くと波形はどう変わりますか。","How do closely spaced marks change the waveform?"]
   ]
 }

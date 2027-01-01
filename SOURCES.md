@@ -1932,3 +1932,20 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [Fujifilm, SrFe particulate tape, perpendicular orientation, dispersion and underlayer (2020)](https://datastorage-na.fujifilm.com/news/strontium-ferrite/)
 
 全厚×長さは5,382と5,348 mm²、30×1,337/1,035＝38.75 TB、容量/長さの比は1.032。試作の値はFurrerらの表と追従試験から。位置の余裕は片側3√2×3.2 nm。操作図はWallaceの振幅損失を追加間隔で表示。画像枚数、幅ひずみ、粒子数と体積半減は仮定例。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第6章 第3節　光ディスクは、原子の並びをどう読み取るのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/optical-discs/) ／ [English](https://features.bussei.jp/en/memory/optical-discs/)
+
+- [Blu-ray Disc Association, Rewritable Format, 5th ed. (2018), Tables and Figs. in §3.3, archived copy](https://blog.ligos.net/images/The-Reliability-Of-Optical-Disks/White_Paper_BD-RE_5th_20180216.pdf)
+- [Florida State University, Molecular Expressions, Airy Patterns and the Rayleigh Criterion](https://micro.magnet.fsu.edu/primer/java/imageformation/rayleighdisks/)
+- [JASRI・JSTほか「SPring-8で光ディスク材料の超高速構造変化過程を世界で初めてリアルタイム観測」（2008年）図1～4](https://www.jst.go.jp/pr/announce/20080314-3/index.html)
+- [Y. Fukuyama et al., Time-Resolved Investigation of Nanosecond Crystal Growth in Rapid-Phase-Change Materials, Applied Physics Express 1, 045001 (2008)](https://doi.org/10.1143/APEX.1.045001)
+- [K. Shportko et al., Resonant bonding in crystalline phase-change materials, Nature Materials 7 (2008)](https://www.nature.com/articles/nmat2226)
+- [L. Waldecker et al., Time-domain separation of optical properties from structural transitions in resonantly bonded materials, Nature Materials 14 (2015)](https://www.nature.com/articles/nmat4359)
+- [Y. Wang et al., A scheme for simulating multi-level phase change photonics materials, npj Computational Materials (2021), optical constants at 660 nm](https://doi.org/10.1038/s41524-021-00655-w)
+- [R. Liang et al., Optical characterization of multilayer stacks used as phase-change media of optical disk data storage, Applied Optics 41 (2002), Tables 1–2](https://opg.optica.org/ao/abstract.cfm?uri=ao-41-2-370)
+- [Hoff et al., Tailoring Optical and Vibrational Properties by Bond Confinement, Advanced Optical Materials (2026), §4 and Fig. 5](https://doi.org/10.1002/adom.202501823)
+- [US7033659B2, Optical information recording medium and method of recording and reproducing information on and from optical information recording medium (2006), write-once embodiment](https://patents.google.com/patent/US7033659B2/en)
+
+操作図は空気と半無限のGSTの間に屈折率2の無損失膜を仮定し振幅を多重反射で加算。Wangらの660 nmでの値を正の消衰係数とし、時間依存exp(−iωt)で計算。厚さ70 nmでは2.04%、12.96%。405 nmのBD-REのマークと区別。原子配列と信号の曲線は定性的。 原著の図表は転載せず、模式図と試算を独自に作成した。

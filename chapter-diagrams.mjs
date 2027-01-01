@@ -1317,7 +1317,38 @@ function mtTrack(c){
   label(215,220,c('読み取り幅','Reader'),sea)+label(71,220,c('余裕','Margin'),warm)+label(359,220,c('余裕','Margin'),warm)
 }
 
+function odWrite(c){
+ return series(3,j=>{
+  const x=72+j*143,k=j===1
+  return label(x,24,[c('初期','Initial'),c('書いた後','Written'),c('消した後','Erased')][j],navy,16)+
+   box(x-56,46,112,110,k?'#fae7d8':'#d7eeeb')+series(25,h=>dot(x-40+20*(h%5)+(k?6*Math.cos(h*3.7):0),
+    61+20*Math.floor(h/5)+(k?6*Math.sin(h*2.9):0),5.6,k?warm:sea))+
+   label(x,181,k?c('非晶質','Amorphous'):c('結晶','Crystal'),k?warm:sea,16)
+ })+arrow(123,102,162,102,navy,2.5)+arrow(266,102,305,102,navy,2.5)+
+  label(128,219,c('融解・急冷','Melt and quench'),warm,15)+label(313,219,c('再加熱','Reheat'),sea,15)
+}
+function odPaths(c){
+ const b=(x,y,h,fill,t)=>box(x,y,189,h,fill,1)+label(x+95,y+h/2+6,t,navy,15)
+ const ray=(x,y,d)=>arrow(x+10,40,x+48,98,navy,2.4)+arrow(x+48,98,x+89,40,sea,2.6)+
+  line(x+48,98,x+81,y,warm,2.5)+line(x+81,y,x+117,98,warm,2.5)+arrow(x+117,98,x+d,40,warm,2.6)
+ return label(108,23,c('積層試料','Disc stack'))+label(322,23,c('計算モデル','Model'))+
+  b(13,98,44,'#d2e8f4','')+b(13,142,32,'#ffdfc9','')+b(13,174,44,'#d2e8f4','')+
+  b(13,218,36,'#c1cdde',c('金属反射層','Metal reflector'))+
+  b(228,98,76,'#d2e8f4','')+b(228,174,80,'#ffdfc9','GST')+ray(13,218,148)+ray(228,174,148)+
+  label(161,126,c('誘電体','Film'),navy,14)+label(164,164,'GST',navy,15)+label(161,202,c('誘電体','Film'),navy,14)+
+  label(381,143,c('膜','Film'),navy,15)
+}
+function odRead(c){
+ return box(16,68,398,34,pale)+box(63,71,73,28,navy,12)+box(235,71,48,28,navy,12)+box(308,71,48,28,navy,12)+
+  '<circle cx="296" cy="85" r="66" fill="#4acab9" fill-opacity=".23" stroke="'+sea+'" stroke-width="2"/>'+
+  label(123,30,c('光点が移動','Spot moves'),sea,16)+arrow(69,47,201,47,sea,2.8)+
+  line(28,168,406,168,navy,1.4,guide)+label(34,150,c('反射光','Reflected light'),navy,16,'start')+
+  path('M23 168 C57 168 59 227 100 227 S146 168 185 168 C223 168 227 222 258 222 C279 222 281 201 296 201 S313 222 332 222 C363 222 371 168 409 168',purple,3.6)+
+  arrow(296,154,296,195,warm,2)
+}
+
 const views={
+ odwrite:[odWrite,236],odpaths:[odPaths,267],odread:[odRead,246],
  mtwind:[mtWind,273],mtlayers:[mtLayers,238],mttrack:[mtTrack,238],
  hmgrain:[hmGrain,259],hmhill:[hmHill,255],hmlayer:[hmLayer,238],hmwindow:[hmWindow,278],hmwidth:[hmWidth,224],
  drpair:[drPair,251],drcontact:[drContact,279],drbond:[drBond,249],

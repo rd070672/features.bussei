@@ -1,0 +1,256 @@
+{
+  "summary": [
+    "光ディスクの写真を消すとき、結晶が生まれます。原子が並ぶ瞬間を捉えた実験から、光の点より短い記録を読む仕組みをたどります。",
+    "Erasing a photograph can grow a crystal. Follow the change from the first sign of atomic order to the signal from a mark shorter than the laser spot."
+  ],
+  "sources": {
+    "bd": [
+      "https://blog.ligos.net/images/The-Reliability-Of-Optical-Disks/White_Paper_BD-RE_5th_20180216.pdf",
+      "Blu-ray Disc Association, Rewritable Format, 5th ed. (2018), Tables and Figs. in §3.3, archived copy"
+    ],
+    "ray": [
+      "https://micro.magnet.fsu.edu/primer/java/imageformation/rayleighdisks/",
+      "Florida State University, Molecular Expressions, Airy Patterns and the Rayleigh Criterion"
+    ],
+    "jst": [
+      "https://www.jst.go.jp/pr/announce/20080314-3/index.html",
+      "JASRI・JSTほか「SPring-8で光ディスク材料の超高速構造変化過程を世界で初めてリアルタイム観測」（2008年）図1～4",
+      "JASRI, JST et al., Tracking the structure of optical disc materials at SPring-8 (2008), Figs. 1–4 (Japanese)"
+    ],
+    "fuku": [
+      "https://doi.org/10.1143/APEX.1.045001",
+      "Y. Fukuyama et al., Time-Resolved Investigation of Nanosecond Crystal Growth in Rapid-Phase-Change Materials, Applied Physics Express 1, 045001 (2008)"
+    ],
+    "bond": [
+      "https://www.nature.com/articles/nmat2226",
+      "K. Shportko et al., Resonant bonding in crystalline phase-change materials, Nature Materials 7 (2008)"
+    ],
+    "fast": [
+      "https://www.nature.com/articles/nmat4359",
+      "L. Waldecker et al., Time-domain separation of optical properties from structural transitions in resonantly bonded materials, Nature Materials 14 (2015)"
+    ],
+    "wang": [
+      "https://doi.org/10.1038/s41524-021-00655-w",
+      "Y. Wang et al., A scheme for simulating multi-level phase change photonics materials, npj Computational Materials (2021), optical constants at 660 nm"
+    ],
+    "stack": [
+      "https://opg.optica.org/ao/abstract.cfm?uri=ao-41-2-370",
+      "R. Liang et al., Optical characterization of multilayer stacks used as phase-change media of optical disk data storage, Applied Optics 41 (2002), Tables 1–2"
+    ],
+    "thin": [
+      "https://doi.org/10.1002/adom.202501823",
+      "Hoff et al., Tailoring Optical and Vibrational Properties by Bond Confinement, Advanced Optical Materials (2026), §4 and Fig. 5"
+    ],
+    "pat": [
+      "https://patents.google.com/patent/US7033659B2/en",
+      "US7033659B2, Optical information recording medium and method of recording and reproducing information on and from optical information recording medium (2006), write-once embodiment"
+    ]
+  },
+  "ja": [
+    "## 写真を消しても溝は残る",
+    "書き換え型の光ディスクから写真を一枚消し、同じ場所に別の写真を記録する。光にかざすと、相変わらず虹色の帯が見える。虹をつくる細かな溝はそのままだ。では、前の写真があった場所で、何が変わったのだろう。{bd}",
+    "ドライブが読み取るのは、レーザーを当てたときに戻ってくる光の強弱だ。透明な保護層の奥で、同じ組成の材料が明るくも暗くもなる。その違いを生むのは、薄い膜の中の原子の並びである。ところが、原子の並びをまったく変えなくても、膜をもう一枚重ねるだけで明るさは大きく変わる。{jst stack}",
+    "読み取った光から、どこまで原子の姿に迫れるのか。まず、ドライブの中では見えない変化を、光とＸ線の二つの方法で同時に追った実験から見てみよう。{fuku}",
+    "## 消す瞬間に、結晶の印が現れる",
+    "ここで取り上げるのは、DVD-RAMや書き換え型のブルーレイディスク、BD-REなどの相変化を使う方式だ。あらかじめ成形した凹凸を読む再生専用のディスクとは、記録の仕方が違う。ファイルの管理情報だけを消す操作とも区別して、記録膜の同じ場所を物理的に書き換える場合を考える。{jst bd}",
+    "最初、記録膜には原子が規則正しく並んだ結晶がある。強い光を短時間当て、狭い範囲を溶かす。光を切ると、周囲に熱が逃げ、原子が規則的に並び直す前に固まる。この非晶質の領域をマークと呼ぶ。次に結晶化が進む温度にしばらく保つと、マークが消える。読むときの光は、どちらの変化も起こさない程度に弱くする。{jst bd}",
+    "@odwrite",
+    "消すとき、光の戻り方が変わるのと原子が並ぶのとは本当に同時なのだろうか。福山らは大型放射光施設SPring-8で、DVDに使われる二系統の材料にパルスレーザーを照射し、反射率とＸ線回折の強度を測った。一方はゲルマニウム、アンチモン、テルルからなるGe₂Sb₂Te₅、もう一方は銀とインジウムを含むAg-In-Sb-Te系だ。{fuku jst}",
+    "原子の配列に周期性が生まれると、特定の方向に散乱したＸ線が強め合い、鋭いピークをつくる。これがブラッグ反射だ。レーザー照射から観測までの時間をずらすことで、結晶の成長とともにピークが立ち上がる様子を追える。{fuku}",
+    "この実験では、照射からおよそ100ナノ秒後に結晶化が急速に進み、300ナノ秒後にはほぼ終わった。光の反射率もこれに歩調を合わせて変わった。これなら、結晶が増えていく過程を、戻ってくる光の量で追うことができそうだ。{jst fuku}",
+    "ところが二つの材料では、回折ピークの幅の変わり方が違った。結晶の中で規則性が続く距離が長くなるほど、一般にピークは細くなる。研究チームは、前者では比較的大きな結晶粒の数が増え、後者では小さな粒ができた後で互いに合体するモデルを提案した。明るさの変化が似ていても、結晶ができる道筋まで同じとは限らない。{jst fuku}",
+    "この実験の時間は、こうした材料ならどのディスクでも同じになるという値ではない。米国特許には、厚さ20 nmのGe-Sb-Te系記録層の両側に、厚さ2 nmずつの酸化コバルト層を設けた例さえある。この構成で上書きを妨げ、相変化材料を使いながら追記専用の媒体をつくるのが狙いだ。材料名だけで、書き換えられるかどうかを決めることはできない。{pat}",
+    "## 光の電場で動くのは電子",
+    "原子面の間隔を回折で調べるＸ線は、その間隔と同程度か、それより短い波長をもつ。対して、赤い光の波長は数百ナノメートルだ。波一つの中に、原子が千個以上も並ぶ。光ディスクを読むとき、個々の原子がつくる縞模様をレンズで結像しているわけではない。{fuku wang}",
+    "光の電場が振動すると、原子の周りに広がった電子の分布もわずかに偏る。どれだけ偏るか、振動にどれだけ遅れて応答するかは、電子が入れる状態と、その間を光で移る確率によって決まる。原子の配列が変われば、隣の原子との軌道の重なり方が変わり、光に対する応答も変わる。{bond thin}",
+    "例えば、結晶中で隣り合う原子のp軌道がほぼ一直線に並ぶと、同じ方向に沿って何個もの原子にまたがる電子の状態ができる。角度や距離が不ぞろいになると、この重なりが途切れやすい。結晶と非晶質で電子の偏りやすさに大きな差があることは、広い範囲の光のエネルギーで誘電関数を測った研究で確かめられている。{bond thin}",
+    "「結晶は光をよく反射する」という一言では、この先を見誤る。電子が電場に応じて動けば、光の進み方が変わる。光のエネルギーを受け取って電子が別の状態に移れば、内部を進む光は弱くなる。二つの効果が、どちらも表面へ戻る光に効く。{bond wang}",
+    "## 光が強く吸収されるのに、なぜ明るいのか",
+    "結晶と非晶質で電気抵抗が違うことを利用すれば、二つの状態を電圧と電流で読み分けられる。第5章で見たこの方法と、光による読み出しを結ぶのが、電子の応答だ。以下ではGe₂Sb₂Te₅をGSTと略す。波長を一つに固定して、光の位相の進み方を屈折率n、光が弱くなる度合いを消衰係数κで表す。この二つが複素屈折率をつくる。iは虚数単位で、ここでは光が進むとともに位相が増す書き方を使う。{wang}",
+    "=odindex",
+    "ワンらが光による相変化を計算したときに使った、真空波長660 nmに対する値を見てみよう。論文で試料を加熱する赤い光に対応する。観察用の光の波長は638 nmで、次に扱うブルーレイの青紫色の光とも違う。波長を変えれば電子が吸収できるエネルギーも変わるので、この表をそのまま使い回せない。{wang bd}",
+    "@odnk",
+    "表で大きく変わるのはκだ。内部を進む光の強度が、入った直後の約37％になる深さをδとする。光の電場の振幅が減衰し、強度は振幅の二乗に比例するので、真空波長λを使って次のように書ける。{wang}",
+    "=oddepth",
+    "非晶質の中では約29 nm進めるのに、結晶の中では約13 nmで同じだけ弱くなる。すると結晶に当てた光の方が、戻りも少ないように思える。ここで一度、どこまで光が入ったかを考え直してみよう。{wang}",
+    "光が空気から平らなGSTに垂直に入るとしよう。裏面からの戻りは無視できるほど厚い。境界で光の電場と磁場の接線成分が連続するように、入射光、反射光、透過光の振幅が決まる。フレネルの式から、入射した光の強度のうち表面で反射する割合Rはこうなる。{wang stack}",
+    "=odreflect",
+    "数値を入れると、非晶質で約45％、結晶で約61％だ。結晶では、材料に入る前にすでに六割以上が引き返している。内部に入った光が短い距離で吸収されることと、外から見て明るいことは両立する。裏側に光が抜けない仮定では、入射光全体のうち吸収される割合は、むしろ結晶の方が小さい。{wang}",
+    "## 透明な膜を一枚加えてみる",
+    "実物の記録層は、裏側を無視できるほど厚くはない。リャンらが調べた光ディスク用の積層試料には、設計上わずか13.6 nmのGST膜を硫化亜鉛とシリカからなる誘電体層で挟み、金属反射層を重ねたものがある。この厚さは、先ほど求めた光の減衰する深さと同じくらいだ。{stack wang}",
+    "記録層を通り抜ける光の一部は金属で反射し、もう一度記録層を通る。途中の境界でも少しずつ反射する。検出器に向かう光には、近くの境界で戻ったものと、奥へ何度も往復したものが混じる。どの道を来た光かを見分けられないとき、足し合わせる順序が重要になる。{stack wang}",
+    "@odpaths",
+    "二つの波が同じ向きに電場をつくれば振幅が増す。逆向きなら打ち消し合う。まず振幅を位相まで含めて足し合わせ、最後に絶対値の二乗を取って強度にする。このため、一枚ずつ測った反射率を足しても、重ねた後の反射率は出せない。{stack}",
+    "効果を一つずつ見るため、厚いGSTの上に透明な膜を一枚だけ載せる。光を真上から当てると、膜に入って戻る波は、表面で引き返す波に比べて膜の厚さdの二倍だけ長く進む。膜の屈折率をmとすると、この往復だけで増える位相φは次の通りだ。",
+    "=odphase",
+    "透明膜の表面での振幅反射係数をa、膜からGSTに入る境界での値をbとする。aは空気と膜の屈折率の差を和で割った値だ。bも同じ順序で、膜の屈折率からGSTの複素屈折率を引き、両者の和で割る。膜の中をもう一往復するたびに同じ比で波が加わる。これを等比級数として足すと、全体の反射率が求まる。{wang stack}",
+    "=odairy",
+    "@odfilm",
+    "膜の屈折率を2と置いた。厚さをゼロから82.5 nmまで増やすと、往復で位相が半周期ずれる。結晶の反射率は約61％から約18％に下がり、膜を載せていない非晶質の約45％よりずっと暗い。厚さをさらに82.5 nm増やすと、両方とも元の明るさに戻る。透明な膜が光を吸っていなくても、光がGSTに入る割合を変えられる。{wang}",
+    "このモデルで二つの状態を見分けるなら、何を最大にすればよいだろう。厚さ70 nmでは結晶と非晶質の反射率の比が約6.4倍にもなる。膜がないときの約1.35倍より大きい。ところが差を引き算で求めると、約15.8ポイントから約10.9ポイントに縮んでいる。検出器にいつも同じ大きさの雑音が加わるなら、比が大きくても判別しやすくなるとは限らない。{wang}",
+    "いちばん暗くなるのは、ちょうど82.5 nmのときだろうか。操作図を少し手前まで戻してみてほしい。結晶では70 nm付近で反射率が約13％まで落ちる。光が吸収される材料との境界では、反射するときにも位相がずれる。膜を往復する距離だけで打ち消し合いの条件を決めると、この差を見落とす。{wang}",
+    "## 膜の厚さを変えると、材料まで変わるか",
+    "今の計算ではGSTの光学定数を固定した。実際に薄くするのが記録層の方なら、その前提も点検したい。リャンらは膜をつくる環境や厚さによって光学定数に違いが出ると報告している。設計通りの厚さを計算に入れても、実測した明るさと合わない理由の一つだ。{stack}",
+    "2026年にホフらが報告した比較も興味深い。結晶のGeTeやSb₂Te₃では、薄くすると誘電関数に目立った変化が現れた。一方で、非晶質のGeTeでは変化が小さかった。これらはGSTを構成する元素を含む別の材料だ。GST膜についても、厚さの違う試料で同じ光学定数を使える範囲を、両方の相で測る必要がある。{thin}",
+    "光の当て方でも結果が変わる。ワルデッカーらは非常に短く強い光を結晶のGSTに当て、電子回折と光学測定を組み合わせた。わずか100フェムト秒以内に誘電関数が約三割変わっても、その時点では結晶の規則性が残っていた。電子の占める状態が先に変わり、格子が熱くなるのはそれより遅れた。{fast}",
+    "冒頭の実験で光とＸ線が一緒に変化したことと、矛盾はない。100ナノ秒の間には100フェムト秒が百万回入る。結晶の成長を見ているのか、強い光で励起された直後の電子を見ているのか。消去が終わったかを光で調べるなら、強い光を切って温度が戻った後、弱い光でも変化が残っているかを確認したい。{fuku fast}",
+    "## 光の点より短いマークをどう読むか",
+    "最後に、実際のドライブに戻ろう。容量25 GBの一層BD-REでは、光の波長は405 nm、隣のトラックまでの間隔は320 nm、最短のマークは149 nmだ。マークの長さは光の波長の半分にも届かない。{bd}",
+    "レンズに入る光の角度には限りがある。円形の開口を通った光を絞っても、中心の明るい点の周囲に輪が残る。開口数を光が進む媒質の屈折率と、光束の半角の正弦の積とし、ここでは記号uで表す。理想的な円形開口で、中心から最初に暗くなる輪までの半径ρを見積もろう。{ray}",
+    "=odspot",
+    "開口数0.85を使うと約291 nmになる。レンズを通して最短のマーク一つだけを取り出すのは難しい。だがドライブには、ディスクが回るにつれてマークの端が順番に光の中を通るという手掛かりがある。{bd ray}",
+    "@odread",
+    "書き込む側でも、マークの長さに合わせてレーザーを何回かに分けて当てる。先頭のパルスをいつ入れ、最後にいつ冷やすかで、熱が隣へ広がる時間が変わる。光の点の大きさが同じでも、融点を超え、急冷される領域の端は動かせる。{bd}",
+    "同じ長さのマークでも、すぐ後ろに別のマークが続けば、間の明るさは元に戻りきらない。そこで、記録時に許された長さの組み合わせから、前後の影響も含めてどんな信号になるかを予想する。実際の波形に最もよく合う並びを選ぶのが、規格の解説に登場するPRMLという信号処理の考え方だ。{bd}",
+    "写真を読み戻すために必要なのは、隣り合う二つの原子を一つずつ見ることだろうか。電子の応答の違いを薄膜で検出しやすい明暗に変え、その明暗がどの順に通り過ぎたかを判別できればよい。書き換えた直後に読めた写真は、年月を経ても同じように読めるだろうか。次はガラスの奥に記録した情報を、どのくらい先まで読み出せるかを考える。"
+  ],
+  "en": [
+    "## Erase the photo, keep the groove",
+    "Erase one photograph from a rewritable optical disc and write another in the same place. Tilt it toward a lamp and the rainbow is still there. The fine grooves that produce the colors have survived. What changed where the old photograph used to be?{bd}",
+    "The drive measures how much laser light comes back. Beneath the transparent cover, a material of uniform composition can look bright in one place and dark in another. A change in atomic arrangement produces the contrast. Yet adding a single film can also change the brightness dramatically while leaving that arrangement untouched.{jst stack}",
+    "How much can reflected light tell us about the atoms? We can start with an experiment that followed a change hidden inside the drive using light and X-rays at the same time.{fuku}",
+    "## A crystal appears as a mark disappears",
+    "We will consider phase-change formats such as DVD-RAM and rewritable Blu-ray discs, or BD-RE. Read-only discs use a pattern molded into the surface. Our question concerns the physical rewriting of one spot on the recording film. Deleting a directory entry alone would leave the marks intact.{jst bd}",
+    "The recording film starts out crystalline, with atoms in a regular arrangement. A brief, intense pulse melts a small region. When the light goes off, heat escapes into the surroundings and the material solidifies before the atoms can regain their order. This amorphous region is called a mark. Holding it at a temperature favorable to crystallization erases the mark. The read beam is too weak to cause either change.{jst bd}",
+    "@odwrite",
+    "Does the optical signal change at the very instant the atoms fall into place during erasure? At the SPring-8 synchrotron, Fukuyama and colleagues illuminated two types of DVD recording material with laser pulses and measured reflectance and X-ray diffraction intensity. One was Ge₂Sb₂Te₅, a compound of germanium, antimony and tellurium. The other was an Ag-In-Sb-Te alloy containing silver and indium.{fuku jst}",
+    "When periodic order develops, X-rays scattered in certain directions reinforce one another to form sharp peaks called Bragg reflections. Varying the delay between the laser pulse and the measurement reveals how a peak emerges as the crystals grow.{fuku}",
+    "In this experiment crystallization accelerated about 100 nanoseconds after the pulse and was nearly complete by 300 nanoseconds. The optical reflectance changed in step. It seemed possible to follow the spread of crystalline material just by measuring how much light came back.{jst fuku}",
+    "The widths of the diffraction peaks, however, evolved differently in the two materials. Peaks generally narrow as the distance over which order persists increases. The team proposed that relatively large crystallites multiplied in the first material, while smaller grains formed and later coalesced in the second. Similar brightness changes can hide different paths to crystallization.{jst fuku}",
+    "Those times depend on the sample and the experiment. A US patent even describes placing a 2 nm cobalt oxide layer on either side of a 20 nm Ge-Sb-Te recording layer. The inventors wanted to inhibit overwriting and make a write-once medium with a phase-change material. The name of the material alone cannot tell us whether a disc is rewritable.{pat}",
+    "## Electrons respond to the optical field",
+    "X-rays used to probe atomic planes have wavelengths comparable to or shorter than the spacing between planes. Red light has a wavelength of several hundred nanometers. More than a thousand atoms can fit within one wave. An optical drive has no need to form a direct image of a pattern of individual atoms.{fuku wang}",
+    "As the electric field of light oscillates, it shifts the distribution of electrons around the atoms slightly. The magnitude and lag of this response depend on the available electronic states and the probabilities of optical transitions between them. Rearranging the atoms changes the overlap between neighboring orbitals and thus the response to light.{bond thin}",
+    "For example, when p orbitals on neighboring atoms line up almost straight in a crystal, electronic states can extend along a chain of atoms. Irregular angles and distances disrupt that overlap. Measurements of the dielectric function across a broad range of photon energies reveal a large difference in electronic polarizability between the crystalline and amorphous phases.{bond thin}",
+    "The observation that crystals can be highly reflective leaves two effects to explain. The displacement of electrons in the field changes the propagation of the light. When electrons absorb energy and move to other states, the light weakens as it travels through the material. Both effects influence the light that returns to the surface.{bond wang}",
+    "## How can a strong absorber look bright?",
+    "A voltage and a current can distinguish the two phases through their different electrical resistances. Electronic response connects that approach, explored in Chapter 5, to optical readout. Here we use GST as shorthand for Ge₂Sb₂Te₅. At a given wavelength the refractive index n describes the advance of the optical phase and the extinction coefficient κ describes attenuation. Together they form the complex refractive index. The symbol i is the imaginary unit. We use a convention in which phase increases along the propagation direction.{wang}",
+    "=odindex",
+    "Consider the values Wang and colleagues used to simulate optically driven phase change at a vacuum wavelength of 660 nm. This was the red heating beam in their experiment. The probe operated at 638 nm. The blue-violet light in a Blu-ray drive is different again. Changing the wavelength changes the energy of a photon, so the values in the table are specific to the wavelength shown.{wang bd}",
+    "@odnk",
+    "The striking difference is in κ. Define δ as the depth at which the intensity falls to about 37% of its value just inside the material. The electric field amplitude decays with depth and the intensity is proportional to its square. For vacuum wavelength λ this gives the following depth.{wang}",
+    "=oddepth",
+    "Light travels about 29 nm in the amorphous material before it weakens that much, compared with only about 13 nm in the crystal. It is tempting to expect a weaker return from the crystal. First we need to ask how much light got in.{wang}",
+    "Consider normal incidence from air onto flat GST thick enough to neglect any return from the back face. The incident, reflected and transmitted waves must have amplitudes that keep the tangential electric and magnetic fields continuous across the boundary. The Fresnel equations give the fraction R of the incident intensity reflected at the surface.{wang stack}",
+    "=odreflect",
+    "The result is about 45% for amorphous GST and 61% for the crystal. More than three fifths of the light reaching the crystal turns back at the surface. The light that does enter can be absorbed over a short distance while the crystal still looks bright. If no light escapes from the back, the crystal actually absorbs a smaller fraction of the total incident light.{wang}",
+    "## Add one transparent film",
+    "Real recording layers can be too thin to ignore their back faces. Among the optical disc samples studied by Liang and colleagues was a GST layer with a nominal thickness of just 13.6 nm between dielectric layers of zinc sulfide and silica, with a metal reflector. Its thickness is comparable to the attenuation depths we just calculated.{stack wang}",
+    "Some light passes through the recording layer, reflects off the metal and passes through the layer again. A little also reflects at each intervening boundary. Light returning from a nearby interface reaches the detector along with light that has made several round trips. When the paths are indistinguishable, the order of the arithmetic matters.{stack wang}",
+    "@odpaths",
+    "Two waves with electric fields pointing the same way reinforce each other. Opposing fields cancel. We first add the amplitudes, retaining their phases, then take the squared magnitude to obtain intensity. Adding the reflectances of individual films cannot give the reflectance of the stack.{stack}",
+    "To isolate one effect, place a single transparent film on thick GST. At normal incidence the wave going into the film and back travels twice the film thickness d farther than the wave reflected at the top. For a film of refractive index m, this round trip adds a phase φ.",
+    "=odphase",
+    "Let a be the amplitude reflection coefficient at the top surface and b the coefficient at the film–GST boundary. For a, subtract the film index from the air index and divide by their sum. For b, subtract the complex GST index from the film index and divide by their sum. Each additional round trip contributes a wave scaled by the same complex factor. Summing the geometric series gives the overall reflectance.{wang stack}",
+    "=odairy",
+    "@odfilm",
+    "We set the film index to 2. Increasing its thickness from zero to 82.5 nm shifts the returning wave by half a cycle. The reflectance of the crystal drops from about 61% to about 18%, well below the 45% of bare amorphous GST. Add another 82.5 nm and both return to their original brightness. Even a transparent film can change how much light enters the GST.{wang}",
+    "Which quantity should we maximize to distinguish the states? At 70 nm the crystal reflects about 6.4 times as much light as the amorphous material, up from a factor of about 1.35 without the film. Yet the absolute difference has fallen from about 15.8 to 10.9 percentage points. A larger ratio may be of little help if the detector adds the same amount of noise to both measurements.{wang}",
+    "Is the minimum exactly at 82.5 nm? Move the slider back a little. The crystal reaches about 13% reflectance near 70 nm. Reflection at the boundary with an absorbing material contributes a phase shift of its own. A prediction based solely on the round-trip distance misses this shift.{wang}",
+    "## Can thickness change the material itself?",
+    "We held the optical constants of GST fixed. If we thin the recording layer itself, we need to test that assumption. Liang and colleagues reported differences in optical constants with film thickness and deposition environment. This is one reason why a calculation using the intended dimensions can miss the measured brightness.{stack}",
+    "A comparison reported in 2026 by Hoff and colleagues illustrates the issue. Thinning crystalline GeTe or Sb₂Te₃ produced pronounced changes in the dielectric function. Amorphous GeTe showed much smaller changes. These compounds share elements with GST but have different compositions. For GST we would need a thickness series in each phase to find the range over which a common set of optical constants works.{thin}",
+    "The illumination also matters. Waldecker and colleagues exposed crystalline GST to an intense, ultrashort pulse and combined electron diffraction with optical measurements. The dielectric function changed by about 30% within 100 femtoseconds while the lattice still retained its crystalline order. The populations of electronic states changed first. Heating of the lattice followed.{fast}",
+    "How does this fit with the optical and X-ray signals changing together in the opening experiment? A hundred nanoseconds contains a million intervals of a hundred femtoseconds. One experiment tracked crystal growth, the other caught electrons just after intense excitation. To check erasure optically, turn off the strong beam, allow the sample to cool and see whether the change persists under weak illumination.{fuku fast}",
+    "## Reading a mark shorter than the spot",
+    "Back in the drive, a single-layer 25 GB BD-RE uses a wavelength of 405 nm, a track pitch of 320 nm and a shortest mark of 149 nm. That mark is less than half a wavelength long.{bd}",
+    "A lens accepts light over a finite range of angles. Focusing through a circular aperture leaves rings around the bright central spot. The numerical aperture, denoted here by u, is the refractive index of the surrounding medium times the sine of the half-angle of the light cone. For an ideal circular aperture we can estimate the radius ρ from the center to the first dark ring.{ray}",
+    "=odspot",
+    "With a numerical aperture of 0.85 the result is about 291 nm. Isolating just one of the shortest marks through the lens is difficult. The drive has an extra clue. As the disc spins, the edges of successive marks travel through the light in a definite order.{bd ray}",
+    "@odread",
+    "The writer also divides the laser exposure into pulses according to mark length. The onset of the first pulse and the final cooling time control how long heat can spread. The boundary of the region that melts and rapidly cools can move even if the spot size stays constant.{bd}",
+    "For marks of identical length, a close neighbor may keep the signal from recovering fully in the gap. The reader can predict waveforms for allowed sequences of lengths, including the effect of nearby marks. Selecting the sequence that best fits the measured waveform is the idea behind partial-response maximum-likelihood detection, or PRML, in the format description.{bd}",
+    "Do we need to resolve two neighboring atoms to retrieve a photograph? A thin film converts their collective electronic response into a detectable brightness difference. The drive can recover the data by recognizing the sequence of changes in brightness. Will a photograph that reads perfectly today still be readable in years to come? Next we look at how far into the future we can expect to read information buried inside glass."
+  ],
+  "figures": {
+    "odwrite": {
+      "kind": "diagram",
+      "title": [
+        "書いて乱し、消してそろえる",
+        "Writing disrupts order and erasing restores it"
+      ],
+      "caption": [
+        "一つの場所を繰り返し書き換える模式図。色は配置の違いを示す。原子種や実際の結晶構造、レーザー出力の比は省いた。",
+        "One spot through a write and erase cycle. Color indicates order. Atomic species, exact lattice and relative powers are omitted."
+      ],
+      "refs": "bd jst"
+    },
+    "odnk": {
+      "kind": "table",
+      "title": [
+        "赤い光に対するGSTの応答",
+        "GST under red illumination"
+      ],
+      "args": [
+        [
+          "状態|Phase",
+          "n",
+          "κ",
+          "δ"
+        ],
+        [
+          [
+            "非晶質|Amorphous",
+            "4.36",
+            "1.79",
+            "29.3 nm"
+          ],
+          [
+            "結晶|Crystalline",
+            "4.61",
+            "4.01",
+            "13.1 nm"
+          ]
+        ]
+      ],
+      "caption": [
+        "660 nmにおける計算用の光学定数。消衰係数は正の大きさで示し、強度の減衰長δを本稿で計算した。",
+        "Model inputs at 660 nm. The extinction coefficient is given as a positive magnitude. Intensity decay depths calculated here."
+      ],
+      "refs": "wang"
+    },
+    "odpaths": {
+      "kind": "diagram",
+      "title": [
+        "戻る光はどこを通るか",
+        "Different routes back to the detector"
+      ],
+      "caption": [
+        "左は多層膜の一例、右は計算に使う簡略モデル。界面で戻る波を見分けられるよう斜めに描いた。計算は垂直入射。",
+        "An example stack on the left and the simplified model on the right. Rays drawn at an angle for clarity. The calculation uses normal incidence."
+      ],
+      "refs": "stack wang"
+    },
+    "odfilm": {
+      "kind": "trial",
+      "title": [
+        "透明膜を厚くすると、どちらが暗くなるか",
+        "Which phase darkens as the film grows?"
+      ],
+      "args": [
+        "透明膜の厚さ|Film thickness",
+        0,
+        165,
+        0.5,
+        70
+      ],
+      "caption": [
+        "空気、屈折率2の無損失膜、十分厚いGSTの三層。波長660 nm。縦の数値は入射光に対する反射光の割合。実際のディスクの測定値とは異なる。",
+        "Air, a lossless film of index 2 and optically thick GST at 660 nm. Both bars show the percentage of incident power reflected in this model."
+      ],
+      "refs": "wang stack"
+    },
+    "odread": {
+      "kind": "diagram",
+      "title": [
+        "二つのマークが一つの光点に入る",
+        "Two marks under one spot"
+      ],
+      "caption": [
+        "上はトラック、円は読み取り光の広がり。下はマークが暗い場合の再生波形の模式図。短いすき間で戻りきらない信号を示す。",
+        "Track and read spot above. The schematic waveform below assumes dark marks. The signal only partly recovers in the narrow gap."
+      ],
+      "refs": "bd ray"
+    }
+  }
+}
