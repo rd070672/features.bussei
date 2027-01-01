@@ -127,6 +127,7 @@ memory/sram chips semiconductors interfaces data
 memory/dram chips semiconductors interfaces data
 memory/hbm chips semiconductors interfaces data
 memory/3d-nand chips semiconductors interfaces data
+memory/nand-flash semiconductors data chips interfaces
 memory/introduction semiconductors interfaces data imaging
 industry/introduction interfaces failure data
 industry/formability steel mechanics structure

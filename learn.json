@@ -668,5 +668,10 @@
     ["fig-nandcuts","穴の壁のどの膜が電子を捕まえるのでしょうか。","Which film along the wall of a memory hole traps electrons?"],
     ["fig-nandwrite","電子を書き込む経路と電流を読む経路を比べます。","Compare the paths for electron injection and read current."],
     ["fig-nandpos","電子の位置だけを変えて電圧の差を求めます。","Change only the position of the electrons to calculate a threshold shift."]
+  ],
+  "memory/nand-flash": [
+    ["fig-qlcpeaks","1ビット増やすと電圧の間隔はどう変わりますか。","How does one more bit change the spacing between voltages?"],
+    ["fig-qlcmap","一つの桁を読むのに必要な境界を数えます。","Count how many boundaries we need to read one bit position."],
+    ["fig-qlcref","判定電圧を動かして両側の誤り率を比べます。","Move the reference and compare the error probabilities on the two sides."]
   ]
 }

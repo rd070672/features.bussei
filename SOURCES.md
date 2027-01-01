@@ -1673,3 +1673,21 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [Analysis of Channel Potential Recovery According to the Back Pattern in 3D NAND Flash Memory, Applied Sciences 13 (2023), §1](https://doi.org/10.3390/app13063388)
 
 図1・3はチャネルから電極への順だけを示す独自断面。図2は1 µm×tan(0.3°)＝5.236 nmで、LeeとShinの設計値56.5−51.5＝5 nmと整合。仮定した障壁3 eV、1 V/nmなら3 nm。図4は平面のガウスの法則から算出し、10¹² cm⁻²＝10¹⁶ m⁻²、電極から1/5/10 nmで0.046/0.232/0.464 V。図5はJinらの図3とKikushimaらの図3、4の別指標。125 ℃・12時間のしきい値変動40%減はSK hynix研究解説に基づき、別指標の高温保持特性改善率と区別。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第2章 第2節　SSDの一つのセルで、どう16段階を見分けるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/nand-flash/) ／ [English](https://features.bussei.jp/en/memory/nand-flash/)
+
+- [キオクシア・フラッシュメモリの大容量化を実現する「多値化技術」とは、図2、5](https://www.kioxia.com/ja-jp/rd/technology/multi-level-cell.html)
+- [SK hynix · PQC21 client SSD based on 321-layer QLC NAND (April 2026)](https://news.skhynix.com/en/begin-supply-321-layer-qlc-nand-cssd/)
+- [Micron · 245 TB 6600 ION data centre SSD with G9 QLC (5 May 2026)](https://investors.micron.com/news/press-release/2026/Industry-Leading-245TB-Micron-6600-ION-Data-Center-SSD-Now-Shipping/default.aspx)
+- [US 12159676 B2 · Memory device and read operation during suspension of program operation thereof (2024), Fig. 9 and Table 4](https://patents.google.com/patent/US12159676B2/en)
+- [H. Dang et al. · A Study of Invalid Programming in 3D QLC NAND Flash Memories, HotStorage (2023), §2 and Fig. 1](https://www.hotstorage.org/2023/papers/hotstorage23-final86.pdf#page=6)
+- [D. Go et al. · Effect of Noncircular Channel on Distribution of Threshold Voltage in 3D NAND Flash Memory, Micromachines 14 (2023), Figs. 5–6](https://doi.org/10.3390/mi14112007)
+- [Random Telegraph Noise in 3D NAND Flash Memories, Micromachines 12 (2021), channel conduction and trap occupancy](https://doi.org/10.3390/mi12060703)
+- [Channel Modeling and Quantization Design for 3D NAND Flash Memory, Entropy 25 (2023), threshold distribution models](https://doi.org/10.3390/e25070965)
+- [N. Papandreou et al. · Open Block Characterization and Read Voltage Calibration of 3D QLC NAND Flash, IRPS (2020), Figs. 1–3 and 7](https://doi.org/10.1109/IRPS45951.2020.9129620)
+- [S. Jang et al. · PAHT: Process-Aware History Tracking for Fast Read Retry in High-Capacity 3D NAND SSDs, Eng 7 (2026), §§2–4](https://doi.org/10.3390/eng7100563)
+- [EXPRESS: Exploiting Energy–Accuracy Tradeoffs in 3D NAND Flash Memory for Energy-Efficient Storage, Electronics 11 (2022), §2.2 and Fig. 2](https://doi.org/10.3390/electronics11030424)
+
+図1は4.5 Vを7、15で割った間隔。図2は記事独自のグレイ符号。A列の切替は状態2、4、10への遷移、ほかは各4回。特許は比較回数のみ参照。図3はGoらの図6の突起15 nmで2 µA×0.57＝約1.14 µA。図4は比較の仕組み。図5は等確率・等分散、差300 mV、標準偏差50 mVとして標準正規分布の裾を数値積分。中間で0.13499%、50 mVずらすと1.13909%。Papandreouらの図2は書き換え回数を正規化した一ブロックの例。JangらはTLCでの測定とシステムシミュレーション。 原著の図表は転載せず、模式図と試算を独自に作成した。

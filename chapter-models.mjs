@@ -9,6 +9,17 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'qlcref':{
+   // Integrate each normal tail directly. The slider puts z between 1.5 and 4.5.
+   const tail=z=>{
+    const h=(10-z)/256
+    let sum=0
+    for(let j=0;j<=256;j++)sum+=(j===0||j===256?1:j%2?4:2)*Math.exp(-.5*(z+j*h)**2)
+    return 100*sum*h/(3*Math.sqrt(2*Math.PI))
+   }
+   const a=tail(3+v/50),b=tail(3-v/50),p=[a,b,(a+b)/2]
+   return [[v+' mV',...p.map(x=>x.toFixed(x<.001?5:3)+'%')],p.map(x=>100*x/7)]
+  }
   case 'nandpos':{
    const d=12-v,u=1.602176634e-19*1e16*v*1e-9/(3.9*8.85418782e-12)
    return [[v+' nm',d+' nm',u.toFixed(3)+' V'],[100*d/12,200*u]]

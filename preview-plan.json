@@ -361,9 +361,11 @@
           "書き換えを繰り返すと、どこからデータが消えるのか"
         ],
         "articles": [
-          "memory-3d-nand"
+          "memory-3d-nand",
+          "memory-nand-flash"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01"
         ]
       },

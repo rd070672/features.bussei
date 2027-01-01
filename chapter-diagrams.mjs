@@ -773,7 +773,45 @@ function nandWrite(c){
  return wall(20,true)+wall(232,false)+line(215,31,215,235,navy,1,guide)
 }
 
+function qlcPeaks(c){
+ const plot=(n,y,col,name)=>{
+  const step=340/(n-1)
+  return label(45,y-69,name,col,17,'start')+
+   label(391,y-69,c((n-1)+' 境界',(n-1)+' boundaries'),navy,15,'end')+
+   series(n-1,j=>line(45+step*(j+.5),y-54,45+step*(j+.5),y+4,navy,1,guide))+
+   series(n,j=>path(series(43,k=>(k?'L':'M')+(45+j*step+(k-21)*.96).toFixed(2)+' '+(y-52*Math.exp(-.5*((k-21)/6)**2)).toFixed(2)),col,2))+
+   line(15,y,415,y,navy,1.5)
+ }
+ return plot(8,95,sea,'TLC')+plot(16,199,purple,'QLC')+
+  line(45,205,45,227,navy,1)+line(385,205,385,227,navy,1)+
+  arrow(174,221,46,221,navy,1.8)+arrow(255,221,384,221,navy,1.8)+label(215,227,'4.5 V',navy,17)
+}
+function qlcPath(c){
+ const outline='M156 82L202 112L156 142A68 68 0 1 1 156 82Z'
+ return path(outline,'#bbadce',30,'stroke-linejoin="round"')+path(outline,'#087c79',14,'stroke-linejoin="round"')+
+  [82,142].map(y=>dot(156,y,12,warm)+dot(156,y,8,'white')+dot(156,y,4,warm)).join('')+
+  label(93,108,c('柱の','Insulating'),navy,15)+label(93,128,c('中心','core'),navy,15)+
+  path('M165 74L198 46H230',warm,1.8)+label(320,38,c('突起の付け根','Near the base'),warm,16)+
+  label(320,66,c('合計 約57%','Together ≈57%'),warm,18)+
+  line(216,112,241,112,navy,1.7)+label(320,117,c('突起の部分','Protrusion'),navy,16)+
+  label(320,146,c('1%未満','Below 1%'),navy,18)+
+  label(214,220,c('しきい値での全電流  2 µA','Total current at threshold · 2 µA'),navy,16)
+}
+function qlcTail(c){
+ const y=(x,m)=>183-124*Math.exp(-.5*((x-m)/44)**2)
+ const points=(m,a,b)=>series(b-a+1,j=>(a+j)+','+y(a+j,m).toFixed(2)+' ')
+ const shade=(m,a,b,col)=>'<polygon points="'+a+',183 '+points(m,a,b)+b+',183" fill="'+col+'"/>'
+ return label(18,21,c('確率密度','Density'),navy,15,'start')+
+  label(215,27,c('判定境界','Boundary'),navy,16)+line(215,36,215,191,navy,1.8,guide)+
+  shade(149,215,391,sea)+shade(281,40,215,purple)+
+  path('M'+points(149,40,391),sea,3)+path('M'+points(281,40,391),purple,3)+
+  arrow(40,183,405,183,navy,2)+arrow(40,183,40,32,navy,2)+
+  label(136,45,c('低い側','Low'),sea,16)+label(290,45,c('高い側','High'),purple,16)+
+  label(221,222,c('しきい値電圧','Threshold voltage'),navy,16)
+}
+
 const views={
+ qlcpeaks:[qlcPeaks,250],qlcpath:[qlcPath,234],qlctail:[qlcTail,243],
  nandcuts:[nandCuts,300],nandshape:[nandShape,228],nandwrite:[nandWrite,256],
  hbmstack:[hbmStack,266],hbmside:[hbmSide,246],
  dramshare:[dramShare,245],drampaths:[dramPaths,258],dramsets:[dramSets,230],

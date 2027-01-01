@@ -1,0 +1,343 @@
+{
+  "summary": [
+    "4ビットの記録に必要な15本の境界を、毎回すべて調べるのでしょうか。電圧の分布から読み違いが生まれる場所を探ります。",
+    "Four bits require fifteen boundaries. Does the SSD have to test them all on every read? Look at the tails of two neighbouring voltage distributions to see where errors arise."
+  ],
+  "sources": {
+    "kio": [
+      "https://www.kioxia.com/ja-jp/rd/technology/multi-level-cell.html",
+      "キオクシア・フラッシュメモリの大容量化を実現する「多値化技術」とは、図2、5",
+      "Kioxia · Multi-level cell technology for higher capacity, Figs. 2 and 5"
+    ],
+    "client": [
+      "https://news.skhynix.com/en/begin-supply-321-layer-qlc-nand-cssd/",
+      "SK hynix · PQC21 client SSD based on 321-layer QLC NAND (April 2026)"
+    ],
+    "server": [
+      "https://investors.micron.com/news/press-release/2026/Industry-Leading-245TB-Micron-6600-ION-Data-Center-SSD-Now-Shipping/default.aspx",
+      "Micron · 245 TB 6600 ION data centre SSD with G9 QLC (5 May 2026)"
+    ],
+    "gray": [
+      "https://patents.google.com/patent/US12159676B2/en",
+      "US 12159676 B2 · Memory device and read operation during suspension of program operation thereof (2024), Fig. 9 and Table 4"
+    ],
+    "write": [
+      "https://www.hotstorage.org/2023/papers/hotstorage23-final86.pdf#page=6",
+      "H. Dang et al. · A Study of Invalid Programming in 3D QLC NAND Flash Memories, HotStorage (2023), §2 and Fig. 1"
+    ],
+    "spike": [
+      "https://doi.org/10.3390/mi14112007",
+      "D. Go et al. · Effect of Noncircular Channel on Distribution of Threshold Voltage in 3D NAND Flash Memory, Micromachines 14 (2023), Figs. 5–6"
+    ],
+    "trap": [
+      "https://doi.org/10.3390/mi12060703",
+      "Random Telegraph Noise in 3D NAND Flash Memories, Micromachines 12 (2021), channel conduction and trap occupancy"
+    ],
+    "stats": [
+      "https://doi.org/10.3390/e25070965",
+      "Channel Modeling and Quantization Design for 3D NAND Flash Memory, Entropy 25 (2023), threshold distribution models"
+    ],
+    "data": [
+      "https://doi.org/10.1109/IRPS45951.2020.9129620",
+      "N. Papandreou et al. · Open Block Characterization and Read Voltage Calibration of 3D QLC NAND Flash, IRPS (2020), Figs. 1–3 and 7"
+    ],
+    "retry": [
+      "https://doi.org/10.3390/eng7100563",
+      "S. Jang et al. · PAHT: Process-Aware History Tracking for Fast Read Retry in High-Capacity 3D NAND SSDs, Eng 7 (2026), §§2–4"
+    ],
+    "ispp": [
+      "https://doi.org/10.3390/electronics11030424",
+      "EXPRESS: Exploiting Energy–Accuracy Tradeoffs in 3D NAND Flash Memory for Energy-Efficient Storage, Electronics 11 (2022), §2.2 and Fig. 2"
+    ]
+  },
+  "ja": [
+    "## 四つの答えを、一つの電圧から取り出す",
+    "写真の明るさを表す数の一部が、SSDの中の一つのメモリセルに記録されている。このセルには4ビットが入る。では、電子をしまう小部屋が四つあって、一部屋ずつ開けて読むのだろうか。実際に外から調べるのは、そのセルに一定の電流が流れ始める電圧だ。手掛かりが一つしかないのに、四つの答えが返ってくる。{kio}",
+    "2026年4月にSKハイニックスが供給開始を発表したパソコン向けのSSDには、321層のQLCと呼ばれるメモリが使われている。5月にマイクロンが出荷を発表したデータセンター向けの245 TBのSSDにも、QLCが使われた。容量の大きく違う二つの製品が、一つのセルに4ビットを預ける仕組みを共有している。{client server}",
+    "0と1を四つ並べてできる組み合わせは16通りある。この16通りを、電流が流れ始める電圧、すなわちしきい値電圧の低い側から高い側へ順に割り当てる。ちょうど狙った電圧にそろえて書けるわけではない。多数のセルに同じデータを書き、電圧ごとに個数を数えると、書き込んだ値の周りに広がりを持つ山ができる。QLCで見分けたいのは、この山が16個並んだとき、読もうとしているセルがどの山に属するかだ。{kio data}",
+    "## 3ビットから4ビットへ、境界は8本増える",
+    "セルに入れるビット数をb、区別する状態の数をNとする。ビットを一つ加えるたびに、それまでの組み合わせの一つ一つに0と1を付け足せるので、状態の数は二倍になる。横一列に並べた状態の間に境界を引くと、その本数は状態の数より一つ少ない。",
+    "=qlclevels",
+    "例えば、3ビットを入れるTLCでは八つの状態に対して境界が7本。4ビットのQLCでは16状態に対して15本になる。次の図で、同じ幅の中に山を増やしたときの中心の間隔を比べてみよう。{kio}",
+    "@qlcpeaks",
+    "両端にある山の中心を固定し、その間の電圧幅をWとする。中心を等間隔に並べれば、一つの間隔dは次の式で決まる。",
+    "=qlcpitch",
+    "仮にWが4.5 Vなら、TLCでは約0.643 V、QLCでは0.300 Vになる。ビット数は3から4へと3分の1増えたのに、隣の中心までの距離は半分を割る。山の幅がそのままなら、両側から裾が重なる部分が急に増える。実際の製品では、消去した状態と電子を書き込んだ状態で広がり方が違い、中心も必ずしも等間隔ではない。まず、同じ電圧幅に収める難しさだけを取り出した比較である。{kio stats}",
+    "## 判定は毎回15回必要か",
+    "読み出すときには、狙ったセルを囲む電極に基準の電圧をかける。同じ柱に縦につながったほかのセルには、電流を通すのに十分な電圧をかけておく。調べたいセルのしきい値が基準より低ければ、柱に電流が流れる。高ければ電流は抑えられる。比べるたびに、電圧の並びのどちら側にいるかが一つ分かる。{kio retry}",
+    "それなら、境界ごとに電圧を設定して15回調べる必要があるのか。ここで、SSDが一度に読み出すデータのまとまりに目を向けよう。同じ電極につながる多数のセルから、4ビットのうち同じ桁だけを集めて、一つのページを構成する例を考える。あるページを読んでいるときは、各セルの残りの三つの桁がまだ分からなくてもよい。{gray data}",
+    "次の表で、状態を電圧の低い順に0から15まで番号で呼ぶことにする。四つの桁には左からA、B、C、Dという名前をつけた。状態番号とそこに書く4ビットの並びは、わざと違えてある。まずAの列だけを上から下へたどってみよう。{gray}",
+    "@qlcmap",
+    "Aは状態0と1では1で、状態2と3では0になる。状態4から9までは1に戻り、状態10から15までは0だ。値が切り替わる場所は、状態1と2、3と4、9と10の間の三か所しかない。この三つの境界で比べた結果を組み合わせれば、Aは読める。例えば最初の二つの境界より上で、三つ目より下にいるなら、状態4から9のどれであっても、Aの値は1だ。",
+    "同じように数えると、B、C、Dで必要な境界はそれぞれ4本ずつになる。4ページで合計15本。特許にも一つのページに3回、ほかの三つに4回ずつの判定を割り当てる例がある。どの状態にどんなビット列を割り当てるかによって、必要な判定の組み合わせは変わる。ここで数えたのは基準電圧の種類で、パソコンからSSDに読み出しを頼む回数ではない。{gray}",
+    "もう一つ、わざと並べ替えた理由がある。通常の4桁の二進表現で7は0111、8は1000だ。これをそのまま隣に置くと、境界を一つ読み違えるだけで4ビットとも変わってしまう。上の表では、状態7が1110で、状態8は1100。違うのはCだけだ。どの隣同士でも一つの桁だけが変わる並べ方をグレイ符号という。読み違えるセルの数が同じでも、間違ったビットの数を抑えられる。ただし、離れた山まで移った場合も一つで済む保証はない。{gray}",
+    "## 同じ値を書いても、なぜ山が広がるのか",
+    "一つのセルでは、シリコンの通り道のそばにある絶縁膜に電子を送り込み、しきい値を上げる。書き込みの電圧を短い時間だけかけ、どこまでしきい値が上がったか確かめる。繰り返すたびに、かける電圧を少しずつ高くしていく。足りないセルにはさらに電圧をかけ、目標まで来たセルは追加の書き込みを止める。最後の一回でどれだけ目標を越えたかは、セルごとに少しずつ違う。{ispp stats}",
+    "すぐ隣のセルに後で電子が入っても、読み値は変わりうる。そこで、一度で狙い通りに仕上げず、隣の作業が済んでから戻ってくる書き方がある。Dangらが報告した3D QLCの例では、まず16段階の目標よりやや低いところまで粗く書く。次の層にも粗く書いてから、最初の層に戻り、最後の調整をする。隣への書き込みで生じる変化をある程度受けた後で仕上げるためだ。途中の値を最終結果として読めない間は、元のデータを別に残しておく必要がある。{write}",
+    "さらに、電子を同じ数だけ捕まえたとしても、電子が膜のどこにいるかで電流の通り方が違う。前節では、柱を輪切りにしたとき、中心から外へどれだけ離れて電子が捕まったかを考えた。今度は、その輪を一周する向きに目を移してみよう。穴の断面が真円から外れ、一部が突き出した形を考える。{spike}",
+    "@qlcpath",
+    "Goらは、突き出した部分の高さを変えた仮想の素子を作り、膜に蓄積した電子の密度と、読み出すときの電流の分布を計算した。電界が均一にならず、突起の付け根付近に、捕まった電子が少ない場所ができた。チャネルを流れる電子から見れば、負の電荷から受ける反発が弱く、そこだけ電流が通りやすい。{spike}",
+    "突起の高さを15 nmとした計算では、しきい値を決める全電流2マイクロアンペアのうち、約57％が、捕まった電子の少ない領域を流れた。電流に直せば約1.14マイクロアンペアになる。一方、突起そのものを流れた電流は全体の1％未満だった。膜の中に電子の少ない場所がどこにできたかが、セル全体の読み値を動かす。{spike}",
+    "同じセルを何度か読んだだけでも、しきい値が階段状に動いて見えることがある。電流が集中する場所のそばで、欠陥が電子を一つ捕まえたり放したりすると、狭い経路を通る電流が変わる。これがランダムテレグラフ雑音と呼ばれる揺らぎだ。多数のセルの違いを一度に測って得た山には、一つのセルの中で時間とともに起きる変化も重なってくる。{trap}",
+    "## 境界を越えた裾を数える",
+    "離れた山の読み違いをいったん除き、隣り合う二つの山だけを取り出そう。低い電圧を狙ったセルを青緑、高いほうを紫で表した。判定の境界より右に出た青緑のセルは高い側に、左に出た紫のセルは低い側に読み違える。読み違えた個数を求めるには、山の頂上よりも裾に注目したい。{data stats}",
+    "@qlctail",
+    "横軸はしきい値電圧、縦軸は電圧の単位幅当たりにセルが現れる割合、すなわち確率密度だ。それぞれの山全体の面積を1にそろえると、はみ出した裾の面積が、その状態を書いたセルを読み違える確率になる。二つの状態を同じ数だけ書いたなら、左右の読み違いの確率を足し、二つで割った値が、この組の平均の誤り率である。",
+    "二つの中心の間隔をdとし、中心のちょうど中間を電圧の原点に選ぶ。二つの分布は幅の等しい正規分布とし、その標準偏差をσとする。境界を中間から右へuだけ動かすと、低い山の中心から境界までは半間隔にuを加えた距離、高い山の中心からはuを引いた距離になる。{stats}",
+    "距離を標準偏差の何倍かで表し、その先に残る標準正規分布の右裾の面積をQと書く。この記号を使うと、二つの状態の平均の誤り率pを次のように計算できる。電圧の単位はすべて同じにそろえる。",
+    "=qlcerror",
+    "中心の間隔を300 mV、標準偏差を50 mVとする。中間に境界を置くと、どちらの中心からも標準偏差の3倍離れている。正規分布でその先に残るのは片側の約0.135％だ。図のつまみで、境界を50 mV動かしてみよう。",
+    "@qlcref",
+    "右へ50 mV動かすと、青緑の山の中心からは標準偏差の4倍離れる。こちらの読み違いは約0.003％に減る。一方、紫の山の中心からは2倍しか離れていない。こちらの読み違いは約2.28％に増える。左右を平均すると約1.14％。わずか50 mV動かしただけで、中間に置いた場合の8倍を超えた。",
+    "もし二つの山の中心がそろって右に50 mV動いたのなら、境界も右に50 mV動かせば、元の読みやすさを取り戻せる。ところが、中心は動かずに標準偏差が50 mVから75 mVに広がった場合はどうか。境界を中間に戻しても、両側とも中心から標準偏差の2倍までしか離せず、約2.28％が残る。位置のずれと、山そのものが広がることは、読み直しで回復できる範囲が違う。",
+    "この計算では、二つの山の形も、書いたセルの数も等しい。山の裾が片側へ長く延びたり、片方に多くのセルが集まったりすれば、最も読み違いが少ない場所が中間から動くことがある。実際には、少しずつ判定電圧を変えて、書いたデータと違うビットの数を測り、どの電圧で最小になるかを調べる。{data stats}",
+    "## 読み直すと、どれほど戻るのか",
+    "Papandreouらは3D QLCにデータを書き、書き込みと消去を繰り返した後と、さらに時間を置いた後とで、読み出し電圧を選び直す効果を調べた。論文の図2には、同じ記憶領域のページごとに、標準の読み出し電圧から判定位置を変えたとき、誤り訂正前のビット誤り率がどれだけ減るかが示されている。書き換えの回数は基準の回数を1とした比で表示されており、図中の1Xを一回の書き換えと読むと試験条件を取り違える。{data}",
+    "書き換え試験を終えた時点では、標準の電圧ですでに誤り率が最小になるページが多かった。それが、40 ℃で約12週間の保存に相当する加速試験の後には、多くのページで、電圧を選び直すと誤り率が半分以下になった。これは試した一つのブロックでの比較だ。誤り率が2％から1％になった場合も、0.2％から0.1％になった場合も、減少率は同じ50％となる。{data}",
+    "先ほどの二つの山で求めたのは、どちらの状態を書いたかを取り違える確率だ。ここで数えるのは、読み出した全ビットに対して何ビットが間違ったかだ。例えば1000個のセルから4ビットずつすべて読んだとしよう。1個だけが隣の状態にずれ、グレイ符号で1ビットだけ間違えた場合、状態の誤りは1000分の1で、ビットの誤りは4000分の1だ。そして、SSDからパソコンにデータを渡す前には、あらかじめ記録しておいた検査用の情報を使って、誤りを訂正する段階がある。{gray retry}",
+    "訂正しきれなければ、基準電圧を変えて読み直す方法がある。どの電圧から試すかで、読み直しの回数も、待たされる時間も変わる。2026年にJangらは、以前の読み出しでうまくいった電圧の情報を利用する手法を報告した。この研究が特性を調べたのは3ビットのTLCチップ160個で、SSDの性能はシミュレーションで評価している。QLCの製品で同じ時間を節約できるかは別に確かめる必要がある。{retry}",
+    "写真の情報を一つの電圧から四つの桁へ戻せるのは、書き込みで16通りの分布を作り、読みたい桁が変化する境界を選んで電流を調べるからだ。読み違いを左右するのは、中心がどれだけ離れているかに加え、裾に何個のセルがいるかである。",
+    "次に同じセルを追うなら、書いた直後に何度も読んだ分布と、時間を置いてから読んだ分布を、書き換え回数の違う組で比べたい。境界を選び直してもなお残る誤りは、書き込みのたびに増えたのか。それとも、データを置いていた間に増えたのか。何度も電子を通した薄い絶縁膜で起きる変化を調べる手掛かりになる。"
+  ],
+  "en": [
+    "## Four answers from one voltage",
+    "Part of a pixel’s brightness value sits in a single memory cell on an SSD. This cell holds four bits. Does it have four little compartments for electrons that we can open one at a time? What we can measure from outside is the voltage at which a specified current flows through the cell. Somehow one observable gives us four answers.{kio}",
+    "In April 2026 SK hynix announced shipments of a PC solid-state drive using 321-layer QLC memory. In May Micron announced shipments of a 245 TB data centre SSD, also using QLC. These very different drives share a way of storing four bits per cell.{client server}",
+    "Four zeros and ones can form sixteen patterns. Assign one pattern to each of sixteen ranges, ordered from low to high threshold voltage. The threshold is the voltage at which we detect conduction. Writing never puts every cell at precisely the target voltage. Program many cells with the same data, count them in narrow voltage bins and a peak forms around the target. With sixteen such peaks in QLC, we need to decide which one a cell belongs to.{kio data}",
+    "## Going from three bits to four adds eight boundaries",
+    "Let b be the number of bits per cell and N the number of distinct states. Each extra bit lets us append either a zero or a one to every existing pattern, doubling the count. Put all the states in a row and the number of boundaries between them is one less than the number of states.",
+    "=qlclevels",
+    "Three-bit TLC needs seven boundaries for eight states. Four-bit QLC needs fifteen for sixteen states. Compare the spacing between peak centres in the drawing as more peaks fit into the same span.{kio}",
+    "@qlcpeaks",
+    "Keep the centres of the two outermost peaks fixed and call the voltage span between them W. If we space the centres evenly, each interval d is given by the following expression.",
+    "=qlcpitch",
+    "For an illustrative span of 4.5 V, the interval is about 0.643 V for TLC and 0.300 V for QLC. The bit count rises by a third, but the distance to the next centre falls below half its previous value. If the peaks keep their width, much more of their tails will overlap. In a real device the erased and programmed states can have different spreads and the centres need not be equally spaced. This comparison isolates the cost of fitting more states into a fixed voltage span.{kio stats}",
+    "## Does every read take fifteen comparisons?",
+    "A read applies a reference voltage to the electrode surrounding the target cell. Other cells along the same column receive enough voltage to conduct. If the selected cell has a threshold below the reference, current can flow through the column. A threshold above the reference suppresses the current. Each comparison tells us which side of one boundary the cell is on.{kio retry}",
+    "Do we need to test all fifteen boundaries? Consider a page, a group of data that the memory reads together. Imagine collecting just one of the four bit positions from each of many cells on the same wordline to make one page. We can read that page without knowing the other three bits in each cell.{gray data}",
+    "In the table, states run from 0 to 15 in order of increasing threshold voltage. The four bit positions from left to right are A, B, C and D. We have deliberately chosen patterns that differ from the binary representation of the state number. Follow just column A down the table.{gray}",
+    "@qlcmap",
+    "A is 1 for states 0 and 1, then 0 for states 2 and 3. It returns to 1 for states 4 through 9 and is 0 for states 10 through 15. Only three boundaries change the answer, between 1 and 2, 3 and 4, and 9 and 10. Combining those three comparisons gives us A. For example, if a cell is above the first two boundaries but below the third, A is 1 regardless of which state from 4 to 9 it holds.",
+    "Counting in the same way gives four boundaries each for B, C and D. The four pages account for all fifteen. A patent also describes assigning three comparisons to one page and four to each of the other three. Which comparisons we need depends on the assignment of patterns to states. The count here is of distinct reference voltages. It does not count requests sent by the computer to the drive.{gray}",
+    "There is a second reason for rearranging the patterns. In ordinary four-bit binary, 7 is 0111 and 8 is 1000. Put those patterns next to each other and crossing one boundary flips all four bits. In our table state 7 is 1110 and state 8 is 1100. Only C changes. An ordering in which each adjacent pair differs by just one bit is called a Gray code. It can reduce the number of incorrect bits even if the same number of cells are misread. A jump across several peaks can still change multiple bits.{gray}",
+    "## Why does writing the same value produce a spread?",
+    "Writing pushes electrons into an insulating film near the silicon channel and raises the threshold. The circuit applies a short voltage pulse and checks how far the threshold has risen. It steps up the pulse voltage on successive attempts. Cells still short of the target get another pulse, while those that have arrived are protected from further programming. The last pulse can overshoot the target by a slightly different amount in each cell.{ispp stats}",
+    "Programming a neighbour later can change the reading too. One response is to leave the final adjustment until the neighbouring cells have been partly programmed. In the 3D QLC example described by Dang and colleagues, a coarse pass first brings the cells slightly below the sixteen targets. The chip performs a coarse pass on the next layer, then returns to finish the first. Some of the interference from programming the neighbour has already occurred by then. Until the intermediate state can be resolved into the final data, another copy of the data must remain available.{write}",
+    "Even a fixed number of trapped electrons can affect current differently depending on where they sit in the film. In the previous article we examined the distance from the axis in a slice through a memory column. Now follow the circumference. Imagine a hole that departs from a perfect circle with a protrusion on one side.{spike}",
+    "@qlcpath",
+    "Go and colleagues modelled devices with protrusions of different heights. They calculated the density of electrons trapped in the film and the distribution of read current. A nonuniform field left regions near the base of the protrusion with fewer trapped electrons. Electrons in the channel feel less repulsion from negative charge there, so current flows more easily.{spike}",
+    "In a simulation with a 15 nm protrusion, about 57% of the 2 microamperes used to define threshold flowed through the regions with fewer trapped electrons. That works out to about 1.14 microamperes. Less than 1% flowed through the protrusion itself. The location of a low-charge region in the film can change the reading for the entire cell.{spike}",
+    "Repeated readings of a single cell can also show steps in the threshold. When a defect near a narrow path carrying a large share of the current captures or releases a single electron, the current can change. These fluctuations are called random telegraph noise. A peak measured across many cells combines differences between cells with changes over time within individual cells.{trap}",
+    "## Count the tails beyond the boundary",
+    "Set aside jumps to distant states and consider just two adjacent peaks. Teal represents cells programmed to the lower voltage and purple the higher one. We misread teal cells to the right of the boundary as high and purple cells to the left as low. To count the mistakes, look at the tails of the distributions.{data stats}",
+    "@qlctail",
+    "The horizontal axis is threshold voltage. The vertical axis is probability density, the fraction of cells per unit of voltage. Normalize the area under each peak to one and the area of the tail beyond the boundary becomes the probability of misreading a cell programmed to that state. If we wrote the two states equally often, the error probability for the pair is the average of the two tail areas.",
+    "Call the centre spacing d and put zero volts midway between the centres. Assume two normal distributions with the same standard deviation σ. If we shift the boundary to the right by u, the distance from the lower centre increases from half the spacing by u. The distance from the upper centre decreases by the same amount.{stats}",
+    "Measure each distance in standard deviations. Let Q denote the area to the right of that point under the standard normal curve. We can then calculate the mean error probability p for the two states. All voltages must use the same units.",
+    "=qlcerror",
+    "Take a spacing of 300 mV and a standard deviation of 50 mV. A boundary at the midpoint lies three standard deviations from either centre. About 0.135% of a normal distribution lies beyond that distance on one side. Move the slider by 50 mV.",
+    "@qlcref",
+    "A 50 mV move to the right puts the boundary four standard deviations from the teal centre. The probability of misreading that state drops to about 0.003%. But the purple centre is now only two standard deviations away, and its error probability rises to about 2.28%. The mean is about 1.14%. A 50 mV adjustment has raised the mean to more than eight times its value at the midpoint.",
+    "If both centres had also moved 50 mV to the right, moving the boundary along with them would restore the original error probability. What if the centres stay fixed but the standard deviation increases from 50 to 75 mV? Even at the midpoint we have only two standard deviations on either side, leaving about 2.28% error. Readjusting a reference can recover from a common shift much more effectively than from a widening of the peaks.",
+    "The model assumes identical shapes and equal populations. A long tail on one side or more cells in one state can move the best boundary away from the midpoint. In experiments we can sweep the reference in small steps, count bits that differ from the data written and locate the voltage with the fewest errors.{data stats}",
+    "## How much can a second read recover?",
+    "Papandreou and colleagues tested 3D QLC after a series of program and erase cycles and again after a retention interval. Their Fig. 2 shows how far the raw bit error rate fell for individual pages in one block when they changed the read references from their default settings. Cycle counts are normalized to a reference count. The label 1X does not mean a single program and erase cycle.{data}",
+    "At the end of cycling, the default voltages were already optimal for many pages. After an accelerated test equivalent to about twelve weeks of storage at 40 °C, adjusting the references at least halved the error rate on most pages in the example block. A change from 2% to 1% and one from 0.2% to 0.1% would both represent a 50% reduction.{data}",
+    "Our two-peak calculation asked how often we misidentified the stored state. Here we count incorrect bits among all bits read. Suppose we read all four bits from each of 1,000 cells. If just one cell crosses into the neighbouring state and Gray coding limits the error to one bit, the state error rate is one in 1,000 and the bit error rate is one in 4,000. Before the SSD returns data to the computer, it uses extra check information stored earlier to correct errors.{gray retry}",
+    "When correction fails, the drive can try another read at different reference voltages. The starting choice affects how many attempts it takes and how long we wait. In 2026 Jang and colleagues described reusing information about successful references from earlier reads. They characterized 160 three-bit TLC chips and evaluated SSD performance in simulation. Whether a commercial QLC drive saves the same amount of time is a separate experimental question.{retry}",
+    "We can recover four bits of a photograph from one voltage because writing creates sixteen distributions and reading tests the boundaries at which the requested bit changes. The distance between the centres matters, and so does the number of cells in the tails.",
+    "To follow the same cells further, compare repeated reads just after writing with reads after storage, using groups with different histories of rewriting. Did errors that persist after recalibration accumulate with each program cycle or during storage? The answer can help us investigate how repeated electron passage changes a thin insulating film."
+  ],
+  "figures": {
+    "qlcpeaks": {
+      "kind": "diagram",
+      "title": [
+        "同じ幅に8個と16個の山",
+        "Eight or sixteen peaks in the same span"
+      ],
+      "caption": [
+        "両端の中心間は4.5 Vで固定した仮想例。横軸はしきい値電圧、破線は判定境界。幅をそろえた各分布の高さは相対値で示した。",
+        "Illustration with 4.5 V between the outer centres. Horizontal position is threshold voltage, dashed lines are decision boundaries and heights are relative. The peak widths are identical."
+      ],
+      "refs": "kio stats"
+    },
+    "qlcmap": {
+      "kind": "table",
+      "title": [
+        "値が変わる境界だけを拾う",
+        "Find only the boundaries where the bit changes"
+      ],
+      "args": [
+        [
+          "状態|State",
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        [
+          [
+            "0",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "2",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "3",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "4",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "5",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "6",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "7",
+            "1",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "8",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "9",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "10",
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "11",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "12",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "13",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "14",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "15",
+            "0",
+            "1",
+            "1",
+            "1"
+          ]
+        ]
+      ],
+      "caption": [
+        "隣同士で一桁だけ違うように構成した説明例。Aは3回、B・C・Dは4回ずつ変わる。個別製品の対応表ではない。",
+        "An original teaching example. A changes three times, B, C and D four times each. It does not reproduce the mapping of a particular product."
+      ],
+      "refs": "gray"
+    },
+    "qlcpath": {
+      "kind": "diagram",
+      "title": [
+        "電流が集まるのは突起のどこか",
+        "Where current concentrates around a protrusion"
+      ],
+      "caption": [
+        "左は輪切りの模式図。橙は蓄積電子が少ない領域。右は高さ15 nmの突起が一つある形状について、しきい値での電流の割合を計算した例。電流は紙面に垂直に流れる。",
+        "Schematic cross section at left. Orange marks regions with less trapped charge. The current fractions at right come from a simulation at threshold with one 15 nm protrusion. Current is perpendicular to the page."
+      ],
+      "refs": "spike"
+    },
+    "qlctail": {
+      "kind": "diagram",
+      "title": [
+        "反対側に出た部分だけを数える",
+        "The two tails that cross the boundary"
+      ],
+      "caption": [
+        "縦軸は確率密度、横軸はしきい値電圧。濃い色が、それぞれ反対側に読み違える部分。裾を見やすくするため、後の操作図より二つの中心を近づけた模式図。",
+        "Probability density versus threshold voltage. The filled tails are mistakes in opposite directions. The centres are closer than in the calculator to make the tails visible."
+      ],
+      "refs": "stats data"
+    },
+    "qlcref": {
+      "kind": "trial",
+      "title": [
+        "二つの山の間で境界を動かす",
+        "Move the boundary between two peaks"
+      ],
+      "args": [
+        "中間からのずれ|Offset from midpoint",
+        -75,
+        75,
+        5,
+        0
+      ],
+      "caption": [
+        "仮定した中心は−150 mVと＋150 mV、標準偏差はいずれも50 mV。二状態を同数とした正規分布の計算。棒はすべて0～7％。SSD全体のビット誤り率とは異なる。",
+        "Illustrative normal distributions with centres at −150 and +150 mV, both with a standard deviation of 50 mV and equal populations. All bars span 0–7%. The result is for two states, not the drive’s bit error rate."
+      ],
+      "refs": "stats data"
+    }
+  }
+}
