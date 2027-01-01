@@ -4,6 +4,21 @@ import {readFileSync} from 'node:fs'
 import plans from '../preview-plan.json' with {type:'json'}
 const issue=plans.find(p=>p.id==='memory')
 const read=f=>readFileSync('dist/'+f,'utf8')
+const english=JSON.parse(readFileSync('en.json','utf8'))
+test('The memory feature keeps the first seven chapters and extends the plan to 35 topics',()=>{
+ assert.equal(issue.title,'1ビットの材料科学')
+ assert.equal(english[issue.title],'The Materials Science of One Bit')
+ assert.deepEqual(issue.chapters.map(c=>c.topics.length),[3,3,4,3,4,4,3,3,4,4])
+ assert.deepEqual(issue.chapters.slice(0,7).map(c=>c.articles.length),[3,3,4,3,4,4,3])
+ assert.deepEqual(issue.chapters[6].articles,['memory-in-memory-computing','memory-inference-drift','memory-energy-per-image'])
+ assert.deepEqual(issue.parts.map(p=>p.start),['working','archives','computing'])
+ assert.equal(new Set(issue.chapters.map(c=>c.id)).size,10)
+ assert.equal(new Set(issue.chapters.flatMap(c=>c.topics)).size,35)
+ for(const c of issue.chapters){
+  assert.ok(c.articles.length<=c.topics.length)
+  assert.equal(c.dates.length,c.articles.length)
+ }
+})
 for(const prefix of ['','en/'])test('Feature 7 links only published articles /'+prefix,()=>{
  const hub=read(prefix+'index.html'),page=read(prefix+'memory/index.html')
  const previous=read(prefix+'industry/index.html'),url='/'+prefix+'memory/'
@@ -16,11 +31,41 @@ for(const prefix of ['','en/'])test('Feature 7 links only published articles /'+
  const body=page.split('<main ')[1].split('</main>')[0]
  assert.ok(body.includes(prefix?'Ferroelectric Memory and Polarization Switching':'強誘電体メモリと分極反転'))
  assert.match(body,/HfO₂/)
- assert.deepEqual(issue.chapters.map(c=>c.topics.length),[3,3,4,3,4,4,3])
- assert.equal((body.match(/<h3>/g)||[]).length,24)
+ const label=s=>prefix?english[s]:s
+ for(const html of [hub,page]){
+  assert.ok(html.replaceAll('<wbr>','').includes(label(issue.title)))
+  assert.ok(html.includes(label(issue.description)))
+ }
  const published=issue.chapters.flatMap(c=>c.articles)
+ const planned=35-published.length
+ const counts=body.split('<p class="series-counts">')[1].split('</p>')[0]
+ assert.ok(counts.includes(prefix?'10 chapters · 36 articles':'全10章・36本'))
+ assert.ok(counts.includes(prefix?(published.length+1)+' published, including the introduction':'公開済み '+(published.length+1)+'本（序章を含む）'))
+ if(planned)assert.ok(counts.includes(prefix?planned+' more planned':'追加予定 '+planned+'本'))
+ const guide=body.split('<nav class="jump-links chapter-guide"')[1].split('</nav>')[0]
+ const parts=guide.split('<div class="chapter-part">').slice(1)
+ assert.deepEqual(parts.map(p=>p.match(/href="#/g).length),[5,1,4])
+ issue.parts.forEach((p,j)=>assert.ok(parts[j].includes(label(p.name))))
+ assert.equal((body.match(/<h3>/g)||[]).length,35)
  assert.equal((body.match(/<h3><a /g)||[]).length,published.length)
- assert.equal(body.split(prefix?'In preparation':'準備中').length-1,24-published.length)
+ assert.equal(body.split(prefix?'In preparation':'準備中').length-1,planned)
+ for(const ch of issue.chapters){
+  assert.ok(guide.includes('href="#'+ch.id+'"'))
+  const section=body.split('<section class="chapter" id="'+ch.id+'">')[1].split('</section>')[0]
+  assert.ok(section.includes(label(ch.name))&&section.includes(label(ch.focus)))
+  const rows=section.split('<li>').slice(1).map(s=>s.split('</li>')[0])
+  assert.equal(rows.length,ch.topics.length)
+  rows.forEach((row,j)=>{
+   assert.ok(row.includes(label(ch.topics[j])))
+   if(!ch.articles[j]){
+    assert.ok(row.includes(prefix?'<small>In preparation</small>':'<small>準備中</small>'))
+    assert.doesNotMatch(row,/<a\b|href=|<time\b|\d{4}[.-]\d\d[.-]\d\d/)
+   }
+  })
+ }
+ const routes=[url,url+'introduction/',...published.map(id=>url+id.slice('memory-'.length)+'/')]
+ const pages=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
+ assert.deepEqual(pages.filter(p=>p.startsWith(url)).sort(),routes.sort())
  assert.ok(body.includes('href="'+url+'introduction/"'))
  const intro=read(prefix+'memory/introduction/index.html')
  assert.match(intro,/data-power/)

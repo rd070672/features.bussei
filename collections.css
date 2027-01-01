@@ -355,7 +355,35 @@ a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline
 
 .features .memory,.features.memory{--spot:#956300;--tint:#ffda86}
 .features .upcoming.memory img{object-position:50% 50%}
+.features .upcoming.memory .series-title p:lang(ja),
+.memory .planned .chapter :is(h2,h3,p):lang(ja){word-break:auto-phrase;text-wrap:balance}
 .features.memory .collection-nav a{white-space:normal}
 .memory .planned .chapter{padding:clamp(14px,2vw,22px);background:var(--vp-c-bg-soft)}
 .memory .planned .chapter li{align-items:baseline}
-.memory .planned .chapter li small{white-space:nowrap}
+.memory .planned .chapter li small{white-space:nowrap;margin-inline-start:auto}
+
+/* The three parts of the memory feature share one chapter index. */
+.memory .series-counts{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;margin:18px 0 12px;color:var(--muted);font-size:14px;line-height:1.6}
+.memory .series-counts strong{color:var(--title-ink);font-size:16px}
+.memory .chapter-guide{display:block;margin:0;border-block:1px solid var(--line)}
+.chapter-part{display:grid;grid-template-columns:minmax(156px,18%) 1fr;align-items:baseline;gap:4px 18px;padding:11px 0}
+.chapter-part+.chapter-part{border-top:1px solid var(--line)}
+.chapter-part strong{color:var(--spot);font-size:15px;line-height:1.45}
+.chapter-part>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.chapter-part a{display:block;padding:4px 0 4px 1.5em;text-indent:-1.5em;overflow-wrap:anywhere;text-wrap:pretty}
+.chapter-part a:before{color:var(--spot)}
+@media(max-width:900px){
+ .chapter-part>div{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .memory .series-counts{column-gap:14px;font-size:13px;margin-block:14px 10px}
+ .memory .series-counts strong{flex-basis:100%;font-size:15px}
+ .chapter-part{grid-template-columns:1fr}
+ .chapter-part a{padding-block:5px}
+ .memory .planned .chapter li:has(small){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px}
+ .memory .planned .chapter li small{font-size:12px}
+}
+@media(max-width:480px){
+ .memory .planned .chapter li:has(small):lang(en){grid-template-columns:1fr}
+ .memory .planned .chapter li small:lang(en){margin-inline-start:0}
+}

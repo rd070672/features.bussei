@@ -47,7 +47,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
       return `<${tag} class="series-cover upcoming ${section.id}"${open}>
         <div class="series-title">
           ${mark(section,i,index)}
-          <${h}>${t(section.title).replace(/(身近な製品の|AIは新材料を|日本の産業を|記録デバイスと)/,'$1<wbr>')}</${h}>
+          <${h}>${t(section.title).replace(/(身近な製品の|AIは新材料を|日本の産業を|1ビットの)/,'$1<wbr>')}</${h}>
           <p>${t(section.description)}</p>
           ${index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:''}
         </div>
@@ -77,6 +77,29 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
     <div class="series-grid">${collections.map((s,i)=>banner(s,i,true)).join('')}</div>
     ${legacyLinks}
   </main>`
+  function chapterGuide(section,i){
+    const chapters=groups[i]
+    const links=chapters.map((g,j)=>`<a href="#${g.id}">${chapter(j)} ${t(g.name)}</a>`)
+    const label=t('章から探す')
+    if(!section.parts)return `<nav class="jump-links" aria-label="${label}">
+        ${links.join('')}
+      </nav>`
+
+    const total=1+chapters.reduce((n,ch)=>n+ch.topics.length,0)
+    const published=Number(!!section.introArticle)+chapters.reduce((n,ch)=>n+ch.articles.length,0)
+    const remaining=total-published
+    const starts=section.parts.map(part=>chapters.findIndex(ch=>ch.id===part.start))
+    const parts=section.parts.map(({name},j)=>{
+      const list=links.slice(starts[j],starts[j+1]).join('')
+      return `<div class="chapter-part"><strong>${t(name)}</strong><div>${list}</div></div>`
+    })
+    return `<p class="series-counts">
+        <strong>${choose('全'+chapters.length+'章・'+total+'本',chapters.length+' chapters · '+total+' articles')}</strong>
+        <span>${choose('公開済み '+published+'本（序章を含む）',published+' published, including the introduction')}</span>
+        ${remaining?`<span>${choose('追加予定 '+remaining+'本',remaining+' more planned')}</span>`:''}
+      </p>
+      <nav class="jump-links chapter-guide" aria-label="${label}">${parts.join('')}</nav>`
+  }
   function collection(section,i,body){
     function adjacent(j,lower=false){
       if(lower&&j===collections.length)return `<a class="next-past" href="${href(numbers.id)}"><small>${choose('過去の特集','Past features')}</small><strong>${archiveTitle}${arrow}</strong></a>`
@@ -89,9 +112,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
     return `<main class="bussei-frame features collection ${section.id}">
       <nav class="collection-nav" aria-label="${t('特集一覧')}">${links(false)}</nav>
       ${banner(section,i,false)}
-      <nav class="jump-links" aria-label="${t('章から探す')}">
-        ${groups[i].map((g,j)=>`<a href="#${g.id}">${chapter(j)} ${t(g.name)}</a>`).join('')}
-      </nav>
+      ${chapterGuide(section,i)}
       ${section.id==='industry'?legacy('recording','memory',''):''}
       ${i===0?mineralContents(minerals,t,choose,href):''}
       ${body}
