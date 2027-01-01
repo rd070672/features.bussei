@@ -734,7 +734,47 @@ function hbmSide(c){
  return half(12,false)+half(226,true)
 }
 
+function nandCuts(c){
+ const layers=[['#91acc6',80],['#e3b066',66],[purple,54],['#92d8df',40],[sea,29],['white',16]]
+ const keys=[c('ゲート電極','Gate'),c('ブロック膜','Blocking film'),c('電荷蓄積膜','Storage film'),c('トンネル膜','Tunnel film'),c('チャネル','Channel')]
+ return label(105,26,c('縦断面','Vertical section'),navy,17)+label(321,26,c('輪切り','Cross section'),navy,17)+
+  series(3,j=>box(12,52+j*59,186,41,layers[0][0],3))+
+  layers.slice(1).map(([col,r])=>box(105-r,38,2*r,185,col,0)).join('')+
+  line(2,131.5,207,131.5,navy,2.5,guide)+arrow(206,131.5,231,131.5,navy,2)+
+  layers.map(([col,r])=>dot(321,131.5,r,col)).join('')+
+  keys.map((s,j)=>{
+   const x=[21,147,298,72,267][j],y=j<3?249:282
+   return box(x-9,y-12,15,15,layers[j][0],3)+label(x+12,y,s,navy,15,'start')
+  }).join('')
+}
+function nandShape(c){
+ return box(20,26,170,176,pale,4)+path('M40 26L65 202H145L170 26',sea,5)+line(40,26,40,202,navy,1.5,guide)+
+   line(105,16,105,210,navy,1.5,guide)+label(80,118,'1 µm',navy,15)+path('M40 100Q45 101 50.5 99',warm,2.5)+label(22,111,'θ',warm,19)+line(28,103,39,100,warm,1.5)+
+   line(40,202,65,202,warm,4)+label(52,223,'Δr',warm,16)+
+   label(313,31,c('チャネルの半径','Channel radius'),navy,17)+
+   [56.5,51.5].map((r,j)=>{
+    const y=62+j*75
+    return label(216,y,j?c('下','Bottom'):c('上','Top'),navy,15,'start')+label(365,y,r+' nm',sea,16,'end')+
+     box(216,y+12,3*r,20,sea,3)
+   }).join('')+
+   line(216+169.5,95,216+169.5,178,warm,1.7,guide)+label(311,208,c('差は5 nm','Difference · 5 nm'),warm,16)
+}
+function nandWrite(c){
+ const wall=(x,write)=>{
+  return label(x+89,26,write?c('書き込み','Program'):c('読み出し','Read'),navy,18)+
+   box(x,43,36,151,sea,2)+box(x+36,43,21,151,'#92d8df',0)+box(x+57,43,26,151,purple,0)+
+   box(x+83,43,22,151,'#e3b066',0)+series(3,j=>box(x+105,47+52*j,73,39,j===1?navy:'#bfcedd',3))+
+   label(x+141,124,write?'+V':c('判定','Test'),'white',16)+
+   series(3,j=>dot(x+70,106+j*14,4,'white'))+
+   (write?arrow(x+12,120,x+62,120,'white',3)+dot(x+12,120,4,'white')+label(x+19,98,'e⁻','white',17):
+    arrow(x+18,122,x+18,56,'white',3)+arrow(x+18,114,x+18,181,'white',3))+
+   label(x+89,228,write?c('膜へ入る電子','Into the film'):c('柱に沿った電流','Along the column'),write?purple:sea,16)
+ }
+ return wall(20,true)+wall(232,false)+line(215,31,215,235,navy,1,guide)
+}
+
 const views={
+ nandcuts:[nandCuts,300],nandshape:[nandShape,228],nandwrite:[nandWrite,256],
  hbmstack:[hbmStack,266],hbmside:[hbmSide,246],
  dramshare:[dramShare,245],drampaths:[dramPaths,258],dramsets:[dramSets,230],
  sramcell:[sramCell,260],srambutterfly:[sramWings,290],sramwindow:[sramWindow,225],

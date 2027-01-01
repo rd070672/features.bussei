@@ -126,6 +126,7 @@ ai-discovery/atomic-order ai magnets structure
 memory/sram chips semiconductors interfaces data
 memory/dram chips semiconductors interfaces data
 memory/hbm chips semiconductors interfaces data
+memory/3d-nand chips semiconductors interfaces data
 memory/introduction semiconductors interfaces data imaging
 industry/introduction interfaces failure data
 industry/formability steel mechanics structure

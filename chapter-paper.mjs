@@ -22,6 +22,9 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ nandtaper:i('Δ')+i('r')+eq+i('h')+'<mi mathvariant="normal">tan</mi>'+i('θ'),
+ nandbarrier:i('w')+eq+frac(i('Φ'),i('e')+i('F')),
+ nandshift:i('Δ')+sub('V','t')+eq+frac(i('e')+i('n')+i('x'),i('ε')),
  hbmwidth:i('B')+eq+frac(i('N')+i('r'),n(8)),
  hbmlittle:i('M')+eq+frac(i('B')+i('τ'),i('s')),
  hbmtherm:i('R')+eq+frac(i('L'),i('k')+i('A')),
@@ -158,6 +161,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ nandpos:[['チャネルまで|Distance to channel','0','12 nm'],['しきい値の上昇|Threshold shift','0','0.50 V']],
  hbmpins:[['1024本|1,024 lines','0','3.5 TB/s'],['2048本|2,048 lines','0','3.5 TB/s']],
  dramleak:[['2 fCを失う時間|Time to lose 2 fC','0','160 ms'],['64 msの損失|Loss in 64 ms','0','8 fC']],
  sramline:[['動かす電荷|Charge moved','0','9 fC'],['差がつくまで|Signal time','0','450 ps']],

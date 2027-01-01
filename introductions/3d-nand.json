@@ -1,0 +1,256 @@
+{
+  "summary": [
+    "SSDの中で、写真を覚えている電子はどこにいるのでしょう。何百層もの電極を貫く穴を輪切りにして、書き込みと読み出しの道筋を追います。",
+    "Where in an SSD do the electrons that hold a photograph actually sit? Slice through a hole in hundreds of layers to trace the paths used to write and read a cell."
+  ],
+  "sources": {
+    "bics": [
+      "https://www.kioxia.com/en-jp/rd/technology/bics-flash.html",
+      "Kioxia · What is the 3D Flash Memory “BiCS FLASH”? Fig. 4, batch formation of memory cells"
+    ],
+    "layers": [
+      "https://www.kioxia.com/ja-jp/rd/technology/topics/topics-83.html",
+      "キオクシア、サンディスク・第10世代1 Tb BiCS FLASHの設計開発（ISSCC 2025）、図4",
+      "Kioxia and SanDisk · 10th-generation 1 Tb BiCS FLASH, ISSCC (2025), Fig. 4"
+    ],
+    "tel": [
+      "https://www.tel.co.jp/news/product/2023/20230609_001.html",
+      "東京エレクトロン・深さ10 µmのメモリチャネルホールエッチング技術（2023年6月9日）、図1",
+      "Tokyo Electron · 10 µm memory channel hole etching, 9 June 2023, Fig. 1"
+    ],
+    "plug": [
+      "https://news.skhynix.com/en/sk-hynix-starts-mass-production-of-world-first-321-high-nand/",
+      "SK hynix · Three-plug manufacturing for 321-layer 1 Tb TLC NAND (2024)"
+    ],
+    "taper": [
+      "https://doi.org/10.3390/mi13071139",
+      "D. Lee and C. Shin · Impact of Stacking-Up and Scaling-Down Bit Cells in 3D NAND on Their Threshold Voltages, Micromachines 13 (2022), Figs. 2–6"
+    ],
+    "review": [
+      "https://doi.org/10.1088/1361-648X/ae8b4d",
+      "C. Wilhelmer et al. · Microscopic origins of electron trapping in amorphous silicon nitride and its role in charge-trap flash memory, J. Phys. Condens. Matter 38 (2026), Figs. 1, 4, 10"
+    ],
+    "defect": [
+      "https://doi.org/10.3390/nano13162286",
+      "C. Wilhelmer et al. · Over- and Undercoordinated Atoms as a Source of Electron and Hole Traps in Amorphous Silicon Nitride, Nanomaterials 13 (2023), §§2–3"
+    ],
+    "cti": [
+      "https://doi.org/10.1109/IEDM50572.2025.11353510",
+      "S. Jin et al. · A Highly Scalable Isolated Charge Trap Nitride Layer Implemented in a 176-layer 3D NAND Flash, IEDM (2025)"
+    ],
+    "ctidata": [
+      "https://research.skhynix.com/blog/insights/detail/summary-a-highly-scalable-isolated-charge-trap-nitride-layer-implemented-in-a-176-layer-3d-nand-flash",
+      "SK hynix Research · 176-layer CTI experiment, IEDM study summary (14 January 2026), Figs. 1–3"
+    ],
+    "seg": [
+      "https://www.kioxia.com/ja-jp/rd/technology/topics/topics-95.html",
+      "キオクシア・成膜による電荷蓄積層の分割、F. Kikushimaほか、VLSI Symposium 2026、図2～5",
+      "Kioxia · F. Kikushima et al., deposition-based charge trap layer segmentation, VLSI Symposium (2026), Figs. 2–5"
+    ],
+    "pat": [
+      "https://patents.google.com/patent/US20240121960A1/en",
+      "US 2024/0121960 A1 · Three-dimensional memory device containing discrete charge storage elements and methods for forming the same (2024), memory film 50 and storage regions 54"
+    ],
+    "process": [
+      "https://news.skhynix.com/en/research-inside-ep1/",
+      "SK hynix · Inside the Research, CTI for 176-layer 3D NAND, Figs. 1 and 4"
+    ],
+    "inhibit": [
+      "https://doi.org/10.3390/app13063388",
+      "Analysis of Channel Potential Recovery According to the Back Pattern in 3D NAND Flash Memory, Applied Sciences 13 (2023), §1"
+    ]
+  },
+  "ja": [
+    "## 穴の壁を輪切りにすると、何が見えるか",
+    "写真をSSDに保存し、パソコンの電源を切る。次に開いたときに水滴の輪郭が元のまま見えるのは、電源が切れていた間も、半導体の中に電子の偏りが残っていたからだ。では、電子はどこにいるのか。記録に使う3D NANDフラッシュの断面写真を開くと、何百枚もの層を、細長い柱が何本も貫いている。そのうちの一本を選び、上から中をのぞいてみよう。{bics review}",
+    "前の章で見た積層メモリのHBMにも、シリコンを貫く穴があった。あちらはチップ同士を結ぶ導体を通すための穴だった。今回の穴は、壁に沿って、読み書きできる場所を何百か所も作るためにある。蓄積する電子の居場所は、柱の中心から少し外れたところにある。{bics process}",
+    "ここでは、電気を通しにくい窒化シリコンの薄膜に電子を捕まえる方式を取り上げる。まず図の左で柱の高さを一つ選び、その高さで水平に切った右の断面を見てほしい。左で離れて見えた二本の細い帯が、右では一つの輪になる。{taper review}",
+    "@nandcuts",
+    "輪切りの中心から外へ向かって、膜をたどろう。中心を絶縁物で埋めた構造では、そのすぐ外に多結晶シリコンの薄い筒がある。読み出すときに電流が柱の上下に流れるところで、チャネルと呼ぶ。筒に沿ってさらに外側に、トンネル膜、電荷蓄積膜、ブロック膜が並び、その外から金属などの電極が取り囲む。{taper process}",
+    "電極は横に広がる板のような形をしていて、多数の柱と交わる。同じ高さのセルに電圧をかけるこの配線を、ワード線と呼ぶ。一本の柱に目を戻すと、板が一枚横切るごとに、チャネルの電流を電圧で調節できる一つのトランジスタができている。この交差部がデータを覚える単位、メモリセルになる。{bics}",
+    "## 穴は下まで同じ太さか",
+    "一層ごとに微細なトランジスタを作り、端子を合わせて積むとしたら、層数が増えるたびに同じ加工を繰り返すことになる。3D NANDの特徴は、膜を積んでから多数の深い穴をまとめて開け、穴の内壁にそろって薄膜を作れるところにある。横方向の面積をほとんど増やさず、一度の成膜で上下に並ぶ多数のセルに記録場所を用意できる。{bics process}",
+    "キオクシアとサンディスクが2025年に発表した1テラビットのチップでは、ワード線が332層に達した。一方、加工する側の実例として、東京エレクトロンは2023年に、400層を超える積層構造に深さ10マイクロメートルの穴を33分で開ける技術を発表した。後者の深さを時間で割ると、平均で毎分約0.30マイクロメートル進んだことになる。二つの発表は別々の試料を扱っている。{layers tel}",
+    "長い穴では、加工の向きがほんの少しずれるだけで入口と底の形に差が出る。例えば、左右の壁がそれぞれ鉛直から角度θだけ内側に傾いた直線だとしよう。深さhだけ掘り進んだ地点で、半径はどれだけ小さくなるか。その差をΔrとすると、断面にできる細長い直角三角形から次の関係が得られる。",
+    "=nandtaper",
+    "LeeとShinがデバイスの数値計算で使った傾きは0.3度だ。深さを1マイクロメートルとすると、半径の差は約5.2 nm、直径の差はその二倍になる。論文で上の半径を56.5 nm、下を51.5 nmとした例の差も約5 nmだ。二人が想定した電荷蓄積膜の厚さは5 nmだった。角度で見ればわずかでも、差を膜の厚さと比べると無視できない。{taper}",
+    "@nandshape",
+    "細いところでは、同じ電圧を加えても、電極に囲まれたチャネルの表面で電界の強さが変わる。内側の絶縁物とシリコンが接する面積も変わり、その界面で電荷を捕まえる場所の数にも差が出る。蓄積膜に何個の電子を書き込んだかを推定するには、同じ柱に沿って上と下で電流の流れ方が違う可能性を考えておく必要がある。{taper}",
+    "実際の穴では、途中だけ膨らんだり、深さによって傾きが変わったりする。一番上の傾きだけを測り、そのまま何百層も下まで延長するわけにはいかない。高さをいくつかに分けて加工し、穴を上下につなぐ方法も使われる。SKハイニックスが2024年に量産開始を発表した321層の製品では、三つに分けてつないだ。今度は、つなぎ目で中心がずれないようにする精度も問われる。{plug}",
+    "## 書くときは横へ、読むときは縦へ",
+    "セルに電子を送り込むには、書き込みたい高さのワード線を、チャネルに対して大きく正の電位にする。電子には負の電荷があるので、外側の電極へ向かう力が働く。ところが、チャネルと蓄積膜の間には、ごく薄い絶縁体のトンネル膜が挟まっている。電子のエネルギーから見ると、目の前に高い障壁がある。{review}",
+    "膜に強い電界をかけると、障壁の上端は外側に向かって低くなる。すると電子のエネルギーよりも高い部分の幅が狭くなる。電子は波としての性質を持ち、障壁の中で波の振幅が急激に小さくなっても、幅が十分に狭ければ向こう側まで届く。強い電界で三角形に近づいた障壁を抜ける現象を、ファウラー・ノルドハイムトンネルと呼ぶ。{review defect}",
+    "@nandwrite",
+    "電子のエネルギーから障壁の頂点までの高さをΦ、膜の中の電界の大きさをF、電子一個の電荷の大きさをeとする。電界が一様なら、電子の位置エネルギーは距離に比例して下がる。高さの差をちょうど埋め合わせるまでの距離wは次のように表せる。{review}",
+    "=nandbarrier",
+    "例えば障壁の高さを3電子ボルト、電界を1 nm当たり1 Vと仮定すると、幅は3 nmだ。電界を二倍にすれば1.5 nmになる。透過する確率は幅に敏感なので、書くときだけ強い電界をかける意味がある。ただし、計算した距離より先に膜の端が来れば三角形の近似は崩れる。また、ワード線にかけた電圧は複数の膜に分かれてかかる。端子の電圧をそのままトンネル膜の厚さで割ることはできない。",
+    "一枚のワード線は多くの柱を横切っている。それでは、同じ高さのセルが全部書き替わってしまわないか。書き込みを避けたい柱では、チャネルを外の配線から切り離し、周囲の電極との電気的な結合を利用して、チャネル側の電位も引き上げる。ワード線との電位差が縮まり、電子がトンネル膜を通りにくくなる。{inhibit review}",
+    "電子が蓄積膜まで来たところで、外側にあるもう一つの絶縁体、ブロック膜が効いてくる。せっかく送り込んだ電子がさらに外の電極へ抜けてしまうのを抑える。読み出すときは、選んだ高さのワード線に判定用の電圧をかけ、同じ柱のほかのセルには十分に電流を通せる電圧をかける。選んだセルが電流を通すかどうかを、縦に連なった経路の両端から調べるためだ。{taper review}",
+    "## 窒化シリコンの中に、何が電子をとどめるのか",
+    "絶縁膜を二枚重ねて電子の出入りを抑えても、内側で電子が自由に動き回るなら、どの高さに書いたか分からなくなる。この点で、非晶質の窒化シリコンには都合のよい性質がある。電子の波がごく限られた場所に集中できる状態が、膜の中に数多くある。これが電荷を捕まえるトラップだ。{review defect}",
+    "組成をSi₃N₄と書ける窒化シリコンで、シリコン原子が四つの窒素原子と、窒素原子が三つのシリコン原子と結びつく網目を考える。非晶質の膜では結合の長さや角度に幅があり、近くに結びついた原子の数も、所々でこの数から外れる。その違いが、電子のエネルギーを局所的に下げるきっかけになる。{defect}",
+    "Wilhelmerらは原子の並びを計算機の中に作り、電子を一つ加えたときにどこに分布するかを、電子状態の計算で調べた。三つの原子と結びついたシリコンや、四つの原子と結びついた窒素の近くに、電子が局在する例を見いだした。四つの原子に囲まれた窒素の近くでは、電子を捕まえた後にシリコンと窒素の距離が伸び、電子の状態が、広い範囲を移動できるエネルギー帯の端から離れていった。{defect}",
+    "電子の居場所が変わると原子に働く力が変わり、周りの原子が少しずつ動いて、電子がいる状態を安定させる。電子を放すには、その並びから再び抜け出す必要がある。計算では、捕まえるときの障壁は小さく、放すときの障壁は大きくなる例が現れた。電源を切っても原子が自発的に元へ戻りにくいことが、記憶が残る理由の一つになる。{defect review}",
+    "ただし、電流が流れ始める電圧の変化を測っただけで、特定の結合の数まで分かるわけではない。2026年の総説が整理した実験には、電荷が抜ける時間変化から、電子を捕まえる準位の分布を逆算した例がある。この解析には、電子がどの方向へ逃げ、温度によってどの過程が速くなるかという仮定が要る。原子の計算で求めたエネルギーと、実験から逆算した値を比べるには、どんな過程を測ったかをそろえる必要がある。{review}",
+    "## 電子の数が同じでも、読み値が変わる",
+    "チャネルのそばに負の電荷があると、電流を運ぶ電子が近づきにくい。同じ大きさの電流を流すには、その分だけ外側の電極の電圧を高くする必要がある。あらかじめ決めた電流に達する電圧をしきい値電圧と呼び、書き込む前からの変化を測れば、外から電荷の効果を読める。{review}",
+    "ここで、同じ数の電子を閉じ込めたまま、膜の中でその位置だけが変わったとしよう。読み値はどうなるか。円筒の壁のごく一部を平らに延ばし、一様な誘電率εの膜で近似する。外側の電極から距離xのところに、単位面積当たりn個の電子が薄い一枚の層として広がっているものとする。",
+    "チャネル側の電界を元と同じに保つには、電子の層が持つ負の電荷を補うだけの正の電荷を外側の電極に加える。この二つの電荷の間にできる電界は、面積当たりの電荷の大きさを誘電率で割った値だ。その電界に距離を掛ければ、しきい値電圧をどれだけ上げる必要があるかが分かる。距離はメートル、面密度は1平方メートル当たりの個数、誘電率はファラド毎メートルで式に入れる。",
+    "=nandshift",
+    "@nandpos",
+    "電子を1平方センチメートル当たり1兆個とし、比誘電率を3.9と仮定した。電極からの距離が5 nmなら約0.23 V、10 nmなら約0.46 Vの上昇になる。同じ数でも、チャネルに近いところで捕まえたほうが、しきい値を大きく動かせる。逆に、電子が外側の電極に近づけば、外へ一個も逃げていなくても、測定では書き込みの効果が弱く見える。",
+    "実際の円筒では外側ほど電界が通る面積が大きくなる。三つの膜の誘電率も同じではない。この計算で確かめられるのは、電荷の位置の違いを読み値に反映する仕組みだ。製品中の電子の数を求めるには、断面の形に加え、膜の厚さと誘電率を層ごとに調べる必要がある。{taper review}",
+    "## 薄くつなぐか、切り離すか",
+    "ここまでは柱の中心から外へ向かう距離を考えた。もう一度、最初の縦断面を見よう。窒化シリコンの膜が柱の高さ方向に連続していると、捕まっていた電子が少しずつ移り、隣のセルの近くにまで広がる余地がある。ワード線の間隔を縮めて同じ高さに多くのセルを収めるほど、この距離は短くなる。{seg ctidata}",
+    "隣のセルの影響にはもう一種類ある。電子が初めの場所にとどまっていても、隣に蓄えた電荷の電界がこちらに及ぶ。隣に何を書いたかで読み値がずれるので、同じ値を書いたはずのセルを集めて測っても、しきい値の分布は広がる。二つの影響を抑えるため、蓄積膜のつながり方を変える試みが進んでいる。{seg cti}",
+    "@nandcompare",
+    "蓄積する場所を個別に作る構造は、特許の図面にも登場する。実際の多層チップで効果を調べたのが、2025年の国際電子デバイス会議で発表されたJinらの研究だ。176層のチップで、酸化物の仕切りの間に窒化膜を作り、蓄積部を高さごとに分けた。125 ℃で12時間加熱した後のしきい値のずれは、連続膜を使った場合に比べて40％小さかった。{pat cti ctidata}",
+    "これに対し、2026年にKikushimaらが報告した試作品では、隣り合うセルの間に薄い窒化膜を残した。間の膜を完全に取り除くと書き込みの効率が落ちるため、記録する部分を選んで膜を厚く成長させた。ワード線が100層を超える試作品で、一つのセルに3ビットを書いた。隣からの干渉によるしきい値分布の広がりを29％、隣の方向への電荷損失を44％抑えた。{seg}",
+    "二つの研究で分母が違う。加熱で何ボルトずれたか、セルを多数集めた分布がどれだけ広がったか、移った電荷がどれだけあったか。いずれも記憶の確かさに関わるが、百分率の大きいほうが長く保存できるとは言えない。{ctidata seg}",
+    "同じ条件で比べるなら、中央のセルを同じしきい値にそろえ、上下のセルだけを書き替えて直後の変化を測る。そのまま温度をそろえて待ち、時間とともに加わった変化を調べる。すぐに現れる干渉と、ゆっくり進む電荷の移動を切り分ける手掛かりになる。隣も同じ状態にそろえた組を用意すれば、隣へ広がる効果を弱めたときにも残る変化を調べられる。{review}",
+    "保存した写真の情報は、柱の壁に沿ったごく薄い膜に残る。そこに電子を送り込み、抜け出しにくい場所にとどめ、縦に流れる電流が変わるところから読み出す。次の問いは、その電圧の違いをどれだけ細かく見分けられるかだ。一つのセルに4ビットを入れるSSDでは、少しずつ幅のある分布を16通りも区別しなければならない。"
+  ],
+  "en": [
+    "## What a slice through a memory hole reveals",
+    "Save a photograph to an SSD and switch off the computer. When you next open the file, the edge of the water droplet is still sharp because a pattern of electric charge survived inside the chip. Where are the electrons? A cross section of the 3D NAND flash used for storage shows tall, narrow columns running through hundreds of layers. Pick a column and look down into it.{bics review}",
+    "The stacked HBM in the previous chapter also had holes through silicon. They carried conductors between chips. In 3D NAND a single hole provides hundreds of places along its wall to write and read data. The stored electrons sit a little way out from the centre of the column.{bics process}",
+    "We will look at a design that traps electrons in a thin insulating film of silicon nitride. Pick a height on the left of the drawing and look at the horizontal slice at that level on the right. Two narrow strips that looked separate on the left are parts of a single ring.{taper review}",
+    "@nandcuts",
+    "Follow the films from the centre outward. In a structure with an insulating core, a thin tube of polycrystalline silicon surrounds that core. This is the channel. Current travels up or down it during a read. Farther out are a tunnelling dielectric, a charge storage layer and a blocking dielectric, in that order. An electrode, often metal, wraps around them.{taper process}",
+    "The electrode extends sideways like a plate intersecting many columns. It applies a voltage to cells at a common height and is called a wordline. Follow one column vertically. Each time a plate crosses it, we have a transistor whose voltage controls current in the channel. That intersection is a memory cell.{bics}",
+    "## Is the hole as wide at the bottom as at the top?",
+    "If we made tiny transistors one layer at a time and stacked them with their terminals aligned, we would have to repeat the fabrication sequence for each layer. In 3D NAND we can deposit the stack first, open many deep holes together and coat the walls in the same operation. One deposition step provides storage sites for cells at many heights with little extra demand for horizontal space.{bics process}",
+    "Kioxia and SanDisk reported a one-terabit chip with 332 wordline layers in 2025. In a separate demonstration in 2023, Tokyo Electron reported etching holes 10 micrometres deep in 33 minutes through a structure with over 400 layers. Dividing depth by time gives a mean advance of about 0.30 micrometres per minute. The two announcements describe different test structures.{layers tel}",
+    "In a deep hole, even a slight deviation from vertical can produce a sizeable difference between the opening and the bottom. Suppose both walls are straight and slope inward by an angle θ from the vertical. How much smaller is the radius at depth h? A slender right triangle in the cross section gives the change Δr.",
+    "=nandtaper",
+    "Lee and Shin used a taper angle of 0.3 degrees in device simulations. At a depth of one micrometre that gives a radius change of about 5.2 nm and twice that change in diameter. One of their examples used a top radius of 56.5 nm and a bottom radius of 51.5 nm, also a difference of about 5 nm. Their storage layer was 5 nm thick. The angle looks small until we compare its effect with the thickness of the film.{taper}",
+    "@nandshape",
+    "In a narrower section, the field at the channel surface changes even at a fixed voltage on the surrounding electrode. The area where the insulating core meets silicon changes too, affecting the number of sites that can trap charge at that interface. To infer how many electrons reached the storage film, we have to allow for differences in current between the top and bottom of the same column.{taper}",
+    "A real hole can bulge partway down, and its slope can change with depth. We cannot simply extrapolate the angle at the top through hundreds of layers. Manufacturers can also form a hole in sections and join them vertically. SK hynix used three sections in the 321-layer product it put into volume production in 2024. Keeping the centres aligned at each joint then becomes another precision requirement.{plug}",
+    "## Write across the wall and read along the column",
+    "To inject electrons into a cell, apply a large positive voltage to the wordline at the chosen height relative to the channel. Negatively charged electrons feel a force toward the outer electrode. A thin insulator, the tunnelling dielectric, lies between channel and storage film. In terms of electron energy it presents a high barrier.{review}",
+    "A strong field across the film tilts the top of that barrier downward toward the outside. The region in which the barrier exceeds the electron’s energy becomes narrower. Electrons have wave properties. Even though the wave amplitude decays rapidly inside the barrier, some can reach the other side if the barrier is sufficiently narrow. Passage through a nearly triangular barrier under a strong field is known as Fowler–Nordheim tunnelling.{review defect}",
+    "@nandwrite",
+    "Let Φ be the energy difference between the electron and the top of the barrier, F the magnitude of the field in the film and e the magnitude of the electron charge. In a uniform field, potential energy falls linearly with distance. The distance w needed to make up the energy difference follows directly.{review}",
+    "=nandbarrier",
+    "For a barrier height of 3 electronvolts and a field of 1 volt per nanometre, the width is 3 nm. Doubling the field reduces it to 1.5 nm. The transmission probability depends strongly on this width, which makes a high field useful during writing. If we reach the edge of the film before covering that distance, the triangular approximation breaks down. The applied voltage also divides among several films. Dividing the entire wordline voltage by the thickness of the tunnelling film would give the wrong field.",
+    "One wordline crosses many columns. Why does writing not change every cell at that height? In a column that must remain unchanged, the circuit isolates the channel from external wiring. Electrical coupling to surrounding electrodes then raises the channel potential too. The voltage difference across the stack of films falls, making tunnelling less likely.{inhibit review}",
+    "Once an electron reaches the storage layer, the blocking dielectric outside it helps prevent the electron from escaping to the outer electrode. To read the cell, the circuit applies a test voltage to the selected wordline and voltages high enough to turn on the other cells in the same column. Measuring current between the ends of the vertical string then tells us whether the selected cell conducts.{taper review}",
+    "## What holds an electron inside silicon nitride?",
+    "Even if two insulating films limited entry and exit, electrons moving freely between them would soon lose the information about the height at which we wrote the data. Amorphous silicon nitride has a useful property here. It provides many states in which an electron’s wave is concentrated within a small region. These are charge traps.{review defect}",
+    "Imagine a network of Si₃N₄ in which each silicon atom bonds to four nitrogen atoms and each nitrogen to three silicon atoms. An amorphous film contains a range of bond lengths and angles, and the number of neighbours sometimes departs from those values. These structural differences can lower an electron’s energy locally.{defect}",
+    "Wilhelmer and colleagues built atomic models and used electronic structure calculations to see where an extra electron would go. They found examples of localization near silicon bonded to three neighbours and nitrogen bonded to four. Near a nitrogen atom with four neighbours, a silicon–nitrogen distance increased after capture. The electronic state moved away from the edge of the band in which electrons can move over extended distances.{defect}",
+    "Redistributing an electron changes the forces on nearby atoms. Small atomic displacements can make the configuration with the extra electron more stable. Emission then requires leaving that configuration. The calculations showed cases with a small barrier to capture and a large one to emission. The difficulty of spontaneously reversing the rearrangement helps the memory survive power loss.{defect review}",
+    "A change in the voltage at which current starts to flow cannot tell us how many bonds of a particular kind are present. A 2026 review describes experiments that inferred a distribution of trapping energies from the time dependence of charge loss. Such an analysis requires assumptions about which way electrons escape and which processes speed up with temperature. To compare the inferred energies with atomic calculations, we have to check that both describe the same process.{review}",
+    "## The same number of electrons can give a different reading",
+    "Negative charge near the channel repels the electrons that carry current. Reaching a given current then takes a higher voltage on the outer electrode. We call the voltage needed to reach a specified current the threshold voltage. Its change after programming gives us an external measure of the effect of stored charge.{review}",
+    "What if we kept every electron in the film but changed where they sat? Flatten a small patch of the cylindrical wall and approximate the films by a single material of uniform permittivity ε. Put n electrons per unit area in a thin sheet a distance x from the outer electrode.",
+    "To keep the channel field unchanged, we need extra positive charge on the outer electrode to balance the negative sheet. The field between the two sheets is the magnitude of charge per unit area divided by the permittivity. Multiplying that field by the spacing gives the increase in threshold voltage. Use metres for distance, electrons per square metre for number density and farads per metre for permittivity.",
+    "=nandshift",
+    "@nandpos",
+    "Take a trillion electrons per square centimetre and a relative permittivity of 3.9. With the electrons 5 nm from the electrode, the threshold rises by about 0.23 V. At 10 nm it rises by about 0.46 V. The same number of electrons shifts the threshold more when trapped closer to the channel. If the electrons move toward the outer electrode, the effect of programming can fade even if none has escaped.",
+    "In a cylinder the area through which the field passes grows with radius. The three films have different permittivities as well. The calculation illustrates how the readout depends on charge position. Counting electrons in a product would require the actual cross section, the thickness of each layer and its permittivity.{taper review}",
+    "## Leave a thin link or separate the layers?",
+    "So far we have considered distance outward from the column axis. Look back at the vertical section. If the nitride runs continuously along the column, trapped electrons can gradually migrate toward neighbouring cells. Packing more cells into a fixed height by reducing the wordline pitch shortens the distance they have to cover.{seg ctidata}",
+    "A neighbouring cell can also affect the reading without any electrons moving from their original sites. Its electric field reaches the cell we are reading. If the reading depends on what we wrote next door, a group of cells programmed to the same value develops a wider threshold distribution. Researchers are changing how sections of the storage film connect to limit both effects.{seg cti}",
+    "@nandcompare",
+    "Patent drawings show ways of forming separate storage regions. Jin and colleagues tested the idea on a multilayer chip and presented their results at the 2025 International Electron Devices Meeting. In a 176-layer chip they formed nitride in pockets separated by oxide, isolating storage regions at different heights. After 12 hours at 125 °C the threshold shift was 40% smaller than with a continuous film.{pat cti ctidata}",
+    "Kikushima and colleagues took a different approach in a prototype reported in 2026. They left a thin nitride link between neighbouring cells. Removing all the film in between can reduce programming efficiency, so they grew a thicker film selectively at the storage sites. They programmed three bits per cell in a prototype with more than 100 wordline layers. Broadening of the threshold distribution due to interference fell by 29% and charge loss toward neighbouring cells by 44%.{seg}",
+    "The percentages have different denominators. How many volts did the threshold shift during heating? How much did a population of cells spread out? How much charge migrated? All three questions bear on reliability, but the larger percentage alone cannot identify the design that will keep a photograph longer.{ctidata seg}",
+    "For a controlled comparison, bring the centre cell to the same initial threshold, change only the cells above and below it, and measure the immediate shift. Then hold the temperature fixed and track any additional change. This helps separate prompt interference from slow charge migration. A control group with the neighbours programmed to the same state as the centre lets us see what changes remain when spreading toward the neighbours is suppressed.{review}",
+    "The information in the photograph remains in a thin film along the column wall. We inject electrons, hold them at sites that are hard to leave and read the effect on current along the column. How small a voltage difference can we distinguish? An SSD storing four bits in each cell has to tell apart sixteen distributions, each with a finite width."
+  ],
+  "figures": {
+    "nandcuts": {
+      "kind": "diagram",
+      "title": [
+        "縦に二本、断面では一つの輪",
+        "Two strips in profile, one ring in cross section"
+      ],
+      "caption": [
+        "左の破線の高さで右の断面を切った。中央の白は絶縁物、紫の輪が電荷蓄積膜。各層の厚みと高さの比は模式的に変えてある。",
+        "The dashed line at left marks the slice at right. White is the insulating core. The purple ring is the storage film. Thicknesses and heights are schematic."
+      ],
+      "refs": "bics taper process"
+    },
+    "nandshape": {
+      "kind": "diagram",
+      "title": [
+        "0.3度の傾きが作る差",
+        "What a taper of 0.3° means"
+      ],
+      "caption": [
+        "左は傾きを強調した縦断面。右はLeeとShinが計算に使った上下のチャネル半径の一例。実測した加工誤差ではない。",
+        "Left, exaggerated taper. Right, one pair of channel radii used in the simulations by Lee and Shin. The difference is not a measured fabrication error."
+      ],
+      "refs": "taper"
+    },
+    "nandwrite": {
+      "kind": "diagram",
+      "title": [
+        "電子を送り込む方向と電流を測る方向",
+        "Injection and sensing follow different paths"
+      ],
+      "caption": [
+        "同じ柱の片側の壁を拡大。左の矢印は電子の移動、右の両矢印は電流を測る経路。紫の膜にある白い点は捕まった電子の模式表示。",
+        "One side of the same column. The arrow at left tracks electron motion. The double arrow at right marks the path for current sensing. White dots in the purple film represent trapped electrons."
+      ],
+      "refs": "review taper"
+    },
+    "nandpos": {
+      "kind": "trial",
+      "title": [
+        "捕まった位置だけを動かす",
+        "Move the trapped charge without losing any"
+      ],
+      "args": [
+        "外側の電極からの距離|Distance from outer electrode",
+        1,
+        10,
+        0.5,
+        5
+      ],
+      "caption": [
+        "平面・一様膜の仮定。膜厚12 nm、面密度10¹² cm⁻²、比誘電率3.9で固定。実際の膜の境界を無視して電荷の重心を動かす計算で、製品の電圧ではない。",
+        "Uniform planar film, 12 nm thick. Sheet density 10¹² cm⁻² and relative permittivity 3.9 are fixed. The calculation moves the charge centroid without modelling real interfaces. It gives no product voltage."
+      ],
+      "refs": "review"
+    },
+    "nandcompare": {
+      "kind": "table",
+      "title": [
+        "蓄積膜を分けた二つの試作",
+        "Two ways to separate the storage regions"
+      ],
+      "args": [
+        [
+          "形状|Structure",
+          "変化を調べた量|Quantity compared",
+          "減少率|Reduction"
+        ],
+        [
+          [
+            "分離|Isolated",
+            "加熱後の電圧のずれ|Threshold shift after heating",
+            "40%"
+          ],
+          [
+            "薄く接続|Thin link",
+            "干渉による分布の広がり|Broadening due to interference",
+            "29%"
+          ],
+          [
+            "薄く接続|Thin link",
+            "隣への電荷損失|Lateral charge loss",
+            "44%"
+          ]
+        ]
+      ],
+      "caption": [
+        "各研究の連続膜との比較。分離は176層で125 ℃、12時間。薄く接続した例は100層超の試作で、分布は3ビット書き込み後。条件も指標も異なり、保存寿命の比較はできない。",
+        "Each study used its own continuous film as the reference. Isolated regions were tested in 176 layers for 12 h at 125 °C. The thin-link prototype had over 100 layers, with distributions measured after three-bit programming. These metrics do not rank storage lifetimes."
+      ],
+      "refs": "ctidata seg"
+    }
+  }
+}

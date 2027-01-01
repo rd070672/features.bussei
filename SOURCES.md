@@ -1653,3 +1653,23 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [B. Li et al. · The importance of localized modes spectral contribution to thermal conductivity in amorphous polymers, Communications Physics 5 (2022)](https://doi.org/10.1038/s42005-022-01103-x)
 
 図1は配置を簡略化した断面。図2はデータ線1024/2048本の計算。1本8 Gb/sで1.024/2.048、11.7で1.4976/2.9952、13で1.664/3.328 TB/s。図3はWangら表IV。表Vの425 GB/sは脚注11より13.27×32の推計。10 GB/s×100 ns÷32 B＝31.25件。図4はOlgunらのプレプリント図13の記述から1.2 VのVDDC・VDDQ合算平均。図5はHongら表1、2と図5を踏まえた概念図。熱伝導率比400/0.8＝500、最高温度差113.0−97.4＝15.6 ℃はシミュレーションの差。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第2章 第1節　積み重ねたNANDの深い穴に、どう電子を蓄えるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/3d-nand/) ／ [English](https://features.bussei.jp/en/memory/3d-nand/)
+
+- [Kioxia · What is the 3D Flash Memory “BiCS FLASH”? Fig. 4, batch formation of memory cells](https://www.kioxia.com/en-jp/rd/technology/bics-flash.html)
+- [キオクシア、サンディスク・第10世代1 Tb BiCS FLASHの設計開発（ISSCC 2025）、図4](https://www.kioxia.com/ja-jp/rd/technology/topics/topics-83.html)
+- [東京エレクトロン・深さ10 µmのメモリチャネルホールエッチング技術（2023年6月9日）、図1](https://www.tel.co.jp/news/product/2023/20230609_001.html)
+- [SK hynix · Three-plug manufacturing for 321-layer 1 Tb TLC NAND (2024)](https://news.skhynix.com/en/sk-hynix-starts-mass-production-of-world-first-321-high-nand/)
+- [D. Lee and C. Shin · Impact of Stacking-Up and Scaling-Down Bit Cells in 3D NAND on Their Threshold Voltages, Micromachines 13 (2022), Figs. 2–6](https://doi.org/10.3390/mi13071139)
+- [C. Wilhelmer et al. · Microscopic origins of electron trapping in amorphous silicon nitride and its role in charge-trap flash memory, J. Phys. Condens. Matter 38 (2026), Figs. 1, 4, 10](https://doi.org/10.1088/1361-648X/ae8b4d)
+- [C. Wilhelmer et al. · Over- and Undercoordinated Atoms as a Source of Electron and Hole Traps in Amorphous Silicon Nitride, Nanomaterials 13 (2023), §§2–3](https://doi.org/10.3390/nano13162286)
+- [S. Jin et al. · A Highly Scalable Isolated Charge Trap Nitride Layer Implemented in a 176-layer 3D NAND Flash, IEDM (2025)](https://doi.org/10.1109/IEDM50572.2025.11353510)
+- [SK hynix Research · 176-layer CTI experiment, IEDM study summary (14 January 2026), Figs. 1–3](https://research.skhynix.com/blog/insights/detail/summary-a-highly-scalable-isolated-charge-trap-nitride-layer-implemented-in-a-176-layer-3d-nand-flash)
+- [キオクシア・成膜による電荷蓄積層の分割、F. Kikushimaほか、VLSI Symposium 2026、図2～5](https://www.kioxia.com/ja-jp/rd/technology/topics/topics-95.html)
+- [US 2024/0121960 A1 · Three-dimensional memory device containing discrete charge storage elements and methods for forming the same (2024), memory film 50 and storage regions 54](https://patents.google.com/patent/US20240121960A1/en)
+- [SK hynix · Inside the Research, CTI for 176-layer 3D NAND, Figs. 1 and 4](https://news.skhynix.com/en/research-inside-ep1/)
+- [Analysis of Channel Potential Recovery According to the Back Pattern in 3D NAND Flash Memory, Applied Sciences 13 (2023), §1](https://doi.org/10.3390/app13063388)
+
+図1・3はチャネルから電極への順だけを示す独自断面。図2は1 µm×tan(0.3°)＝5.236 nmで、LeeとShinの設計値56.5−51.5＝5 nmと整合。仮定した障壁3 eV、1 V/nmなら3 nm。図4は平面のガウスの法則から算出し、10¹² cm⁻²＝10¹⁶ m⁻²、電極から1/5/10 nmで0.046/0.232/0.464 V。図5はJinらの図3とKikushimaらの図3、4の別指標。125 ℃・12時間のしきい値変動40%減はSK hynix研究解説に基づき、別指標の高温保持特性改善率と区別。 原著の図表は転載せず、模式図と試算を独自に作成した。

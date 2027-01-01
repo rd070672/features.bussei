@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'nandpos':{
+   const d=12-v,u=1.602176634e-19*1e16*v*1e-9/(3.9*8.85418782e-12)
+   return [[v+' nm',d+' nm',u.toFixed(3)+' V'],[100*d/12,200*u]]
+  }
   case 'hbmpins':{
    const b=v*1024/8000
    return [[v.toFixed(1)+' Gb/s',b.toFixed(4)+' TB/s',(2*b).toFixed(4)+' TB/s'],[b*100/3.5,2*b*100/3.5]]
