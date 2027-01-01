@@ -1,3 +1,4 @@
+import {recent,archived} from './collections.mjs'
 import overviews from './learn.json' with {type:'json'}
 import {series} from './series-rail.mjs'
 import {pagePath,productPages} from './routes.mjs'
@@ -75,9 +76,9 @@ function catalog(pending,{t,choose,href,collections,pastFeatures}){
   return articles
 }
 
-function directory(list,{choose,t,href,collections,pastFeatures}){
-  const jump=(section,i)=>{
-    const n=i+1,listed=list.some(a=>a.section===section)
+function directory(list,{choose,t,href,collections,pastFeatures,archiveCovers}){
+  const jump=section=>{
+    const n=collections.indexOf(section)+1,listed=list.some(a=>a.section===section)
     const dest=listed?'#articles-'+n:href(section.id)
     const label=choose('第'+n+'回','Feature '+n)
     const title=label+' '+t(section.title)+(listed?'':' · '+t('目次を見る'))
@@ -95,15 +96,15 @@ function directory(list,{choose,t,href,collections,pastFeatures}){
     const link=n?'':`<a class="past-link" href="${href(section.id)}">${t('目次を見る')} →</a>`
     return `<details class="catalog-group ${section.id}" open><summary${target}>${title}</summary>${link}<div class="catalog-columns">${rows}</div></details>`
   }
-  const past=pastFeatures.map(group).join('')
+  const past=[...archived,...pastFeatures].map(group).join('')
   const pastTitle=choose('過去の特集','Past features')
   return `<section id="catalog"><h2>${choose('全記事一覧','All articles')}</h2>
   <nav class="catalog-jump" aria-label="${choose('特集の回を選ぶ','Jump to a feature')}">
-    ${collections.map(jump).join('')}${past?`<a href="#past-features">${pastTitle}</a>`:''}
+    ${recent.map(jump).join('')}${past?`<a href="#past-features">${pastTitle}</a>`:''}
   </nav>
   <a class="catalog-all" hidden href="${href('')}#catalog">${choose('すべての記事を表示','Show all articles')}</a>
-  ${collections.map(group).join('')}
-  ${past?`<section id="past-features" aria-labelledby="past-heading"><h2 id="past-heading">${pastTitle}</h2>${past}</section>`:''}
+  ${recent.map(group).join('')}
+  ${past?`<section id="past-features" aria-labelledby="past-heading"><h2 id="past-heading">${pastTitle}</h2>${archiveCovers}${past}</section>`:''}
   </section>`
 }
 
@@ -191,7 +192,7 @@ export function publish(pending,opts){
   // The new series starts on the same day as the final chapters of the preceding issues.
   const priority=a=>newChapter(a)?opts.collections.length+3+a.section.chapters.findIndex(c=>c.id===a.anchor):a.section.introArticle===a.id&&a.section.introDate?opts.collections.length+2:a.group===0?opts.collections.length+1:a.group
   const byDate=[...list].reverse().sort((a,b)=>b.date.localeCompare(a.date)||
-    Number(b.section.id==='memory')-Number(a.section.id==='memory')||priority(b)-priority(a)||
+    Math.max(0,b.group-6)-Math.max(0,a.group-6)||priority(b)-priority(a)||
     (a.group===0||newChapter(a)?a.order-b.order:0))
   const hub=pending.get('')
   hub[3]=hub[3].replace('</main>',()=>directory(list,opts)+'</main>')

@@ -28,7 +28,7 @@ for(const prefix of ['','en/'])test('第3特集の序章、目次、原典と日
   const page=read(prefix+'future/index.html')
   const main=page.split('<main ')[1].split('</main>')[0]
   assert.ok(hub.includes('href="/'+prefix+'future/"'))
-  assert.equal(JSON.parse(hub.match(/<script type="application\/ld\+json">(.*)<\/script>/)[1]).hasPart.length,8)
+  assert.equal(JSON.parse(hub.match(/<script type="application\/ld\+json">(.*)<\/script>/)[1]).hasPart.length,9)
   assert.ok(page.includes('id="locale" href="'+(prefix?'/':'/en/')+'future/"'))
   assert.doesNotMatch(main,/issue-filter|future-ui|data-issues|12の技術を材料の課題から探す/)
   assert.ok(main.includes('id="overview"')&&main.includes('id="topics"'))

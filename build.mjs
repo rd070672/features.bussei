@@ -230,7 +230,7 @@ for (const lang of ['ja','en']) {
     if(pending.has(args[0]))throw Error('Repeated page '+args[0])
     pending.set(args[0],args)
   }
-  docs[lang]=publish(pending,{en,t,choose,href,collections,pastFeatures})
+  docs[lang]=publish(pending,{en,t,choose,href,collections,pastFeatures,archiveCovers:catalog.archiveCovers})
   for(const args of pending.values())renderPage(...args)
   function renderPage(slug,title,description,content){
   const path=pagePath(slug)

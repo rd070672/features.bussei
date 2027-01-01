@@ -7,7 +7,7 @@ const read=file=>readFileSync('dist/'+file,'utf8')
 for(const prefix of ['','en/'])test('第4〜6回は序章と全章を公開 /'+prefix,()=>{
   const hub=read(prefix+'index.html')
   const paths=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
-  assert.deepEqual(previews.map(p=>p.id),['products','ai-discovery','industry','memory'])
+  assert.deepEqual(previews.map(p=>p.id),['products','ai-discovery','industry','memory','cold-fusion'])
   for(const [i,{id,art,photo,chapters}] of previews.slice(0,3).entries()){
     const url='/'+prefix+id+'/'
     const live=chapters.flatMap(c=>c.article?[c]:c.articles?.map(article=>({id:article.slice(id.length+1)}))??[])
@@ -56,7 +56,7 @@ for(const prefix of ['','en/'])test('第4〜6回は序章と全章を公開 /'+p
 })
 
 test('第5〜7回の各序章は日英同じ構成で、章案内と操作図から独立して参照できる',()=>{
-  for(const issue of previews.slice(1)){
+  for(const issue of previews.slice(1,4)){
     const {id,chapters}=issue
     const spec=JSON.parse(readFileSync('introductions/'+id+'.json','utf8'))
     assert.deepEqual(spec.ja.map(s=>s.match(/^[@=].*$/)?.[0]),spec.en.map(s=>s.match(/^[@=].*$/)?.[0]))
@@ -77,4 +77,18 @@ test('第5〜7回の各序章は日英同じ構成で、章案内と操作図か
       assert.equal(meta.isPartOf[0].url,'https://features.bussei.jp/'+prefix+id+'/')
     }
   }
+})
+
+for(const prefix of ['','en/'])test('Four latest covers in reverse issue order, then the archive /'+prefix,()=>{
+  const [recent,past]=read(prefix+'index.html').split('<section id="past-features"')
+  const covers=html=>[...html.matchAll(/<a class="series-cover [^"]+" href="([^"]+)"/g)].map(m=>m[1])
+  const paths=keys=>keys.map(key=>'/'+prefix+key+'/')
+  assert.deepEqual(covers(recent),paths(['cold-fusion','memory','industry','ai-discovery']))
+  assert.deepEqual(covers(past),paths(['products','future','nobel','metals']))
+  assert.ok(recent.includes('href="#past-features"'))
+  const issue=read(prefix+'cold-fusion/index.html').split('<main ')[1].split('</main>')[0]
+  assert.equal(issue.match(/<h3>/g).length,39)
+  assert.equal(issue.match(/class="chapter"/g).length,10)
+  assert.doesNotMatch(issue,/undefined|NaN/)
+  if(prefix)assert.doesNotMatch(issue,/[ぁ-んァ-ヶ一-龥]/)
 })

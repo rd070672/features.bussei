@@ -51,6 +51,48 @@ export const chapterLabels={
     neuromorphic:['脳型計算','Neuromorphic computing'],
     reservoir:['リザバー計算','Reservoir computing']
   },
+  'cold-fusion':{
+    "origins": [
+      "1989年の発表",
+      "The 1989 claims"
+    ],
+    "history": [
+      "研究の系譜",
+      "Research lineages"
+    ],
+    "nuclei": [
+      "核融合の基礎",
+      "Fusion physics"
+    ],
+    "hydrogen": [
+      "金属中の水素",
+      "Hydrogen in metals"
+    ],
+    "mechanisms": [
+      "反応機構",
+      "Reaction mechanisms"
+    ],
+    "japan": [
+      "日本の研究",
+      "Research in Japan"
+    ],
+    "programmes": [
+      "世界の研究計画",
+      "Research programmes"
+    ],
+    "companies": [
+      "企業と熱源",
+      "Companies and heat"
+    ],
+    "evidence": [
+      "最新の実験",
+      "Recent experiments"
+    ],
+    "outlook": [
+      "実用化の条件",
+      "Practical requirements"
+    ]
+  },
   numbers:{
     resources:['鉱物資源と供給','Mineral supply'],
     performance:['物性測定','Property measurements'],

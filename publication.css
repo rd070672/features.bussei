@@ -23,7 +23,7 @@
   .features.hub .series-grid,.features .planned{grid-template-columns:1fr}
 }
 #past-features,#catalog{margin-top:42px;scroll-margin-top:76px}
-.hub :is(#past-features,#catalog) h2{font-size:23px;line-height:1.6;margin:0 0 16px}
+.hub :is(#past-features,#catalog) > h2{font-size:23px;line-height:1.6;margin:0 0 16px}
 .hub #catalog ul{list-style:none;padding:0;margin:0}
 
 
@@ -31,7 +31,7 @@
 #catalog .past-link{display:inline-block;margin:0 0 13px;color:var(--title-ink);font-size:15px;font-weight:600}
 #catalog .past-link:is(:hover,:focus-visible){color:var(--spot);text-decoration:underline}
 .catalog-jump{
-  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;
   margin:0 0 14px
 }
 .catalog-jump a{
@@ -44,7 +44,7 @@
 }
 .catalog-jump:has([hidden]){grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr))}
 @media(max-width:850px){
-  .catalog-jump{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .catalog-jump{grid-template-columns:repeat(auto-fit,minmax(85px,1fr))}
   .catalog-jump a{font-size:13px}
 }
 #catalog details{border-bottom:1px solid var(--edge)}
@@ -52,7 +52,7 @@
   padding:11px 0;cursor:pointer;font-weight:650;font-size:18px;line-height:1.55;
   color:var(--title-ink)
 }
-#catalog > .catalog-group > summary{color:var(--spot);scroll-margin-top:76px}
+#catalog .catalog-group > summary{color:var(--spot);scroll-margin-top:76px}
 #catalog summary::marker{color:var(--spot)}
 #catalog summary::-webkit-details-marker{color:var(--spot)}
 #catalog .catalog-columns{columns:20rem 3;column-gap:clamp(24px,3vw,40px);padding:2px 0 5px}

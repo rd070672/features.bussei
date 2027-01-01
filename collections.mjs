@@ -26,6 +26,9 @@ export const numbers={
 }
 // Past features appear after the numbered collections in the article directory.
 export const pastFeatures=[numbers]
+export const newestFirst=collections.toReversed()
+export const recent=newestFirst.slice(0,4)
+export const archived=newestFirst.slice(4)
 const arrow='<span aria-hidden="true"> →</span>'
 export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,headline}){
   const [first,second]=collections
@@ -41,7 +44,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
   const archiveTitle=t(numbers.title)
   const wrap=s=>choose(s.replace(/(鉱山から|リサイクルまで、|金属の供給を|左右する|技術と経済を|ノーベル賞に|つながった|発見を、|原著論文の|図と実験から|金星探査機で|材料の性能を、|つながりを、)/g,'$1<wbr>'),s)
   // Soft breaks keep the scientific terms together whenever the available width allows.
-  const phraseBreaks=s=>choose(s.replace(/(ボールペンや|スマートフォンを分解し、|使い心地を決める|AIが提案した結晶を、|既知物質との照合や|合成、構造解析、|鋼板、シリコンウエハー、|炭素繊維を例に、|製造工程が|半導体メモリから|磁気記録まで、|材料が情報を記憶する)/g,'$1<wbr>'),s)
+  const phraseBreaks=s=>choose(s.replace(/(ボールペンや|スマートフォンを分解し、|使い心地を決める|AIが提案した結晶を、|既知物質との照合や|合成、構造解析、|鋼板、シリコンウエハー、|炭素繊維を例に、|製造工程が|金属と水素の|実験を手がかりに、|常温核融合の|論争と世界の|研究開発を|半導体メモリから|磁気記録まで、|材料が情報を記憶する)/g,'$1<wbr>'),s)
   const chapterName=s=>choose(s.replace(/(フラッシュメモリは|材料そのものに)/,'$1<wbr>'),s)
   function banner(section,i,index){
     const h=index?'h2':'h1', tag=index?'a':'div'
@@ -55,7 +58,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
           <p>${phraseBreaks(t(section.description))}</p>
           ${index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:''}
         </div>
-        <img src="/${section.art}" width="${photo.width}" height="${photo.height}" alt="${choose(photo.ja,photo.en)} · ${photo.author} · ${photo.license}">
+        <img src="/${section.art}" width="${photo.width}" height="${photo.height}" alt="${choose(photo.ja,photo.en)} · ${photo.author}${photo.original?'':' · '+photo.license}">
       </${tag}>`
     }
     const action=index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:''
@@ -78,7 +81,8 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
   const oldChapters=['prologue',...minerals.map(g=>g.id)].map(id=>legacy(id,first.id)).join('')
   const hub=`<main class="bussei-frame features hub">
     <header><h1>${choose('Features <span>特集</span>','Features')}</h1><p>${wrap(t('物質と社会のつながりを、データと図解で読み解きます。'))}</p></header>
-    <div class="series-grid">${collections.map((s,i)=>banner(s,i,true)).join('')}</div>
+    <div class="series-grid">${recent.map(s=>banner(s,collections.indexOf(s),true)).join('')}</div>
+    <a class="archive-more" href="#past-features">${choose('過去の特集へ','Past features')}${arrow}</a>
     ${legacyLinks}
   </main>`
   function chapterGuide(section,chapters){
@@ -105,12 +109,12 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
     return `<nav class="other-features" aria-label="${label}">
       <div><strong>${label}</strong><a href="#chapters">${choose('章一覧へ ↑','Back to chapters ↑')}</a></div>
       <div class="issue-links">${links.join('')}</div>
-      <div><a href="${home}">${t('特集一覧')}</a>${current===numbers?'':`<a href="${href(numbers.id)}">${choose('過去の特集','Past features')}${arrow}</a>`}</div>
+      <div><a href="${home}">${t('特集一覧')}</a>${current===numbers?'':`<a href="${href(numbers.id)}">${choose('データ記事','Data stories')}</a>`+`<a href="${home}#past-features">${choose('過去の特集','Past features')}${arrow}</a>`}</div>
     </nav>`
   }
   function collection(section,i,body){
     function adjacent(j){
-      if(j===collections.length)return `<a href="${href(numbers.id)}">${choose('過去の特集','Past features')} →</a>`
+      if(j===collections.length)return `<a href="${home}#past-features">${choose('過去の特集','Past features')} →</a>`
       const other=collections[j]
       if(!other)return '<span></span>'
       const label=choose('第'+(j+1)+'回','Feature '+(j+1))+' '+t(other.title)
@@ -130,7 +134,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
   function previewContents(section){
     const {photo}=section
     const topicArrow='<span aria-hidden="true">&nbsp;→</span>'
-    const credit=`<aside class="photo-credit"><h2>${choose('表紙写真','Cover photograph')}</h2>
+    const credit=photo.original?`<aside class="photo-credit"><h2>${choose('表紙イラスト','Cover illustration')}</h2><p>${choose(photo.ja,photo.en)} · ${photo.author}</p></aside>`:`<aside class="photo-credit"><h2>${choose('表紙写真','Cover photograph')}</h2>
       <p><a href="${photo.source}">${choose(photo.ja,photo.en)}</a> · ${photo.author} (${photo.year}) · Wikimedia Commons · <a href="${photo.terms}">${photo.license}</a>
       ${choose('（写真の一部を切り出し、紺色を重ねて表示）','(cropped and displayed with a navy overlay)')}</p></aside>`
     const intro=section.introArticle?
@@ -172,6 +176,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
   const prizeSources=`<aside><h2>${t('データと出典について')}</h2><p>${t('章の構成とテーマの選定はBussei.jpによるものです。共同受賞の場合は、テーマに関連する功績に焦点を当てています。')}</p><p><a href="https://commons.wikimedia.org/wiki/File:AlfredNobel_adjusted.jpg">${choose('表紙写真　アルフレッド・ノーベルの肖像（1896年以前）','Cover photograph of Alfred Nobel, before 1896')}</a> · Gösta Florman / The Royal Library · Wikimedia Commons (public domain)</p></aside>`
   return {
     hub,
+    archiveCovers:`<div class="series-grid">${archived.map(s=>banner(s,collections.indexOf(s),true)).join('')}</div>`,
     numbers:`<main class="bussei-frame features numbers" id="library">
       <nav class="collection-nav"><a href="${home}">← ${t('特集一覧')}</a></nav>
       <div class="numbers-heading"><div><div class="series-mark"><strong>${choose('過去の特集','Past features')}</strong></div>

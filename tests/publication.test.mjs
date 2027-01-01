@@ -67,7 +67,7 @@ test('検索用の本文・新着・タグ目次は日英の全記事に対応�
     assert.equal(hub.match(/<li data-tags=/g).length,paths.size)
     assert.doesNotMatch(hub,/class="new-stories"|catalog-archive|copper-archive/)
     assert.ok(hub.indexOf('id="catalog"')<hub.indexOf('id="past-features"'))
-    assert.equal((hub.match(/<details class="catalog-group [^"]+" open>/g)||[]).length,8)
+    assert.equal((hub.match(/<details class="catalog-group [^"]+" open>/g)||[]).length,8+Number(catalog.some(([p])=>p.startsWith('/cold-fusion/'))))
     assert.ok(hub.includes(prefix?'Feature 2 Discoveries That Changed How We See Matter':'特集 第2回 物質の常識を変えた発見'))
     assert.doesNotMatch(hub,/type="search"/)
     const lang=prefix?'en':'ja'
@@ -88,15 +88,15 @@ test('表紙に回名と掲載日を示し、記事一覧は件数を付けず�
     const hub=read(prefix+'index.html')
     const jump=hub.split('<nav class="catalog-jump"')[1].split('</nav>')[0]
     assert.deepEqual([...jump.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),[
-      '#articles-1','#articles-2','#articles-3','#articles-4','#articles-5','#articles-6','#articles-7','#past-features'
+      ...(catalog.some(([p])=>p.startsWith('/cold-fusion/'))?['#articles-8']:['/'+prefix+'cold-fusion/']),'#articles-7','#articles-6','#articles-5','#past-features'
     ])
     const directory=hub.split('<section id="catalog">')[1].split('</main>')[0]
     assert.doesNotMatch(directory,/<small|\d+本/)
     const marks=[...hub.matchAll(/<div class="series-mark">(.*?)<\/div>/g)].map(m=>m[1])
-    const paths=['metals','nobel','future','products','ai-discovery','industry','memory']
+    const paths=['metals','nobel','future','products','ai-discovery','industry','memory','cold-fusion']
     assert.equal(marks.length,paths.length)
     for(const [i,path] of paths.entries()){
-      const mark=marks[i],label=prefix?'Feature '+(i+1):'第'+(i+1)+'回'
+      const mark=marks[paths.length-1-i],label=prefix?'Feature '+(i+1):'第'+(i+1)+'回'
       assert.ok(mark.startsWith('<strong>'+label+'</strong>'))
       assert.doesNotMatch(mark,/テーマ|topics|予告|Preview|公開/)
       const contentsMark=read(prefix+path+'/index.html').match(/<div class="series-mark">(.*?)<\/div>/)[1]
@@ -109,7 +109,7 @@ test('表紙に回名と掲載日を示し、記事一覧は件数を付けず�
       }
       const stamp=date=>(prefix?'Published':'掲載日')+' <time datetime="'+date.replaceAll('.','-')+'">'+date+'</time>'
       const weeklyDates=['2026.11.27','2026.12.04','2026.12.11','2026.12.18','2026.12.25','2027.01.01','2027.01.01']
-      assert.ok(mark.includes(stamp(weeklyDates[i])))
+      assert.ok(mark.includes(stamp(weeklyDates[i]??articles.map(([url])=>read(prefix+url.slice(1)+'index.html').match(/class="kicker"[^>]*>.*?<b>([^<]+)<\/b>/)[1]).sort()[0])))
       const earliest=articles.map(([url])=>read(prefix+url.slice(1)+'index.html').match(/class="kicker"[^>]*>.*?<b>([^<]+)<\/b>/)[1]).sort()[0]
       assert.ok(contentsMark.includes(stamp(earliest)))
     }
@@ -208,7 +208,8 @@ test('目次の順序、パンくず、記事上部の回と章、前後の記�
         assert.ok(parts[2][1].startsWith(root+'#')&&chapters.get(root).includes('id="'+anchor+'"'),url)
         const heading=parts[2][2].match(/^(序章|第\d+章|Introduction|Chapter \d+)(?: |$)/)?.[1]
         assert.ok(heading,url)
-        const label=key==='numbers'?(prefix?'Past features':'過去の特集'):(prefix?'Feature '+(i+1):'特集 第'+(i+1)+'回')
+        const number=sections.length-1-i
+        const label=key==='numbers'?(prefix?'Past features':'過去の特集'):(prefix?'Feature '+number:'特集 第'+number+'回')
         assert.ok(page.includes('><span>'+label+(prefix?' · ':' ｜ ')+heading+'</span><b>'),url)
         const nav=page.match(/<nav class="trail"[^>]*>(.*?)<\/nav>/s)[1]
         assert.ok(nav.includes('>'+(prefix?'Series contents':'特集の目次')+'</a>'),url)
