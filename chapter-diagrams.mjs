@@ -1733,7 +1733,38 @@ function rlTurn(c){
  path('M311 113L324 100L337 113',navy,2)+label(324,89,'90°',navy,18)+label(324,231,c('面内の二つの軸','In-plane axes'),navy,14)
 }
 
+function rodLengths(c){
+ const rod=(x,y,fill)=>box(x,y,43,19,fill,3)+line(x+3,y+4,x+40,y+4,'#ffffff',2)
+ return label(215,31,c('実験に使用した長さ','Length tested'))+rod(39,52,sea)+label(168,68,'1.25 cm',sea,19)+label(335,68,'3.35 W',sea,19)+
+ arrow(215,84,215,120)+label(252,108,'× 8',warm,19)+
+ series(8,j=>rod(39+44*j,136,j?navy:sea))+label(215,185,c('10 cm に換算','Scaled to 10 cm'))+label(215,215,'26.8 W',navy,21)
+}
+function calorimeter(c){
+ return box(12,98,406,162,'#c9e6f4')+box(91,57,244,183,'white',12)+
+ box(104,112,218,115,'#c9eee6')+path('M97 53V233H329V53',navy,5)+
+ box(202,32,21,177,'#586c87',2)+label(212,23,'Pd')+
+ path('M146 53V130L163 140V208H263V140L280 130V53',sea,4)+
+ series(5,j=>path('M162 '+(144+j*13)+'q50 16 102 0',sea,3))+
+ label(145,43,'Pt',sea)+label(280,43,'Pt',sea)+
+ path('M117 63V171l8 5-16 7 16 7-16 7 8 5V213H135V63',warm,3)+
+ line(55,79,115,134,warm,1.8)+label(48,69,c('ヒーター','Heater'),warm,15)+
+ line(305,73,305,180,purple,4)+dot(305,180,7,purple)+line(305,73,354,55,purple,1.7)+
+ label(366,43,c('温度計','Probe'),purple)+label(306,207,'T',purple,18)+
+ series(4,j=>dot(179+j%2*9,126-15*j,3+j%2,'#4898ab'))+
+ label(50,225,c('水槽','Bath'))+label(376,225,c('水槽','Bath'))+label(213,281,c('重水を含む電解液','Heavy water electrolyte'),sea)
+}
+function gasPaths(c){
+ const cell=x=>box(x,96,164,105,'#cae5f4',2)+path('M'+x+' 43v158h164V43',navy,4)+
+ box(x+22,114,12,72,sea,1)+box(x+130,114,12,72,purple,1)+
+ series(4,j=>dot(x+44+j%2*8,154-j*15,5,sea))+series(2,j=>dot(x+120-j*8,139-j*24,5,purple))+
+ label(x+28,178,'−','white',15)+label(x+136,178,'+','white',15)
+ return cell(22)+cell(244)+label(104,26,c('槽の外へ','Gas escapes'))+label(326,26,c('槽内で再結合','Recombination'))+
+ arrow(66,101,66,66,sea)+arrow(142,101,142,66,purple)+label(66,55,'D₂',sea,18)+label(142,55,'O₂',purple,18)+
+ arrow(288,103,304,77,sea)+arrow(364,103,348,77,purple)+label(326,66,'D₂O',navy,18)+
+ arrow(326,78,326,139,warm)+label(326,166,c('発熱','Heat'),warm)+label(104,231,'f = 1')+label(326,231,'f = 0')
+}
 const views={
+ fpLength:[rodLengths,238],fpCell:[calorimeter,300],fpGas:[gasPaths,252],
  rlread:[rlRead,215],rlband:[rlBand,257],rlturn:[rlTurn,236],
  mptexture:[mpTexture,241],mpprobe:[mpProbe,241],mpequal:[mpEqual,190],
  nlgrid:[nlGrid,244],nlpath:[nlPath,250],nlmix:[nlMix,219],

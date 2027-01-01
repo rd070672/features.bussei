@@ -2211,4 +2211,18 @@ DuらのFig. 1の条件を参照し、指数緩和を仮定。現入力を含め
 - [Enhanced nuclear fusion in the sub-keV energy regime · Nature Communications (2026), yield plateau and beam-off controls](<https://doi.org/10.1038/s41467-026-74421-1>)
 - [Revisiting the cold case of cold fusion · Nature (2019), abstract and conclusions](<https://doi.org/10.1038/s41586-019-1256-6>)
 
-10 W入力と11 W出力は仮想例。軽水の生成熱は0.23/18.0×285830/3600 W。格子の自由膨張は1.035³。図3は比熱4.18 J/(g K)、質量流量m（g/s）、温度差1/(4.18m) K、0.10 Kの偏りによる誤差0.418m W。図4はD–Dの主な2分岐を等確率と仮定し、平均放出エネルギー3.65 MeVに1.602176634×10⁻¹³ J/MeVを乗じた。図5はNature (2025) Fig. 3に伴う本文の飽和値を転記。増加率は100×(後/前−1)、単純平均15.198％。最初の標的の差21.2 n/sからの概算は2×21.2×3.65×1.602176634×10⁻¹³ W。熱出力の実測や利得ではない。
+10 W入力と11 W出力は仮想例。軽水の生成熱は0.23/18.0×285830/3600 W。格子の自由膨張は1.035³。図3は比熱4.18 J/(g K)、質量流量m（g/s）、温度差1/(4.18m) K、0.10 Kの偏りによる誤差0.418m W。図4はD–Dの主な2分岐を等確率と仮定し、平均放出エネルギー3.65 MeVに1.602176634×10⁻¹³ J/MeVを乗じた。図5はNature (2025) Fig. 3に伴う本文の飽和値を転記。増加率は100×(後/前−1)、単純平均15.198％。最初の標的の差21.2 n/sからの概算は2×21.2×3.65×1.602176634×10⁻¹³ W。熱出力の実測や利得ではない。 図3は1、2 g/sを並べ、図4の核子は反応前後で陽子と中性子各2個。図5の断面は原著の条件に基づく概念図で、濃度分布や実寸を表さない。
+
+## 第8回 第1章　フライシュマンとポンズは何を測ったのか（2027-01-02確認）
+
+- [M. Fleischmann & S. Pons · Electrochemically induced nuclear fusion of deuterium, J. Electroanal. Chem. 261 (1989), pp. 301–308, experiments 1–3, Tables 1–2](<https://doi.org/10.1016/0022-0728(89)80006-3>)
+- [M. Fleischmann, S. Pons & M. Hawkins · Errata, J. Electroanal. Chem. 263 (1989), pp. 187–188, items 1–3, 7–8 and 10–11](<https://doi.org/10.1016/0022-0728(89)80141-X>)
+- [New Energy Times · Facsimiles of the 1989 paper and errata, pp. 302–305 and 187–188](<https://newenergytimes.com/v2/library/1989/1989FPH/1989FPH.shtml>)
+- [原子力百科事典ATOMICA · 常温核融合研究騒動（07-05-06-02）、発表の経緯](<https://atomica.jaea.go.jp/data/detail/dat_detail_07-05-06-02.html>)
+- [M. Fleischmann et al. · Calorimetry of the palladium-deuterium-heavy water system, J. Electroanal. Chem. 287 (1990), abstract and calorimeter model](<https://doi.org/10.1016/0022-0728(90)80009-U>)
+- [J. Divisek, L. Fürst & J. Balej · Energy balance of D₂O electrolysis with a palladium cathode, Part II, J. Electroanal. Chem. 278 (1990), pp. 99–117, abstract](<https://doi.org/10.1016/0022-0728(90)85126-P>)
+- [G. M. Miskelly et al. · Analysis of the published calorimetric evidence for electrochemical fusion of deuterium in palladium, Science 246 (1989), abstract](<https://pubmed.ncbi.nlm.nih.gov/17748706/>)
+- [T. I. Quickenden & T. A. Green · A calorimetric study of the electrolysis of D₂O and H₂O at palladium cathodes, J. Electroanal. Chem. 344 (1993), pp. 167–185, abstract](<https://doi.org/10.1016/0022-0728(93)80054-L>)
+- [Project Callisto · Electrochemical loading, replication tests, Figs. 7.1(a–b) and 7.4 (8 September 2026)](<https://callisto.report/>)
+
+原図の転載なし。図1と4は原著表1の棒の行を使用。512 mA/cm²の26.8 Wを10/1.25で除して3.35 W、体積π×0.2²×1.25 cm³で除して21.33 W/cm³（原表21.4）。端面を除き0.512×π×0.4×1.25 Aに1.54 Vを乗じて1.239 W。10 W×120 h×3600 s/h＝4.32 MJは閾値の計算で、3.35 Wの持続時間は不明。図2は速報の実験2と訂正、図3は気体放出と再結合の両極限。熱容量200 J/K、温度勾配0.30 K/min、電力5 Wの例はいずれも仮定。1990年続報の実験方法（電流変更・補給・ヒーター加熱）と1993年の全20槽の総時間を区別。

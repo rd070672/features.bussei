@@ -5,11 +5,7 @@ for(const input of document.querySelectorAll('.issue-intro figure .trial input')
    const v=Number(input.value)
    const fmt=(n,d=1)=>n.toFixed(d)
    let values,percent
-   if(input.id==='mass-flow'){
-     const delta=1/(4.18*v),bias=0.10*4.18*v
-     values=[fmt(v)+' g/s',fmt(delta,3)+' K',fmt(bias,3)+' W']
-     percent=[100*delta/0.50,100*bias/1.30]
-   }else if(input.id==='nu'){
+   if(input.id==='nu'){
      const b=189.6/(3*(1-2*v))
      values=[fmt(v,2),fmt(b)+' GPa',fmt(100*(b/200-1))+'%']
      percent=[100*b/240]

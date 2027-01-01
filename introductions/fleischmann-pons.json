@@ -1,0 +1,209 @@
+{
+  "summary": [
+    "原論文の26.8 Wは棒一本の発熱でしょうか。電解槽の温度から余剰出力を求めた手順をたどります。",
+    "What does the 26.8 W in the original paper refer to? We trace the calculation from cell temperatures to the length of the palladium rod."
+  ],
+  "sources": {
+    "fp": [
+      "https://doi.org/10.1016/0022-0728(89)80006-3",
+      "M. Fleischmann & S. Pons · Electrochemically induced nuclear fusion of deuterium, J. Electroanal. Chem. 261 (1989), pp. 301–308, experiments 1–3, Tables 1–2"
+    ],
+    "err": [
+      "https://doi.org/10.1016/0022-0728(89)80141-X",
+      "M. Fleischmann, S. Pons & M. Hawkins · Errata, J. Electroanal. Chem. 263 (1989), pp. 187–188, items 1–3, 7–8 and 10–11"
+    ],
+    "archive": [
+      "https://newenergytimes.com/v2/library/1989/1989FPH/1989FPH.shtml",
+      "New Energy Times · Facsimiles of the 1989 paper and errata, pp. 302–305 and 187–188"
+    ],
+    "hist": [
+      "https://atomica.jaea.go.jp/data/detail/dat_detail_07-05-06-02.html",
+      "原子力百科事典ATOMICA · 常温核融合研究騒動（07-05-06-02）、発表の経緯",
+      "ATOMICA · The cold fusion controversy (07-05-06-02), historical account in Japanese"
+    ],
+    "cal": [
+      "https://doi.org/10.1016/0022-0728(90)80009-U",
+      "M. Fleischmann et al. · Calorimetry of the palladium-deuterium-heavy water system, J. Electroanal. Chem. 287 (1990), abstract and calorimeter model"
+    ],
+    "gas": [
+      "https://doi.org/10.1016/0022-0728(90)85126-P",
+      "J. Divisek, L. Fürst & J. Balej · Energy balance of D₂O electrolysis with a palladium cathode, Part II, J. Electroanal. Chem. 278 (1990), pp. 99–117, abstract"
+    ],
+    "mis": [
+      "https://pubmed.ncbi.nlm.nih.gov/17748706/",
+      "G. M. Miskelly et al. · Analysis of the published calorimetric evidence for electrochemical fusion of deuterium in palladium, Science 246 (1989), abstract"
+    ],
+    "flow": [
+      "https://doi.org/10.1016/0022-0728(93)80054-L",
+      "T. I. Quickenden & T. A. Green · A calorimetric study of the electrolysis of D₂O and H₂O at palladium cathodes, J. Electroanal. Chem. 344 (1993), pp. 167–185, abstract"
+    ],
+    "callisto": [
+      "https://callisto.report/",
+      "Project Callisto · Electrochemical loading, replication tests, Figs. 7.1(a–b) and 7.4 (8 September 2026)"
+    ]
+  },
+  "figures": {
+    "fpLength": {
+      "kind": "diagram",
+      "title": [
+        "実験に使った棒と表に載せた長さ",
+        "The test rod and the reporting length"
+      ],
+      "caption": [
+        "直径4 mm、電流密度512 mA/cm²。上は実際の長さ、下は同じ長さを八つ並べた換算の模式図。8本を同時に測ったわけではない。",
+        "At 512 mA/cm² the rod was 4 mm in diameter. The lower drawing repeats the test length eight times to illustrate the scaling, not an experiment on eight rods."
+      ],
+      "refs": "fp archive"
+    },
+    "fpCell": {
+      "kind": "diagram",
+      "title": [
+        "電解槽の温度を熱に換える",
+        "From cell temperature to heat flow"
+      ],
+      "caption": [
+        "棒状電極を使った実験の概念図。白金線の巻き方と温度計の位置は模式的に示した。校正時はヒーターの電力がわかっている。",
+        "Schematic of the rod experiment. Coil geometry and probe positions are illustrative. The heater supplies a known power during calibration."
+      ],
+      "refs": "fp err"
+    },
+    "fpGas": {
+      "kind": "diagram",
+      "title": [
+        "重水が分解した後、気体はどこへ行くか",
+        "Where do the gases go after electrolysis?"
+      ],
+      "caption": [
+        "左は気体のまま外に出る場合。右は生成した気体が槽内で重水に戻る場合。緑と紫の矢印は気体の移動、橙は熱の放出を示す。実験での再結合率を示す図ではない。",
+        "Left: gases escape. Right: the gases react inside the cell to form heavy water. Green and purple arrows track gases; orange marks heat release. The actual recombination fraction is unknown."
+      ],
+      "refs": "fp gas"
+    },
+    "fpRods": {
+      "kind": "table",
+      "args": [
+        [
+          "直径|Diameter",
+          "8",
+          "64",
+          "512"
+        ],
+        [
+          [
+            "1 mm",
+            "0.095",
+            "1.01",
+            "8.33"
+          ],
+          [
+            "2 mm",
+            "0.115",
+            "1.57",
+            "9.61"
+          ],
+          [
+            "4 mm",
+            "0.122",
+            "1.39",
+            "21.4"
+          ]
+        ]
+      ],
+      "title": [
+        "棒の直径と余剰出力密度",
+        "Does power per unit volume depend on diameter?"
+      ],
+      "caption": [
+        "列見出しは電流密度（mA/cm²）、数値は著者らが求めた余剰出力密度（W/cm³）。原著の表1の棒状試料のみ。512の列は短い棒を使用。各値の誤差は同表に記載がない。",
+        "Columns give current density in mA/cm². Entries are the authors’ excess power densities in W/cm³ for rods in Table 1. Only the last column uses short rods. The table gives no individual uncertainties."
+      ],
+      "refs": "fp err"
+    }
+  },
+  "ja": [
+    "## 表の26.8 Wに付いた小さな文字",
+    "1989年の常温核融合の論文を開くと、表の中に26.8 Wという値がある。長さ10 cmのパラジウム棒から、電気分解で予想される発熱を超えてこれだけの熱が出たのだろうか。数字の右肩に付いた小さな「a」を追うと、実験に使った棒は、長さがわずか1.25 cmだったとわかる。{fp archive}",
+    "この年の3月、マーティン・フライシュマンとスタンリー・ポンズは、重水を電気分解し、陰極のパラジウムに重水素を取り込ませると、化学反応では説明しにくいほどの熱が出たと発表した。後に出た訂正には、共著者としてマービン・ホーキンズの名も加わった。論文の題名には、熱源についての著者らの解釈がすでに書かれている。「電気化学的に誘起された重水素の核融合」である。{hist fp err}",
+    "その解釈をいったん脇に置いて、測定器の表示から表の数字までを逆にたどってみよう。表1の発熱の欄には、通常の電解で見込まれる熱をどれだけ上回ったかが、単位時間当たりの値で示されている。以下ではこの差を余剰出力と呼ぶ。電源から入れた電力そのものでも、装置から取り出せる電力でもない。{fp}",
+    "@fpLength",
+    "表の脚注に従って長さの換算を戻すと、26.8を8で割って3.35 Wになる。こちらが短い棒一本に対応する余剰出力だ。ただし、3.35 Wと表示する計器があったわけでもない。著者らが温度から求めた発熱と、電流と電圧から見積もった発熱の差を、さらに読者が逆算した値である。どこまでが測定で、どこからが計算なのか。この区別は、長さの換算よりも一段深いところにある。{fp}",
+    "## 温度計にワットの目盛りを付ける",
+    "重水は、通常の水の水素を、原子核に中性子を一つ多く含む重水素で置き換えた水だ。著者らは重水を主成分とする液に、重水酸化リチウム（LiOD）を溶かして電流を流した。陰極の表面に生じた重水素の一部は金属に入り、残りは分子になって泡となる。陽極の白金では酸素が発生する。液の中を絶えず泡が上がる容器で、発熱の大きさをどう測るのか。{fp gas}",
+    "実験方法を読むと、同じ論文に二通りの温度の測り方が登場する。低い電流密度では大きな板状の電極を使い、温めた重水を足した後の冷え方を調べた。これに対して、冒頭の棒を使った実験には、電気抵抗が温度によって変わるサーミスターと、電力がわかる抵抗ヒーターが登場する。板の実験で水槽の温度として記された300 Kは、訂正で303.15 K、すなわち30 ℃に改められた。棒の表の全行にこの温度を当てはめる根拠はない。{fp err}",
+    "@fpCell",
+    "内側の容器は、魔法瓶と同じく、熱を通しにくいデュワー瓶である。完全に断熱してしまえば、発生した熱がたまって温度は上がり続ける。実際には、液温が周囲の水温より高くなるにつれて、外に逃げる熱も増える。やがて発熱と放熱がつり合い、温度差がほぼ一定になる。温度差を読むだけで発熱がわかるのは、このつり合い方を前もって調べてあるからだ。{fp cal}",
+    "温度差が小さく、熱の逃げ道が変わらない範囲を考える。槽内の温度をT、周囲の水温を一定の値とし、両者の差をΔTと書く。外へ逃げる熱の流れが温度差に比例すると近似すれば、槽内で熱になる正味の電力Pは次のように書ける。{fp cal}",
+    "=fpBalance",
+    "Cは容器と中身を合わせた熱容量で、単位はJ/K。温度が毎秒何度上がるかを示すdT/dtを掛けると、毎秒何ジュールが槽内にたまったかがわかる。もう一つの係数Kは温度差1 K当たりに逃げる電力で、単位はW/Kだ。ここでは蒸発や気体が運ぶ熱を別に補正した後を考えた。式は熱収支の考え方を示す近似であり、原著のデータを再解析したものではない。",
+    "例えば、ヒーターの電力を0.50 W増やすと、十分に待った後の温度差が1.0 K増えたとしよう。Kは0.50 W/Kとなる。電解中に温度差が6.0 Kで一定なら放熱は3.0 Wだ。ところが熱容量が200 J/Kで、同じ温度差を通過する瞬間に毎分0.30 Kずつ温まっていたなら、蓄熱がさらに1.0 Wある。その瞬間に必要な電力は4.0 Wになる。温度計の一枚の写真からは、両者を区別できない。",
+    "## 電源の読みからなぜ1.54 Vを引くのか",
+    "では、比べる相手の電力はどう決めたのか。電熱器なら、電流Iと電圧Uの積がほぼすべて熱に変わる。一方、電解槽では、電気エネルギーの一部が重水素と酸素を作るために使われる。重水素と酸素が別々に槽の外へ出ていけば、両者が重水に戻るときに放つはずのエネルギーは、槽の中を温めていない。{fp}",
+    "@fpGas",
+    "著者らは、この二通りの行方を発熱の下限と上限に結び付けた。重水の分解に必要な反応エンタルピーを、反応に伴って移動する電荷で割ると、単位はジュール毎クーロン、つまりボルトになる。これが熱中性電圧で、原著では重水に対して1.54 Vを使っている。泡が出始める電圧のことではない。外部との熱の出入りなしに、電気だけで反応のエネルギーをまかなえる電圧である。{fp}",
+    "この電圧をUₜ、気体として外に持ち出される反応エンタルピーの割合をfと書こう。電流がすべて重水の分解に使われ、電極内の重水素量はもう変わらないとしたとき、通常の反応から見込む発熱P₀はこうなる。{fp gas}",
+    "=fpNormal",
+    "生成物がすべて出ていくならfは1、すべて槽内で重水に戻るなら0だ。仮に電流が1 Aで電圧が5 Vなら、見込む発熱は前者で3.46 W、後者で5 Wになる。実際には1割が戻るのに、全量が出ていくと仮定すれば、差の0.154 Wを余剰出力に数えてしまう。この計算例では、熱量計にまったく誤差がなくても差が生まれる。",
+    "著者らもこの問題に気づいていた。長時間の電解で液量を保つために補った重水の量などから、発熱は下限に近いと判断した。では、気体が戻る効果だけで冒頭の3.35 Wを説明できるだろうか。直径0.4 cm、長さ1.25 cmの棒の側面積は約1.57 cm²だ。端面を除いて電流密度を掛けると電流は約0.80 Aになる。仮に全量が戻っても差は約1.24 Wにとどまる。{fp}",
+    "したがって、気体の再結合を指摘するだけでは、この行の値の大きさには届かない。逆に、残りが新しい熱源だとも言えない。いま上限を求めたのは、比較の基準を動かす効果一つだけだ。温度を発熱に換える係数が正しかったかどうかは、まだ検討していない。",
+    "## 熱は金属の内部から出たのか",
+    "熱源が表面にあるか、金属の奥にあるか。著者らはこれを調べるために、太さの違う棒の結果を比べた。円柱の直径を2倍にすると、同じ長さなら側面積は2倍、体積は4倍になる。したがって、同じ強さで表面だけが発熱するなら、体積当たりに直した値は半分になる。内部のどこでも同じように発熱するなら、太さによらず一定のはずだ。{fp}",
+    "@fpRods",
+    "左の列を上から下に読むと、直径を4倍にしても、値は0.095から0.122に変わるにすぎない。もし単位面積当たりの発熱が一定なら、最後は最初の4分の1、約0.024まで下がるはずだった。太い棒でも値が小さくならなかったことが、金属内部の現象だと著者らが考えた手がかりである。{fp}",
+    "ところが右の列では、直径4 mmの値は1 mmの値の約2.6倍にもなる。体積で割っても同じ値に重ならない。表には各条件での繰り返し回数や誤差幅が添えられていないため、どの程度のずれまでを同じとみなしてよいかは決められない。しかも、電流密度が等しくても、太い棒ほど表面全体を流れる電流は大きい。棒の太さと電解槽の運転条件は同時に変わっている。{fp}",
+    "金属の中を重水素が拡散する時間も変わる。表面の濃度を一定に保ち、拡散係数が場所によらない単純な円柱を考えると、中心まで濃度が変わるのに要する時間は半径の二乗に比例する。直径が4倍なら、同じ程度まで内部を満たすのにかかる時間は16倍になる。同じ時間だけ電流を流すことと、同じ濃度分布を作ることは違う。この見積もりでは、長い棒の側面からのみ重水素が入り、端面の影響を無視できるとした。半径をR、拡散係数をDとすると、濃度分布の広がる距離が時間の平方根に比例するため、代表的な時間はR²/Dに比例する。翌年の論文には、電流密度を変えた後に拡散の緩和時間の5倍を超える時間を置いてから測ったとある。{cal}",
+    "棒の内部という解釈を試すなら、電流密度のほかに、実際に取り込まれた重水素の量をそろえたい。さらに、同じ槽に太さの違う棒を入れるたびに、既知の電力を与えて温度の応答を測る。棒を替えると、泡が液をかき混ぜる様子も、金属を伝ってふたから熱が逃げる経路も変わり得るからだ。装置の応答と材料の応答を分けて初めて、棒の太さが熱源の位置を探る手がかりになる。",
+    "## 120時間続いたのはどの値か",
+    "原著には、パラジウム1 cm³当たり10 Wを超える発熱が120時間を超えて続き、典型的には同じ体積当たり4 MJを超えたという記述がある。10 Wでちょうど120時間とすれば、積は432万J、すなわち4.32 MJだ。ここまでは暗算でも確かめられる。難しいのは、この数字を表のどの試料に対応させてよいかである。{fp}",
+    "直径4 mm、長さ1.25 cmの棒の体積は約0.157 cm³である。3.35 Wをこの体積で割ると、約21.3 W/cm³となり、表の21.4 W/cm³に近い。だが、だからといって21.4が120時間続いたと読んではいけない。表に各行の開始時刻と終了時刻はなく、本文の継続時間だけでは、その間の出力の上下もわからない。{fp}",
+    "電力が時々刻々と変わるなら、ある区間のエネルギーはその間の電力を時間に沿って積分して求める。途中で冷たい重水を補給すれば温度は下がり、その後に元へ戻る。戻る部分だけを選べば、蓄熱の項は正になる。補給直前から同じ温度に戻るまでを選べば、熱容量が一定という近似の下で温度変化の寄与は相殺する。ただし、加えた液を温める熱は別に差し引かなければならない。",
+    "翌年、著者らは温度の時間変化に熱量計のモデルを当てはめ、発熱を求める方法を詳しく報告した。液を補ってから3時間待ち、続く3時間にヒーターで加熱する。こうして日ごとに熱の逃げやすさを調べ、特別な試験では校正の間隔を9時間に縮めた。対照実験の結果はわずかに負に偏る一方、重水中のパラジウムで正の余剰出力を得たと記している。この報告は、温度履歴をどう扱ったかを知る資料になる。ただし、別の論文の時系列を使って、前年の表の空白を埋めることはできない。{cal}",
+    "## 同じ時計で測りたいもの",
+    "当時、ミスケリーらは公表された数値のもとになる温度などを推定し、気体が出ていく開放型の熱量計で解釈を誤る要因を調べた。自分たちの重水と軽水の実験では異常な発熱を認めなかった。ディビセクらはさらに、熱収支と同時に気体の発生速度を測った。電解の初期には、重水素の一部が金属に入り、一部が酸素と反応して重水に戻っていた。先ほどの式で一定とした電極内の重水素量が、通電直後には変化していたのである。{mis gas}",
+    "熱の測り方を変えた試験もある。クイッケンデンとグリーンは、流れる液体で熱を運び出す熱量計を使い、試験用10槽と対照用10槽を合わせて延べ1万7762時間調べた。熱出力は実験誤差の±1.5％の範囲で予想と一致した。この時間は各槽の運転時間を足したもので、一本の棒を約2年間観察し続けたわけではない。{flow}",
+    "2026年9月に技術報告を公開したプロジェクト・カリストは、原著に沿った試験と条件を変えた試験を合わせて40回以上行い、余剰熱を確認しなかった。長時間の試験を示す図では、電解液の温度と一緒に、水槽や装置を囲う空間の温度、入力電力の推移を読める。液面と周囲の温度を管理した一方、元の記載だけでは完全に同じ実験を組めなかったことも明記している。{callisto}",
+    "冒頭の26.8 Wは、温度を熱に換え、電解に伴う発熱を引き、さらに棒の長さをそろえた数字だった。もう一度同じ条件の棒を調べるなら、温度と電力の記録に、槽から出ていく気体の量を同じ時計で重ねたい。余剰出力が現れた時刻に、予想よりも気体が少なかったか。時間をそろえれば、一日の補給量からは見えなかった違いを調べられる。そこでなお熱が残るとき、次に問うのは、同じ時刻に原子核の変化を示す粒子が届いたかどうかである。"
+  ],
+  "en": [
+    "## The small print beside 26.8 W",
+    "In Table 1 of the 1989 cold fusion paper, one entry stands out: 26.8 W. Was a 10 cm palladium rod really producing that much heat on top of what electrolysis could explain? Follow the superscript “a” to the foot of the table. The rod used in the experiment was just 1.25 cm long.{fp archive}",
+    "In March that year, Martin Fleischmann and Stanley Pons announced that passing a current through heavy water and loading the palladium cathode with deuterium produced more heat than they could attribute to chemistry. A correction subsequently added Marvin Hawkins to the list of authors. The original title already offered an explanation for the heat: “Electrochemically induced nuclear fusion of deuterium”.{hist fp err}",
+    "Set that interpretation aside for a moment. What would it take to get from the instrument readings to the number in the table? The column gives a rate of heating above the rate expected from ordinary electrolysis. We will call the difference excess power. It is neither the electrical input nor the electrical power available to a user.{fp}",
+    "@fpLength",
+    "Undoing the authors’ length correction gives 26.8 divided by eight, or 3.35 W for the short rod. Even that number was never a meter reading. We have worked backwards from the difference between two estimates: the heating rate inferred from temperature and the rate predicted from current and voltage. To separate measurement from inference, we need to look inside the calorimeter.{fp}",
+    "## Putting a watt scale on a thermometer",
+    "Heavy water contains deuterium in place of ordinary hydrogen. Its nucleus has one extra neutron. The researchers dissolved lithium deuteroxide (LiOD) in a solution consisting mostly of heavy water. Some of the deuterium produced at the cathode entered the metal. The rest formed molecules and bubbled out. The platinum anode released oxygen. How do you measure heat in a vessel full of rising bubbles?{fp gas}",
+    "The paper describes two different ways of measuring temperature. At low current densities the team used a large sheet electrode and followed the cooling curve after adding hot heavy water. In the rod experiments they used thermistors, whose resistance varies with temperature, and a resistance heater of known power. The errata change the bath temperature in the sheet experiment from 300 K to 303.15 K, or 30 °C. There is no basis for assigning that temperature to every rod in the table.{fp err}",
+    "@fpCell",
+    "A Dewar vessel, like a vacuum flask, slows the loss of heat. With perfect insulation and a constant heat source, the temperature would keep rising. In practice, the warmer the liquid gets relative to the water bath, the faster the cell loses heat. When heat loss balances heat generation, the temperature difference settles. The difference tells us the heating rate only if we know how the cell reaches that balance.{fp cal}",
+    "Take a small temperature difference and assume that the paths for heat loss remain the same. Let T be the cell temperature and ΔT its elevation above a constant bath temperature. If heat loss is proportional to ΔT, the net thermal power P generated in the cell is approximately{fp cal}",
+    "=fpBalance",
+    "C is the heat capacity of the vessel and its contents in J/K. Multiplied by the rate of warming dT/dt in kelvin per second, it gives the energy stored each second. The thermal conductance K in W/K tells us how much power escapes per kelvin of temperature difference. We have assumed separate corrections for evaporation and heat carried by gas. This simplified balance illustrates the principle; it is not a refit of the original data.",
+    "Suppose an extra 0.50 W from the heater eventually raises the temperature difference by 1.0 K. Then K is 0.50 W/K. A steady difference of 6.0 K during electrolysis implies a heat loss of 3.0 W. Now imagine the cell passing through that same temperature difference while warming at 0.30 K per minute. With a heat capacity of 200 J/K it is storing another 1.0 W. The power needed at that instant is 4.0 W. A single photograph of the thermometer would look identical in the two cases.",
+    "## Why subtract 1.54 V from the cell voltage?",
+    "What should we compare that power with? In a resistor, almost all the product of current I and voltage U becomes heat. An electrolytic cell uses some of that energy to produce deuterium and oxygen. If the gases leave separately, the energy they would release on recombining to form heavy water has not heated the cell.{fp}",
+    "@fpGas",
+    "The authors used these two possible outcomes to bound the heating rate. Divide the enthalpy required to split heavy water by the charge transferred in the reaction. The result, in joules per coulomb or volts, is the thermoneutral voltage. The paper uses 1.54 V for heavy water. This is not the voltage at which bubbles first appear. It is the voltage at which electricity alone supplies the energy of the reaction, with no heat exchange with the surroundings.{fp}",
+    "Call this voltage Uₜ and let f be the fraction of the reaction enthalpy exported in the gases. Assume that all the current goes into splitting heavy water and the amount of deuterium in the electrode has stopped changing. The expected heating rate P₀ is then{fp gas}",
+    "=fpNormal",
+    "If all the gas escapes, f is one. If it all recombines inside the cell, f is zero. At 1 A and 5 V the predicted heating rates would be 3.46 W and 5 W respectively. If a tenth actually recombined but we assumed it all escaped, we would count 0.154 W as excess power. Even a perfect calorimeter would show this discrepancy.",
+    "The authors were aware of the problem. The amount of heavy water needed to keep the liquid level constant over long runs was one reason they favoured the lower bound. Could recombination alone account for the 3.35 W we calculated? A rod 0.4 cm in diameter and 1.25 cm long has a lateral area of about 1.57 cm². Ignoring the ends, multiplying by the current density gives about 0.80 A. Even complete recombination would shift the balance by only about 1.24 W.{fp}",
+    "So recombination alone falls short for this entry. Nor does the remainder establish a new heat source. We have bounded just one contribution to the reference power. We have yet to test whether the calibration that turned temperature into power held during the experiment.",
+    "## Was the heat coming from inside the metal?",
+    "To locate the source, the team compared rods of different diameters. At fixed length, doubling the diameter doubles the lateral area but quadruples the volume. A surface producing constant power per unit area should therefore give half as much power per unit volume. Uniform heating throughout the metal should give the same power per unit volume regardless of diameter.{fp}",
+    "@fpRods",
+    "Read down the first numerical column. A fourfold increase in diameter changes the value from 0.095 to just 0.122. At constant power per unit area the last entry should have fallen to a quarter of the first, about 0.024. The absence of this decline in thicker rods helped persuade the authors that the effect originated in the bulk of the metal.{fp}",
+    "But in the last column the value for the 4 mm rod is about 2.6 times that for the 1 mm rod. Dividing by volume does not bring the values into agreement. The table gives neither repeat counts nor uncertainties for individual conditions, so we cannot tell how much variation to expect. Even at fixed current density, a thicker rod draws more current. Diameter and cell operating conditions changed together.{fp}",
+    "The time needed for deuterium to diffuse through the metal changes too. For a cylinder with a fixed surface concentration and a uniform diffusion coefficient, the time to reach a given concentration at the centre scales with the square of the radius. A fourfold increase in diameter then takes sixteen times as long. This estimate assumes a long rod with negligible entry through the ends. Diffusion distance grows as the square root of time, so the characteristic time scales as R²/D for radius R and diffusivity D. In their paper the following year the team reported waiting more than five diffusion relaxation times after changing the current density.{cal}",
+    "To test the bulk interpretation we would want to match the actual deuterium concentration as well as the current density. Each time we put a new rod in the same cell, we would also apply a known heating power and measure the temperature response. Changing rods can alter both the mixing by bubbles and the heat conducted along the metal to the lid. Only after separating the response of the apparatus from that of the material can we use diameter to locate the heat source.",
+    "## What lasted for 120 hours?",
+    "The paper describes heating above 10 W per cubic centimetre of palladium for over 120 hours, typically releasing more than 4 MJ per cubic centimetre. Exactly 10 W for 120 hours gives 4.32 million joules, or 4.32 MJ. The arithmetic is straightforward. The difficulty is deciding which specimen in the table the statement describes.{fp}",
+    "The rod 4 mm in diameter and 1.25 cm long had a volume of about 0.157 cm³. Dividing 3.35 W by that volume gives about 21.3 W/cm³, close to the tabulated 21.4 W/cm³. It does not follow that 21.4 W/cm³ persisted for 120 hours. The table gives no start and stop times for individual rows. The duration quoted in the text says nothing about fluctuations during that interval.{fp}",
+    "When power varies, the energy released over an interval is its integral over time. Adding cold heavy water lowers the temperature, which then recovers. Select only the recovery and the storage term is positive. Start just before the addition and finish when the cell regains its original temperature, and the temperature change makes no net contribution in a constant heat capacity approximation. The energy needed to warm the added liquid still has to be accounted for separately.",
+    "The following year the team described fitting a calorimeter model to temperature records. They waited three hours after topping up the liquid, then switched on the heater for three hours. They determined the heat transfer coefficient daily, or every nine hours in special runs. They reported a small negative bias in blank experiments but positive excess power for palladium in heavy water. That report explains how they analysed temperature histories. A time series from a different paper cannot supply the missing intervals in the original table.{cal}",
+    "## Measurements to put on the same clock",
+    "In 1989, Miskelly and colleagues estimated the readings behind the published results and examined sources of error in calorimeters that vent gas. They found no anomalous heating in their own experiments with heavy or ordinary water. Divisek and colleagues went further, monitoring gas evolution alongside the heat balance. Early in electrolysis some deuterium entered the metal and some recombined with oxygen to form heavy water. The electrode inventory we held constant in our equation was changing just after the current was switched on.{mis gas}",
+    "Quickenden and Green tried a different way of measuring heat. Using a flow calorimeter, they logged 17,762 hours across ten test cells and ten controls. Thermal output agreed with the expected heating rate within their experimental uncertainty of ±1.5%. The hours are summed across cells. The researchers did not follow a single rod for two years.{flow}",
+    "In a technical report released in September 2026, Project Callisto described more than 40 attempts to replicate the original work or explore variations on it. The team found no excess heat. Their long-run plots show electrolyte temperature alongside bath and enclosure temperatures and electrical input power. They controlled the liquid level and thermal environment more closely but noted that the original descriptions lacked details needed for an exact reconstruction.{callisto}",
+    "The 26.8 W we started with emerged from three operations: converting temperature to power, subtracting the expected heating rate and scaling to a common rod length. A repeat experiment with that rod geometry should put the gas flow on the same clock as temperature and electrical power. Did less gas than expected leave the cell precisely when excess power appeared? Synchronised records could reveal a change hidden in a day’s worth of water additions. If excess heat remained, the next question would be whether particles from a nuclear reaction arrived at the same time."
+  ]
+}

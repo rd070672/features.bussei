@@ -33,7 +33,7 @@ function chart(id,c,refs){
  const slider=(name,lo,hi,step,val,label,labels,scales,guide)=>`<div class="trial"><label for="${name}">${label} <output for="${name}"></output></label><input type="range" id="${name}" min="${lo}" max="${hi}" step="${step}" value="${val}"><div class="tick"><span>${lo}</span><span>${hi}</span></div>
   <div class="result" aria-live="polite">${labels.map((t,i)=>`<div><span>${t}</span><output for="${name}"></output>${scales[i]?`<div class="stripbar" aria-hidden="true"><b data-track></b></div><div class="tick"><span>0</span><span>${scales[i]}</span></div>`:''}</div>`).join('')}</div><div class="guide">${guide}</div></div>`
  const bar=(label,end,n,full,cls='')=>`<div class="brow ${cls}"><div>${label}</div><strong>${end}</strong><div class="stripbar"><b style="width:${n*100/full}%"></b></div></div>`
- if(['boundary','interstitial','waterflow','branches','targets'].includes(id))return fusionFigure(id,c,fig,slider)
+ if(['boundary','interstitial','waterflow','branches','targets'].includes(id))return fusionFigure(id,c,fig)
  if(id==='seats'){
    const line=arr=>`<div class="site">${arr.map(([a,b])=>`<div>${[a,b].map(v=>`<span class="${v||'both'}">${v||'⅓'}</span>`).join('')}</div>`).join('')}</div>`
    return fig(c('金属の六つの席を比べる','Six metal sites, two ways to fill them'),
@@ -104,7 +104,7 @@ export function introduction(page,{t,c,en,href,shareOnX},entry){
   return '<'+tag+' class="refs">'+anchors.join(' · ')+'</'+tag+'>'
  }
  // Keep quantities and units together on narrow columns.
- const units=text=>id==='cold-fusion'?text.replace(/(\d) (kJ|J|K|W|g|mol|kV|keV|MeV|℃)(?![a-zA-Z])/g,'$1\u00a0$2'):text
+ const units=text=>id==='cold-fusion'?text.replace(/(\d) (kJ|MJ|J|K|W|g|mol|kV|keV|MeV|℃|mA|A|V|cm|mm)(?![a-zA-Z])/g,'$1\u00a0$2'):text
  const sections=data[lang].map(s=>{
    if(s.startsWith('## ')){
      const close=links.length?'</section>':''
@@ -117,7 +117,7 @@ export function introduction(page,{t,c,en,href,shareOnX},entry){
    const [,prose,keys]=s.match(/^(.+?)(?:\{([\w ]+)\})?$/)
    return '<p>'+(entry?introProse(units(prose)):esc(units(prose)))+'</p>'+refs(keys)
  }).join('\n')+'</section>'
- const heading=en?title:title.replace(/(金属から|余分な熱が出たら、|ばらばらに並んだ|金属微粒子で|同じ材料が|ANDにも|XORにも|同じ構造を|二度作れなくても|小さな刺激を|繰り返すと、(?=なぜ突然)|電流の流れやすさを|変えると、なぜ|信号が届く順番で、|結合の強さは|発火のばらつきは、|計算の邪魔に|材料は、少し前の|刺激をどこまで|非線形な応答があると、|なぜ信号を|磁石の中の模様で、|時系列を|材料を作り替えずに、|スマホで撮った|一枚の写真は、|新しい結晶構造と、|試作で得た性能を、|量産でどう|実測値と計算値を|合成に失敗した|記録が抜けると|似た結晶を|学習用と評価用に|分けると|自動車用鋼板の|強さと成形性を|電磁鋼板の|結晶方位は|モーターの鉄損に|軸受鋼の介在物を|どこまで|同じ組成から|どんな結晶構造を|分解に対する|安定性は|合成のしやすさを|予測の確かさと|性能のどちらを|シリコン単結晶の|引き上げ速度で|研磨粒子は|ウエハーの段差を|フォトレジストの|線幅は|原料と焼成温度を|粉末回折のピークが|重なっても|原子の並びの違いを|積層セラミック|コンデンサーの|誘電体を|内部電極と|セラミックスの|焼結収縮を|窒化アルミニウム|基板の放熱を|別の名前で|報告された|同じ物質を|測った物性は|目的の相に|別の研究室でも|同じ試料を|炭素繊維の|焼成条件は|繊維と樹脂の|界面で力を|航空機の複合材に|隠れた層間剝離を|電極を速く乾かすと、|接着剤は|電極を押し固めると、|急速充電は|電池の寿命は、|最初の充電で|タングステンと炭素は、|なぜ硬い材料を|硬い粒を|金属でつなぐと、|なぜ欠けにくく|わずか数µmの膜で、|工具の寿命を)/g,'$1<wbr>')
+ const heading=en?title:title.replace(/(フライシュマンと|ポンズは|金属から|余分な熱が出たら、|ばらばらに並んだ|金属微粒子で|同じ材料が|ANDにも|XORにも|同じ構造を|二度作れなくても|小さな刺激を|繰り返すと、(?=なぜ突然)|電流の流れやすさを|変えると、なぜ|信号が届く順番で、|結合の強さは|発火のばらつきは、|計算の邪魔に|材料は、少し前の|刺激をどこまで|非線形な応答があると、|なぜ信号を|磁石の中の模様で、|時系列を|材料を作り替えずに、|スマホで撮った|一枚の写真は、|新しい結晶構造と、|試作で得た性能を、|量産でどう|実測値と計算値を|合成に失敗した|記録が抜けると|似た結晶を|学習用と評価用に|分けると|自動車用鋼板の|強さと成形性を|電磁鋼板の|結晶方位は|モーターの鉄損に|軸受鋼の介在物を|どこまで|同じ組成から|どんな結晶構造を|分解に対する|安定性は|合成のしやすさを|予測の確かさと|性能のどちらを|シリコン単結晶の|引き上げ速度で|研磨粒子は|ウエハーの段差を|フォトレジストの|線幅は|原料と焼成温度を|粉末回折のピークが|重なっても|原子の並びの違いを|積層セラミック|コンデンサーの|誘電体を|内部電極と|セラミックスの|焼結収縮を|窒化アルミニウム|基板の放熱を|別の名前で|報告された|同じ物質を|測った物性は|目的の相に|別の研究室でも|同じ試料を|炭素繊維の|焼成条件は|繊維と樹脂の|界面で力を|航空機の複合材に|隠れた層間剝離を|電極を速く乾かすと、|接着剤は|電極を押し固めると、|急速充電は|電池の寿命は、|最初の充電で|タングステンと炭素は、|なぜ硬い材料を|硬い粒を|金属でつなぐと、|なぜ欠けにくく|わずか数µmの膜で、|工具の寿命を)/g,'$1<wbr>')
  const credit=photo.original?'<p>'+c('表紙イラスト','Cover illustration')+' · '+esc(photo[lang])+' · '+esc(photo.author)+'</p>':'<p>'+c('表紙','Cover')+' · <a href="'+photo.source+'">'+esc(photo[lang])+'</a> · '+esc(photo.author)+' ('+photo.year+') · Wikimedia Commons · <a href="'+photo.terms+'">'+photo.license+'</a>'+c('（切り抜き、紺色の重ね合わせ）',' (cropped with a navy overlay)')+'</p>'
  return {description,html:`<main class="bussei-frame story issue-intro ${id} reader${entry?' chapter-paper':''}">
  <div class="reader-tools">

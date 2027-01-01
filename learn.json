@@ -828,5 +828,10 @@
     ["fig-boundary","気体が水に戻る場所で測れる熱が変わる。","Where the gases recombine changes the heat recovered."],
     ["fig-waterflow","水の流量を変えて温度計のずれを見分ける。","Varying the flow helps distinguish a sensor offset from heat."],
     ["fig-targets","中性子が15％増えると熱はどれだけ増えるか。","How much power does a 15% rise in neutron production represent?"]
+  ],
+  "cold-fusion/fleischmann-pons": [
+    ["fig-fpLength","26.8 Wを実際の棒の長さに戻す。","The reported 26.8 W scales back to a much shorter rod."],
+    ["section-3","気体が槽内で重水に戻ると発熱はどう変わるか。","How much heat can recombination explain?"],
+    ["fig-fpRods","棒の太さを変えて熱源の位置を探る。","Rod diameter offers a clue to where the heat originates."]
   ]
 }
