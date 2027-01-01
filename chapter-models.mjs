@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'mjbound':{
+   const a=1570/36,b=1570/27/(1+v/100)
+   return [[v+'%',a.toFixed(1)+' µA',b.toFixed(1)+' µA'],[100*a/60,100*b/60]]
+  }
   case 'tjcalc':{
    const a=Math.exp(7.32*v)
    return [[v.toFixed(2)+' nm',a.toFixed(1)+'×','71×'],[a*100/170,7100/170]]

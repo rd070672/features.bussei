@@ -133,6 +133,7 @@ memory/ferroelectric-hafnia chips semiconductors interfaces data
 memory/feram chips semiconductors interfaces data
 memory/fefet chips interfaces semiconductors data
 memory/ferroelectric-tunnelling chips interfaces semiconductors data
+memory/magnetic-tunnel-junction chips interfaces data
 memory/introduction semiconductors interfaces data imaging
 industry/introduction interfaces failure data
 industry/formability steel mechanics structure

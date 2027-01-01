@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ mjratio:i('r')+eq+frac(sub('R','a')+minus+sub('R','p'),sub('R','p')),
+ mjpol:i('P')+eq+frac(sub('D',1)+minus+sub('D',2),sub('D',1)+plus+sub('D',2)),
+ mjjul:i('r')+eq+frac(two+sub('P',1)+sub('P',2),one+minus+sub('P',1)+sub('P',2)),
+ mjread:sub('I','p')+eq+frac(i('V')+i('A'),i('S'))+o(',')+sub('I','a')+eq+frac(sub('I','p'),one+plus+i('r')),
  tjk:i('κ')+eq+frac(sqrt(two+pow(i('m'),o('∗'))+i('Φ')),i('ℏ')),
  tjmult:frac(sub('I',1),sub('I',2))+o('≈')+exp(two+i('κ')+i('Δ')+i('d')),
  tjheat:i('I')+o('∝')+exp(minus+frac(i('E'),i('k')+i('T'))),
@@ -183,6 +187,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ mjbound:[['平行の下限|Lower bound, parallel','0','60 µA'],['反平行の上限|Upper bound, antiparallel','0','60 µA']],
  tjcalc:[['指数項の計算|Exponential estimate','0','170×'],['室温の測定値|Measured at 300 K','0','170×']],
  ftscale:[['比を固定した予測|Fixed-ratio estimate','0','0.75 µC/cm²'],['1万回後の報告値|After 10,000 cycles','0','0.75 µC/cm²']],
  frcap:[['電圧差|Voltage separation','0','1.6 V'],['基準までの余裕|Margin to midpoint','0','1.6 V']],

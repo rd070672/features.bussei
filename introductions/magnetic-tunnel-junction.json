@@ -1,0 +1,260 @@
+{
+  "summary": [
+    "磁石を二枚重ねた素子には、向きの基準がすでにあります。なぜマイコンを作ったあとで、さらに電流の基準を調整するのでしょうか。",
+    "Each bit contains a magnet that sets a reference direction. Why does a finished chip also need a precisely adjusted current reference?"
+  ],
+  "sources": {
+    "ren": [
+      "https://www.renesas.com/ja/about/newsroom/renesas-develops-embedded-mram-macro-achieves-over-200mhz-fast-random-read-access-and-104-mbs-fast",
+      "ルネサス エレクトロニクス「高性能マイコン向けに、200MHz超の高速ランダムアクセス読み出し、10.4MB/sの高速書き換えを実現したロジック混載MRAMマクロを開発」（2024年）、高速読み出し技術。",
+      "Renesas Electronics, Embedded MRAM macro for high-performance MCUs (2024), fast read technology, 10.8 Mbit test chip."
+    ],
+    "rev": [
+      "https://www.jstage.jst.go.jp/article/jsssj/28/1/28_1_15/_pdf",
+      "湯浅新治・片山利一「MgO（001）トンネル障壁のトンネル磁気抵抗効果と界面状態」表面科学28、15–21（2007年）、図1と第1.2節。",
+      "S. Yuasa and T. Katayama, Tunnel magnetoresistance and interfacial states in MgO(001) junctions. Journal of the Surface Science Society of Japan 28, 15–21 (2007), Fig. 1 and §1.2."
+    ],
+    "ike": [
+      "https://doi.org/10.1038/nmat2804",
+      "S. Ikeda et al., A perpendicular-anisotropy CoFeB–MgO magnetic tunnel junction. Nature Materials 9, 721–724 (2010), device dimensions and TMR."
+    ],
+    "imai": [
+      "https://doi.org/10.1038/s44306-026-00145-z",
+      "A. Imai et al., Ultrafast flash lamp annealing of magnetic tunnel junctions. npj Spintronics 4, 20 (2026), Figs. 2–4 and Methods, MR measurements."
+    ],
+    "jul": [
+      "https://doi.org/10.1016/0375-9601(75)90174-7",
+      "M. Julliere, Tunneling between ferromagnetic films. Physics Letters A 54, 225–226 (1975), spin conservation and conductance."
+    ],
+    "but": [
+      "https://doi.org/10.1103/PhysRevB.63.054416",
+      "W. H. Butler et al., Spin-dependent tunneling conductance of Fe|MgO|Fe sandwiches. Physical Review B 63, 054416 (2001), Figs. 7–8, 11."
+    ],
+    "aist": [
+      "https://www.aist.go.jp/aist_j/press_release/pr2004/pr20041101/pr20041101.html",
+      "産業技術総合研究所「巨大なTMR（トンネル磁気抵抗）効果の発生メカニズムを実証」（2004年11月1日）、図4。",
+      "AIST, Mechanism of giant tunnel magnetoresistance (1 November 2004), Fig. 4, MgO thickness series."
+    ],
+    "sche": [
+      "https://doi.org/10.1063/5.0145873",
+      "T. Scheike et al., 631% room temperature tunnel magnetoresistance with large oscillation effect in CoFe/MgO/CoFe(001) junctions. Applied Physics Letters 122, 112404 (2023), thickness and temperature dependence."
+    ],
+    "news": [
+      "https://www.tohoku.ac.jp/japanese/2026/05/press20260513-01-MTJ.html",
+      "大阪大学・東北大学「閃光で一瞬！スピンデバイスを作る」（2026年5月13日）、実験方法と研究成果。",
+      "The University of Osaka and Tohoku University, Millisecond light pulses for annealing spintronic devices (13 May 2026), experimental overview."
+    ]
+  },
+  "ja": [
+    "## 一千万ビットをどう読み分けるか",
+    "電子機器の電源を入れると、マイコンはメモリから最初の命令を読み出す。プログラムを磁気メモリのMRAMに入れておけば、電源を切っている間も、小さな磁石の向きとして情報が残る。ところで、電源を入れ直したとき、その磁石がどちらを向いているかは、何と比べればわかるのだろう。{ren rev}",
+    "ルネサスが2024年に発表した試作マイコンには、10.8 MbitのMRAMが載っていた。記憶するビットは一千万を超える。読み出すときは、選んだビットから流れる電流が、基準とする電流よりも大きいか小さいかを回路が判定する。基準の値は、製造後の試験で一つひとつのチップの電流分布を測って調整した。{ren}",
+    "一個のビットの中には、すでに向きの基準になる磁石が入っている。それでも、チップを作ったあとで電流の基準を決めるのはなぜか。小さな磁石を二枚重ね、間に絶縁膜を挟むところから見ていこう。{rev ren}",
+    "## 二枚とも反転したらどうなるか",
+    "二枚の強磁性体と、間に挟んだ薄い絶縁膜を合わせて、磁気トンネル接合（MTJ）と呼ぶ。片方は磁化の向きを保つ参照層、もう片方は情報を書き換えるたびに向きが変わる記録層だ。磁化とは、物質の中の小さな磁気モーメントを足し合わせ、体積当たりで表した量である。{rev ike}",
+    "電極にはコバルト、鉄、ホウ素からなる合金CoFeBが、絶縁膜には酸化マグネシウムMgOがよく使われる。膜が薄ければ電子が波として通り抜けるトンネル効果で電流が流れる。二本の矢印を一緒に見ながら、同じ電圧をかけたときに流れる電流を比べよう。{rev ike}",
+    "@mjpair",
+    "この組み合わせでは、磁化の向きが平行なら電流が大きく、反平行なら小さい。電流を流すのは膜を貫く方向だ。電子が出会う磁石の向きは、膜面内でそろえても、膜面に垂直にそろえてもよい。池田らは垂直に磁化するCoFeBとMgOを使い、直径40 nmの微小な接合でも磁化を安定して保てることを示した。{ike}",
+    "仮に参照層まで一緒に反転したら、上向き同士が下向き同士に変わる。平行であることに変わりはない。外部磁場がなく、二層の相対的な向きだけが抵抗を決める限り、回路には同じ電流が届く。記録層の向きがわかるのは、参照層の向きが決まっているからだ。{rev}",
+    "研究室では、反転に必要な磁場の強さが異なる二枚の膜を使って、この効果を測ることができる。強い磁場で両方の向きをそろえたあと、逆向きの磁場を少しずつ強くする。先に一枚だけ反転して抵抗が高くなり、もう一枚が追いかけて反転すれば、抵抗はまた下がる。磁場を掃引したときに現れる抵抗の段差から、平行と反平行の違いが読める。{imai rev}",
+    "低い方の抵抗をRₚ、高い方をRₐとする。低い方から何割増えたかを表す量をrと書こう。これを百分率で示した値が、トンネル磁気抵抗比（TMR比）だ。{rev}",
+    "=mjratio",
+    "例えば100 Ωから200 Ωになれば、TMR比は100%だ。10 mVで読めば、電流は100 µAから50 µAに下がる。抵抗は100%増えたのに、電流の減少は50%である。どちらの量を基準にして変化を数えたかで、同じ接合につく数字が変わる。",
+    "## 電流は二通りの組み合わせで決まる",
+    "電子にはスピンと呼ばれる角運動量がある。方向を一つ選んでその成分を測ると、二通りの値を取る。ここでは参照層の磁化を基準にして、二つの値を赤と青に塗り分けよう。記録層を反転させても色の定義は変えない。強磁性体の中では、電子同士の交換相互作用によって、二種類の電子のエネルギーにずれが生まれる。同じエネルギーを指定しても、赤と青で電子の入れる状態の数が違ってくる。{rev but}",
+    "小さい電圧をかけたときに電流に参加できるのは、主にフェルミ準位の近くの電子だ。低温なら、この準位よりずっと下にある状態は両側ともほぼ埋まっている。電子が片側にたくさんいても、向こう側に行き先がなければ電流には寄与できない。{jul rev}",
+    "電子が絶縁膜を渡る間にスピンの向きを変えないと仮定する。入る側と出る側の状態の数を同じ色同士で掛け合わせ、その結果を足す。これがジュリエールのモデルの考え方だ。磁化を反転すると、同じ色に割り当てられる状態の数が入れ替わる。{jul rev}",
+    "@mjcount",
+    "両側とも赤が3、青が1の割合なら、組み合わせの重みは赤が3×3、青が1×1で計10。片方を反転すると、赤が3×1、青が1×3で計6になる。電流はこの重みに比例するとしよう。反平行で電流は40%減る。一方、抵抗の比は10を6で割って約1.67だから、TMR比は約67%だ。{jul rev}",
+    "この計算を、スピンごとの状態密度の偏りを使って書き直す。状態密度とは、単位エネルギー幅にいくつの状態があるかを示す量だ。各電極で、電子の占有数が多い方のスピンを多数派とし、その状態密度をD₁、もう一方をD₂とする。フェルミ準位で両者の差を和で割った量をスピン分極率Pと呼ぶ。{rev}",
+    "=mjpol",
+    "左右の電極の分極率をそれぞれP₁、P₂とする。各電極の状態密度の合計を1にそろえれば、多数派の取り分は1にPを足して2で割った値、少数派は1からPを引いて2で割った値だ。同じ色同士を掛けて足すと、平行では分極率の積が足し算で、反平行では引き算で効いてくる。電流の比を抵抗の比に直すと次の式になる。{jul rev}",
+    "=mjjul",
+    "3対1の例では両電極とも分極率が0.5となり、先ほどと同じ答えが出る。一方の分極率がゼロなら、磁化を反転しても抵抗差は出ない。磁石を二枚使う意味がここにある。だが、この式には絶縁膜の材料がどこにも現れない。酸化マグネシウムを選ぶ理由を、どう説明したらよいだろう。{rev but}",
+    "## MgOの結晶が選ぶ電子の波",
+    "電子が通り抜ける確率を、どの組み合わせにも同じとしたところを考え直してみよう。結晶の中で電子の波は規則正しく並んだ原子の影響を受ける。原子の位置で波が強いものも、原子を通るある面を境に波の符号が反転するものもある。エネルギーが同じでも、こうした波の対称性によって絶縁膜の中での減衰の速さが違う。{but}",
+    "バトラーらは鉄の単結晶でMgOを挟み、界面で原子が規則的に並んでいるときの電子の流れを計算した。膜に沿って周期性が保たれていると、電子の波の山が面内に並ぶ間隔と方向を表す波数の成分が、界面を渡っても保たれる。まずは膜にほぼ垂直に入る波に絞ってみる。{but}",
+    "@mjsym",
+    "膜に垂直な軸の周りに90度回しても形が変わらず、軸を含む結晶の鏡映面で反射しても符号が変わらない波がある。この対称性をΔ₁と呼ぶ。原子の周りで球対称に広がるs軌道や、膜を貫く方向に伸びたp軌道などがこれに寄与する。MgOの中では、この対称性を持つ波の振幅がとりわけゆっくり減る。{but}",
+    "鉄ではフェルミ準位で膜に垂直に進むΔ₁の状態が、多数派のスピンにはあり、少数派にはない。平行なら、片側の多数派から出た波を反対側の多数派が受け取れる。反平行では、同じスピンのまま到着した電子にとって、向こう側は少数派になる。障壁の先まで届いた波が、向こう側の鉄の中を伝わる状態につながらない。{but rev}",
+    "それでも反平行の電流はゼロにはならない。斜めに入る電子もあり、界面に強く集中した電子状態を経由する道もある。原子の並びが乱れれば、面内の波数が変わる散乱も起こる。反平行のときに本来通りにくい電子が流れ込めば、抵抗の差は縮む。材料の純度に加え、接する最初の数原子層の並びが効く理由だ。{but rev}",
+    "実験で膜厚を変えると、さらに興味深い結果が得られた。産総研は鉄で挟んだMgOの厚さとともにTMR比が振動することを報告した。2023年にシャイケらがCoFeでMgOを挟んだ実験でも、厚さを約0.32 nm増すごとに比が上下し、室温の最大値は631%に達した。単に状態の数を掛けた式には、この周期を生む仕組みがない。{aist sche}",
+    "厚い膜ほどゆっくり減衰する波が選ばれるという説明だけでも、増減の繰り返しは導けない。631%を先ほどの式に入れて二枚の分極率を等しいと置けば、約0.87となる。これは電極から界面、障壁までをまとめた通りやすさの偏りを表す値だ。CoFeそのものの電子状態に87%の偏りがあると結論するのは早い。{sche but}",
+    "## 結晶を育てる1.7秒",
+    "ところが、実用的な成膜法であるスパッタ法でCoFeBを積んだ直後は、原子の並びに長距離の規則性がない。こうしたアモルファスの下地の上でも、MgOは特定の結晶面を膜面にそろえて育つ。続いて加熱するとホウ素が隣の層へ移り、MgOの原子配列を手本に、鉄とコバルトを主成分とする体心立方構造の結晶が育つ。{imai}",
+    "2026年、大阪大学の今井亜希子らは、熱処理をどこまで短くできるかを調べた。使ったのは、長径20 µm、短径10 µmの楕円形の接合だ。厚さ1.7 nmのMgOを、下から4.1 nm、上から2.1 nmのCoFeBで挟んだ。厚さの異なる二層の磁化が、別々の磁場で反転するようにした。この試料には参照層を固定するための反強磁性体は入っていない。{imai news}",
+    "比較の基準は、炉で450 ℃に保って3時間加熱した試料だ。短時間の加熱にはキセノンランプを使った。10 µsの光を2 msの間に10回当てて一組とし、50 ms休んで次の組に移る。33組なら、光が出ている時間の合計は3.3 ms、最初の照射から最後の組が終わるまでは1.666秒になる。{imai}",
+    "照射の回数を変えると、二枚の磁性層はどこまで結晶になったのか。研究チームは高分解能の透過電子顕微鏡で断面を観察し、同じ断面でどの深さにどの元素があるかも調べた。{imai}",
+    "@mjanneal",
+    "33組では上のCoFeB層が結晶化し、下の層はMgOに接する約1 nmに結晶化が限られていた。それでいてTMR比は最高で97%に達した。さらに40組、42組と増やすと下の層もほぼ全体が結晶化したが、今度はTMR比が下がった。結晶になった体積が大きいほど抵抗を読み分けやすい、という予想はここで外れる。{imai}",
+    "このとき平行状態の抵抗と接合面積の積も大きくなった。元素分析では、33組ではMgOのところに集中していた酸素の信号が、40組と42組では金属層の位置でも増えていた。加熱は空気中で行われた。結晶化と並行して金属の酸化も進んだ可能性がある。42組では上の磁性層の鉄のピークが消え、隣のタンタル層との混合も疑われた。{imai}",
+    "## 最高値の97%で基準を決められるか",
+    "今井らの論文のグラフには、同じ照射条件で少なくとも五個測ったうち、TMR比が最も大きな素子の値が載っている。測定方法の節を開くと、33組での範囲は56〜97%とある。平行状態の抵抗と面積の積も、27〜36 kΩ µm²に広がっていた。二つの範囲を使って、一つの基準電流でどこまで判定できるかを考えよう。{imai}",
+    "測定は、電流を流す端子と電圧を測る端子を分け、配線の抵抗が結果に入りにくい四端子法で行った。接合の面積をA、平行状態の抵抗と面積の積をS、電圧をVと書く。接合に直接電圧をかけ、配線などの抵抗を無視できるとき、平行の電流Iₚと反平行の電流Iₐは次のようになる。{imai rev}",
+    "=mjread",
+    "面積は原著に合わせて157 µm²、電圧は10 mVとする。見分けにくいのは、平行の中で一番電流が小さい素子と、反平行の中で一番電流が大きい素子だ。前者にはSの最大値36を使う。後者の上限を求めるときは、Sの最小値27とTMR比の下限を組み合わせる。{imai}",
+    "@mjbound",
+    "下限を56%にすると、平行の電流は少なくとも43.6 µA、反平行では最大でも37.3 µAになる。二つの間は約6.3 µAだ。基準を真ん中の約40.4 µAに置けば、両側に約3.2 µAずつ余裕がある。TMR比の下限を試しに33%まで下げると、二本の棒の長さがほぼ同じになる。{imai}",
+    "一番小さいSと一番小さいTMR比が同じ素子で現れたかはわからない。ここで計算したのは、全素子が仮定した範囲に収まるときの電流差の下限だ。実際の分布の重なりや誤読率を知るには、一個ずつ対にした測定値が要る。さらに、ここでの面積は楕円の公称寸法から計算した値だ。面積自体が素子ごとに違えば、この見積もりも動く。µm寸法の試験片で求めた基準電流を、そのままマイコンには使えない。{imai ren}",
+    "## 磁化の基準と電流の基準",
+    "チップの中では接合を選ぶトランジスタにも配線にも抵抗がある。例えば接合が100 Ωと200 Ωの例で、どちらにも直列に100 Ωが加われば、回路から見た抵抗は200 Ωと300 Ωになる。接合のTMR比は100%のままでも、端子で測る抵抗の増加率は50%に下がる。{ren}",
+    "冒頭のルネサスの試作チップでは、電流差を比べるセンスアンプ自体の判定の偏りも小さくした。チップごとに基準電流を調整する技術と合わせ、200 MHzを超えるランダムアクセス読み出しを報告している。最初の基準である参照層は、磁石の向きを抵抗に変える。二つ目の基準である電流は、素子ごとに違う抵抗を、同じ0と1の判定に結び付ける。{ren}",
+    "次に調べたいのは、熱処理で抵抗の分布が狭まる条件だ。照射回数と試料の温度履歴をそろえ、酸素の量だけを変えた雰囲気で、同じ接合の平行と反平行の抵抗を一組ずつ集める。酸化を抑えたときに、照射を増やしても抵抗の上昇とTMR比の低下がともに小さくなれば、結晶化以外の要因を絞り込める。{imai}",
+    "読み出すとき、電子のスピンは磁石の向きを電流の大小に変えてくれた。では、その電子が運んでくる角運動量を磁石に渡せば、今度は電流で記録層の向きを変えられるだろうか。"
+  ],
+  "en": [
+    "## Reading ten million bits",
+    "When an electronic device powers up, its microcontroller fetches the first instruction from memory. A program stored in magnetic random access memory (MRAM) survives the power cut in the orientations of tiny magnets. When power returns, what do we compare each magnet with to find out which way it points?{ren rev}",
+    "A prototype microcontroller announced by Renesas in 2024 contained 10.8 Mbit of MRAM, more than ten million bits. For each selected bit, a circuit asks whether the cell current exceeds a reference current. During production testing, the team measured the distribution of currents on each chip and adjusted the reference accordingly.{ren}",
+    "Each bit already contains a magnet that serves as a directional reference. Why set a second reference for current after making the chip? Start with two magnetic films separated by a thin insulator.{rev ren}",
+    "## What if both magnets reverse?",
+    "Two ferromagnets and a thin insulating barrier form a magnetic tunnel junction (MTJ). One magnet, the reference layer, keeps its orientation. The other, the storage or free layer, reverses when the bit changes. Magnetization is the sum of the microscopic magnetic moments per unit volume.{rev ike}",
+    "The electrodes often consist of CoFeB, an alloy of cobalt, iron and boron. Magnesium oxide, MgO, forms the insulator. If the insulator is thin enough, electrons can cross as waves by quantum tunneling. Watch the two arrows together as we compare currents at a fixed voltage.{rev ike}",
+    "@mjpair",
+    "In this combination the current is larger for parallel magnetizations and smaller for antiparallel ones. Current flows through the thickness of the film. The two magnetizations can lie in the plane or point perpendicular to it. Ikeda and colleagues used perpendicularly magnetized CoFeB with MgO and showed stable magnetization even in junctions just 40 nm in diameter.{ike}",
+    "If the reference layer also reversed, two upward arrows would become two downward arrows. They would still be parallel. With no external field and a resistance determined solely by relative orientation, the circuit would see the same current. Knowing the reference direction lets us infer the storage layer’s direction.{rev}",
+    "A laboratory test can use two films that reverse at different magnetic fields. Start with a strong field aligning both. Gradually increase the field in the opposite direction. One film reverses first and the resistance rises. When the second follows, the resistance falls again. The steps in resistance during the field sweep reveal the contrast between parallel and antiparallel states.{imai rev}",
+    "Call the lower resistance Rₚ and the higher one Rₐ. Let r be the fractional increase over the lower value. Expressed as a percentage, this is the tunnel magnetoresistance (TMR) ratio.{rev}",
+    "=mjratio",
+    "Going from 100 to 200 Ω gives 100% TMR. Read at 10 mV and the current falls from 100 to 50 µA. Doubling the resistance cuts the current by 50%. The same junction earns different numbers depending on the quantity used to measure the change.",
+    "## Two sets of pathways for current",
+    "Electrons carry angular momentum called spin. A measurement along a chosen axis gives one of two values. We color the two values red and blue, using the reference magnetization to set the axis. The colors keep their meaning when the storage layer reverses. In a ferromagnet, exchange interactions between electrons shift the energies of the two spin populations relative to one another. At a given energy, different numbers of red and blue states may be available.{rev but}",
+    "Under a small voltage, electrons near the Fermi level contribute most to the current. At low temperatures, states far below this level are almost full on both sides. Even a plentiful supply of electrons on one side cannot contribute if there is nowhere for them to go on the other.{jul rev}",
+    "Assume an electron keeps its spin as it crosses the insulator. Multiply the number of source states by the number of destination states of the same color, then add the two products. This is the reasoning behind Julliere’s model. Reversing one magnetization interchanges the numbers assigned to the colors in that electrode.{jul rev}",
+    "@mjcount",
+    "With three red states for every blue one on both sides, red contributes a weight of 3 × 3 and blue contributes 1 × 1, for a total of 10. Reverse one side and the weights are 3 × 1 and 1 × 3, totaling 6. If current is proportional to this sum, it falls by 40% in the antiparallel state. The resistance ratio is 10 divided by 6, about 1.67, giving about 67% TMR.{jul rev}",
+    "We can rewrite the count using the imbalance in spin-resolved densities of states. The density of states counts states per unit energy. In each electrode the spin with more occupied states overall is called the majority spin. Denote its density of states by D₁ and that of the other spin by D₂. Their difference divided by their sum at the Fermi level gives the spin polarization P in this model.{rev}",
+    "=mjpol",
+    "Let the two electrodes have polarizations P₁ and P₂. Normalize each electrode’s total density of states to one. The majority fraction is one plus P divided by two, and the minority fraction is one minus P divided by two. Adding the same-color products gives a term proportional to the product of polarizations that enters with a plus sign for parallel alignment and a minus sign for antiparallel alignment. Converting the current ratio to a resistance ratio gives the following result.{jul rev}",
+    "=mjjul",
+    "In the three-to-one example both polarizations are 0.5 and we recover the same result. A zero polarization on either side removes the resistance contrast. That explains the two magnets. Yet the insulating material is absent from this expression. Why choose magnesium oxide?{rev but}",
+    "## Which waves does the MgO crystal transmit?",
+    "Reconsider the assumption that every pairing has the same transmission probability. A periodic array of atoms shapes electron waves in a crystal. Some waves have large amplitude at the atoms. Others change sign across a plane through an atom. Even at the same energy, waves of different symmetry decay at different rates inside an insulating film.{but}",
+    "Butler and colleagues calculated electron transport through MgO between iron crystals with ordered interfaces. Periodicity along the film conserves the in-plane component of the wave vector, which describes the spacing and orientation of wavefronts in that plane. Consider first waves approaching the film close to normal incidence.{but}",
+    "@mjsym",
+    "Some waves are unchanged by a quarter turn around the film normal and keep their sign upon reflection in the crystal’s mirror planes containing that axis. This symmetry is called Δ₁. Spherically symmetric s orbitals and p orbitals extending along the normal can contribute. Waves of this symmetry decay particularly slowly in MgO.{but}",
+    "At the Fermi level, iron has a Δ₁ state traveling along the normal for majority spin. The minority channel lacks that state. In parallel alignment a majority wave finds a majority state on the far side. With antiparallel alignment, the same spin belongs to the minority population on arrival. The wave has survived the barrier, yet it cannot couple to a matching propagating state in the second iron electrode.{but rev}",
+    "Antiparallel current still flows. Some electrons arrive at an angle. Others can use electronic states concentrated near an interface. Atomic disorder can scatter electrons between different in-plane wave vectors. Opening a pathway that usually carries little current in the antiparallel state reduces the resistance contrast. The first few atomic layers at the contact matter alongside material purity.{but rev}",
+    "Experiments varying thickness revealed a further twist. AIST reported oscillations in TMR as the thickness of MgO between iron electrodes changed. In 2023 Scheike and colleagues observed oscillations with a period of about 0.32 nm in MgO between CoFe electrodes. The peak room-temperature TMR reached 631%. The simple state-counting expression has no mechanism for that period.{aist sche}",
+    "Preferential survival of slowly decaying waves in a thicker film also fails by itself to explain repeated rises and falls. Insert 631% into the earlier expression and assume equal electrode polarizations. The result is about 0.87. This effective selectivity includes the electrodes, interfaces and barrier. It would be premature to infer an 87% imbalance in the electronic states of CoFe alone.{sche but}",
+    "## Growing crystals in 1.7 seconds",
+    "As deposited by sputtering, a common production technique, CoFeB lacks long-range atomic order. Even on this amorphous base, MgO can grow with a preferred crystal plane parallel to the film. On heating, boron moves into neighboring layers. The atomic arrangement of MgO then serves as a template for a body-centered cubic crystal rich in iron and cobalt.{imai}",
+    "In 2026 Akiko Imai and colleagues at the University of Osaka tested how short this heat treatment could be. Their elliptical junctions measured 20 µm by 10 µm. A 1.7 nm MgO layer sat between 4.1 nm of CoFeB below and 2.1 nm above. The films of different thickness reversed at different fields. This test structure had no antiferromagnet to pin a reference layer.{imai news}",
+    "The benchmark was a three-hour furnace treatment at 450 °C. For rapid heating, a xenon lamp delivered ten flashes of 10 µs each within a 2 ms burst. A 50 ms pause separated bursts. Over 33 bursts the lamp emitted light for a total of 3.3 ms. From the start of the first burst to the end of the last, 1.666 seconds elapsed.{imai}",
+    "How far did crystallization progress in each magnetic film as the number of bursts changed? The team examined cross sections by high-resolution transmission electron microscopy and mapped the elements as a function of depth in the same sections.{imai}",
+    "@mjanneal",
+    "After 33 bursts the upper CoFeB film had crystallized. In the lower layer crystallization appeared confined to about 1 nm next to MgO. Yet TMR reached 97%. At 40 and 42 bursts almost the entire lower film had crystallized, but TMR fell. More crystalline material did not guarantee a clearer read signal.{imai}",
+    "The product of parallel resistance and area also rose. At 33 bursts the oxygen signal was concentrated in MgO. At 40 and 42 it increased in the metal layers as well. Heating in air may have oxidized the metals as crystallization progressed. At 42 bursts the upper magnetic layer’s iron peak disappeared, suggesting possible mixing with neighboring tantalum.{imai}",
+    "## Could we set a reference using the best result of 97%?",
+    "The graph in Imai’s paper shows the highest TMR among at least five devices tested at each exposure setting. The methods section gives the range at 33 bursts as 56–97%. Parallel resistance times area also varied, from 27 to 36 kΩ µm². How well could one reference current separate the states across both ranges?{imai}",
+    "The four-terminal measurement used separate leads for current and voltage to minimize the contribution from wiring. Denote junction area by A, parallel resistance times area by S and voltage by V. For voltage applied directly across the junction with negligible series resistance, the parallel current Iₚ and antiparallel current Iₐ follow these relations.{imai rev}",
+    "=mjread",
+    "Use the experimental area of 157 µm² and voltage of 10 mV. The closest pair consists of the lowest parallel current and the highest antiparallel current. The former uses the largest S, 36. For an upper bound on the latter, combine the smallest S, 27, with the lower bound on TMR.{imai}",
+    "@mjbound",
+    "At a lower bound of 56%, the parallel current is at least 43.6 µA and the antiparallel current is at most 37.3 µA. The gap is about 6.3 µA. Placing the reference midway at about 40.4 µA leaves about 3.2 µA on either side. Try reducing the TMR floor to 33%. The two bars almost coincide.{imai}",
+    "Whether the smallest S and smallest TMR occurred in the same device is unknown. This is a lower bound on separation if every device lies inside the assumed ranges. Estimating actual distribution overlap or error rates requires paired readings for each junction. The area also comes from nominal ellipse dimensions. Variations in area would change the estimate. We cannot transfer a reference current from these micrometer-scale test structures directly to a microcontroller.{imai ren}",
+    "## A reference for direction and one for current",
+    "On a chip the selection transistor and wiring add resistance. Return to the 100 and 200 Ω example. Adding 100 Ω in series with each gives the circuit 200 and 300 Ω. The junction still has 100% TMR, while the resistance increase at the terminals falls to 50%.{ren}",
+    "Renesas also reduced the offset of the sense amplifier that compares the currents. With per-chip reference adjustment, its prototype achieved random reads at over 200 MHz. The first reference, a magnetic layer, translates orientation into resistance. The second, a current, lets a circuit turn different cell resistances into consistent decisions about zeros and ones.{ren}",
+    "A useful next experiment would ask which annealing conditions narrow the resistance distributions. Hold the burst count and sample temperature history fixed, vary only the oxygen content of the atmosphere and record paired resistances on each junction. If limiting oxidation weakens both the resistance rise and TMR loss at higher exposures, we can narrow down the contributions beyond crystallization.{imai}",
+    "In a read, electron spin helps turn magnetic orientation into a current difference. Could the electrons transfer their angular momentum to a magnet and let a current reverse the storage layer?"
+  ],
+  "figures": {
+    "mjpair": {
+      "kind": "diagram",
+      "title": [
+        "同じ電圧で磁化の向きを比べる",
+        "Comparing magnetic orientations at fixed voltage"
+      ],
+      "caption": [
+        "紫は磁化、緑は読み出し電流。膜面に垂直な磁化の模式図。電流の太さは大小を表す。二枚がともに反転しても、相対的な向きは変わらない。",
+        "Purple arrows show perpendicular magnetization. Green line weights indicate relative read currents. Reversing both layers preserves the alignment. Schematic."
+      ],
+      "refs": "ike rev"
+    },
+    "mjcount": {
+      "kind": "diagram",
+      "title": [
+        "スピンを保ったまま渡れる組み合わせ",
+        "Pairings that preserve spin"
+      ],
+      "caption": [
+        "点は同じエネルギーの状態の重みを3対1とした例。線は同じ色を結ぶ組み合わせを示す。スピン以外の条件はすべて同じとした。",
+        "Dots represent an illustrative 3 to 1 weighting of states at the same energy. Lines join like spins. All other tunneling factors are held equal."
+      ],
+      "refs": "jul rev"
+    },
+    "mjsym": {
+      "kind": "diagram",
+      "title": [
+        "同じ波を受け取れるか",
+        "Is there a matching state on the other side?"
+      ],
+      "caption": [
+        "鉄からMgOへ垂直に入る多数派のΔ₁に着目した模式図。緑は波の振幅の包絡線。下段の×は右の鉄に対応する伝搬状態がないことを表す。他の対称性や斜めの入射は省いた。",
+        "Schematic of a majority Δ₁ wave at normal incidence from iron into MgO. Green shows an amplitude envelope. The cross marks a missing propagating state in the second electrode. Other symmetries and angles are omitted."
+      ],
+      "refs": "but"
+    },
+    "mjanneal": {
+      "kind": "table",
+      "title": [
+        "結晶化が進んでも比は下がる",
+        "TMR falls despite further crystallization"
+      ],
+      "args": [
+        [
+          "熱処理|Anneal",
+          "下層の結晶化|Lower film",
+          "TMR比|TMR"
+        ],
+        [
+          [
+            "処理前|As made",
+            "非晶質|Amorphous",
+            "ごく小さい|Very small"
+          ],
+          [
+            "炉で3時間|Furnace, 3 h",
+            "両層が結晶化|Both crystalline",
+            "118%"
+          ],
+          [
+            "33組|33 bursts",
+            "界面の約1 nm|≈1 nm at MgO",
+            "56–97%"
+          ],
+          [
+            "40、42組|40, 42 bursts",
+            "ほぼ全体|Nearly complete",
+            "最高値は低下|Peak falls"
+          ]
+        ]
+      ],
+      "caption": [
+        "今井らの図2〜4と測定方法を整理。上部電極に+10 mVを印加。炉は450 ℃。照射33組は素子間の範囲、40組と42組は33組に対する傾向を示す。",
+        "From Imai et al., Figs. 2–4 and Methods. Top contact at +10 mV. Furnace at 450 °C. The 33-burst entry gives the device range. Later entries show the trend relative to 33 bursts."
+      ],
+      "refs": "imai"
+    },
+    "mjbound": {
+      "kind": "trial",
+      "title": [
+        "二つの電流の間に基準を置けるか",
+        "Can a reference fit between the two currents?"
+      ],
+      "args": [
+        "TMR比の下限|Minimum TMR",
+        0,
+        120,
+        1,
+        56
+      ],
+      "caption": [
+        "10 mV、157 µm²。上はSを36、下は27 kΩ µm²とした計算。初期値は33組での下限。棒の長さが逆転すると範囲だけでは分離を保証できない。",
+        "Calculated at 10 mV and 157 µm² with S of 36 above and 27 kΩ µm² below. The initial floor is from the 33-burst test. Reversed bars mean the ranges alone cannot guarantee separation."
+      ],
+      "refs": "imai"
+    }
+  }
+}

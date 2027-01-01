@@ -1779,3 +1779,19 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [J. You et al., Tunable switching mechanisms in HfZrO₂-based tunnel junctions for high-performance synaptic arrays. Advanced Science (2026), Fig. 1 and dual switching in the Ti stack.](https://doi.org/10.1002/advs.202516478)
 
 図1の極性は原著図4、図2は図S5。図3は式1のκ＝3.66 nm⁻¹を用いた指数項のみ。Δd＝0、0.35、0.48、0.70 nmで1、12.96、33.57、168.0倍。9 Kと300 KでE＝20 meVの熱活性化電流比は1.37×10⁻¹¹。図4は原著図5の説明の電流のみで再計算（3800/780、800/0.36）。同論文の方法では百分率、本文では倍率が使われ、図3d付近の絶対抵抗の組は商が48となり2,200倍と整合しないため採用しない。896 nm²は図3c、624 nm²と約41,300 nm²は図5から。図5は1000×0.01＋0.99＝10.99の仮定計算。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第4章 第1節　MRAMは、磁石の向きをどう読み取るのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/magnetic-tunnel-junction/) ／ [English](https://features.bussei.jp/en/memory/magnetic-tunnel-junction/)
+
+- [ルネサス エレクトロニクス「高性能マイコン向けに、200MHz超の高速ランダムアクセス読み出し、10.4MB/sの高速書き換えを実現したロジック混載MRAMマクロを開発」（2024年）、高速読み出し技術。](https://www.renesas.com/ja/about/newsroom/renesas-develops-embedded-mram-macro-achieves-over-200mhz-fast-random-read-access-and-104-mbs-fast)
+- [湯浅新治・片山利一「MgO（001）トンネル障壁のトンネル磁気抵抗効果と界面状態」表面科学28、15–21（2007年）、図1と第1.2節。](https://www.jstage.jst.go.jp/article/jsssj/28/1/28_1_15/_pdf)
+- [S. Ikeda et al., A perpendicular-anisotropy CoFeB–MgO magnetic tunnel junction. Nature Materials 9, 721–724 (2010), device dimensions and TMR.](https://doi.org/10.1038/nmat2804)
+- [A. Imai et al., Ultrafast flash lamp annealing of magnetic tunnel junctions. npj Spintronics 4, 20 (2026), Figs. 2–4 and Methods, MR measurements.](https://doi.org/10.1038/s44306-026-00145-z)
+- [M. Julliere, Tunneling between ferromagnetic films. Physics Letters A 54, 225–226 (1975), spin conservation and conductance.](https://doi.org/10.1016/0375-9601(75)90174-7)
+- [W. H. Butler et al., Spin-dependent tunneling conductance of Fe|MgO|Fe sandwiches. Physical Review B 63, 054416 (2001), Figs. 7–8, 11.](https://doi.org/10.1103/PhysRevB.63.054416)
+- [産業技術総合研究所「巨大なTMR（トンネル磁気抵抗）効果の発生メカニズムを実証」（2004年11月1日）、図4。](https://www.aist.go.jp/aist_j/press_release/pr2004/pr20041101/pr20041101.html)
+- [T. Scheike et al., 631% room temperature tunnel magnetoresistance with large oscillation effect in CoFe/MgO/CoFe(001) junctions. Applied Physics Letters 122, 112404 (2023), thickness and temperature dependence.](https://doi.org/10.1063/5.0145873)
+- [大阪大学・東北大学「閃光で一瞬！スピンデバイスを作る」（2026年5月13日）、実験方法と研究成果。](https://www.tohoku.ac.jp/japanese/2026/05/press20260513-01-MTJ.html)
+
+図1は相対磁化、図2はJulliereのスピン保存を模式化。式1〜3は低抵抗基準で、原著の電流減少率とは分母が異なる。10/6−1＝2/3。図3はButlerらの垂直入射のΔ₁だけ。図4は今井らの図2〜4とMethods。33×2＋32×50＝1666 ms、実点灯33×10×10 µs＝3.3 ms。図5は式4に157 µm²、10 mVと報告された範囲を入れた下限試算。平行43.61 µA、反平行はTMR比0、33、56、60、97、120%で58.15、43.72、37.27、36.34、29.52、26.43 µA。実分布、製品電流ではない。 原著の図表は転載せず、模式図と試算を独自に作成した。

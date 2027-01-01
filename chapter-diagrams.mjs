@@ -998,7 +998,43 @@ function tjPaths(c){
   arrow(317,195,317,226,navy,3)+label(317,255,'10 + 0.99 = 10.99',navy,16)
 }
 
+function mjPair(c){
+ const panel=(x,a,b,t)=>{
+  const magnet=(y,up)=>box(x,y,95,61,'#e6e3f6',2)+
+   series(3,i=>arrow(x+18+29*i,up?y+49:y+12,x+18+29*i,up?y+12:y+49,purple,3))
+  return label(x+46,22,t,navy,16)+magnet(45,a)+magnet(141,b)+
+  box(x,106,95,35,'#f9e4ce',0)+label(x+47,130,'MgO',warm,17)+
+  arrow(x+107,45,x+107,200,sea,a===b?5:1.8)+
+  label(x+54,232,a===b?c('大電流','High current'):c('小電流','Low current'),sea,16)
+ }
+ return panel(13,true,true,c('平行','Parallel'))+panel(156,true,false,c('反平行','Antiparallel'))+panel(299,false,false,c('平行','Parallel'))+
+  label(212,259,c('上が記録層、下が参照層','Storage above, reference below'),navy,15)
+}
+function mjCount(c){
+ const panel=(x,ap)=>{
+  const pair=(a,b)=>line(x+30,60+a*36,x+154,60+b*36,a===3?navy:warm,1.8)
+  const link=ap?series(3,k=>pair(k,0)+pair(3,k+1)):series(3,k=>series(3,j=>pair(k,j)))+pair(3,3)
+  return label(x+92,24,ap?c('反平行','Antiparallel'):c('平行','Parallel'),navy,17)+
+   box(x+62,40,60,146,'#f4ede1',2)+link+
+   series(4,k=>dot(x+30,60+k*36,8,k<3?warm:navy)+dot(x+154,60+k*36,8,k<(ap?1:3)?warm:navy))+
+   label(x+92,214,ap?'3 × 1 + 1 × 3':'3 × 3 + 1 × 1',navy,16)+label(x+92,246,ap?'6':'10',sea,22)
+ }
+ return panel(14,false)+line(215,18,215,248,'#c7d6df',1)+panel(229,true)
+}
+function mjSym(c){
+ const row=(y,ap)=>label(15,y+19,ap?c('反平行','Antiparallel'):c('平行','Parallel'),navy,16,'start')+
+  box(13,y+30,116,90,'#e6e3f6',1)+box(129,y+30,171,90,'#f9e4ce',1)+box(300,y+30,117,90,'#e6e3f6',1)+
+  label(43,y+52,'Fe',navy,16)+label(215,y+52,'MgO',navy,16)+label(329,y+52,'Fe',navy,16)+
+  arrow(72,y+45,113,y+45,purple,3)+arrow(ap?400:359,y+45,ap?359:400,y+45,purple,3)+
+  line(22,y+108,408,y+108,navy,1.2,guide)+label(70,y+89,'Δ₁',navy,18)+
+  path('M21 '+(y+63)+'H129 Q181 '+(y+92)+' 300 '+(y+96),sea,3.4)+
+  (ap?line(310,y+85,331,y+107,warm,3)+line(331,y+85,310,y+107,warm,3):
+   line(300,y+96,410,y+96,sea,3.4)+label(357,y+85,'Δ₁',navy,18))
+ return row(2,false)+row(133,true)
+}
+
 const views={
+ mjpair:[mjPair,267],mjcount:[mjCount,262],mjsym:[mjSym,260],
  tjfaces:[tjFaces,275],tjwidth:[tjWidth,272],tjpaths:[tjPaths,262],
  ftstack:[ftStack,275],ftread:[ftRead,270],fttwo:[ftTwo,262],
  frcell:[frCell,306],frpulse:[frPulse,252],frcyl:[frCylinder,244],

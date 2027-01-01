@@ -403,7 +403,12 @@
           "電流で磁化を反転させるには、何が必要か",
           "書く配線と読む配線を分けると、何が変わるのか"
         ],
-        "articles": []
+        "articles": [
+          "memory-magnetic-tunnel-junction"
+        ],
+        "dates": [
+          "2027-01-01"
+        ]
       },
       {
         "id": "resistance",

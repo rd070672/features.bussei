@@ -698,5 +698,10 @@
     ["fig-tjfaces","分極を反転すると、どちらの電極に電子が集まりますか。","Which electrode attracts electrons when polarization reverses?"],
     ["fig-tjcalc","障壁の幅を変えて電流比を計算します。","Vary the barrier width to calculate the current ratio."],
     ["fig-tjarea","面積を小さくすると読み取りは楽になりますか。","Does shrinking a junction make it easier to read?"]
+  ],
+  "memory/magnetic-tunnel-junction": [
+    ["fig-mjpair","磁石が二枚とも反転したら電流は変わりますか。","What happens to the current if both magnets reverse?"],
+    ["fig-mjsym","酸化マグネシウムを通りやすい波を探ります。","Which electron waves travel farthest through magnesium oxide?"],
+    ["fig-mjbound","抵抗のばらつきから判定の余裕を計算します。","Use the spread in resistance to estimate the read margin."]
   ]
 }
