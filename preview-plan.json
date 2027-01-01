@@ -381,7 +381,12 @@
           "FeFETのしきい値が動いたら、分極も変わったのか",
           "数nmの膜を通る電流で、分極の向きがわかるのか"
         ],
-        "articles": []
+        "articles": [
+          "memory-ferroelectric-hafnia"
+        ],
+        "dates": [
+          "2027-01-01"
+        ]
       },
       {
         "id": "spin",

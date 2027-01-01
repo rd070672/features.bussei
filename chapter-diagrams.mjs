@@ -845,7 +845,38 @@ function wearTail(c){
   label(215,264,c('しきい値電圧','Threshold voltage'),navy,16)
 }
 
+function hfOxygen(c){
+ const cell=(x,opposed)=>label(x+92,26,opposed?c('打ち消し合う','Cancel'):c('足し合わさる','Add'),navy,17)+
+  box(x,43,185,152,pale,6)+series(4,j=>{
+   const y=61+j*38,sign=opposed&&j%2===1?-1:1
+   return line(x+38,y,x+116,y,navy,1.3,guide)+dot(x+20,y,8,navy)+dot(x+134,y,8,navy)+dot(x+77,y+9*sign,7,warm)+
+    arrow(x+158,y+sign*12,x+158,y-sign*12,purple,3)
+  })
+ return cell(14,false)+cell(230,true)+
+  dot(47,220,8,navy)+label(66,226,'Hf / Zr',navy,16,'start')+dot(183,220,8,warm)+label(202,226,'O',navy,16,'start')+
+  arrow(296,232,296,206,purple,3)+label(311,225,c('分極','Polarization'),purple,15,'start')
+}
+function hfAxis(c){
+ const frame=(x,d)=>label(x+97,25,d?'60°':'0°',navy,17)+
+  box(x,42,194,19,'#9aacbf',3)+box(x,199,194,19,'#9aacbf',3)+
+  box(x+10,61,174,138,'#e6e3f5',0)+label(x+97,243,d?'17 µC/cm²':'34 µC/cm²',d?sea:purple,17)
+ return frame(12,false)+frame(224,true)+arrow(109,181,109,79,purple,5)+
+  line(267,181,267,71,navy,1.7,guide)+line(267,130,355.33,130,navy,1.4,guide)+
+  arrow(267,181,355.33,130,purple,4.6)+arrow(267,181,267,130,sea,4.6)+
+  path('M267 148A33 33 0 0 1 295.58 164.5',navy,1.6)+label(293,148,'θ',navy,17)
+}
+function hfThin(c){
+ return dot(145,25,9,sea)+label(164,31,'Hf',navy,16,'start')+dot(249,25,9,purple)+label(268,31,'Zr',navy,16,'start')+
+  [6,7].map((n,j)=>{
+   const y=j*100+88
+   return label(44,y+8,j?'3 nm':'5 nm',navy,16)+
+    box(87,y-(j?21:35),330,j?42:70,pale,4)+series(10,k=>dot(108+k*32,y,11,k<n?sea:purple))+
+    label(247,y+(j?50:58),j?'Hf 70%    /    Zr 30%':'Hf 60%    /    Zr 40%',navy,16)
+  }).join('')
+}
+
 const views={
+ hfox:[hfOxygen,246],hfaxis:[hfAxis,252],hfthin:[hfThin,249],
  wearwall:[wearWall,264],wearspan:[wearSpan,242],weartail:[wearTail,280],
  qlcpeaks:[qlcPeaks,250],qlcpath:[qlcPath,234],qlctail:[qlcTail,243],
  nandcuts:[nandCuts,300],nandshape:[nandShape,228],nandwrite:[nandWrite,256],

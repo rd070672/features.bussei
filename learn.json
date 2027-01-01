@@ -678,5 +678,10 @@
     ["fig-wearwall","電子を捕まえる場所で何が変わるのでしょうか。","How does the location of an electron trap change what it does?"],
     ["fig-wearcycles","書き換え回数と欠陥の増え方を比べます。","Compare the growth of two trap populations as cycling continues."],
     ["fig-weartail","判定の境界を先に越えるセルを探します。","Find the cells that cross a read boundary first."]
+  ],
+  "memory/ferroelectric-hafnia": [
+    ["fig-hfox","酸素のずれが打ち消し合う並びを見分けます。","Which arrangements of oxygen cancel the polarization?"],
+    ["fig-hfshare","結晶粒の割合から膜の分極を見積もります。","Estimate the polarization of a film from the fraction of polar grains."],
+    ["fig-hfthin","薄くすると有利な組成も変わるのでしょうか。","Does the best composition change as the film gets thinner?"]
   ]
 }

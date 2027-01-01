@@ -1710,3 +1710,20 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [US 2024/0370206 A1 · On-die cross-temperature management for a memory device (2024), flag byte embodiments](https://patents.google.com/patent/US20240370206A1/en)
 
 図1はMicron表8の4条件。245.76×0.075＝18.432 TB/日、上限比13.33。100/Aの例は80・40 TB。電流100倍の例では0.20/2、0.30/2 V/dec。図2と3はKimらの解釈と目標しきい値の相対移動を模式化。5万回で14%の減少は図2(e)。図4は同論文図9の二つの傾きを自己規格化、千・一万・二万五千・五万回の順に界面1/7.079/15.426/27.805、膜中1/2.291/3.186/4.089。図5は一定幅を移動する仮想セル。Luoらの図7の時刻は最後の書込から測り、一万秒は2.78時間、百万秒は11.57日。別の素子の24時間保持と、ParkとShimの6.6 msの波形計算を寿命に換算しない。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第3章 第1節　HfO₂の薄膜は、どんな条件で強誘電体になるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/ferroelectric-hafnia/) ／ [English](https://features.bussei.jp/en/memory/ferroelectric-hafnia/)
+
+- [X. Gao et al. · Precise structure and polarization determination of Hf₀.₅Zr₀.₅O₂ with electron ptychography, Nature Communications 17, 2765 (2026), Figs. 1–2, Results (phase fractions, Fig. S9), Discussion and Methods](https://doi.org/10.1038/s41467-026-69514-w)
+- [東北大学金属材料研究所「酸化ハフニウム基強誘電体の基礎特性を解明」（2016年）](https://www.imr.tohoku.ac.jp/ja/news/results/detail---id-640.html)
+- [T. S. Böscke et al. · Ferroelectricity in hafnium oxide thin films, Applied Physics Letters 99, 102903 (2011), Figs. 1–2](https://doi.org/10.1063/1.3634052)
+- [J. P. B. Silva et al. · Roadmap on ferroelectric hafnia- and zirconia-based materials and devices, APL Materials 11, 089201 (2023), phase stability and electrical characterization](https://doi.org/10.1063/5.0148068)
+- [S. H. Ko, S.-E. Moon and S. M. Yoon · Synergistic impact of Al₂O₃ capping layer and deposition temperature for enhancing the ferroelectricity of undoped-HfO₂ thin films, Current Applied Physics 71, 1–8 (2025), abstract](https://doi.org/10.1016/j.cap.2024.11.016)
+- [G. Kim et al. · Thickness-dependent shift of the ferroelectric composition window in ultrathin Hf₁₋ₓZrₓO₂ thin films, Applied Surface Science, 167125 (2026), highlights and abstract](https://doi.org/10.1016/j.apsusc.2026.167125)
+- [S. S. Fields et al. · Origin of Ferroelectric Phase Stabilization via the Clamping Effect in Ferroelectric Hafnium Zirconium Oxide Thin Films, Advanced Electronic Materials (2022), §3](https://doi.org/10.1002/aelm.202200601)
+- [US 2024/0349509 A1 · Semiconductor device and method of manufacturing the same (2024), first embodiment, amorphous TiN cap](https://patents.google.com/patent/US20240349509A1/en)
+- [T. Onaya et al. · Correlation between ferroelectricity and ferroelectric orthorhombic phase of HfₓZr₁₋ₓO₂ thin films using synchrotron x-ray analysis, APL Materials 9, 031111 (2021), Figs. 1–5](https://doi.org/10.1063/5.0035848)
+- [O. Kwon et al. · Quantitative Local Probing of Polarization with Application on HfO₂-Based Thin Films, Small Methods (2021), Fig. 1a](https://doi.org/10.1002/smtd.202100781)
+
+図1はGaoらの極性層だけを抜粋した概念図。式1は同論文Methodsの変位とボルン有効電荷による近似（式番号なし）。図2は34 cos 60°＝17。図3は34fmを計算。f＝0/0.5/0.59/1でm＝1なら0/17/20.06/34、m＝0.8なら0/13.6/16.048/27.2 µC/cm²。17±2では自発分極の幅のみ反映。9視野の面積率を体積率と同一視しない。図4はKimらの結果の要約。Δγ＝0.030 J/m²は仮定で、5/3 nmで6/10 MJ/m³。図5はOnayaらの図2と本文の値。面間隔2.96×0.43＋3.01×0.57＝2.9885 Å。成膜、熱処理、測定を区別。 原著の図表は転載せず、模式図と試算を独自に作成した。

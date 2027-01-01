@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ hfborn:sub('P','s')+o('≈')+frac(i('e'),i('Ω'))+'<munder><mo>∑</mo><mi>i</mi></munder>'+sub('Z','i')+sub('δ','i'),
+ hfproj:sub('P','⊥')+eq+sub('P','s')+'<mi mathvariant="normal">cos</mi>'+i('θ'),
+ hfmean:sub('P','r')+eq+i('f')+i('m')+sub('P','s'),
+ hfenergy:i('Δ')+i('u')+eq+i('Δ')+i('g')+plus+frac(i('Δ')+i('γ'),i('t')),
  wearamp:i('A')+eq+frac(i('F'),i('H')),
  wearswing:i('S')+eq+frac(sub('V',2)+minus+sub('V',1),'<msub><mi mathvariant="normal">log</mi><mn>10</mn></msub>'+br(frac(sub('I',2),sub('I',1)))),
  wearpower:frac(i('Δ')+i('D')+br(i('N')),i('Δ')+i('D')+br(sub('N',0)))+eq+pow(br(frac(i('N'),sub('N',0))),i('α')),
@@ -167,6 +171,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ hfshare:[['全て上向き|All aligned','0','34 µC/cm²'],['平均成分が80％|80% alignment','0','34 µC/cm²']],
  wearcycles:[['界面の増加分|Interface increase','0','30×'],['膜中の増加分|Bulk increase','0','30×']],
  qlcref:[['低い状態を高く|Low read as high','0','7%'],['高い状態を低く|High read as low','0','7%'],['平均|Mean','0','7%']],
  nandpos:[['チャネルまで|Distance to channel','0','12 nm'],['しきい値の上昇|Threshold shift','0','0.50 V']],

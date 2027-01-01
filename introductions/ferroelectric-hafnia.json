@@ -1,0 +1,253 @@
+{
+  "summary": [
+    "結晶の中で原子のずれから見積もった分極は、電極で測った値の約二倍でした。酸素の並びを手掛かりに、強誘電性を引き出す膜の作り方を探ります。",
+    "Atomic shifts inside a crystal predict about twice the polarization measured at the electrodes. Follow the oxygen atoms to see how a film becomes ferroelectric."
+  ],
+  "sources": {
+    "ga": [
+      "https://doi.org/10.1038/s41467-026-69514-w",
+      "X. Gao et al. · Precise structure and polarization determination of Hf₀.₅Zr₀.₅O₂ with electron ptychography, Nature Communications 17, 2765 (2026), Figs. 1–2, Results (phase fractions, Fig. S9), Discussion and Methods"
+    ],
+    "imr": [
+      "https://www.imr.tohoku.ac.jp/ja/news/results/detail---id-640.html",
+      "東北大学金属材料研究所「酸化ハフニウム基強誘電体の基礎特性を解明」（2016年）",
+      "Tohoku University IMR · Basic properties of hafnia-based ferroelectrics (2016), orientation control (Japanese)"
+    ],
+    "first": [
+      "https://doi.org/10.1063/1.3634052",
+      "T. S. Böscke et al. · Ferroelectricity in hafnium oxide thin films, Applied Physics Letters 99, 102903 (2011), Figs. 1–2"
+    ],
+    "map": [
+      "https://doi.org/10.1063/5.0148068",
+      "J. P. B. Silva et al. · Roadmap on ferroelectric hafnia- and zirconia-based materials and devices, APL Materials 11, 089201 (2023), phase stability and electrical characterization"
+    ],
+    "ko": [
+      "https://doi.org/10.1016/j.cap.2024.11.016",
+      "S. H. Ko, S.-E. Moon and S. M. Yoon · Synergistic impact of Al₂O₃ capping layer and deposition temperature for enhancing the ferroelectricity of undoped-HfO₂ thin films, Current Applied Physics 71, 1–8 (2025), abstract"
+    ],
+    "win": [
+      "https://doi.org/10.1016/j.apsusc.2026.167125",
+      "G. Kim et al. · Thickness-dependent shift of the ferroelectric composition window in ultrathin Hf₁₋ₓZrₓO₂ thin films, Applied Surface Science, 167125 (2026), highlights and abstract"
+    ],
+    "clamp": [
+      "https://doi.org/10.1002/aelm.202200601",
+      "S. S. Fields et al. · Origin of Ferroelectric Phase Stabilization via the Clamping Effect in Ferroelectric Hafnium Zirconium Oxide Thin Films, Advanced Electronic Materials (2022), §3"
+    ],
+    "pat": [
+      "https://patents.google.com/patent/US20240349509A1/en",
+      "US 2024/0349509 A1 · Semiconductor device and method of manufacturing the same (2024), first embodiment, amorphous TiN cap"
+    ],
+    "ald": [
+      "https://doi.org/10.1063/5.0035848",
+      "T. Onaya et al. · Correlation between ferroelectricity and ferroelectric orthorhombic phase of HfₓZr₁₋ₓO₂ thin films using synchrotron x-ray analysis, APL Materials 9, 031111 (2021), Figs. 1–5"
+    ],
+    "pund": [
+      "https://doi.org/10.1002/smtd.202100781",
+      "O. Kwon et al. · Quantitative Local Probing of Polarization with Application on HfO₂-Based Thin Films, Small Methods (2021), Fig. 1a"
+    ]
+  },
+  "ja": [
+    "## 原子の位置から予想した分極は、電極で測った値の二倍",
+    "メモリに使いたい薄膜の結晶粒を、電子顕微鏡で一つずつ調べたら、電源を切った後にどれほど大きな信号が残るか、予想できるだろうか。2026年にガオらが報告した厚さ5 nmの酸化物では、結晶の中の原子の位置から見積もった分極は34±4 µC/cm²。ところが、電圧をかけて戻す電気測定で得た値は約16 µC/cm²だった。半分ほどしかない。残りはどこへ行ったのか。{ga}",
+    "分極は、物質の中で正の電荷と負の電荷の中心がどれだけずれたかを、向きも含めて表す。正負が対になった電荷の大きさに、負から正へ測った距離を掛けると電気双極子モーメントになる。それぞれの向きを保ったまま足し合わせ、体積で割った量が分極だ。電荷に長さを掛けて体積で割るので、単位には面積あたりの電荷が残る。{map}",
+    "ここで登場する二酸化ハフニウム、化学式でHfO₂、通称ハフニアは、すでにトランジスタの電極の下で絶縁膜に使われてきた。通常の絶縁膜では電圧をかけると大きく分極し、電圧を取り去ると元に戻る。ところが薄膜の作り方によっては、電圧を切っても分極が残る。しかも、反対向きの電圧をかけると、残る分極の向きまで入れ替えられる。これが強誘電体のメモリに使える性質だ。{imr first map}",
+    "ガオらが調べたのはハフニウムの半分をジルコニウムに置き換えたHf₀.₅Zr₀.₅O₂だ。以下では、置き換える割合を変えたものも含めてHZOと呼ぶ。冒頭の二つの数字の違いを解く手掛かりは、顕微鏡の視野を一つの結晶粒から隣の粒へと広げたところにある。{ga}",
+    "## 酸素の位置を見ないと、向きが決まらない",
+    "室温、常圧で安定な大きなハフニア結晶は単斜晶で、結晶の軸の一組が斜めに交わる。原子の位置をある一点について反転させると同種の原子が重なる。この反転の中心がある限り、結晶全体として一方向に分極することはできない。薄膜に現れる正方晶にも、通常の高温相と同じ構造なら反転の中心がある。{first map}",
+    "三本の軸が直角に交わり、長さはそれぞれ違う直方晶には、酸素の並び方によって性質の異なるものがある。メモリでよく調べられるのは、結晶の対称性を示す空間群の記号でPca2₁と書く構造だ。ハフニウムやジルコニウムの列を基準に酸素の列を見ると、分極を担う層と、ずれの小さい層が交互に現れる。{ga map}",
+    "分極を担う層だけを順に拾っていこう。酸素のずれが同じ向きに続けば、層ごとの分極が足し合わされる。一層おきに向きが反対なら、一つ一つのずれは大きくても、全体では打ち消し合う。図では、負の電荷を持つ酸素が動く側と、分極の矢印が向く側にも注目してほしい。{ga}",
+    "@hfox",
+    "重い金属原子の列は電子顕微鏡で目立つ。軽い酸素は見えにくい。ガオらは基板の上に育てた膜から下地の層を溶かし去り、膜を浮かせて観察用の網にすくい取った。薄い膜を上から見れば、電子線が通り抜ける間に、別の結晶粒の像が重なるのを減らせる。{ga}",
+    "少しずつ照らす場所をずらして電子線の回折模様を記録し、重なり合う領域で同じ原子配列を再現するように像を計算する。電子線タイコグラフィーと呼ばれる方法だ。得られた像の分解能は約25 pm。1 pmは1 nmの千分の一である。極性のある層で測った金属と酸素の相対的なずれは56±6 pmだった。{ga}",
+    "冒頭の34±4 µC/cm²は、この変位から求めた強誘電性の直方晶の自発分極だ。原子が動くと周囲の電子の分布も変わる。そこで、原子を動かしたときに分極がどれだけ変わるかを表すボルン有効電荷を使う。反転対称な配置からの原子ごとの変位をδᵢ、電気素量eを単位とした有効電荷をZᵢ、単位胞の体積をΩとすると、一方向の分極は次のように近似できる。{ga}",
+    "=hfborn",
+    "長さに電荷を掛けて体積で割る計算だ。電荷の符号が反対の原子が逆向きにずれると、分極への寄与は同じ向きになる。なお、今回の像からは、個々の金属の位置にいるのがハフニウムかジルコニウムかまでは区別できなかった。{ga}",
+    "## 九つの視野から、電極で読む値を予想する",
+    "研究チームが九つの視野を合わせて調べると、強誘電性の直方晶が占める割合は約50％だった。反対向きのずれが打ち消し合う直方晶が約21％、単斜晶が約23％を占めていた。分極の大きな粒を一つ選んで測れば、残りの部分は計算に入ってこない。これに対して、電極は下にある粒すべての影響を受ける。{ga}",
+    "もう一つ、電極からは見えにくい向きがある。分極が膜に垂直なら、その端に現れる電荷を上と下の電極で受けることができる。分極が膜と平行なら、電荷は粒の横に現れる。そこで、同じ大きさの分極を持つ二つの粒を違う角度で電極の間に置いてみよう。{imr map}",
+    "@hfaxis",
+    "膜の法線、つまり膜に垂直な方向と、分極の向きがなす角をθとする。一粒の自発分極の大きさをPₛとすれば、電極の面に垂直な成分は次のようになる。",
+    "=hfproj",
+    "角度が60度なら電極に効く成分は半分の17 µC/cm²になる。さらに、真上を向く粒と真下を向く粒が同じ面積ずつ残れば、個々の粒が大きく分極していても、差し引きはゼロになる。電圧を切ったときにどちらの向きがどれだけ残るかも測らなければならない。{map}",
+    "試しに、強誘電性の粒が膜の表から裏まで貫き、電極の面積のうち割合fを占めるとする。その粒だけについて、電圧を戻した後の角度の余弦を、粒の面積で重みを付けて平均し、mと置く。ほかの部分で分極が相殺され、電極が表面の電荷を完全に補うとき、膜全体の残留分極Pᵣは次のように見積もれる。",
+    "=hfmean",
+    "下の図で、まず顕微鏡で見た約50％を使おう。分極の向きをすべて真上にそろえた場合と、傾きや反対向きの粒のために有効な成分が八割まで減った場合を比べる。",
+    "@hfshare",
+    "全部がそろえば17 µC/cm²、八割なら13.6 µC/cm²だ。最初の値は電気測定の約16にかなり近い。自発分極の±4だけを考えても、予想値は17±2 µC/cm²になる。小さな結晶粒の中の分極が半減したと考えなくても、膜全体の数字の大きさを説明できそうだ。{ga}",
+    "ただし、割合を約59％に上げて八割のままでも、約16が得られる。観察用に下地を外した膜と、上下から電極で挟んだ膜では、力のかかり方も違う。九つの視野が電極全体を代表する保証もない。数値が合うことと、どの粒がどこまで反転したかを言い当てることには、まだ隔たりがある。{ga clamp}",
+    "## 5 nmで選んだ組成は、3 nmでもよいか",
+    "もっと強誘電性の粒を増やすにはどうしたらよいか。2011年、ベスケらがハフニア薄膜の強誘電性を報告したとき、添加したのはシリコンだった。結晶化するときに上からも膜を押さえると、単斜晶ができにくくなった。直方晶の現れた膜では、電界を取り去っても10 µC/cm²を超える分極が残った。{first}",
+    "あえて金属元素を置き換えない方法もある。コらはハフニアの上に酸化アルミニウムの膜を重ね、ハフニアを成長させる温度を220〜280 ℃の範囲で変えた。260 ℃を下回る条件で、正負二方向の残留分極の差が20 µC/cm²を超えた。ジルコニウムを入れることは、強誘電性を引き出すための必須条件ではない。{ko}",
+    "ここでいう差は、正負で同じ大きさなら片側の残留分極の二倍になる。論文の表にある2Pᵣの値が20なら、片側は10だ。この区別をしないで冒頭の約16と比べれば、大小関係まで取り違えてしまう。{ko ga}",
+    "ジルコニウムを入れる利点の一つは、単斜晶になりやすい組成と、正方晶になりやすい組成の間を少しずつ探れることだ。しかも、どこを探せばよいかは膜の厚さで変わる。2026年にキムらは、原子層堆積法で膜厚と金属の組成比を別々に変えた。同じ厚さの中で、どの組成が有利だったかに注目しよう。{win map}",
+    "@hfthin",
+    "厚さ5 nmでは、金属原子のうちジルコニウムが四割の組成で良い結果が得られた。3 nmまで薄くすると、強い分極反転を示す組成は三割の側に移った。ジルコニウムの多い側では、膜を薄くするほど正方晶が有利になるという解釈だ。この比は、調べた成膜条件と組成の中での最適値である。{win}",
+    "厚さの効き方を見積もるため、直方晶と正方晶のどちらかだけからなる平らな膜を考えよう。両者の自由エネルギーの差を、直方晶から正方晶を引く順にとる。膜内部の体積あたりの差をΔg、上下二つの界面の面積あたりの差を合計してΔγ、膜厚をtとする。膜の面積を掛けた界面の寄与を膜全体の体積で割ると、体積あたりの差Δuはこうなる。{win map}",
+    "=hfenergy",
+    "Δgの単位はJ/m³、Δγの単位はJ/m²だ。右辺が負なら、この二相のうち直方晶が有利になる。仮に直方晶の界面の方が両面合わせて0.030 J/m²だけ不利なら、その分の上乗せは5 nmで6 MJ/m³、3 nmで10 MJ/m³に増える。内部で8 MJ/m³有利だったとしても、3 nmでは順位が逆転する。{win}",
+    "これは差の符号が入れ替わる例を示すための仮の数字だ。二つの界面の寄与が同じように厚さで効いても、どちらの相と電極との接触が有利かは組成で変わり得る。しかも、本物の膜には単斜晶になる道もある。熱処理の限られた時間にどの結晶の芽が生まれ、どの形に変わりやすいかも効く。{win first map}",
+    "## 上の電極を、いつ載せるか",
+    "正方晶が単斜晶に変わるには、結晶の体積が増え、隣り合う面が互いにずれる必要がある。すでに電極で上下を挟まれていれば、自由に変形できる場合とは事情が違う。ところが電極を載せると、酸素が膜から電極に移ることもある。力と化学反応をどう見分けようか。{first ald}",
+    "フィールズらは、上下の電極に窒化タンタルを使い、熱処理のときに上の電極がある場合とない場合を比べた。加熱中に上の電極があった方が、冷却後に膜を面内の二方向に引く応力が大きく、強誘電性の直方晶の割合も大きかった。結晶粒の大きさや酸素の量、結晶化が始まる温度には、上の電極の有無に応じた明瞭な差は見いだせなかった。{clamp}",
+    "少なくとも、この試料では力による拘束が有力な説明になる。一方、膜全体の酸素量に差が見えない場合でも、電極のすぐ近くで酸素が足りない場所の分布まで等しいとは言えない。電極の材料を変えたら、同じ比較をやり直す必要がある。{clamp ald}",
+    "製造工程では、その拘束を積極的に使う提案もある。2024年に公開された特許出願には、結晶になる前のHZOに厚さ1〜4 nmの非晶質の窒化チタンを重ね、熱処理で生じる応力を利用して結晶の向きをそろえる例がある。膜に力を加える工程を設計した例であり、量産メモリの全セルで向きがそろったという実績は、この記載からは分からない。{pat}",
+    "## 同じ一分間の加熱でも、出発点が違う",
+    "電極をそろえても、膜の成長中に結晶の芽がすでにできていれば、加熱の効果は変わる。オナヤらは厚さ10 nm、ハフニウムとジルコニウムの比が約43対57の膜を窒化チタンで挟んだ。膜を一層ずつ成長させるとき、片方は水蒸気で、もう片方は酸素をプラズマにして酸化した。両者とも成膜温度は300 ℃だ。{ald}",
+    "成膜したままの膜を電子顕微鏡で調べると、プラズマを使った方には大きさ約5 nmの微結晶がすでに見えた。水蒸気を使った方は、ほとんどが非晶質だった。ここから窒素中で一分間熱処理すると、初めにあった違いは大きくなるだろうか、小さくなるだろうか。{ald}",
+    "@hfheat",
+    "300 ℃では両者の差は5 µC/cm²。400 ℃では水蒸気で作った膜も十分に結晶化し、差は2 µC/cm²に縮まる。試料数やばらつきが分からなければ、最後の2の差の有意性は判断しにくい。それでも、すでに配線を作り込んでいて高温にさらしにくい工程なら、300 ℃の段階でどこまで反転できるかが材料選びの目安になる。{ald map}",
+    "注意したいのは、結晶化した部分がすべて強誘電性になるわけではないことだ。放射光のX線で測ると、直方晶の特定の面からの回折が、正方晶や立方晶の別の面からの回折と重なる。ピーク一つの高さを測るだけでは、直方晶の割合は読み取れない。{ald}",
+    "そこで研究チームは、ピークの位置から原子面どうしの間隔を調べた。直方晶の面間隔を両端の組成の値から直線で近似すると、HfO₂の2.96 ÅとZrO₂の3.01 Åを43対57で重み付けして約2.99 Åになる。プラズマを使い400 ℃で加熱した膜の測定値も2.99 Åだった。直方晶が増えたという説明に合うが、応力でも面間隔は動く。ここで酸素の位置まで調べた冒頭の実験が意味を持つ。{ald ga}",
+    "## 向きが変わった証拠を、二度目の電流に探す",
+    "結晶の像に分極の向きが見えても、それを電圧で反転できるかはまだ分からない。あらかじめ負の電圧をかけ、次に同じ正の電圧パルスを二度続けて加える。一度目には分極が反転して電極の電荷が入れ替わる。反転しきっていれば二度目にはその電流がない。二回の電流の差を時間について積分すれば、反転に伴って電極を出入りした電荷を見積もれる。{pund map}",
+    "負の側でも同じことを試すのがPUND法だ。絶縁膜を通り抜ける漏れ電流や、欠陥に電子が捕まることで流れる電流が二回で同じとは限らない。間隔を変えても差が残るか、正負を入れ替えたときに符号も反転するかを確かめる。原子のずれと電荷の移動を、別々の測定で照らし合わせるのである。{pund map}",
+    "冒頭の約二倍の差は、強誘電性の結晶が視野のおよそ半分を占めたことから、かなりのところまで説明できた。ハフニアを記録に使う条件は、組成、厚さ、電極での拘束と加熱の順序を選んで、極性を持つ結晶を残し、さらに電極の方向に分極を反転できるようにすることだ。{ga win clamp ald}",
+    "次は、厚さ5 nmと3 nmのそれぞれでジルコニウムを三割と四割にした四つの膜を作り、電極と熱処理をそろえてみたい。結晶の向きと割合から予想した順位が、二度のパルスの差から求めた順位と一致するだろうか。そして、たった一個の小さなコンデンサから、このわずかな電荷の差をどう取り出して0か1かを決めるのだろう。"
+  ],
+  "en": [
+    "## Atomic positions predict twice the polarization seen at the electrodes",
+    "Could we look at the grains of a candidate memory film under an electron microscope and predict how much signal would remain with the power off? In a 5 nm oxide reported by Gao and colleagues in 2026, atomic positions within a crystal gave a polarization of 34 ± 4 µC/cm². An electrical measurement that swept the voltage up and back gave about 16 µC/cm². Where did the other half go?{ga}",
+    "Polarization tells us how far the centres of positive and negative charge in a material are displaced from each other, and in which direction. For a pair of opposite charges, multiply the magnitude of one charge by the displacement from negative to positive to get the electric dipole moment. Add the moments as vectors and divide by volume to get polarization. Charge times length divided by volume leaves units of charge per area.{map}",
+    "Hafnium dioxide, HfO₂ or hafnia, already serves as an insulator under transistor gates. In a conventional dielectric film it polarizes strongly under voltage and returns to its original state when the voltage is removed. Depending on how we make the film, however, polarization can persist at zero voltage. Applying a voltage of the opposite sign can even reverse the polarization that remains. This is the property a ferroelectric memory needs.{imr first map}",
+    "Gao and colleagues studied Hf₀.₅Zr₀.₅O₂, in which zirconium replaces half the hafnium. We will use HZO for this material and its relatives with other proportions of zirconium. A clue to the two different numbers emerges when we widen the field of view to take in neighbouring grains.{ga}",
+    "## Oxygen positions reveal the direction",
+    "A large hafnia crystal at room temperature and ambient pressure favours the monoclinic structure. Two of its axes meet at an oblique angle. Invert the atomic positions about a particular point and each atom lands on an atom of the same kind. Such a centre of inversion rules out a net spontaneous polarization in one direction. The usual high-temperature tetragonal structure, which can also occur in thin films, has an inversion centre too.{first map}",
+    "The orthorhombic family has three unequal axes at right angles. Its electrical properties depend on how oxygen atoms are arranged. A structure of particular interest for memory has the space-group symbol Pca2₁. Looking at oxygen columns relative to hafnium and zirconium columns, we see polar layers alternating with layers where the displacement is small.{ga map}",
+    "Pick out just the polar layers in order. Oxygen displacements in the same direction let successive layers add to the polarization. If alternate displacements point in opposite directions, even large shifts can cancel. Compare the direction in which negatively charged oxygen moves with the polarization arrows in the diagram.{ga}",
+    "@hfox",
+    "The heavy metal atoms stand out in an electron microscope. Light oxygen is harder to see. Gao and colleagues dissolved the layer underneath the film they had grown on a substrate and lifted the floating membrane onto a grid. Looking down through such a thin membrane reduces the chance that the beam will meet different grains superimposed along its path.{ga}",
+    "The researchers recorded diffraction patterns as they moved the beam in small steps. They reconstructed an image by requiring the same arrangement of atoms in the overlapping regions. This technique, electron ptychography, gave a resolution of about 25 pm. A picometre is a thousandth of a nanometre. In the polar layers they measured a relative displacement of 56 ± 6 pm between metal and oxygen.{ga}",
+    "The 34 ± 4 µC/cm² we started with is the spontaneous polarization of the ferroelectric orthorhombic phase estimated from this displacement. Moving an atom also redistributes electrons around it. The Born effective charge describes how much polarization changes as the atom moves. Let δᵢ be the displacement of atom i from a centrosymmetric reference, Zᵢ its effective charge in units of the elementary charge e, and Ω the unit-cell volume. Along one direction the estimate is given by the following expression.{ga}",
+    "=hfborn",
+    "Again we multiply length by charge and divide by volume. When atoms of opposite charge move in opposite directions, their contributions add. One detail the images could not resolve was whether an individual metal site held hafnium or zirconium.{ga}",
+    "## Predicting an electrical measurement from nine fields of view",
+    "Across nine fields of view, about 50% of the area was ferroelectric orthorhombic. Orthorhombic regions with opposing displacements accounted for about 21% and monoclinic regions for about 23%. Picking a grain with a large polarization leaves the rest out of the calculation. The electrode responds to all the grains underneath it.{ga}",
+    "The electrodes are also more sensitive to some directions than to others. When polarization points straight through the film, the top and bottom electrodes can screen the charges at the ends. When it lies in the plane, the charges appear on the sides of a grain. Place two grains with equal polarization magnitudes between electrodes at different angles.{imr map}",
+    "@hfaxis",
+    "Let θ be the angle between the polarization and the film normal, the line perpendicular to the film. For a grain with spontaneous polarization of magnitude Pₛ, the component normal to the electrode surface is as follows.",
+    "=hfproj",
+    "At 60 degrees the electrode sees half the magnitude, or 17 µC/cm². And if equal areas end up pointing straight up and straight down, the net result is zero even when every grain is strongly polarized. We need to know how many grains retain each direction when the voltage returns to zero.{map}",
+    "Suppose ferroelectric grains run through the film from top to bottom and occupy a fraction f of the electrode area. Over just these grains, take the area-weighted mean of the cosine of the angle after removing the voltage. Call this m. If the rest contributes no net polarization and the electrodes perfectly screen the surface charge, we can estimate the film's remanent polarization Pᵣ as follows.",
+    "=hfmean",
+    "Start with the 50% seen in the microscope. Compare perfect upward alignment with a case where tilted or reversed grains reduce the net component to 80%.",
+    "@hfshare",
+    "Perfect alignment gives 17 µC/cm² and the 80% case gives 13.6 µC/cm². The first comes close to the electrical result of about 16. Propagating just the ±4 in spontaneous polarization gives 17 ± 2 µC/cm². We can account for the scale of the film measurement without requiring the local polarization inside a grain to halve.{ga}",
+    "Yet a fraction of about 59% with the alignment still at 80% also gives about 16. A film released from its substrate for microscopy and a film between two electrodes experience different mechanical constraints. Nine fields of view may not represent the full electrode area either. Matching the number still leaves open which grains actually switched and how far.{ga clamp}",
+    "## Will the composition chosen at 5 nm work at 3 nm?",
+    "How can we increase the proportion of ferroelectric grains? In 2011, when Böscke and colleagues reported ferroelectricity in thin hafnia films, their additive was silicon. Capping the film during crystallization inhibited the formation of the monoclinic phase. A film with the orthorhombic phase retained more than 10 µC/cm² of polarization after the field was removed.{first}",
+    "It is also possible to leave the hafnium sites undoped. Ko and colleagues used an aluminium oxide cap on hafnia and varied the hafnia deposition temperature from 220 to 280 °C. Below 260 °C the separation between the positive and negative remanent polarizations exceeded 20 µC/cm². Ferroelectricity can emerge without adding zirconium.{ko}",
+    "For two equal and opposite polarizations, this separation is twice the remanent polarization on one branch. If a paper lists 20 for 2Pᵣ, the magnitude on one branch is 10. Overlooking this distinction could reverse the comparison with the value of about 16 at the start.{ko ga}",
+    "One advantage of zirconium is that we can explore the interval between compositions that favour the monoclinic phase and those that favour the tetragonal phase in small steps. Where to look depends on thickness. In 2026 Kim and colleagues used atomic layer deposition to vary thickness and the metal ratio independently. Look for the composition that worked best within each thickness group.{win map}",
+    "@hfthin",
+    "At 5 nm a composition with zirconium on 40% of the metal sites performed well. At 3 nm the strongest switching moved towards 30% zirconium. The authors interpret this as increasing stability of the tetragonal phase on the zirconium-rich side as the film thins. These optima apply to the process and compositions tested.{win}",
+    "To see how thickness enters, consider a flat film made entirely of one phase, either orthorhombic or tetragonal. Take free-energy differences in the order orthorhombic minus tetragonal. Let Δg be the difference per volume in the interior, Δγ the sum of the differences per area at the two interfaces, and t the thickness. Multiply the interfacial term by area and divide by film volume to obtain the total difference per volume, Δu.{win map}",
+    "=hfenergy",
+    "The units of Δg are J/m³ and those of Δγ are J/m². A negative result favours the orthorhombic phase in this comparison. Suppose its two interfaces together cost an extra 0.030 J/m². That adds 6 MJ/m³ at 5 nm but 10 MJ/m³ at 3 nm. Even an advantage of 8 MJ/m³ in the interior would be overturned at 3 nm.{win}",
+    "These numbers illustrate a change of sign. The same thickness scaling can apply while the phase that makes the more favourable contact with an electrode changes with composition. Real films also have a route into the monoclinic phase. It matters which nuclei form and which transformations can take place in the time allowed by the heat treatment.{win first map}",
+    "## When does the top electrode go on?",
+    "A transformation from tetragonal to monoclinic requires a volume expansion and a shear of the lattice. Two electrodes can restrict that deformation. But adding an electrode can also draw oxygen out of the film. How can we tell mechanical constraint from chemistry?{first ald}",
+    "Fields and colleagues used tantalum nitride electrodes and compared anneals with and without the top electrode in place. With the top electrode present during heating, the films had higher biaxial tensile stress in the plane after cooling and a larger fraction of ferroelectric orthorhombic material. The researchers detected no clear differences in grain size, oxygen content or crystallization temperature associated with the presence of the top electrode.{clamp}",
+    "Mechanical constraint is a strong candidate in these samples. A similar overall oxygen content can still conceal different distributions of oxygen vacancies close to the electrode. Changing electrode materials calls for a fresh comparison.{clamp ald}",
+    "One proposed fabrication process puts that constraint to use. A patent application published in 2024 describes covering HZO before crystallization with 1 to 4 nm of amorphous titanium nitride. Stress developed during heat treatment is intended to promote a preferred orientation. The example describes a process for applying stress. It leaves open how well grains would align across the cells of a production memory.{pat}",
+    "## One minute of heating, two different starting points",
+    "Even with the same electrodes, the effect of heating can depend on whether crystal nuclei already exist. Onaya and colleagues sandwiched 10 nm films with a hafnium-to-zirconium ratio of about 43 to 57 between titanium nitride electrodes. They grew the films layer by layer using water vapour as the oxidant in one case and oxygen plasma in the other. Both films grew at 300 °C.{ald}",
+    "Electron microscopy of the as-grown films showed crystallites about 5 nm across in the plasma-grown film. The film made with water vapour was largely amorphous. Would a minute of annealing in nitrogen widen or narrow that initial difference?{ald}",
+    "@hfheat",
+    "At 300 °C the gap was 5 µC/cm². By 400 °C the film made with water vapour had crystallized fully too, narrowing the gap to 2 µC/cm². Assessing the significance of those last two units would require sample counts and scatter. If interconnects already in place limit the temperature, the amount of switching available at 300 °C can guide the choice of process.{ald map}",
+    "Some crystalline regions can still be nonpolar. In synchrotron X-ray measurements, diffraction from one set of orthorhombic planes overlaps reflections from other planes of the tetragonal and cubic phases. The height of a single peak cannot tell us the orthorhombic fraction.{ald}",
+    "The team therefore used the peak position to examine the spacing between planes. A linear estimate for the orthorhombic spacing weights 2.96 Å for HfO₂ and 3.01 Å for ZrO₂ in the ratio 43 to 57, giving about 2.99 Å. The plasma-grown film annealed at 400 °C also gave 2.99 Å. That fits an increase in the orthorhombic fraction, though stress can shift the spacing too. Here we see the value of resolving oxygen positions in the first experiment.{ald ga}",
+    "## What the second pulse tells us about switching",
+    "Seeing a polar arrangement leaves one question. Can a voltage reverse it? Start with a negative voltage and then apply two identical positive pulses. On the first pulse, polarization reverses and charge flows to and from the electrodes. If switching is complete, that current is absent on the second pulse. Integrating the difference between the two currents over time gives an estimate of the charge exchanged during reversal.{pund map}",
+    "Repeat the test with the opposite polarity and we have the positive-up-negative-down sequence, or PUND. Leakage through the film and currents due to electrons getting trapped at defects may differ between pulses. Check whether the difference persists as the delay changes and whether it reverses sign when the polarities are swapped. Independent measurements can then connect atomic displacement with charge flow.{pund map}",
+    "The ferroelectric phase covering about half the imaged area goes a long way towards explaining the factor of two we started with. To use hafnia for memory we need a composition, thickness, electrode constraint and heating sequence that preserve polar crystals and allow the component of polarization normal to the electrodes to switch.{ga win clamp ald}",
+    "For a follow-up test, make four films with 30% and 40% zirconium at both 5 and 3 nm. Keep the electrodes and heat treatment the same. Does the ranking predicted from crystal orientations and phase fractions match the one inferred from the difference between pulses? And how do we extract that tiny charge difference from a single small capacitor to decide between zero and one?"
+  ],
+  "figures": {
+    "hfox": {
+      "kind": "diagram",
+      "title": [
+        "酸素のずれが足し合わさる場合と、打ち消し合う場合",
+        "When oxygen displacements add and when they cancel"
+      ],
+      "caption": [
+        "金属の位置を紺、酸素を橙、基準位置を破線で示す。分極を担う層を抜き出した模式図。矢印は分極の向きで、負の酸素イオンのずれと逆を向く。",
+        "Navy marks metal sites, orange marks oxygen and dashed lines mark reference positions. Only the layers with large shifts are shown. Arrows indicate polarization, opposite to the shift of negative oxygen ions."
+      ],
+      "refs": "ga map"
+    },
+    "hfaxis": {
+      "kind": "diagram",
+      "title": [
+        "電極に垂直な分極はどれだけか",
+        "Tilting a grain reduces the normal component"
+      ],
+      "caption": [
+        "灰色は上下の電極。紫の分極の長さは一定。右の緑の矢印は電極面に垂直な成分で、60度では元の半分。",
+        "Grey bars represent the electrodes. Purple arrows have the same length. The green arrow on the right shows the normal component, halved at 60°."
+      ],
+      "refs": "imr map"
+    },
+    "hfshare": {
+      "kind": "trial",
+      "title": [
+        "強誘電性の粒が占める面積を変える",
+        "Change the area occupied by ferroelectric grains"
+      ],
+      "args": [
+        "強誘電性の面積率|Ferroelectric area fraction",
+        0,
+        100,
+        1,
+        50
+      ],
+      "caption": [
+        "結晶の自発分極は中心値の34 µC/cm²に固定。電極に垂直な平均成分を100％と80％に仮定した試算。後者の80％は測定値ではない。",
+        "The crystal polarization is fixed at the central value of 34 µC/cm². The mean normal components of 100% and 80% are model assumptions. The 80% value is illustrative."
+      ],
+      "refs": "ga"
+    },
+    "hfthin": {
+      "kind": "diagram",
+      "title": [
+        "膜を薄くすると、組成の最適値が動いた",
+        "Thinner films favoured more hafnium"
+      ],
+      "caption": [
+        "キムらの成膜条件での比較。色を塗った十個の点は金属の比だけを表す。原子の並びや個数の実測像ではない。",
+        "Results for the process used by Kim and colleagues. The ten dots encode only the ratio of the two metals. Positions are schematic."
+      ],
+      "refs": "win"
+    },
+    "hfheat": {
+      "kind": "table",
+      "title": [
+        "熱処理後の正負の分極の差",
+        "Separation between remanent polarizations after annealing"
+      ],
+      "caption": [
+        "いずれもTiN電極、HZO 10 nm、金属比43対57。窒素中で1分間加熱。初期状態の10 kHzの履歴曲線から求めた2PᵣをµC/cm²で示す。示した値に誤差幅は付されていない。",
+        "TiN electrodes, 10 nm HZO, Hf to Zr ratio 43 to 57. One minute in nitrogen. Values are 2Pᵣ in µC/cm² from initial loops at 10 kHz. No uncertainty is quoted for these values."
+      ],
+      "args": [
+        [
+          "熱処理|Anneal",
+          "水蒸気|Water vapour",
+          "酸素プラズマ|Oxygen plasma"
+        ],
+        [
+          [
+            "300 ℃|300 °C",
+            "24",
+            "29"
+          ],
+          [
+            "400 ℃|400 °C",
+            "33",
+            "35"
+          ]
+        ]
+      ],
+      "refs": "ald"
+    }
+  }
+}

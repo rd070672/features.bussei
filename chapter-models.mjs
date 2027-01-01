@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'hfshare':{
+   const a=34*v/100,b=a*0.8
+   return [[v+'%',a.toFixed(1)+' µC/cm²',b.toFixed(1)+' µC/cm²'],[v,v*0.8]]
+  }
   case 'wearcycles':{
    const a=(v/1000)**0.85,b=(v/1000)**0.36
    return [[v.toLocaleString('en-US'),a.toFixed(2)+'×',b.toFixed(2)+'×'],[a*100/30,b*100/30]]
