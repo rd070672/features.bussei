@@ -1,0 +1,296 @@
+{
+  "summary": [
+    "写真を長く残すには向きが変わりにくい磁石が要ります。その磁石に書き込める一瞬を、円盤の動きと温度の変化から探ります。",
+    "A photo needs magnets that resist reversal. Follow a moving disk as it cools to find the brief interval when the write head can turn them."
+  ],
+  "sources": {
+    "map": [
+      "https://www.kiroku.riec.tohoku.ac.jp/tmrc/files/A3.pdf",
+      "P.-O. Jubert et al., Thermal footprint measurements for heat assisted magnetic recording. TMRC, A3, §§I–II and Fig. 1, Western Digital."
+    ],
+    "sg": [
+      "https://www.seagate.com/innovation/hamr/",
+      "Seagate, Heat-assisted magnetic recording (HAMR), laser heating and cooling timescale."
+    ],
+    "cap": [
+      "https://www.seagate.com/ca/en/stories/articles/seagate-delivers-industrys-highest-capacity-hard-drives-with-next-generation-mozaic-4/",
+      "Seagate, Next-generation Mozaic 4+ platform, press release (3 March 2026), 44 TB shipments."
+    ],
+    "media": [
+      "https://doi.org/10.1201/b20044-7",
+      "K. Hono and Y. K. Takahashi, L1₀-FePt granular films for heat assisted magnetic recording media. Ultrahigh-Density Magnetic Recording, Ch. 5 (2016)."
+    ],
+    "well": [
+      "https://doi.org/10.1002/pssa.201329106",
+      "D. Weller et al., L1₀ FePtX–Y media for heat-assisted magnetic recording. Physica Status Solidi A (2013), granular films and writer field."
+    ],
+    "mry": [
+      "https://arxiv.org/abs/physics/0411020",
+      "O. N. Mryasov et al., Temperature dependent magnetic properties of FePt. Effective spin Hamiltonian model, arXiv:physics/0411020 (2004)."
+    ],
+    "bar": [
+      "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2015/EECS-2015-106.html",
+      "S. Bhargava, Heat-Assisted Magnetic Recording. Fundamental Limits to Inverse Electromagnetic Design. UC Berkeley, EECS-2015-106 (2015), Eqs. 2.1–2.4."
+    ],
+    "win": [
+      "https://doi.org/10.1063/1.5123556",
+      "O. Muthsam et al., Write head design for curvature reduction in heat-assisted magnetic recording by topology optimization. Journal of Applied Physics 126, 143906 (2019), effective recording time window."
+    ],
+    "grad": [
+      "https://pure.york.ac.uk/portal/en/publications/magnetic-properties-of-granular-l10-fept-films-for-heat-assisted-/",
+      "C. Papusoi et al., Magnetic properties of granular L1₀ FePt films for heat-assisted magnetic recording (HAMR) applications (2021). Temperature gradients and grain distributions."
+    ],
+    "og": [
+      "https://doi.org/10.1080/14686996.2026.2699076",
+      "D. Ogawa et al., Machine learning-driven analysis and process optimization of FePt-BN granular films for HAMR applications. Science and Technology of Advanced Materials 27, 2699076 (2026)."
+    ],
+    "nd": [
+      "https://doi.org/10.1016/j.actamat.2026.122826",
+      "A. Sakoguchi et al., Enhancement of damping constant in Nd-doped L1₀-FePt at elevated temperatures for HAMR. Acta Materialia, 122826 (2026)."
+    ],
+    "wd": [
+      "https://www.nims.go.jp/press/2026/11/202611300.html",
+      "物質・材料研究機構、WD「高温で磁化の動きを捉え、次世代HDD材料設計に新指針」（2026年11月30日）、成果と今後の展開。",
+      "NIMS and WD, High-temperature magnetization dynamics open a new route to HDD materials design (30 November 2026), in Japanese."
+    ]
+  },
+  "ja": [
+    "## 一ナノ秒の間に円盤はどこまで進むか",
+    "データセンターのハードディスクに写真を書き込む。円盤の表面が記録用のヘッドの下を毎秒20 mで通り過ぎるとしよう。十億分の一秒、つまり1 nsの間に進む距離は20 nmだ。熱アシスト磁気記録を使うドライブでは、このわずかな時間に、円盤の一部をレーザーで熱し、再び冷やす。{map sg}",
+    "磁石は、温めると磁化の向きが乱れやすくなる。大切な写真を残したいなら、なるべく温めない方がよさそうだ。ところが、同じ面積にたくさんの写真を残そうとすると、書き込むときだけ、磁石の性質が失われるほど高い温度が必要になる。{well media}",
+    "この方式を英語の頭文字でHAMRと呼ぶ。シーゲイトは2026年3月、HAMRを採用した最大44 TBのハードディスクドライブ（HDD）を、大規模なクラウド事業者二社に向けて量産出荷していると発表した。どんな磁石を使うと、熱を加えることが記録を長く残す助けになるのだろう。{cap}",
+    "## 一ビットの中にいくつもの磁石がある",
+    "円盤の表面を上から拡大して見ると、磁石になる合金の粒が、磁石にならない薄い仕切りを挟んで並んでいる。個々の粒を構成する多数の原子の磁気モーメントがそろうと、粒全体として磁石の向きが決まる。単位体積当たりの磁気モーメントが磁化だ。{media nd}",
+    "粒の磁化が円盤の面に垂直に、上向きか下向きに落ち着くように作っておく。ヘッドから一方向に磁場をかけ、ある範囲の粒の向きをそろえる。次に必要なところで磁場を反対向きにする。読み出し用のヘッドが受け取るのは、円盤が動くにつれて変わる磁場だ。{media well}",
+    "@hmgrain",
+    "一個の粒がそのまま一ビットを受け持つと考えると、粒が小さくさえなれば記録の密度を上げられそうに思える。実際のHDDでは、一ビット分の領域にいくつもの粒がある。磁化が切り替わる境目を置きたいところに、ちょうど粒の端があるとは限らない。{nd grad}",
+    "境目に一個だけ大きな粒があれば、その粒がどちらの向きで記録されるかによって、境目が大きく動く。小さな粒が幅方向に多数並んでいれば、一個の粒の影響は小さい。ただし、隣り合う粒が強く結び付いて同時に反転すれば、粒を小さく分けた効果が薄れる。粒を隔てる材料も、信号のばらつきを左右する。{media grad}",
+    "面積を半分にした一ビットの中に、同じ数の粒を入れたい。粒と仕切りの形を保ったまま縮めるとすれば、粒の直径も、粒の中心から隣の中心までの距離も、もとの約七割にすればよい。ところが同じ厚さで直径を七割にすると、一つの粒が持っていた体積はほぼ半分になる。",
+    "## 向きを変えるのに必要なエネルギー",
+    "一個の粒の中で磁化の向きが一様で、粒の形や周囲の磁石の影響を無視できるとしよう。結晶のある軸に沿うとエネルギーが低く、そこから横を向くと高くなる。この磁気異方性があれば、外から磁場をかけなくても、磁化の向きが安定する。{bar media}",
+    "結晶の軸と磁化がなす角をθ、粒の体積をV、単位体積当たりの異方性の大きさをKとする。最も簡単な場合、上向きを基準としたエネルギーEは次のように書ける。{bar}",
+    "=hmenergy",
+    "上向きの0度と下向きの180度では、ともにエネルギーがゼロになる。一方から他方へ磁化がそろって回転する途中には、90度を通る必要があり、そこでエネルギーは最大になる。この差が、記録した向きを変えるときに越えなければならない障壁だ。{bar}",
+    "@hmhill",
+    "温度Tでの熱の揺らぎと比べて、障壁がどれだけ高いかを表す量をΔとする。ボルツマン定数をkとし、KをJ/m³、Vをm³、温度をケルビンで表せば、分子と分母はともにジュールになる。{nd bar}",
+    "=hmstable",
+    "粒を直径d、高さhの円柱で近似する。粒の上から見た面積と高さを掛けると体積が求まる。下の図では、高さ6 nm、温度300 Kに固定し、異方性が異なる二つの材料で直径を動かしてみよう。",
+    "=hmvolume",
+    "@hmdiam",
+    "例えば、Kが4.5 MJ/m³なら、直径6 nmのときのΔは約184である。直径を半分の3 nmにすると、約46まで下がる。直径を小さくして失った分を材料だけで取り返すには、異方性の大きさを四倍にしなくてはならない。{well}",
+    "この違いは、磁化の向きが変わるまでの平均の待ち時間にどう効くか。熱の揺らぎで高い障壁を越えると仮定し、試行の時間尺度をτ₀とすれば、待ち時間τはおおよそ次のようになる。{bar}",
+    "=hmtime",
+    "試行の時間尺度が変わらず、同じ温度でΔが十だけ下がると、待ち時間は約二万二千分の一になる。だから粒の大きさを測るとき、平均値だけでは安心できない。平均より小さな粒がどれだけ混じっているかで、早く向きが変わる粒の数が違ってくる。この式は孤立した一粒の近似であり、何年写真を保てるかを直接計算するものではない。{bar grad}",
+    "## 鉄と白金を一層ずつ並べる",
+    "小さくても高い障壁を作れる材料の一つが、鉄と白金からなるFePtだ。鉄と白金の原子がほぼ同数あっても、両者がどの位置を占めるかによって、磁化の向きやすさは変わる。{media mry}",
+    "@hmlayer",
+    "鉄の多い原子面と白金の多い原子面が交互に積み重なる結晶を、L1₀型の規則合金と呼ぶ。原子面に沿う向きと、原子面を横切る向きは、結晶の中で同等ではない。積み重ねの向きを円盤に垂直にそろえると、上向きと下向きに磁化を保ちやすい粒ができる。{media well}",
+    "磁石の向きと原子の並びとを結び付けているのは、電子のスピンと軌道の相互作用だ。スピンは磁気モーメントの源になる電子の性質で、軌道には原子の周りで電子がどの方向に広がりやすいかが反映される。白金のように重い元素では、このスピン軌道相互作用が強い。{mry nd}",
+    "鉄の近くにある白金原子にも、鉄の磁性の影響で磁気モーメントが生じる。ムリャソフらの計算では、白金が仲立ちする鉄の磁気モーメント同士の相互作用に、方向による大きな違いが生まれた。磁化を変えたときの異方性は、この模型では磁化のほぼ2.1乗に比例する。例えば、温度が上がって磁化が半分まで減ったとき、異方性は約23%まで下がる。{mry}",
+    "では、異方性が大きいほど望ましいのか。ウェラーらは、異方性が4.5 MJ/m³を超え、磁化をゼロまで戻すのに必要な逆向きの磁場の大きさが、真空の透磁率を掛けた値で5 Tを超える薄膜を報告している。長く保つには頼もしいが、記録用ヘッドが作れる磁場には限りがある。{well}",
+    "## いちばん熱い場所の少し後ろで書く",
+    "ヘッドの先端には、レーザーの光を小さな領域に集中させる近接場変換素子がある。光が金属の中の電子を揺らすと、先端のすぐそばに強い電場ができる。これを利用して円盤の記録層の一部に光のエネルギーを吸収させる。円盤が動くので、一個の粒から見ると、温度が急に上がって下がる。{map bar}",
+    "強磁性体の自発磁化が消える温度をキュリー温度と呼ぶ。そこを超えるほど熱くした場所では、磁気モーメントが同じ方向を向き続けることができない。いくら異方性が小さくなっても、まだ向きのそろっていない最高温度の状態を、そのまま記録として残すわけにはいかない。{well win}",
+    "@hmwindow",
+    "円盤が進み、粒が冷えて再び磁化を持ち始めるとき、ヘッドが下向きの磁場をかけていれば、下向きの状態が有利になる。さらに冷えると、磁化の向きを変えるのに必要な磁場が大きくなり、やがてヘッドの磁場を超える。この時点を過ぎてからヘッドの磁場が上向きになっても、粒の向きは変わりにくい。{win grad}",
+    "書き込みに使えるのは、冷えてキュリー温度を下回ってから、ヘッドの磁場で反転できなくなるまでの時間のうち、書きたい向きの磁場がかかっている部分だ。加熱する位置と磁場を切り替える時刻の組み合わせで、記録の境目が決まる。{win}",
+    "進行方向の温度勾配の大きさをG、円盤の速さをvとしよう。書ける温度幅をΔTとすると、温度が一定の勾配で下がる範囲で、この温度幅を通り抜ける時間Δtを計算できる。{grad win}",
+    "=hmspan",
+    "例として、粒がこの間に通過する温度幅を40 Kとしよう。進行方向に1 nm進むごとに温度が5 Kずつ下がるなら、幅は8 nmだ。毎秒20 mで通るのにかかる時間は0.4 nsしかない。温度が下がる速さと、磁化が向きを変える速さのどちらも問題になる。",
+    "@hmcalc",
+    "同じ場所を通る二個の粒でも、反転できなくなる温度が10 K違えば、その位置は2 nmずれる。この例で温度勾配を二倍にすれば、位置のずれは1 nmに減る。ところが、先ほどの40 Kを通過する時間も0.2 nsに半減する。境目をそろえやすくすると、磁化が向きを決める時間が短くなる。{grad win}",
+    "## 同じ幅に書けても、隣の温度は違う",
+    "ヘッドが作る磁場を反転させても、光が当たったところから外へ熱は広がっていく。ジュベールらは、近接場変換素子の形の違いが、記録する場所とその周囲の温度にどう表れるかを調べた。毎秒20 mで走る円盤の上で、数十nmの範囲の温度分布を測るのは難しい。そこで、測定中のヘッドの動きを極端に遅くした。{map}",
+    "毎秒100 µmでヘッドを動かし、磁場をかけて、50 nsだけレーザーを点灯する。点灯中にヘッドが動く距離はわずか0.005 nmだ。あらかじめ記録を消しておいた膜には、温度が書き換えに必要な値に達した場所だけに磁化の向きが残る。これを読み戻すと、ある温度を超えた領域の輪郭が得られる。{map}",
+    "@hmwidth",
+    "レーザーの出力を上げれば、それまで書けなかった少し外側にも記録が残る。周囲からの温度上昇がレーザー出力に比例する範囲では、出力を二倍にして初めて書けた位置は、もとの出力では必要な温度上昇の半分に達していたと推定できる。出力を何段階にも変えて輪郭を重ねると、温度の地図になる。{map}",
+    "研究グループは二つのヘッドで、同じ媒体に幅50 nmの記録ができるように、それぞれの出力を調節した。一方のヘッドでは、記録した線の中心から横に100 nm離れた位置でも、推定温度は500 Kに達していた。もう一方では、周囲まで温まる範囲を大幅に狭められた。{map}",
+    "隣の列を一度温めても、直ちに情報が消えるとは限らない。問題は、同じ列ばかり何度も書き換えたとき、周囲の列がそのたびに温められることだ。加熱を一瞬に限るのと同じように、どこまで熱が広がるかを制御する必要がある。{map grad}",
+    "## 書き終えるまでに磁化は落ち着くか",
+    "小川らは2026年、FePtの粒を窒化ホウ素で隔てた薄膜で、作製条件を変え、電子顕微鏡で見た粒の形や大きさと、磁化の反転に必要な磁場を比べた。直径が6 nm未満の粒と、2.4 Tの保磁力を両立し、平方インチ当たり十二兆個を超える粒を作ったと報告している。これは一平方インチに十二兆ビットを書けたという数字ではない。{og}",
+    "もう一つの課題が、短い時間の間に磁化がどんな動きをするかだ。磁化は、かけた磁場に向かってまっすぐ倒れるとは限らない。磁場の周りを回りながら、徐々に振れ幅を小さくしていく。この振れが収まる様子を表す量の一つが、磁気ダンピング定数である。{nd wd}",
+    "2026年に物質・材料研究機構とウエスタンデジタルの研究グループは、原子の割合で最大4.1%のネオジムを加えたFePtの薄膜を調べた。ごく短い光パルスで磁化の動きを引き起こし、少し遅れて当てた光の偏光が反射の際にどれだけ回るかを測る。磁化に応じて反射光の偏光が回る現象を磁気カー効果という。二つの光の時間差を変えると、磁化の振動が減衰する様子を追える。{nd wd}",
+    "ネオジムの量を変えるとキュリー温度も変わる。そこで研究グループは、試料ごとにキュリー温度を求め、それに近い二つの温度での測定値から、直線で補間した値を比べた。実効的なダンピング定数は無添加の0.048から4.1%添加の0.066へと約四割増えた。この数値は連続した膜での測定に基づいており、記録できる速度が四割増したかどうかはわからない。{nd wd}",
+    "もう一つ興味深いのは、ネオジムを加えても、鉄や白金の代わりに結晶の中に収まった原子がごく少なかったことだ。ネオジムは鉄の少ない領域に白金とともに集まっていた。研究グループは、ネオジムとFePtの境目に注目している。実際の記録層で粒を一つずつ仕切ったとき、仕切りの材料の中にネオジムが散ってしまえば、同じ効果を得られるとは限らない。{nd wd}",
+    "熱を使うおかげで、常温では向きが変わりにくい磁石を選び、書き込む瞬間だけ向きを選び直せる。次に比べたいのは、同じ大きさの粒で、同じ温度変化と磁場を与えたときに、狙った場所で磁化が反転する割合と、隣の記録が残る割合だ。",
+    "大量の写真を長く残す手段には、もう一つ、小さな磁石を細長いフィルムに塗った磁気テープがある。レーザーで熱しながら書く仕組みを持たないテープでは、どのように一粒を小さくしてきたのだろう。"
+  ],
+  "en": [
+    "## How far does a disk move in one nanosecond?",
+    "A data center writes a photo to a hard drive. Suppose the disk surface passes beneath the recording head at 20 meters per second. In a billionth of a second, or 1 ns, it travels 20 nm. In a drive using heat-assisted magnetic recording, a tiny patch of disk heats up under a laser and cools back down on that timescale.{map sg}",
+    "Heating a magnet makes it easier to disturb its magnetization. Keeping it cool would seem the best way to preserve a precious photo. Yet fitting more photos in the same area can call for heating the magnet until it loses its spontaneous magnetization, just as we write.{well media}",
+    "This technique is called HAMR. In March 2026 Seagate announced that it was shipping HAMR hard disk drives (HDDs) of up to 44 TB in volume to two large cloud providers. What sort of magnet lets a burst of heat help preserve a record?{cap}",
+    "## Several magnets share a bit",
+    "Look down at a disk under high magnification and you would see grains of magnetic alloy separated by thin nonmagnetic boundaries. When the magnetic moments of many atoms in one grain align, the grain has a magnetic direction of its own. Magnetic moment per unit volume is called magnetization.{media nd}",
+    "The grains are designed so that their magnetization settles perpendicular to the disk surface, pointing up or down. The write head applies a field in one direction to align grains in a chosen region, then reverses the field where needed. The read head detects changes in magnetic field as the disk moves past.{media well}",
+    "@hmgrain",
+    "If a single grain stored a bit, making the grains smaller might seem sufficient to raise the recording density. In an HDD several grains occupy a bit. Their edges seldom fall exactly where we want the magnetization to change direction.{nd grad}",
+    "One large grain on a boundary can shift the recorded transition considerably depending on which way it points. Many small grains across the track give each one less influence. But if strong coupling makes neighboring grains reverse together, some of that advantage disappears. The material separating the grains affects signal fluctuations too.{media grad}",
+    "Suppose we halve the area of a bit while keeping the grain count the same. Shrinking grains and boundaries in proportion requires reducing both grain diameter and center-to-center spacing to about 70% of their original values. At fixed thickness, reducing the diameter to 70% nearly halves the volume of each grain.",
+    "## The energy cost of changing direction",
+    "Assume a grain with uniform magnetization and neglect its shape and its neighbors. Magnetization along one crystal axis has lower energy than magnetization perpendicular to it. This magnetic anisotropy can stabilize a direction even with no applied field.{bar media}",
+    "Let θ be the angle between the crystal axis and the magnetization, V the grain volume and K the anisotropy energy per unit volume. In the simplest case, taking the upward direction as our reference gives the following energy E.{bar}",
+    "=hmenergy",
+    "Both up at zero degrees and down at 180 degrees have zero energy. Uniform rotation from one to the other has to pass through 90 degrees, where the energy peaks. The difference is the barrier that protects the recorded direction.{bar}",
+    "@hmhill",
+    "The quantity Δ compares this barrier with thermal fluctuations at temperature T. With k the Boltzmann constant, K in J/m³, V in m³ and temperature in kelvin, both numerator and denominator are energies in joules.{nd bar}",
+    "=hmstable",
+    "Approximate the grain as a cylinder of diameter d and height h. The top area times the height gives its volume. In the illustration, vary the diameter for two anisotropy values with the height fixed at 6 nm and temperature at 300 K.",
+    "=hmvolume",
+    "@hmdiam",
+    "For example, at K of 4.5 MJ/m³, a 6 nm diameter gives Δ of about 184. Halve the diameter to 3 nm and the figure drops to about 46. Recovering the lost stability through the material alone would require four times the anisotropy.{well}",
+    "What does this mean for the average time before the magnetization reverses? For thermal escape over a high barrier, the mean waiting time τ depends on the microscopic attempt time τ₀ as follows.{bar}",
+    "=hmtime",
+    "At fixed temperature and attempt time, decreasing Δ by just ten shortens the wait by a factor of about 22,000. This is why mean grain size alone is insufficient. The number of grains on the small side of the distribution affects how many may reverse early. This approximation for an isolated grain cannot directly predict how many years a photo will survive.{bar grad}",
+    "## Alternating layers of iron and platinum",
+    "An iron–platinum alloy, FePt, can sustain a high barrier in a small grain. Even with nearly equal numbers of iron and platinum atoms, the preferred magnetic direction depends on which sites the two elements occupy.{media mry}",
+    "@hmlayer",
+    "A crystal with alternating iron-rich and platinum-rich atomic planes is called an L1₀ ordered alloy. Along the planes and across them are distinct directions in this crystal. Orienting the stacking axis perpendicular to the disk gives grains that favor up and down magnetization.{media well}",
+    "Spin–orbit coupling links magnetic direction to atomic arrangement. Electron spin contributes to the magnetic moment, while orbitals reflect the directions in which electrons spread around atoms. Spin–orbit coupling is strong in heavy elements such as platinum.{mry nd}",
+    "Iron also induces magnetic moments on neighboring platinum atoms. In calculations by Mryasov and colleagues, interactions between iron moments mediated by platinum had a strong directional dependence. In their model the anisotropy scales approximately as magnetization raised to the power 2.1. If heating halves the magnetization, for example, only about 23% of the anisotropy remains.{mry}",
+    "Is more anisotropy always desirable? Weller and colleagues reported films with anisotropy above 4.5 MJ/m³ and coercivity above 5 T, expressed as the reverse field needed to bring magnetization to zero multiplied by the vacuum permeability. That is reassuring for storage, but a write head can supply only a limited field.{well}",
+    "## Writing just behind the hottest point",
+    "A near-field transducer at the head tip concentrates laser light in a small area. Light drives electrons in a metal, creating a strong electric field close to the tip. A tiny part of the recording layer absorbs the optical energy. From the perspective of a grain on the moving disk, the temperature rises and falls rapidly.{map bar}",
+    "The temperature at which a ferromagnet loses spontaneous magnetization is called the Curie temperature. Above it, the moments can no longer maintain collective alignment. Even with little anisotropy, the hottest, disordered state cannot itself provide the direction we want to keep.{well win}",
+    "@hmwindow",
+    "As the disk moves on, the grain cools and magnetization starts to recover. A downward head field favors the downward state. As cooling continues, the field required to reverse the magnetization rises and eventually exceeds the available field. Once that happens the grain is unlikely to flip even when the head field turns upward.{win grad}",
+    "The useful interval starts when a cooling grain crosses below its Curie temperature and ends when the head can no longer reverse it. Only the part that overlaps a field of the desired polarity counts. Where the heat is applied and when the field changes together set the transition position.{win}",
+    "Let G denote the magnitude of the temperature gradient along the direction of motion and v the disk speed. For a writable temperature range ΔT, we can estimate the time Δt to cross that range wherever the gradient is nearly constant.{grad win}",
+    "=hmspan",
+    "Take a temperature range of 40 K. At a drop of 5 K per nanometer, the interval spans 8 nm. At 20 meters per second the grain passes through in only 0.4 ns. Both the cooling rate and the time it takes the magnetization to reverse matter.",
+    "@hmcalc",
+    "Suppose two grains following the same path differ by 10 K in the temperature at which they stop responding to the head. Their positions at that point differ by 2 nm. Doubling the gradient cuts the difference to 1 nm, but it also halves the time to cross 40 K to 0.2 ns. Sharper transitions leave less time for the magnetization to settle.{grad win}",
+    "## Same track width, different temperatures next door",
+    "Reversing the head field does not stop heat spreading from the illuminated spot. Jubert and colleagues studied how the shape of the near-field transducer affects temperatures in and around the recorded area. Measuring a temperature map over a few tens of nanometers on a disk moving at 20 meters per second is difficult. The team slowed the relative motion dramatically.{map}",
+    "They moved a head at 100 µm per second, applied a magnetic field and turned the laser on for 50 ns. The head traveled just 0.005 nm during illumination. On a previously erased film, the field left a mark only where the temperature reached the writing threshold. Reading it back revealed the contour of the region that exceeded that temperature.{map}",
+    "@hmwidth",
+    "Increasing laser power extends the recorded area outwards. Suppose the temperature rise above ambient scales with power. A point that first becomes writable at twice the initial power then reached half the required temperature rise at the initial power. Combining contours from a series of powers gives a temperature map.{map}",
+    "The group adjusted each of two heads to write a track 50 nm wide on the same medium. With one head the estimated temperature still reached 500 K at a lateral distance of 100 nm from the track center. The other design substantially narrowed the region affected by this background heating.{map}",
+    "Warming a neighboring track once may leave it intact. But writing the same track repeatedly warms its neighbors every time. The reach of the heat matters as much as its duration.{map grad}",
+    "## Will the magnetization settle in time?",
+    "In 2026 Ogawa and colleagues varied fabrication conditions for FePt films with grains separated by boron nitride. They compared grain sizes and shapes seen under an electron microscope with the fields needed for reversal. They reported grain diameters below 6 nm together with a coercivity of 2.4 T and over twelve trillion grains per square inch. Several grains share each bit, so this count measures grain density.{og}",
+    "Another challenge is how magnetization moves during that short interval. It can circle the applied field with gradually diminishing amplitude on its way to alignment. One measure of how the oscillation dies away is the magnetic damping constant.{nd wd}",
+    "In 2026 a team from Japan’s National Institute for Materials Science and Western Digital studied FePt films containing up to 4.1 atomic percent neodymium. They set the magnetization in motion with an ultrashort light pulse and measured the rotation of the polarization of a second pulse reflected slightly later. This magnetic rotation on reflection is called the magneto-optical Kerr effect. Varying the delay reveals how the oscillations decay.{nd wd}",
+    "The Curie temperature changes with neodymium content. The team found it for each sample and interpolated linearly between two nearby measurements. The effective damping constant rose from 0.048 without neodymium to 0.066 at 4.1%, an increase of about 40%. These measurements on continuous films leave the effect on actual writing speed open.{nd wd}",
+    "Few neodymium atoms took the place of iron or platinum in the crystal. Neodymium collected with platinum in iron-poor regions. The group is investigating the interface between neodymium and FePt. In a granular recording layer, neodymium could disperse into the material separating the grains, changing the effect.{nd wd}",
+    "Heat lets us choose a magnet that resists reversal at room temperature and briefly reopen the choice of direction while writing. The next test would be to compare grains of the same size under matching field and temperature histories. How often does the target reverse, and how often do neighboring bits survive?",
+    "Magnetic tape also preserves large collections of photos using tiny magnets coated onto a long strip of film. How have engineers shrunk those particles without using a laser to heat them during writing?"
+  ],
+  "figures": {
+    "hmgrain": {
+      "kind": "diagram",
+      "title": [
+        "粒の端が記録の境目を決める",
+        "Grain edges shape a recorded transition"
+      ],
+      "caption": [
+        "円盤を上から見た模式図。点は手前、十字は奥を向く磁化。破線は狙った位置、実線は粒に沿った境目。上下で粒の幅を変えた。",
+        "View from above. Dots point out of the disk and crosses into it. The dashed line is the target and the solid line follows grain edges. Grain size changes between strips."
+      ],
+      "refs": "media grad nd"
+    },
+    "hmhill": {
+      "kind": "diagram",
+      "title": [
+        "二つの安定な向きの間にある山",
+        "An energy barrier separates two stable directions"
+      ],
+      "caption": [
+        "磁場がないときの一軸異方性。磁化の向きが粒全体で一緒に変わる模型。曲線は本文の式から計算した。",
+        "Uniaxial anisotropy at zero field. The magnetization rotates as a unit. The curve follows the energy equation in the text."
+      ],
+      "refs": "bar"
+    },
+    "hmdiam": {
+      "kind": "trial",
+      "title": [
+        "一粒の体積を変えて熱の揺らぎと比べる",
+        "Varying grain volume against thermal fluctuations"
+      ],
+      "args": [
+        "粒の直径|Grain diameter",
+        3,
+        8,
+        0.1,
+        6
+      ],
+      "caption": [
+        "高さ6 nm、300 Kで仮定した二つの異方性。棒は障壁と熱エネルギーの比Δ。粒同士の相互作用と粒径のばらつきを含めない。",
+        "Two illustrative anisotropies at 300 K and height 6 nm. Bars show the barrier relative to thermal energy, Δ. No interactions or size distribution."
+      ],
+      "refs": "well bar"
+    },
+    "hmlayer": {
+      "kind": "diagram",
+      "title": [
+        "Feの面とPtの面が交互に並ぶ",
+        "Alternating Fe and Pt planes"
+      ],
+      "caption": [
+        "L1₀型FePtを横から見た模式図。層の区別を示し、原子半径や間隔は実寸比で描いていない。矢印は磁化の安定な向き。",
+        "Side view of ordered L1₀ FePt. Atomic sizes and spacings are schematic. Arrows show the two easy directions."
+      ],
+      "refs": "media mry"
+    },
+    "hmwindow": {
+      "kind": "diagram",
+      "title": [
+        "冷却と書き込み磁場が重なる時間",
+        "Where cooling and the write field overlap"
+      ],
+      "caption": [
+        "一粒が受ける温度と磁場の模式図。上の破線はキュリー温度、下は図の磁場で向きを変えられなくなる温度。下向きに書く場合、緑の帯は目的の磁場と重なる部分。",
+        "One grain’s temperature and field. Upper dashed line at the Curie temperature, lower at magnetic freezing for this field. Green marks overlap with the desired downward field."
+      ],
+      "refs": "well win"
+    },
+    "hmcalc": {
+      "kind": "table",
+      "title": [
+        "温度勾配を二倍にしてみる",
+        "Doubling the temperature gradient"
+      ],
+      "args": [
+        [
+          "温度勾配|Gradient",
+          "5 K/nm",
+          "10 K/nm"
+        ],
+        [
+          [
+            "40 Kの距離|Span of 40 K",
+            "8 nm",
+            "4 nm"
+          ],
+          [
+            "通過時間|Duration",
+            "0.4 ns",
+            "0.2 ns"
+          ],
+          [
+            "10 Kのずれ|Shift for 10 K",
+            "2 nm",
+            "1 nm"
+          ]
+        ]
+      ],
+      "caption": [
+        "毎秒20 mで進み、温度が直線的に下がると仮定した計算例。ヘッドの磁場が途中で変われば、実際に使える時間はさらに短い。",
+        "Illustration at 20 m/s with a linear temperature drop. A field reversal during this interval can further shorten the useful time."
+      ],
+      "refs": "map grad win"
+    },
+    "hmwidth": {
+      "kind": "diagram",
+      "title": [
+        "書けた幅の外側まで熱は届く",
+        "Heating beyond the written track"
+      ],
+      "caption": [
+        "横軸はトラック幅の方向。中央の記録幅を50 nmにそろえた二つの設計の違いを模式化。橙は記録できた範囲、淡い帯はその外への熱の広がり。",
+        "Across the track. Two head designs adjusted to the same 50 nm written width in orange. Pale bands illustrate background heating. Shapes are schematic."
+      ],
+      "refs": "map"
+    }
+  }
+}

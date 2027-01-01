@@ -733,5 +733,10 @@
     ["fig-drpair","判定の基準を動かせば記録を読めますか。","Can moving the threshold recover the data?"],
     ["fig-drcontact","電極と膜の抵抗を分けて測る方法を調べます。","Separate contact resistance from film resistance."],
     ["fig-drbond","結合の長さがそろうガラスの構造を見ます。","Explore the structure of a glass with similar bond lengths."]
+  ],
+  "memory/heat-assisted-recording": [
+    ["fig-hmdiam","磁石の粒を小さくすると何が失われますか。","What changes when magnetic grains shrink?"],
+    ["fig-hmwindow","冷える途中で磁場が効く時間を探ります。","Find when the field can write a cooling grain."],
+    ["fig-hmwidth","記録幅が同じでも隣の温度は違います。","Tracks of equal width can heat their neighbors differently."]
   ]
 }

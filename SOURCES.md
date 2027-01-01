@@ -1895,3 +1895,22 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [Gao et al., Self-limited switching femtojoule-class RESET energy estimate in deep-confine In-doped Sb₂Te₃ phase-change memory. Advanced Electronic Materials (2026), Figs. 3–4 and §4.4.](https://doi.org/10.1002/aelm.70552)
 
 図1、2は書き込み後1 sの100/150 kΩ、固定125 kΩを仮定。ν₁－ν₂＝0.07なら1.5^(1/0.07)＝327.79 s、両指数0.11なら比1.5。図3、4は電極間隔の模式図と原著Table 1、直流小信号近似。295 Kの18 meV変化で電流比0.49。図5はCrTe₃の計算による局所構造。サイクル数は原著図3と本文に従う。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第6章 第1節　HDDは、なぜ書き込む瞬間だけ加熱するのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/heat-assisted-recording/) ／ [English](https://features.bussei.jp/en/memory/heat-assisted-recording/)
+
+- [P.-O. Jubert et al., Thermal footprint measurements for heat assisted magnetic recording. TMRC, A3, §§I–II and Fig. 1, Western Digital.](https://www.kiroku.riec.tohoku.ac.jp/tmrc/files/A3.pdf)
+- [Seagate, Heat-assisted magnetic recording (HAMR), laser heating and cooling timescale.](https://www.seagate.com/innovation/hamr/)
+- [Seagate, Next-generation Mozaic 4+ platform, press release (3 March 2026), 44 TB shipments.](https://www.seagate.com/ca/en/stories/articles/seagate-delivers-industrys-highest-capacity-hard-drives-with-next-generation-mozaic-4/)
+- [K. Hono and Y. K. Takahashi, L1₀-FePt granular films for heat assisted magnetic recording media. Ultrahigh-Density Magnetic Recording, Ch. 5 (2016).](https://doi.org/10.1201/b20044-7)
+- [D. Weller et al., L1₀ FePtX–Y media for heat-assisted magnetic recording. Physica Status Solidi A (2013), granular films and writer field.](https://doi.org/10.1002/pssa.201329106)
+- [O. N. Mryasov et al., Temperature dependent magnetic properties of FePt. Effective spin Hamiltonian model, arXiv:physics/0411020 (2004).](https://arxiv.org/abs/physics/0411020)
+- [S. Bhargava, Heat-Assisted Magnetic Recording. Fundamental Limits to Inverse Electromagnetic Design. UC Berkeley, EECS-2015-106 (2015), Eqs. 2.1–2.4.](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2015/EECS-2015-106.html)
+- [O. Muthsam et al., Write head design for curvature reduction in heat-assisted magnetic recording by topology optimization. Journal of Applied Physics 126, 143906 (2019), effective recording time window.](https://doi.org/10.1063/1.5123556)
+- [C. Papusoi et al., Magnetic properties of granular L1₀ FePt films for heat-assisted magnetic recording (HAMR) applications (2021). Temperature gradients and grain distributions.](https://pure.york.ac.uk/portal/en/publications/magnetic-properties-of-granular-l10-fept-films-for-heat-assisted-/)
+- [D. Ogawa et al., Machine learning-driven analysis and process optimization of FePt-BN granular films for HAMR applications. Science and Technology of Advanced Materials 27, 2699076 (2026).](https://doi.org/10.1080/14686996.2026.2699076)
+- [A. Sakoguchi et al., Enhancement of damping constant in Nd-doped L1₀-FePt at elevated temperatures for HAMR. Acta Materialia, 122826 (2026).](https://doi.org/10.1016/j.actamat.2026.122826)
+- [物質・材料研究機構、WD「高温で磁化の動きを捉え、次世代HDD材料設計に新指針」（2026年11月30日）、成果と今後の展開。](https://www.nims.go.jp/press/2026/11/202611300.html)
+
+図1、2、4、5、7は粒径、無磁場の一軸模型、規則構造、書込み時間、温度分布の原理を模式化。図3は高さ6 nmの円柱、300 KでK＝4.5と3.0 MJ/m³を仮定し、直径6 nmで184.3と122.9。図6は20 nm/ns、40 Kの区間。静止試験は100 µm/s×50 ns＝0.005 nm。Sakoguchi Fig. 10は各試料のキュリー温度で補間した実効値で、0.066/0.048−1＝37.5%。 原著の図表は転載せず、模式図と試算を独自に作成した。

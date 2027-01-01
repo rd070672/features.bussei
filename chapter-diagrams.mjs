@@ -1236,7 +1236,61 @@ function drBond(c){
   label(215,148,c('非晶質 CrTe₃','Amorphous CrTe₃'),navy,17)+three(186,215,true)
 }
 
+function hmGrain(c){
+ const band=(y,w,n)=>{let edge=''
+  const cells=series(n,k=>{
+   const count=360/w,b=count/2+(k%2?1:-1)*0.5,t=y+k*w
+   const x=215+(b-count/2)*w
+   edge+=(k?'H':'M')+x+(k?'':' '+t)+'v'+w
+   return series(count,r=>{
+    const a=35+r*w,h=a+w/2,q=t+w/2,z=w/7
+    return box(a+1,t+1,w-2,w-2,r<b?'#c6e9e2':'#ddd9f0',w/7)+(r<b?dot(h,q,z,sea):line(h-z,q-z,h+z,q+z,purple,2.5)+line(h+z,q-z,h-z,q+z,purple,2.5))
+   })
+  })
+  return cells+line(215,y-3,215,y+w*n+3,navy,2.3,guide)+path(edge,warm,3.3)
+ }
+ return label(215,22,c('大きな粒','Larger grains'),navy,16)+band(32,40,2)+
+  label(215,143,c('小さな粒','Smaller grains'),navy,16)+band(154,24,4)
+}
+function hmHill(c){
+ const trace=series(101,j=>(j?'L':'M')+(62+3*j)+' '+(182-130*Math.sin(j*Math.PI/100)**2))
+ return arrow(53,182,399,182)+arrow(53,182,53,20)+label(30,26,'E',navy,18)+label(400,207,'θ',navy,18)+
+  line(53,52,215,52,'#96b0c8',1.8,guide)+label(26,57,'KV',navy,16)+
+  path(trace,sea,3.5)+label(212,32,c('障壁','Barrier'),warm,17)+
+  series(3,k=>{
+   const x=62+150*k
+   return dot(x,k===1?52:182,4.5,warm)+label(x,211,k*90+'°',navy,16)+
+    (k===0?arrow(x,165,x,114,purple,3):k===1?arrow(x-25,96,x+25,96,purple,3):arrow(x,114,x,165,purple,3))
+  })+label(212,242,c('磁化の向き','Magnetization angle'),navy,16)
+}
+function hmLayer(c){
+ return series(5,k=>{
+  const y=29+k*43
+  return line(41,y,268,y,pale,20)+series(6,j=>dot(44+40*j+17*(k%2),y,12,k%2?purple:sea))+
+  label(299,y+6,k%2?'Pt':'Fe',navy,17)
+ })+arrow(357,113,357,40,warm,3.5)+arrow(357,125,357,198,warm,3.5)+
+ label(357,23,c('上','Up'),warm,16)+label(357,226,c('下','Down'),warm,16)
+}
+function hmWindow(c){
+ return box(229,20,66,214,'#e2dff4',0)+box(247,20,48,214,'#b3e4d7',0)+
+  label(34,45,'T',navy,18)+arrow(61,167,397,167,navy,2)+arrow(61,167,61,18,navy,2)+
+  line(61,69,388,69,purple,1.7,guide)+line(61,120,388,120,purple,1.7,guide)+
+  label(36,74,'T',navy,16)+label(47,79,'c',navy,12)+label(36,125,'T',navy,16)+label(47,130,'f',navy,12)+
+  path('M65 153C110 153 111 30 162 30S216 59 229 69L295 120Q333 151 389 152',warm,3.4)+
+  label(36,213,'H',navy,18)+path('M63 191H247V230H334V191H390',navy,3)+
+  arrow(154,221,154,197,sea,2.8)+arrow(271,195,271,223,sea,2.8)+arrow(363,221,363,197,sea,2.8)+
+  arrow(64,253,391,253,navy,1.7)+label(220,274,c('時間','Time'),navy,16)
+}
+function hmWidth(c){
+ const panel=(y,w,t)=>label(215,y-27,t,navy,16)+box(215-w,y-17,2*w,34,'#f8dfc0',17)+
+  box(176,y-17,78,34,'#a54a11',4)+label(215,y+5,'50 nm','#fff',16)
+ return panel(60,186,c('周囲も広く加熱','Wide thermal spread'))+panel(151,106,c('周囲の加熱を抑制','Reduced spread'))+
+  series(3,k=>line(59+156*k,k===1?170:39,59+156*k,181,navy,1.3,guide)+label(59+156*k,207,['−100','0','100 nm'][k],navy,16))+
+  line(29,181,401,181,navy,2)
+}
+
 const views={
+ hmgrain:[hmGrain,259],hmhill:[hmHill,255],hmlayer:[hmLayer,238],hmwindow:[hmWindow,278],hmwidth:[hmWidth,224],
  drpair:[drPair,251],drcontact:[drContact,279],drbond:[drBond,249],
  pcplug:[pcPlug,247],pcpulse:[pcPulse,289],pcrim:[pcRim,246],
  selpath:[selPath,251],selgrid:[selGrid,294],selpair:[selPair,278],

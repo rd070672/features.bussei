@@ -447,7 +447,12 @@
           "光ディスクは、原子の並びをどう読み取るのか",
           "ガラスの中に書いた記録は、何年読めるのか"
         ],
-        "articles": []
+        "articles": [
+          "memory-heat-assisted-recording"
+        ],
+        "dates": [
+          "2027-01-01"
+        ]
       },
       {
         "id": "computing",
