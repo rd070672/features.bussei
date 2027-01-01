@@ -810,7 +810,43 @@ function qlcTail(c){
   label(221,222,c('しきい値電圧','Threshold voltage'),navy,16)
 }
 
+function wearWall(c){
+ const trap=y=>'<path d="M136 '+(y-8)+'l8 8 -8 8 -8 -8Z" fill="'+warm+'"/>'
+ const e=(x,y,col,ink)=>dot(x,y,11,col)+line(x-5,y,x+5,y,ink,2.5)
+ return label(78,27,c('チャネル','Channel'),sea,16)+label(222,27,c('トンネル膜','Tunnel film'),navy,16)+label(360,27,c('蓄積膜','Storage'),purple,16)+
+  box(20,46,116,158,sea,0)+box(136,46,170,158,'#dcecf4',0)+box(306,46,106,158,purple,0)+
+  trap(61)+trap(122)+trap(190)+
+  series(2,j=>e(64,92+66*j,'white',navy)+line(76,92+66*j,136,92+66*j,'white',3))+
+  arrow(136,92,298,92,navy,3)+arrow(306,92,344,92,'white',3)+e(362,92,'white',purple)+
+  arrow(136,158,204,158,warm,3)+e(221,158,warm,'white')+
+  line(136,200,136,223,warm,1.8)+label(128,248,c('界面の欠陥','Interface trap'),warm,16)+
+  line(221,173,221,211,warm,1.8)+line(221,211,291,225,warm,1.8)+label(307,248,c('膜の中の電子','Trapped electron'),warm,16)
+}
+function wearSpan(c){
+ return label(140,24,c('消去後','Erased'),sea,16)+label(343,24,c('書き込み後','Programmed'),purple,16)+
+  [144,340].map(x=>line(x,39,x,185,navy,1.5,guide)).join('')+
+  [0,-1,1].map((j,k)=>{
+   const a=144+40*j,b=a+196,y=61+52*k,col=j<0?warm:navy
+   return label(11,y+6,['A','B','C'][k],col,18,'start')+line(a,y,b,y,col,5)+
+    dot(a,y,8,sea)+dot(b,y,8,purple)+box(a+44,y-16,108,32,'white',2)+
+    label(a+98,y+5,j===0?c('基準','Reference'):j<0?'−0.5 V':'+0.5 V',col,16)
+  }).join('')+arrow(53,201,408,201,navy,2)+label(239,230,c('しきい値電圧','Threshold voltage'),navy,16)
+}
+function wearTail(c){
+ const group=(x,y,high)=>[1,1,2,3,4,5,4,3,2,1,1].map((h,k)=>{
+  const a=x+13*k,col=high?a<215?warm:purple:sea
+  return series(h,j=>dot(a,y-j*13,5.4,col))
+ }).join('')
+ return [98,218].map((y,j)=>label(18,y-68,j?c('保存後','After storage'):c('書き込み直後','Just written'),navy,16,'start')+
+  arrow(22,y+13,405,y+13,navy,1.7)+group(40,y,false)+group(j?193:249,y,true)).join('')+
+  line(215,36,215,233,navy,1.7,guide)+label(215,24,c('境界','Boundary'),navy,16)+
+  arrow(314,137,258,137,purple,3)+label(342,142,'−ΔV',purple,16)+
+  path('M187 203L187 191H212V203',warm,2)+label(178,182,c('2個','2 cells'),warm,15)+
+  label(215,264,c('しきい値電圧','Threshold voltage'),navy,16)
+}
+
 const views={
+ wearwall:[wearWall,264],wearspan:[wearSpan,242],weartail:[wearTail,280],
  qlcpeaks:[qlcPeaks,250],qlcpath:[qlcPath,234],qlctail:[qlcTail,243],
  nandcuts:[nandCuts,300],nandshape:[nandShape,228],nandwrite:[nandWrite,256],
  hbmstack:[hbmStack,266],hbmside:[hbmSide,246],

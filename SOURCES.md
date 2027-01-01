@@ -1691,3 +1691,22 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [EXPRESS: Exploiting Energy–Accuracy Tradeoffs in 3D NAND Flash Memory for Energy-Efficient Storage, Electronics 11 (2022), §2.2 and Fig. 2](https://doi.org/10.3390/electronics11030424)
 
 図1は4.5 Vを7、15で割った間隔。図2は記事独自のグレイ符号。A列の切替は状態2、4、10への遷移、ほかは各4回。特許は比較回数のみ参照。図3はGoらの図6の突起15 nmで2 µA×0.57＝約1.14 µA。図4は比較の仕組み。図5は等確率・等分散、差300 mV、標準偏差50 mVとして標準正規分布の裾を数値積分。中間で0.13499%、50 mVずらすと1.13909%。Papandreouらの図2は書き換え回数を正規化した一ブロックの例。JangらはTLCでの測定とシステムシミュレーション。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第2章 第3節　書き換えを繰り返すと、どこからデータが消えるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/flash-retention/) ／ [English](https://features.bussei.jp/en/memory/flash-retention/)
+
+- [Micron · 6600 ION NVMe SSD Series Technical Product Specification, Rev. A (September 2026), Table 8 and notes 1–2](https://sg.micron.com/content/dam/micron/global/public/products/storage/ssds/data-center/6600/6600-ion-ssd-technical-product-specification.pdf#page=6)
+- [Micron · 245 TB 6600 ION data centre SSD with G9 QLC (5 May 2026)](https://investors.micron.com/news/press-release/2026/Industry-Leading-245TB-Micron-6600-ION-Data-Center-SSD-Now-Shipping/default.aspx)
+- [Kioxia · Understanding TBW versus P/E Cycles in Managed Flash Memory, pp. 1–2](https://americas.kioxia.com/content/dam/kioxia/en-us/business/memory/mlc-nand/asset/KIOXIA-TBW-vs-PE-Cycles-Tech-Brief.pdf#page=1)
+- [キオクシア「ゼロから学ぶSSD　構造、動作、耐久性のポイント」SNIAセミナー（2025年）14–17頁](https://www.kioxia.com/content/dam/kioxia/ja-jp/business/ssd/asset/SNIA-seminar-202502.pdf#page=17)
+- [C. Wilhelmer et al. · Microscopic origins of electron trapping in amorphous silicon nitride and its role in charge-trap flash memory, J. Phys. Condens. Matter 38 (2026), Figs. 1, 4, 10](https://doi.org/10.1088/1361-648X/ae8b4d)
+- [J. Kim et al. · Investigation of endurance degradation for 3-D charge trap NAND flash memory with bandgap-engineered tunneling oxide, IEICE Electronics Express 19 (2022), Figs. 1–5, 7–11](https://doi.org/10.1587/elex.19.20220465)
+- [Y. Luo et al. · Improving 3D NAND Flash Memory Lifetime by Tolerating Early Retention Loss and Process Variation, arXiv:1807.05140, §§3 and 4.3–4.4, Figs. 7–9](https://arxiv.org/pdf/1807.05140)
+- [D. G. Refaldi et al. · Evidence of Widely Distributed Time Constants in the Vertical Charge Loss of 3-D Charge-Trap NAND Flash Memories, IEEE Electron Device Letters (2024), Figs. 2–6](https://doi.org/10.1109/LED.2024.3435345)
+- [X. Zheng et al. · Impact of Program–Erase Operation Intervals at Different Temperatures on 3D Charge-Trapping Triple-Level-Cell NAND Flash Memory Reliability, Micromachines 15, 1060 (2024), Figs. 1, 2, 9](https://doi.org/10.3390/mi15091060)
+- [G. Nicosia et al. · Distributed Cycling in Charge Trap-Based 3D NAND Arrays: Model and Qualification Tests Implications, IEEE IMW (2023), abstract](https://doi.org/10.1109/IMW56887.2023.10145969)
+- [Y. Park and W. Shim · Incremental Pulse-Width Erase (IPWE) Scheme for Fast and Variation-Tolerant GIDL Erase of 3D NAND Flash, Micromachines 17, 399 (2026), Figs. 4–5](https://doi.org/10.3390/mi17040399)
+- [US 2024/0370206 A1 · On-die cross-temperature management for a memory device (2024), flag byte embodiments](https://patents.google.com/patent/US20240370206A1/en)
+
+図1はMicron表8の4条件。245.76×0.075＝18.432 TB/日、上限比13.33。100/Aの例は80・40 TB。電流100倍の例では0.20/2、0.30/2 V/dec。図2と3はKimらの解釈と目標しきい値の相対移動を模式化。5万回で14%の減少は図2(e)。図4は同論文図9の二つの傾きを自己規格化、千・一万・二万五千・五万回の順に界面1/7.079/15.426/27.805、膜中1/2.291/3.186/4.089。図5は一定幅を移動する仮想セル。Luoらの図7の時刻は最後の書込から測り、一万秒は2.78時間、百万秒は11.57日。別の素子の24時間保持と、ParkとShimの6.6 msの波形計算を寿命に換算しない。 原著の図表は転載せず、模式図と試算を独自に作成した。

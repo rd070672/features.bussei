@@ -362,9 +362,11 @@
         ],
         "articles": [
           "memory-3d-nand",
-          "memory-nand-flash"
+          "memory-nand-flash",
+          "memory-flash-retention"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01",
           "2027-01-01"
         ]

@@ -22,6 +22,9 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ wearamp:i('A')+eq+frac(i('F'),i('H')),
+ wearswing:i('S')+eq+frac(sub('V',2)+minus+sub('V',1),'<msub><mi mathvariant="normal">log</mi><mn>10</mn></msub>'+br(frac(sub('I',2),sub('I',1)))),
+ wearpower:frac(i('Δ')+i('D')+br(i('N')),i('Δ')+i('D')+br(sub('N',0)))+eq+pow(br(frac(i('N'),sub('N',0))),i('α')),
  qlclevels:i('N')+eq+pow(n(2),i('b')),
  qlcpitch:i('d')+eq+frac(i('W'),i('N')+minus+one),
  qlcerror:i('p')+eq+frac(i('Q')+br(frac(i('d')+plus+two+i('u'),two+sigma))+plus+i('Q')+br(frac(i('d')+minus+two+i('u'),two+sigma)),two),
@@ -164,6 +167,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ wearcycles:[['界面の増加分|Interface increase','0','30×'],['膜中の増加分|Bulk increase','0','30×']],
  qlcref:[['低い状態を高く|Low read as high','0','7%'],['高い状態を低く|High read as low','0','7%'],['平均|Mean','0','7%']],
  nandpos:[['チャネルまで|Distance to channel','0','12 nm'],['しきい値の上昇|Threshold shift','0','0.50 V']],
  hbmpins:[['1024本|1,024 lines','0','3.5 TB/s'],['2048本|2,048 lines','0','3.5 TB/s']],

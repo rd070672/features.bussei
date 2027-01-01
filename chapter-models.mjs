@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'wearcycles':{
+   const a=(v/1000)**0.85,b=(v/1000)**0.36
+   return [[v.toLocaleString('en-US'),a.toFixed(2)+'×',b.toFixed(2)+'×'],[a*100/30,b*100/30]]
+  }
   case 'qlcref':{
    // Integrate each normal tail directly. The slider puts z between 1.5 and 4.5.
    const tail=z=>{

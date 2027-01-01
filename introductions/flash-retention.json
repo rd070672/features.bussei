@@ -1,0 +1,267 @@
+{
+  "summary": [
+    "同じ写真を百回保存すると、どこが傷むのでしょう。SSDの中で電子が通る膜を調べ、書き換えたときの変化と、保存中に進む変化を見分けます。",
+    "What wears out when you save the same photograph a hundred times? Follow electrons through the films in an SSD to separate damage during cycling from drift during storage."
+  ],
+  "sources": {
+    "spec": [
+      "https://sg.micron.com/content/dam/micron/global/public/products/storage/ssds/data-center/6600/6600-ion-ssd-technical-product-specification.pdf#page=6",
+      "Micron · 6600 ION NVMe SSD Series Technical Product Specification, Rev. A (September 2026), Table 8 and notes 1–2"
+    ],
+    "ship": [
+      "https://investors.micron.com/news/press-release/2026/Industry-Leading-245TB-Micron-6600-ION-Data-Center-SSD-Now-Shipping/default.aspx",
+      "Micron · 245 TB 6600 ION data centre SSD with G9 QLC (5 May 2026)"
+    ],
+    "waf": [
+      "https://americas.kioxia.com/content/dam/kioxia/en-us/business/memory/mlc-nand/asset/KIOXIA-TBW-vs-PE-Cycles-Tech-Brief.pdf#page=1",
+      "Kioxia · Understanding TBW versus P/E Cycles in Managed Flash Memory, pp. 1–2"
+    ],
+    "drive": [
+      "https://www.kioxia.com/content/dam/kioxia/ja-jp/business/ssd/asset/SNIA-seminar-202502.pdf#page=17",
+      "キオクシア「ゼロから学ぶSSD　構造、動作、耐久性のポイント」SNIAセミナー（2025年）14–17頁",
+      "Kioxia · SSD fundamentals, SNIA seminar (2025), pp. 14–17, address translation, garbage collection and wear levelling (Japanese)"
+    ],
+    "review": [
+      "https://doi.org/10.1088/1361-648X/ae8b4d",
+      "C. Wilhelmer et al. · Microscopic origins of electron trapping in amorphous silicon nitride and its role in charge-trap flash memory, J. Phys. Condens. Matter 38 (2026), Figs. 1, 4, 10"
+    ],
+    "kim": [
+      "https://doi.org/10.1587/elex.19.20220465",
+      "J. Kim et al. · Investigation of endurance degradation for 3-D charge trap NAND flash memory with bandgap-engineered tunneling oxide, IEICE Electronics Express 19 (2022), Figs. 1–5, 7–11"
+    ],
+    "loss": [
+      "https://arxiv.org/pdf/1807.05140",
+      "Y. Luo et al. · Improving 3D NAND Flash Memory Lifetime by Tolerating Early Retention Loss and Process Variation, arXiv:1807.05140, §§3 and 4.3–4.4, Figs. 7–9"
+    ],
+    "time": [
+      "https://doi.org/10.1109/LED.2024.3435345",
+      "D. G. Refaldi et al. · Evidence of Widely Distributed Time Constants in the Vertical Charge Loss of 3-D Charge-Trap NAND Flash Memories, IEEE Electron Device Letters (2024), Figs. 2–6"
+    ],
+    "delay": [
+      "https://doi.org/10.3390/mi15091060",
+      "X. Zheng et al. · Impact of Program–Erase Operation Intervals at Different Temperatures on 3D Charge-Trapping Triple-Level-Cell NAND Flash Memory Reliability, Micromachines 15, 1060 (2024), Figs. 1, 2, 9"
+    ],
+    "tat": [
+      "https://doi.org/10.1109/IMW56887.2023.10145969",
+      "G. Nicosia et al. · Distributed Cycling in Charge Trap-Based 3D NAND Arrays: Model and Qualification Tests Implications, IEEE IMW (2023), abstract"
+    ],
+    "wave": [
+      "https://doi.org/10.3390/mi17040399",
+      "Y. Park and W. Shim · Incremental Pulse-Width Erase (IPWE) Scheme for Fast and Variation-Tolerant GIDL Erase of 3D NAND Flash, Micromachines 17, 399 (2026), Figs. 4–5"
+    ],
+    "flag": [
+      "https://patents.google.com/patent/US20240370206A1/en",
+      "US 2024/0370206 A1 · On-die cross-temperature management for a memory device (2024), flag byte embodiments"
+    ]
+  },
+  "ja": [
+    "## 同じ写真を百回、上書きしたら",
+    "水滴の写真を開き、明るさを少し変えては同じ名前で保存する。これを百回繰り返したら、SSDの中でその写真が入っている場所だけが、百回分傷むのだろうか。もし古い写真から順に読めなくなるのなら、最後に保存した一枚はいちばん安全なはずだ。ところが、ファイルの名前と保存日時からは、どのデータが先に危うくなるかを言い当てられない。",
+    "SSDの記録に使うNAND型フラッシュメモリでは、ページという単位でデータを書き、たくさんのページを束ねたブロックを一度に消す。同じブロックにまだ必要な写真が入っていれば、それを残して更新箇所だけを消すことはできない。そこで制御回路は空いているページに新しいデータを書き、パソコンから見える番地に、今度はそのページを対応させる。{drive waf}",
+    "古いページが増えると、まだ有効なデータを別の場所に写し、元のブロックをまとめて消して空きを作る。ブロックごとの消去回数が大きく偏らないようにする工夫もある。こうして、ずっと手を付けていない写真まで書き直されることがある。{drive}",
+    "では、ファイル名を離れて、記録を担う一つ一つの素子、すなわちセルを見よう。何度も使ったセルでは書き込んだ時点ですでに値を見分けにくいのか。それとも、きれいに書けた値が、置いてある間に隣の値に近づくのか。二つの変化を区別するには、最後に一度読んだだけでは足りない。",
+    "## 一日に何台分を書けるか",
+    "2026年5月、マイクロンが出荷を発表したデータセンター向けのSSD「6600 ION」は、一つのセルで16通りの値を区別する。9月版の仕様書には、同じ容量の製品について、一日にどれだけ書き込めるかを示す数字がいくつも並んでいる。容量245.76 TBの欄を、書き込み一回あたりのデータ量に注目して読み比べよう。{ship spec}",
+    "@wearhost",
+    "指標のDWPDは、ここでは5年間にわたって毎日、利用者側からドライブの容量の何倍を書き込めるかを表す。128 KBずつ順に書くと1台分、4 KBずつ飛び飛びに書くと0.075台分。容量を掛けると、後者も一日あたり約18.4 TBになる。どちらも条件を決めて見積もった理論上の上限で、メーカーが保証する書き込み量とは別に示されている。{spec}",
+    "なぜ小さな更新の仕方が効くのか。例えば、四つのページで一つのブロックができているとしよう。四つとも更新済みなら、そのまま古いブロックを消せる。一つしか更新していなければ、残り三つを別の場所に写して初めて消せる。前者では一つのブロックを消して四つ分の空きが増えるが、後者で差し引き増える空きは一つ分しかない。",
+    "一定の期間にパソコンやサーバーが書いた量をH、内部でのコピーも含めてメモリに書いた量をFとする。同じ単位で測った両者の比Aを、書き込み増幅率という。{waf drive}",
+    "=wearamp",
+    "仮に内部であと100 TB書けるとすれば、Aが1.25の使い方なら利用者は80 TB、2.5なら40 TB書ける。中の膜が同じだけの書き換えに耐えても、外から見た量は半分になる。ただし表の両端では一回の大きさと書く順序が両方とも変わる。二つの数の比、およそ13倍を、そのまま膜の耐久性の差と読んだり、実測した増幅率とみなしたりはできない。{spec waf}",
+    "## 電子が蓄積膜に届く手前で捕まる",
+    "一つのセルでは、電極に加える電圧を上げていくと、シリコンの細い通り道であるチャネルに電流が流れ始める。決めた電流に達した電圧をしきい値と呼ぶ。薄い絶縁膜を挟んでチャネルを囲む窒化シリコンの膜に電子をためておくと、負の電荷が電極の働きを弱める。同じ電流を流すには、電圧をより高くしなければならない。これが記憶を読み出せる理由だ。{review kim}",
+    "窒化シリコンでは、周りと原子の結び付き方が違う場所に、電子がとどまれる局所的な状態ができる。電子を捕まえるこうした場所をトラップと呼ぶ。記録にはトラップが役立つが、電子がそこにたどり着くまでに通る薄い絶縁膜にも、書き換えを繰り返すとトラップが増える。図の断面で、電子が目的地の手前に捕まった場合を考えよう。{review kim}",
+    "@wearwall",
+    "二つの膜のうち、チャネルに接するのはトンネル絶縁膜だ。強い電界をかけると、電子はこの膜の作るエネルギー障壁を量子力学的にすり抜ける。途中で一部が捕まれば、その電荷が周囲の電界を変え、後から来る電子が蓄積膜に入りにくくなる。電圧のかけ方を変えて消去するときにも、この電子が効く。{kim}",
+    "消去の際には、正の電荷を持つ正孔がチャネルから絶縁膜を通って蓄積膜に入る。途中に電子が残っていると、入ってきた正孔の一部はそこで電子と再結合し、電荷を打ち消し合う。蓄積膜まで届く正孔が減れば、十分に低いしきい値まで戻しにくい。キムらはこの過程を計算し、書き込み側よりも消去側でしきい値が大きくずれる実験結果を説明した。{kim}",
+    "さらに、チャネルと絶縁膜の境目にできる欠陥は、電圧を変えたときの電流の増え方に表れる。電極に加えた電圧を少し上げると、チャネルに電子を集めるのと並行して、境目のトラップの占有状態も変わる。同じだけ電圧を上げても、電流を増やすのに使える分が小さくなる。{kim}",
+    "電流がまだ小さく、電圧に対してほぼ指数関数的に増える範囲を選ぶ。電圧をV₁からV₂に変えたとき、電流がI₁からI₂になったとしよう。電流を一桁増やすのに必要な電圧Sは、次のように測れる。{kim}",
+    "=wearswing",
+    "例えば電流が1 nAから100 nAまで増える間に、電圧を0.20 V上げたなら、一桁あたり100 mVだ。同じ電流の範囲を通るのに0.30 Vかかるようになれば150 mVになる。曲線全体が横へ平行にずれただけなら、この数字は変わらない。一点のしきい値からは見えなかった変化が、二点の間隔を測ると分かる。",
+    "## 消去を深くしたときに何が変わるか",
+    "キムらは、セルを縦につないだ列を100本並列に接続し、その中ほどにある電極を選んだ。室温で、書き込みに10 µs、消去に3 msの電圧パルスをそれぞれ一回ずつ加える。この一組を繰り返し、途中で電流と電圧の関係を測り直した。5万回後には、書き込み後と消去後のしきい値の差が、初めより14％狭くなった。{kim}",
+    "一組ごとに両方の操作をしていては、どちらが膜を傷めたかが分からない。そこで研究チームは、書き込み後と消去後のしきい値の目標を、二つ一緒に動かした。図の棒の両端がその目標だ。同じ長さの棒を左にずらすと、書き込みは浅く、消去は深くなる。{kim}",
+    "@wearspan",
+    "電子をたくさん送り込む書き込みが主な原因なら、より高いしきい値まで書き込む右寄りの条件で、大きな劣化が予想される。実際に劣化が大きかったのは、両端を0.5 Vずつ低くした側だった。しきい値をさらに低くして消そうとすれば、チャネルから膜を通る正孔の電流が増える。その一方、初めにためた電子は少なく、消去の際に蓄積膜から抜ける電子の電流は減る。{kim}",
+    "電極側から逆向きに入る電子も、膜を傷める正孔を生む可能性がある。この素子では電極側に誘電率の高い材料を使い、その経路を抑えていた。こうして電流の増減と実験条件を突き合わせ、著者らはチャネルから流れ込む正孔が主に劣化を引き起こしたと判断した。消去に長い時間をかけたという事実だけからは出せない結論だ。{kim}",
+    "## 境目と膜の中で、欠陥の増え方は同じか",
+    "電流の曲線には、境目と膜の中の両方の変化が重なっている。キムらは境目にある欠陥の密度を変え、膜の中の電荷を置く位置も仮定して、消去後と書き込み後の曲線を計算した。同じ回数なら両状態で境目の欠陥密度は共通とした。二本の実測曲線を同時に説明できるようにして、それぞれの欠陥の増加分を推定した。{kim}",
+    "書き換え回数をN、新品からの密度の増加分をΔDとしよう。境目は面に、絶縁膜の内部は体積に広がる。異なる場所の密度を比べるために、それぞれ自分自身の千回時点の増加分で割る。基準の回数をN₀とすると、論文で当てはめたべき乗の関係から、次の無次元の比が得られる。{kim}",
+    "=wearpower",
+    "指数αは境目が0.85、膜の内部が0.36だった。下の図で回数を千回から一万回に増やしてみよう。どちらの量も、回数に比例するなら十倍になるはずだ。{kim}",
+    "@wearcycles",
+    "境目の増加分は約7.1倍、膜の中では約2.3倍になる。回数がかさむにつれて、曲線の立ち上がり方も調べる意義が大きくなる。ただし、境目にある欠陥の個数が膜の中の約三倍という意味はない。元の密度は別々で、しかも電流から逆に求めた値は、捕まった電荷を膜のどこに置くかで変わり得る。5万回を超えた先の寿命も、この式からは分からない。{kim}",
+    "## 最初の三時間と、十一日目までの変化",
+    "ここまで調べたのは、繰り返し使ったセルに最後の一回を書いた時点での変化だ。今度は書くのをやめて、同じセルを後でもう一度読む。図では電圧の低い値と高い値を一つずつ選び、二つを分ける判定電圧を固定した。高い側の各セルで、電子が抜けてしきい値が同じ幅だけ低下すると、最初にどのセルが境界を越えるだろう。{loss}",
+    "@weartail",
+    "高い側の山の中でも、もともと低い端にいたセルが、わずかな電圧の低下で隣の値に読まれる。まだたくさん電子が残っていても誤りは起きる。逆に、消去が不十分で低い側の山が高い方に寄れば、境界の手前にいたセルから逆向きの誤りが生じる。どちら向きにいくつ越えたかを数えると、合計した誤り率にはない情報が得られる。{delay kim}",
+    "ルオらは、一つのセルに2ビットを記録する3次元フラッシュメモリで、書き換え回数を千回刻みで変えたブロックを用意した。各ブロックの先頭72ページを対象に、室温で7分後から24日後まで九つの時点で、誤りを訂正する前のビットの誤り率を調べた。{loss}",
+    "一万回書き換えた試料では、書き込みからおよそ一万秒、つまり三時間ほどのうちに、誤り率が一桁上がった。もう一桁上がるのは、書き込みからおよそ百万秒、十一日ほどのところだった。原図にはモデルで補った区間もある。三時間で一桁という初めの速さをそのまま延ばせば、十一日後の実験結果を大幅に見誤る。{loss}",
+    "この時間差を、電子が一つの決まった速さで抜けると考えて説明できるだろうか。誤り率は境界の位置にも左右されるので、今度はしきい値そのものの動きを追おう。レファルディらは温度を途中で切り替えた。300 Kで書いてそのまま保った場合と、15 Kで書いて15 Kに保った場合では、しきい値の時間変化はよく似ていた。ところが、300 Kで書いてから15 Kに冷やすと変化はほとんど止まり、300 Kに戻すと再び進んだ。{time}",
+    "捕まった場所がチャネルからどれだけ離れているか、そこから電子が抜けるのにどれだけのエネルギーが要るかによって、脱出までの時間は変わる。書くときの温度が違えば、占められる場所の組み合わせも変わり得る。温度を固定した二つの実験でよく似た結果が出ても、同じ電子の集団を比べているとは限らないのだ。{time review}",
+    "## 休むなら、書いた後か消した後か",
+    "書き換え回数が同じでも、毎回どこでどれだけ休んだかが違う。ジェンらは64層の、セルあたり3ビットを記録するメモリで、消してから書くまでを10 ms、書いてから消すまでを90 msとした組と、この二つを入れ替えた組を比べた。足せばどちらも100 ms。最後にデータを置いておく温度も室温にそろえた。{delay}",
+    "一万回の書き換えを経験したブロックにも、この間隔でさらに二千回の操作を加えた。最後の書き込みから24時間後、25 ℃で書き換えを繰り返した場合には、書いた後に長く休んだ組で誤ったビットが少なかった。85 ℃で書き換えた場合には、待ち時間の配分による差が小さかった。85 ℃は保存中の温度ではない。どの操作の温度を記録したかで、同じ数字の意味が変わる。{delay}",
+    "ここで一つ、時間の効果を切り分けた研究を見てみよう。ニコシアらが調べた素子では、絶縁膜の欠陥を経由して電子が障壁をすり抜ける成分は、書き換えの総量で決まり、操作の間隔や温度には依存しなかった。測っているのが誤ったビットの総数か、電荷が移動する一経路の寄与かで、待ち時間の効果は違って見える。膜を横切らず、つながった蓄積膜に沿って隣のセルの方へ移る電子もある。{tat loss}",
+    "## 同じ場所を、いつ読み直すか",
+    "膜にかかる電界は、消去の仕方でも変えられる。2026年にパクとシムは、消去パルスの電圧を段階的に高める方法と、一回ごとの時間を延ばす方法を計算で比べた。縦穴の上下で太さが異なると、同じ電圧でも膜にかかる電界が違う。合計6.6 msで比べると、時間を延ばす方法では、上と下のセルのしきい値が動いた量の差が40 mV小さかった。{wave}",
+    "消え方が一度そろうことと、何度消しても膜が傷みにくいことは別に確かめたい。書いたときの温度と書き換え回数をデータに添えて残す仕組みは、公開特許にも提案がある。こうした履歴があれば、深く消さずに済む条件を、使い込んだ後の読み誤りまで含めて比べられる。{flag wave}",
+    "同じ写真を百回保存しても、その写真のどこから欠けるかは決まらない。先に見分けられなくなるのは、しきい値のずれが判定境界までの余裕を先に使い切ったセルだ。そこに誤りが生じても、制御回路で訂正できるうちは写真を元どおりに取り出せる。{loss drive}",
+    "次に測るなら、書き換え回数の違うブロックを用意し、それぞれ同じ高さにあるセルに同じ値を書き、隣のセルに書く値だけを変える。隣に書く直前と直後に差がつけば、まず隣の電荷が及ぼす電気的な影響を疑う。読み出す回数と温度をそろえ、隣にも同じ値を書いた場合を基準にして、その後の差が時間とともに広がるなら、蓄積膜に沿った電荷の移動も調べたい。書いた時点のずれと保存中に育ったずれを、同じ境界の両側で追うのである。{loss tat}",
+    "では、電子を一か所に閉じ込めずに、結晶の中で正と負の電荷の中心がずれる向きを記録に使ったらどうだろう。電圧を切った後にもその向きが残るには、薄い膜の中にどんな結晶が必要だろうか。"
+  ],
+  "en": [
+    "## What if you save the same photograph a hundred times?",
+    "Open a photograph of a water droplet, adjust the brightness a little and save it under the same name. Do that a hundred times. Has one particular patch of the SSD now taken a hundred writes? And if old photos fade first, should this new copy be the safest? Neither the filename nor the date of the last edit tells us which data will become hard to read first.",
+    "The NAND flash memory in an SSD takes writes in units called pages. An erase clears an entire block of many pages at once. If other photographs in the block still matter, there is no way to erase just the part we want to update. The controller writes the new data to a free page and maps the address the computer sees to that page.{drive waf}",
+    "As obsolete pages accumulate, the controller copies the remaining valid data elsewhere and erases the old block to reclaim space. It also tries to spread erases across blocks. A photograph you have left untouched for years can get written again in the process.{drive}",
+    "Set the filename aside and look at an individual memory cell. Does heavy use make the values harder to distinguish from the very instant we write them? Or does a perfectly good value drift towards its neighbour while the drive sits idle? A single read at the end cannot settle that question.",
+    "## How many drivefuls a day?",
+    "The 6600 ION data centre SSD that Micron announced it was shipping in May 2026 distinguishes 16 values in each cell. Its September specification lists several daily write allowances for a drive of a single capacity. Look down the column for 245.76 TB and note how much data the host sends in one go.{ship spec}",
+    "@wearhost",
+    "Drive writes per day, or DWPD, expresses the daily volume the host can write in multiples of drive capacity, here over five years. Sequential writes of 128 KB give one driveful a day. Random writes of 4 KB give 0.075 drivefuls, still about 18.4 TB a day. These are theoretical limits for specified workloads. Micron lists them separately from its warranty commitments.{spec}",
+    "Why should the pattern of small updates matter? Imagine a block with just four pages. If all four have been superseded, the old block can be erased as it stands. If only one has changed, three pages must first be copied elsewhere. Erasing the block frees four pages in the first case, but the net gain in the second is just one page.",
+    "Let H be the volume written by the computer or server in a given period. Let F be the volume written to flash over that period, including internal copies, in the same units. Their ratio A is the write amplification factor.{waf drive}",
+    "=wearamp",
+    "Suppose the flash can take another 100 TB of writes. At an amplification of 1.25, the host can write 80 TB. At 2.5 it can write 40 TB. The same physical endurance yields half as much useful writing. In the table, both request size and access order change between the extremes. The roughly thirteenfold ratio tells us neither how the film's endurance changed nor the measured write amplification.{spec waf}",
+    "## Electrons can get trapped short of the storage film",
+    "As the voltage on a cell's gate rises, current starts to flow through a slender silicon channel. We call the voltage at which the current reaches a chosen level the threshold voltage. A film of silicon nitride surrounds the channel across a thin insulator. Electrons stored in the nitride partly screen the gate field. It now takes a higher voltage to draw the same current. That difference lets us read the memory.{review kim}",
+    "In silicon nitride, variations in local atomic bonding can create states where an electron can stay. These sites are called traps. We rely on them for storage. But repeated cycling also creates traps in the thin layer that electrons cross on their way to the nitride. In this cross section, follow an electron that stops short of its destination.{review kim}",
+    "@wearwall",
+    "The layer next to the channel is the tunnel dielectric. Under a strong electric field, electrons can tunnel through the energy barrier it presents. Electrons trapped partway across alter the local field, making it harder for the next electrons to reach the storage film. Those trapped electrons matter again when we change the voltages to erase the cell.{kim}",
+    "During erase, positively charged holes travel from the channel through the insulator to the storage film. Some recombine with electrons left in the way, cancelling their charge. With fewer holes reaching the storage film, it becomes harder to bring the threshold all the way down. Kim and colleagues simulated this process to explain why the erased threshold shifted more than the programmed threshold in their experiments.{kim}",
+    "Defects at the interface between channel and insulator also affect how quickly the current rises with voltage. A small increase in gate voltage draws electrons into the channel and changes the occupancy of interface traps. Less of the applied voltage increment is then available to increase the current.{kim}",
+    "Choose a region where current is still low and rises roughly exponentially with voltage. As the voltage goes from V₁ to V₂, the current rises from I₁ to I₂. The voltage S needed to raise the current by one decade is the subthreshold swing.{kim}",
+    "=wearswing",
+    "If it takes 0.20 V to go from 1 nA to 100 nA, the swing is 100 mV per decade. If the same rise now takes 0.30 V, it is 150 mV per decade. Simply shifting the whole curve sideways would leave this number unchanged. The spacing between two points reveals a change that a single threshold measurement can miss.",
+    "## A deeper erase puts one explanation to the test",
+    "Kim and colleagues connected 100 vertical strings of cells in parallel and selected a gate midway along the strings. At room temperature they used one 10 µs pulse to program and one 3 ms pulse to erase. They repeated this pair, pausing to measure current against voltage. After 50,000 cycles the gap between the programmed and erased thresholds had narrowed by 14% from its initial value.{kim}",
+    "Using both operations in every cycle makes it hard to tell which damages the film. The researchers moved the two target thresholds together. Each bar below joins the targets. Sliding a bar of fixed length to the left calls for less programming and a deeper erase.{kim}",
+    "@wearspan",
+    "If injecting large numbers of electrons during programming did most of the damage, we might expect worse degradation towards the right, where programming reaches a higher threshold. Instead, degradation was greater when both ends were 0.5 V lower. Reaching a lower erased threshold increases the hole current from the channel. Meanwhile, with fewer electrons stored to begin with, the current of electrons leaving the storage layer during erase falls.{kim}",
+    "Electrons entering from the opposite gate side could also generate damaging holes. A high-permittivity material on that side suppressed this route in the test device. Taken together, these changes in current and the design of the experiment led the authors to identify holes coming from the channel as the main source of degradation. The longer duration of the erase pulse alone could never establish that.{kim}",
+    "## Do traps build up at the same rate in both places?",
+    "The current curves reflect changes both at the interface and inside the film. Kim and colleagues varied the interface trap density and assumed a position for the charge trapped in the film to calculate curves for both states. At any one cycle count they used the same interface trap density for the two states. Fitting both measured curves together let them estimate how much each trap population had grown.{kim}",
+    "Let N be the cycle count and ΔD the increase in trap density over a fresh cell. The interface extends over an area, the bulk of the film through a volume. To compare rates of growth we divide each increase by its own value at 1,000 cycles. Calling that reference count N₀, the power laws fitted in the study yield this dimensionless ratio.{kim}",
+    "=wearpower",
+    "The exponent α was 0.85 at the interface and 0.36 inside the film. Move the cycle count from 1,000 to 10,000. If both increases were proportional to the number of cycles, both would grow tenfold.{kim}",
+    "@wearcycles",
+    "The increase at the interface grows by a factor of about 7.1 and the one in the film by about 2.3. Watching how sharply the current turns on becomes particularly useful with wear. This comparison does not imply three times as many defects at the interface. The reference densities differ, and estimates from current curves can depend on where the model places the trapped charge. The fit gives no lifetime beyond 50,000 cycles.{kim}",
+    "## The first three hours and the days that follow",
+    "So far we have looked at what has changed by the time we finish the last write to a well-used cell. Now stop writing and read the same cell again later. Pick two values, one low and one high, and hold the read boundary fixed. If each cell in the high group loses enough electrons for its threshold to fall by the same amount, which cells cross first?{loss}",
+    "@weartail",
+    "Cells at the low edge of the high group need only a small shift to be mistaken for the other value. Many stored electrons can still be present when the error occurs. Conversely, incomplete erasure can push the low group up, sending cells just short of the boundary across in the other direction. Counting crossings by direction preserves information that the overall error rate loses.{delay kim}",
+    "Luo and colleagues used 3D flash storing two bits per cell. They prepared blocks with cycle counts spaced 1,000 cycles apart. On the first 72 pages of each block they measured the bit error rate before correction at nine times from seven minutes to 24 days after writing, at room temperature.{loss}",
+    "In samples cycled 10,000 times, the error rate rose by an order of magnitude within roughly 10,000 seconds, or three hours. It took until about a million seconds after writing, around eleven days, for the next order of magnitude. Parts of the original plot are model estimates. Extrapolating the early rate of one decade in three hours would badly miss the result on day eleven.{loss}",
+    "Could electrons escaping at a single characteristic rate explain the different timescales? The error rate also depends on where we put the boundary, so let us follow the threshold itself. Refaldi and colleagues varied the temperature partway through storage. Writing and holding at 300 K gave much the same threshold evolution as writing and holding at 15 K. Yet when they wrote at 300 K and then cooled to 15 K, the shift almost stopped. It resumed on returning to 300 K.{time}",
+    "How long an electron takes to escape depends on its distance from the channel and the energy needed to leave its trap. A change in programming temperature can change which sites become occupied. Two tests at different fixed temperatures can give similar results while sampling different populations of electrons.{time review}",
+    "## When to pause, after programming or after erasing?",
+    "The same cycle count can hide very different pauses. Zheng and colleagues used 64-layer memory storing three bits per cell. In one group they waited 10 ms from erase to program and 90 ms from program to erase. In the other they swapped the pauses. Both added up to 100 ms. The final storage test was at room temperature for both groups.{delay}",
+    "Blocks already cycled 10,000 times underwent another 2,000 cycles with these pauses. At 24 hours after the last write, blocks cycled at 25 °C showed fewer failed bits with the longer pause after programming. For cycling at 85 °C, the two schedules gave similar counts. The 85 °C applies to cycling. It matters which part of the test was hot.{delay}",
+    "One experiment separated the effects of timing by mechanism. In the arrays studied by Nicosia and colleagues, tunnelling through defects in the dielectric depended on cumulative cycling dose and was insensitive to cycling temperature and delays. A pause can look different in the total count of failed bits and in the contribution from just one path. Electrons can also move along a continuous storage film towards the next cell without crossing the insulator.{tat loss}",
+    "## When to read the same location again",
+    "The erase waveform also affects the field in the film. In 2026 Park and Shim simulated two ways of stepping up the erase pulses, raising the voltage or lengthening successive pulses. In a tapered hole the same voltage creates different fields at the top and bottom. For a total erase time of 6.6 ms, lengthening the pulses narrowed the difference in threshold shift between an upper and a lower cell by 40 mV.{wave}",
+    "An even erase on one pass leaves open how well the film will survive repeated erases. A published patent application proposes recording the write temperature and cycle count alongside the data. With such histories we could compare conditions that avoid a deep erase and follow the read errors that emerge with wear.{flag wave}",
+    "Saving a photograph a hundred times does not decide which part of it will be lost first. The first cells to be misread are those whose threshold drift uses up the remaining margin to a read boundary. As long as the controller can correct those errors, it can still return the photograph intact.{loss drive}",
+    "For a follow-up test, take blocks with different amounts of wear. Write the same value to cells at the same height in each block and vary only what goes into the neighbour. A jump between reads just before and after writing the neighbour would suggest electrical coupling. Match the read counts and temperatures and use a neighbour holding the same value as a control. If the difference then grows with time, investigate charge moving along the storage film as well. Track the initial offset and the drift during storage on both sides of the same boundary.{loss tat}",
+    "Could we store a bit in the direction of the displacement between positive and negative charges in a crystal? What kind of crystal would have to form in a thin film for that direction to persist once the voltage is gone?"
+  ],
+  "figures": {
+    "wearhost": {
+      "kind": "table",
+      "title": [
+        "同じSSDで書き方を変える",
+        "Four workloads on the same SSD"
+      ],
+      "caption": [
+        "マイクロン6600 ION、245.76 TB。各条件だけで書いた場合の5年間の参考値。誤差幅の記載はない。",
+        "Micron 6600 ION, 245.76 TB. Five-year estimates with each workload used exclusively. No uncertainty intervals given."
+      ],
+      "args": [
+        [
+          "転送量|Request",
+          "書く順序|Pattern",
+          "DWPD"
+        ],
+        [
+          [
+            "128 KB",
+            "連続|Sequential",
+            "1"
+          ],
+          [
+            "16 KB",
+            "ランダム|Random",
+            "0.3"
+          ],
+          [
+            "8 KB",
+            "ランダム|Random",
+            "0.15"
+          ],
+          [
+            "4 KB",
+            "ランダム|Random",
+            "0.075"
+          ]
+        ]
+      ],
+      "refs": "spec"
+    },
+    "wearwall": {
+      "kind": "diagram",
+      "title": [
+        "蓄積膜まで届く電子、手前で止まる電子",
+        "Two places an electron can stop"
+      ],
+      "caption": [
+        "セルの壁の一部を平らに描いた。白丸は蓄積膜の電子、橙の丸はトンネル絶縁膜に捕まった電子。境目のひし形は界面の欠陥。厚さと個数は模式的に示した。",
+        "Part of a cell wall drawn flat. White circles mark electrons in the storage layer, the orange circle an electron trapped in the tunnel dielectric. Diamonds mark interface defects. Thicknesses and counts are schematic."
+      ],
+      "refs": "review kim"
+    },
+    "wearspan": {
+      "kind": "diagram",
+      "title": [
+        "幅を保って二つの目標を動かす",
+        "Move both targets by the same amount"
+      ],
+      "caption": [
+        "左端が消去後、右端が書き込み後のしきい値。基準Aからの移動分を示す。棒の長さは模式的で、加えたパルス電圧の幅ではない。",
+        "Left end, erased threshold. Right end, programmed threshold. Shifts are relative to A. Bar length is schematic and carries no information about pulse amplitudes."
+      ],
+      "refs": "kim"
+    },
+    "wearcycles": {
+      "kind": "trial",
+      "title": [
+        "千回までの増加分をそれぞれ1とする",
+        "Set each increase at 1,000 cycles to one"
+      ],
+      "args": [
+        "書き換え回数|Cycles",
+        1000,
+        50000,
+        1000,
+        10000
+      ],
+      "caption": [
+        "キムらの図9の指数で計算。千〜五万回の範囲で当てはめた曲線を比べる。個々の実測値や誤り率を示すものではない。",
+        "Calculated from the exponents in Fig. 9 of Kim et al. Compare fitted trends over 1,000 to 50,000 cycles. The bars give neither individual measurements nor bit error rates."
+      ],
+      "refs": "kim"
+    },
+    "weartail": {
+      "kind": "diagram",
+      "title": [
+        "山の端だけが境界を越える",
+        "The edge crosses first"
+      ],
+      "caption": [
+        "横軸はしきい値、点一つが一つのセル。高い側のセルだけを同じ幅だけ左に動かした仮想例。橙の2点が読み誤り。",
+        "The horizontal axis is threshold voltage. Each dot is a cell. Only the high group moves, all by the same amount. The two orange dots are misread in this illustration."
+      ],
+      "refs": "loss delay"
+    }
+  }
+}
