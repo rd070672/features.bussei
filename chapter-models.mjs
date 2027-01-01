@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'eibatch':{
+   const a=100+50000/v,b=60+70000/v
+   return [[v.toLocaleString('en-US'),a.toFixed(1)+' µJ',b.toFixed(1)+' µJ'],[a/8,b/8]]
+  }
   case 'idcross':{
    const a=20*(v/25)**(-0.08),b=16*(v/25)**(-0.04)
    return [[v.toLocaleString('en-US')+' s',a.toFixed(2)+' µS',b.toFixed(2)+' µS'],[a*5,b*5]]

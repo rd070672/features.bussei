@@ -1,0 +1,297 @@
+{
+  "summary": [
+    "水しぶきの写真を千枚の中から探します。重みを運ぶ配線、電流を読む回路、待ち時間まで含めると、一枚の判定に何ジュール使うのでしょうか。",
+    "Find a splash among a thousand photographs. Count the joules per decision, including the wires that carry weights, the circuits that read currents and the time spent waiting."
+  ],
+  "sources": {
+    "pixel": [
+      "https://research.google/blog/hdr-with-bracketing-on-pixel-phones/",
+      "Google Research, HDR+ with Bracketing on Pixel Phones (2021), capture strategy"
+    ],
+    "tiny": [
+      "https://github.com/mlcommons/tiny_results_v1.2/blob/main/summary.csv",
+      "MLCommons, MLPerf Tiny v1.2, closed division, Syntiant NDP9120, ic results, 0v9_30mhz and 1v1_98mhz rows"
+    ],
+    "rules": [
+      "https://mlcommons.org/2026/07/mlperf-tiny-v1-4-results/",
+      "MLCommons, MLPerf Tiny, Benchmarking AI at the Edge (2026), tasks and measurement method"
+    ],
+    "edge": [
+      "https://mlcommons.org/benchmarks/inference-edge/",
+      "MLCommons, MLPerf Inference Edge, Power Measurements and Scenarios"
+    ],
+    "reuse": [
+      "https://eems.mit.edu/wp-content/uploads/2016/04/eyeriss_isca_2016.pdf",
+      "Y.-H. Chen et al., Eyeriss, A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks, ISCA (2016), §IV"
+    ],
+    "cap": [
+      "https://www.cerc.utexas.edu/~jaa/vlsi/lectures/18-2.pdf#page=3",
+      "J. A. Abraham, Design for Low Power, University of Texas at Austin (2020), charging a load capacitance"
+    ],
+    "hbm": [
+      "https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing",
+      "Samsung Electronics, HBM4 commercial shipment, bandwidth and through-silicon vias (2026)"
+    ],
+    "her": [
+      "https://doi.org/10.1038/s41928-023-01010-1",
+      "M. Le Gallo et al., A 64-core mixed-signal in-memory compute chip based on phase-change memory for deep neural network inference, Nature Electronics 6 (2023), performance table and Power measurements"
+    ],
+    "adc": [
+      "https://doi.org/10.3390/computers15120979",
+      "N. N. Sirhan et al., Where to Compensate Conductance Drift, Computers 15, 979 (2026), converter energy model"
+    ],
+    "jo": [
+      "https://doi.org/10.1038/s41467-020-16108-9",
+      "V. Joshi et al., Accurate deep neural network inference using computational phase-change memory, Nature Communications 11, 2473 (2020), Fig. 5 and calibration protocol"
+    ],
+    "flash": [
+      "https://doi.org/10.1002/aisy.202501046",
+      "S. Kim et al., A Fully Integrated Analog Processing-in-Memory System Based on Charge-Trap Flash Synapse Arrays and Successive Integration-and-Rescaling Neurons, Advanced Intelligent Systems (2026), Fig. 9"
+    ]
+  },
+  "ja": [
+    "## 水しぶきの写真を千枚の中から探す",
+    "子どもが水たまりに飛び込んだ瞬間の写真を、スマホのアルバムから探したい。序章で見た撮影例では、シャッターを押す前の五枚と、押した後の一枚を合わせて、水滴も日陰の顔もよく見える一枚に仕上げていた。今度は、保存した千枚のどこに、あの一枚があるのかが分からない。{pixel}",
+    "写真を順番に開き、水しぶきが写っていそうなものに印を付ける。こんな仕事を機械に任せるとき、画像を見分けるための係数を、毎回メモリから計算器まで運ぶ必要があるだろうか。この章の最初の二つの記事で見たように、係数を記憶した素子に電圧をかければ、掛け算の結果を電流として取り出せる。{her}",
+    "ところが、運ぶ手間を一つ省いても、電池がそれだけ長持ちするとは限らない。速く計算できる装置が、一枚を判定するために多くのエネルギーを使う例もある。まず、同じチップに同じ画像分類をさせた、二通りの運転条件を見てみよう。{tiny}",
+    "## 三倍速くなると、一枚当たりのエネルギーはどう変わるか",
+    "小型機器の機械学習性能を比べる試験に、MLPerf Tinyがある。画像分類の課題では、小さなカラー画像を十種類に分類するCIFAR-10と、画像の特徴を段階的に抽出するResNet系のモデルを使う。結果表には一秒間に何回判定できるかと、一回の判定に何ジュール使ったかを別々に載せられる。{rules tiny}",
+    "@eimeas",
+    "表はSyntiantの同じ機種について、コアの電源電圧と動作周波数を変えた二つの登録結果だ。正解率はどちらも86.0％。電圧と周波数を上げると、一秒間に判定できる画像が約3.12倍に増えた。その一方で、一枚に必要なエネルギーも約1.37倍に増えた。{tiny}",
+    "一枚ずつ同じ条件で処理できるとして、千枚分に換算してみる。低い電圧の設定では約16秒かかり、使うエネルギーは約0.102 J。高い電圧の設定では約5.1秒で終わり、約0.139 Jを使う。十秒以内に千枚という条件なら、低い電圧の設定では間に合わない。夜の間に終わればよい仕事なら、評価が変わる。{tiny}",
+    "これは二つの運転条件の比較だ。メモリの中で計算した効果を測るには、さらに、何をどこまで動かした結果かをそろえる必要がある。例えば、圧縮された写真を展開して必要な大きさにそろえるところから始めるのか、既に小さくした画像を受け取るのか。撮影や画面表示に使う分まで含めるのか。{rules edge}",
+    "## 一枚分のジュールを測る",
+    "ある瞬間に電源から取り出す電力をPとする。ワットは一秒当たりのジュールだ。時刻ゼロからTまでの電力を積み上げ、判定を終えた画像の枚数Nで割ると、一枚当たりの平均エネルギーEが求まる。電力が変化するので、時刻tの関数として書いた。{edge rules}",
+    "=eijoule",
+    "例えば平均2 Wで一秒間に千枚処理する機器と、平均1 Wで一秒間に百枚処理する機器を考えよう。一枚当たりは順に2 mJと10 mJになる。電力の小さい後者が、一枚の判定では五倍のエネルギーを使う。何ワット減るかを問うときに、同じ時間内に同じ枚数を処理するという条件を付ける理由だ。",
+    "測る場所にも注意が要る。MLCommonsのエッジ向け推論試験でシステム電力を報告するときは、試験中に装置全体がコンセントから受け取る交流電力を測る。一方、先ほどの小型機器向けの試験は、対象の機器に合わせて電力測定器を接続する。チップの一部の電源で測った値を、そのままコンセントでの消費量とは見なせない。{edge rules}",
+    "@eipaths",
+    "写真を見分ける計算では、画像から取り出した数に、学習で決めた重みを掛けて足し合わせる。この計算を何層も繰り返す。重みを外のメモリに置けば、演算する場所まで運ぶ必要がある。メモリの中で計算すれば、その重みを何度も取り出す必要は減る。代わりに、入力を電圧やパルスに変える回路と、戻ってくる電流を数字にする回路が要る。{reuse her}",
+    "## 配線の電圧を変えるだけで、なぜ熱が出るのか",
+    "入力端子につながる配線では、電圧を切り替えてしばらくすると、電流がほとんど流れなくなることがある。それでも、電圧を変えるたびにエネルギーを使うのはなぜか。配線を拡大すると、絶縁膜を挟んで隣の配線や基板に向かい合っている。小さなコンデンサが、線に沿っていくつも並んでいるようなものだ。{cap}",
+    "簡単な場合として、向かい合う二枚の電極の面積をS、間隔をd、間を満たす絶縁体の誘電率をεとする。端から回り込む電場を無視すると、静電容量Cは次のようになる。{cap}",
+    "=eicap",
+    "同じ断面で配線を長くすると、向かい合う面積が増える。隣の配線に近づけば、両者の間にできる容量も大きくなる。間の材料を誘電率の低いものに替えれば、同じ電圧にするために移動させる電荷を減らせる。絶縁体の中で電子やイオンが電場に応じてどれほど偏るかが、配線を充放電するエネルギーにも関わってくる。{cap}",
+    "@eicharge",
+    "いま、電圧がゼロの配線を、電圧Vの電源にスイッチを介してつなぐ。容量Cを満たすために電源から移る電荷はCとVの積だ。電源は一定の電圧でこの電荷を送り出す。充電に続いて通常のスイッチでゼロまで放電し、電荷を回収しないとき、一往復で電源から受け取るエネルギーUはこうなる。{cap}",
+    "=eicycle",
+    "充電の終わりに電場に残っているエネルギーは、この半分だ。残り半分は充電中に電流が通るトランジスタや配線で熱になる。電場に残った分も、ゼロへ戻すときに熱になる。抵抗を下げて素早く充電できるようにしても、同じ容量を同じ電圧まで充電するのに要る電荷は変わらない。{cap}",
+    "電圧を1.1 Vから0.9 Vに下げると、同じ容量を一往復させるエネルギーは約67％になる。冒頭の二つの設定を比べると、一枚当たりの実測値の比は約73％だ。数字は近いが、周波数も違い、入出力用の電源はどちらも1.8 Vだった。処理中に流れ続ける漏れ電流の寄与もある。二乗の式だけからチップ全体の値が出たわけではない。{tiny cap}",
+    "## 重みを外部メモリから何回読み出すか",
+    "大量の画像を扱うサーバーでは、何枚ものDRAMを積み、シリコンを貫く配線でつないだ広帯域メモリ、HBMが活躍する。サムスン電子が2026年に出荷を発表したHBM4は、データ用の端子が2,048本ある。一本当たり毎秒13ギガビットという上限を使うと、全体では毎秒約3.3テラバイトになる。{hbm}",
+    "これは一秒間にどれだけ運べるかという値だ。一枚の判定でどれだけ運ぶかを決めるのは、計算の組み方でもある。例えば一バイトの重みが百万個あり、毎回すべてを外から読むとしよう。千枚で十億バイトになる。十六枚をまとめ、チップ内に読み込んだ重みを十六枚分使えるなら、最後の半端な八枚を含めて読み込みは63回、計6,300万バイトで済む。{reuse}",
+    "この例では、重みをチップ内の小さなメモリに置けることが前提だ。まとめて処理する枚数を増やすと、途中の計算結果を置く場所も要る。収まらなければ、今度はその結果を外へ書き出し、また読み戻す。カメラから一枚ずつ届く場合は、次の十五枚がそろうまでの待ち時間も無視できない。{reuse edge}",
+    "実際、マサチューセッツ工科大学の研究チームが開発した画像処理向けの演算器Eyerissは、近くの記憶回路に置いた重みや画素、足し算の途中の値をどう使い回すかに注目した。メモリ内演算の利点を測るなら、こうした工夫を施した回路と比べたい。毎回すべての重みを遠くまで取りに行くと仮定すると、節約できる分を大きく見積もりすぎる。{reuse}",
+    "## 掛け算一回分から写真一枚分を求められるか",
+    "この章の最初の記事で、コンダクタンスが20 µSの素子に0.10 Vを40ナノ秒かけた。電流は2 µAだ。その間だけ電圧と電流が一定なら、両者の積に時間を掛けて8 fJになる。一フェムトジュールは千兆分の一ジュール。ずいぶん小さく見えるが、数えたのは一個の素子で熱になる分だけだ。{her}",
+    "正負の重みを二組の素子の差で表すとき、答えの電流は引き算できる。ところが、その間に二組で発生した熱は足し算になる。両方に同じ大きな電流が流れれば、答えはゼロでも電源は仕事をしている。さらに、短い時間で小さな電流の違いを見分けるには、読み取り回路にも電力を配分しなければならない。{her}",
+    "@eimvm",
+    "IBMの64コアの試作チップでは、各コアが256行256列の重みを受け持つ。全コアを同時に使うと、一回に約419万組の掛け算と足し算ができる。論文と同じく一組を二演算と数えると、約839万演算だ。毎秒一兆演算を1 TOPSと呼ぶ。これをワットで割った効率は、一ジュールで何兆演算できるかを表す。{her}",
+    "表の9.76 TOPS/Wを一ジュール当たり9.76兆演算と読み替えて、約839万演算をこの値で割ると、約0.86 µJになる。符号の組み合わせを分けて精度を優先した方では約3.38 µJだ。読み取りの回数が違えば、同じ重みの表でもこれだけ変わる。前者の効率と、後者の条件で測った画像の正解率を組み合わせて、一つの性能としては示せない。{her}",
+    "しかも、この測定には相変化素子のほかに、入力のパルス幅を変える回路や、電流を数字に戻す変換器が入っている一方、次の層に渡す特徴を選ぶ活性化関数などの処理は入っていない。演算のたびに全コアが埋まるとも限らない。一枚に必要な演算数をピーク効率で割るだけでは、実際の電池の減り方まで予測できない。{her}",
+    "## チップを置く場所を変えると何が減るか",
+    "計算の途中で使うエネルギーを、回路ごとに分けた研究もある。2026年に発表された、電子を絶縁膜の中に捕まえて重みを記憶するフラッシュメモリの研究では、手書き数字を分類する回路を複数のチップに分けて試作した。キムらが試作機で測った手書き数字の正解率は72.93％だった。では、このチップを別々の基板に載せた場合と、近くにまとめた場合で、エネルギーはどれほど変わるだろう。{flash}",
+    "複数の基板をつないだ構成では、一枚当たり約10.5 nJと見積もった。このうち、重みを選ぶ配線に信号を送り出す回路だけで約9.78 nJを占めた。一枚の基板にチップをまとめ、配線の容量を小さくして、信号を送る回路も簡略化した想定では、合計約1.17 nJになった。{flash}",
+    "この二つは回路のシミュレーションによる見積もりだ。配線と駆動回路の両方を変えているので、差のすべてを配線の短縮だけには帰せない。記録材料を替えなくても配線と駆動回路で大きく変わりうることが分かる。手書き数字の認識と、冒頭のカラー画像の分類では仕事の量も違う。表に載せた小型機器の実測値と桁だけを比べても、材料の優劣は決められない。{flash tiny}",
+    "## 一度の校正で何枚を判定できるか",
+    "時間とともに重みが動くなら、基準の電流を測り直したり、見本の画像を使って回路の出力を調整したりする。前の記事で見た実験には、一回の校正に2,600枚を使った例があった。変換器で何段階まで細かく電流を読むかも、校正の方法と必要な精度によって変わる。{jo adc}",
+    "二台の装置を同じ時間Tだけ動かそう。写真一枚の処理で待機時に比べて余分に使うエネルギーをe、待機電力をP₀、期間中の準備や校正に待機分を超えて使うエネルギーの合計をFとする。処理した枚数がNなら、一枚当たりのエネルギーは三つに分けられる。{edge jo}",
+    "=eicost",
+    "待機の分は、処理中も含めて最初から最後まで一度だけ数えた。eやFにもう一度待機分を足さないためだ。では、次の仮想の二台で、十秒間に判定する枚数を動かしてみよう。",
+    "@eibatch",
+    "ここからの数値は測定例とは独立に置いた仮定だ。装置Aは一枚ごとの追加分が100 µJ、待機電力は5 mWで、準備にかかる追加分はゼロと置いた。メモリの中で計算する装置Bは一枚60 µJで済む一方、待機電力は5.8 mW、最初の校正に12 mJを使うとした。両方とも十秒で指定枚数を処理でき、正解率も同じと仮定している。",
+    "Bが一枚で節約するのは40 µJだ。十秒間に余分にかかる待機分は8 mJで、校正と合わせて20 mJ。これを40 µJで割ると、ちょうど500枚で差が消える。百枚なら一枚当たりAが600 µJ、Bが760 µJだ。千枚ならAが150 µJ、Bが130 µJと順序が逆になる。",
+    "この仮定で冒頭の千枚を十秒で調べると、平均電力は15 mWから13 mWへ、約13％減る。判定一枚ごとの追加分を四割減らせたという仮定が、システム全体ではここまで小さくなった。逆に、一度の校正で翌日も同じ精度を保てるなら、一枚当たりの校正の負担はさらに小さくなる。",
+    "## 水しぶきの写真を見つけるまでに何ジュール使うか",
+    "実機で確かめるなら、同じ画像集で、水しぶきのある写真を何枚見逃したか、何枚を余分に選んだかを先にそろえたい。その上で、写真が既にメモリに展開された場合と、保存先から読んで展開する場合を測り分ける。すぐに次の写真が届くときと、一枚ごとにしばらく待つときで、どこまで電源を切れるかも調べる。{rules edge}",
+    "さらに、同じ枚数について重みを毎回読み直す場合と、チップ内に残して繰り返し使う場合を比べる。外へ出たデータ量が減っても電源で測った差が小さければ、入力の変換や途中の計算結果の移動が占める割合を調べたい。どの配線を短くすれば次の一枚の負担を減らせるかが、ようやく具体的な問いになる。{reuse flash}",
+    "一枚の写真は、撮る瞬間には電荷として集まり、作業中には何度も読み書きされ、保存後には電源を切っても残る材料の状態に移された。探し出すときには、写真を覚えていた素子とは別の素子が、どんな模様を探すかを覚えている。",
+    "記憶を担う材料を選ぶとき、長く残ること、すぐ読めること、わずかな電流の差を見分けられることの、どれを優先するかは一枚の写真の行き先で変わる。電池から何ジュール取り出したかを最後まで追ってみると、遠くへ運ばずに済んだ情報と、それでも動かし続けた回路の両方が見えてくる。"
+  ],
+  "en": [
+    "## Finding the splash among a thousand photographs",
+    "Somewhere in the phone’s album is a photograph of a child jumping into a puddle. In the example that opened this series, the phone combined five frames taken before the shutter press with one taken afterward to capture both the bright droplets and the face in shadow. Now the challenge is to find that picture among a thousand saved photographs.{pixel}",
+    "Open each photograph and flag likely pictures of splashing water. If a machine takes on this job, must it carry the coefficients used for recognition from memory to a processor every time? As the last two articles showed, applying a voltage to devices that store the coefficients can return products as currents.{her}",
+    "Eliminating one transfer does not guarantee a proportional increase in battery life. A faster device can even use more energy to classify each image. Start with two operating points for the same chip performing the same classification task.{tiny}",
+    "## Three times faster, at a higher cost per image",
+    "MLPerf Tiny benchmarks machine learning on small devices. Its image classification task uses CIFAR-10, a set of small color images in ten categories, and a ResNet-style model that extracts features in stages. Results can include separate figures for inferences per second and joules per inference.{rules tiny}",
+    "@eimeas",
+    "The table shows two submissions for the same Syntiant device with different core voltages and clock frequencies. Accuracy was 86.0% in both. The faster, higher-voltage setting classified about 3.12 times as many images per second. Energy per image also increased by a factor of about 1.37.{tiny}",
+    "Scale those rates and energies to a thousand images under the same conditions. The lower-voltage setting would take about 16 seconds and consume about 0.102 J. The higher-voltage setting would finish in about 5.1 seconds using 0.139 J. A ten-second deadline rules out the lower-voltage setting. A job that can run overnight invites a different choice.{tiny}",
+    "This comparison changes two operating conditions. To isolate the effect of computing in memory we also need to match the work included in each measurement. Do we start with compressed photographs that need decoding and resizing or with small images ready to use? Do we count the camera and the display?{rules edge}",
+    "## Measuring joules per image",
+    "Let P be the instantaneous power drawn from the source. A watt is a joule per second. Integrate power from time zero to T and divide by the number N of images processed to obtain the average energy E per image. We write power as a function of time t to allow for variation during the test.{edge rules}",
+    "=eijoule",
+    "Imagine one device averaging 2 W while processing a thousand images per second and another drawing 1 W for a hundred images per second. The first uses 2 mJ per image and the second 10 mJ. The lower-power device consumes five times as much energy per decision. This is why a claim in watts needs a fixed number of images and a fixed time window.",
+    "The measurement point matters too. For system power in the MLCommons edge inference benchmark, the meter measures AC power drawn at the wall by the whole system during the test. The Tiny benchmark uses a calibrated measurement setup for the device under test. A reading from one supply rail on a chip cannot stand in for power drawn at the wall.{edge rules}",
+    "@eipaths",
+    "Image recognition multiplies features extracted from a photograph by learned weights and sums the results. The process repeats across many layers. Weights in external memory must travel to the arithmetic units. Computing in memory can reduce repeated transfers of those weights. It also requires circuits to turn inputs into voltages or pulses and convert the resulting currents back to numbers.{reuse her}",
+    "## The cost of driving a wire",
+    "A wire leading to an input terminal may draw almost no current once the voltage settles. Why does each change in voltage still consume energy? Look closely at a wire and it faces other wires and the substrate across insulating films. It behaves like a row of small capacitors distributed along its length.{cap}",
+    "Consider two facing electrodes of area S separated by distance d with an insulator of permittivity ε between them. Neglecting the field that curves around their edges, we obtain the following capacitance C.{cap}",
+    "=eicap",
+    "Extending a wire of fixed cross section increases the facing area. Moving neighboring wires closer increases the capacitance between them. An insulator with lower permittivity reduces the charge that must move to establish the same voltage. The displacement of electrons and ions in an insulating material under an electric field thus affects the energy required to drive a wire.{cap}",
+    "@eicharge",
+    "Connect a wire initially at zero volts through a switch to a supply at voltage V. The charge that moves from the supply to fill capacitance C is the product of C and V. The supply delivers that charge at constant voltage. If an ordinary switch subsequently discharges the wire to zero without recovering charge, the energy U taken from the supply for one complete cycle is as follows.{cap}",
+    "=eicycle",
+    "At the end of charging, half that energy resides in the electric field. The other half has already become heat in the transistor and wiring carrying the current. Discharging turns the remaining field energy into heat. Reducing resistance can speed up charging while leaving the required charge unchanged for a given capacitance and final voltage.{cap}",
+    "Lowering the voltage from 1.1 V to 0.9 V reduces the energy per cycle of the same load to about 67%. The measured energies per image in the opening example give a ratio of about 73%. The numbers are close, yet the clock rates also differed and both settings used a 1.8 V supply for input and output. Leakage during computation contributes too. The square law by itself cannot predict the full chip result.{tiny cap}",
+    "## How often must we visit external memory?",
+    "Servers handling large image collections use high-bandwidth memory, or HBM, which stacks DRAM dies and connects them through vertical conductors in the silicon. The HBM4 product Samsung announced shipping in 2026 has 2,048 data pins. Using the upper rate of 13 gigabits per second per pin gives about 3.3 terabytes per second for one stack.{hbm}",
+    "That figure describes how much data can move in a second. How much moves per image also depends on how we organize the calculation. Suppose there are a million one-byte weights and we read them all from external memory for each image. A thousand images would require a billion bytes. If weights loaded on the chip can serve batches of sixteen images, we need just 63 loads including the last eight images, for a total of 63 million bytes.{reuse}",
+    "This example assumes enough local memory for the weights. Larger batches also need space for intermediate results. If those spill out, we have to write them to external memory and fetch them again. When a camera supplies images one at a time, waiting for the next fifteen can also be costly.{reuse edge}",
+    "The Eyeriss image processor developed at MIT explored how to reuse weights, pixels and partial sums in nearby storage. An evaluation of computing in memory should include a baseline with such reuse. Assuming every operation retrieves all its weights from a distant memory overstates the potential saving.{reuse}",
+    "## Can one multiplication tell us the cost of one photograph?",
+    "In an earlier example we applied 0.10 V to a 20 µS device for 40 nanoseconds. The current was 2 µA. At constant voltage and current, multiplying them by the duration gives 8 fJ. A femtojoule is a millionth of a billionth of a joule. This tiny number counts just the heat dissipated in one device.{her}",
+    "When two sets of devices represent a signed weight by their difference, we can subtract the currents to get an answer. Their contributions to heating add. If both carry large, equal currents, the supply is still doing work even though the answer is zero. Resolving small current differences quickly also requires power in the readout.{her}",
+    "@eimvm",
+    "In IBM’s 64-core prototype each core handles 256 rows by 256 columns of weights. Using all the cores together gives about 4.19 million multiply–accumulate pairs in one step. Counting a multiplication and an addition as two operations, as the paper does, gives about 8.39 million operations. A trillion operations per second is one TOPS. Dividing by watts gives trillions of operations per joule.{her}",
+    "Read the table entry of 9.76 TOPS/W as 9.76 trillion operations per joule. Dividing 8.39 million operations by that rate gives about 0.86 µJ. The higher-precision mode that separates sign combinations takes about 3.38 µJ. More read phases make a substantial difference for the same weight matrix. Pairing the efficiency of the first mode with classification accuracy measured in the second would misrepresent performance.{her}",
+    "The measurement includes the phase-change devices, input pulse-width modulators and converters that digitize current. It excludes operations such as activation functions that shape the features sent to the next layer. Real layers may also leave cores unused. Dividing operations per image by peak efficiency gives us only part of the battery cost.{her}",
+    "## What changes when chips move closer together?",
+    "One study broke down energy by circuit. In 2026 researchers reported a prototype that classified handwritten digits using several chips with flash memory storing weights as charge trapped in an insulating film. Kim and colleagues measured an accuracy of 72.93% on their prototype. How would energy change if chips placed on separate circuit boards could sit close together on the same board?{flash}",
+    "For the multiboard arrangement they estimated about 10.5 nJ per image. The wordline drivers that send signals to the weights accounted for about 9.78 nJ alone. Putting the chips on a single board would reduce wiring capacitance and allow simpler drivers. Under those assumptions the estimated total fell to about 1.17 nJ.{flash}",
+    "Both energy figures come from circuit simulations. Since the design changes both wiring and drivers, we cannot attribute the entire saving to shorter wires. They illustrate how much wiring and drivers can change the result even with the same storage material. Recognizing handwritten digits also entails different work from the color image classification task at the beginning. The orders of magnitude separating these estimates from measured Tiny results cannot rank the materials.{flash tiny}",
+    "## How many images share one calibration?",
+    "Weights that change with time may require fresh measurements of reference currents or adjustments using a set of example images. One experiment in the previous article used 2,600 images per calibration. The resolution needed to digitize currents can also depend on the calibration method and required accuracy.{jo adc}",
+    "Run two devices for the same time T. Let e be the extra energy above idle for processing one photograph, P₀ the idle power and F the total energy above idle for preparation and calibration during the interval. With N images completed, we can separate the energy per image into three contributions.{edge jo}",
+    "=eicost",
+    "We counted idle power once across the entire interval, including the time spent computing. Both e and F therefore exclude that baseline. Vary the number of images processed in ten seconds by two hypothetical devices.",
+    "@eibatch",
+    "The following assumptions are independent of the measurements above. Device A uses an extra 100 µJ per image, idles at 5 mW and needs no additional setup energy. Device B computes in memory and needs only 60 µJ per image, but it idles at 5.8 mW and consumes 12 mJ for an initial calibration. Assume both finish the selected number of images in ten seconds with equal accuracy.",
+    "Device B saves 40 µJ per image. Its additional idle energy over ten seconds is 8 mJ, bringing the extra cost including calibration to 20 mJ. Divide by 40 µJ and the two devices break even at 500 images. At a hundred images A uses 600 µJ per image and B uses 760 µJ. At a thousand images the order reverses, with 150 µJ for A and 130 µJ for B.",
+    "Under these assumptions, for a thousand photographs in ten seconds, average power falls from 15 mW to 13 mW, a saving of about 13%. That is how much remains of the assumed 40% reduction in incremental energy per classification. Conversely, if a single calibration preserves accuracy through the following day, more photographs can share its cost.",
+    "## Measuring the whole search for the splash",
+    "In a real test, start with the same collection and match both the number of missed splashes and the number of false positives. Then compare images already decoded in memory with images fetched from storage and decoded on demand. Continuous arrivals and long pauses between photographs also allow different parts of the system to power down.{rules edge}",
+    "For the same image count, compare loading the weights every time with keeping them on the chip for reuse. If fewer bytes travel off the chip but the supply meter barely moves, measure how much energy goes to input conversion and intermediate results. We can now ask which wire to shorten to reduce the cost of the next photograph.{reuse flash}",
+    "The photograph began as collected charge. During processing it was read and written repeatedly. In storage it became a set of material states that survive with the power off. When we search for it, a different group of devices remembers what kind of pattern to look for.",
+    "Long retention, fast access and sensitivity to tiny current differences matter at different points in the life of a photograph. Following the joules all the way back to the battery reveals which data transfers we avoided and which circuits still had to work."
+  ],
+  "figures": {
+    "eimeas": {
+      "kind": "table",
+      "title": [
+        "同じ画像分類を二つの設定で試す",
+        "The same classification task at two operating points"
+      ],
+      "args": [
+        [
+          "測定項目|Metric",
+          "設定1|Setting 1",
+          "設定2|Setting 2"
+        ],
+        [
+          [
+            "コア電圧|Core voltage",
+            "0.9 V",
+            "1.1 V"
+          ],
+          [
+            "周波数|Clock",
+            "30.7 MHz",
+            "98.7 MHz"
+          ],
+          [
+            "毎秒の枚数|Images/s",
+            "62.598",
+            "195.238"
+          ],
+          [
+            "一枚当たり|Per image",
+            "101.833 µJ",
+            "139.367 µJ"
+          ],
+          [
+            "正解率|Accuracy",
+            "86.0%",
+            "86.0%"
+          ]
+        ]
+      ],
+      "caption": [
+        "MLPerf Tiny v1.2のClosed部門で公表されたSyntiant NDP9120の実測値。課題はCIFAR-10の画像分類で、写真検索とは異なる。",
+        "Syntiant’s measurements for the NDP9120 in the MLPerf Tiny v1.2 closed division. The task was CIFAR-10 image classification. The search for a splash is a separate example."
+      ],
+      "refs": "tiny rules"
+    },
+    "eipaths": {
+      "kind": "diagram",
+      "title": [
+        "何がチップの外から届くか",
+        "What has to travel to the processor?"
+      ],
+      "caption": [
+        "上は重みを取り込んで演算器の近くで再利用する例。下は重みを記憶した素子で計算する例。緑が重み、橙が入力と出力。",
+        "Above, weights are loaded and reused near arithmetic units. Below, computation takes place where the weights reside. Green indicates weights and orange the data path."
+      ],
+      "refs": "reuse her"
+    },
+    "eicharge": {
+      "kind": "diagram",
+      "title": [
+        "充放電でエネルギーはどこへ行くか",
+        "Where does the energy go when a wire charges and discharges?"
+      ],
+      "caption": [
+        "通常のスイッチで配線を充放電するモデル。電源が供給したエネルギーを100％とした。緑は電場に蓄えた分、橙は熱になった分を示す。",
+        "Model of a wire charged and discharged through conventional switches. The energy supplied is 100%. Green shows energy in the electric field and orange shows energy dissipated as heat."
+      ],
+      "refs": "cap"
+    },
+    "eimvm": {
+      "kind": "table",
+      "title": [
+        "一回で読むか、四回に分けるか",
+        "Reading the same weights in one or four phases"
+      ],
+      "args": [
+        [
+          "行列演算|Matrix operation",
+          "一回|1 phase",
+          "四回|4 phases"
+        ],
+        [
+          [
+            "速度|Rate",
+            "63.1 TOPS",
+            "16.1 TOPS"
+          ],
+          [
+            "効率|Efficiency",
+            "9.76 TOPS/W",
+            "2.48 TOPS/W"
+          ],
+          [
+            "一括演算|Per step",
+            "0.86 µJ",
+            "3.38 µJ"
+          ]
+        ]
+      ],
+      "caption": [
+        "IBMの相変化メモリで64コアをすべて使った行列とベクトルの積。入出力は8ビット。上二行は実測値、最下行は全コアが一度に行う演算に必要なエネルギーの計算値。",
+        "Matrix–vector products on all 64 cores of IBM’s phase-change memory chip with 8-bit inputs and outputs. The first two rows are measurements. The last gives the calculated energy per step across all cores."
+      ],
+      "refs": "her"
+    },
+    "eibatch": {
+      "kind": "trial",
+      "title": [
+        "何枚で校正の負担を取り戻せるか",
+        "How many images offset the cost of calibration?"
+      ],
+      "args": [
+        "十秒間の枚数|Images in 10 s",
+        100,
+        2000,
+        50,
+        1000
+      ],
+      "caption": [
+        "仮想の二台で待機と準備を含めた一枚当たりの計算値。Aは100 µJに50 mJを枚数で割った分、Bは60 µJに70 mJを枚数で割った分を足す。",
+        "Hypothetical systems including idle and setup. Divide 50 mJ by the count and add 100 µJ for A. Divide 70 mJ by the count and add 60 µJ for B."
+      ],
+      "refs": "edge jo"
+    }
+  }
+}

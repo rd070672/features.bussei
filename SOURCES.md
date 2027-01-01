@@ -1996,3 +1996,21 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [IBM Research, Demonstration of transformer-based ALBERT model on a 14 nm analog AI inference chip (2025)](https://research.ibm.com/publications/demonstration-of-transformer-based-albert-model-on-a-14nm-analog-ai-inference-chip)
 
 千枚の正誤は仮定。指数を0.08、0.04と置き、25秒後からの二つの値の交差を25×1.25²⁵＝6,617秒と試算。Joshiらの図4・5、本文とMethodsで一日の補正、学習写真2,600枚を確認。温度比較は本稿の実験案。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第7章 第3節　メモリの中で計算すると、電力はどこまで減るのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/energy-per-image/) ／ [English](https://features.bussei.jp/en/memory/energy-per-image/)
+
+- [Google Research, HDR+ with Bracketing on Pixel Phones (2021), capture strategy](https://research.google/blog/hdr-with-bracketing-on-pixel-phones/)
+- [MLCommons, MLPerf Tiny v1.2, closed division, Syntiant NDP9120, ic results, 0v9_30mhz and 1v1_98mhz rows](https://github.com/mlcommons/tiny_results_v1.2/blob/main/summary.csv)
+- [MLCommons, MLPerf Tiny, Benchmarking AI at the Edge (2026), tasks and measurement method](https://mlcommons.org/2026/07/mlperf-tiny-v1-4-results/)
+- [MLCommons, MLPerf Inference Edge, Power Measurements and Scenarios](https://mlcommons.org/benchmarks/inference-edge/)
+- [Y.-H. Chen et al., Eyeriss, A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks, ISCA (2016), §IV](https://eems.mit.edu/wp-content/uploads/2016/04/eyeriss_isca_2016.pdf)
+- [J. A. Abraham, Design for Low Power, University of Texas at Austin (2020), charging a load capacitance](https://www.cerc.utexas.edu/~jaa/vlsi/lectures/18-2.pdf#page=3)
+- [Samsung Electronics, HBM4 commercial shipment, bandwidth and through-silicon vias (2026)](https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing)
+- [M. Le Gallo et al., A 64-core mixed-signal in-memory compute chip based on phase-change memory for deep neural network inference, Nature Electronics 6 (2023), performance table and Power measurements](https://doi.org/10.1038/s41928-023-01010-1)
+- [N. N. Sirhan et al., Where to Compensate Conductance Drift, Computers 15, 979 (2026), converter energy model](https://doi.org/10.3390/computers15120979)
+- [V. Joshi et al., Accurate deep neural network inference using computational phase-change memory, Nature Communications 11, 2473 (2020), Fig. 5 and calibration protocol](https://doi.org/10.1038/s41467-020-16108-9)
+- [S. Kim et al., A Fully Integrated Analog Processing-in-Memory System Based on Charge-Trap Flash Synapse Arrays and Successive Integration-and-Rescaling Neurons, Advanced Intelligent Systems (2026), Fig. 9](https://doi.org/10.1002/aisy.202501046)
+
+MLPerf Tiny v1.2のic二行を参照。電源電圧の二乗比0.669、測定エネルギー比0.731。IBMは64×256²×2演算を各ピーク効率で割った値。Kimらの実装検証と図9の回路試算を区別。仮想の二台は待機10秒を共通にし、余分な固定分20 mJと一枚の差40 µJから500枚で等しい。 原著の図表は転載せず、模式図と試算を独自に作成した。

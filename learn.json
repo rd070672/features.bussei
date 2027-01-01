@@ -763,5 +763,10 @@
     ["fig-idcases","正解率に表れない判定の変化を数えます。","Count decisions that change at fixed accuracy."],
     ["fig-idcross","二つの電流は何秒後に逆転しますか。","When do two falling currents trade places?"],
     ["fig-gdtemp","保管温度と測定温度の影響を分けます。","Separate storage temperature from read temperature."]
+  ],
+  "memory/energy-per-image": [
+    ["fig-eimeas","速く処理すると一枚当たりの消費量も減りますか。","See when the faster setting costs more energy per image."],
+    ["fig-eicharge","配線の充放電で熱が生じる仕組みを追います。","Trace how charging and discharging a wire produces heat."],
+    ["fig-eibatch","校正の負担は何枚で取り戻せますか。","How many images does it take to offset the cost of calibration?"]
   ]
 }

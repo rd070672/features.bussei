@@ -32,7 +32,7 @@ const resources=[
   ['industry/bearing-steel steel aluminium-energy','tools','/tools/ellingham','エリンガム図','Ellingham Diagram'],
   ['memory/hbm metals/rare-metal-scarcity metals/tellurium-supply metals/metal-reserve-life future/cooling products/flask products/pan products/glass products/graphite-sheet products/touch-panel','tools','/tools/elements','元素周期表と物性データ','Periodic Table and Material Properties'],
   ['industry/formability future/electrolysis electrolysis future/moon','tools','/tools/composition','組成の換算（at.%・wt.%）','Composition Converter'],
-  ['industry/introduction memory/introduction','ai','/dielectric','無機結晶の誘電特性','Dielectric properties'],
+  ['industry/introduction memory/introduction memory/energy-per-image','ai','/dielectric','無機結晶の誘電特性','Dielectric properties'],
   ['ai-discovery/introduction ai-discovery/negative-results ai-discovery/crystal-split industry/electrical-steel nobel/crystals-and-quasicrystals products/pencil products/temple products/cover-glass','notes','/exp/xrd','X線回折（XRD）の原理と測定法','Principles and Methods of X-ray Diffraction'],
   ['memory/inference-drift memory/in-memory-computing memory/glass-storage memory/optical-discs memory/magnetic-tape memory/heat-assisted-recording memory/phase-change-memory memory/phase-change-switching memory/selectors memory/reram memory/sot-mram memory/stt-mram memory/magnetic-tunnel-junction memory/ferroelectric-tunnelling memory/fefet memory/flash-retention memory/nand-flash memory/3d-nand ai-discovery/fidelity nobel/semiconductor-heterostructures','notes','/calc/bloch','ブロッホの定理','Bloch’s Theorem and Electronic Bands']
 ]

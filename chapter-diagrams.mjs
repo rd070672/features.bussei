@@ -1441,7 +1441,29 @@ function idMotif(c){
   dot(32,211,8,warm)+label(60,217,'Cr')+dot(375,211,8,sea)+label(403,217,'Te')
 }
 
+function eiPaths(c){
+ const block=(x,y,w,txt,col)=>box(x,y,w,42,col,4)+label(x+w/2,y+27,txt,'#fff',15)
+ return block(16,10,111,c('外部メモリ','Memory'),navy)+arrow(128,31,170,31,sea,2.7)+
+  block(173,10,110,c('重み','Weights'),sea)+arrow(228,53,228,74,sea,2.8)+
+  block(16,77,94,c('入力','Input'),warm)+arrow(111,98,152,98,warm,2.6)+
+  block(155,77,145,c('演算器','Processor'),navy)+arrow(302,98,337,98,warm,2.6)+block(340,77,76,c('出力','Output'),warm)+
+  line(16,139,414,139,navy,1.3,guide)+
+  block(16,183,94,c('入力','Input'),warm)+arrow(111,204,152,204,warm,2.6)+
+  box(155,159,145,91,sea,4)+label(227,184,c('重みと演算','Weights + sum'),'#fff',16)+
+  series(4,j=>line(171,194+j*13,283,194+j*13,'#b4eeed',1.7)+line(182+j*30,190,182+j*30,239,'#b4eeed',1.7))+
+  arrow(302,204,337,204,warm,2.6)+block(340,183,76,c('出力','Output'),warm)
+}
+function eiCharge(c){
+ return label(88,28,c('供給','Supplied'))+label(234,28,c('充電後','Charged'))+label(358,28,c('放電後','Discharged'))+
+  box(25,59,126,122,navy,5)+label(88,110,c('電源から','Supply'),'#fff',16)+label(88,145,'100%','#fff',20)+
+  arrow(153,93,177,93,sea,2.5)+arrow(153,151,177,151,warm,2.5)+box(180,59,108,60,sea,3)+box(180,121,108,60,warm,3)+
+  label(234,95,'50%','#fff',18)+label(234,157,'50%','#fff',18)+
+  arrow(290,92,307,92,warm,2)+arrow(290,151,307,151,warm,2)+box(310,59,96,122,warm,4)+label(358,127,'100%','#fff',19)+
+  dot(93,219,8,sea)+label(111,225,c('電場','Field'),navy,16,'start')+dot(264,219,8,warm)+label(280,225,c('熱','Heat'),navy,16,'start')
+}
+
 const views={
+ eipaths:[eiPaths,263],eicharge:[eiCharge,252],
  idcases:[idCases,237],gdtemp:[gdTemp,263],idmotif:[idMotif,239],
  imdefects:[imDefects,230],impair:[imPair,262],impulse:[imPulse,234],
  gslayers:[gsLayers,252],gsmark:[gsMark,235],gsoven:[gsOven,283],

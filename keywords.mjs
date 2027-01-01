@@ -146,6 +146,7 @@ memory/optical-discs data imaging interfaces
 memory/glass-storage imaging data interfaces
 memory/in-memory-computing chips semiconductors data interfaces
 memory/inference-drift data semiconductors chips interfaces
+memory/energy-per-image chips data imaging semiconductors
 memory/introduction semiconductors interfaces data imaging
 industry/introduction interfaces failure data
 industry/formability steel mechanics structure

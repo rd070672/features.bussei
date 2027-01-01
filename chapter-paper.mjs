@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ eijoule:i('E')+eq+frac(one,i('N'))+'<msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup>'+i('P')+br(i('t'))+'<mi mathvariant="normal">d</mi>'+i('t'),
+ eicap:i('C')+eq+frac(i('ε')+i('S'),i('d')),
+ eicycle:i('U')+eq+i('C')+sq(i('V')),
+ eicost:i('E')+eq+i('e')+plus+frac(sub('P',0)+i('T')+plus+i('F'),i('N')),
  idpower:frac(i('G')+br(i('t')),i('G')+br(sub('t',0)))+eq+pow(br(frac(i('t'),sub('t',0))),minus+i('ν')),
  idturn:frac(sub('t','x'),sub('t',0))+eq+pow(br(frac(sub('G',1),sub('G',2))),frac(one,sub('ν',1)+minus+sub('ν',2))),
  idtemp:i('G')+o('≈')+i('A')+exp(minus+frac(i('E'),i('k')+i('T'))),
@@ -242,6 +246,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ eibatch:[['装置A|System A','0','800 µJ'],['装置B|System B','0','800 µJ']],
  idcross:[['ν = 0.08','0','20 µS'],['ν = 0.04','0','20 µS']],
  imload:[['各5 µS|5 µS each','0','100%'],['各20 µS|20 µS each','0','100%']],
  gstime:[['β = 0.427','0','100%'],['β = 1','0','100%']],
