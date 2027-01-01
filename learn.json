@@ -793,5 +793,10 @@
     ["fig-swread","二つの電流の差で重みの符号を表します。","Represent a signed weight with two currents."],
     ["fig-swsteps","書き込み一発の効果は一定でしょうか。","Does every pulse produce the same change?"],
     ["fig-swbalance","強めて弱めた後に残るずれを計算します。","Calculate the residual after reversing an update."]
+  ],
+  "memory/spike-timing": [
+    ["fig-stbundle","同期する入力を回路が選ぶ仕組みを追います。","See how a circuit selects synchronized inputs."],
+    ["fig-stwindow","時間差を変えて書き込みの極性を比べます。","Vary the delay and compare the two write polarities."],
+    ["fig-stpatch","分極が反転した面積から電流を求めます。","Calculate the read current from the switched area."]
   ]
 }

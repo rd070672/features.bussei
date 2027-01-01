@@ -9,6 +9,11 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'stwindow':{
+   const a=Math.abs(v),t=Math.max(0,Math.min(1,a,4-a))
+   const ts=[v>0?t:0,v<0?t:0]
+   return [[v.toFixed(1)+' ms',...ts.map(x=>x.toFixed(1)+' ms')],ts.map(x=>x*100)]
+  }
   case 'swbalance':{
    const d=.002*v
    return [[String(v),'0.000 µS',d.toFixed(3)+' µS'],[0,v/2]]

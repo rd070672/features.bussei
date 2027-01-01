@@ -2096,3 +2096,19 @@ Tumaら図2のパルス条件、Pedrettiらの実測手順、Zhouら著者稿図
 - [Organic synapses with programmable linearity for neuromorphic computing, Nature Materials (2026), abstract](https://www.nature.com/articles/s41563-026-02689-1)
 
 2 µS起点の定幅と飽和の例を対比。往復は20/20と20/18 nSで計算。2023年の酸素型と2026年の水素型は別素子。混合精度学習のパルス条件と画像認識はNandakumarらの実験を参照。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第9章 第3節　信号が届く順番で、結合の強さはどう変わるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/spike-timing/) ／ [English](https://features.bussei.jp/en/memory/spike-timing/)
+
+- [M. Prezioso et al., Spike-timing-dependent plasticity learning of coincidence detection with passively integrated memristive circuits, Nature Communications 9, 5311 (2018), Figs. 2–5.](https://www.nature.com/articles/s41467-018-07757-y)
+- [G. Q. Bi & M. M. Poo, Synaptic modifications in cultured hippocampal neurons, Journal of Neuroscience 18, 10464–10472 (1998).](https://pubmed.ncbi.nlm.nih.gov/9852584/)
+- [R. C. Froemke & Y. Dan, Spike-timing-dependent synaptic modification induced by natural spike trains, Nature 416, 433–438 (2002).](https://pubmed.ncbi.nlm.nih.gov/11919633/)
+- [P. Stoliar et al., Spike-shape dependence of the spike-timing dependent synaptic plasticity in ferroelectric-tunnel-junction synapses, Scientific Reports 9, 17740 (2019), Figs. 2–5.](https://www.nature.com/articles/s41598-019-54215-w)
+- [S. Boyn et al., Learning through ferroelectric domain dynamics in solid-state synapses, Nature Communications 8, 14736 (2017), Figs. 1–2.](https://pmc.ncbi.nlm.nih.gov/articles/PMC5382254/)
+- [Institute of Science Tokyo, Area dependence of tunnel electroresistance in 25 nm ferroelectric tunnel junctions (7 January 2026, in Japanese).](https://www.isct.ac.jp/ja/news/jgpwzf7bnbvn)
+- [T. Yamamoto et al., Spinodal Magnetoresistive Memristors, Advanced Functional Materials, e23154, doi 10.1002/adfm.202523154.](https://doi.org/10.1002/adfm.202523154)
+- [AIST, Nanoscale magnetic memristors emulate synaptic function (20 February 2026), Fig. 3.](https://www.aist.go.jp/aist_e/list/latest_research/2026/20260220/en20260220.html)
+- [B. Dang et al., Spiking neural networks with fatigue spike-timing-dependent plasticity learning using hybrid memristor arrays, Nature Electronics 9, 213–224 (2026).](https://www.nature.com/articles/s41928-025-01554-4)
+
+二相パルス（−0.6 Vを1 ms、+0.6 Vを3 ms）の重なりと16区画の並列電流は独自の計算例。変化量は後−前とし、StoliarらのFig. 3とは逆。同期入力を切り替えた実験はPreziosoらのFig. 5。 原著の図表は転載せず、模式図と試算を独自に作成した。

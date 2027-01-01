@@ -1571,7 +1571,30 @@ function swIon(c){
  })+box(43,146,344,43,sea)+label(215,174,c('酸化タングステン','Tungsten oxide'),'#fff',17)+series(2,j=>box(j?341:39,130,50,75,navy,3))+arrow(66,216,366,216,sea,3)+label(215,242,c('読み出し電流','Read current'),sea,16)
 }
 
+function stBundle(c){
+ const events=[[37,131,234],[50,165,320],[80,200,300],[80,200,300],[80,200,300],[80,200,300],[80,200,300],[112,188,268],[96,216,316]]
+ return label(222,20,c('入力の時刻','Input spike times'),navy,16)+series(3,j=>box(53+events[2][j]-6,28,28,205,'#e5e3f3',0))+
+ series(9,j=>{
+  const y=40+22*j+(j===8?9:0),color=j===8?warm:j>1&&j<7?sea:navy
+  return label(46,y+5,j===8?c('出力','Out'):j+9,color,15,'end')+line(53,y,405,y,'#c4d3de',1.3)+events[j].map(x=>line(x+53,y-9,x+53,y+8,color,4)).join('')
+ })+arrow(53,247,405,247)+label(230,263,c('時間','Time'),navy,14)
+}
+function stPulse(c){
+ return box(186,12,52,220,'#ffdfc6',0)+series(3,j=>line(53,[50,120,197][j],405,[50,120,197][j],'#aabccc',1.5,guide))+
+ label(30,55,'A',sea,18)+label(30,125,'B',purple,18)+label(31,202,'A−B',warm,17)+
+ path('M53 50H82V70H134V30H290V50H405',sea,3)+path('M53 120H186V140H238V100H394V120H405',purple,3)+path('M53 197H82V217H134V177H186V157H238V197H290V217H394V197H405',warm,3)+
+ label(286,149,'+1.2 V',warm,16)+label(331,32,'+0.6 V',sea,15)+label(126,138,'−0.6 V',purple,15)+line(56,237,405,237,navy,1.8)+series(7,k=>label(82+52*k,255,String(k),navy,15))+label(46,256,'ms',navy,14)
+}
+function stPatch(c){
+ return series(2,k=>{
+  const x=38+220*k
+  return label(x+67,23,k?'6 / 16':'4 / 16',navy,18)+series(16,j=>box(x+34*(j%4),34+34*Math.floor(j/4),31,31,[0,5,9,15,...k?[6,7]:[]].includes(j)?sea:'#d4dfef',3))+
+  label(x+67,197,k?'5 µS':'4 µS',sea,20)
+ })+arrow(181,101,243,101,warm,3)+path('M324 66H393V102H324Z',warm,2.8,guide)
+}
+
 const views={
+ stbundle:[stBundle,268],stpulse:[stPulse,270],stpatch:[stPatch,219],
  swread:[swRead,231],swerror:[swError,256],swion:[swIon,254],
  pncell:[pnCell,265],pntime:[pnTime,262],pnorigins:[pnOrigins,218],
  dvcouple:[dvCouple,238],dvpaired:[dvPaired,239],dvmix:[dvMix,248],

@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ stdelay:i('Δ')+i('t')+eq+sub('t','b')+minus+sub('t','a'),
+ stvoltage:i('V')+br(i('t'))+eq+i('A')+br(i('t'))+minus+i('B')+br(i('t')),
+ starea:i('G')+eq+br(one+minus+i('f'))+sub('G','L')+plus+i('f')+sub('G','H'),
+ stmerz:i('τ')+eq+sub('τ',0)+exp(frac(sub('E','a'),abs(i('E')))),
  swdiff:i('w')+eq+i('α')+br(sub('G','+')+minus+sub('G','−')),
  swloss:i('y')+eq+sum('j',sub('w','j')+sub('x','j'))+o(',')+i('L')+eq+frac(sq(br(i('t')+minus+i('y'))),two),
  swlearn:i('Δ')+sub('w','j')+eq+i('η')+br(i('t')+minus+i('y'))+sub('x','j'),
@@ -266,6 +270,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ stwindow:[['+1.2 V','0','1 ms'],['−1.2 V','0','1 ms']],
  swbalance:[['+20 / −20 nS','0','0.4 µS'],['+20 / −18 nS','0','0.4 µS']],
  pntrial:[['14 nm','0','60'],['21 nm','0','60']],
  dvsearch:[['p = 5%','0','100%'],['p = 0.5%','0','100%']],

@@ -1,0 +1,242 @@
+{
+  "summary": [
+    "20本の配線のうち、いつも一緒に信号が届く五本を探します。到着時刻を書き留めずに、前後関係を小さな接合に残す仕組みを追います。",
+    "Five of 20 input lines fire together. How can a junction learn the order of two signals without keeping a list of arrival times?"
+  ],
+  "sources": {
+    "sync": [
+      "https://www.nature.com/articles/s41467-018-07757-y",
+      "M. Prezioso et al., Spike-timing-dependent plasticity learning of coincidence detection with passively integrated memristive circuits, Nature Communications 9, 5311 (2018), Figs. 2–5."
+    ],
+    "bi": [
+      "https://pubmed.ncbi.nlm.nih.gov/9852584/",
+      "G. Q. Bi & M. M. Poo, Synaptic modifications in cultured hippocampal neurons, Journal of Neuroscience 18, 10464–10472 (1998)."
+    ],
+    "dan": [
+      "https://pubmed.ncbi.nlm.nih.gov/11919633/",
+      "R. C. Froemke & Y. Dan, Spike-timing-dependent synaptic modification induced by natural spike trains, Nature 416, 433–438 (2002)."
+    ],
+    "shape": [
+      "https://www.nature.com/articles/s41598-019-54215-w",
+      "P. Stoliar et al., Spike-shape dependence of the spike-timing dependent synaptic plasticity in ferroelectric-tunnel-junction synapses, Scientific Reports 9, 17740 (2019), Figs. 2–5."
+    ],
+    "boyn": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5382254/",
+      "S. Boyn et al., Learning through ferroelectric domain dynamics in solid-state synapses, Nature Communications 8, 14736 (2017), Figs. 1–2."
+    ],
+    "small": [
+      "https://www.isct.ac.jp/ja/news/jgpwzf7bnbvn",
+      "Institute of Science Tokyo, Area dependence of tunnel electroresistance in 25 nm ferroelectric tunnel junctions (7 January 2026, in Japanese)."
+    ],
+    "spinodal": [
+      "https://doi.org/10.1002/adfm.202523154",
+      "T. Yamamoto et al., Spinodal Magnetoresistive Memristors, Advanced Functional Materials, e23154, doi 10.1002/adfm.202523154."
+    ],
+    "aist": [
+      "https://www.aist.go.jp/aist_e/list/latest_research/2026/20260220/en20260220.html",
+      "AIST, Nanoscale magnetic memristors emulate synaptic function (20 February 2026), Fig. 3."
+    ],
+    "fatigue": [
+      "https://www.nature.com/articles/s41928-025-01554-4",
+      "B. Dang et al., Spiking neural networks with fatigue spike-timing-dependent plasticity learning using hybrid memristor arrays, Nature Electronics 9, 213–224 (2026)."
+    ]
+  },
+  "ja": [
+    "## 一緒に鳴る五本を見つける",
+    "20本の信号線がある。どの線にも、ときどき短い電気信号が届く。このうち五本だけは、繰り返しほぼ同時に鳴る。線を一本ずつ取り出し、信号が来るたびにカウンターを一つ進めてみよう。20個のカウンターが最後に同じ数を示したら、どれが仲間か見分けられるだろうか。{sync}",
+    "時計を一つ用意して、すべての到着時刻を書き留めればよい。あとから記録を突き合わせれば、同じ時刻に印の並ぶ五本が見つかる。だが、各線に小さな記憶素子を一つずつ置けば、到着時刻の一覧を残さずにこの問題を解く方法がある。Preziosoらは、金属酸化物の抵抗を変えられる回路で、同期する信号を選び出す実験を行った。{sync}",
+    "鍵は、20本を束ねた先から、もう一つ信号を返すことにある。入力が重なって出力が生じると、その直前に鳴った線には、わずかに電流が流れやすくなるような電圧がかかる。同じ五本が次に鳴ると、出力を引き起こす力は前より強い。各素子が覚えているのは、二つの信号の前後関係が、繰り返し電流の流れやすさを変えた結果である。{sync}",
+    "@stbundle",
+    "## 何を基準に「早い」と決めるか",
+    "先に二本の信号を見分けておこう。神経細胞から次の細胞に信号を伝える接点をシナプスという。送り手をシナプス前細胞、受け手をシナプス後細胞と呼ぶ。前と後は、細胞の位置づけを表す名前だ。受け手にはほかの入力もある。目をつけた送り手より先に受け手が発火しても、少しも不思議ではない。{bi}",
+    "発火に伴うごく短い電位の変化がスパイクだ。入力が届いた時刻に添字aを、受け手が発火した時刻に添字bを付ける。時間差Δtを次のように定めよう。",
+    "=stdelay",
+    "時間差がプラスなら入力が先だ。午前零時を起点にしても、測定を始めた瞬間を起点にしても、引き算の結果は変わらない。ただし送り手が発火してから信号が接点に届くまでには時間がかかる。観測する場所を片側だけ動かせば、時間差は変わる。たとえば送り手が発火して2 ms後に受け手が発火しても、伝わるのに3 msかかれば、この接点では受け手が1 ms先だ。ゼロ付近で結論が逆転する実験では、波形のどの点を時刻として採ったかが重要になる。{bi}",
+    "1998年、BiとPooは培養した海馬の神経細胞を使い、入力によって受け手の膜電位が上がり始める時刻と、受け手の活動電位が頂点に達する時刻を比べた。毎秒1回の組み合わせを60回繰り返す。その20〜30分後に、試験刺激によって受け手に流れる興奮性シナプス後電流の振幅を、刺激前と比べた。{bi}",
+    "入力に続く約20 msの間に受け手が発火した場合には、接続の長期増強が、逆の順序で約20 ms以内なら長期抑圧が観測された。増強がはっきり表れたのは、初めの結合が比較的弱い場合だった。20 msという短い時間は刺激のずれであって、記憶が続いた時間とは4桁以上違う。この区別は、素子の記憶をいつ読み出して確かめるかを考える上でも大切だ。{bi}",
+    "こうして発火の時間差によって信号の伝わりやすさが変わる現象を、スパイクタイミング依存可塑性という。英語の頭文字を取ってSTDPと書く。可塑性とはここでは刺激をやめたあとにも応答の変化が残る性質をいう。電子回路では、弱い電圧をかけて読み出したコンダクタンス、すなわち電流を電圧で割った量に、この伝わりやすさを担わせる。{shape boyn}",
+    "## 時計の代わりに二つの電圧を引く",
+    "時間差を電気抵抗に変えるには、二端子の素子を一本の線の途中に挟めばよい。片方の電極に入力側の信号を送り、もう片方には出力側から信号を戻す。各電極の電位を共通の基準から測り、それぞれをA、Bとする。素子にかかる電圧は次の通りだ。{shape boyn}",
+    "=stvoltage",
+    "一端を接地して、あらかじめ計算した差の波形をもう一端に入力しても、理想的には同じ電圧をかけられる。Stoliarらはチタン酸バリウムの薄膜を挟んだ強誘電トンネル接合で、この方法を使った。単体での実験と、自分の出力を送り返す回路での学習を見分ける手掛かりになる。{shape}",
+    "どんな波形なら順番を区別できるだろう。両側から同じ高さの正の矩形パルスを送ると、重なった間の電位差はゼロになる。一方だけが来ている間も、電位差の大きさは元のパルスの高さを超えない。一本では書き換わらないように電圧を低くしておくと、二本重ねても書き込めない。{shape}",
+    "そこで、一つの信号に正負二つの部分を作る。以下は、時間の重なりを暗算できるようにした例だ。どちらの電極にも、初めの1 msは−0.6 V、続く3 msは+0.6 V、その後はゼロに戻る信号を送る。素子は電圧の絶対値が1 Vを超えた間だけ書き換わると仮定しよう。",
+    "@stpulse",
+    "Aが先に始まり、2 ms後にBが追いつく。2 msから3 msまでの間、Aはすでに正の部分、Bはまだ負の部分にある。0.6 Vから−0.6 Vを引いた答えは+1.2 Vだ。逆にBが先なら同じ長さの間、−1.2 Vになる。電圧の極性が反転すれば、薄膜内の電場も反転する。",
+    "同時に始めると初めから終わりまで差はゼロだ。わずかにずらしたときの方が、完全にそろえたときより強く書き込める。ここでいう同時とは、一つの接点の両端に現れる信号についてである。冒頭の五本は、別々の接点への入力どうしがそろう。そのあとに出力が返ってくれば、それぞれの接点ではちゃんと時間差が生まれる。",
+    "@stwindow",
+    "時間差が3.5 msなら、後の信号が始まってから先の信号が終わるまで、わずか0.5 msしかない。4 ms以上離せば重なりは消える。操作図では書き換えが起こり得る時間を極性別に示した。横棒の長さを二倍にしても、実際に動く原子の数や抵抗の変化量が二倍になるとは限らない。",
+    "## 電圧を切った後に残る分極の向き",
+    "強誘電体の結晶では、プラスとマイナスの電荷の重心がずれ、電場を取り去っても分極が残る。極めて薄い膜を異なる二つの電極で挟むと、膜を通り抜ける電子にとって、このずれが効く。分極に伴う表面の電荷を電極がどこまで打ち消すかは、上下の界面で異なる。分極を反転させると、電子が感じるエネルギー障壁の形が変わる。{boyn small}",
+    "たとえば厚さが等しくても、障壁が高いほど電子の波は膜の中で急速に減衰し、向こう側に抜ける確率は小さくなる。これがトンネル電流の差になる。どちらの電圧で電流が増えるかは電極の組み合わせや電圧を測る向きにもよる。操作図の正の電圧を増強に割り当てるには、正の書き込みのあとで本当に電流が増えたかを測っておく必要がある。{boyn shape}",
+    "Boynらはビスマスフェライトを用いた接合で、電圧パルスを加えたあとに、探針で薄膜の局所的な圧電応答を読み取った。分極反転の途中では振幅の弱い領域が現れる。探針が一度に見る範囲に、逆向きの応答を示す小さな分極領域が同居すれば信号が相殺される。数多くの場所で反転の核が生まれると考えると、電気測定で追った時間変化もうまく説明できた。{boyn}",
+    "すべてが低伝導状態のときのコンダクタンスを下付きのLで、高伝導状態の値をHで区別しよう。高伝導側に反転した面積の割合をfとする。各領域に同じ読み出し電圧がかかり、境界の寄与を無視できれば、各領域を流れる電流は並列に足し合わされる。{boyn}",
+    "=starea",
+    "@stpatch",
+    "仮に低い方が2 µS、高い方が10 µSなら、反転済みの面積が1/4から3/8に増えると、全体は4 µSから5 µSへ移る。全体の1/8が反転するだけで、元の値の25％も電流が増す。電圧の履歴を面積の変化として残し、あとから一つの電流として読めるのだ。",
+    "読み出し電圧を0.1 Vに固定すれば、この例で電流は0.4 µAから0.5 µAに増す。では、変化量のグラフはどちらへ振れるか。ここでは書き込み後の値から書き込み前の値を引く。コンダクタンスの変化は+1 µSとなる。Stoliarらの論文の図3では、引き算の順序が逆なので、同じ変化が−1 µSになる。二つの論文のグラフを重ねる前に、縦軸を決めた引き算と、横軸の時間差を決めた引き算を別々に確かめておこう。{shape boyn}",
+    "一方で、こんな計算から分極の向きを一意に割り出すことは難しい。2026年に東京科学大学が公表した、最小で一辺25 nmの接合を含む実験では、微細化に伴って二状態の抵抗の比を表す指標が大きくなった。寸法が変わっても同じ二つの端点を使えるという保証はない。小さく作り直したら、両端の状態から測り直す理由がある。{small}",
+    "## 同じ時間差でも曲線が変わる",
+    "ここまでの仮定から二つだけ外してみる。しきい値を超えたらすぐ反転するという仮定と、初めにどれだけ反転していたかを無視できるという仮定だ。強誘電体の分極反転には待ち時間がある。Boynらの実験では、反転にかかる代表的な時間は、電場の大きさの逆数に対して指数関数的に変化した。{boyn}",
+    "=stmerz",
+    "右辺の最初の時間は基準となる時定数、分子の電場は反転のしにくさを表す活性化電場だ。Boynらが電気測定から見積もった活性化電場は約3 V/nmである。ここでいう活性化電場は、これ以下なら一切書き込めないという境界ではない。たとえば指数の中の値が四から二に減れば、時間は約0.135倍、つまり7分の1ほどになる。電場を二倍にするのと、電場をかける時間を二倍にするのとでは、反転の進み方が違う。実際には核が生まれる場所によって待ち時間もばらつく。{boyn}",
+    "Stoliarらが、電圧の最大値をそろえて五種類の波形を試したところ、時間差を横軸にした曲線の幅も高さも変わった。立ち上がりと尾の形によって強い電場の続く時間が違う。さらに、初めから高伝導側に寄っていると、そこから増やせる面積が少ない。時間差に対する感度を波形で調べるには、毎回の出発点もそろえなければならない。{shape}",
+    "@stcheck",
+    "似た曲線を見ても内部の動きは一通りではない。産総研などは2026年、鉄とマンガンを含む合金の磁性層を使い、直径200 nmの磁気トンネル接合で順番に依存する変化を示した。合金がスピノーダル分解する際に生じる鉄に富む微細な領域を利用し、抵抗を段階的に変えた。こちらが利用するのは磁化の向きだ。{spinodal aist}",
+    "## 同期する五本が入れ替わったら",
+    "20本の線に戻ろう。Preziosoらの回路は、交差した配線に酸化アルミニウムと酸化チタンを含む素子を配置した。20行20列のうち一列を出力用の回路につないだ。この回路は入ってきた電流を積算するが、ためた分は徐々に漏れていく。だから互いに離れた五発より、まとまった五発の方が発火を起こしやすい。{sync}",
+    "実験の一つでは、最初の30回の学習で11〜15番の線を同期させ、続く30回は1〜5番へ移した。入れ替えた直後、新たな五本の平均の重みは、同期しない線の平均の半分にも届かなかった。それでも同じ組み合わせが繰り返されると、新しい五本の平均は追いつき、ついに追い越した。出力から戻る信号が毎回の手掛かりになった。{sync}",
+    "同期の効果をもう一歩確かめるなら、各線の入力列全体を、線ごとに違う時間だけずらしてみる。観測区間の末尾をはみ出した分は先頭に回す。こうすれば発数を保ち、同じ線の中の発火間隔も周期の境を除いて維持しながら、線と線の間の同期を崩せる。ずらし方を何度も変え、最初に選んだ五本とほかの線の平均の差を比べよう。ずらしても同じ五本がいつも勝つなら、素子ごとの初期値や配線抵抗を疑う余地がある。",
+    "さらに、入力と出力の一組を抜き出すだけでは見えない難しさもある。たまたま同時に鳴った線が多ければ、無関係な線にも増強の機会が生じる。同じ線が続けて鳴ったときに、毎回の寄与を同じに数えてよいだろうか。視覚野の切片を使った研究では、同じ細胞が数十ms以内に発火していると、次の発火の効果が弱まった。{sync dan}",
+    "2026年にDangらが発表した回路では、短い間に繰り返し刺激されると反応が鈍る素子と、酸化ハフニウムを使って変化を長く保つ素子を組み合わせた。時間差から長く残す変化を作る一方、すぐ前に受けた刺激の影響を短時間だけ残す。二種類の記憶が、頻繁に届く信号の扱いを変える。{fatigue}",
+    "20本の線のうち五本が同時に鳴るという関係は、どの線を一本だけ眺めても見えてこない。回路は自分が発火した時刻を共通の目印にして、各接点で二つの電圧を引き算する。それなら、その目印自体が試すたびに少し早まったり遅れたりしたとき、五本を選び出す力はどこまで残るのだろう。{sync}"
+  ],
+  "en": [
+    "## Which five lines fire together?",
+    "Imagine 20 wires, each carrying occasional short electrical pulses. Five of the wires repeatedly pulse almost in unison. Put a counter on each line and increment it whenever a pulse arrives. If all 20 counters end up with the same total, can you tell which five belong together?{sync}",
+    "One solution is to record all the arrival times with a common clock. Line up the records and look for five rows with marks in the same columns. Another solution uses a small memory device on each line and dispenses with the list of timestamps. Prezioso and colleagues demonstrated how a circuit with adjustable metal oxide resistors could pick out synchronized signals.{sync}",
+    "The trick is to send one more signal back from the point where the 20 lines converge. When several inputs together trigger an output, lines that fired just beforehand experience a voltage that makes them slightly more conductive. The next time the five fire together, they have a stronger influence on the output. Each device stores the cumulative effect of the relative timing of two signals on its conductance.{sync}",
+    "@stbundle",
+    "## What counts as early?",
+    "First identify the two signals. The junction at which one nerve cell passes a signal to another is a synapse. We call the sender the presynaptic cell and the receiver the postsynaptic cell. These terms describe their positions along the pathway. Other inputs can make the receiver fire before the particular sender we are watching.{bi}",
+    "A spike is the brief change in potential associated with firing. Use the subscript a for the arrival of the input and b for firing of the receiver. Define the delay Δt as follows.",
+    "=stdelay",
+    "A positive delay means the input arrived first. Starting the clock at midnight or at the beginning of the experiment makes no difference to the subtraction. The observation point does matter, because transmission takes time. Suppose the receiver fires 2 ms after the sender, but the signal takes 3 ms to reach the synapse. At this junction the receiver is early by 1 ms. Close to zero, even the choice of landmark on a waveform can reverse the apparent order.{bi}",
+    "In 1998, Bi and Poo studied cultured hippocampal neurons. They measured the interval from the onset of the rise in the receiver’s membrane potential in response to an input to the peak of its action potential. They repeated a pairing 60 times at 1 Hz. They then compared the amplitude of the excitatory postsynaptic current evoked by test stimuli 20 to 30 minutes later with the amplitude before pairing.{bi}",
+    "They observed long-term potentiation when the receiver fired within about 20 ms after the input, and long-term depression for the opposite order within about 20 ms. Pronounced potentiation occurred at connections that were initially relatively weak. The interval between stimuli and the time for which the effect persisted differed by more than four orders of magnitude. That distinction matters when deciding when to read a memory device.{bi}",
+    "This dependence of transmission strength on relative firing times is called spike-timing-dependent plasticity, or STDP. Plasticity here means that a change in response persists after stimulation ends. In a circuit, conductance can represent the strength of transmission. We measure it by dividing the current by the small voltage used to read the device.{shape boyn}",
+    "## Subtracting two voltages measures the delay",
+    "Place a two-terminal device in the path of an input. Drive one electrode with the input and feed a signal back from the output to the other electrode. Call the electrode potentials A and B, measured relative to a common reference. The voltage across the device is their difference.{shape boyn}",
+    "=stvoltage",
+    "In an ideal circuit we can also ground one terminal and apply a previously calculated difference waveform to the other. Stoliar and colleagues used this procedure to test a ferroelectric tunnel junction containing a thin film of barium titanate. It helps to ask whether an experiment characterizes one device this way or lets a circuit feed back its own output as it learns.{shape}",
+    "What waveform could tell the two orders apart? Apply identical positive rectangular pulses to both electrodes. Their voltage difference is zero during overlap. Even when only one is present, the magnitude of the difference never exceeds the original pulse height. Keep each pulse below a fixed writing threshold and even a pair will fail to write.{shape}",
+    "Give each signal a negative and a positive phase instead. Consider an example with deliberately simple timing. Each electrode receives −0.6 V for 1 ms, then +0.6 V for 3 ms, before returning to zero. Suppose the device can change state only while the voltage magnitude exceeds 1 V.",
+    "@stpulse",
+    "A starts first and B follows 2 ms later. From 2 to 3 ms, A is already positive while B is still negative. Subtracting −0.6 V from +0.6 V gives +1.2 V. If B leads, the voltage is −1.2 V for the same length of time. Reversing the polarity reverses the electric field in the film.",
+    "When the signals start together the difference is zero throughout. A small offset can therefore write more effectively than exact coincidence. Here coincidence refers to signals at the two ends of a single junction. The five inputs in our opening example arrive together at separate junctions. If the output fires a moment later, each junction sees a delay.",
+    "@stwindow",
+    "With a 3.5 ms offset, only 0.5 ms elapses between the start of the later signal and the end of the earlier one. At 4 ms or more there is no overlap. The bars show the time available for writing at each polarity. Doubling a bar’s length need not double the number of atoms that move or the change in resistance.",
+    "## Polarization survives when the voltage is removed",
+    "The centers of positive and negative charge in a ferroelectric crystal are displaced relative to each other. A polarization remains after the field is removed. When two different electrodes sandwich an extremely thin film, this displacement matters to an electron crossing the film. The electrodes screen the surface charges associated with polarization to different degrees at the two interfaces. Reversing the polarization reshapes the energy barrier seen by the electron.{boyn small}",
+    "At a given thickness, the higher the barrier, the faster the electron wave decays in the film and the smaller the probability of transmission. The tunneling current changes accordingly. Which voltage polarity increases the current depends on the electrodes and the voltage convention. Before assigning potentiation to the positive bar, check whether the read current actually increases after a positive write pulse.{boyn shape}",
+    "Boyn and colleagues used a scanning probe to map the local piezoelectric response of bismuth ferrite after applying voltage pulses. During polarization reversal, regions with a weak response appeared. If small domains of opposite polarity lie within the area probed at once, their responses can partially cancel. A model in which reversal starts at many sites also accounted for the time evolution measured electrically.{boyn}",
+    "Use the subscripts L and H for the conductances of a junction entirely in the low and high states, respectively. Let f be the fraction of the area switched to the high state. If each region sees the same read voltage and the boundaries contribute negligibly, the currents through the regions add in parallel.{boyn}",
+    "=starea",
+    "@stpatch",
+    "For endpoints of 2 and 10 µS, increasing the switched fraction from 1/4 to 3/8 raises the conductance from 4 to 5 µS. Switching one eighth of the total area increases the current by 25% at fixed voltage. A record of past voltages stored in a spatial pattern can be read out as a single current.",
+    "At 0.1 V, the current in this example rises from 0.4 to 0.5 µA. Which way would a plot of the change go? Here we subtract the value before writing from the value afterwards, giving +1 µS. Figure 3 in the study by Stoliar and colleagues uses the opposite subtraction, so the same change would appear as −1 µS. Check the subtractions defining the vertical and horizontal axes independently before you overlay data from two papers.{shape boyn}",
+    "The current alone does not uniquely determine the polarization pattern. In 2026, researchers at the Institute of Science Tokyo reported measurements on junctions as small as 25 nm on a side. The measure of resistance contrast between the two states increased as the junctions shrank. A new geometry calls for fresh measurements of both endpoints before applying the area calculation.{small}",
+    "## Why the timing curve changes shape",
+    "Relax two assumptions. Reversal takes time even above a nominal threshold, and the fraction already switched matters. In the junctions studied by Boyn and colleagues, the characteristic switching time varied exponentially with the reciprocal of the electric field magnitude.{boyn}",
+    "=stmerz",
+    "The prefactor is a reference time and the numerator in the exponent is the activation field. Boyn and colleagues inferred an activation field of about 3 V/nm from electrical measurements. Switching can still occur below this field. If the exponent drops from four to two, the time falls to about 0.135 of its former value, roughly one seventh. Doubling the field can therefore have a very different effect from doubling the duration. Waiting times also vary among nucleation sites.{boyn}",
+    "Stoliar and colleagues tested five waveforms with the same peak amplitude. Both the height and width of the timing curves changed. The leading edge and tail determine how long the field stays high. A junction already near the high state has little area left to switch in that direction. Comparing timing sensitivity across waveforms requires matching the initial state as well.{shape}",
+    "@stcheck",
+    "Similar curves can arise from different microscopic processes. In 2026, AIST and collaborators described an order-dependent response in a magnetic tunnel junction 200 nm in diameter. Spinodal decomposition of an iron–manganese alloy produced small iron-rich regions that enabled stepwise resistance changes. Magnetization orientation is the relevant variable in these devices.{spinodal aist}",
+    "## What if the five synchronized inputs change?",
+    "Back to the 20 lines. Prezioso and colleagues placed devices containing aluminum oxide and titanium oxide at the intersections of a crossbar. One column of the 20 by 20 array fed an output circuit. It integrated the incoming current, but the accumulated charge gradually leaked away. Five pulses close together were more likely to trigger firing than five far apart.{sync}",
+    "In one test, rows 11 through 15 were synchronized for the first 30 training epochs. Rows 1 through 5 took over for the next 30. Just after the switch, the new group’s mean weight was less than half the mean for uncorrelated inputs. As the pattern recurred, the new group caught up and overtook them. The returning output pulse provided a timing reference each time.{sync}",
+    "One further control would be to shift each entire input train by a different amount, wrapping events past the end of the observation interval back to the beginning. This preserves the counts and, apart from the boundary, the intervals within each line, while disrupting synchrony across lines. Repeat with many shifts and compare the mean weights of the original five and the other lines. If the same five always win, investigate initial conductances and wiring resistance.",
+    "An isolated pair of spikes misses another complication. Chance coincidences may reinforce unrelated inputs. Should a line that fires repeatedly get the same credit each time? In visual cortex slices, a spike in the same cell within the preceding few tens of milliseconds reduced the effect of the next spike on plasticity.{sync dan}",
+    "In 2026, Dang and colleagues described a circuit pairing a device whose response weakens under rapid stimulation with a hafnia-based device that retains changes over long periods. The circuit keeps a brief trace of recent activity alongside the longer-lived update driven by timing. These two forms of memory change how the network handles frequent signals.{fatigue}",
+    "No individual input line reveals that five of the 20 fire together. The circuit uses its own firing time as a common reference and subtracts two voltages at each junction. How well could it still pick out the five if that reference came a little early or late on each trial?{sync}"
+  ],
+  "figures": {
+    "stbundle": {
+      "kind": "diagram",
+      "title": [
+        "五本の入力に続いて出力が返る",
+        "One output follows five inputs"
+      ],
+      "caption": [
+        "20本のうち8本を抜粋した模式図。各線の縦棒は3本ずつ。11〜15番では毎回、出力の少し前にそろう。",
+        "Eight of 20 lines in an illustrative example. Each has three spikes. Rows 11–15 consistently fire just before the output."
+      ],
+      "refs": "sync"
+    },
+    "stpulse": {
+      "kind": "diagram",
+      "title": [
+        "二つの端子で符号が逆になる1 ms",
+        "One millisecond of opposite polarities"
+      ],
+      "caption": [
+        "Bが2 ms遅れた例。色帯の間、Aは+0.6 V、Bは−0.6 V。差だけが仮定したしきい値を超える。",
+        "B lags by 2 ms. In the shaded interval A is +0.6 V and B is −0.6 V. Only the difference exceeds the assumed threshold."
+      ],
+      "refs": "shape boyn"
+    },
+    "stwindow": {
+      "kind": "trial",
+      "title": [
+        "書き込める時間と極性を比べる",
+        "How long can each polarity write?"
+      ],
+      "caption": [
+        "両端に同じ二相の信号を送る仮想例。時間差が正ならAが先。電圧の絶対値が1 Vを超える時間を示す。",
+        "An illustrative pair of identical biphasic signals. A leads for positive delays. Each bar counts time above 1 V in magnitude at one polarity."
+      ],
+      "refs": "shape",
+      "args": [
+        "時間差|Delay",
+        -4,
+        4,
+        0.1,
+        2
+      ]
+    },
+    "stpatch": {
+      "kind": "diagram",
+      "title": [
+        "高伝導の部分が二つ増えると",
+        "Two more patches switch"
+      ],
+      "caption": [
+        "16区画のうち緑が高伝導側。全面が低伝導なら2 µS、高伝導なら10 µSとした計算例。点線で囲んだ二つの区画が変化した。",
+        "Green marks the high state in a 16-patch example with endpoints of 2 and 10 µS. The dashed box marks the two patches that switched."
+      ],
+      "refs": "boyn"
+    },
+    "stcheck": {
+      "kind": "table",
+      "title": [
+        "時間差の効果をどう切り分けるか",
+        "Controls for a timing experiment"
+      ],
+      "caption": [
+        "上3行は単一素子での比較案。初期値を変える実験以外は初期値をそろえ、読み出しの遅れと電圧を固定する。下段は回路で試す。",
+        "Use one device for the first three tests. Match initial states unless varying that quantity, and fix read delay and voltage. The last test needs a circuit."
+      ],
+      "refs": "shape boyn sync",
+      "args": [
+        [
+          "変えるもの|Vary",
+          "そろえるもの|Hold fixed",
+          "見る量|Measure"
+        ],
+        [
+          [
+            "順序|Order",
+            "時間差の絶対値|Absolute delay",
+            "増減の向き|Sign of change"
+          ],
+          [
+            "尾の長さ|Tail length",
+            "ピーク電圧|Peak voltage",
+            "時間窓の幅|Window width"
+          ],
+          [
+            "初期値だけ|Initial state only",
+            "二つの波形と時差|Both pulses and delay",
+            "残る変化幅|Available range"
+          ],
+          [
+            "同期の有無|Synchrony",
+            "各線の発数|Spike counts",
+            "群間の平均差|Group contrast"
+          ]
+        ]
+      ]
+    }
+  }
+}

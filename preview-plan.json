@@ -526,9 +526,11 @@
         ],
         "articles": [
           "memory-phase-change-neuron",
-          "memory-synaptic-weights"
+          "memory-synaptic-weights",
+          "memory-spike-timing"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01",
           "2027-01-01"
         ]
