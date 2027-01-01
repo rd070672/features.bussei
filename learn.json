@@ -838,5 +838,10 @@
     ["fig-jonesTime","液体とガラスはなぜ順に光るのか。","Why does the liquid flash before the glass?"],
     ["fig-jonesScale","背景の合わせ方で山の高さが変わる。","The height of a peak depends on how the background is scaled."],
     ["fig-jonesRate","約4分に1個の差から発生率を見積もる。","How does one extra count in four minutes translate into an emission rate?"]
+  ],
+  "cold-fusion/fusion-replication": [
+    ["fig-repGeometry","表面積をそろえても金属の量は変わる。","Equal surface areas need not mean equal volumes."],
+    ["section-4","重水素を多く含むだけで発熱するのか。","Does high deuterium loading guarantee excess heat?"],
+    ["fig-repControl","入力を下げると一時的に出力が上回る理由。","Why can output briefly exceed input after a power reduction?"]
   ]
 }

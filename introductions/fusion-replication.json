@@ -1,0 +1,217 @@
+{
+  "summary": [
+    "表面積が同じでも、細い線と太い棒では金属の量が違います。各国の追試で、何がそろい、何が違ったのかを調べます。",
+    "A thin wire and a thick rod can have the same surface area but hold very different amounts of metal. Which conditions did laboratories actually match?"
+  ],
+  "ja": [
+    "## 同じ研究室で、細い線と太い棒を比べる",
+    "細いパラジウム線を使うと、重水を電気分解しても、対照となる装置と発熱に差がなかった。ところが、電極を太く短い棒に替えると、六つの電解槽のうち五つで予想を上回る熱が出た。違う国の研究者が互いの結果を批判した話ではない。米国の海軍兵器センターでマイルズらが行い、1990年に一つの論文にまとめた実験である。{miles}",
+    "細い線の直径は1.4 mm、太い棒は6.35 mm。表面積はどちらも2.64 cm²と記されている。電気化学反応が起きる表面の広さをそろえたのに、結果が違う。では直径を変えたとき、面積のほかに何が同じで、何が変わったのだろうか。{miles}",
+    "1989年のフライシュマンとポンズらの発表を受け、世界の研究室が追試に取りかかった。発熱を報告した研究と、見いだせなかった研究がある。どちらの報告が多いか、論文の数で決着をつけたくなるかもしれない。だが、直径の異なる二本を比べるだけでも、何を同じ実験と呼ぶのかが問題になる。ここでは熱の測定に絞り、電極を用意してから結果を判定するまで、どこで実験が分かれ得るかをたどる。{fp miles mis}",
+    "## 同じ面積に隠れた金属の量",
+    "電極の表面には、重水から生じた重水素が届く。そこから内側に入る分と、表面で分子になって気体として出ていく分がある。電極に同じ面積を用意するのは、単位面積当たりに同じ電流を流したときに、表面全体で受け渡す電荷の量をそろえるためだ。それでも、その奥で重水素を受け入れる金属の量まではそろわない。{gas}",
+    "@repGeometry",
+    "この違いは円柱の式から求められる。直径をd、長さをLとすると、側面積AはπdL、体積Vは底面積に長さを掛けたπd²L/4だ。端面を無視して両者を割ると、長さが消える。",
+    "=repRod",
+    "側面積が同じなら、直径を4.5倍にした棒は、長さが約4.5分の1でも、体積は約4.5倍になる。原論文の二つの直径を使えば、6.35を1.4で割って約4.54だ。これは幾何学的な比較のために側面積だけをそろえた計算で、論文の表面積から実物の長さや体積を復元した値ではない。短い棒ほど端面の面積が効いてくる。{miles}",
+    "同じ時間に同じ電気量を流し、金属に入る重水素の割合まで同じだと仮定しよう。太い棒では同じ数の重水素を約4.5倍の金属原子で分けることになる。金属原子一つ当たりの重水素の増分は、細い線の約22％にすぎない。電流をそろえただけなら、むしろ太い棒の内部を十分に満たす方が難しい。",
+    "太い棒ほど多くの重水素を含んでいたかどうかは、この実験条件だけではわからない。実際に金属に入る割合が違ったのか、表面付近だけに偏っていたのか、あるいは熱の測り方が変わったのか。形を比べる実験には、重水素がどれだけ入ったかを電流とは別に測る手段が欲しくなる。",
+    "## 重水素が入った量をどう確かめるか",
+    "パラジウムの中に重水素が入ると、電流を運ぶ電子にとって、まわりの原子の並びや振動の様子が変わる。電気抵抗の変化を前もって組成と対応させておけば、電極を液から取り出さずに吸蔵量を追える。パラジウム原子の数に対する重水素原子の数の比を、以下ではD/Pdと書く。0.90なら、平均してパラジウム原子100個に重水素原子90個の割合である。{prep}",
+    "抵抗を一度読めば原子の数が決まるわけではない。電極の長さと断面積が変われば、電気の流れにくさを示す抵抗率が同じでも、抵抗は変わる。温度も抵抗を動かす。吸蔵に伴って試料が膨張したとき、形の変化と抵抗率の変化の両方が測定値に入る。発熱を探す実験で、温度に敏感な量から重水素の数も決めようとしている点に注意したい。{google prep}",
+    "@repInventory",
+    "日本の電力中央研究所は、密閉した槽の気体の圧力から求める方法と、パラジウム陰極の電気伝導度から求める方法を一つの装置に組み込んだ。1995年に発行された報告書によれば、重水の電解でD/Pdは約0.87に達した。熱や中性子と同時に、この値を連続して記録できるようにしたのが成果だ。0.87で異常発熱が確認されたという報告ではない。{criepi}",
+    "圧力からの推定にも別の弱点がある。気体の体積が変わらなくても、温まれば圧力は上がる。液の中に溶けた分や、気体どうしが反応して水に戻った分を金属に入った分と取り違えるおそれもある。二つの方法が食い違う時刻を探せば、どちらか一方の測定だけでは見えなかった変化の手がかりになる。{gas criepi}",
+    "仮に、重水素の多い部分と少ない部分が、パラジウムの原子数で半分ずつあるとしよう。片方のD/Pdが0.94、もう片方が0.80なら、全体では0.87になる。どこも一様に0.87の棒と、全体の組成は同じだ。ところが、もし0.90を超えた場所だけで何かが起こるのなら、二本の棒は違う挙動を示すはずだ。これは分布の違いを示す仮想例で、電力中央研究所の試料にそのような偏りがあったという意味ではない。",
+    "## 0.90を超えると何が起きたか",
+    "オーストラリアのグリーンとクイッケンデンは、パラジウムを電解する前の処理に注目した。前処理を最小限にとどめた電極では、抵抗から推定したD/Pdは0.75〜0.82だった。真空中で焼きなましてから酸で表面を処理すると、0.91〜0.93に達した。パラジウムという同じ名前の試料でも、電源を入れる前の履歴がその後の測定に残る。{prep}",
+    "焼きなましは、塑性変形で結晶に入った欠陥の分布を変え得る。酸による処理は、電解液が最初に触れる表面を変える。片方は内部の移動、もう片方は表面から入る過程に効く可能性がある。とはいえ、この二つの処理を続けて施した結果だけから、どちらが吸蔵量の増加を何割担ったかを決めることはできない。{prep}",
+    "@repThreshold",
+    "当時、余分な熱を得るには、ほかの条件に加えてD/Pdが0.85〜0.90程度を超える必要があるという説があった。そこで二人は、周囲の温度を一定に保つ密閉型の熱量計で、高い吸蔵量を達成した試料を調べた。1995年の論文によれば、0.90を超えても推定誤差の±1.5％の範囲で、余分な熱は検出されなかった。{high}",
+    "「0.90を超えなければ発熱しない」と「0.90を超えれば発熱する」は、実験で確かめる内容が異なる。前者に反するのは、0.90以下で確かな発熱を示す試料だ。後者に反するのは、0.90を超えたのに発熱しない試料である。二人の結果は、少なくとも熱量計で検出できる大きさの発熱について、吸蔵量だけで十分だとする見方を支持しない。{high}",
+    "では、さらに満たすべき条件があるのだろうか。候補を挙げるなら、次の試験でその条件をどう測り、どの範囲なら満たしたと判定するかも一緒に決めておきたい。発熱しなかった試料を、結果を見てから条件不足として除けば、どれほど実験を重ねても条件の正しさを調べられない。",
+    "## 9日間の0.14 Wと一瞬の温度上昇",
+    "冒頭のマイルズらの実験に戻ろう。著者らはある電解槽で、実験の9日目から18日目まで、余剰出力が平均0.14 Wだったと報告した。単位体積当たりに直すと0.39 W/cm³で、9日間の余分な熱は約110 kJに相当するという。小さな電力差が、長く続くと無視できないエネルギー差になる例である。{miles}",
+    "時間を秒で表すと、9日は77万7600秒。これに0.14 Wを掛ければ約10万9000 Jとなり、原著の概算と合う。ところが、長く測ることには別の面もある。もし熱量計の読みがいつも一定の向きにずれていれば、そのずれにも同じ77万7600秒を掛けることになる。",
+    "測定時間をt、一定の電力の偏りをbとすると、積算したエネルギーの誤差は次のように増える。電力の単位をW、時間を秒とすれば、誤差の単位はJになる。",
+    "=repBias",
+    "仮に0.01 Wの偏りが9日続くと、約7.8 kJになる。0.14 Wなら約109 kJだ。これは原装置にそのような偏りが見つかったという意味ではない。長時間にわたる小さな差を証拠とするなら、同程度の偏りがないことを別の測定で確かめる必要がある。",
+    "@repControl",
+    "例えば、電源の入力を急に下げても、温まった容器はしばらく熱を出し続ける。測っている出力をその瞬間の入力で割ると、一時的に1を超えることがある。逆に加熱し始めには、入れたエネルギーの一部が容器を温めるために使われ、比は1を下回る。始めと終わりの温度をそろえて積算すれば、この蓄熱の影響は小さくなる。一定の偏りの影響とは逆に、時間の取り方で抑えられる差だ。{call}",
+    "2026年に技術報告を公開したプロジェクト・カリストは、別の研究者が発熱を報告した条件に近づけ、密閉型の熱量計で60日間の試験を行った。入力を変えた直後に出力と入力の比が跳ね上がる一方、安定した区間では比はほぼ1だった。短い時間の山と、長く積算して残る差を区別するのに適した記録である。{call}",
+    "初期の追試でも、測定法そのものを替えた例がある。1993年、クイッケンデンとグリーンは冷却液の流れで熱を測る装置を用い、試験用と対照用を各10槽ずつ調べた。延べ1万7762時間の測定で、予想を超える発熱を誤差の±1.5％の範囲で認めなかった。ただし、長時間測ったという事実だけでは、高い吸蔵量をその間ずっと維持したとは言えない。この点を直接問うたのが、先ほどの1995年の研究だった。{flow high}",
+    "## 追試の件数に入れてよいもの",
+    "同じ報告書を読んでも、どこまでが追試だったかについては意見が割れた。カリストの研究者は、古い部品を探して組んだ装置もあれば、元の実験の重要な部分だけを再現したものもあると説明している。2026年10月に公開された研究者グループの論評は、過去に発熱が報告された手順と、高い吸蔵量とを、同じ実験で達成したかを問題にした。執筆者には、追試の対象となった実験を手がけた当事者も含まれる。{call critique}",
+    "この指摘を調べるには、装置の設計図と、材料の状態を記録した時系列の両方が要る。吸蔵量の最高値が目標を超えても、熱を比較した時刻にはすでに下がっていたかもしれない。逆に、別の方法で高い吸蔵量を保てたなら、元の装置の追試とは言えなくても、吸蔵量だけで発熱が決まるかを試す実験にはなる。",
+    "もう一つ気をつけたいのが、論文に大きく掲げられる試料数だ。2019年に発表された共同研究には、420試料で余分な熱の証拠がなかったとある。この数字は、ニッケル粉末と水素化アルミニウムリチウムを用いた発熱の検討に対応する。重水中のパラジウム棒を420回調べた結果ではない。何を試した件数かを外すと、結論の及ぶ範囲が一気に広がってしまう。{google}",
+    "## 研究室の間で何を交換するか",
+    "冒頭の細い線と太い棒を、今度は二つの研究室で調べるとしたらどうするか。両方の研究室に同じ素材から切り出した細い線と太い棒を送り、各形状について、前処理を最小限にした群と、焼きなましと酸処理を施した群を作る。片方に細い線だけ、もう片方に太い棒だけを送っては、研究室の違いと形状の違いを分けられない。",
+    "実験を始める前に、電極の代わりに既知の熱を出す素子を入れておく。出力を設定する担当者と結果を解析する担当者を分け、いつ、いくらの熱を加えたかは解析が終わるまで知らせない。0.14 Wを加えた区間を拾えるかだけでなく、加えなかった区間に差を見つけてしまわないかも確かめる。熱源の位置が違えば応答も変わり得るので、素子の取り付け位置も記録する。",
+    "電極を使った本測定では、吸蔵量の目標と、それを保つべき時間を決めておく。届かなかった試料も記録から外さず、まず全試料のうち何本が条件を満たしたかを示す。そのうえで、条件を満たした試料のうち何本で熱が残ったかを示す。材料を同じ状態に作れる確率と、その状態で現象が起きる確率を分けるためだ。",
+    "世界の追試で結果が分かれた理由を、一つの原因に絞れるだけの記録はない。それでも、表面積をそろえても材料の量は変わり、吸蔵量を高めても発熱が保証されず、長く測っても一定の偏りは消えないことは確かめられる。次に交換したいのは試料だけではない。どの条件にいつ到達し、その間にどれだけの熱を見分けられたかを示す記録である。"
+  ],
+  "en": [
+    "## Two electrodes in one laboratory",
+    "With thin palladium wire, electrolysis of heavy water produced no significant difference in heating relative to the controls. With short, thick rods, five of six cells showed more heat than expected. This was not a dispute between scientists in different countries. Miles and colleagues at the US Naval Weapons Center described both results in a single paper in 1990.{miles}",
+    "The wire was 1.4 mm in diameter and the rod 6.35 mm. The reported surface area was 2.64 cm² in both cases. The researchers had matched the area available for electrochemistry, yet the results differed. What else about the electrodes had they managed to hold constant?{miles}",
+    "Laboratories around the world tried to replicate the work announced by Fleischmann and Pons in 1989. Some reported excess heat and others found none. It is tempting to settle the matter by counting papers. But even these two electrodes raise a question: what qualifies as the same experiment? We will follow the heat measurements from specimen preparation to the decision about what constitutes a positive result.{fp miles mis}",
+    "## How much metal lies behind the surface?",
+    "Deuterium produced from heavy water reaches the electrode surface. Some enters the metal; some forms molecules and escapes as gas. Matching the area means that the same current density transfers the same total charge in a given time. It does not match the amount of metal available to take up deuterium.{gas}",
+    "@repGeometry",
+    "Consider a cylinder of diameter d and length L. Its lateral area A is πdL, and its volume V is the cross-sectional area times the length, πd²L/4. If we ignore the ends and take the ratio, length cancels.",
+    "=repRod",
+    "At fixed lateral area a rod 4.5 times as thick has 4.5 times the volume despite being only about one quarter as long. The published diameters give a ratio of 6.35 divided by 1.4, or about 4.54. This is a calculation for equal lateral areas, not an attempt to reconstruct the actual dimensions from the reported surface area. The shorter the rod, the more the ends matter.{miles}",
+    "Suppose both electrodes receive the same charge in the same time and the same fraction of deuterium enters each metal. The thicker rod distributes that deuterium among about 4.5 times as many metal atoms. The increase per palladium atom is only about 22% of that for the wire. At equal current, filling the thicker rod would be harder.",
+    "The stated conditions alone cannot tell us whether the thick rod actually held more deuterium. Did the fraction entering the metal differ? Was it concentrated near the surface? Did the thermal response change? To compare geometries we need a way of measuring deuterium uptake independently of current.",
+    "## How much deuterium entered the metal?",
+    "Deuterium in palladium changes the atomic surroundings and vibrations experienced by conduction electrons. A calibration relating electrical resistance to composition lets us follow uptake without removing the electrode. We use D/Pd for the ratio of deuterium atoms to palladium atoms. At 0.90 there are, on average, 90 deuterium atoms per 100 palladium atoms.{prep}",
+    "A resistance reading is not an atom count. Changes in length and cross section affect resistance even at fixed resistivity. Temperature matters too. When the specimen expands during loading, both geometry and resistivity contribute. The experiment is looking for heat while also using a temperature-sensitive quantity to infer the amount of deuterium.{google prep}",
+    "@repInventory",
+    "Japan’s Central Research Institute of Electric Power Industry combined two methods in one apparatus: gas pressure in a closed cell and the conductivity of the palladium cathode. A report issued in 1995 put D/Pd at about 0.87 during heavy-water electrolysis. The achievement was continuous monitoring of loading alongside heat and neutron measurements. The report did not establish anomalous heating at 0.87.{criepi}",
+    "Pressure has its own limitations. Warming a gas at fixed volume raises its pressure. Gas that dissolves in the liquid or reacts to form water can be mistaken for deuterium taken up by the metal. The times when the two methods disagree can reveal changes that neither measurement would expose on its own.{gas criepi}",
+    "Imagine two regions containing equal numbers of palladium atoms. If one has a D/Pd ratio of 0.94 and the other 0.80, the overall ratio is 0.87. The composition averaged over the rod is identical to that of a uniform specimen at 0.87. Yet a process confined to regions above 0.90 would distinguish the two rods. These numbers illustrate a possible distribution; they do not describe a measured gradient in the Japanese experiment.",
+    "## What happened above 0.90?",
+    "In Australia, Green and Quickenden looked at what happened before electrolysis. With minimal pretreatment they inferred D/Pd ratios of 0.75–0.82 from resistance. Vacuum annealing followed by acid etching raised that range to 0.91–0.93. The history of nominally identical palladium electrodes left a measurable trace after the current was switched on.{prep}",
+    "Annealing can change the population of crystal defects left by deformation. Acid treatment changes the surface that first meets the electrolyte. One might affect transport inside the metal, the other entry through the surface. Applying both treatments in sequence cannot tell us how much each contributed to the increase.{prep}",
+    "@repThreshold",
+    "One proposal at the time was that D/Pd had to exceed about 0.85–0.90, among other conditions, for excess heat to appear. The two researchers tested highly loaded samples in a closed calorimeter with constant surroundings. Their 1995 paper reported no detectable excess heat within an estimated experimental error of ±1.5%, even at ratios above 0.90.{high}",
+    "“Heat appears only above 0.90” and “heat always appears above 0.90” require different tests. Clear excess heat at or below 0.90 would contradict the first. A specimen above 0.90 that produced no excess heat would contradict the second. For effects large enough to detect, the results do not support the claim that high loading alone is sufficient.{high}",
+    "What if another condition is needed? Before the next experiment we should specify how to measure it and what range will qualify. Discarding every specimen that fails to heat on the grounds that it must have been inadequately prepared leaves the proposed condition beyond testing.",
+    "## Nine days at 0.14 W or a brief rise in temperature?",
+    "Return to the experiment by Miles and colleagues. For one cell they reported an average excess power of 0.14 W from day 9 to day 18. That was 0.39 W/cm³, equivalent to about 110 kJ of excess energy over nine days. A small power difference can add up to a substantial amount of energy.{miles}",
+    "Nine days contain 777,600 seconds. Multiplying by 0.14 W gives about 109,000 J, consistent with the paper. But long measurements cut both ways. A constant bias in the calorimeter reading is multiplied by the same 777,600 seconds.",
+    "Let t be the measurement time and b a constant bias in power. The error in integrated energy grows as follows, in joules for power in watts and time in seconds.",
+    "=repBias",
+    "A hypothetical bias of 0.01 W sustained for nine days gives about 7.8 kJ. A bias of 0.14 W gives about 109 kJ. Neither figure is evidence of a bias in the original instrument. The calculation tells us what size of persistent offset a test of the claim must be able to exclude.",
+    "@repControl",
+    "When the electrical input drops abruptly, a warm vessel continues to release stored energy. Dividing the measured output by the instantaneous input can give a ratio above one. During warm-up some energy heats the vessel and the ratio falls below one. Integrating between two points at the same temperature reduces this storage effect. Unlike a constant bias, it can be controlled by the choice of interval.{call}",
+    "Project Callisto, which released technical reports in 2026, ran a 60-day test in closed calorimeters under conditions similar to those of an earlier positive report. The output-to-input ratio spiked after changes in input but remained close to one in steady operation. The records show why a brief excursion and a persistent energy difference need to be distinguished.{call}",
+    "Earlier tests also changed how heat was measured. In 1993 Quickenden and Green reported flow calorimetry with ten test cells and ten controls. Over 17,762 accumulated cell-hours they found no excess heat within ±1.5% experimental error. Duration alone could not establish that high loading had been maintained. Their 1995 study addressed high loading directly.{flow high}",
+    "## What counts as a replication?",
+    "Researchers disagree about which of the Callisto tests qualified as replications. The team described rebuilding some apparatus with vintage components while reproducing only key elements of other experiments. A commentary released in October 2026 questioned whether the protocols associated with positive results and high loading had been achieved in the same runs. Its authors included researchers whose own experiments had been tested.{call critique}",
+    "Assessing that criticism requires both apparatus drawings and time records of the material state. Loading might reach the target and then fall before the interval used for calorimetry. Conversely, maintaining high loading by a different method need not replicate the original device, but it can still test whether loading alone determines the outcome.",
+    "Large sample counts deserve particular care. A collaboration reporting in 2019 found no evidence of excess heat in 420 samples. That number concerned tests involving nickel powder and lithium aluminium hydride. It did not represent 420 trials on palladium rods in heavy water. Lose track of the samples counted and the conclusion suddenly extends far beyond the experiment.{google}",
+    "## What should laboratories exchange?",
+    "How might two laboratories repeat the wire and rod comparison? Send both laboratories both shapes, cut from the same stock. For each shape prepare one group with minimal pretreatment and another with annealing and etching. Sending only wire to one laboratory and only rods to the other would confound geometry with laboratory.",
+    "Before testing the electrodes, put a source of known heat in their place. Separate the person programming the source from the analyst and withhold the timing and power settings until analysis is complete. Can the analyst find the intervals with an extra 0.14 W without finding spurious heat in the other intervals? Record the heater position too: moving the source can alter the response.",
+    "For the electrode runs, specify both the target loading and how long it must be sustained. Keep specimens that fall short in the record. First report how many met the conditions out of all those tested. Then report how many of those that qualified showed excess heat. This separates the probability of preparing the intended material from that of observing an effect in it.",
+    "The record does not identify a single cause for the divergent results worldwide. It does show that matching area need not match the amount of metal, high loading does not guarantee detectable heat, and longer measurements do not eliminate a constant bias. The next exchange between laboratories should include more than specimens. It should show when each condition was met and how small a heat signal could have been resolved at that time."
+  ],
+  "sources": {
+    "miles": [
+      "https://doi.org/10.1016/0022-0728(90)87246-G",
+      "M. H. Miles, K. H. Park & D. E. Stilwell · Electrochemical calorimetric evidence for cold fusion in the palladium–deuterium system, J. Electroanal. Chem. 296 (1990), abstract and discussion of Figs. 3–4"
+    ],
+    "fp": [
+      "https://doi.org/10.1016/0022-0728(89)80006-3",
+      "M. Fleischmann & S. Pons · Electrochemically induced nuclear fusion of deuterium, J. Electroanal. Chem. 261 (1989), pp. 301–308, experiments 1–3, Tables 1–2"
+    ],
+    "mis": [
+      "https://pubmed.ncbi.nlm.nih.gov/17748706/",
+      "G. M. Miskelly et al. · Analysis of the published calorimetric evidence for electrochemical fusion of deuterium in palladium, Science 246 (1989), abstract"
+    ],
+    "gas": [
+      "https://doi.org/10.1016/0022-0728(90)85126-P",
+      "J. Divisek, L. Fürst & J. Balej · Energy balance of D₂O electrolysis with a palladium cathode, Part II, J. Electroanal. Chem. 278 (1990), pp. 99–117, abstract"
+    ],
+    "prep": [
+      "https://doi.org/10.1016/0022-0728(93)03067-Y",
+      "T. A. Green & T. I. Quickenden · Electrolytic preparation of highly loaded deuterides of palladium, J. Electroanal. Chem. 368 (1994), abstract"
+    ],
+    "google": [
+      "https://doi.org/10.1038/s41586-019-1256-6",
+      "C. P. Berlinguette et al. · Revisiting the cold case of cold fusion, Nature 570 (2019), hydrogen loading and Fig. 3"
+    ],
+    "criepi": [
+      "https://criepi.denken.or.jp/hokokusho/pb/reportDetail?reportNoUkCode=T94017",
+      "電力中央研究所 · 常温核融合の基礎的検討（2）パラジウム陰極中の重水素吸蔵率測定系の開発、T94017（1995年4月）、概要",
+      "CRIEPI · Development of measurement system for deuterium loading ratio in palladium cathode, T94017 (April 1995), summary"
+    ],
+    "high": [
+      "https://doi.org/10.1016/0022-0728(95)03925-7",
+      "T. A. Green & T. I. Quickenden · Calorimetric studies of highly loaded deuterides and hydrides of palladium, J. Electroanal. Chem. 389 (1995), abstract"
+    ],
+    "call": [
+      "https://callisto.report/",
+      "Project Callisto · Electrochemical Loading Research Final Report, replication scope and Fig. 7.12, 60-day test (September 2026)"
+    ],
+    "flow": [
+      "https://doi.org/10.1016/0022-0728(93)80054-L",
+      "T. I. Quickenden & T. A. Green · A calorimetric study of the electrolysis of D₂O and H₂O at palladium cathodes, J. Electroanal. Chem. 344 (1993), pp. 167–185, abstract"
+    ],
+    "critique": [
+      "https://callisto.review/review.html",
+      "Callisto Review · Peer Review of the Project Callisto Reports on Cold Fusion (October 2026), commentary by researchers in the field, summary and introduction"
+    ]
+  },
+  "figures": {
+    "repGeometry": {
+      "kind": "diagram",
+      "title": [
+        "同じ側面積を二通りに巻く",
+        "Two ways to roll the same area"
+      ],
+      "caption": [
+        "同じ面積の長方形を丸めた円柱の比較。見やすいように直径比を2に簡略化した。この例の体積比は2。実験で使った電極の形状は再現していない。",
+        "Rectangles of equal area form cylinders with different diameters. For clarity the drawing uses a diameter ratio of two and hence a volume ratio of two. These are not the actual electrodes."
+      ],
+      "refs": "miles"
+    },
+    "repInventory": {
+      "kind": "diagram",
+      "title": [
+        "気体と金属から吸蔵量を追う",
+        "Two ways to track deuterium uptake"
+      ],
+      "caption": [
+        "圧力計は気相、電気的な測定は陰極を調べる。温度は両者に影響する。測定の対象を示す概念図で、電力中央研究所の装置図ではない。",
+        "Pressure probes the gas; electrical measurements probe the metal. Temperature affects both. This is a conceptual comparison, not a drawing of the CRIEPI apparatus."
+      ],
+      "refs": "criepi gas"
+    },
+    "repThreshold": {
+      "kind": "table",
+      "title": [
+        "前処理と吸蔵量を比べる",
+        "Pretreatment and loading"
+      ],
+      "args": [
+        [
+          "電極の条件|Electrode condition",
+          "D/Pd"
+        ],
+        [
+          [
+            "前処理は最小限|Minimal pretreatment",
+            "0.75–0.82"
+          ],
+          [
+            "真空焼きなましと酸処理|Vacuum anneal and acid etch",
+            "0.91–0.93"
+          ],
+          [
+            "高吸蔵試料の熱測定|Calorimetry on highly loaded specimens",
+            "> 0.90"
+          ]
+        ]
+      ],
+      "caption": [
+        "上2行は1994年の抵抗測定による推定範囲で、誤差幅ではない。最下段は1995年の別の実験で達した値。3行が同じ電極の履歴を表すわけではない。",
+        "The first two ranges were inferred from resistance in 1994; they are not uncertainty intervals. The last row reports loading achieved in a separate 1995 study. These are not three stages of one run."
+      ],
+      "refs": "prep high"
+    },
+    "repControl": {
+      "kind": "diagram",
+      "title": [
+        "入力を下げても熱はすぐに減らない",
+        "Heat outlasts a step down in power"
+      ],
+      "caption": [
+        "熱源と容器の模式図。上げた直後は容器が熱を蓄え、下げた直後は蓄えた熱を放出する。矢印はエネルギーの向き。実測データではない。",
+        "Schematic heat source and vessel. Energy is stored just after a step up and released just after a step down. Arrows show energy flow, not measured data."
+      ],
+      "refs": "call"
+    }
+  }
+}

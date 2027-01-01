@@ -1816,7 +1816,48 @@ function normalisation(c){
  }
  return panel(0,true)+panel(178,false)
 }
+function equalArea(c){
+ const grid=(x,y,w,h)=>box(x,y,w,h,'#cff0e8',0)+series(w/22+1,j=>line(x+22*j,y,x+22*j,y+h,sea,1.4))+series(h/22+1,j=>line(x,y+22*j,x+w,y+22*j,sea,1.4))
+ const rod=(x,y,w,r)=>box(x,y-r,w,r*2,'#a8c8df',0)+
+ '<ellipse cx="'+x+'" cy="'+y+'" rx="'+r*.32+'" ry="'+r+'" fill="#a8c8df"/>'+
+ '<ellipse cx="'+(x+w)+'" cy="'+y+'" rx="'+r*.32+'" ry="'+r+'" fill="'+navy+'"/>'+
+ line(x+4,y-r*.53,x+w-r*.4,y-r*.53,'white',2)
+ return label(112,26,c('展開した側面','Lateral surface'),sea)+label(324,26,c('丸めた円柱','Cylinder'),navy)+
+ grid(24,70,176,66)+grid(68,170,88,132)+
+ arrow(210,103,238,103)+arrow(177,236,238,236)+
+ rod(250,103,155,9.25)+rod(288,236,77.5,18.5)+
+ label(326,69,'d',navy,18)+label(326,141,'V',navy,18)+
+ label(326,194,'2d',navy,18)+label(326,284,'2V',navy,18)
+}
+function loadingProbes(c){
+ return box(113,126,203,122,'#d4edf4',0)+path('M112 68V249H317V68Z',navy,3)+
+ box(104,59,222,12,navy,2)+box(158,110,18,113,'#7a8fa6',2)+box(262,134,10,85,warm,2)+
+ path('M162 172H61V146M169 205H38V146',sea,2.3)+
+ box(17,102,67,45,'#d6ebe8')+label(50,132,'R',sea,20)+
+ label(52,86,c('抵抗','Resistance'),sea,14)+label(167,106,'Pd')+
+ path('M244 90V31H334',purple,2.3)+dot(359,31,24,'#e8e1fa')+path('M343 35A16 16 0 0 1 375 35',purple,2)+arrow(359,34,368,20,purple,2)+
+ label(359,78,c('圧力','Pressure'),purple,15)+
+ label(171,45,c('密閉槽','Sealed cell'))+label(284,105,c('気相','Gas'))+
+ series(4,j=>dot(186+j%2*13,181-j*17,4,sea))+
+ series(5,j=>dot(167,128+j*19,3.5,'#fff1ac'))+
+ series(4,j=>dot(256-j%2*10,175-j*15,4,warm))+
+ arrow(204,181,178,181,sea,2)+arrow(210,133,210,91,sea,2)+
+ label(216,280,c('電解液','Electrolyte'),navy)
+}
+function heatStorage(c){
+ const cell=(x,up)=>'<g transform="translate('+x+' 0)">'+
+  label(98,27,up?c('入力を上げた直後','After a step up'):c('入力を下げた直後','After a step down'))+
+  box(38,94,120,108,up?'#d4e6f5':'#f7d2ad',12)+box(52,108,92,80,'#ffffff',6)+
+  path('M78 115v10l40 9-40 9 40 9-40 9 40 9v10',warm,3)+
+  arrow(98,46,98,89,navy,up?7:2)+label(131,70,c('入力','In'),navy,14)+
+  arrow(98,206,98,248,warm,up?2:7)+label(131,231,c('出力','Out'),warm,14)+
+  (up?arrow(70,147,42,147,sea,3)+arrow(126,147,154,147,sea,3):arrow(49,175,73,202,sea,3)+arrow(149,175,124,202,sea,3))+
+  label(98,278,up?c('容器に蓄熱','Storing energy'):c('容器から放熱','Releasing energy'),sea)+'</g>'
+ return cell(7,true)+line(215,38,215,280,navy,1,guide)+cell(222,false)
+}
 const views={
+ repGeometry:[equalArea,318],repInventory:[loadingProbes,298],repControl:[heatStorage,299],
+
  jonesCell:[neutronCell,300],jonesTime:[neutronTiming,315],jonesScale:[normalisation,348],
  fpLength:[rodLengths,238],fpCell:[calorimeter,300],fpGas:[gasPaths,252],
  rlread:[rlRead,215],rlband:[rlBand,257],rlturn:[rlTurn,236],

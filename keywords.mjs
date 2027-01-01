@@ -160,6 +160,7 @@ memory/magnetic-patterns chips interfaces data magnets
 memory/readout-learning chips magnets data interfaces
 cold-fusion/introduction hydrogen heat history data
 cold-fusion/fleischmann-pons hydrogen heat history data
+cold-fusion/fusion-replication hydrogen heat history data
 cold-fusion/jones-neutrons hydrogen history data
 memory/introduction semiconductors interfaces data imaging
 industry/introduction interfaces failure data

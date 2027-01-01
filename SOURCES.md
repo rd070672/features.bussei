@@ -2240,3 +2240,19 @@ DuらのFig. 1の条件を参照し、指数緩和を仮定。現入力を含め
 - [M. E. Karahadian & J. N. Munday · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications (2026), controls and background measurements](<https://doi.org/10.1038/s41467-026-74421-1>)
 
 図1–3は原著pp.738–740の記述から独自に描いた概念図。波形・スペクトルは手順の説明で測定値の複製ではない。図2は同時計数の20 µs窓。図3の0.46は全範囲、0.44は両側の領域。仮想例500−1000a、標準偏差√(500＋1000a²)は独立・係数既知の場合のみ。原著の第8測定は統合スペクトルに不算入。図4は第6測定の正味0.0041 s⁻¹、1/0.0041/60＝4.07分、効率0.010で除して発生率0.41 s⁻¹。検出率と放出率、質量当たりの上限は別の量。 図3の模式曲線は345点の仮想背景Bに対し、0.44Bに総面積0.02ΣBの局所的な山を加えた。全域と山の外側で係数を別々に算出できるようにしており、縦軸に実測目盛りは付していない。
+
+## 第8回 第1章　世界の研究室で追試の結果はなぜ分かれたのか（2027-01-02確認）
+
+- [M. H. Miles, K. H. Park & D. E. Stilwell · Electrochemical calorimetric evidence for cold fusion in the palladium–deuterium system, J. Electroanal. Chem. 296 (1990), abstract and discussion of Figs. 3–4](<https://doi.org/10.1016/0022-0728(90)87246-G>)
+- [M. Fleischmann & S. Pons · Electrochemically induced nuclear fusion of deuterium, J. Electroanal. Chem. 261 (1989), pp. 301–308, experiments 1–3, Tables 1–2](<https://doi.org/10.1016/0022-0728(89)80006-3>)
+- [G. M. Miskelly et al. · Analysis of the published calorimetric evidence for electrochemical fusion of deuterium in palladium, Science 246 (1989), abstract](<https://pubmed.ncbi.nlm.nih.gov/17748706/>)
+- [J. Divisek, L. Fürst & J. Balej · Energy balance of D₂O electrolysis with a palladium cathode, Part II, J. Electroanal. Chem. 278 (1990), pp. 99–117, abstract](<https://doi.org/10.1016/0022-0728(90)85126-P>)
+- [T. A. Green & T. I. Quickenden · Electrolytic preparation of highly loaded deuterides of palladium, J. Electroanal. Chem. 368 (1994), abstract](<https://doi.org/10.1016/0022-0728(93)03067-Y>)
+- [C. P. Berlinguette et al. · Revisiting the cold case of cold fusion, Nature 570 (2019), hydrogen loading and Fig. 3](<https://doi.org/10.1038/s41586-019-1256-6>)
+- [電力中央研究所 · 常温核融合の基礎的検討（2）パラジウム陰極中の重水素吸蔵率測定系の開発、T94017（1995年4月）、概要](<https://criepi.denken.or.jp/hokokusho/pb/reportDetail?reportNoUkCode=T94017>)
+- [T. A. Green & T. I. Quickenden · Calorimetric studies of highly loaded deuterides and hydrides of palladium, J. Electroanal. Chem. 389 (1995), abstract](<https://doi.org/10.1016/0022-0728(95)03925-7>)
+- [Project Callisto · Electrochemical Loading Research Final Report, replication scope and Fig. 7.12, 60-day test (September 2026)](<https://callisto.report/>)
+- [T. I. Quickenden & T. A. Green · A calorimetric study of the electrolysis of D₂O and H₂O at palladium cathodes, J. Electroanal. Chem. 344 (1993), pp. 167–185, abstract](<https://doi.org/10.1016/0022-0728(93)80054-L>)
+- [Callisto Review · Peer Review of the Project Callisto Reports on Cold Fusion (October 2026), commentary by researchers in the field, summary and introduction](<https://callisto.review/review.html>)
+
+図1は円柱側面の面積比を1、直径比を2とした幾何例。論文の直径比6.35/1.4=4.54、逆数22％。図2の計測原理は電中研T94017から独自作図、分布例(0.94+0.80)/2=0.87は仮定。図3はGreenら1994年と1995年の別実験。図4は熱容量の効果。MilesらのFigs.3–4に対応する平均0.14 W×9×86400秒＝108864 J。発熱の核起源は仮定しない。Callistoと研究者の論評は立場を区別。
