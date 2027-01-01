@@ -1,0 +1,264 @@
+{
+  "summary": [
+    "電流密度は半分近くに下がっても、電流は一割しか減りませんでした。楕円形の磁石を回すと変わる配線の幅から、その理由を探ります。",
+    "Current density nearly halved, yet current fell by only a tenth. What does rotating an elliptical magnet do to the width of the wire beneath it?"
+  ],
+  "sources": {
+    "ng": [
+      "https://doi.org/10.1109/IMW61990.2025.11026972",
+      "T. V. A. Nguyen et al., Low write power and field-free sub-ns write speed SOT-MRAM cell with design technology of canted SOT structure and magnetic anisotropy for NVM. IEEE IMW (2025), conference abstract."
+    ],
+    "release": [
+      "https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv-press20250520_01_mram.pdf",
+      "東北大学「次世代型磁気メモリSOT-MRAMの書き込み電力35％減に成功」（2025年5月20日）、図1〜3と表1。",
+      "Tohoku University, Write power reduction in SOT-MRAM (20 May 2025), Figs. 1–3 and Table 1 (in Japanese)."
+    ],
+    "rev": [
+      "https://doi.org/10.1016/j.jmmm.2022.169692",
+      "V. Krizakova et al., Spin-orbit torque switching of magnetic tunnel junctions for memory applications. Journal of Magnetism and Magnetic Materials 562, 169692 (2022), torque geometry and Fig. 7."
+    ],
+    "ta": [
+      "https://arxiv.org/abs/1203.2875",
+      "L. Liu et al., Spin torque switching with the giant spin Hall effect of tantalum. Science 336, 555–558 (2012), three-terminal device, author manuscript."
+    ],
+    "w": [
+      "https://arxiv.org/abs/1208.1711",
+      "C.-F. Pai et al., Spin transfer torque devices utilizing the giant spin Hall effect of tungsten. Applied Physics Letters 101, 122404 (2012), resonance and switching, author manuscript."
+    ],
+    "pt": [
+      "https://doi.org/10.1063/5.0250349",
+      "J. Yoon et al., Energy efficiency analysis of spin–orbit torque MRAM using composition dependent resistivity and spin Hall angle in Pt/W multilayer structure. APL Materials 13, 021101 (2025)."
+    ],
+    "wang": [
+      "https://doi.org/10.1063/5.0328334",
+      "H. Wang et al., Practical design rules for easy-axis engineering in field-free in-plane SOT-MRAM cells. Applied Physics Letters (2026), layout-aware micromagnetic calculations."
+    ],
+    "jg": [
+      "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202502292535721345",
+      "J-GLOBAL、IMW 2025講演の抄録（文献ID 202502292535721345）、0.8 nsでの誤り率と電流密度。",
+      "J-GLOBAL, abstract of the IMW 2025 contribution, ID 202502292535721345. Current densities at matched error rate for 0.8 ns."
+    ],
+    "shot": [
+      "https://doi.org/10.1038/s41565-019-0607-7",
+      "E. Grimaldi et al., Single-shot dynamics of spin–orbit torque and spin transfer torque switching in three-terminal magnetic tunnel junctions. Nature Nanotechnology 15, 111–117 (2020), Figs. 1–3 and Supplementary Note 5."
+    ],
+    "imec": [
+      "https://www.imec-int.com/en/articles/novel-sot-mram-architecture-opens-doors-high-density-last-level-cache-memory-applications",
+      "imec, SOT-MRAM for high-density last-level cache memory. Device architecture and selection circuitry."
+    ],
+    "xiang": [
+      "https://doi.org/10.1109/TED.2025.3617043",
+      "Y. Xiang et al., SOT-MRAM bitcell scaling with BEOL read selectors. IEEE Transactions on Electron Devices (2025), cell layout study at a representative 7 nm node."
+    ]
+  },
+  "ja": [
+    "## 電流密度はほぼ半分、電流は一割減",
+    "書き込みに使う電流の密度を半分近くに抑えた磁気メモリがある。これなら、電流を送り込むトランジスタもずいぶん小さくできそうだ。ところが発表資料の表をたどると、必要な電流は1,068 µAから953 µAへ、約一割しか減っていない。残りの違いはどこから来たのだろう。{ng release}",
+    "2025年に東北大学のグループが発表した、スピン軌道トルクを利用する磁気メモリ、SOT-MRAMの例だ。データを書き込む時間を0.35 nsにそろえると、書き込み一回に使うエネルギーは35%減った。電流密度、電流、エネルギーの三つが、それぞれ違う割合で減っている。{ng release}",
+    "手掛かりは、磁石の真下を横に走る金属の配線にある。この配線を一本加えると、メモリの中で電流の流れる道が変わる。配線に接する磁石の向きを変えれば、同じ磁石を収めるのに必要な幅も変わる。まず、電流がどこを通るのかを断面で確かめよう。{release wang}",
+    "## 書くときだけ絶縁膜を迂回する",
+    "磁気メモリの一ビットを取り出すと、二枚の磁石が薄い絶縁膜を挟んでいる。片方の磁化の向きは固定してあり、もう片方の記録層は向きを変えられる。平行と反平行で、絶縁膜をトンネルして流れる電流が異なる。これを測って0と1を読み分けるところは、どちらの図も同じだ。{rev}",
+    "@sofork",
+    "左のSTT-MRAMは、磁気トンネル接合の上と下に端子が一つずつある。読み出すには小さな電流を流す。書くときには同じ道に強い電流を流し、電子が運ぶ角運動量を記録層に渡して、磁化の向きを変える。電流の通り道が一つなので、その道を開閉するトランジスタも一つで済む。{rev imec}",
+    "右のSOT-MRAMは、記録層の下にある金属配線の両端に端子を設け、接合の上にも一つ置く。書くときには下の二端子を使い、配線に沿って電流を流す。上の端子を開放しておけば、強い書き込み電流が絶縁膜を突き抜ける経路はない。読むときは上の端子と配線の片側を使う。二つの経路は配線の一部を共有している。{ta rev}",
+    "この構造なら、読み出し側の抵抗を決める絶縁膜の厚さを変えても、書き込み電流を流す金属配線の抵抗は直接には変わらない。2012年にリウらはタンタルと磁性体を重ねた抵抗の低い経路で磁化を切り替え、抵抗の高いトンネル接合で結果を読み出した。二つの抵抗を別々に設計できるのが、端子を一つ増やした効果だ。{ta}",
+    "## 横に電流を流し、上に角運動量を渡す",
+    "電子を横に走らせて、すぐ上の磁石の向きをどう変えるのか。まずは金属中で起こるスピンホール効果を考えよう。ここでは、電荷が流れる向きと、スピンという角運動量が運ばれる向き、それに運ばれているスピン自体の向き、三つを区別するとわかりやすい。{rev w}",
+    "@soaxes",
+    "配線の長さに沿って右をx、幅に沿って奥をy、膜の上をzと呼ぶ。x方向に電流を流す。電子の運動とスピンが結び付くスピン軌道相互作用のため、y軸に沿ってスピンの向きを分けて見ると、二組の電子がz方向に互いに逆向きの流れを生みうる。どちらの組が上に向かうかは、材料や電流の向きによる。{rev}",
+    "同じ数の電子が上と下に移れば、上下に運ばれる電荷は差し引きゼロだ。角運動量については、下に向かう電子はスピンの符号も反対なので、流れの向きとスピンの符号の二つが入れ替わる。二組の寄与は足し合わさる。上下の端子を結ぶ電流がなくても、上の磁石に角運動量を渡せる理由である。{rev ta}",
+    "記録層がこの流れを吸収すると、磁化の向きを変えようとするトルクが働く。実際には、金属の内部で発生した角運動量のすべてが界面を渡るとは限らない。界面で反射する分もあれば、界面そのもののスピン軌道相互作用がトルクを生むこともある。測った反転電流だけから、金属内部の変換効率を切り出すのは難しい。{rev}",
+    "## タングステンを選ぶときの二つの物性",
+    "金属内で電荷の流れをどれだけ効率よくスピンの流れに変えられるかを表す指標の一つに、スピンホール角がある。名前に角と付くが、配線を曲げる角度とは違う。スピン流密度を電流密度と同じ単位に換算して、もとの電流密度で割った無次元の量だ。{w rev}",
+    "パイらは、タングステンの結晶構造の一つ、β相の薄膜を使った。タングステンとコバルト・鉄・ホウ素の合金CoFeBを重ね、交流で磁化を揺さぶる強磁性共鳴の測定で、スピンホール角の大きさを0.30±0.02と見積もった。三端子の素子で実際に磁化を反転させて求めた値は0.33±0.06だった。{w}",
+    "同じタングステンでも、薄膜の相や組織が変わると、電気抵抗率もトルクの効率も変わる。たとえ少ない電流で磁化を動かせても、配線の抵抗が大きければ電圧を高くしなければならない。2025年にユンらは、白金とタングステンを重ねた膜の組成を変え、この二つの物性を一緒に評価した。{w pt}",
+    "長さL、幅w、厚さtのまっすぐな配線を考える。抵抗率をρとし、接触部の抵抗を無視すれば、抵抗Rは長さに比例し、電流が通る断面積に反比例する。長さをm、抵抗率をΩ mでそろえれば、答えはΩになる。{pt}",
+    "=sor",
+    "電流密度をJとすると電流はJに断面積を掛けたものだ。これを使い、幅τの間だけ一定の電流を流したときに金属中で発生するジュール熱Eを求める。パルスの間は抵抗率が変わらず、電流が断面に一様に広がるとする。{pt rev}",
+    "=soheat",
+    "右辺のうち、長さと幅と厚さの積は金属の体積だ。必要な電流密度を半分にすれば、同じ体積、同じ抵抗率、同じ時間なら熱は四分の一になる。だが、その材料の抵抗率が4倍なら差は消えてしまう。スピンホール角の大きい金属を探すときに、抵抗率を並べて見たいのはこのためだ。{pt}",
+    "## 楕円を回すと配線の幅も変わる",
+    "冒頭の東北大学の素子では、記録層の磁化は膜面内を向く。上から見ると磁気トンネル接合は楕円で、その長い軸に沿う向きが安定だ。そこで配線を流れる電流の向きに対して長軸を斜めに置く。先ほどのスピンホール角と区別するため、この幾何学的な角度を傾斜角と呼ぼう。{release ng}",
+    "@sotilt",
+    "電流に直角なスピンが記録層に届くと考える。長軸を電流と平行に置けば、そのスピンは初めの磁化に直角になり、磁化をすぐに傾けられる。ただし、理想的に対称な構造では、電流を切ったときに長軸のどちら側へ倒すかを決めにくい。{rev wang}",
+    "長軸を電流と直角にすれば、スピンは安定な磁化と平行か反平行になる。電流の符号でどちらを安定にするかを選べる一方で、ぴったりそろっていれば最初に磁化を傾ける成分がない。斜めに置くと、磁化に沿う成分と直角な成分が両方できる。例えば傾斜角30度なら、初めの磁化に直角な成分の大きさは、届いたスピンの大きさに30度の余弦を掛けた約87%。75度では約26%になる。初めの一押しの大きさだけでは、反転するまでに必要な電流を決められない。外部から磁場をかけずに、行き先を選びながらすばやく動かす工夫だ。{rev ng}",
+    "図でもう一つ変わったものがある。配線の両端を結ぶ方向に測った楕円の長さは短くなるが、幅方向には大きく張り出す。真下の金属を楕円の端まで残すには、より広い配線が要る。磁化の動きだけを計算していては、この変化を見落とす。{wang}",
+    "2026年にワンらは、傾斜角ごとに電流経路の寸法を取り出して磁化の動きを計算した。反転に必要な電流密度が最小になる角度と、電流や電力が最小になる角度は一致するとは限らなかった。さらに、素子を小さくしたときほど、書き込みパルスの長さによって有利な角度が変わった。{wang}",
+    "## 35%減ったのは何か",
+    "東北大学の実験に戻ろう。300 mmのウェハを使う工程で試作した。比較表では、30度と75度の接合のサイズはともに88 nm、熱による反転の起こりにくさを示す熱安定性指数はともに70だ。研究チームは傾斜角に加え、積層構造で調整できる磁気異方性も設計し直した。{ng release}",
+    "@sodata",
+    "75度の電流密度を30度の値で割ると約0.53だ。ところが、電流の比は約0.89になる。電流を電流密度で割ると、電流が流れる断面積に換算できる。二つの値を別々に面積に直す代わりに、75度と30度の比を直接計算してみよう。添字1が30度、2が75度で、Aは電流方向に垂直な断面積だ。{release}",
+    "=soarea",
+    "表の値を使うと断面積の比は約1.70になる。電流密度が半分近くまで下がっても、流れる断面がこれだけ広がれば、必要な電流が一割ほどしか減らないことに説明がつく。これは公表された平均値同士から求めた実効的な比だ。断面を顕微鏡で測った値ではなく、配線幅だけが1.70倍だとも断定できない。{release wang}",
+    "では、一回の書き込みで消費するエネルギーはどうか。端子間の電圧をU、電流をIとし、どちらも時間の関数として記録できれば、同じ時刻の電圧と電流を掛け合わせ、パルス全体で積算する。秒で測った時刻をsとする。{rev}",
+    "=sopulse",
+    "表の平均電圧と平均電流がパルスの間ずっと一定だったと仮定する。30度なら0.64 Vに1,068 µAと0.35 nsを掛けて約239 fJ、75度なら0.46 Vに953 µAと0.35 nsを掛けて約153 fJになる。1 fJは千兆分の1 Jだ。表の公表値はそれぞれ240 fJと156 fJである。{release}",
+    "平均値同士を掛けた概算との差は数fJだ。元の波形や丸める前の値がなければ、その差の内訳までは決められない。公表値で割り算をすれば、156は240の65%で、削減率は35%。電流の減少に加え、電圧を低くできたことが効いている。なお、fJはエネルギーの単位だ。156 fJを0.35 nsで割ると、パルスの間の平均電力は約0.45 mWになる。{release}",
+    "## 同じ確率で書けるところを比べる",
+    "0.35 nsで一度書けても、何度も書いたときにどこまで成功するかは別に測る必要がある。会議論文の抄録には、パルス幅を0.8 ns、書き込み誤り率を一万分の一にそろえた比較もある。75度で必要な電流密度は20.8 MA/cm²で、30度に比べて43%低かった。0.35 nsの表とは測定条件が違う。{ng jg}",
+    "この43%を出発点にして、配線の幅がどれだけ広がると、電流やエネルギーで見た利点が消えるかを考えよう。必要な電流密度の比を0.57に固定する。抵抗率、配線の長さと厚さは同じとし、幅だけを変える。金属配線が上から見て占める面積は、長さと幅の積になる。{ng jg wang}",
+    "@sowidth",
+    "幅の比が1なら、電流は57%、配線で生じる熱は約32%まで下がる。幅を仮に1.7倍にしてみよう。電流は約97%、熱は約55%に戻る。配線が上から見て占める面積は170%だ。電流がもとの値と同じになるのは、幅がおよそ1.75倍のところである。",
+    "この計算では、幅を変えても必要な電流密度の比が保たれると仮定した。現実には、幅を変えれば電流の集中する位置や温度の上がり方も変わる。何より0.8 nsでの断面積や電圧が、この抄録の電流密度だけからは求まらない。したがって、操作図の55%を実測したエネルギーの比として使うことはできない。{jg wang}",
+    "## チップの上で増えるもの",
+    "配線を分ければ、書き込みの待ち時間がすべてなくなるだろうか。グリマルディらは同じ三端子の接合で、電流の流し方を変え、抵抗が変わる様子を一回ずつ測った。横から書き込む場合にも、反対向きの小さな領域が生まれるまでの時間と、そこから反転が広がる時間があった。パルス幅をそのままメモリの応答時間と読むわけにはいかない。{shot}",
+    "チップの上では、読み出し用と書き込み用の経路を別々に選ぶ必要もある。典型的な三端子セルでは、選択用のトランジスタが二個になる。二倍の面積が要るかどうかは、それぞれのトランジスタが流す電流と、配線をどこに通せるかによって決まる。{imec xiang}",
+    "シャンらは7 nm世代を想定したレイアウトで、トンネル接合まで配線を引くための空間が、セルを縮めるうえで大きな制約になることを示した。読み出し側で電流を制御する素子を配線層に作る設計では、セル面積を10〜40%減らせると見積もった。設計上の比較で、先ほどの東北大学の素子で測った面積ではない。{xiang}",
+    "配線を分けたことで、書き込みに使う電流を絶縁膜から逃がし、電圧と電流を別の材料や寸法で調整できるようになった。引き換えに、チップの中には電流を選ぶ素子と配線の場所が要る。次に比べたいのは、同じ製造工程で二つの角度のセルを並べ、同じ温度、同じ誤り率、同じ時間で書いたときの、駆動回路を含む一ビット当たりのエネルギーと面積だ。{shot xiang}",
+    "ここまでは薄い絶縁膜をなるべく変化させずに、磁石の向きを書き換えてきた。逆に、絶縁膜の中に電流が通りやすい場所を作ったり、途中で切ったりして、そこに情報を残すことはできるだろうか。"
+  ],
+  "en": [
+    "## Nearly half the current density, only a tenth less current",
+    "A magnetic memory design nearly halved the current density required for a write. That sounds like an opportunity to shrink the transistor supplying the current. Yet the current itself fell only about a tenth, from 1,068 to 953 µA. Where did the rest of the apparent gain go?{ng release}",
+    "The example comes from a 2025 report by a Tohoku University team on magnetic memory driven by spin–orbit torque, or SOT-MRAM. For a write lasting 0.35 ns, the energy per write fell by 35%. Current density, current and energy all fell by different fractions.{ng release}",
+    "The clue lies in a metal track running under the magnet. Adding this track changes the paths available to current. Rotating the elliptical magnet on it also changes how wide the track must be to accommodate that same magnet. First, follow the current through a cross section.{release wang}",
+    "## Bypassing the insulator during a write",
+    "Inside a bit of magnetic memory, two magnets sandwich a thin insulator. One magnetization stays fixed and the other, in the storage layer, can reverse. The current tunneling through the insulator differs between parallel and antiparallel alignment. Both designs below use this current to distinguish zero from one.{rev}",
+    "@sofork",
+    "STT-MRAM on the left has terminals above and below the magnetic tunnel junction. A small current reads it. A larger current takes the same route during a write. Electrons transfer angular momentum to the storage layer and turn its magnetization. A single transistor can open and close the one path.{rev imec}",
+    "SOT-MRAM on the right has a terminal at each end of a metal track under the storage layer and a third on top of the junction. A write sends current along the track between the two lower terminals. Leaving the upper terminal open removes the path for a large write current across the insulator. A read uses the upper terminal and one end of the track. The paths share part of that track.{ta rev}",
+    "Changing the insulator thickness to set read resistance has no direct effect on the metal track’s resistance. In 2012 Liu and colleagues switched a magnet using a low-resistance tantalum–ferromagnet path and read the result through a higher-resistance tunnel junction. The extra terminal allows separate design of the two resistances.{ta}",
+    "## Current along the track, angular momentum across it",
+    "How can electrons traveling sideways turn the magnet above them? Consider the spin Hall effect inside a metal. It helps to distinguish three directions. One describes the flow of charge, another the flow of angular momentum, and the third the orientation of the spin being carried.{rev w}",
+    "@soaxes",
+    "Take x to the right along the track, y across its width away from us and z upward through the film. Send a current along x. Spin–orbit coupling links electron motion to spin. Separate the electrons into two groups by their spin projection along y, and the groups can contribute opposite flows along z. Which group flows upward depends on the material and current polarity.{rev}",
+    "Equal numbers of electrons moving up and down carry no net charge vertically. For angular momentum, the downward electrons have the opposite spin as well. Both the flow direction and the sign of the spin reverse. The contributions add. Angular momentum can reach the magnet above even with no charge current between the upper and lower terminals.{rev ta}",
+    "Absorbing this flow exerts a torque on the storage magnetization. Only part of the angular momentum generated in the metal may cross the interface. Some can be reflected. Spin–orbit coupling right at the interface can also generate torque. A switching current alone tells us little about the conversion efficiency inside the metal in isolation.{rev}",
+    "## Two material properties to check in tungsten",
+    "One measure of how efficiently a metal converts charge flow to spin flow is the spin Hall angle. Despite its name, it describes no bend in the wire. It is a dimensionless ratio of the spin current density, expressed in equivalent electrical units, to the original charge current density.{w rev}",
+    "Pai and colleagues studied the beta phase of tungsten. They drove the magnetization of a tungsten and cobalt–iron–boron (CoFeB) bilayer with alternating current. Ferromagnetic resonance gave a spin Hall angle magnitude of 0.30 ± 0.02. Switching a magnet in a three-terminal device gave 0.33 ± 0.06.{w}",
+    "Even for tungsten alone, changing the phase or microstructure can alter both resistivity and torque efficiency. Switching with less current may still require a high voltage if the track is resistive. In 2025 Yoon and colleagues evaluated both properties by varying the composition of platinum–tungsten multilayers.{w pt}",
+    "Consider a straight track of length L, width w and thickness t. With resistivity ρ and negligible contact resistance, its resistance R scales with length and inversely with cross-sectional area. Use meters for the dimensions and Ω m for resistivity to obtain ohms.{pt}",
+    "=sor",
+    "Current equals current density J times cross-sectional area. Use this to find the Joule heat E generated in the metal during a rectangular pulse of duration τ. Assume uniform current across the section and constant resistivity throughout the pulse.{pt rev}",
+    "=soheat",
+    "Length times width times thickness is the volume of metal. Halving the required current density cuts heating to a quarter for the same volume, resistivity and duration. A fourfold increase in resistivity would erase that advantage. This is why resistivity belongs alongside spin Hall angle when screening materials.{pt}",
+    "## Rotating an ellipse changes the track width",
+    "In the Tohoku device the storage magnetization lies in the film plane. Viewed from above, the junction is an ellipse. Its long axis sets the preferred magnetic direction. Place that axis at an angle to the current in the track. We call this geometric angle the canting angle to distinguish it from the spin Hall angle.{release ng}",
+    "@sotilt",
+    "Suppose spins perpendicular to the current reach the magnet. If the long axis lies along the current, the spins arrive at right angles to the initial magnetization and can tilt it immediately. In an ideally symmetric structure, however, selecting which end of the long axis the magnetization will point toward after the pulse is difficult.{rev wang}",
+    "Place the long axis across the current and the spins are parallel or antiparallel to the resting magnetization. Current polarity can favor one direction, but perfect alignment leaves no initial transverse component. A tilted axis provides both components. At 30° the initial transverse component is about 87% of the incoming spin magnitude, given by the cosine of 30°. At 75° it falls to about 26%. Initial torque alone cannot tell us the current needed to complete a reversal. Canting helps select the final state while starting the motion quickly without an external field.{rev ng}",
+    "Something else changes in the drawing. The ellipse spans less distance along the track but extends farther across it. Keeping metal under the whole ellipse calls for a wider track. A calculation of magnetic motion alone would miss this change.{wang}",
+    "In 2026 Wang and colleagues used the dimensions of the current path at each angle to model magnetic dynamics. The angle minimizing the switching current density need not minimize current or power. As they scaled down the devices, pulse duration had a stronger influence on the preferred angle.{wang}",
+    "## What fell by 35%?",
+    "Return to the Tohoku devices, fabricated using a 300 mm wafer process. The comparison table lists the same junction size of 88 nm and thermal stability factor of 70 for the 30° and 75° devices. Along with the canting angle, the team redesigned the magnetic anisotropy by adjusting the stack.{ng release}",
+    "@sodata",
+    "Divide the current density at 75° by that at 30° and the result is about 0.53. The corresponding current ratio is about 0.89. Dividing current by current density gives a cross-sectional area. We can calculate the ratio of the areas directly. Subscripts 1 and 2 refer to 30° and 75°, respectively, and A denotes area normal to the current.{release}",
+    "=soarea",
+    "The table gives an area ratio of about 1.70. That increase in conducting area explains how a near halving of current density can go with just a tenth less current. This is an effective ratio inferred from published averages. It gives no direct microscopic measurement of the cross section and cannot establish a factor of 1.70 for width alone.{release wang}",
+    "How much energy does one write consume? If we record terminal voltage U and current I as functions of time, multiply their simultaneous values and integrate over the pulse. The time variable s is measured in seconds.{rev}",
+    "=sopulse",
+    "Suppose the tabulated average voltage and current held throughout each pulse. At 30°, multiplying 0.64 V by 1,068 µA and 0.35 ns gives about 239 fJ. At 75°, 0.46 V times 953 µA times 0.35 ns gives about 153 fJ. A femtojoule is one quadrillionth of a joule. The published values are 240 and 156 fJ, respectively.{release}",
+    "The estimates from the averages differ by a few femtojoules from the published figures. Without the waveforms and unrounded data we cannot apportion the discrepancy. Using the reported energies, 156 is 65% of 240, a 35% reduction. Lower voltage contributes alongside lower current. The femtojoule measures energy. Dividing 156 fJ by 0.35 ns gives about 0.45 mW of average power during the pulse.{release}",
+    "## Comparing writes at the same success rate",
+    "One successful 0.35 ns write cannot establish reliability over repeated writes. The conference abstract also reports a comparison at a pulse width of 0.8 ns and a write error rate of one in ten thousand. At 75° the required current density was 20.8 MA/cm², 43% lower than at 30°. The conditions differ from those of the 0.35 ns table.{ng jg}",
+    "Use this 43% reduction to ask how wide the track can get before losing the advantage in current or energy. Keep the required current-density ratio at 0.57. Vary only the width at fixed resistivity, length and thickness. The area occupied by the track viewed from above is length times width.{ng jg wang}",
+    "@sowidth",
+    "At equal width, current falls to 57% and heat generated in the track to about 32%. Now try a width ratio of 1.7. Current rises to about 97% and heat to about 55%, while the track occupies 170% of the original area. The current reaches the original value at a width ratio of about 1.75.",
+    "This calculation assumes the required current-density ratio survives the width change. In practice width can alter current crowding and local heating. The abstract’s current densities alone cannot give the actual cross sections or voltages at 0.8 ns. The 55% in the interactive example is therefore a conditional estimate, with no claim that the experiment measured that energy ratio.{jg wang}",
+    "## What takes up space on a chip?",
+    "Does a separate path eliminate all waiting time? Grimaldi and colleagues changed how they drove the same three-terminal junction and recorded the resistance one write at a time. Even with lateral current there was a wait for a small reversed domain to appear, followed by a time for reversal to spread. Pulse width alone cannot tell us how fast the memory will respond.{shot}",
+    "On a chip, the two paths also require separate selection. A typical three-terminal cell has two access transistors. Whether the area doubles depends on the current each transistor supplies and where the wires can run.{imec xiang}",
+    "In layouts for a representative 7 nm technology, Xiang and colleagues found that routing wires to the tunnel junction was a major limit on cell scaling. Moving the read selector into the interconnect layers could reduce cell area by an estimated 10–40%. These are layout estimates for a different study from the Tohoku device measurements.{xiang}",
+    "The separate path keeps the large write current out of the insulator and lets designers tune voltage and current through the materials and dimensions of the track. The selectors and wires need room on the chip. A useful next comparison would place both angles side by side in the same process, match temperature, error rate and write time, then measure area and energy per bit including the drivers.{shot xiang}",
+    "So far the goal has been to change a magnet while leaving a thin insulator intact. Could we store a bit by forming a conducting path inside the insulator and breaking it partway along?"
+  ],
+  "figures": {
+    "sofork": {
+      "kind": "diagram",
+      "title": [
+        "書くときに使う端子はどこか",
+        "Which terminals carry the write current?"
+      ],
+      "caption": [
+        "緑は読む経路、橙は書く経路。電流の向きは一例。右の金属配線では横向きの電流が書き込みを担う。絶縁膜はMgO。",
+        "Green shows read paths, orange write paths. Current polarities are illustrative. On the right, lateral current writes the bit. MgO is the insulator."
+      ],
+      "refs": "release ta"
+    },
+    "soaxes": {
+      "kind": "diagram",
+      "title": [
+        "電流、スピン流、スピンの向き",
+        "Charge flow, spin flow and spin direction"
+      ],
+      "caption": [
+        "金属の中を斜めから見た模式図。橙は電流、緑はスピン流、紫は運ばれるスピンの向きの一例。上向きの緑は角運動量の移動を示す。",
+        "Oblique schematic. Orange denotes charge current, green angular momentum flow and purple one possible spin orientation. The green arrow represents transport of spin toward the magnet."
+      ],
+      "refs": "rev w"
+    },
+    "sotilt": {
+      "kind": "diagram",
+      "title": [
+        "同じ楕円を配線の上で回す",
+        "Rotating the same ellipse over a track"
+      ],
+      "caption": [
+        "緑の帯が配線、紫の長軸が磁化の安定な向き。電流に対する角度だけを変えた模式図。帯の幅は楕円の張り出しに合わせた。実測寸法ではない。",
+        "Green denotes the track and purple the magnetic easy axis. The width accommodates the rotated ellipse. Only the angle to the current changes in this illustration. Dimensions are illustrative."
+      ],
+      "refs": "ng wang"
+    },
+    "sodata": {
+      "kind": "table",
+      "title": [
+        "同じ0.35 nsでの書き込み",
+        "Writing in the same 0.35 ns"
+      ],
+      "args": [
+        [
+          "量|Quantity",
+          "30°",
+          "75°"
+        ],
+        [
+          [
+            "電流密度|Density",
+            "23.6 MA/cm²",
+            "12.4 MA/cm²"
+          ],
+          [
+            "電流|Current",
+            "1,068 µA",
+            "953 µA"
+          ],
+          [
+            "電圧|Voltage",
+            "0.64 V",
+            "0.46 V"
+          ],
+          [
+            "エネルギー|Energy",
+            "240 fJ",
+            "156 fJ"
+          ]
+        ]
+      ],
+      "caption": [
+        "東北大学の発表資料の表1。外部磁場なし。電流密度、電流、電圧は平均値。30度の電圧と電流とエネルギーは比較のため更新された値。0.35 nsでの誤り率は同表にない。",
+        "Table 1 of the Tohoku release. No external field. Density, current and voltage are averages. The 30° voltage, current and energy were updated for comparison. The table gives no error rate at 0.35 ns."
+      ],
+      "refs": "release"
+    },
+    "sowidth": {
+      "kind": "trial",
+      "title": [
+        "幅を広げても電流は減るか",
+        "Does a wider track still save current?"
+      ],
+      "args": [
+        "配線幅の比|Track width ratio",
+        1,
+        2.5,
+        0.05,
+        1.7
+      ],
+      "caption": [
+        "30度の値を100%とする仮定計算。0.8 nsで誤り率10⁻⁴にそろえた電流密度比0.57を使い、抵抗率、厚さ、長さを固定。幅の比は配線の平面積の比にも等しい。",
+        "Illustration relative to the 30° track. The current-density ratio of 0.57 comes from the 0.8 ns comparison at an error rate of 10⁻⁴. Resistivity, thickness and length are fixed. Track footprint scales with width."
+      ],
+      "refs": "ng jg"
+    }
+  }
+}

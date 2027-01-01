@@ -405,9 +405,11 @@
         ],
         "articles": [
           "memory-magnetic-tunnel-junction",
-          "memory-stt-mram"
+          "memory-stt-mram",
+          "memory-sot-mram"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01",
           "2027-01-01"
         ]

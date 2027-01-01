@@ -708,5 +708,10 @@
     ["fig-sttorque","電子のスピンは磁石に何を渡すのでしょうか。","What do electron spins transfer to a magnet?"],
     ["fig-stcompare","厚さの違う磁石に同じ長さのパルスを送ります。","Compare writes of equal duration in magnets of different thicknesses."],
     ["fig-stzero","失敗ゼロから誤り率の上限を求めます。","Set an upper bound on error probability from zero observed failures."]
+  ],
+  "memory/sot-mram": [
+    ["fig-sofork","書き込み電流が絶縁膜を迂回する道をたどります。","Trace how the write current bypasses the insulator."],
+    ["fig-sotilt","磁石の置き方で配線の幅はどう変わりますか。","How does rotating the magnet change the width of the track?"],
+    ["fig-sowidth","幅を変えて電流と発熱を比べます。","Compare current and heating as track width changes."]
   ]
 }

@@ -1064,7 +1064,40 @@ function stTest(c){
  trial(273,133,'AP',true)+trial(273,208,'P',false)
 }
 
+function soFork(c){
+ const panel=(x,sot)=>{
+  const stack=(y,h,col,t)=>box(x+32,y,126,h,col,1)+label(x+95,y+h/2+5,t,navy,15)
+  return label(x+95,22,sot?'SOT':'STT',navy,18)+
+   stack(73,38,'#d8e4f0',c('参照層','Reference'))+stack(111,31,'#f6e4cb','MgO')+
+   stack(142,38,'#e4dff6',c('記録層','Storage'))+
+   box(x+4,180,182,35,'#d4edec',2)+box(x+32,61,126,12,'#d4edec',1)+
+   line(x+95,37,x+95,61,navy,2)+dot(x+95,37,5,navy)+
+   arrow(x+44,48,x+44,198,sea,2.9)+
+   (sot?arrow(x+175,190,x+15,190,warm,3.4)+arrow(x+44,202,x+8,202,sea,2.6)+
+    dot(x+4,197,5,navy)+dot(x+186,197,5,navy):
+    arrow(x+146,47,x+146,207,warm,3.4)+line(x+95,215,x+95,230,navy,2)+dot(x+95,230,5,navy))+
+   label(x+95,260,sot?c('三端子','Three terminals'):c('二端子','Two terminals'),navy,16)
+ }
+ return panel(12,false)+panel(226,true)
+}
+function soAxes(c){
+ return '<path d="M26 174H313L399 117H112Z" fill="#cbe7e6"/><path d="M26 174H313V204H26Z" fill="#99cac8"/><path d="M313 174L399 117V147L313 204Z" fill="#80b9bc"/>'+
+  arrow(49,161,296,161,warm,3.5)+label(171,195,c('電流 x','Charge flow x'),navy,17)+
+  arrow(178,143,178,24,sea,3.8)+label(158,57,c('スピン流 z','Spin flow z'),sea,16,'end')+
+  arrow(178,143,278,77,purple,3.4)+label(285,69,c('スピン y','Spin y'),purple,17)+dot(178,143,5,navy)+
+  label(214,243,c('スピンは電流にもスピン流にも直角','Spin is perpendicular to both flows'),navy,16)
+}
+function soTilt(c){
+ const panel=(x,degrees,h)=>label(x,26,degrees+'°',navy,19)+
+ box(x-94,126-h,188,2*h,'#cbe7e6',2)+
+ '<g transform="translate('+x+' 126) rotate(-'+degrees+')"><ellipse rx="72" ry="30" fill="#e4e0f4" stroke="#6b51aa" stroke-width="2.5"/>'+
+ arrow(-61,0,61,0,purple,3)+'</g>'+
+ arrow(x-77,218,x+77,218,warm,3.3)+label(x,249,c('電流','Current'),warm,16)
+ return panel(108,30,50)+panel(322,75,76)
+}
+
 const views={
+ sofork:[soFork,277],soaxes:[soAxes,264],sotilt:[soTilt,258],
  sttorque:[stTorque,264],stlayer:[stLayer,263],sttest:[stTest,277],
  mjpair:[mjPair,267],mjcount:[mjCount,262],mjsym:[mjSym,260],
  tjfaces:[tjFaces,275],tjwidth:[tjWidth,272],tjpaths:[tjPaths,262],

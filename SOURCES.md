@@ -1812,3 +1812,21 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [H. X. Yang et al., First-principles investigation of the very large perpendicular magnetic anisotropy at Fe|MgO and Co|MgO interfaces. Physical Review B 84, 054401 (2011), orbital hybridization and oxidation.](https://doi.org/10.1103/PhysRevB.84.054401)
 
 図1はスピン横成分の模式図。図2・3は五十嵐らの代表例で、Δ＝34と37を仮の試行時間1 nsで換算すると6.75日と135.64日。図4はGargらの方法を簡略化。原著図4b,dの規格化電流密度を1 nsで比較し、1.85/1.38＝1.34。6.05 MA/cm²、直径30 nmを仮定し円面積で換算して59.0、79.1 µA。図5は観測ゼロ、固定回数Nで(1−p)ᴺ＝0.05を解く。100万、500万、1000万回なら片側上限2.996、0.599、0.300 ppm。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第4章 第3節　書く配線と読む配線を分けると、何が変わるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/sot-mram/) ／ [English](https://features.bussei.jp/en/memory/sot-mram/)
+
+- [T. V. A. Nguyen et al., Low write power and field-free sub-ns write speed SOT-MRAM cell with design technology of canted SOT structure and magnetic anisotropy for NVM. IEEE IMW (2025), conference abstract.](https://doi.org/10.1109/IMW61990.2025.11026972)
+- [東北大学「次世代型磁気メモリSOT-MRAMの書き込み電力35％減に成功」（2025年5月20日）、図1〜3と表1。](https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv-press20250520_01_mram.pdf)
+- [V. Krizakova et al., Spin-orbit torque switching of magnetic tunnel junctions for memory applications. Journal of Magnetism and Magnetic Materials 562, 169692 (2022), torque geometry and Fig. 7.](https://doi.org/10.1016/j.jmmm.2022.169692)
+- [L. Liu et al., Spin torque switching with the giant spin Hall effect of tantalum. Science 336, 555–558 (2012), three-terminal device, author manuscript.](https://arxiv.org/abs/1203.2875)
+- [C.-F. Pai et al., Spin transfer torque devices utilizing the giant spin Hall effect of tungsten. Applied Physics Letters 101, 122404 (2012), resonance and switching, author manuscript.](https://arxiv.org/abs/1208.1711)
+- [J. Yoon et al., Energy efficiency analysis of spin–orbit torque MRAM using composition dependent resistivity and spin Hall angle in Pt/W multilayer structure. APL Materials 13, 021101 (2025).](https://doi.org/10.1063/5.0250349)
+- [H. Wang et al., Practical design rules for easy-axis engineering in field-free in-plane SOT-MRAM cells. Applied Physics Letters (2026), layout-aware micromagnetic calculations.](https://doi.org/10.1063/5.0328334)
+- [J-GLOBAL、IMW 2025講演の抄録（文献ID 202502292535721345）、0.8 nsでの誤り率と電流密度。](https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202502292535721345)
+- [E. Grimaldi et al., Single-shot dynamics of spin–orbit torque and spin transfer torque switching in three-terminal magnetic tunnel junctions. Nature Nanotechnology 15, 111–117 (2020), Figs. 1–3 and Supplementary Note 5.](https://doi.org/10.1038/s41565-019-0607-7)
+- [imec, SOT-MRAM for high-density last-level cache memory. Device architecture and selection circuitry.](https://www.imec-int.com/en/articles/novel-sot-mram-architecture-opens-doors-high-density-last-level-cache-memory-applications)
+- [Y. Xiang et al., SOT-MRAM bitcell scaling with BEOL read selectors. IEEE Transactions on Electron Devices (2025), cell layout study at a representative 7 nm node.](https://doi.org/10.1109/TED.2025.3617043)
+
+図1～3は3端子、スピンホール効果、楕円の投影を模式化。図4は東北大学の表1。断面積換算(953/1068)/(12.4/23.6)＝1.698。0.64×1068×0.35＝239.232、0.46×953×0.35＝153.433 fJと公表値を区別。図5は0.8 ns、WER＝10⁻⁴の電流密度比だけを引用。仮想の幅比1、1.7、2.5で電流57、96.9、142.5%、配線発熱32.49、55.233、81.225%。駆動回路は含まない。 原著の図表は転載せず、模式図と試算を独自に作成した。

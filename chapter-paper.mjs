@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ sor:i('R')+eq+i('ρ')+frac(i('L'),i('w')+i('t')),
+ soheat:i('E')+eq+sq(i('I'))+i('R')+i('τ')+eq+i('ρ')+sq(i('J'))+i('L')+i('w')+i('t')+i('τ'),
+ soarea:frac(sub('A',2),sub('A',1))+eq+frac(sub('I',2)+sub('J',1),sub('I',1)+sub('J',2)),
+ sopulse:i('E')+eq+'<msubsup><mo>∫</mo><mn>0</mn><mi>τ</mi></msubsup>'+i('U')+br(i('s'))+i('I')+br(i('s'))+'<mi mathvariant="normal">d</mi>'+i('s'),
  stenergy:i('E')+eq+i('K')+i('V'),
  stfactor:i('Δ')+eq+frac(i('E'),i('k')+i('T')),
  sttime:i('τ')+o('≈')+sub('τ',0)+exp(i('Δ')),
@@ -192,6 +196,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ sowidth:[['電流|Current','0','150%'],['配線の発熱|Track heating','0','150%']],
  stzero:[['試行回数の逆数|Reciprocal of trial count','0','3 ppm'],['95%信頼上限|95% upper bound','0','3 ppm']],
  mjbound:[['平行の下限|Lower bound, parallel','0','60 µA'],['反平行の上限|Upper bound, antiparallel','0','60 µA']],
  tjcalc:[['指数項の計算|Exponential estimate','0','170×'],['室温の測定値|Measured at 300 K','0','170×']],
