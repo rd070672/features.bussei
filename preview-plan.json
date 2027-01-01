@@ -503,8 +503,12 @@
           "同じ材料がANDにもXORにもなるのはなぜか",
           "同じ構造を二度作れなくても計算機になるのか"
         ],
-        "articles": [],
-        "dates": []
+        "articles": [
+          "memory-gold-nanoparticles"
+        ],
+        "dates": [
+          "2027-01-01"
+        ]
       },
       {
         "id": "neuromorphic",

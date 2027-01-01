@@ -768,5 +768,10 @@
     ["fig-eimeas","速く処理すると一枚当たりの消費量も減りますか。","See when the faster setting costs more energy per image."],
     ["fig-eicharge","配線の充放電で熱が生じる仕組みを追います。","Trace how charging and discharging a wire produces heat."],
     ["fig-eibatch","校正の負担は何枚で取り戻せますか。","How many images does it take to offset the cost of calibration?"]
+  ],
+  "memory/gold-nanoparticles": [
+    ["fig-augap","金粒子の間を電子はどう渡るのでしょうか。","How does an electron cross the gap between gold particles?"],
+    ["fig-autune","電子一つを加えるエネルギーを計算します。","Calculate the cost of adding one electron."],
+    ["fig-autemp","温めると反転が消える様子を追います。","Follow the loss of inversion on warming."]
   ]
 }

@@ -1462,7 +1462,23 @@ function eiCharge(c){
   dot(93,219,8,sea)+label(111,225,c('電場','Field'),navy,16,'start')+dot(264,219,8,warm)+label(280,225,c('熱','Heat'),navy,16,'start')
 }
 
+function auNet(c){
+ const gold='#e0a331',ox='#cfe1ef'
+ return series(8,j=>{
+  const a=j*Math.PI/4,rad=r=>[120+r*Math.cos(a),119+r*Math.sin(a)]
+  return line(...rad(66),...rad(107),j===0?warm:j===4||j===5?sea:purple,16)
+ })+[[0,0],[-18,51],[-43,-34],[-34,13],[-14,26],[5,44],[-25,-14],[-50,-5],[43,-39],[37,-23],[4,-48],[55,7],[24,26],[-52,20],[-29,-50],[21,2],[-9,-26],[38,11],[-35,48],[24,-53],[52,-15],[45,34],[14,-29],[-10,-58],[25,51],[5,18],[-19,3],[-36,30],[-3,59],[-26,-31]].map(([x,y])=>dot(120+x,119+y,8,gold)).join('')+series(3,j=>box(249,36+39*j,17,17,[sea,warm,purple][j],3)+label(275,50+39*j,[c('入力 × 2','Inputs × 2'),c('出力 × 1','Output × 1'),c('制御 × 5','Controls × 5')][j],[sea,warm,purple][j],16,'start'))+line(247,152,407,152,navy,1,guide)+series(6,j=>dot(267+24*j,179,11,gold))+box(246,191,170,26,ox,2)+label(331,210,'SiO₂ · 35 nm')+box(246,218,170,33,purple,3)+label(331,240,c('裏面ゲート','Back gate'),'#fff')+label(120,256,c('上面図','Top view'))
+}
+function auGap(c){
+ return dot(106,92,64,'#e7b657')+dot(324,92,64,'#e7b657')+label(106,94,'Au',navy,24)+label(324,94,'Au',navy,24)+box(170,30,90,124,'#dcebe9',2)+series(6,j=>line(175,43+19*j,255,43+19*j,sea,2,guide))+arrow(105,114,165,114,navy)+arrow(105,114,47,114,navy)+label(106,141,'20 nm')+label(215,19,'~1 nm',sea)+line(69,217,362,217,navy,2)+series(32,j=>box(72+9*j,217-48*Math.exp(-.034*Math.min(90,Math.max(0,72+9*j-170))),6,48*Math.exp(-.034*Math.min(90,Math.max(0,72+9*j-170))),purple,1))+label(319,191,c('振幅','Amplitude'),purple)
+}
+function auLevel(c){
+ const X=v=>56+330*v,Y=v=>209-154*v
+ return arrow(56,209,408,209)+arrow(56,209,56,29)+label(56,19,'meV')+label(388,249,'q/e')+line(X(.5),49,X(.5),209,navy,1.6,guide)+series(3,j=>label(X(j/2),230,String(j/2)))+series(3,j=>label(36,Y(j/2)+6,String(j*4)))+series(2,j=>path('M'+X(0)+' '+Y(j)+' Q'+X(.5)+' '+Y(0)+' '+X(1)+' '+Y(1-j),j?warm:sea,4))+dot(X(.5),Y(.25),5,navy)+label(144,83,'n = 1',warm,18)+label(308,83,'n = 0',sea,18)+label(221,36,c('等エネルギー','Equal energies'),navy,15)
+}
+
 const views={
+ aunet:[auNet,280],augap:[auGap,240],aulevel:[auLevel,270],
  eipaths:[eiPaths,263],eicharge:[eiCharge,252],
  idcases:[idCases,237],gdtemp:[gdTemp,263],idmotif:[idMotif,239],
  imdefects:[imDefects,230],impair:[imPair,262],impulse:[imPulse,234],

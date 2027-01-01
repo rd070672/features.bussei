@@ -1,0 +1,250 @@
+{
+  "summary": [
+    "金の粒を集めた回路で、入力電圧を上げると出力電流が減りました。粒の間にある約1 nmのすき間から、0と1が入れ替わる仕組みを追います。",
+    "Raise the input voltage on a cluster of gold particles and the output current can fall. A gap just a nanometre wide helps explain how a 0 becomes a 1."
+  ],
+  "sources": {
+    "bose": [
+      "https://ris.utwente.nl/ws/files/6469975/nnano.2015.207.pdf",
+      "S. K. Bose et al., Evolution of a designless nanoparticle network into reconfigurable Boolean logic, Nature Nanotechnology 10, 1048–1052 (2015), Figs. 1–3 and Methods. DOI 10.1038/nnano.2015.207"
+    ],
+    "weis": [
+      "https://www.fkf.mpg.de/6511936/Weis_Habilitation.pdf#page=17",
+      "J. Weis, Electrical Transport Through Quantum Dot Systems (2002), ch. 1, Electrostatic model of Coulomb blockade"
+    ],
+    "met": [
+      "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=926557#page=2",
+      "N. M. Zimmerman and M. W. Keller, Electrical metrology with single electrons, Meas. Sci. Technol. 14, 1237–1242 (2003), §1.2"
+    ],
+    "wire": [
+      "https://www.toyotariken.jp/_/media/page/about/research-report/pdf/archive/68_2023_research-report.pdf#page=94",
+      "T. Sugawara, M. M. Matsushita and K. Suzuki, Electron-transport in Networked Gold Nanoparticles with Wire Molecules, Toyota Physical and Chemical Research Institute, p. 85"
+    ],
+    "dep": [
+      "https://ken.ieice.org/ken/paper/20260302pcTM/eng/",
+      "IEICE, Self-Limiting Dielectrophoretic Process of Gold Nanoparticles for Single-Electron Device Fabrication, meeting abstract (March 2026)"
+    ],
+    "si": [
+      "https://www.bipm.org/en/measurement-units/si-defining-constants",
+      "BIPM, The seven defining constants of the SI, e, h and k"
+    ],
+    "kmc": [
+      "https://www.frontiersin.org/journals/nanotechnology/articles/10.3389/fnano.2024.1364985/full",
+      "J. Mensing, W. G. van der Wiel and A. Heuer, A kinetic Monte Carlo approach for Boolean logic functionality in gold nanoparticle networks, Front. Nanotechnol. 6, 1364985 (2024)"
+    ],
+    "cot": [
+      "https://doi.org/10.1063/5.0284541",
+      "Low-temperature cotunneling electron transport in photo-switchable molecule-nanoparticle networks, J. Appl. Phys. 138, 074304 (2025)"
+    ],
+    "film": [
+      "https://www.nature.com/articles/s44335-025-00037-1",
+      "Non-linear reconfigurable threshold logic gates based on nanostructured metallic films, npj Unconventional Computing 2, 23 (2025), Fig. 4"
+    ],
+    "afm": [
+      "https://doi.org/10.1016/j.matlet.2024.137932",
+      "Unveiling single-electron tunneling in nanogranular ultrathin films for sensor applications via hyperspectral conductive AFM, Mater. Lett. 382, 137932 (2025)"
+    ]
+  },
+  "ja": [
+    "## 電圧を上げたら、電流が減った",
+    "金の細い線に電圧をかける。電圧を倍にすれば、ふつうは電流も倍になる。ところが金を直径約20 nmの粒に分け、電極の間に集めると、ある端子の電圧を上げるにつれて、別の端子に流れ込む電流が減っていくことがある。しかも、絶対零度近くまで冷やした装置を少し温めるだけで、この関係が逆転する。2015年、ボースらが報告した計算機の実験である。{bose}",
+    "入力に低い電圧を与えると大きな電流が、高い電圧を与えると小さな電流が出てくる。二つの電流の間に判定の境目を置き、大きい方を1と読めば、0を入れて1、1を入れて0が返る。コンピューターに欠かせない論理反転、すなわちNOT演算だ。粒を一つずつ狙った場所に置いて配線したわけでもない。何が入力と出力の関係を決めているのだろうか。{bose}",
+    "## 八本の電極で金の粒を囲む",
+    "実験の舞台は、シリコン基板の上に残した直径約200 nmの空き地だ。周りからチタンと金の細い電極が放射状に八本伸びている。ここに、金の粒子を分散させた液をのせ、向かい合う電極の間に交流電圧をかける。電場に偏りがあると、粒子の中で正負の電荷がわずかにずれ、両端に働く力が釣り合わなくなる。こうして粒子を集める方法を誘電泳動と呼ぶ。{bose}",
+    "@aunet",
+    "上から見える八本のうち、二本から入力信号を送り、一本で出力電流を測る。残る五本には、測定中は一定の電圧をかけておく。もう一つ、基板を使って下からも電場を加える。入力を変える前に調整できる電圧は、合わせて六つになる。粒の位置を動かさず、粒子を取り巻く電気的な環境を変えられる。{bose}",
+    "粒子は多いほどよいのだろうか。電極の間が金で完全につながれば、電流は流れやすい。しかし、あとの実験で重要になるのは、電子が粒子の間を少し通りにくいことだ。粒子を集める段階でも、どこで止めるかが問題になる。",
+    "2026年3月の電子情報通信学会の研究会では、電極の間に金粒子が集まると、そこでの電圧が自然に下がるようにした実験が報告された。電極と直列にコンデンサーを入れ、すき間のインピーダンスが下がると、交流電圧の大半がコンデンサーにかかるようにする。粒子を集める力も弱くなる。研究者はこうして作った素子を液体ヘリウム中の4.2 Kで調べた。粒子を集める工程に、集まり具合を電気的に反映させた例だ。{dep}",
+    "## 金の中を進む電子が、粒の表面で足止めされる",
+    "ボースらの金粒子には、硫黄を含む有機分子の一種、1-オクタンチオールが結合していた。隣り合う金の表面は約1 nm離れている。金の中には電子が移れる状態が密に並ぶ。一方、分子の層には、同じエネルギーで電子が自由に進める状態がない。ここで金属のつながりが途切れる。{bose wire}",
+    "@augap",
+    "電子の波は、分子層に入ったところでいきなり消えるわけではない。奥へ進むほど振幅が小さくなる。薄い層なら、隣の金までわずかに届く。電子がこの障壁を通り抜けるトンネル効果である。障壁の中で波の振幅が距離とともに指数関数的に減るとき、透過確率は振幅の二乗に比例する。{weis wire}",
+    "=aupass",
+    "ここでdは障壁の厚さ、κは波の減衰の速さを表す逆長さだ。試しにκを5 nm⁻¹と置き、二つの接合の厚さが0.2 nm違うとする。厚い側の透過確率は薄い側の約0.14倍まで下がる。分子の種類や結合の仕方が同じで、障壁を平らとした概算だ。顕微鏡写真ではほとんど同じに見えるすき間でも、電流の通りやすさには大きな差がつく。",
+    "これだけなら、大小さまざまな抵抗を組み合わせた回路を想像すればよい。抵抗の値がどれほど不ぞろいでも、値が一定なら各端子に加えた電圧と電流の間には線形の関係が成り立つ。この回路に、電子が一つ移っただけで次の電子の通りやすさまで変わる仕組みが加わる。",
+    "## 電子を一つ加えるには何が必要か",
+    "周囲を分子層で囲まれた金の粒を一つ取り出して考えよう。電子が一つ余分に入ると、粒子は負に帯電し、次の電子を押し返す。粒子が周囲の電極や隣の粒子とつくる静電容量を合計してCΣと書く。周囲の電位を固定して電荷を一つ分変えると、粒子の電位は大きさにしてeをCΣで割った分だけ変わる。eは電気素量だ。小さな粒では、その一段が無視できない。{weis met}",
+    "初めは中性で、外から電場もかけていないとしよう。静電エネルギーは、電荷をゼロから一つ分まで増やす間の平均電位差に電荷を掛ければ求まる。電位差はゼロから直線的に増すので、最後の値の半分を使う。電子一つ分の帯電エネルギーが次の式になる。{weis met}",
+    "=aucharge",
+    "例えば総容量が10 aFなら、電位の変化は約16 mV、帯電エネルギーは約8.0 meVである。1 aFは1 Fの10⁻¹⁸倍だ。隣の金属を近づけて容量を倍にすると、粒径が同じでも両方の値が半分になる。直径20 nmという寸法だけから、電子を一つ加えるのに必要なエネルギーは決まらない。{si weis}",
+    "電子が熱から受け取るエネルギーの目安は、ボルツマン定数に絶対温度を掛けた値だ。室温に近い300 Kでは約26 meVあり、いま仮定した8.0 meVを超える。0.3 Kなら約0.026 meVしかない。低温で電極間の電圧も小さければ、電子は最初の一歩に必要なエネルギーをほとんど得られず、電流が強く抑えられる。これをクーロン閉塞、あるいはクーロンブロッケードという。{si met}",
+    "ここで原著を開くと、帯電エネルギーの式に2で割る操作がない。同じ10 aFで計算すれば16 meVになる。なぜ倍も違うのか。電子を二つ入れた状態の静電エネルギーは、電荷の二乗に比例するから32 meVだ。一つ目を入れるのに8 meV、二つ目には差し引き24 meVかかる。原著の定義は、この二つの値の差、つまり電子を一つ余分に入れるたびに必要なエネルギーが16 meVずつ増すことに対応する。{bose weis}",
+    "もう一つ、電子がどちらの粒子にいるかを区別できる必要がある。接合が電子を通しすぎると、粒子の電荷の量子力学的な揺らぎが大きくなる。電子が一つずつ順番に移る描像がよく成り立つ目安は、個々のトンネル接合の抵抗が、プランク定数を電気素量の二乗で割った約25.8 kΩより十分に大きいことだ。両端から測った試料全体の抵抗だけでは、この条件は確かめられない。{wire met si}",
+    "## 半個分の電荷で、二つの状態が並ぶ",
+    "ここで粒子のそばの電極に正の電圧をかける。粒子に電子が一つ入ると、正の電極との引力でエネルギーが下がる。電極との静電容量に電圧を掛けた量を、外から誘起した電荷qとする。粒子に余分な電子がn個あるとき、電圧源との間でやりとりした仕事も含め、nによって変わるエネルギーは次のように書ける。{weis}",
+    "=aunrg",
+    "@aulevel",
+    "金属の中の細かな電子準位の間隔は無視した。さらに、電子の出入り口となる電極の電位をそろえ、そこから電子を一つ受け取るときのエネルギーの変化を求める。nが1の値から0の値を引くと、二乗のうちqだけの項が消える。{weis}",
+    "=aucost",
+    "qが電気素量の半分になると、二つの状態のエネルギーが一致する。粒子が電子を半分だけ受け取ったのだろうか。そうではない。そばの電極の電圧は連続的に変えられるが、粒子の余分な電子数は0個か1個だ。そのどちらになってもエネルギーが同じになる。ここで左右の電極の間にわずかな電圧差を与えると、片側から電子が入り、もう片側に抜ける過程を繰り返しやすい。{weis met}",
+    "@autune",
+    "操作図で誘起電荷を0.48個分に合わせると、差は約0.32 meVまで縮む。5 Kの熱エネルギーは約0.43 meVだ。最初に求めた8.0 meVよりずっと小さくても、差がここまで縮んだ接合では、電子の出入りに熱の影響が表れる。どの粒子がこの条件にあるかは、電圧のかけ方で変わる。ここでの容量と誘起電荷は説明用に選んだ値で、実験の反転が消える温度を計算したわけではない。{si weis}",
+    "さらに電圧を上げると、今度は電子が一つ余った状態の方が安定になる。二つ目を受け取れるのは、誘起電荷が一個半に達するころだ。電圧を上げ続けても、電流が流れやすいところと流れにくいところが交互に現れる。隣り合う山の電圧間隔を測れば、電気素量をその間隔で割って、操作した電極と粒子との間の容量を求められる。単一の粒子を使ったトランジスタで、電荷一個を数える手掛かりになる。{weis met}",
+    "## 隣の粒子にも電圧が伝わる",
+    "実際には電子の行き先もまた小さな粒子だ。電子が左から右へ一つ移ると、左には正の電荷が、右には負の電荷が余る。二つの粒子に挟まれた第三の粒子が受ける影響は、どちらと強く結びついているかで変わる。左右が同じなら効果が打ち消し合い、片方が近ければそちらの影響が残る。ここに、粒子の並び方が応答を左右する理由がある。{kmc}",
+    "2024年、メンジングらは、粒子同士や電極との間の容量を行列にまとめ、電子を一つ動かすたびに静電エネルギーがどう変わるかを計算した。起こり得る移動ごとに単位時間当たりの起こりやすさを求め、次にどこで移動が起きるか、何秒後に起きるかを確率的に選ぶ。動的モンテカルロ法と呼ばれる。出力電極を横切った電子を向きも含めて数えれば、測定と比べられる電流になる。{kmc}",
+    "ある入力電圧で、出力へ向かう途中の一粒がちょうど電子を受け渡しやすい状態だったとしよう。入力電圧を上げると、入り口で電子を押し込む力は強くなる。一方で、その一粒の電位も動き、電子を手放しにくくなるかもしれない。後者の効果が勝てば、出力に届く電子は減る。入力と出力が離れた場所にあるからこそ、一方の電圧が他方の電流を絞り得る。電源はほかの電極にもつながっており、二端子の金線が負の抵抗を示したと考える必要はない。{bose kmc}",
+    "ボースらは、電極間の抵抗などから、輸送に関わる粒子を数十個と見積もった。規則的につながった場合を仮定した推定で、どの粒を何個の電子が通ったかを画像で追跡したものではない。計算で再現した一つの経路を、そのまま実験試料の中に描き込めないのもこのためだ。{bose kmc}",
+    "## 5 Kで消えたのは電流か、反転か",
+    "ボースらが入力を反転するように電圧を調整した範囲は0から100 mVだった。そこから負の側にも測定を広げると、約マイナス50 mVから100 mVまで、入力電圧を上げるほど出力電流が減った。入力の二つの値に偶然、逆順の電流が対応しただけなら、途中の電圧でも同じ向きに変化するとは限らない。連続的に電圧を変えた測定が、二値の出力の背後にある応答を示した。{bose}",
+    "入力を100 mV変えたとき、電気素量との積は100 meVにもなる。8 meVの壁なら簡単に越えてしまいそうだ。しかし、電極の間にはいくつもの接合が連なる。仮に同じ抵抗の接合が直列に十個あれば、一つにかかる電圧は10 mVだ。実際の分担は均等ではなく、電子が移るたびに変わる。一粒の帯電と比べたいのは、その瞬間にその接合で電子が得るエネルギーだ。{bose kmc}",
+    "@autemp",
+    "温める途中、約5 Kで、入力が切り替わった跡が出力の波形からほぼ消えた。さらに温度を上げると、入力に合わせて出力が増えるようになった。電流を流す能力は残っている。失われたのは、入力の大小を逆にして伝える能力だ。15 Kまで温めた後で再び冷やすと、反転が戻った。粒子の並びが永久に壊れたという説明では、この回復を理解しにくい。{bose}",
+    "では、電流と電圧の関係が直線から外れれば、電子が隣の粒に一つずつ移った証拠になるだろうか。2025年に報告された、光で形を変える分子で金粒子をつないだ別の試料では、77 K未満、1 V未満で、電流が電圧の一乗より急に増えた。著者らは、中間の粒子に実際に余分な電子を残さず、複数の接合を協調して通り抜けるコトンネル過程と解釈した。{cot}",
+    "同じ年には、金の微小な粒が集まった膜の接触状態を電圧で変え、論理演算に使う研究も発表された。電圧を元に戻した後も電流が変わったままなら、接触状態が変化した可能性もある。電圧を上げたときと下げたときの応答を重ね、温度を往復させ、同じ条件に戻して読み直す。こうした測定を組み合わせて初めて、何が電流を変えたのかを絞り込める。{film bose}",
+    "実際にどこが通りやすいのかを知る手掛かりもある。パラジウムと酸化ジルコニウムからなる薄膜では、導電性の探針で一辺7 µmの領域を走査し、場所ごとに電流と電圧の関係を測った。電流が立ち上がる電圧の分布を調べれば、同じ膜の中で通りやすい場所がどれほど偏るかが見えてくる。金粒子でも、電極の電圧を変える前後でこの分布を比較できれば、電流の変化を担う場所を探れるだろう。{afm}",
+    "## 反転する一本の線から、二入力の計算へ",
+    "第7章では、電圧を倍にしたときに電流も倍になる性質を、掛け算に使った。今回は、電子が一つ増えると次の電子の通り道が変わる性質を使って、入力と出力の大小を逆転させた。金の粒がでたらめに並ぶだけで反転が起こるとは限らない。六つの電圧を選び、温度を下げ、異なる入力に対する電流の差を読み取れることが必要だった。{bose}",
+    "二本の入力を同時に高くしたら、電流はもっと増えるか。それとも、片方だけを高くしたときに開いた経路が、もう片方の電圧で閉じてしまうか。次は、同じ粒子の集まりに四通りの信号を入れ、電流が大きくなる組み合わせを選べるかどうかを調べよう。"
+  ],
+  "en": [
+    "## The voltage goes up and the current falls",
+    "Double the voltage across a thin gold wire and you usually double the current. Break the gold into particles about 20 nm across, gather them between electrodes and something strange can happen. As you raise the voltage at one terminal, less current flows into another. Warm the device just a few degrees above absolute zero and even that relationship can reverse. Bose and colleagues reported this experiment in computing in 2015.{bose}",
+    "A low input voltage produces a large current and a high voltage produces a small one. Put a threshold between the two currents and call the larger one 1. A 0 now returns 1 and a 1 returns 0. This is the NOT operation, the logical inversion that computers rely on. Nobody placed each grain at a prescribed spot and wired it in. What sets the relationship between input and output?{bose}",
+    "## Eight electrodes surround a patch of gold",
+    "Eight narrow titanium and gold electrodes point towards an opening some 200 nm across on a silicon substrate. The researchers covered the opening with a suspension of gold particles and applied an alternating voltage between opposite electrodes. The field slightly separates positive and negative charges within a particle. In a nonuniform field the forces on its two ends no longer balance. The resulting motion, called dielectrophoresis, brings the particles together.{bose}",
+    "@aunet",
+    "Two of the eight electrodes visible from above carry input signals. A third measures the output current. Five others stay at fixed voltages during a measurement. The substrate applies a field from below, giving the experimenters six voltages to adjust before they vary the inputs. They can change the electrical surroundings of the particles while leaving them in place.{bose}",
+    "Would adding more particles help? Continuous gold between the electrodes would conduct well. As we will see, the device needs some resistance to the passage of electrons from one grain to the next. Even during assembly the question arises of when to stop.",
+    "A study presented at an IEICE meeting in March 2026 used the arrival of gold particles to reduce the voltage across the gap. The researchers placed a capacitor in series with the electrodes. As the impedance of the gap fell, the capacitor took up most of the AC voltage. The force drawing in particles weakened. The team tested the resulting devices in liquid helium at 4.2 K. Here, electrical feedback from the particles themselves helps govern their assembly.{dep}",
+    "## A barrier at the surface of the gold",
+    "The gold particles in the Bose experiment carried a coating of 1-octanethiol, an organic molecule containing sulfur. Adjacent gold surfaces were about 1 nm apart. Inside the gold, electrons have a dense set of states available to them. In the molecular layer, an electron at the same energy has no state in which it can propagate freely. The continuous metallic path ends here.{bose wire}",
+    "@augap",
+    "The electron wave does not disappear abruptly at the edge of the coating. Its amplitude decays with distance into the barrier. Across a thin layer, a small amplitude reaches the next particle, allowing the electron to tunnel. When the amplitude decays exponentially, the transmission probability follows its square.{weis wire}",
+    "=aupass",
+    "Here d is the barrier thickness and κ is an inverse length describing the rate of decay. Take κ to be 5 nm⁻¹ and let two junctions differ in thickness by 0.2 nm. The thicker junction transmits only about 0.14 times as readily as the thinner one. This estimate assumes a flat barrier and identical molecules and bonding. Two gaps that look almost identical in a micrograph can carry very different currents.",
+    "So far, a network of unequal resistors might seem a good model. However irregular the wiring, fixed resistances still give a linear relation between terminal voltages and currents. The gold network has another property. The passage of a single electron can change how readily the next one moves.",
+    "## What does it take to add one electron?",
+    "Consider one grain surrounded by its molecular coating. One extra electron charges it negatively and repels the next. Denote the sum of its capacitances to neighbouring grains and electrodes by CΣ. With the surrounding potentials fixed, changing the charge by one elementary charge e changes the potential by e divided by CΣ in magnitude. On a small grain that step can be significant.{weis met}",
+    "Start with a neutral particle in zero applied field. Its electrostatic energy is the charge times the average potential difference over the charging process. As the charge increases from zero to one elementary charge, the potential difference rises linearly from zero. Its average is half the final value, giving the following charging energy.{weis met}",
+    "=aucharge",
+    "For a total capacitance of 10 aF the potential changes by about 16 mV and the energy is about 8.0 meV. One attofarad is 10⁻¹⁸ F. Bring a neighbouring conductor close enough to double the capacitance and both numbers halve, even though the grain is the same size. A diameter of 20 nm alone cannot tell us how much energy it takes to add an electron.{si weis}",
+    "The Boltzmann constant times the absolute temperature sets a thermal energy scale. At 300 K it is about 26 meV, well above our example of 8.0 meV. At 0.3 K it is only 0.026 meV. At low temperature and small bias an electron rarely acquires enough energy to take the first step. This strong suppression of current is called Coulomb blockade.{si met}",
+    "Open the original paper and you will find no factor of one half in its definition of charging energy. The same 10 aF gives 16 meV. Where does the factor of two come from? Electrostatic energy goes as charge squared, so two extra electrons store 32 meV. The first costs 8 meV and the second costs another 24 meV. The definition in the paper corresponds to the difference between these costs. Each successive electron costs 16 meV more than its predecessor.{bose weis}",
+    "It also has to make sense to assign an electron to one grain. Very transparent junctions allow large quantum fluctuations in the grain charge. For a good description in terms of sequential tunnelling, the resistance of each junction should greatly exceed Planck’s constant divided by the square of the elementary charge, about 25.8 kΩ. An end-to-end resistance measurement alone cannot establish this condition.{wire met si}",
+    "## Half a charge brings two states level",
+    "Apply a positive voltage to an electrode near the particle. The attraction of the positive electrode lowers the energy of the state with an extra electron on the particle. Call the product of the coupling capacitance and the voltage the induced charge q. Accounting for work exchanged with the voltage source, the part of the energy that depends on the number n of extra electrons takes a simple form.{weis}",
+    "=aunrg",
+    "@aulevel",
+    "We neglect the small spacing between electronic levels in the metal. Set the electrodes that supply and receive electrons to the same reference potential. To find the energy cost of accepting the first electron, subtract the energy at n equal to zero from that at n equal to one. The term in q squared cancels.{weis}",
+    "=aucost",
+    "When q reaches half an elementary charge, the two states have equal energy. Has half an electron entered the grain? The nearby electrode voltage varies continuously, but the grain has either zero or one extra electron. Both choices now cost the same. A slight voltage difference across the device can readily drive repeated cycles of entry on one side and exit on the other.{weis met}",
+    "@autune",
+    "Set the induced charge to 0.48 in units of e. The gap shrinks to about 0.32 meV. At 5 K the thermal energy scale is about 0.43 meV. Even that small fraction of the original 8.0 meV can influence transport at a junction this close to degeneracy. Which grains meet that condition depends on the applied voltages. The capacitance and charge in this example illustrate the effect. They cannot predict the temperature at which the experimental inverter stops working.{si weis}",
+    "Raise the voltage further and the state with one extra electron becomes more stable. The next crossing comes near an induced charge of one and a half elementary charges. Conductance peaks and valleys alternate as the voltage rises. Divide the elementary charge by the voltage spacing between successive peaks and you obtain the capacitance between the control electrode and the grain. These oscillations in a single-electron transistor provide a way to count charges one by one.{weis met}",
+    "## A hop changes the potential of nearby grains",
+    "In the actual network, the electron lands on another tiny particle. A hop from left to right leaves excess positive charge on the left and negative charge on the right. The effect on a third grain in between depends on its coupling to the two sites. Equal couplings cancel the shifts. Stronger coupling to one leaves a net effect. The geometry of the grains now matters to the response.{kmc}",
+    "In 2024 Mensing and colleagues assembled the capacitances between particles and electrodes into a matrix and calculated the energy change for individual electron transfers. They assigned each possible transfer a rate, then sampled which event would happen next and how long it would take. This is the kinetic Monte Carlo method. Counting electrons crossing the output contact in each direction over time gives a current to compare with experiment.{kmc}",
+    "Suppose one grain on a route to the output is poised to exchange electrons at a particular input voltage. Raising that voltage pushes electrons harder at the entrance. It can also shift the potential of the grain and make it harder for an electron to leave. If the latter effect wins, fewer electrons reach the output. A voltage at one terminal can restrict current at another. Other electrodes also have power supplies. There is no need to assign a negative resistance to a two-terminal gold wire.{bose kmc}",
+    "Bose and colleagues estimated from electrode resistances that a few tens of particles typically took part in transport. This estimate assumes regular connectivity. It cannot tell us which particles each electron visited. For the same reason, a path through a simulated network cannot simply be drawn onto a picture of the experimental sample.{bose kmc}",
+    "## What disappeared at 5 K?",
+    "The team tuned the inverter over an input range of 0 to 100 mV. Extending the sweep to negative voltages showed that output current fell as input voltage rose from about −50 to 100 mV. Even if two chosen voltages happen to give currents in reverse order, intermediate points need not follow the same trend. The continuous sweep revealed the response underlying the two logic levels.{bose}",
+    "An elementary charge times the full 100 mV input swing is 100 meV. Surely that would clear an 8 meV barrier? There are many junctions between electrodes. Ten identical resistors in series would each see just 10 mV. In the network the division is uneven and changes with each electron transfer. The relevant quantity is the energy available to the electron at a particular junction at that instant.{bose kmc}",
+    "@autemp",
+    "On warming to about 5 K the input transitions almost vanished from the output trace. At higher temperatures the output rose with the input. The device could still conduct, but it had lost the ability to reverse the order of the two signals. Cooling from 15 K restored the inversion. Permanent damage to the particle arrangement would be hard to reconcile with this recovery.{bose}",
+    "Does any departure from a straight current–voltage curve prove that electrons hop sequentially? In a different network of gold particles linked by photoswitchable molecules, a 2025 study found a faster than linear rise in current with voltage below 77 K and below 1 V. The authors attributed it to cotunnelling, a cooperative transfer across multiple junctions in which intermediate charge states are virtual.{cot}",
+    "Another study that year used voltages to change contacts in a granular gold film for logic operations. If the current stays altered after the original voltage is restored, the contacts may have changed. Comparing upward and downward voltage sweeps, cycling the temperature and rereading the device under identical conditions all help distinguish possible causes.{film bose}",
+    "We can also ask where current flows most readily. Researchers scanned a conductive probe over a 7 µm square of a palladium–zirconium oxide film, measuring a current–voltage curve at each location. A map of current onset voltages shows how unevenly the easy paths are distributed. Comparing such maps in a gold network before and after changing the electrode voltages could help locate the regions responsible for the change in current.{afm}",
+    "## From inversion to two inputs",
+    "Chapter 7 made use of a current that doubled when the voltage doubled, performing multiplication. Here, adding one electron can alter the path of the next, allowing the output to fall as the input rises. An irregular arrangement of gold grains alone does not ensure inversion. The experiment required the right six control voltages, a low temperature and a measurable current difference between the input states.{bose}",
+    "What if both inputs go high together? Does the current rise further, or does the second input close a path opened by the first? Next we will apply four combinations of signals to the same particles and ask whether we can select the combinations that produce a large current."
+  ],
+  "figures": {
+    "aunet": {
+      "kind": "diagram",
+      "title": [
+        "金粒子を囲む八本と、下から効く一枚",
+        "Eight contacts around the grains and one gate below"
+      ],
+      "caption": [
+        "電極の役割を示す模式図。粒子の配置と数は例示。裏面のゲートは酸化膜を介して作用する。",
+        "Schematic contact roles. The grains are illustrative. The back gate acts through an oxide layer."
+      ],
+      "refs": "bose"
+    },
+    "augap": {
+      "kind": "diagram",
+      "title": [
+        "粒の大きさと、電子が渡る距離",
+        "The grain diameter and the tunnelling distance"
+      ],
+      "caption": [
+        "分子層を横切る電子の波の振幅を模式化。すき間は拡大しており、棒の高さは確率ではなく振幅の大きさを示す。",
+        "The enlarged gap contains a molecular layer. Bar height represents the magnitude of the wave amplitude, whose square determines transmission."
+      ],
+      "refs": "bose weis wire"
+    },
+    "aulevel": {
+      "kind": "diagram",
+      "title": [
+        "電荷の異なる二状態が入れ替わる点",
+        "Which charge state has lower energy?"
+      ],
+      "caption": [
+        "横軸は誘起電荷を電気素量で割った値。縦軸は10 aFの一粒に対する計算値。二本の曲線のうち低い方が安定する。",
+        "Induced charge in units of e and calculated energies for one 10 aF island. The lower curve gives the stable state at each charge."
+      ],
+      "refs": "weis si"
+    },
+    "autune": {
+      "kind": "trial",
+      "title": [
+        "電子を加えるためのエネルギー",
+        "How much energy does the first electron need?"
+      ],
+      "caption": [
+        "容量10 aF、電極間の電圧差はゼロ。電子を加える前後のエネルギー差と5 Kの熱エネルギーを同じ目盛りで比較。",
+        "A 10 aF island at zero bias. Compare the energy difference between charge states with the thermal energy scale at 5 K."
+      ],
+      "refs": "weis si",
+      "args": [
+        "誘起電荷 q/e|Induced charge q/e",
+        0,
+        0.5,
+        0.01,
+        0.48
+      ]
+    },
+    "autemp": {
+      "kind": "table",
+      "title": [
+        "同じ電圧設定で温度を往復させる",
+        "A temperature cycle at fixed controls"
+      ],
+      "caption": [
+        "原著の図3cから入力と出力の関係を要約。各温度で30回測定した。中央列は絶対温度からの換算値。",
+        "Qualitative response from Fig. 3c, with 30 measurements at each temperature. Thermal scales calculated from the listed temperatures."
+      ],
+      "refs": "bose si",
+      "args": [
+        [
+          "測定温度|Temperature",
+          "kT (meV)",
+          "入力を上げると|As input rises"
+        ],
+        [
+          [
+            "約0.3 K|~0.3 K",
+            "0.026",
+            "出力が減る|Output falls"
+          ],
+          [
+            "約5 K|~5 K",
+            "0.43",
+            "変化が小さい|Little change"
+          ],
+          [
+            "15 K",
+            "1.29",
+            "出力が増す|Output rises"
+          ],
+          [
+            "再び約0.3 K|Back to ~0.3 K",
+            "0.026",
+            "反転が戻る|Inversion returns"
+          ]
+        ]
+      ]
+    }
+  }
+}

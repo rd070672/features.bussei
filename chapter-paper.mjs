@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ aupass:i('P')+o('∝')+exp(minus+two+i('κ')+i('d')),
+ aucharge:sub('U',0)+eq+frac(sq(i('e')),two+sub('C','Σ')),
+ aunrg:sub('E','n')+eq+frac(sq(br(i('n')+i('e')+minus+i('q'))),two+sub('C','Σ')),
+ aucost:sub('E',1)+minus+sub('E',0)+eq+sub('U',0)+br(one+minus+frac(two+i('q'),i('e'))),
  eijoule:i('E')+eq+frac(one,i('N'))+'<msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup>'+i('P')+br(i('t'))+'<mi mathvariant="normal">d</mi>'+i('t'),
  eicap:i('C')+eq+frac(i('ε')+i('S'),i('d')),
  eicycle:i('U')+eq+i('C')+sq(i('V')),
@@ -246,6 +250,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ autune:[['追加に必要な量|Addition energy','0','8.1 meV'],['5 Kの熱エネルギー|Thermal scale at 5 K','0','8.1 meV']],
  eibatch:[['装置A|System A','0','800 µJ'],['装置B|System B','0','800 µJ']],
  idcross:[['ν = 0.08','0','20 µS'],['ν = 0.04','0','20 µS']],
  imload:[['各5 µS|5 µS each','0','100%'],['各20 µS|20 µS each','0','100%']],

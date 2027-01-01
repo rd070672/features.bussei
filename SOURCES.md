@@ -2014,3 +2014,20 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [S. Kim et al., A Fully Integrated Analog Processing-in-Memory System Based on Charge-Trap Flash Synapse Arrays and Successive Integration-and-Rescaling Neurons, Advanced Intelligent Systems (2026), Fig. 9](https://doi.org/10.1002/aisy.202501046)
 
 MLPerf Tiny v1.2のic二行を参照。電源電圧の二乗比0.669、測定エネルギー比0.731。IBMは64×256²×2演算を各ピーク効率で割った値。Kimらの実装検証と図9の回路試算を区別。仮想の二台は待機10秒を共通にし、余分な固定分20 mJと一枚の差40 µJから500枚で等しい。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第8章 第1節　ばらばらに並んだ金属微粒子で計算できるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/gold-nanoparticles/) ／ [English](https://features.bussei.jp/en/memory/gold-nanoparticles/)
+
+- [S. K. Bose et al., Evolution of a designless nanoparticle network into reconfigurable Boolean logic, Nature Nanotechnology 10, 1048–1052 (2015), Figs. 1–3 and Methods. DOI 10.1038/nnano.2015.207](https://ris.utwente.nl/ws/files/6469975/nnano.2015.207.pdf)
+- [J. Weis, Electrical Transport Through Quantum Dot Systems (2002), ch. 1, Electrostatic model of Coulomb blockade](https://www.fkf.mpg.de/6511936/Weis_Habilitation.pdf#page=17)
+- [N. M. Zimmerman and M. W. Keller, Electrical metrology with single electrons, Meas. Sci. Technol. 14, 1237–1242 (2003), §1.2](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=926557#page=2)
+- [T. Sugawara, M. M. Matsushita and K. Suzuki, Electron-transport in Networked Gold Nanoparticles with Wire Molecules, Toyota Physical and Chemical Research Institute, p. 85](https://www.toyotariken.jp/_/media/page/about/research-report/pdf/archive/68_2023_research-report.pdf#page=94)
+- [IEICE, Self-Limiting Dielectrophoretic Process of Gold Nanoparticles for Single-Electron Device Fabrication, meeting abstract (March 2026)](https://ken.ieice.org/ken/paper/20260302pcTM/eng/)
+- [BIPM, The seven defining constants of the SI, e, h and k](https://www.bipm.org/en/measurement-units/si-defining-constants)
+- [J. Mensing, W. G. van der Wiel and A. Heuer, A kinetic Monte Carlo approach for Boolean logic functionality in gold nanoparticle networks, Front. Nanotechnol. 6, 1364985 (2024)](https://www.frontiersin.org/journals/nanotechnology/articles/10.3389/fnano.2024.1364985/full)
+- [Low-temperature cotunneling electron transport in photo-switchable molecule-nanoparticle networks, J. Appl. Phys. 138, 074304 (2025)](https://doi.org/10.1063/5.0284541)
+- [Non-linear reconfigurable threshold logic gates based on nanostructured metallic films, npj Unconventional Computing 2, 23 (2025), Fig. 4](https://www.nature.com/articles/s44335-025-00037-1)
+- [Unveiling single-electron tunneling in nanogranular ultrathin films for sensor applications via hyperspectral conductive AFM, Mater. Lett. 382, 137932 (2025)](https://doi.org/10.1016/j.matlet.2024.137932)
+
+Boseらの図3の温度変化と、総容量10 aFの単一島の例を分離。e²/(2CΣ)と添加エネルギーの間隔を区別した。透過の比はexp(−2)、操作図は誘起電荷0〜0.50 eでのE₁−E₀と5 KのkTを示す。 原著の図表は転載せず、模式図と試算を独自に作成した。
