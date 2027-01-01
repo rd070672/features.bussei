@@ -18,7 +18,7 @@ for(const [lang,prefix] of ['','en/'].entries()){
         assert.equal(short,labels[id][lang])
         assert.equal(number,lang?'Chapter '+(j+1):'第'+(j+1)+'章')
         assert.equal(page.split('id="'+id+'"').length,2)
-        assert.ok(page.slice(sections[j].index).split('</h2>')[0].includes(full))
+        assert.ok(page.slice(sections[j].index).split('</h2>')[0].replaceAll('<wbr>','').includes(full))
       }
       const other=page.split('<nav class="other-features"')[1].split('</nav>')[0]
       assert.ok(other.includes('href="#chapters"'))

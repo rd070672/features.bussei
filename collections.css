@@ -323,7 +323,7 @@ a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline
  .features .series-cover.future img{inset:0;width:100%;mask-image:linear-gradient(90deg,transparent,#0002 38%,#0007 64%,#000 92%)}
  .features .series-cover.future :is(h1,h2):lang(ja){font-size:clamp(18px,5vw,24px);width:100%;word-break:normal}
  .features .series-cover.future :is(h1,h2):lang(en){width:78%}
- .features .series-cover.future p{width:65%;word-break:normal}
+ .features .series-cover.future p{width:65%}
 
 
 
@@ -350,7 +350,7 @@ a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline
 .features .upcoming.industry img{object-position:43% 78%}
 .features aside a:is(:hover,:focus-visible){color:var(--spot)}
 .photo-credit a{color:var(--muted);text-decoration:underline;text-underline-offset:.2em}
-.features .upcoming .series-title :is(h1,h2,p):lang(ja){word-break:normal}
+.features .series-title p:lang(ja){word-break:keep-all;text-wrap:wrap;line-break:strict;overflow-wrap:anywhere}
 .features .upcoming .series-title :is(h1,h2):lang(ja){word-break:keep-all}
 .features .upcoming .series-title p{text-wrap:pretty}
 .features .upcoming .series-mark strong{line-height:1.5}
@@ -366,6 +366,7 @@ a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline
 .planned small{font-size:14px;font-variant-numeric:tabular-nums}
 .planned h3{font-size:clamp(16px,1.4vw,18px);text-wrap:balance}
 .planned .chapter :is(h2,h3,p):lang(ja){text-wrap:wrap;line-break:strict}
+.planned .chapter h3:lang(ja){word-break:auto-phrase;overflow-wrap:anywhere}
 .products .planned .chapter{border-top:2px solid var(--spot);padding-top:15px}
 .ai-discovery .planned{grid-template-columns:1fr;gap:24px}
 .ai-discovery .planned .chapter{border-inline-start:3px solid var(--spot);padding-inline-start:20px}
@@ -397,7 +398,7 @@ a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline
 
 .features .memory,.features.memory{--spot:var(--teal);--tint:var(--teal-light)}
 .features .upcoming.memory img{object-position:50% 50%}
-.features .upcoming.memory .series-title p:lang(ja){word-break:auto-phrase;text-wrap:balance}
+.memory .planned .chapter h2:lang(ja):has(wbr){word-break:keep-all;overflow-wrap:anywhere}
 .memory .planned .chapter{padding:clamp(14px,2vw,22px);background:var(--vp-c-bg-soft)}
 .memory .planned .chapter li{align-items:baseline}
 .memory .planned .chapter li small{white-space:nowrap;margin-inline-start:auto}

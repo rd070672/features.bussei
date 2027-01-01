@@ -34,7 +34,11 @@ for(const prefix of ['','en/'])test('Feature 7 links only published articles /'+
  const label=s=>prefix?english[s]:s
  for(const html of [hub,page]){
   assert.ok(html.replaceAll('<wbr>','').includes(label(issue.title)))
-  assert.ok(html.includes(label(issue.description)))
+  assert.ok(html.replaceAll('<wbr>','').includes(label(issue.description)))
+ }
+ if(!prefix){
+  assert.ok(body.includes('材料そのものに<wbr>論理演算をさせられるか'))
+  assert.ok(body.includes('半導体メモリから<wbr>磁気記録まで、'))
  }
  const published=issue.chapters.flatMap(c=>c.articles)
  const planned=35-published.length
@@ -49,7 +53,7 @@ for(const prefix of ['','en/'])test('Feature 7 links only published articles /'+
  for(const ch of issue.chapters){
   assert.ok(guide.includes('href="#'+ch.id+'"'))
   const section=body.split('<section class="chapter" id="'+ch.id+'">')[1].split('</section>')[0]
-  assert.ok(section.includes(label(ch.name))&&section.includes(label(ch.focus)))
+  assert.ok(section.replaceAll('<wbr>','').includes(label(ch.name))&&section.includes(label(ch.focus)))
   const rows=section.split('<li>').slice(1).map(s=>s.split('</li>')[0])
   assert.equal(rows.length,ch.topics.length)
   rows.forEach((row,j)=>{

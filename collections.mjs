@@ -39,7 +39,10 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
   }
   const chapter=i=>choose(`第${i+1}章`,`Chapter ${i+1}`)
   const archiveTitle=t(numbers.title)
-  const wrap=s=>choose(s.replace(/(鉱山から|リサイクルまで、|金属の供給を|左右する|技術と経済を|ノーベル賞に|つながった|発見を、|原著論文の|図と実験から|核融合炉や|金星探査機で|必要な|材料の性能を、|実験で得た|値と|つながりを、)/g,'$1<wbr>'),s)
+  const wrap=s=>choose(s.replace(/(鉱山から|リサイクルまで、|金属の供給を|左右する|技術と経済を|ノーベル賞に|つながった|発見を、|原著論文の|図と実験から|金星探査機で|材料の性能を、|つながりを、)/g,'$1<wbr>'),s)
+  // Soft breaks keep the scientific terms together whenever the available width allows.
+  const phraseBreaks=s=>choose(s.replace(/(ボールペンや|スマートフォンを分解し、|使い心地を決める|AIが提案した結晶を、|既知物質との照合や|合成、構造解析、|鋼板、シリコンウエハー、|炭素繊維を例に、|製造工程が|半導体メモリから|磁気記録まで、|材料が情報を記憶する)/g,'$1<wbr>'),s)
+  const chapterName=s=>choose(s.replace(/(フラッシュメモリは|材料そのものに)/,'$1<wbr>'),s)
   function banner(section,i,index){
     const h=index?'h2':'h1', tag=index?'a':'div'
     const open=index?` href="${href(section.id)}"`:''
@@ -49,7 +52,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
         <div class="series-title">
           ${mark(section,i,index)}
           <${h}>${t(section.title).replace(/(身近な製品の|AIは新材料を|日本の産業を|1ビットの)/,'$1<wbr>')}</${h}>
-          <p>${t(section.description)}</p>
+          <p>${phraseBreaks(t(section.description))}</p>
           ${index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:''}
         </div>
         <img src="/${section.art}" width="${photo.width}" height="${photo.height}" alt="${choose(photo.ja,photo.en)} · ${photo.author} · ${photo.license}">
@@ -136,7 +139,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
       <span>${choose('序章と各章の記事は準備中です。','The introduction and articles are in preparation.')}</span></div>`
     return intro+'<div class="chapters planned">'+section.chapters.map((group,i)=>
       `<section class="chapter" id="${group.id}">
-        <h2><span>${chapter(i)}</span>${group.article?`<a href="${href(group.article)}">${t(group.name)}${arrow}</a>`:t(group.name)}</h2>
+        <h2><span>${chapter(i)}</span>${group.article?`<a href="${href(group.article)}">${t(group.name)}${arrow}</a>`:chapterName(t(group.name))}</h2>
         <p>${t(group.focus)}</p>
         <ol>${group.topics.map((title,j)=>`<li><h3>${group.articles?.[j]?`<a href="${href(group.articles[j])}">${t(title)}${topicArrow}</a>`:group.article?`<a href="${href(group.article)}#${group.anchors[j]}">${t(title)}${topicArrow}</a>`:t(title)}</h3>${group.article||group.articles?.[j]?'':`<small>${t('準備中')}</small>`}</li>`).join('')}</ol>
       </section>`).join('')+'</div>'+credit
