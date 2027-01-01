@@ -9,6 +9,8 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'mptrial':{const f=4*Math.PI*v*v/1e6;return [[v+' nm',(f*100).toFixed(2)+'%',(f*50).toFixed(2)+' µV'],[f*10000/13,f*5000/6.5]]
+  }
   case 'nltrial':{
    const c=Math.cos(v*Math.PI/180),y=18*(1-c)
    let hits=0

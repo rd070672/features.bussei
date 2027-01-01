@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ mpanis:i('u')+eq+i('K')+sq(i('sin'))+i('θ'),
+ mparea:i('m')+eq+one+minus+two+i('f'),
+ mpvolt:i('Δ')+i('V')+eq+minus+two+i('I')+i('R')+i('f'),
+ mpsplit:sub('v','o')+eq+frac(sub('v','+')+minus+sub('v','−'),two)+o(',')+sub('v','e')+eq+frac(sub('v','+')+plus+sub('v','−'),two),
  nllinear:i('s')+eq+sub('w',1)+i('a')+plus+sub('w',2)+i('b')+plus+i('c'),
  nldelay:i('Δ')+i('t')+eq+frac(sub('n','g')+i('Δ')+i('L'),i('c')),
  nlsquare:i('y')+eq+sq(br(i('a')+minus+i('b')))+eq+sq(i('a'))+plus+sq(i('b'))+minus+two+i('a')+i('b'),
@@ -283,6 +287,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ mptrial:[['面積率|Area fraction','0','13%'],['電圧変化の大きさ|Voltage change','0','6.5 µV']],
  nltrial:[['3 → 3','0','6'],['正解率|Accuracy','0','100%']],
  fmtrial:[['1回前|One back','0','0.25'],['3回前|Three back','0','0.25']],
  fvscale:[['独立|Independent','0','50 pp'],['ρ = 0.04','0','50 pp']],

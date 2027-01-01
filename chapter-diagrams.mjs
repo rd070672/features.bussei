@@ -1667,7 +1667,39 @@ function nlMix(c){
  dot(308,169,16,navy)+label(308,175,'+','#fff',18)+arrow(327,169,365,169)+label(392,176,'18',warm,20)
 }
 
+function mpTexture(c){
+ const radial=series(8,j=>{
+  const a=j*Math.PI/4,x=Math.cos(a),y=Math.sin(a)
+  return arrow(110+43*x,127+43*y,110+69*x,127+69*y,sea,3)
+ })
+ return label(110,25,c('膜の上から','Top view'))+label(324,25,c('直径に沿う断面','Side view'))+
+ box(18,37,184,180)+dot(110,127,72,'#fff')+dot(110,127,42,'#ffe1cd')+
+ series(4,j=>label(110+73*(j%2?1:-1),133+(j<2?-70:70),'⊙',navy,21))+label(110,136,'⊗',warm,28)+radial+
+ box(223,117,201,20,pale,3)+box(287,117,73,20,'#ffe1cd',3)+
+ series(9,j=>{const x=231+j*23,a=Math.PI*(1-Math.cos(j*Math.PI/4))/2,dx=(j<4?-1:1)*Math.sin(a)*13,dy=Math.cos(a)*31
+ return arrow(x-dx,127+dy,x+dx,127-dy,Math.abs(dy)<5?sea:dy<0?warm:navy,2.7)})+
+ label(324,75,c('表','Top'),navy)+label(324,193,c('裏','Bottom'),navy)
+}
+function mpProbe(c){
+ return label(102,25,c('基板の断面','Cross section'))+label(316,25,c('薄膜の上面','Top view'))+
+ box(16,76,171,106,'#d8eeeb',0)+box(16,68,171,8,navy,0)+box(16,182,171,8,navy,0)+
+ label(102,56,c('磁性膜','Magnetic film'))+arrow(42,87,42,170,sea,3.5)+label(116,115,'PMN–PT',navy,17)+
+ label(116,147,c('電場 E','Field E'),sea)+label(102,219,'0 – 450 V',sea,17)+
+ box(211,105,206,44,pale,2)+box(286,55,56,145,pale,2)+
+ series(3,j=>dot(295+j*19,120+(j%2)*13,6,sea))+
+ box(288,51,52,9,purple,2)+box(288,195,52,9,purple,2)+
+ line(340,55,392,55,purple,2)+line(392,55,392,199,purple,2)+line(340,199,392,199,purple,2)+
+ dot(392,127,21,purple)+label(392,133,'V','#fff',18)+label(242,94,'0.5 mA',warm)+
+ arrow(221,127,280,127,warm,3.4)+label(313,229,c('ホール電圧','Hall voltage'),purple)
+}
+function mpEqual(c){
+ return box(15,15,163,139)+box(252,15,163,139)+dot(96.5,84,51,warm)+
+ series(4,j=>dot(333.5+(j%2?32:-32),84+(j<2?-32:32),25.5,warm))+
+ label(215,94,'=',navy,32)+label(96,179,'1 × π (100 nm)²',navy,17)+label(334,179,'4 × π (50 nm)²',navy,17)
+}
+
 const views={
+ mptexture:[mpTexture,241],mpprobe:[mpProbe,241],mpequal:[mpEqual,190],
  nlgrid:[nlGrid,244],nlpath:[nlPath,250],nlmix:[nlMix,219],
  fmoxide:[fmOxide,232],fmcurve:[fmCurve,274],fmmix:[fmMix,220],
  fvfirst:[fvFirst,270],fvraster:[fvRaster,193],fvaxes:[fvAxes,234],

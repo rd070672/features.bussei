@@ -813,5 +813,10 @@
     ["fig-nlgrid","一本の直線で九通りを分けられるか考えます。","Try to separate nine pulse pairs with a single line."],
     ["fig-nlpath","光路の長さで二つの光の時刻をそろえます。","Use a path delay to bring two pulses together."],
     ["fig-nltrial","位相のずれが生む誤報を数えます。","Count false alarms caused by phase errors."]
+  ],
+  "memory/magnetic-patterns": [
+    ["fig-mptexture","丸い磁区の縁で磁化の向きを追います。","Follow the magnetization around the edge of a spot."],
+    ["fig-mptrial","水玉の半径を変えて電圧の差を求めます。","Vary the radius of the spots and calculate the voltage change."],
+    ["fig-mpresult","一つ前の波形を見分ける精度を比べます。","Compare how well two magnetic states reveal the preceding waveform."]
   ]
 }

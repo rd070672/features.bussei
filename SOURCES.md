@@ -2157,3 +2157,19 @@ DuらのFig. 1の条件を参照し、指数緩和を仮定。現入力を含め
 - [A cascaded interferometer-microresonator structure for photonic reservoir computing, Scientific Reports (2026), numerical analysis.](https://www.nature.com/articles/s41598-026-39410-w)
 
 同一偏光・同一波形を仮定し、振幅1、2、3の全9組を等重みで比較。逆位相からのずれで余弦項を再計算。Aadhiらの検証時の報告値から誤りの割合を算出。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第10章 第3節　磁石の中の模様で、時系列を読み取れるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/magnetic-patterns/) ／ [English](https://features.bussei.jp/en/memory/magnetic-patterns/)
+
+- [T. Yokouchi et al., Pattern recognition with neuromorphic computing using magnetic field–induced dynamics of skyrmions, Science Advances 8, eabq5652 (2022), Figs. 1–2.](https://pmc.ncbi.nlm.nih.gov/articles/PMC9524829/)
+- [Institute for Solid State Physics, University of Tokyo, A skyrmion device for image recognition (2022, in Japanese), Figs. 1–3.](https://www.issp.u-tokyo.ac.jp/maincontents/news2.html?pid=16669)
+- [Y. Sun et al., Experimental demonstration of a skyrmion-enhanced strain-mediated physical reservoir computing system, Nature Communications 14, 3434 (2023), Figs. 1–3, 5, Eq. 1 and Methods.](https://www.nature.com/articles/s41467-023-39207-9)
+- [D. Maccariello et al., Electrical detection of single magnetic skyrmions in metallic multilayers at room temperature, Nature Nanotechnology 13, 233–237 (2018).](https://www.nature.com/articles/s41565-017-0044-4)
+- [K. Zeissler et al., Discrete Hall resistivity contribution from Néel skyrmions in multilayer nanodiscs, Nature Nanotechnology 13, 1161–1166 (2018), Fig. 3.](https://www.nature.com/articles/s41565-018-0268-y)
+- [J. Zhou et al., Harnessing spatiotemporal transformation in magnetic domains for nonvolatile physical reservoir computing, Science Advances 11, eadr5262 (2025).](https://pmc.ncbi.nlm.nih.gov/articles/PMC11721694/)
+- [J. Lu et al., Physical reservoir computing via a unified spin–orbit torque device, Applied Physics Letters 129, 232403 (9 December 2026).](https://doi.org/10.1063/5.0352746)
+- [S. Qiao et al., Task-adaptive physical reservoir computing through collective-mode selection in skyrmion spring oscillator, arXiv:2612.20724 (13 December 2026, preprint), simulations.](https://arxiv.org/abs/2612.20724)
+- [S. D. Pollard et al., Observation of stable Néel skyrmions in cobalt/palladium multilayers with Lorentz transmission electron microscopy, Nature Communications 8, 14761 (2017).](https://pmc.ncbi.nlm.nih.gov/articles/PMC5353624/)
+
+図3の5分割交差検証を周期別に比較。99.3−94.4＝4.9ポイント。最大450 Vを15 kV/cmで割ると0.30 mm。3 µVと1.5 µVをそれぞれ0.5 mAで割ると6 mΩと3 mΩ。操作図は均一な感度と二値磁化を仮定。半径をnmでrとして、面積率4πr²/10⁶、電圧変化の絶対値は面積率の50倍（µV）。 原著の図表は転載せず、模式図と試算を独自に作成した。

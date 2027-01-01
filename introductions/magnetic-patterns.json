@@ -1,0 +1,245 @@
+{
+  "summary": [
+    "最初の一周期だけが違う二つの波を磁石に送ります。次の一周期に現れるわずかな電圧の差から、どこまで過去を読み出せるでしょうか。",
+    "Two signals differ only in their first cycle. How much of their history can a magnetic film reveal in the tiny voltage difference that follows?"
+  ],
+  "sources": {
+    "yoko": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9524829/",
+      "T. Yokouchi et al., Pattern recognition with neuromorphic computing using magnetic field–induced dynamics of skyrmions, Science Advances 8, eabq5652 (2022), Figs. 1–2."
+    ],
+    "issp": [
+      "https://www.issp.u-tokyo.ac.jp/maincontents/news2.html?pid=16669",
+      "Institute for Solid State Physics, University of Tokyo, A skyrmion device for image recognition (2022, in Japanese), Figs. 1–3."
+    ],
+    "sun": [
+      "https://www.nature.com/articles/s41467-023-39207-9",
+      "Y. Sun et al., Experimental demonstration of a skyrmion-enhanced strain-mediated physical reservoir computing system, Nature Communications 14, 3434 (2023), Figs. 1–3, 5, Eq. 1 and Methods."
+    ],
+    "single": [
+      "https://www.nature.com/articles/s41565-017-0044-4",
+      "D. Maccariello et al., Electrical detection of single magnetic skyrmions in metallic multilayers at room temperature, Nature Nanotechnology 13, 233–237 (2018)."
+    ],
+    "size": [
+      "https://www.nature.com/articles/s41565-018-0268-y",
+      "K. Zeissler et al., Discrete Hall resistivity contribution from Néel skyrmions in multilayer nanodiscs, Nature Nanotechnology 13, 1161–1166 (2018), Fig. 3."
+    ],
+    "zhou": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11721694/",
+      "J. Zhou et al., Harnessing spatiotemporal transformation in magnetic domains for nonvolatile physical reservoir computing, Science Advances 11, eadr5262 (2025)."
+    ],
+    "lu": [
+      "https://doi.org/10.1063/5.0352746",
+      "J. Lu et al., Physical reservoir computing via a unified spin–orbit torque device, Applied Physics Letters 129, 232403 (9 December 2026)."
+    ],
+    "qiao": [
+      "https://arxiv.org/abs/2612.20724",
+      "S. Qiao et al., Task-adaptive physical reservoir computing through collective-mode selection in skyrmion spring oscillator, arXiv:2612.20724 (13 December 2026, preprint), simulations."
+    ],
+    "pollard": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5353624/",
+      "S. D. Pollard et al., Observation of stable Néel skyrmions in cobalt/palladium multilayers with Lorentz transmission electron microscopy, Nature Communications 8, 14761 (2017)."
+    ]
+  },
+  "ja": [
+    "## 二度目はどちらも同じ波",
+    "磁性薄膜の表面を磁気顕微鏡で撮影すると、明るい地に黒い水玉が浮かんでいる。磁場を変えると水玉が縮んだり、細長く伸びたりする。ある瞬間の写真を一枚渡されて、その直前にどんな磁場がかかっていたか、どこまで言い当てられるだろう。{yoko issp}",
+    "実際に、最初の一周期だけを変えた実験がある。片方では磁場を正弦波の形で滑らかに変え、もう片方では二つの値を行き来する矩形波にする。続く二周期目は、どちらも同じ正弦波だ。ところが、この二周期目に磁石の横方向に付けた端子から取り出した電圧は、違う波形を描いた。{yoko}",
+    "いま受けている刺激は同じでも、一度できた磁気の模様は、そこに至る道筋によって違う。しかも、その違いは顕微鏡をのぞき続けなくても、電圧計で追える。過去を表すのは、水玉の数だろうか。大きさだろうか。それとも、もっと別の量を測っているのだろうか。{yoko sun}",
+    "## 水玉の中で磁化はどちらを向くか",
+    "磁性薄膜のある場所で、小さな磁石が平均してどちらを向くかを矢印で表そう。この矢印が同じ向きにそろった領域が磁区だ。隣り合う磁区の間では、有限の幅を使って矢印が向きを変える。この境目を磁壁という。膜の表と裏を向く磁区が入り交じると、上から見た磁気像に、縞や島のような模様が現れる。{issp zhou}",
+    "面白いのは、丸い島を一つ選んで横切ったときだ。外側の磁化が上向きで中心が下向きなら、途中で必ず膜に沿う方向を向く場所がある。丸い境界に沿って一周しながら、この横向きの矢印を眺める。どこでも中心から外に向かっていれば、こちらが一周する間に矢印の向きも一回転する。{single size}",
+    "@mptexture",
+    "このように中心から外へ向かう反転と、円周に沿った回転とが組み合わさった磁気構造が、ネール型の磁気スキルミオンだ。横向きの矢印が中心を向く場合もある。上下の違いだけを白と黒で写した像では、横向きの成分がどこを向いたかは分からない。写真に丸い点があるだけでスキルミオンと断定できない理由だ。{single pollard}",
+    "そこで、薄膜を透過する電子が磁場で曲げられることを利用する。Pollardらはコバルトとパラジウムを積層した膜を傾けてローレンツ電子顕微鏡で観察し、磁気構造を調べた。後で紹介するSunらの研究でも、素子と同じ種類の積層膜を電子が透過できる薄い窒化ケイ素の膜の上に別に作り、スキルミオンの型を確かめている。電圧計をつないだ素子そのものの測定と、別の試料での構造の確認には、それぞれ役割がある。{pollard sun}",
+    "隣の磁気モーメントを平行にそろえようとする交換相互作用は、隣同士の向きが急に変わるほど、エネルギーを高くする。一方、白金のようにスピン軌道相互作用の強い金属と磁性層の界面では、上下が対称でなくなる。隣同士を特定の向きにねじろうとする相互作用が働き得る。ジャロシンスキー・守谷相互作用、略してDMIである。{single sun}",
+    "さらに、膜に垂直な方向を向きやすい材料では、磁壁の中で磁化が横を向くこと自体にエネルギーがかかる。垂直方向と磁化のなす角をθ、有効磁気異方性定数をKとする。上下を同等に扱う最も簡単な近似で、垂直な状態からのエネルギー密度の増分uは次のように書ける。{sun}",
+    "=mpanis",
+    "ここではKは正で、単位は1立方メートル当たりのジュールだ。真上と真下では増分はゼロ、真横ならK、45度傾くとKの半分になる。膜をわずかに伸び縮みさせてKを下げれば、磁壁を作るのに必要なエネルギーが下がる。外からの磁場や、磁石自身が作る磁場との釣り合いも変わるので、水玉が伸びたり、新しいものが生まれたりする余地ができる。{sun}",
+    "## 電圧をかける場所と測る場所",
+    "冒頭の実験でYokouchiらが使ったのは、白金、コバルト、イリジウムを重ねた薄膜だ。これを十字に加工し、一定の磁場に時間とともに変わる磁場を重ねた。磁化の向きによって反射光の偏光が変わる磁気カー効果を利用して、十字の中で模様が変わる様子を観察した。{yoko issp}",
+    "一方、2023年にSunらが報告した実験は、磁場を一定に保ったまま、電圧で模様を変えた。土台はPMN–PTと呼ばれる圧電体で、電場をかけると結晶がひずむ。その上にコバルト、ガドリニウム、白金を繰り返し積んだ薄膜がある。基板が面内で縮むと、密着した薄膜もひずみ、磁化が向きやすい方向を決めるエネルギーが変わる。{sun}",
+    "@mpprobe",
+    "図で三つの向きを確かめよう。基板には厚さ方向に電圧をかける。上の細長い磁性薄膜には、長手方向に0.5 mAの直流を流す。電圧計の端子を当てるのは、電流と直角の方向だ。基板に加える電圧が入力で、薄膜の横幅を挟んで測るホール電圧が出力になる。{sun}",
+    "波形を区別する実験で基板に加えた電圧は0〜450 V、電場に直すと0〜15 kV/cmだった。この二つから基板の厚さを逆算してみる。最大電圧を最大電場で割ると0.030 cm、つまり0.30 mmだ。数ナノメートルの磁性層に450 Vを直接かけたと考えると、どこで電気が材料に作用したかを取り違える。{sun}",
+    "## 水玉を一つ増やすか、一つを太らせるか",
+    "電流を流すと、磁場によって進行方向と直角に電圧が生じる。磁性体ではこれに加えて、磁化の向きによっても横方向に電圧が現れる。異常ホール効果である。電流を一定にしておけば、電圧がどれだけ動いたかから、膜に垂直な磁化の変化を探ることができる。{yoko single}",
+    "どれだけ動くかを知るために、まず磁壁の幅を無視してみよう。観測領域のうち、下向きの磁化が占める面積の割合をfとする。残りは上向きだ。どこでも磁化の大きさが等しく、どの場所も同じ重みで測れるとき、垂直方向の平均磁化を飽和磁化で割った値mは次のようになる。",
+    "=mparea",
+    "上向きの一部分が下向きに変わると、プラスだった寄与を失い、さらに同じ大きさのマイナスが加わる。面積が1％切り替わると、平均磁化は飽和磁化の2％分だけ減る。ここで係数の2を落とすと、画像から見積もった面積と電気測定の間に二倍のずれが生じる。",
+    "@mpequal",
+    "半径100 nmの円一個と、半径50 nmの円四個を比べよう。半径を半分にすると面積は四分の一なので、下向きの合計面積は同じだ。電流がどこでも均等に流れていれば、この二つの模様は、上の近似では同じ電圧を返す。一つの電圧から水玉の数を逆算するには、少なくともその大きさについて別の情報がいる。{single size}",
+    "ここで、磁化がすべて上を向いたときの異常ホール抵抗をRとする。通常のホール効果の分や端子のずれは補正済みとし、抵抗が平均磁化に比例すると仮定しよう。電流をI、全体が上向きのときからの電圧の変化をΔVとすれば、面積との関係が求まる。",
+    "=mpvolt",
+    "@mptrial",
+    "操作図は一辺1 µmの領域に同じ半径の円が四つある計算例だ。電流を0.5 mA、Rを50 mΩと仮定した。半径50 nmなら四つの合計面積は観測領域の約3.14％、電圧の変化の大きさは約1.57 µVになる。半径を100 nmまで増やすと、個数は同じまま電圧の変化は約6.28 µVになる。",
+    "この素朴な数え方がどこまで通用するかを調べた実験がある。Maccarielloらは室温で磁気力顕微鏡の観察とホール抵抗率の測定を組み合わせ、直径100 nm未満のスキルミオン一個に対応する信号を検出した。その試料では磁化による異常ホール効果で信号を説明でき、磁化のねじれに由来するトポロジカルホール効果の寄与は無視できるほど小さかった。{single}",
+    "ところが、Zeisslerらが白金、コバルト、イリジウムを積層した円盤状の試料を使い、X線で磁気像を撮りながら測定すると、大きさに依存する成分に加えて、一個当たり22±2 nΩ cmという大きさによらない抵抗率の寄与も見つかった。電圧の値と抵抗率の値を比べるには、電流や膜厚も必要だ。この数値を先ほどの操作図にそのまま足すことはできない。{size}",
+    "## 同じ電場に戻しても同じ模様に戻らない",
+    "Sunらの薄膜で、膜面に垂直な磁場を90 mTに保つ。最初の電場はゼロだ。磁気力顕微鏡で撮った像には、まばらに水玉が見える。電場を5 kV/cmにすると数が増え、一部は細長く伸びた。では、電場をゼロに戻すとどうなったか。{sun}",
+    "細長かったものの一部が丸く戻る一方で、個数は増えた後とほぼ同じだった。新しい模様を生むことと、すでにある模様を変形させることとでは、元に戻りやすさが違う。同じ電場ゼロでも、最初の写真と最後の写真は見分けられる。入力が過ぎ去ったあと、残った形や数が、その先の応答の出発点になる。{sun}",
+    "ただし、形が変われば必ず電圧に表れるわけでもない。面積を保ったまま円を楕円に変形しても、先ほどの面積の式は同じ値を返す。実際には磁壁の長さや、電流のよく流れる場所に模様が重なるかどうかも変わり得る。像から取り出した面積の時系列と、電圧の時系列を突き合わせて初めて、どの変化を読めているかが分かる。{sun size}",
+    "## 今の一周期から、一つ前を当てる",
+    "電圧で作った正弦波と矩形波を無作為に並べ、合計400波形を入力する。どちらも一周期は約9秒だ。今の一周期の間に何点かホール電圧を測る。この同じ一組の測定点を使い、現在の波形、一つ前の波形、二つ前の波形を、それぞれ別の重み付けで判定した。{sun}",
+    "ここで重要な比較相手が登場する。磁場を200 mTまで高め、磁化がほぼ一方向にそろった状態にする。電場で基板をひずませる仕組みは残るが、電場を変えても磁化はほとんど動かない。スキルミオンによる磁化の変化が応答に加わる90 mTの場合と、どれほど差がつくだろう。{sun}",
+    "測定した電圧の変化幅は、90 mTで約3 µV、200 mTで約1.5 µVだった。読み出し電流は共通なので、抵抗の変化幅に直すには、それぞれ0.5 mAで割ればよい。約6 mΩと約3 mΩである。電流を二倍流せば電圧も二倍になり得るが、それだけでは材料の応答が強くなったとはいえない。{sun}",
+    "研究チームは、判定に使う重みを決めるデータと、成績を測るデータを入れ替える5分割交差検証を用いた。表で比べるのは、一周期の中の読み出し点を増やし、識別率がほぼ頭打ちになったときの値だ。1点だけの電圧で波形を見分けた成績と解釈してはいけない。{sun}",
+    "@mpresult",
+    "読み出し点を増やすと、今の波形は両方で正しく判定できた。一つ前になると、磁化がそろった状態で94.4％、スキルミオンがある状態で99.3％。差は4.9ポイントだった。二つ前を聞くと、どちらもほぼ二択を当てずっぽうで答えた水準まで落ちた。何周期も前の波形を順に取り出せる記録装置とは、記憶の使い方が違う。{sun}",
+    "もう一つ気になるのは、磁化が動かないはずの対照でも、なぜ一つ前がこれほどよく分かったのかだ。研究チームは横方向に測った信号を、通常のホール効果、磁化に伴う異常ホール効果、それに長手方向の抵抗率に比例する成分に分けて解析した。基板のひずみで長手方向の抵抗も変わる。磁化が飽和していても、この成分は消えない。{sun}",
+    "この二つを切り分ける実験を考えてみよう。入力の順序と電流を固定し、磁場と初期磁化の向きをそろって反転した一組の測定を行う。各測定の初めの電圧を引いた変化分を、磁場の正負で区別する。反転で符号が変わる成分に添字o、同じままの成分に添字eを使い、二つの差の半分と、和の半分を作る。",
+    "=mpsplit",
+    "同じ形で磁化の向きだけが逆の模様を作れたなら、磁化に比例する項は符号が変わるので差の側に出る。反転させても同じ変化を示す縦抵抗の寄与は和の側に残る。両方の信号で一つ前の波形を別々に判定してみたい。反転の前後で水玉の面積まで変わるとこの分け方は崩れるので、同じ入力の段階で磁気像も比べておく。これは原著の結果をさらに検証するための提案だ。{sun single}",
+    "## 記憶を残す場所と、読み取る場所",
+    "2025年にZhouらが報告した回路では、電流で磁壁を動かし、過去の刺激の順序を磁区がどこまで広がったかという空間的な違いに変えている。2026年12月にLuらが発表した研究では、磁場を使って磁化が緩和する条件を作り、同じ構造の素子を、長く重みを保つ用途にも使った。消える記憶と残る記憶を担う材料を、必ずしも別々に作る必要はない。{zhou lu}",
+    "同じ月に公開されたQiaoらのプレプリントは、スキルミオンの中心が大きく動く場合と、中心がほぼ静止したまま伸び縮みする場合を数値計算で比べた。周期波形の変換では前者が、カオス時系列の予測では後者が有利だった。これは実機での比較に向けた仮説になる。どの動きが大きいかに加え、その動きが読み出し電圧に残るかを調べる必要がある。{qiao}",
+    "冒頭の水玉の写真に戻ろう。一つの瞬間に見える水玉の数だけで、その前の波形を言い当てることは難しい。ところが、同じ問いかけをしたときに模様がどう変わるかを電圧で追えば、直前の波形を区別できる。最後に残る問題は、何度も読んだ電圧のうち、どの時刻をどれだけ重く見るかだ。"
+  ],
+  "en": [
+    "## The second cycle is the same in both cases",
+    "A magnetic microscope reveals dark spots against a bright background in a thin film. As the magnetic field changes, the spots shrink or stretch. Given a single snapshot, how much could you infer about the field applied just before it was taken?{yoko issp}",
+    "One experiment changed only the first cycle. In one case the magnetic field varied smoothly as a sine wave. In the other it switched between two levels as a square wave. Both sequences continued with the same sine wave. Yet the voltage across the width of the magnet traced different curves during that identical second cycle.{yoko}",
+    "A magnetic pattern can depend on the route taken to reach the present stimulus. A voltmeter can follow the consequences without a microscope watching every instant. What carries the history into the electrical signal? The number of spots, their size, or another quantity altogether?{yoko sun}",
+    "## Which way does the magnetization point inside a spot?",
+    "Draw an arrow to represent the average orientation of the magnetic moments in a small region of a film. A region with aligned arrows is a magnetic domain. Between neighboring domains the arrows rotate over a finite distance. This transition region is a domain wall. Domains pointing toward opposite faces of the film can appear as stripes or islands in a magnetic image taken from above.{issp zhou}",
+    "Consider a path through a circular island. If the magnetization points up outside and down at the center, somewhere along the way it must lie in the plane. Now walk around that circular boundary and follow the in-plane arrows. If they all point radially outward, the arrows make a full turn as we complete the circuit.{single size}",
+    "@mptexture",
+    "A Néel magnetic skyrmion combines this reversal from the center outward with a rotation around the circumference. The in-plane arrows can also point inward. A black and white image showing only the up and down components leaves the in-plane directions unknown. A round spot alone cannot establish that the object is a skyrmion.{single pollard}",
+    "One way to learn more is to exploit the deflection of electrons passing through a magnetic field. Pollard and colleagues tilted a cobalt–palladium multilayer in a Lorentz transmission electron microscope to study its magnetic structure. Sun and colleagues, whose experiment we will examine below, also grew their multilayer on a separate electron-transparent silicon nitride membrane to check the skyrmion type. Structural observations on a companion sample complement electrical measurements on the working device.{pollard sun}",
+    "Exchange interactions favoring parallel alignment raise the energy cost of abrupt changes in the orientation of neighboring moments. At an interface between a magnetic layer and a strong spin–orbit material such as platinum, the environments above and below differ. An interaction that favors twisting neighboring moments in a particular sense can arise. It is called the Dzyaloshinskii–Moriya interaction, or DMI.{single sun}",
+    "In a film that favors perpendicular magnetization, turning the magnetization into the plane inside a wall also costs energy. Let θ be the angle to the film normal and K the effective anisotropy constant. The simplest approximation treating up and down equally gives the following excess energy density u relative to perpendicular alignment.{sun}",
+    "=mpanis",
+    "Here K is positive and measured in joules per cubic meter. The excess vanishes for both up and down orientations, reaches K in the plane and equals half of K at 45 degrees. If a small strain lowers K, a domain wall costs less energy to form. This changes the balance with the applied field and the field produced by the magnet itself. Spots may elongate or new ones may appear.{sun}",
+    "## Where to apply a voltage and where to measure it",
+    "In the opening experiment, Yokouchi and colleagues patterned platinum, cobalt and iridium multilayers into crosses. They superimposed a time-varying field on a constant bias field. Inside each cross, they observed the magnetic patterns through the magneto-optical Kerr effect, which changes the polarization of reflected light with magnetization.{yoko issp}",
+    "In 2023, Sun and colleagues reported a different way of changing the pattern. They held the magnetic field constant and applied a voltage. Their substrate was a piezoelectric crystal called PMN–PT, which deforms in an electric field. Repeated layers of cobalt, gadolinium and platinum formed the film on top. As the substrate contracted in the plane, it strained the attached film and changed the energy that favors particular magnetization directions.{sun}",
+    "@mpprobe",
+    "Follow three directions in the diagram. Apply a voltage through the thickness of the substrate. Pass a steady current of 0.5 mA along the magnetic strip on top. Connect a voltmeter across the strip, perpendicular to the current. The substrate voltage is the input and the transverse Hall voltage is the output.{sun}",
+    "In the waveform experiment, substrate voltages from 0 to 450 V corresponded to electric fields from 0 to 15 kV/cm. Dividing the maximum voltage by the maximum field gives a substrate thickness of 0.030 cm, or 0.30 mm. Placing the entire 450 V across a magnetic layer a few nanometers thick would give a very different picture of where the voltage acts.{sun}",
+    "## Add another spot or enlarge one?",
+    "A magnetic field can produce a voltage transverse to a current. In a magnetic conductor there is an additional transverse voltage that depends on the magnetization direction, the anomalous Hall effect. Holding the current fixed lets us probe changes in the magnetization perpendicular to the film.{yoko single}",
+    "Start by neglecting the width of the walls. Let f be the fraction of the observed area magnetized downward. The rest points up. Assume the magnetization has uniform magnitude and the measurement weights all positions equally. The mean perpendicular magnetization divided by the saturation magnetization is then a dimensionless number m.",
+    "=mparea",
+    "When a patch flips from up to down, it loses its positive contribution and gains an equal negative one. Reversing 1% of the area decreases the average magnetization by 2% of the saturation value. Dropping the factor of two would leave the image and electrical estimates a factor of two apart.",
+    "@mpequal",
+    "Compare one circle of radius 100 nm with four circles of radius 50 nm. Halving the radius quarters the area, so the total downward area is the same. For uniform current and sensitivity, the two patterns give identical voltages in this approximation. Inferring a count from a single voltage requires additional information about the sizes.{single size}",
+    "Call the anomalous Hall resistance of the fully upward state R. Assume that ordinary Hall and contact offsets have been removed and that the resistance is proportional to the mean magnetization. With a current I, the voltage change ΔV relative to that upward state follows from the area fraction.",
+    "=mpvolt",
+    "@mptrial",
+    "The interactive example places four equal circles in a square 1 µm on a side. We assume a current of 0.5 mA and R of 50 mΩ. For a radius of 50 nm, the circles cover about 3.14% of the square and the magnitude of the voltage change is about 1.57 µV. Increasing the radius to 100 nm brings the voltage change to about 6.28 µV with the very same number of circles.",
+    "How well does area accounting work? Maccariello and colleagues combined room-temperature magnetic force microscopy with Hall resistivity measurements to detect a signal from a single skyrmion under 100 nm in diameter. In their sample the anomalous Hall effect accounted for the signal. The contribution from the topological Hall effect associated with the spin texture was negligible.{single}",
+    "Zeissler and colleagues studied platinum–cobalt–iridium multilayer discs, imaging the magnetization with X-rays while measuring the Hall response. In addition to a size-dependent term, they found a size-independent resistivity contribution of 22 ± 2 nΩ cm per object. Relating that number to a voltage requires information such as the film thickness and current. It cannot be added directly to our interactive voltage calculation.{size}",
+    "## The same field can leave a different pattern",
+    "Keep the perpendicular magnetic field at 90 mT in the film studied by Sun and colleagues. At zero initial electric field, the magnetic force microscope shows sparse spots. At 5 kV/cm, more appear and some elongate. What happens when the electric field returns to zero?{sun}",
+    "Some elongated objects regain their round shape, while the count remains close to its elevated value. Creating a new structure and deforming one already present differ in reversibility. The first and last images are distinguishable even at the same zero electric field. The shapes and numbers left behind set the starting point for the next response.{sun}",
+    "A change in shape need not show up in the voltage. Stretch a circle into an ellipse without changing its area and our formula gives the same result. In a real device, however, the wall length and overlap with regions of high current density may change. Compare the time course of the area extracted from images with the time course of the voltage to find out which changes are visible electrically.{sun size}",
+    "## Identifying the preceding wave from the current cycle",
+    "The researchers drove the substrate with a random sequence of 400 sine and square waves, each lasting about nine seconds. They sampled the Hall voltage at several points during the current cycle. They used the same set of samples with different weights to identify the current waveform, the preceding one and the one two cycles back.{sun}",
+    "A crucial control was to raise the magnetic field to 200 mT, aligning the magnetization almost completely. The substrate still deformed with voltage, but the magnetization barely changed. How much did the response differ at 90 mT, where the skyrmions allowed the magnetization to change too?{sun}",
+    "The voltage swing was about 3 µV at 90 mT and 1.5 µV at 200 mT. Both used the same read current. Dividing by 0.5 mA gives resistance changes of about 6 and 3 mΩ. Doubling the current alone might double the voltage without increasing the response of the material.{sun}",
+    "The team used five-fold cross-validation, rotating the records used to fit the weights and those used for evaluation. The table compares the rates reached as the number of sample points per cycle increased and performance leveled off. These results required a series of voltage readings within the cycle.{sun}",
+    "@mpresult",
+    "With enough samples, both states allowed correct identification of the present waveform. For the preceding one, accuracy was 94.4% at saturation and 99.3% with skyrmions, a difference of 4.9 percentage points. Two cycles back, both fell close to chance for two choices. This form of memory provides only limited access to earlier waveforms.{sun}",
+    "Why could the saturated control still identify the preceding wave so well? The team analyzed the transverse signal as a combination of the ordinary Hall effect, the anomalous Hall contribution from magnetization and a term proportional to longitudinal resistivity. Strain in the substrate also changes longitudinal resistance. That term survives at magnetic saturation.{sun}",
+    "Consider a further experiment to separate the contributions. Repeat the same input sequence at the same current, reversing both the magnetic field and the initial magnetization. Reference each voltage trace to its own starting value and label the changes by field polarity. Form the half-difference and half-sum, using subscripts o and e for the odd and even parts under reversal.",
+    "=mpsplit",
+    "If the pattern is reproduced with all magnetizations reversed, the magnetic contribution changes sign and appears in the difference. A longitudinal contribution unchanged by reversal stays in the sum. Try classifying the preceding wave separately with each signal. If reversal alters the spot areas too, this separation breaks down. Comparing images at matched stages of the input would check that condition. This is a proposed follow-up to the reported experiment.{sun single}",
+    "## Where the memory resides and how to read it",
+    "In a circuit reported by Zhou and colleagues in 2025, current moved domain walls, turning the order of past stimuli into spatial differences in how far domains extended. In December 2026, Lu and colleagues used a magnetic field to induce relaxation and also used devices of the same structure to retain weights. A single materials design can support both fading and persistent memory.{zhou lu}",
+    "A preprint by Qiao and colleagues that same month used simulations to compare large excursions of a skyrmion’s center with expansion and contraction around a nearly fixed center. Large excursions worked better for periodic waveform transformation, while expansion and contraction gave lower errors in chaotic time-series forecasting. An experimental test would need to establish which motions leave a measurable trace in the voltage.{qiao}",
+    "Return to the spotted image. A count at one instant offers little basis for identifying the preceding waveform. Tracking the voltage as the pattern responds to the same probe can distinguish those histories. One question remains. Of all the instants at which we measured the voltage, which should carry the most weight?"
+  ],
+  "figures": {
+    "mptexture": {
+      "kind": "diagram",
+      "title": [
+        "水玉の縁を一周すると磁化も一回転する",
+        "The magnetization turns once around a spot"
+      ],
+      "caption": [
+        "ネール型の一例。左は上から見た図。中心の磁化は膜の裏へ、外側は表へ向く。右は水平な直径に沿って矢印を横から見た図。",
+        "One Néel texture viewed from above (left) and along a diameter in side view (right). Magnetization points into the film at the center and out of it beyond the rim."
+      ],
+      "refs": "single pollard"
+    },
+    "mpprobe": {
+      "kind": "diagram",
+      "title": [
+        "電圧をかける基板と、応答を読む薄膜",
+        "Drive the substrate and probe the film"
+      ],
+      "caption": [
+        "左は積層の断面、右は上面。緑の電場は基板を貫き、橙の電流は膜の中を流れる。紫の二つの端子の間で電圧を測る。寸法は模式的。",
+        "Cross section on the left and plan view on the right. The electric field crosses the substrate. Current flows along the film. The two purple contacts sense the transverse voltage. Dimensions are schematic."
+      ],
+      "refs": "sun"
+    },
+    "mpequal": {
+      "kind": "diagram",
+      "title": [
+        "円の数は四倍、合計面積は同じ",
+        "Four times as many spots, the same total area"
+      ],
+      "caption": [
+        "橙は下向き、薄青は上向き。磁壁を無視した計算例。二つの観測領域の面積は等しい。",
+        "Orange points down and pale blue points up. The two fields of view have equal area. This example neglects the width of the walls."
+      ],
+      "refs": "single size"
+    },
+    "mptrial": {
+      "kind": "trial",
+      "title": [
+        "半径を二倍にすると電圧はどう変わるか",
+        "What happens when the radius doubles?"
+      ],
+      "caption": [
+        "一辺1 µmの正方形に円が四つ。電流0.5 mA、飽和時の異常ホール抵抗50 mΩと仮定した試算。電圧の変化は絶対値で示す。",
+        "Four circles in a 1 µm square. The model assumes 0.5 mA and a saturated anomalous Hall resistance of 50 mΩ. The voltage change is shown as a magnitude."
+      ],
+      "refs": "single size",
+      "args": [
+        "半径 (nm)|Radius (nm)",
+        10,
+        100,
+        1,
+        50
+      ]
+    },
+    "mpresult": {
+      "kind": "table",
+      "title": [
+        "何周期前まで見分けられるか",
+        "How far back can we distinguish the waveforms?"
+      ],
+      "caption": [
+        "Sunらの図3。電場で与えた400波形の識別率。一つ前の識別率は一周期に10点を超えるとほぼ一定になる。90 mTではスキルミオンが生じ、200 mTでは磁化はほぼ飽和。",
+        "Classification of 400 electric-field waveforms in Fig. 3 of Sun and colleagues, where accuracy for the preceding cycle levels off above ten samples per cycle. Skyrmions form at 90 mT. Magnetization is nearly saturated at 200 mT."
+      ],
+      "refs": "sun",
+      "args": [
+        [
+          "判定対象|Target cycle",
+          "90 mT",
+          "200 mT"
+        ],
+        [
+          [
+            "今の周期|Current",
+            "100%",
+            "100%"
+          ],
+          [
+            "一つ前|One back",
+            "99.3%",
+            "94.4%"
+          ],
+          [
+            "二つ前|Two back",
+            "約50%|≈50%",
+            "約50%|≈50%"
+          ]
+        ]
+      ]
+    }
+  }
+}
