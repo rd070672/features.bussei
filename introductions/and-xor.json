@@ -1,0 +1,253 @@
+{
+  "summary": [
+    "二進法の1＋1は10です。二つの桁を決めるANDとXORを、同じ金粒子の集まりからどう取り出すのか。四通りの電流を比べます。",
+    "In binary, one plus one is 10. Compare four currents to see how the same cluster of gold grains can produce both the carry and the low bit."
+  ],
+  "sources": {
+    "bose": [
+      "https://ris.utwente.nl/ws/files/6469975/nnano.2015.207.pdf",
+      "S. K. Bose et al., Evolution of a designless nanoparticle network into reconfigurable Boolean logic, Nature Nanotechnology 10, 1048–1052 (2015), Figs. 1–4 and Methods. DOI 10.1038/nnano.2015.207"
+    ],
+    "si": [
+      "https://research.tue.nl/files/146447006/s41586_019_1901_0.pdf",
+      "T. Chen et al., Classification with a disordered dopant-atom network in silicon, Nature 577, 341–345 (2020), Figs. 1–3"
+    ],
+    "kmc": [
+      "https://www.frontiersin.org/journals/nanotechnology/articles/10.3389/fnano.2024.1364985/full",
+      "J. Mensing, W. G. van der Wiel and A. Heuer, A kinetic Monte Carlo approach for Boolean logic functionality in gold nanoparticle networks, Front. Nanotechnol. 6, 1364985 (2024)"
+    ],
+    "weis": [
+      "https://www.fkf.mpg.de/6511936/Weis_Habilitation.pdf#page=17",
+      "J. Weis, Electrical Transport Through Quantum Dot Systems (2002), ch. 1, Electrostatic model of Coulomb blockade"
+    ],
+    "hop": [
+      "https://ris.utwente.nl/ws/portalfiles/portal/296202311/Tertilt_2022_Hopping_transport_mechanism_for_rec.pdf",
+      "H. Tertilt et al., Hopping-Transport Mechanism for Reconfigurable Logic in Disordered Dopant Networks, Phys. Rev. Applied 17, 064025 (2022)"
+    ],
+    "crit": [
+      "https://ris.utwente.nl/ws/portalfiles/portal/480252904/2312.16037v1.pdf",
+      "H. Tertilt et al., Critical nonlinear aspects of hopping transport for reconfigurable logic in disordered dopant networks, Table I, arXiv:2312.16037v1. Published in Phys. Rev. Applied 22, 024063 (2024)"
+    ],
+    "noise": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11935790/",
+      "T. Chen et al., 1/f Noise and Machine Intelligence in a Nonlinear Dopant Atom Network, Small Science 1, 2000014 (2021), Fig. 3"
+    ],
+    "film": [
+      "https://www.nature.com/articles/s44335-025-00037-1",
+      "Non-linear reconfigurable threshold logic gates based on nanostructured metallic films, npj Unconventional Computing 2, 23 (2025), Figs. 1–6"
+    ],
+    "poly": [
+      "https://doi.org/10.1002/aelm.202500636",
+      "A Polymorphic Reconfigurable Multi-Electrode Device Based on Electrically Bistable Nanostructured Metallic Films, Adv. Electron. Mater. 12, e00636 (2026), abstract"
+    ]
+  },
+  "ja": [
+    "## 1と1を足すと、片方の出力だけが消える",
+    "二進法で1と1を足すと10になる。右の桁だけを見ていれば、1と0を足したときには点いていたランプが、もう一つ1を入れた途端に消える。その代わりに左のランプが点く。二つのランプに対応する電流を、金の微粒子を集めた同じ場所から取り出した実験がある。{bose}",
+    "右の桁は、二つの入力のうち片方だけが1のときに光る。これが排他的論理和、XORだ。左の桁は両方が1のときだけ光る。こちらが論理積、ANDである。前節では、金の粒子の間で電子を一つずつやり取りする回路が、入力の大小を反転できることを見た。今度は入力を二つに増やす。二つ目の入力を加えると、なぜ電流が増える場合と減る場合があるのだろう。{bose}",
+    "## 変えたのは入力の組み合わせか、回路の設定か",
+    "まず出力を一本に絞ろう。ボースらは、金粒子を取り囲む電極のうち二本に、0 mVと100 mVを切り替える信号を送った。これを順にPとQとし、低い電圧を0、高い電圧を1と読む。例えば10は、Pだけが100 mVになった状態だ。入力を一巡させる間、周囲の五本の電極と、下から粒子に電場をかける基板の電圧を固定した。{bose}",
+    "@axlogic",
+    "原著の図2では、同じ試料に同じ入力波形を与えているのに、ANDのときには11の区間で、XORのときには10と01の区間で大きな電流が流れている。変えたのは、測定を始める前に決める六つの制御電圧だ。演算の途中で、次に来る入力に合わせて電圧を選び直したわけではない。この区別は重要だ。もし11が来た瞬間だけ人が出力を小さくしてよいなら、どこで計算したのかが分からなくなる。{bose}",
+    "入力と制御電圧を分けたままでも、出力電流をどこで0と1に分けるかは、読み出す側が決める。まず、ある値を超えたら1、それ以下なら0とする単純な読み方に限ろう。境目の値をしきい値という。一つの電圧設定について、四通りの入力で同じしきい値を使う。この条件をつけると、ANDとXORの難しさがまるで違うことが見えてくる。{si kmc}",
+    "## 足し算の後に線を一本引いてみる",
+    "二本の入力から流れる電流が互いに独立に足し合わされるとしよう。両方とも0のときにも流れる電流をcとする。Pだけを1にしたときの増加分をa、Qだけを1にしたときの増加分をbとすれば、出力電流は次の形に書ける。aやbは負でもよい。{si}",
+    "=axlin",
+    "例えばcを10 pA、aを36 pA、bを32 pAと置く。00なら10 pA、10なら46 pA、01なら42 pA、11なら78 pAだ。60 pAをしきい値にすれば、11だけが1になる。ANDができた。電流そのものは入力を足し合わせただけだが、しきい値を越えたかどうかを最後に判定すると、二つそろったときだけ答えが変わる。",
+    "@axplane",
+    "同じ電流の並びでXORを作ろう。42 pAと46 pAをどちらも1にするには、しきい値を42 pAより下げる必要がある。ところが、そうすると78 pAの出力も必ず1になる。11を消したいのに、消せない。",
+    "係数を変えれば逃げ道はあるだろうか。XORでは、00から10に変わるときに電流が増えなければならない。従ってaは正だ。ところが01から11へ変わるときには電流が減る必要があり、同じaが負でなければならない。入力の一方だけに着目すれば、矛盾はこれで尽きる。四隅を二色に塗った図で、同じ色が対角線の両端に来ると、一本の直線で分けられない。これが線形分離できないという意味である。{si}",
+    "## 四つの電流から、二つの入力が互いに及ぼす影響を測る",
+    "そこで、もう一方の入力が0のときと1のときで、Pを加えた効果がどれだけ変わったかを測る。電流の添字は左がP、右がQを表す。二組の引き算をして、さらに差を取る。{kmc crit}",
+    "=axdiff",
+    "この差Dには、端子にいつも流れ込む一定の電流が含まれない。Pにしか反応しない電流も、Qにしか反応しない電流も消える。電流計のゼロ点が四回の測定を通じて同じだけずれていても、その影響を受けない。二つの入力を同時に加えたとき、片方ずつの効果を足した予想からどれだけ外れるかが残る。",
+    "この量を使うと、四つの電流を一つの式にまとめられる。先ほどのc、a、bはそれぞれ00の電流、そこから10、01へ移ったときの電流の変化とする。最後の項が効くのは、PもQも1のときだけだ。{kmc film}",
+    "=axmix",
+    "これは入力を0か1に限れば、どんな四つの測定値にもぴったり合う。金粒子の中に掛け算を専門にする素子が埋まっている証拠にはならない。まして、0と100 mVの中間の50 mVをかけたときに、Pに0.5を代入すれば電流を予測できるとは限らない。四点の測定から分かる範囲をここで区切っておこう。",
+    "@axsweep",
+    "操作図では、二つ同時に入力したときに、足し算の予想より何pAだけ電流が減るかを動かせる。減少分を64 pAにすると、11の出力は78 pAから14 pAに下がる。Pを入れた効果を比べよう。Qが0なら10から46へと36 pA増える。Qが1なら42から14へと28 pA減る。差し引きマイナス64 pA。二つの入力が互いに及ぼす影響を、外から電流計だけで取り出せた。",
+    "## 打ち消す効果があっても、まだXORにはならない",
+    "減少分を34 pAにしてみよう。11は44 pAだ。四つの電流を小さい順に並べると、10、42、44、46 pAとなる。XORで1にしたい42と46の間に、0にしたい44が挟まっている。ANDで1にしたい44よりも46の方が大きい。これではどちらの演算もできない。Dに十分な大きさがあるように見えても、四通りすべてを確かめる理由がここにある。",
+    "どこまで減らせばよいのか。11が46 pAを超えるには、減少分が32 pAより小さければよい。これがANDの範囲だ。反対に、11が42 pAを下回るには、36 pAより大きく減らす必要がある。すると10と01だけが上に残り、XORができる。ちょうど32と36のときには、別の答えを返すべき入力が同じ電流を与える。どれほど精密な電流計を使っても、この二点は分けられない。",
+    "@axorder",
+    "1を返したい組のうちいちばん小さな電流と、0を返したい組のうちいちばん大きな電流との差をMとしよう。次の式の添字1と0は、出力の目標値を表す。二つの組の間にどれだけ余裕があるかを示す値だ。ここでは1を大電流に対応させるので、Mが正なら、両者の間にしきい値を置ける。{kmc}",
+    "=axmargin",
+    "最初のANDでは78から46を引いて32 pA。減少分を64 pAにしたXORでは42から14を引いて28 pAだ。後者でしきい値を真ん中の28 pAにすると、近い方の電流まで上下に14 pAずつある。各電流のずれがどちら向きにも14 pA未満なら、四つとも正しく読める。平均的にどれだけ明るく光るかを聞くより、いちばん暗い点灯といちばん明るい消灯を比べる方が、読み間違いを考えるには役に立つ。",
+    "## 電子を一つ受け取りやすい条件が、二つの入力でずれる",
+    "では金の粒が集まっているだけで、なぜ一方の入力の効果がもう一方で変わるのか。前節の一粒に戻る。粒子の余分な電子数がゼロの状態と一個の状態が等しいエネルギーを持つとき、電子の出入りが盛んになった。電圧を少しずつ動かして電流を測ると、出入りしやすいところに山ができる。{weis bose}",
+    "粒子のそばに二つの入力電極があれば、どちらも静電容量を介して粒子の電位を動かす。Pを1にしても、Qを1にしても、ちょうど電流の山の頂上まで進むとしよう。両方を一緒に1にすると、頂上を通り越して反対側の斜面に下りる。入力電圧が作る電場が足し算で決まっても、その電場に対する電流の応答に山があれば、片方だけを選んで大きな電流を流せる。{weis kmc}",
+    "もう一度、二つの入力を0に戻し、今度は基板の電圧を変えて出発点をずらす。一方だけを入れても山の手前で、二つそろってようやく頂上に来れば、同じ粒がANDのように振る舞う。山の位置と幅に対して、四つの入力でどこを通るかが肝心だ。{bose kmc}",
+    "@axpeak",
+    "実際の入力電極は、粒子と電荷をやり取りする。周囲の粒子に電子が出入りすると、注目している粒子の電位も変わる。一粒の山だけで実験の電流を定量的に説明することは難しい。2024年にメンジングらは、粒子同士の容量を組み込んだモデルで、制御電圧の組を一回の計算につき二万通り選んだ。一組につき四つ、計八万の電流から、片側ずつの効き方と、両方が作用したときのずれを調べた。粒子を顕微鏡で見ただけでは分からない、入力同士の結びつきを測る方法だ。{kmc}",
+    "## 六つのつまみをどの順に回すか",
+    "つまみが六つあり、それぞれ十段階ずつ試すだけで百万通りになる。ボースらは、設定ごとに入力信号を一巡させ、目標とする0と1の波形に電流の波形を重ねた。縦方向にどれだけ引き伸ばし、どれだけ上下にずらせば両者がよく重なるかを求める。信号の振れ幅が大きく、重ねた後のずれが小さく、ゼロからの底上げも小さい設定を高く評価した。先ほどのMは、読み出しの余裕を考えるために本稿で選んだ尺度で、原著が探索に使った評価関数とは異なる。{bose}",
+    "良い設定をいくつか残し、例えば一番目のつまみは親の一方から、二番目はもう一方から受け継いで、新しい組を作る。ときには値を無作為に変える。これが遺伝的アルゴリズムだ。原著によると、多くの場合、使える設定を得るまでに二百世代もかからなかった。当時の装置では入力をゆっくり切り替えており、探索には典型的に一時間ほどを要した。これは一回の足し算に一時間かかったという意味ではない。設定を見つける段階と、固定した電圧のもとで入力を処理する段階は分けて考えたい。{bose}",
+    "ここで、隣のつまみに少し指が触れたらどうなるだろう。原著のXORでは、とくに基板電圧が最適値から外れると、急に成績が落ちた。基板は広い範囲の粒子と容量を介して結びつく。いくつもの粒子で、入力に対する電流の山の位置が同時にずれ得る。{bose}",
+    "この探しにくさを、別の材料で数値にした研究がある。シリコンにホウ素を打ち込んだ試料では、ホウ素の周りで電子が一つ足りない状態を、正の電荷を持つ粒子、正孔として扱える。低温では正孔が、離れた不純物の間を飛び移る。電荷同士の相互作用で次に移りやすい場所が変わる。2020年には77 Kで、同じ試料の電極の電圧を調整してXORなどの論理演算が実証された。{si hop}",
+    "テルティルトらはこの系を模した計算で、入力とは別の五つの電圧を変え、良い設定がどの範囲に集まるかを調べた。著者稿の表1で、温度77 K、ホッピング距離のパラメーター5 nm、評価値の下限10を指定した試料D1を見ると、一つの領域が占める五次元の体積はANDで0.0090 V⁵、XORで0.00013 V⁵だった。XORは約69分の一だ。五つを一緒に動かせる範囲の比較なので、一本ずつの電圧を69倍精密に合わせるという意味にはならない。五方向の幅が等しい超立方体に置き換えて、体積の五乗根から一辺を比べれば、差は約2.3倍になる。{crit}",
+    "## いつ電流を読むかで答えが変わる",
+    "ボースらのXORの波形には、11に入ったり抜けたりする境目で細い突起が見える。入力の電圧は瞬時には変わらない。例えば00から11へ移るとき、Pの方が先に立ち上がれば、一瞬だけ10に近づく。二本が同時に動いても、途中で電流の山を越すことがある。その瞬間に限って電流が大きくなっても、十分に待った後の答えとは矛盾しない。{bose}",
+    "原著の評価では、入力の切り替え途中を重み付けによって判定から外している。背景雑音の水準5 pAに対し、論理1に対応する電流の比は、XORとその反転で約10、ほかの論理で約20だった。この数字が大きければ確かに読み取りやすい。だが、問題の突起が次の回路を動かしてしまうかどうかは、この比からは決まらない。入力から何秒後に、どれくらいの時間をかけて読むかも指定する必要がある。{bose}",
+    "長く待って平均を取ればよいとも限らない。シリコンの不純物を使った素子では、ゆっくりした揺らぎほど強い、周波数にほぼ反比例する雑音も観測された。ゲートに1 Hzの信号を加えた測定で、信号電力と雑音電力の比は、電極間の電圧が約0.45 Vで最大になった。電圧を上げれば、信号と一緒に雑音の強さも変わる。比を取るときには、どの周波数で何の大きさを比べたかをそろえたい。{noise}",
+    "## 二つのしきい値を使ったらどうなるか",
+    "ここまでの議論には、一つだけ大事な前提があった。しきい値は一つという約束だ。最初の10、46、42、78 pAに戻ろう。もし30 pAを超えて60 pAを下回るときだけ1と読めば、46と42だけを選び出せる。粒子の側で何も打ち消さなくても、読み取り方を変えるとXORになる。",
+    "実際、金の微粒子が集まった膜を使った2025年の研究では、三つの入力から得た信号に上限と下限を設ける方法が検討された。膜の接触状態を変えて電流の並びを動かす方法と、読み出し側の境目を動かす方法がある。2026年には、金の薄膜の抵抗が二つの状態をとる性質を利用して、複数の信号から一つを選んで送り出す機能と、しきい値を使って判定する機能を持たせた報告もある。{film poly}",
+    "冒頭の足し算に戻ろう。ボースらは出力を二本取る構成で、片方の電流から桁上がりを、他方から下の桁を同時に読み出した。出力が一つの装置でANDとXORの設定を交互に呼び出す場合から、一歩進んだ半加算器である。ここで、手元の試料を取り外し、同じ手順で作った別の試料に差し替えたらどうだろう。せっかく見つけた電圧の組をそのまま使えるか。次は、同じ計算を別の試料で再現する条件を調べよう。{bose}"
+  ],
+  "en": [
+    "## Add one and one, and one light goes out",
+    "In binary, one plus one is written 10. Imagine a light for each digit. The light on the right, on when you add one and zero, goes out the moment you supply another one. The light on the left comes on instead. Researchers have drawn the currents corresponding to both lights from the same patch of gold nanoparticles.{bose}",
+    "The right-hand digit lights up if exactly one of the two inputs is 1. This is exclusive OR, or XOR. The left-hand digit lights up only if both inputs are 1. This is AND. We saw in the previous article that a circuit in which electrons pass singly between gold particles can invert a signal. Now give it a second input. Why does that extra input sometimes increase the current and sometimes reduce it?{bose}",
+    "## Which changes, the input or the setting?",
+    "Start with a single output. Bose and colleagues sent two electrodes around the gold particles signals that switched between 0 and 100 mV. Call the signals P and Q and read low voltage as 0 and high as 1. The pair 10 means that only P is at 100 mV. Throughout a full cycle of inputs, five surrounding electrodes and the substrate that applies a field from below stayed at fixed voltages.{bose}",
+    "@axlogic",
+    "Figure 2 of the paper shows the same sample receiving the same input waveforms. The AND setting gives high current during 11. The XOR setting gives high current during 10 and 01. The researchers changed the six control voltages before starting a run. The settings then remained fixed. The distinction matters. If someone turned down the output each time 11 arrived, where would the computation be taking place?{bose}",
+    "The readout still gets to decide which currents count as 0 and which as 1. Start with a simple rule. Any current above a threshold counts as 1 and the rest count as 0. For any given setting, all four inputs must share that threshold. Under this condition AND and XOR present very different challenges.{si kmc}",
+    "## Add the inputs and draw one line",
+    "Suppose the two inputs contribute independently to the current. Let c be the current when both inputs are 0. Let a be the change when P alone goes high and b the change when Q alone goes high. Either change can be negative. The current then takes the following form.{si}",
+    "=axlin",
+    "Take c to be 10 pA, a to be 36 pA and b to be 32 pA. Inputs 00, 10, 01 and 11 give 10, 46, 42 and 78 pA respectively. Set the threshold to 60 pA and only 11 returns 1. We have AND. The currents simply add, but the final decision changes only when both inputs are high.",
+    "@axplane",
+    "Try to get XOR from the same currents. To make both 42 and 46 pA count as 1, we need a threshold below 42 pA. Then 78 pA must also count as 1. We cannot turn off the light for 11.",
+    "Could different coefficients help? For XOR the current must increase on going from 00 to 10, so a must be positive. Yet on going from 01 to 11 the current must fall, so the same a must be negative. Looking at just one input exposes the contradiction. Colour the four corners of a square according to the desired answer. When opposite corners have the same colour, no single straight line separates the two colours. This is what linear inseparability means.{si}",
+    "## Four currents measure how the inputs affect one another",
+    "Measure the effect of switching on P twice, first with Q low and then with Q high. The two subscripts on each current give P and Q in that order. Compute the difference between the two changes.{kmc crit}",
+    "=axdiff",
+    "Any constant background current drops out of this difference D. So do contributions that respond exclusively to P or exclusively to Q. Even a zero error on the ammeter cancels if it stays constant across the four measurements. What remains is the departure from the prediction obtained by adding the individual effects.",
+    "With this term we can describe all four currents in one expression. As before, c is the current at 00, while a and b are the changes from 00 to 10 and 01 respectively. The last term contributes only when both inputs are 1.{kmc film}",
+    "=axmix",
+    "Any four measured currents will fit this equation exactly for binary inputs. It does not establish the existence of a dedicated multiplier inside the grains. Nor does substituting 0.5 for P necessarily predict the current at 50 mV, halfway between the two input voltages. Four measurements only constrain the four corners.",
+    "@axsweep",
+    "Move the slider to reduce the current at 11 below the additive prediction. A reduction of 64 pA takes it from 78 to 14 pA. With Q low, switching on P raises the current from 10 to 46 pA, a rise of 36 pA. With Q high, it takes the current from 42 down to 14 pA, a fall of 28 pA. The difference is −64 pA. A current meter outside the network has picked up the interaction between the inputs.",
+    "## A negative interaction need not give XOR",
+    "Try a reduction of 34 pA. Input 11 now gives 44 pA. In ascending order, the four currents are 10, 42, 44 and 46 pA. The 44 that should be off sits between the 42 and 46 that should be on for XOR. For AND, 44 should be on but 46 is even higher. Neither gate works. Even a sizeable D leaves us with good reason to check all four combinations.",
+    "How far must the current fall? For 11 to stay above 46 pA, the reduction must be less than 32 pA. That gives AND. For 11 to fall below 42 pA, the reduction must exceed 36 pA, leaving only 10 and 01 on top. That gives XOR. At exactly 32 or 36 pA two inputs requiring different answers give identical currents. No improvement in meter resolution can separate them.",
+    "@axorder",
+    "Define the separation M as the lowest current in the group meant to return 1 minus the highest current in the group meant to return 0. The subscripts 1 and 0 below refer to the desired outputs. With high current representing 1, a positive M leaves room for a threshold between the two groups.{kmc}",
+    "=axmargin",
+    "The original AND gives 78 minus 46, or 32 pA. XOR with a 64 pA reduction gives 42 minus 14, or 28 pA. In the latter case, place the threshold halfway at 28 pA. The closest currents lie 14 pA away on either side. If each current shifts by less than 14 pA in either direction, all four answers stay correct. Comparing the dimmest light that should be on with the brightest that should be off tells us more about possible errors than the average brightness.",
+    "## Two inputs can shift the condition for adding an electron",
+    "Why should the effect of one input depend on the other in a cluster of gold grains? Return to a single grain. Electrons could pass readily when states with zero and one additional electron had the same energy. Sweep a nearby voltage slowly and a peak in current appears near this point.{weis bose}",
+    "Two nearby input electrodes both shift the potential of the grain through their capacitive coupling. Imagine that setting either P or Q to 1 takes us to the peak. Setting both to 1 carries us over the top and down the far side. Even if the electric fields from the two inputs simply add, a peak in the current response can select just the two cases with one high input.{weis kmc}",
+    "Now set both inputs back to 0 and use the substrate voltage to shift the starting point. If either input alone leaves us short of the peak, but both together reach it, the same grain behaves like AND. What matters is where the four inputs fall relative to the position and width of the peak.{bose kmc}",
+    "@axpeak",
+    "The actual input electrodes also exchange charge with the particles. Each time a neighbouring particle gains or loses an electron, the potential of the grain of interest can change. One peak can hardly account for the measured currents quantitatively. In 2024 Mensing and colleagues sampled 20,000 sets of control voltages per simulation of a network including capacitances between particles. Four currents per setting gave 80,000 values. They studied both the individual effects of the inputs and the deviation when both acted together, a coupling no micrograph can reveal on its own.{kmc}",
+    "## How to adjust six controls",
+    "Even ten positions for each of six knobs give a million combinations. Bose and colleagues cycled the inputs at each candidate setting and fitted the measured current to the target sequence of zeros and ones. They asked how much to stretch the target vertically and how far to shift it to match the data. They favoured a large swing, small residuals after fitting and a small offset from zero. The separation M used here illustrates the room available for readout. The original search used a different fitness function.{bose}",
+    "The algorithm keeps several good settings and combines them, taking the first knob from one parent, for example, and the second from the other. It occasionally changes a value at random. This is a genetic algorithm. The researchers typically found usable settings in fewer than 200 generations. With the slow input signals of the apparatus, the search usually took about an hour. An hour to find the settings tells us little about the time to perform one addition once the voltages are fixed.{bose}",
+    "What happens if a finger nudges a knob? For XOR in the original experiment the score dropped particularly rapidly when the substrate voltage moved away from its optimum. The substrate couples capacitively to grains over a large area. The current peaks of many grains can shift at once.{bose}",
+    "Another material offers a quantitative view of the search. In silicon implanted with boron, a missing electron near a boron atom behaves like a positively charged particle called a hole. At low temperature holes hop between impurity sites. Interactions between charges can change which site is favourable for the next hop. In 2020 researchers demonstrated XOR and other gates at 77 K by adjusting electrode voltages on the same sample.{si hop}",
+    "Tertilt and colleagues simulated this system and mapped the regions of good settings as five control voltages varied. Consider device D1 in Table I of the authors’ manuscript, at 77 K with a hopping distance parameter of 5 nm and a minimum fitness of 10. The estimated five-dimensional volume of one region was 0.0090 V⁵ for AND and 0.00013 V⁵ for XOR. The XOR volume was about 69 times smaller. That ratio applies to all five controls together. It does not demand 69 times the precision on each voltage. Replacing each region by a hypercube of equal volume gives a side length ratio of about 2.3, the fifth root of the volume ratio.{crit}",
+    "## When you read the current matters",
+    "Narrow spikes appear as the XOR input enters or leaves 11 in the Bose experiment. Input voltages take time to change. During a transition from 00 to 11, for instance, a faster rise of P briefly brings the system close to 10. Even a simultaneous rise can take the current over a peak. A large current at that instant is consistent with a low value once the signals settle.{bose}",
+    "The researchers weighted the data to exclude transitions from the decision. They reported a ratio of the current representing 1 to a background noise floor of 5 pA of about 10 for XOR and its complement, and about 20 for the other gates. A higher ratio helps readout. It cannot tell us whether a transient spike will trigger the next circuit. We also need to specify how long after an input change to sample the output and how long to integrate it.{bose}",
+    "Waiting and averaging for longer has limits. A silicon dopant network exhibited stronger fluctuations at low frequencies, with noise power density roughly inversely proportional to frequency. In a measurement using a 1 Hz gate signal the ratio of signal power to noise power peaked at a source–drain voltage near 0.45 V. Increasing the voltage changes both the signal and the noise. Comparisons require consistent definitions of the measured quantities and frequency range.{noise}",
+    "## What if we allow two thresholds?",
+    "Our argument rests on one important restriction, a single threshold. Return to 10, 46, 42 and 78 pA. Declare that only currents above 30 pA and below 60 pA count as 1. That picks out 46 and 42 alone. The readout now gives XOR without any cancellation in the grains.",
+    "In 2025 researchers working with films of gold clusters studied upper and lower thresholds on the signal from three inputs. They could change contacts in the film to shift the currents or move the boundaries used in readout. In 2026 another report described how two resistance states in a gold film could support both the selection of one of several signals and threshold logic.{film poly}",
+    "Return to binary addition. Using a layout with two outputs, Bose and colleagues read the carry from one current and the low bit from the other simultaneously. This half adder goes a step beyond recalling separate AND and XOR settings in a one-output device. Now imagine replacing the sample with another made in the same way. Will those carefully chosen voltages still work? Next we will examine what it takes to reproduce a computation on another sample.{bose}"
+  ],
+  "figures": {
+    "axlogic": {
+      "kind": "table",
+      "title": [
+        "二つのビットを足すときの真理値表",
+        "The truth table for adding two bits"
+      ],
+      "caption": [
+        "左の入力がP、右がQ。下の桁にXOR、桁上がりにANDを使う。右端は二桁の二進数。",
+        "Inputs are P then Q. XOR gives the low bit and AND the carry. The final column shows the two-bit sum."
+      ],
+      "refs": "bose",
+      "args": [
+        [
+          "入力|Inputs",
+          "AND",
+          "XOR",
+          "和|Sum"
+        ],
+        [
+          [
+            "00",
+            "0",
+            "0",
+            "00"
+          ],
+          [
+            "10",
+            "0",
+            "1",
+            "01"
+          ],
+          [
+            "01",
+            "0",
+            "1",
+            "01"
+          ],
+          [
+            "11",
+            "1",
+            "0",
+            "10"
+          ]
+        ]
+      ]
+    },
+    "axplane": {
+      "kind": "diagram",
+      "title": [
+        "一本の直線で緑と白を分けられるか",
+        "Can one straight line separate green from white?"
+      ],
+      "caption": [
+        "緑は出力1、白は出力0。左の破線は境界の一例。右では同じ答え同士を結んだ線分が交わる。",
+        "Green points return 1, white points 0. The dashed line separates AND. The two segments joining like outputs cross for XOR."
+      ],
+      "refs": "si bose"
+    },
+    "axsweep": {
+      "kind": "trial",
+      "title": [
+        "11の電流を78 pAから下げる",
+        "Reduce the current at 11 from 78 pA"
+      ],
+      "caption": [
+        "仮想例。00、10、01は10、46、42 pAで固定。棒は正の分離幅のみ。ゼロ以下では、しきい値一つで四通りを判別できない。",
+        "Illustrative currents at 00, 10 and 01 are fixed at 10, 46 and 42 pA. Bars show positive separation only. Zero or less rules out a single threshold for that gate."
+      ],
+      "refs": "kmc si",
+      "args": [
+        "減少分 (pA)|Reduction (pA)",
+        0,
+        72,
+        1,
+        64
+      ]
+    },
+    "axorder": {
+      "kind": "diagram",
+      "title": [
+        "判定の境目が入る場所",
+        "Where can a threshold go?"
+      ],
+      "caption": [
+        "緑は1にしたい入力、白は0にしたい入力。中央はXORを試すとき。橙は使えるしきい値の一例。電流は本文の仮定値。",
+        "Green marks the intended high group and white the low group. The middle row attempts XOR. Orange lines indicate possible thresholds for the example currents."
+      ],
+      "refs": "kmc si"
+    },
+    "axpeak": {
+      "kind": "diagram",
+      "title": [
+        "同じ電流の山をどこから登るか",
+        "Two starting points on the same current peak"
+      ],
+      "caption": [
+        "緑の点で1、白で0。横方向は一粒の誘起電荷、縦方向は電流。二つの入力の結合を同じとした模式図。実測の転送特性ではない。",
+        "Green gives 1 and white 0. Current versus induced charge on a single island, assuming equal input couplings. A schematic, independent of the measurements."
+      ],
+      "refs": "weis kmc bose"
+    }
+  }
+}

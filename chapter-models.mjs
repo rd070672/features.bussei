@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'axsweep':{
+   const h=78-v,a=h-46,b=42-Math.max(10,h)
+   return [[v+' pA',a+' pA',b+' pA'],[a,b].map(x=>100*Math.max(0,x)/32)]
+  }
   case 'autune':{
    const cost=8.01088317*(1-2*v),k=0.430866663
    return [[v.toFixed(2),cost.toFixed(3)+' meV',k.toFixed(3)+' meV'],[100*cost/8.1,100*k/8.1]]

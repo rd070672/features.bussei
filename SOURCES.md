@@ -2031,3 +2031,19 @@ MLPerf Tiny v1.2のic二行を参照。電源電圧の二乗比0.669、測定エ
 - [Unveiling single-electron tunneling in nanogranular ultrathin films for sensor applications via hyperspectral conductive AFM, Mater. Lett. 382, 137932 (2025)](https://doi.org/10.1016/j.matlet.2024.137932)
 
 Boseらの図3の温度変化と、総容量10 aFの単一島の例を分離。e²/(2CΣ)と添加エネルギーの間隔を区別した。透過の比はexp(−2)、操作図は誘起電荷0〜0.50 eでのE₁−E₀と5 KのkTを示す。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第8章 第2節　同じ材料がANDにもXORにもなるのはなぜか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/and-xor/) ／ [English](https://features.bussei.jp/en/memory/and-xor/)
+
+- [S. K. Bose et al., Evolution of a designless nanoparticle network into reconfigurable Boolean logic, Nature Nanotechnology 10, 1048–1052 (2015), Figs. 1–4 and Methods. DOI 10.1038/nnano.2015.207](https://ris.utwente.nl/ws/files/6469975/nnano.2015.207.pdf)
+- [T. Chen et al., Classification with a disordered dopant-atom network in silicon, Nature 577, 341–345 (2020), Figs. 1–3](https://research.tue.nl/files/146447006/s41586_019_1901_0.pdf)
+- [J. Mensing, W. G. van der Wiel and A. Heuer, A kinetic Monte Carlo approach for Boolean logic functionality in gold nanoparticle networks, Front. Nanotechnol. 6, 1364985 (2024)](https://www.frontiersin.org/journals/nanotechnology/articles/10.3389/fnano.2024.1364985/full)
+- [J. Weis, Electrical Transport Through Quantum Dot Systems (2002), ch. 1, Electrostatic model of Coulomb blockade](https://www.fkf.mpg.de/6511936/Weis_Habilitation.pdf#page=17)
+- [H. Tertilt et al., Hopping-Transport Mechanism for Reconfigurable Logic in Disordered Dopant Networks, Phys. Rev. Applied 17, 064025 (2022)](https://ris.utwente.nl/ws/portalfiles/portal/296202311/Tertilt_2022_Hopping_transport_mechanism_for_rec.pdf)
+- [H. Tertilt et al., Critical nonlinear aspects of hopping transport for reconfigurable logic in disordered dopant networks, Table I, arXiv:2312.16037v1. Published in Phys. Rev. Applied 22, 024063 (2024)](https://ris.utwente.nl/ws/portalfiles/portal/480252904/2312.16037v1.pdf)
+- [T. Chen et al., 1/f Noise and Machine Intelligence in a Nonlinear Dopant Atom Network, Small Science 1, 2000014 (2021), Fig. 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC11935790/)
+- [Non-linear reconfigurable threshold logic gates based on nanostructured metallic films, npj Unconventional Computing 2, 23 (2025), Figs. 1–6](https://www.nature.com/articles/s44335-025-00037-1)
+- [A Polymorphic Reconfigurable Multi-Electrode Device Based on Electrically Bistable Nanostructured Metallic Films, Adv. Electron. Mater. 12, e00636 (2026), abstract](https://doi.org/10.1002/aelm.202500636)
+
+真理値と二出力の半加算器はBoseらの図2、4を参照。10、46、42、78 pAは架空の基準値。11だけを0〜72 pA下げ、四入力の最小高電流と最大低電流の差を比較した。Tertiltらの著者稿の表1のD1で五次元の体積比を再計算。 原著の図表は転載せず、模式図と試算を独自に作成した。

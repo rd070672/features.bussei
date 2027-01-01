@@ -504,9 +504,11 @@
           "同じ構造を二度作れなくても計算機になるのか"
         ],
         "articles": [
-          "memory-gold-nanoparticles"
+          "memory-gold-nanoparticles",
+          "memory-and-xor"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01"
         ]
       },

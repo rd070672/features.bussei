@@ -1477,7 +1477,40 @@ function auLevel(c){
  return arrow(56,209,408,209)+arrow(56,209,56,29)+label(56,19,'meV')+label(388,249,'q/e')+line(X(.5),49,X(.5),209,navy,1.6,guide)+series(3,j=>label(X(j/2),230,String(j/2)))+series(3,j=>label(36,Y(j/2)+6,String(j*4)))+series(2,j=>path('M'+X(0)+' '+Y(j)+' Q'+X(.5)+' '+Y(0)+' '+X(1)+' '+Y(1-j),j?warm:sea,4))+dot(X(.5),Y(.25),5,navy)+label(144,83,'n = 1',warm,18)+label(308,83,'n = 0',sea,18)+label(221,36,c('等エネルギー','Equal energies'),navy,15)
 }
 
+function axPoint(x,y,on){
+ return dot(x,y,9,navy)+dot(x,y,7,on?sea:'#fff')
+}
+function axPlane(c){
+ return series(2,k=>{
+  const x=50+209*k
+  return label(x+60,26,k?'XOR':'AND',navy,18)+box(x,63,120,120,pale,0)+arrow(x,183,x,42)+arrow(x,183,x+149,183)+label(x-19,53,'Q')+label(x+144,205,'P')+(k?line(x,63,x+120,183,sea,3)+line(x,183,x+120,63,navy,3):line(x+31,47,x+138,154,warm,3,guide))+series(4,j=>{
+   const p=j%2,q=j>>1,a=x+120*p,b=183-120*q
+   return axPoint(a,b,k?p!==q:p&&q)+label(a+(p?-24:23),b+(q?6:25),String(p)+q)
+  })
+ })
+}
+function axOrder(c){
+ const X=v=>90+v*4
+ return series(3,j=>{
+  const y=44+j*74,t=[60,0,28][j],h=[78,44,14][j]
+  return label(9,y-6,['AND','XOR ?','XOR'][j],navy,16,'start')+label(9,y+16,['0','−34','−64'][j],purple,15,'start')+line(90,y,410,y,navy,2)+(t?line(X(t),y-25,X(t),y+25,warm,3,guide)+label(X(t),y-29,t,warm,14):'')+series(4,i=>{
+   const x=X([10,42,46,h][i]),off=i===1?-13:i===2?13:0
+   return line(x,y,x+off,y+(i===3?16:-14),navy,1.3)+dot(x,y,4,i===3?purple:navy)+axPoint(x+off,y+(i===3?16:-14),j?i===1||i===2:i===3)+label(x+off,y+(i===3?37:-25),['00','01','10','11'][i],navy,14)
+  })
+ })+arrow(90,238,418,238)+series(5,j=>label(X(20*j),258,j*20,navy,14))+label(41,244,'pA')
+}
+function axPeak(c){
+ return series(2,j=>{
+  const y=109+127*j,X=v=>93+v*51,Y=v=>y-67*Math.exp(-1.6*(v-3)**2)
+  return label(37,y-32,j?'XOR':'AND',navy,17)+arrow(88,y,415,y)+arrow(88,y,88,y-90)+label(75,y-76,'I')+label(410,y-9,'q')+path(series(91,k=>(k?'L':'M')+X(k/15)+' '+Y(k/15)),purple,3)+series(3,k=>{
+   const v=k+1+j
+   return axPoint(X(v),Y(v),v===3)+label(X(v)+(v===2?-14:v===4?13:0),Y(v)-17,['00','10, 01','11'][k],navy,15)
+  })
+ })
+}
+
 const views={
+ axplane:[axPlane,235],axorder:[axOrder,269],axpeak:[axPeak,267],
  aunet:[auNet,280],augap:[auGap,240],aulevel:[auLevel,270],
  eipaths:[eiPaths,263],eicharge:[eiCharge,252],
  idcases:[idCases,237],gdtemp:[gdTemp,263],idmotif:[idMotif,239],

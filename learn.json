@@ -773,5 +773,10 @@
     ["fig-augap","金粒子の間を電子はどう渡るのでしょうか。","How does an electron cross the gap between gold particles?"],
     ["fig-autune","電子一つを加えるエネルギーを計算します。","Calculate the cost of adding one electron."],
     ["fig-autemp","温めると反転が消える様子を追います。","Follow the loss of inversion on warming."]
+  ],
+  "memory/and-xor": [
+    ["fig-axlogic","二進法の足し算を二つの論理に分けます。","Split binary addition into two logic operations."],
+    ["fig-axplane","XORを直線で分けられない理由を探ります。","Why can’t a straight line separate XOR?"],
+    ["fig-axsweep","四つの電流から読み出しの余裕を求めます。","Find the available readout margin from four currents."]
   ]
 }
