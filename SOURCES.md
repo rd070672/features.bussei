@@ -1914,3 +1914,21 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [物質・材料研究機構、WD「高温で磁化の動きを捉え、次世代HDD材料設計に新指針」（2026年11月30日）、成果と今後の展開。](https://www.nims.go.jp/press/2026/11/202611300.html)
 
 図1、2、4、5、7は粒径、無磁場の一軸模型、規則構造、書込み時間、温度分布の原理を模式化。図3は高さ6 nmの円柱、300 KでK＝4.5と3.0 MJ/m³を仮定し、直径6 nmで184.3と122.9。図6は20 nm/ns、40 Kの区間。静止試験は100 µm/s×50 ns＝0.005 nm。Sakoguchi Fig. 10は各試料のキュリー温度で補間した実効値で、0.066/0.048−1＝37.5%。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第6章 第2節　磁気テープは、なぜ今も大容量化できるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/magnetic-tape/) ／ [English](https://features.bussei.jp/en/memory/magnetic-tape/)
+
+- [LTO Program, LTO Generation 10 Technology, native capacity and transfer rates](https://www.lto.org/lto-10/)
+- [富士フイルム「LTOテープ 製品ラインアップ・仕様」世代別の容量、テープ厚、長さ](https://www.fujifilm.com/jp/ja/business/data-management/datastorage/ltotape/specifications)
+- [富士フイルム「LTO Ultrium 10 データカートリッジ」30 TB品の仕様と磁性体（2025年）](https://www.fujifilm.com/jp/ja/news/list/12477)
+- [富士フイルム「LTO Ultrium 10（40TB）データカートリッジ」薄層化と使用条件（2026年1月更新）](https://www.fujifilm.com/jp/ja/news/list/13191)
+- [特開2023-050106「磁気テープ、磁気テープカートリッジおよび磁気テープ装置」請求項1](https://patents.google.com/patent/JP2023050106A/en)
+- [Fujifilm Research & Development 61, comparison of BaFe and metal particles, Table 1 and Fig. 2](https://asset.fujifilm.com/www/jp/files/2020-01/bd7d20aff6e511637b41355cd1cf5e89/ff_rd061_all_en.pdf#page=25)
+- [S. Furrer et al., 317 Gb/in² Recording Areal Density on Strontium Ferrite Tape, IEEE Transactions on Magnetics 57 (2021), Table I, Figs. 1–4 and Sec. V](https://doi.org/10.1109/TMAG.2021.3076868)
+- [IBM Research, Hybrid clouds will rely on magnetic tape for decades to come, capacity projection and track following (2020)](https://research.ibm.com/blog/tape-density-record)
+- [R. L. Wallace Jr., The Reproduction of Magnetically Recorded Signals, Bell System Technical Journal 30, 1145–1173 (1951)](https://doi.org/10.1002/j.1538-7305.1951.tb03699.x)
+- [J. B. C. Engelen et al., Flat-Profile Tape–Head Friction and Magnetic Spacing, IEEE Transactions on Magnetics 50 (2014)](https://doi.org/10.1109/TMAG.2013.2285523)
+- [Fujifilm, SrFe particulate tape, perpendicular orientation, dispersion and underlayer (2020)](https://datastorage-na.fujifilm.com/news/strontium-ferrite/)
+
+全厚×長さは5,382と5,348 mm²、30×1,337/1,035＝38.75 TB、容量/長さの比は1.032。試作の値はFurrerらの表と追従試験から。位置の余裕は片側3√2×3.2 nm。操作図はWallaceの振幅損失を追加間隔で表示。画像枚数、幅ひずみ、粒子数と体積半減は仮定例。 原著の図表は転載せず、模式図と試算を独自に作成した。

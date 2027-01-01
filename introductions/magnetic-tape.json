@@ -1,0 +1,263 @@
+{
+  "summary": [
+    "同じ箱に収まるテープが300メートルも長くなりました。薄く巻く工夫と、幅わずか29ナノメートルのヘッドで記録を追う技術を見ていきます。",
+    "Three hundred extra meters fit in the same case. See how a thinner tape makes room and how a reader just 29 nanometers wide can follow a moving track."
+  ],
+  "sources": {
+    "lto": [
+      "https://www.lto.org/lto-10/",
+      "LTO Program, LTO Generation 10 Technology, native capacity and transfer rates"
+    ],
+    "spec": [
+      "https://www.fujifilm.com/jp/ja/business/data-management/datastorage/ltotape/specifications",
+      "富士フイルム「LTOテープ 製品ラインアップ・仕様」世代別の容量、テープ厚、長さ",
+      "Fujifilm, LTO tape specifications by generation (Japanese)"
+    ],
+    "s30": [
+      "https://www.fujifilm.com/jp/ja/news/list/12477",
+      "富士フイルム「LTO Ultrium 10 データカートリッジ」30 TB品の仕様と磁性体（2025年）",
+      "Fujifilm, LTO Ultrium 10, 30 TB media and particle design (2025, Japanese)"
+    ],
+    "s40": [
+      "https://www.fujifilm.com/jp/ja/news/list/13191",
+      "富士フイルム「LTO Ultrium 10（40TB）データカートリッジ」薄層化と使用条件（2026年1月更新）",
+      "Fujifilm, LTO Ultrium 10, 40 TB media and operating conditions (updated January 2026, Japanese)"
+    ],
+    "pat": [
+      "https://patents.google.com/patent/JP2023050106A/en",
+      "特開2023-050106「磁気テープ、磁気テープカートリッジおよび磁気テープ装置」請求項1",
+      "JP2023050106A, Magnetic tapes, magnetic tape cartridges and magnetic tape devices, claim 1 (2023)"
+    ],
+    "ba": [
+      "https://asset.fujifilm.com/www/jp/files/2020-01/bd7d20aff6e511637b41355cd1cf5e89/ff_rd061_all_en.pdf#page=25",
+      "Fujifilm Research & Development 61, comparison of BaFe and metal particles, Table 1 and Fig. 2"
+    ],
+    "sr": [
+      "https://doi.org/10.1109/TMAG.2021.3076868",
+      "S. Furrer et al., 317 Gb/in² Recording Areal Density on Strontium Ferrite Tape, IEEE Transactions on Magnetics 57 (2021), Table I, Figs. 1–4 and Sec. V"
+    ],
+    "ibm": [
+      "https://research.ibm.com/blog/tape-density-record",
+      "IBM Research, Hybrid clouds will rely on magnetic tape for decades to come, capacity projection and track following (2020)"
+    ],
+    "space": [
+      "https://doi.org/10.1002/j.1538-7305.1951.tb03699.x",
+      "R. L. Wallace Jr., The Reproduction of Magnetically Recorded Signals, Bell System Technical Journal 30, 1145–1173 (1951)"
+    ],
+    "fr": [
+      "https://doi.org/10.1109/TMAG.2013.2285523",
+      "J. B. C. Engelen et al., Flat-Profile Tape–Head Friction and Magnetic Spacing, IEEE Transactions on Magnetics 50 (2014)"
+    ],
+    "fu": [
+      "https://datastorage-na.fujifilm.com/news/strontium-ferrite/",
+      "Fujifilm, SrFe particulate tape, perpendicular orientation, dispersion and underlayer (2020)"
+    ]
+  },
+  "ja": [
+    "## 同じ箱に実験画像があと一万枚入る",
+    "大型の顕微鏡で試料の内部を次々に撮る。画像を一枚につき1 GBとすると、三万枚で30 TBになる。翌年、撮影範囲が広がって四万枚になった。棚にもう一箱置く場所をつくるつもりで仕様書を開くと、同じ世代の磁気テープに、30 TBと40 TBの二種類が載っている。増えた一万枚は、どこに収まるのだろう。{lto spec}",
+    "テープを切って断面を見ても、答えはすぐには分からない。厚さを測れば、一巻きの長さを見積もれる。磁性粒子の並びを拡大すれば、短い距離にどれだけ細かく書けるかが見えてくる。ところが、書いたものを読めるかどうかは、動いているテープを見なければ確かめられない。{s40 sr}",
+    "## 厚さを測ると、長さが分かる",
+    "まず、比較の基準を決めよう。データ保存用の規格LTOの第10世代には、100 TBという表示もある。データ量を元の40％に圧縮できると仮定した値だ。既に圧縮した画像がさらに同じ割合で縮むとは限らない。ここでは圧縮を見込まず、1 TBを十進法で一兆バイトと数える。ファイルを管理するための情報も、冒頭の枚数計算からは省いた。{lto}",
+    "富士フイルムのテープを三種類、古い順に並べてみる。幅はどれも12.65 mmだ。第9世代から第10世代の30 TB品へ移ったときと、そこから2026年1月発売の40 TB品へ移ったときとでは、同じ容量増でも事情が違う。表の長さの欄を、いったん指で隠して予想してみてほしい。{spec s30 s40}",
+    "@mtproducts",
+    "厚さが5.2 µmから4.0 µmに減る。この1.2 µmの差が、巻き取ったときに何千回も重なる。巻き終わりの半径をR、芯の半径をrとしよう。巻いたテープを横から見ると、芯を除いた輪の面積は、ほどいて真っすぐにしたテープの長さLに全厚tを掛けたものに等しい。巻きの間に空気が入らず、厚さも変わらないとする。",
+    "=mtroll",
+    "同じ輪に入る長さの比は5.2を4.0で割って1.30倍。実際の長さの比は1,337 mを1,035 mで割って約1.292倍になる。厚さと長さの積を計算しても、5,382 mm²と5,348 mm²で、差は1％に満たない。外から見えない三百メートル分が、厚さの差からほぼ説明できた。{spec}",
+    "@mtwind",
+    "では、増えた10 TBをすべて長さで説明できるだろうか。元の30 TBに長さの比を掛けると約38.75 TBだ。残りの約1.25 TBが気になる。そこで、一メートル当たりに入る公称容量も求めておく。30 TB品で約29.0 GB、40 TB品で約29.9 GB。ここには約3.2％の差がある。{spec}",
+    "## 一本の容量を三つの方向から見る",
+    "一つのトラックに沿って書くビット数を単位長さ当たりb、幅方向に並ぶトラックの本数を単位幅当たりpとする。全幅Wのテープを端から端まで同じ密度で埋めたときのビット数は四つの量の積だ。このうち利用者がデータを置ける割合をηとすると、バイトで表した容量Cは次のようになる。{lto sr}",
+    "=mtbytes",
+    "位置を知らせる模様を入れた領域や、誤り訂正に割くビットが増えると、同じ密度でもηは小さくなる。先ほどの3.2％は、幅が同じだから、二つの密度とηを合わせた変化だ。仕様表には公称容量の丸めも含まれうる。粒子があと3.2％小さくなった、と読み替える根拠はない。{spec sr}",
+    "対照的なのが、長さも厚さも同じ18 TB品と30 TB品だ。一メートル当たりの容量は約17.4 GBから約29.0 GBへ増えた。メーカーは面記録密度を約1.7倍に高めたと説明している。一列に並ぶビットを増やすこと、列の間隔を詰めることが、ここで効いてくる。{spec s30}",
+    "この二つを結び付けるのが、磁性層を支えるフィルムだ。薄くして長く巻けても、引っ張ったときに幅が変われば、トラック全体が動く。例えば幅が百万分の十だけ変わると、幅12.65 mmの両端の間隔は約127 nm変わる。これは仮に与えたひずみである。一方の端を基準にした距離の変化と、ヘッドが追いかけた後に残るずれとは分けて考えたい。{spec sr}",
+    "@mtlayers",
+    "全厚には、磁性粒子を含む記録層も、表面の形を整える下地も、支持体も含まれる。どの層をどれほど薄くしたかは、全厚からは決まらない。例えば記録層だけをむやみに薄くすれば、同じ面積で磁気信号を出す粒子の数が減ってしまう。そもそもなぜ、粒子を小さくすることが役立つのか。{sr fu}",
+    "## 一粒を小さくして、数を稼ぐ",
+    "ある向きに磁化した小さな区画を、一度に読み取る。粒子の向きや位置に少しずつばらつきがあると、同じつもりで書いた区画ごとに出力が揺れる。磁化の向きが切り替わる境界も、粒子の並びに沿ってでこぼこする。境界の位置が揺れると、どこで次のビットに移ったかが曖昧になる。{ba sr}",
+    "平均を取る効果だけを見積もろう。独立に寄与する粒子がN個あり、一個の信号の平均をμ、標準偏差をσとする。総和の平均はN倍、分散もN倍になる。標準偏差は分散の平方根なので、総和Sの平均に対する揺らぎの割合は次のように減っていく。",
+    "=mtnoise",
+    "粒子が百個から四百個に増えれば相対的な揺らぎは半分になる。逆に、一つの区画の面積を半分にすると、同じ厚さ、同じ充填率では粒子の数も半分になる。一粒の体積も半分にできれば、ようやく元の個数を保てる。粒子が塊になって一緒に向きを変えると、この見積もりは楽観的になる。分散剤で一粒ずつ離す工程にも意味がある。{fu sr}",
+    "細長い鉄コバルト合金の粒子は、長軸に沿って磁化しやすい。形によって、磁化の向きがつくる反磁場の強さが変わるからだ。小さくなると針のような形を保ちにくい。これに対して六方晶のバリウムフェライトでは、結晶そのものに磁化しやすい軸がある。板状の粒子でも、板面に垂直な軸に磁化をそろえられる。{ba}",
+    "第10世代の市販品について、富士フイルムはバリウムフェライトとストロンチウムフェライトの双方で培った粒子設計技術を組み合わせたと説明する。二種類の粉を混ぜたという意味に取ってよいか、発表文からは判断できない。粒子の寸法と磁気特性が一緒に公表された研究試料を見てみよう。{s30 s40}",
+    "## 体積が半分近くになっても磁化は残るか",
+    "IBMと富士フイルムの研究チームが2021年に報告した試作テープでは、ストロンチウムフェライト粒子の体積は950 nm³だった。比較用の市販テープに使われたバリウムフェライト粒子は1,700 nm³。約44％減ったのは体積で、相似形なら長さの比は体積比の立方根、約0.82になる。{sr}",
+    "前節のハードディスクと同じ問いが戻ってくる。粒子が小さくなると、熱で磁化が反転しないだろうか。磁化を容易な方向から外すのに必要な単位体積当たりのエネルギーをK、粒子体積をV、絶対温度をT、ボルツマン定数をkとする。一粒の内部で磁化が一様に回転すると仮定し、外部磁場がないとき、障壁の高さを熱エネルギーで割った値がΔだ。{sr}",
+    "=mtstable",
+    "研究チームが求めた試作粒子のΔは64だった。同じ論文の表には、粒子の磁化を反転させるのに必要な磁場の目安となる保磁力も載っている。比較用の粒子の197 kA/mに対して試作粒子は208 kA/m。体積を四割以上減らしても、保磁力は保たれていた。{sr}",
+    "ここで同じ材料のまま、仮にもう一度だけ体積を半分にする。Kと温度が同じならΔは32まで下がる。熱で障壁を越える頻度には、Δに負号を付けた指数関数が効く。体積を半分にすると反転の頻度は二倍、という程度の変化では済まない。{sr}",
+    "この数字をそのまま保存年数に直すのも危うい。小さな粒子が多い側に分布の裾が伸びれば、そこから先に信号が失われる。隣の粒子の磁場も加わる。実際の記録で確かめたいのは、時間とともにどの波長の信号がどれだけ弱り、訂正しきれない誤りがどこに集まるかだ。{sr}",
+    "## 横にはみ出さず、縦には離れず",
+    "試作テープを走らせて読み取る実験では、幅29 nmのトンネル磁気抵抗素子を使った。走行方向には一インチ当たり70万2千ビット。25.4 mmをこの数で割ると、一ビットに割り当てられる長さは約36.2 nmになる。それとは独立に、横方向のずれも測っている。{sr}",
+    "テープ上にあらかじめ入れた位置の目印を読み、ヘッドを左右に動かして追いかける。これをサーボ制御という。秒速1.2～4.1 mの範囲で、追いかけた後の位置誤差信号の標準偏差は最大3.18 nmだった。大きく外れる瞬間があっても、標準偏差だけではその頻度まで分からない。{sr ibm}",
+    "@mttrack",
+    "トラックの両側に、どれだけ余裕を取ればよいだろう。書くときと読むときのずれが独立で、標準偏差がどちらも同じなら、相対的なずれの分散は二倍になる。著者らが用いた基準では、左右それぞれに、この相対ずれの標準偏差の三倍を見込む。3.18 nmを3.2 nmに丸め、二の平方根と三を掛けると片側約13.6 nmだ。{sr}",
+    "幅29 nmの読み取り素子の左右にこの余裕を足すと、必要な幅は約56.2 nmになる。幅方向には一インチ当たり約45万2千本。先ほどの線密度と掛けると、一平方インチ当たり約3,170億ビットになる。IBMが発表した一巻約580 TBは、この密度を使った容量の見通しだ。実験で線密度を決める際に評価したのは、測った信号をソフトウェアで復号した段階のバイト誤り率で、値は2.8％だった。誤り訂正を経て利用者が読み戻すファイルの誤り率とは違う。{sr ibm}",
+    "横にずれなくても、上下に離れるだけで読み取りにくくなる。磁化の向きが短い周期で交互に入れ替わると、隣り合う部分から出る磁場は遠くで打ち消し合う。記録面から離れるにつれて、細かい模様ほど先に見えなくなるのはこのためだ。{space}",
+    "波長λの正弦波成分について、ヘッドと磁性層の実効距離がさらにdだけ増えたときの再生振幅Aを、元の振幅と比べよう。面の外に電流がない領域で、磁場の空間的な波は、波数が大きいほど急に減衰する。他の条件をそろえたときの距離による損失を表すのが次の式だ。{space}",
+    "=mtgap",
+    "@mtloss",
+    "距離が5 nm増えると、波長100 nmの成分は元の約73％、50 nmの成分は約53％になる。50 nmの側は、100 nmの側の振幅比を二乗した値だ。どちらもヘッドを同じだけ動かしたのに、短い波長の側では半分近くを失う。ここでの波長は磁化の模様が一周する長さで、一ビットの長さとは区別している。{space}",
+    "## 表面を滑らかにすれば、よく滑るか",
+    "試作テープの研究では、磁性層の下地を滑らかにした。原子間力顕微鏡で40 µm四方を調べると、平均粗さは比較試料の2.0 nmに対し、試作では1.1 nmだった。光干渉計でより広い範囲を見ると、それぞれ1.1 nmと0.7 nmになる。凹凸のどの細かさまで測るかによって、同じ面でも値が違う。{sr}",
+    "平均粗さが0.9 nm減ったから、操作図の距離をそのまま0.9 nm縮めてよいわけではない。走っているテープとヘッドの間には空気が入り、ところどころで突起が触れる。平らにした結果、触れ合う面積が増えれば、摩擦が増すことさえある。{fr}",
+    "エンゲレンらは粗さの違う二種類のテープで、摩擦と磁気的な距離を一緒に測った。張力とヘッドへの巻き付け角をそろえると、滑らかなテープの方が摩擦は大きかった。ところが、同じ摩擦力になる条件で比べると、滑らかな方がヘッドに近づけた。何を一定にするかで、表面の良しあしの判断が変わる。{fr}",
+    "公開特許には、32 ℃、相対湿度80％の下で、ヘッドの傾きを四通りに変えたときの摩擦力のばらつきまで規定した例がある。これは発明を評価する条件で、市販品に勧める使い方とは違う。40 TB品の使用推奨条件を見ると、湿度80％まで使えるのは15～25 ℃で、35 ℃では47％までとなっている。{pat s40}",
+    "実験画像を保存した後、短い波長の信号だけが弱っていたら、何を測ろうか。保存用とは別の試験用テープに、二つの波長の信号を交互に並べて記録し、張力を変えてから元に戻す。再生回路の利得を固定し、摩擦と位置ずれも同時に記録する。二つの振幅比に先ほどの二乗の関係が現れ、張力を戻すと振幅も戻るなら、実効距離が変わったという説明を支持する。{space fr}",
+    "一方、弱いまま残る場所は、同じ場所を繰り返し読んだときに誤りが集中するか調べたい。棚に収まる画像の枚数を増やすには、薄く長く巻く技術と、一度書いた細かな模様のすぐそばを、何度でも同じように通る技術が要る。",
+    "では、記録面に触れず、離れたところから光を当てて読む場合には、何が細かな模様を見分ける手掛かりになるのだろう。次は書き換え型の光ディスクで、同じ材料の中にできる明暗の正体を探る。"
+  ],
+  "en": [
+    "## Another ten thousand images in the same box",
+    "A large microscope takes one image after another through the depth of a specimen. At 1 GB per image, 30,000 images occupy 30 TB. Next year the field of view expands and the count rises to 40,000. Just as you start clearing shelf space for another cartridge, you notice two entries in the specifications for the same generation of magnetic tape. One holds 30 TB, the other 40 TB. Where do the extra ten thousand images go?{lto spec}",
+    "A cross section of the tape offers only part of the answer. Thickness gives an estimate of the length that fits on a reel. A closer look at the magnetic particles suggests how closely the data can be spaced. To find out whether the drive can read them back, we need to watch the tape move.{s40 sr}",
+    "## Measuring thickness to predict length",
+    "First, which capacity should we compare? You may have seen a figure of 100 TB for the tenth generation of the LTO data tape format. That assumes the data can be compressed to 40% of their initial size. Images that have already been compressed may yield little further saving. We will use native capacity, count a terabyte as a trillion bytes and ignore file management overhead in our image count.{lto}",
+    "Here are three Fujifilm tapes in order of introduction. All three are 12.65 mm wide. The step from generation nine to the 30 TB version of generation ten has a different explanation from the step to the 40 TB version released in January 2026. Try covering up the length column and predicting the values.{spec s30 s40}",
+    "@mtproducts",
+    "Thickness drops from 5.2 µm to 4.0 µm. The difference of 1.2 µm accumulates over thousands of turns. Let R be the outer radius of the full reel and r the radius of the hub. Viewed along the axis, the tape occupies a ring. Its area equals the length L of the unwound strip times its total thickness t, assuming no trapped air and no change in thickness.",
+    "=mtroll",
+    "Divide 5.2 by 4.0 to predict a length ratio of 1.30 for the same ring. The actual ratio, 1,337 m divided by 1,035 m, is about 1.292. Multiplying thickness by length gives 5,382 mm² and 5,348 mm², less than 1% apart. Thickness alone accounts remarkably well for the extra three hundred meters hidden inside the case.{spec}",
+    "@mtwind",
+    "Does length account for all 10 additional terabytes? Multiplying the original 30 TB by the length ratio gives about 38.75 TB, leaving about 1.25 TB unexplained. Dividing rated capacity by length gives about 29.0 GB per meter for the 30 TB cartridge and 29.9 GB per meter for the 40 TB cartridge. The difference is about 3.2%.{spec}",
+    "## Three dimensions of capacity",
+    "Let b denote the number of bits per unit length along a track and p the number of tracks per unit width. Four quantities multiply to give the bit count if the entire width W and length are filled at uniform density. With a fraction η available for user data, the capacity C in bytes is given by the following expression.{lto sr}",
+    "=mtbytes",
+    "At a given density, allocating more space to position markers or more bits to error correction reduces η. With the width fixed, the 3.2% difference reflects the combined effect of both densities and η. Rated capacities may also be rounded. It tells us very little about how much smaller the particles might have become.{spec sr}",
+    "Now compare the 18 TB and 30 TB tapes. Length and thickness stay the same, yet capacity per meter rises from about 17.4 GB to 29.0 GB. The manufacturer reports a roughly 1.7-fold increase in areal density. Two ways to raise it are to fit more bits along each track and to pack tracks closer together.{spec s30}",
+    "The film supporting the magnetic layer connects these two parts of the story. A thinner tape gives us more length, but any change in width under tension moves tracks sideways. For example, a hypothetical strain of ten parts per million changes the distance between the edges of a 12.65 mm tape by about 127 nm. The change in distance measured from one edge is distinct from the residual error after the head follows the moving track.{spec sr}",
+    "@mtlayers",
+    "Total thickness includes the recording layer containing the particles, the underlayer that helps shape the surface and the support film. It tells us little about how much each layer has changed. Simply thinning the recording layer would leave fewer particles contributing to the signal from a given area. Why, then, would we want smaller particles?{sr fu}",
+    "## Smaller particles make room for more of them",
+    "Consider a small patch magnetized in one direction. Slight variations in particle position and orientation produce different signals from nominally identical patches. The boundary between opposite magnetizations also weaves around individual particles. The more its position varies, the harder it is to tell where one bit gives way to the next.{ba sr}",
+    "To isolate the effect of averaging, take N independent contributions, each with mean μ and standard deviation σ. Both the mean and the variance of the sum S grow in proportion to N. Standard deviation is the square root of variance, so the relative fluctuation falls as follows.",
+    "=mtnoise",
+    "Going from one hundred to four hundred particles halves the relative fluctuation. Conversely, halving the area at fixed thickness and packing fraction halves the particle count. Halving the volume of each particle just restores the original count. If particles form clusters that reverse together, this estimate becomes optimistic. A dispersant that keeps particles apart has a direct role in noise control.{fu sr}",
+    "An elongated iron–cobalt particle is easy to magnetize along its long axis. Its shape makes the demagnetizing field depend strongly on the direction of magnetization. Maintaining the needle shape becomes difficult as the particles shrink. Hexagonal barium ferrite has an easy axis built into the crystal. Even platelets can be magnetized along an axis perpendicular to their broad faces.{ba}",
+    "For its commercial tenth-generation tapes, Fujifilm describes combining particle design techniques developed for both barium and strontium ferrite. That statement alone cannot tell us whether two powders are physically mixed. For dimensions and magnetic properties measured together, we can turn to a research sample.{s30 s40}",
+    "## Will the magnetization survive a near halving of volume?",
+    "In a prototype reported by IBM and Fujifilm in 2021, the strontium ferrite particles had a volume of 950 nm³. The barium ferrite particles in the commercial reference tape measured 1,700 nm³. The decrease of about 44% applies to volume. For geometrically similar particles the ratio of linear dimensions would be the cube root of the volume ratio, about 0.82.{sr}",
+    "Here we meet the question raised by hard drives in the previous article. Can heat reverse a smaller particle? Let K be the energy per unit volume required to rotate the magnetization away from its easy axis, V the particle volume, T the absolute temperature and k the Boltzmann constant. For uniform rotation within a uniaxial particle in zero applied field, Δ is the barrier in units of thermal energy.{sr}",
+    "=mtstable",
+    "The researchers obtained a value of 64 for Δ in the prototype particles. Their table also lists coercivity, a measure of the field needed to reverse magnetization. It was 197 kA/m for the reference particles and 208 kA/m for the prototype. The particles retained their coercivity despite losing over 40% of their volume.{sr}",
+    "Imagine halving the volume once more with the same material. At fixed K and temperature, Δ would fall to 32. The rate of thermally activated reversal contains an exponential with a negative Δ in the exponent. Halving the volume can therefore change the rate by far more than a factor of two.{sr}",
+    "It would be risky to convert this number straight into years on a shelf. A tail of very small particles in the size distribution could lose its contribution early. Neighboring particles also exert magnetic fields. On a recorded tape we would want to track signal loss at different wavelengths over time and locate clusters of errors that exceed the capacity of the correction code.{sr}",
+    "## Staying on track and close to the surface",
+    "The prototype was read in motion with a 29 nm wide tunneling magnetoresistive sensor. Along the direction of motion, the researchers recorded 702,000 bits per inch. Dividing 25.4 mm by that count gives about 36.2 nm per bit. They also measured lateral motion in a separate experiment.{sr}",
+    "The drive reads position marks prerecorded on the tape and shifts the head sideways to follow them. This feedback process is called servo control. At speeds from 1.2 to 4.1 m/s, the largest standard deviation of the residual position error signal was 3.18 nm. A standard deviation alone tells us little about how often unusually large excursions occur.{sr ibm}",
+    "@mttrack",
+    "How much clearance do we need on either side? If writing and reading have independent positioning errors with equal standard deviations, their relative displacement has twice the variance of either one. The criterion used by the authors allows three standard deviations of relative displacement on each side. Round 3.18 nm to 3.2 nm and multiply by the square root of two and then by three. That gives about 13.6 nm per side.{sr}",
+    "Adding this clearance on both sides of the 29 nm reader yields about 56.2 nm per track, or roughly 452,000 tracks per inch. Multiplication by the linear density gives about 317 billion bits per square inch. IBM projected about 580 TB per cartridge from this density. To assess linear density, the team used software to detect data from measured signals. The byte error rate at that stage was 2.8%. The error rate in files returned to a user after error correction is a separate quantity.{sr ibm}",
+    "Even with perfect lateral tracking, moving the reader away from the surface makes reading harder. Where the magnetization alternates over a short distance, the magnetic fields of neighboring regions tend to cancel at a distance. Fine detail fades first as we move away.{space}",
+    "Take a sinusoidal component with wavelength λ. Compare its readback amplitude A after an additional separation d to its original amplitude. In the current-free space above the medium, field components with a larger spatial wave number decay faster with distance. With everything else held fixed, the spacing loss takes a particularly simple form.{space}",
+    "=mtgap",
+    "@mtloss",
+    "An extra 5 nm leaves about 73% of the original amplitude at a wavelength of 100 nm and about 53% at 50 nm. The ratio at 50 nm is the square of the ratio at 100 nm. The same head motion costs nearly half the signal at the shorter wavelength. Wavelength here means a full repeat of the magnetic pattern. A bit interval can be shorter.{space}",
+    "## Will a smoother surface slide more easily?",
+    "The prototype designers smoothed the underlayer beneath the magnetic coating. Atomic force microscopy over a 40 µm square gave a mean roughness of 2.0 nm on the reference tape and 1.1 nm on the prototype. Optical interferometry over a larger area gave 1.1 nm and 0.7 nm, respectively. The roughness of a particular surface depends on the range of feature sizes sampled.{sr}",
+    "A reduction of 0.9 nm in mean roughness does not imply a 0.9 nm reduction in the spacing used in the interactive figure. Air enters the gap as the tape runs, and asperities touch the head at scattered points. Smoothing the surface can enlarge the area in contact and even increase friction.{fr}",
+    "Engelen and colleagues measured both friction and magnetic spacing on two tapes with different roughnesses. At fixed tension and wrap angle around the head, the smoother tape generated more friction. When compared at equal friction, however, the smoother tape ran closer to the head. Which surface performs better depends on what we hold constant.{fr}",
+    "One published patent application even specifies how much friction may vary across four head angles at 32 °C and 80% relative humidity. These are test conditions for the invention. The operating recommendations for the 40 TB product allow 80% humidity at 15 to 25 °C and set a limit of 47% at 35 °C.{pat s40}",
+    "Suppose only the shorter wavelengths weaken after we archive our images. What should we measure? On a separate test tape, alternate sections recorded at two wavelengths. Change the tension and then restore it. Hold the readout gain fixed and record friction and position error as well. If the amplitude ratios follow the square relationship and both amplitudes recover when tension is restored, the evidence favors a change in effective spacing.{space fr}",
+    "Where the loss persists, repeated reads can reveal whether errors cluster in the same places. Fitting more images on a shelf takes a thinner, longer strip and the ability to follow a fine pattern at very close range on pass after pass.",
+    "What if we could stand back and read the pattern with light, without touching the recording surface? In the next article we look at the origin of bright and dark regions in a single material on a rewritable optical disc."
+  ],
+  "figures": {
+    "mtproducts": {
+      "kind": "table",
+      "title": [
+        "長さが変わったのはどの世代か",
+        "When did the tape get longer?"
+      ],
+      "args": [
+        [
+          "規格|Format",
+          "容量|Native",
+          "全厚|Thick.",
+          "長さ|Length"
+        ],
+        [
+          [
+            "LTO-9",
+            "18 TB",
+            "5.2 µm",
+            "1,035 m"
+          ],
+          [
+            "LTO-10",
+            "30 TB",
+            "5.2 µm",
+            "1,035 m"
+          ],
+          [
+            "LTO-10",
+            "40 TB",
+            "4.0 µm",
+            "1,337 m"
+          ]
+        ]
+      ],
+      "caption": [
+        "富士フイルムの非圧縮時の仕様。テープ幅はすべて12.65 mm。",
+        "Fujifilm specifications without compression. All tapes are 12.65 mm wide."
+      ],
+      "refs": "spec s30 s40"
+    },
+    "mtwind": {
+      "kind": "diagram",
+      "title": [
+        "同じ太さに巻いた二本のテープ",
+        "Two reels with the same outer radius"
+      ],
+      "caption": [
+        "輪の面積が同じなら、薄い方が多く巻ける。巻き数と厚さは模式的に示した。下の棒の長さは製品仕様の比。",
+        "A thinner strip fits more turns into the same ring. Turns and thickness are schematic. Bars follow the ratio of listed lengths."
+      ],
+      "refs": "spec"
+    },
+    "mtlayers": {
+      "kind": "diagram",
+      "title": [
+        "磁性層の下にも、表面を整える層がある",
+        "A layer beneath the particles shapes the surface"
+      ],
+      "caption": [
+        "走行方向に沿った試作テープの断面。板状粒子の磁化が記録面に垂直な場合。粒子とすき間は拡大し、裏面の層は省略した。",
+        "Lengthwise section of a prototype with platelet magnetization normal to the tape. Particles and gap enlarged. Back coating omitted."
+      ],
+      "refs": "sr fu"
+    },
+    "mttrack": {
+      "kind": "diagram",
+      "title": [
+        "位置のずれを見込んで幅を決める",
+        "Allowing for positioning error"
+      ],
+      "caption": [
+        "テープを上から見た図。中央の一列を拡大し、読み取り素子と左右の余裕を幅の比に合わせて示した。試作機の値。",
+        "Top view. One track is enlarged to show the relative widths of the reader and the margins in the prototype calculation."
+      ],
+      "refs": "sr"
+    },
+    "mtloss": {
+      "kind": "trial",
+      "title": [
+        "あと何ナノメートル離れると、信号は半分になるか",
+        "How much extra spacing halves the signal?"
+      ],
+      "args": [
+        "距離の増加|Extra spacing",
+        0,
+        20,
+        0.5,
+        5
+      ],
+      "caption": [
+        "元の再生振幅を100％とする。磁化や姿勢、読み取り回路は一定とし、波長だけを変えて比較した。",
+        "Each initial amplitude is 100%. Magnetization, alignment and electronics are fixed across the two wavelengths."
+      ],
+      "refs": "space"
+    }
+  }
+}

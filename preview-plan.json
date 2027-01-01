@@ -448,9 +448,11 @@
           "ガラスの中に書いた記録は、何年読めるのか"
         ],
         "articles": [
-          "memory-heat-assisted-recording"
+          "memory-heat-assisted-recording",
+          "memory-magnetic-tape"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01"
         ]
       },

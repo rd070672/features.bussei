@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'mtloss':{
+   const a=Math.exp(-2*Math.PI*v/100),b=a*a
+   return [[v+' nm',(a*100).toFixed(1)+'%',(b*100).toFixed(1)+'%'],[a*100,b*100]]
+  }
   case 'hmdiam':{
    const a=4.5e6*Math.PI*v*v*6e-27/(4*1.380649e-23*300),b=2*a/3
    return [[v.toFixed(1)+' nm',a.toFixed(1),b.toFixed(1)],[a/3.3,b/3.3]]

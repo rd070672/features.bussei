@@ -22,6 +22,11 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ mtroll:i('L')+i('t')+eq+i('π')+br(sq(i('R'))+minus+sq(i('r'))),
+ mtbytes:i('C')+eq+frac(i('η')+i('L')+i('W')+i('b')+i('p'),n(8)),
+ mtnoise:frac(sub('σ','S'),sub('μ','S'))+eq+frac(i('σ'),i('μ')+sqrt(i('N'))),
+ mtstable:i('Δ')+eq+frac(i('K')+i('V'),i('k')+i('T')),
+ mtgap:frac(i('A')+br(i('d')),i('A')+br(n(0)))+eq+exp(minus+frac(two+i('π')+i('d'),i('λ'))),
  hmenergy:i('E')+br(i('θ'))+eq+i('K')+i('V')+sq(i('sin'))+i('θ'),
  hmstable:i('Δ')+eq+frac(i('K')+i('V'),i('k')+i('T')),
  hmvolume:i('V')+eq+frac(i('π')+sq(i('d'))+i('h'),n(4)),
@@ -220,6 +225,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ mtloss:[['λ = 100 nm','0','100%'],['λ = 50 nm','0','100%']],
  hmdiam:[['4.5 MJ/m³','0','330'],['3.0 MJ/m³','0','330']],
  drtime:[['ν₁ = 0.11','0','230 kΩ'],['ν₂ = 0.04','0','230 kΩ']],
  pctemp:[['τ = 0.5 ns','300 K','900 K'],['τ = 2 ns','300 K','900 K']],

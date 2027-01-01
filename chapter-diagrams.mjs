@@ -1289,7 +1289,36 @@ function hmWidth(c){
   line(29,181,401,181,navy,2)
 }
 
+function mtWind(c){
+ const reel=(x,k)=>dot(x,102,68,pale)+series(k?13:10,j=>'<circle cx="'+x+'" cy="102" r="'+(68-j*(k?3.6:4.7))+'" fill="none" stroke="'+(k?sea:purple)+'" stroke-width="2"/>')+
+  dot(x,102,21,navy)+dot(x,102,8,'#fff')+label(x,21,k?'4.0 µm':'5.2 µm',k?sea:purple,18)
+ return reel(105,0)+reel(325,1)+series(2,j=>{
+  const y=196+35*j
+  return label(16,y+17,j?'40 TB':'30 TB',navy,16,'start')+box(83,y,j?324:251,24,j?sea:purple,3)+
+   label(94,y+17,j?'1,337 m':'1,035 m','#fff',16,'start')
+ })
+}
+function mtLayers(c){
+ return box(128,9,174,54,navy)+label(215,42,c('読み取りヘッド','Read head'),'#fff',17)+
+  line(125,63,69,63,navy,1.5,guide)+arrow(88,64,88,104,warm,2)+
+  label(101,88,c('すき間','Gap'),warm,15,'start')+arrow(286,86,401,86,sea,2.8)+label(267,91,c('走行','Motion'),sea,16,'end')+
+  box(17,106,396,46,pale,0)+series(10,j=>{
+   const x=37+j*39.5,a=j<5
+   return box(x-16,119,32,19,a?sea:purple,4)+arrow(x,a?146:111,x,a?111:146,navy,2.6)
+  })+box(17,152,396,32,'#f5d9bf',0)+label(215,174,c('非磁性の下地','Nonmagnetic underlayer'))+
+  box(17,184,396,45,'#c0d1e1',0)+label(215,212,c('支持フィルム','Support film'),navy,17)
+}
+function mtTrack(c){
+ return series(3,j=>box(134+j*56,6,50,77,j===1?sea:pale,3))+
+  arrow(158,17,158,74,navy,2.4)+label(122,49,c('走行方向','Motion'),navy,16,'end')+
+  box(202,36,26,30,warm,2)+line(190,84,25,144,navy,1.5,guide)+line(240,84,405,144,navy,1.5,guide)+
+  label(215,128,'56.2 nm',navy,18)+box(25,145,380,49,'#f7dacb',3)+box(117,145,196,49,sea,2)+
+  label(215,175,'29 nm','#fff',18)+label(71,175,'13.6',warm,16)+label(359,175,'13.6',warm,16)+
+  label(215,220,c('読み取り幅','Reader'),sea)+label(71,220,c('余裕','Margin'),warm)+label(359,220,c('余裕','Margin'),warm)
+}
+
 const views={
+ mtwind:[mtWind,273],mtlayers:[mtLayers,238],mttrack:[mtTrack,238],
  hmgrain:[hmGrain,259],hmhill:[hmHill,255],hmlayer:[hmLayer,238],hmwindow:[hmWindow,278],hmwidth:[hmWidth,224],
  drpair:[drPair,251],drcontact:[drContact,279],drbond:[drBond,249],
  pcplug:[pcPlug,247],pcpulse:[pcPulse,289],pcrim:[pcRim,246],

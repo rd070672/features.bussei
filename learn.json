@@ -738,5 +738,10 @@
     ["fig-hmdiam","磁石の粒を小さくすると何が失われますか。","What changes when magnetic grains shrink?"],
     ["fig-hmwindow","冷える途中で磁場が効く時間を探ります。","Find when the field can write a cooling grain."],
     ["fig-hmwidth","記録幅が同じでも隣の温度は違います。","Tracks of equal width can heat their neighbors differently."]
+  ],
+  "memory/magnetic-tape": [
+    ["fig-mtwind","厚さから一巻きの長さを見積もります。","Estimate the length on a reel from tape thickness."],
+    ["fig-mttrack","トラックの左右にはどれだけ余裕が要りますか。","How much clearance does a track need on each side?"],
+    ["fig-mtloss","距離を変えて二つの波長の信号を比べます。","Vary the gap and compare two recorded wavelengths."]
   ]
 }
