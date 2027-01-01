@@ -5,7 +5,7 @@
     ["section-2","材料の構成比だけで機体の軽量化を測れるでしょうか。","What else is needed to turn material shares into weight savings?"]
   ],
   "alloy-space": [
-    ["figure","等原子比に近い合金の記録を数えます。","Count records near an equiatomic alloy composition."],
+    ["figure","合金の記録53件のうち、等原子比に近い組成を数えます。","Count records near an equiatomic alloy composition."],
     ["section-1","5元素すべての組成に許容範囲を設け、近い合金を選びます。","Apply a tolerance to all five element fractions to identify nearby compositions."],
     ["section-2","組成図の空白を調べる際に、加工法と試験温度も確認します。","Check processing history and test temperature before treating a gap as unexplored."]
   ],
@@ -15,44 +15,44 @@
     ["section-2","アルミ再生の所要エネルギーを地域と調査年で比べます。","Check where and when recycling energy figures were measured."]
   ],
   "batteries": [
-    ["figure","正極の化学式をもとに、元素ごとの質量を求めます。","Use a cathode formula to find the mass of each element."],
+    ["figure","正極の化学式と原子量から、各元素が占める質量を求めます。","Use a cathode formula to find the mass of each element."],
     ["section-1","正極材の「811」が示す原子数の比を質量比に換算します。","What does the 811 in a cathode name mean for atom counts and masses?"],
-    ["section-2","同じ航続距離で電池を比べる条件を整理します。","Which assumptions must match when comparing batteries for the same range?"]
+    ["section-2","航続距離の等しい電気自動車で、電池を比べる条件を整理します。","Which assumptions must match when comparing batteries for the same range?"]
   ],
   "bit-density": [
-    ["figure","1ビットの面積を正方形の辺の長さに換算します。","Convert recording density into an area and a length per bit."],
+    ["figure","1ビットの記録面積を、同じ面積の正方形の一辺に換算します。","Convert recording density into an area and a length per bit."],
     ["section-1","トラックの幅と記録の間隔から、ビットの形を調べます。","Use track width and recording pitch to reconstruct a bit’s shape."],
-    ["section-2","磁性粒子が小さいほど熱に弱くなる理由を探ります。","Why does heat threaten stored data as magnetic grains shrink?"]
+    ["section-2","小さな磁性粒子ほど熱で記録が消えやすい理由を探ります。","Why does heat threaten stored data as magnetic grains shrink?"]
   ],
   "byproducts": [
     ["section-1","銅の増産とテルルの供給が連動しない理由を探ります。","Why can tellurium production lag behind growth in copper output?"],
-    ["section-2","原料の濃度と回収率から副産物の量を求めます。","Calculate by-product yield from feed concentration and recovery."],
+    ["section-2","原料中のテルル濃度と回収率から、取り出せる量を求めます。","Calculate by-product yield from feed concentration and recovery."],
     ["section-3","回収したテルルから作れる太陽電池材料の量を求めます。","How much cadmium telluride can be made from the recovered metal?"]
   ],
   "carbon-fiber": [
     ["section-1","炭素繊維の伸びにくさと、切れるまでに耐える力を区別します。","Distinguish a fibre’s resistance to stretching from the load it withstands before breaking."],
-    ["section-2","同じ長さと重さにそろえて、繊維の性能を比べます。","Compare fibres at equal mass and length."],
+    ["section-2","長さと質量をそろえた炭素繊維で、強さと伸びにくさを比べます。","Compare fibres at equal mass and length."],
     ["section-3","炭素化の途中で繊維を引くと、弾性率はどう変わるでしょうか。","How does tension during carbonisation affect the elastic modulus?"]
   ],
   "chip-scaling": [
-    ["figure","初期のCPU「4004」と比べて素子数は何倍でしょうか。","Measure growth in transistor count relative to an early microprocessor."],
+    ["figure","CPU「4004」からトランジスタ数は何倍に増えましたか。","Measure growth in transistor count relative to an early microprocessor."],
     ["section-1","製造寸法が同じでも、チップのトランジスタ数は異なります。","Chips made at the same process node can have different transistor counts."],
     ["section-2","ゲートが平面から立体になると電流制御はどう変わりますか。","How did a three-dimensional gate change control of the current?"]
   ],
   "data-bias": [
-    ["figure","結晶系ごとの収録件数と物性の平均値を見比べます。","Compare record counts with mean properties across crystal systems."],
-    ["section-1","収録条件が物性値の分布に与える影響を調べます。","How do selection criteria shape a materials database?"],
+    ["figure","結晶系ごとに、収録件数と体積弾性率の平均値を比べます。","Compare record counts with mean properties across crystal systems."],
+    ["section-1","収録する物質の選び方が物性値の分布に与える影響を調べます。","How do selection criteria shape a materials database?"],
     ["section-2","結晶系を同じ重みで扱うと、どの平均値が変わるでしょうか。","Which averages change when each crystal system carries equal weight?"]
   ],
   "discovery": [
     ["section-1","合成実験の回数と、狙った物質の数を分けて成功率を読みます。","How do experimental runs and target compounds give different success rates?"],
-    ["section-2","目的の結晶を含む試料と単一相の試料を区別します。","Detecting a target crystal does not establish that the sample is phase pure."],
+    ["section-2","目的の結晶を含む試料と、その結晶だけの試料を区別します。","Detecting a target crystal does not establish that the sample is phase pure."],
     ["section-3","AIが安定と予測した38万件は何を数えた値でしょうか。","What did the 380,000 structures predicted to be stable by GNoME represent?"]
   ],
   "electrolysis": [
     ["figure","水電解装置が必要とする金属の量と水素の生産速度を求めます。","Estimate metal requirements and the rate of hydrogen production."],
-    ["section-1","イリジウムと白金はどちらの電極で働くでしょうか。","Which electrode uses iridium and which uses platinum?"],
-    ["section-2","触媒の使用量と水素の生産速度を区別します。","Distinguish catalyst inventory from hourly hydrogen output."]
+    ["section-1","水電解で白金とイリジウムが働く電極をそれぞれ確認します。","Which electrode uses iridium and which uses platinum?"],
+    ["section-2","装置に使う触媒の質量と、毎時生産する水素の質量を区別します。","Distinguish catalyst inventory from hourly hydrogen output."]
   ],
   "element-history": [
     ["section-1","1869年までに何種類の元素が発見されたかを数えます。","How many elements were known when the periodic table appeared?"],
@@ -60,12 +60,12 @@
     ["section-3","元素の発見が認められる時期と名前が決まる時期を区別します。","Why can recognition of a discovery and naming an element fall in different years?"]
   ],
   "energy-product": [
-    ["section-1","減磁曲線上の面積から最大エネルギー積を求めます。","Find the maximum energy product from a rectangle on the demagnetisation curve."],
-    ["section-2","磁石の残留磁束密度の20年間の変化を比べます。","Compare the remanence of magnets made twenty years apart."],
+    ["section-1","減磁曲線に描いた長方形の面積から最大エネルギー積を求めます。","Find the maximum energy product from a rectangle on the demagnetisation curve."],
+    ["section-2","1984年と2004年の永久磁石で残留磁束密度を比べます。","Compare the remanence of magnets made twenty years apart."],
     ["section-3","結晶粒の磁化しやすい向きをそろえる効果を調べます。","How does aligning the grains’ easy axes improve a magnet?"]
   ],
   "ev-minerals": [
-    ["section-1","黒鉛の有無で鉱物使用量の倍率が変わります。","How does including graphite change the ratio of mineral requirements?"],
+    ["section-1","黒鉛の有無で電気自動車と従来車の鉱物使用量の比が変わります。","How does including graphite change the ratio of mineral requirements?"],
     ["section-2","電気自動車の部品をたどり、銅と希土類の役割を比べます。","Locate copper and rare earths in an electric car and compare their roles."],
     ["section-3","実際に売れた車の電池と、試算の前提を照らし合わせます。","How well does a model vehicle represent the battery mix in cars sold?"]
   ],
@@ -75,7 +75,7 @@
     ["section-7","電流が半減した夜間の損失を、冷却分も含めて求めます。","How do total losses change when the current halves at night?"]
   ],
   "future/cooling": [
-    ["section-2","チップの最高温度を三つの温度差に分けて考えます。","Trace the peak chip temperature through three temperature differences."],
+    ["section-2","冷却水とチップの最高温度の差を三つの区間に分けて考えます。","Trace the peak chip temperature through three temperature differences."],
     ["section-4","水路の壁に刻んだのこぎり歯が流れを変える理由を探ります。","How do sawtooth features in a channel wall change the flow?"],
     ["section-7","発熱量を一定に保ち、熱源の位置だけを変える試験を考えます。","What happens when a hot spot moves at constant total power?"]
   ],
@@ -87,10 +87,10 @@
   "future/fusion": [
     ["section-2","プラズマから冷却水まで、熱が通る材料を順にたどります。","Follow heat through successive materials from the plasma to the coolant."],
     ["section-4","冷却水の温度差から、壁を通って逃げた熱を求めます。","Use the coolant temperature rise to calculate heat removed from the wall."],
-    ["section-7","加熱後の冷え方から炉壁の異常を探ります。","What can the cooling curve reveal about damage to the wall?"]
+    ["section-7","加熱を止めた後の温度の下がり方から、炉壁の損傷を探ります。","What can the cooling curve reveal about damage to the wall?"]
   ],
   "future/introduction": [
-    ["figure","炉壁とチップの熱負荷を単位面積当たりで比べます。","Compare the heat loads on a fusion component and a chip per unit area."],
+    ["figure","核融合炉と半導体チップの熱負荷を単位面積当たりで比べます。","Compare the heat loads on a fusion component and a chip per unit area."],
     ["system","超電導送電では、ケーブルを冷やすためにも電力を使います。","Cooling a superconducting cable adds to its power demand."],
     ["atlas12","12の技術を例に、実機で確かめたい条件を整理します。","Across twelve technologies, which tests would show how materials perform in service?"]
   ],
@@ -101,7 +101,7 @@
   ],
   "future/orion": [
     ["section-2","耐熱材は自らの表面を失いながら宇宙船を熱から守ります。","A heat shield protects the crew by sacrificing its outer surface."],
-    ["section-4","空孔のつながり方が気体の抜けやすさを左右します。","Pore connections determine whether gas can escape through the char."],
+    ["section-4","耐熱材の空孔のつながり方が、気体の抜けやすさを左右します。","Pore connections determine whether gas can escape through the char."],
     ["section-7","加熱を中断する時間を変えると、何を確かめられるでしょうか。","What can a pause between heating pulses reveal about shield failure?"]
   ],
   "future/photonics": [
@@ -115,14 +115,14 @@
     ["section-8","鋼管を水素輸送に再利用する前の検査項目を考えます。","What else needs testing before an existing pipe can carry hydrogen?"]
   ],
   "future/quantum": [
-    ["section-2","量子状態を繰り返し用意して寿命を測ります。","Repeated preparations of the same quantum state reveal its lifetime."],
+    ["section-2","量子ビットに同じ状態を繰り返し用意して、その寿命を測ります。","Repeated preparations of the same quantum state reveal its lifetime."],
     ["section-5","タンタル薄膜をつくる温度が損失にどう影響するかを調べます。","How does the temperature used to deposit tantalum affect loss?"],
     ["section-8","電極の間隔を変えて、埋もれた界面での損失を探ります。","Vary the electrode spacing to probe losses at a buried interface."]
   ],
   "future/solid-cell": [
     ["section-2","固体電池では、粒子どうしの接触がイオンの通り道を支えます。","Particle contacts keep ion pathways open in a solid-state battery."],
     ["section-4","細い金線を使って正極と負極の電位変化を別々に測ります。","A thin gold wire lets researchers track each electrode potential separately."],
-    ["section-7","変形しやすい正極で電池を押す力を減らせますか。","Can a more deformable active material reduce the pressure a cell needs?"]
+    ["section-7","変形しやすい正極を使うと、固体電池を押す力を減らせますか。","Can a more deformable active material reduce the pressure a cell needs?"]
   ],
   "future/tandem": [
     ["section-2","直列の太陽電池の一部が影に入るとどうなるでしょうか。","What happens when shade falls on one cell in a series string?"],
@@ -131,13 +131,13 @@
   ],
   "future/venus": [
     ["section-2","金星の地表に近い高温・高圧の大気を地上で再現します。","How can a chamber on Earth reproduce conditions on Venus?"],
-    ["section-5","信号が消えた原因をチップと配線に分けて探ります。","When the signal vanishes, has the chip failed or has a connection broken?"],
+    ["section-5","金星の環境で信号が消えた原因をチップと配線に分けて探ります。","When the signal vanishes, has the chip failed or has a connection broken?"],
     ["section-8","長期観測には、回路の寿命に加えて測定精度の確認も必要です。","A long mission needs stable readings as well as a working circuit."]
   ],
   "hardness": [
     ["section-1","ダイヤモンドの表面に残る圧痕の対角線から硬さを求めます。","Calculate hardness from the diagonals of an indentation in diamond."],
-    ["section-2","圧痕を5%長く読んだときの硬さの誤差を計算します。","What if an indentation diagonal is overestimated by five per cent?"],
-    ["section-3","積層欠陥がダイヤモンドを硬くする理由を探ります。","How can stacking faults make diamond harder?"]
+    ["section-2","圧痕の対角線を5％長く読んだときの硬さの誤差を計算します。","What if an indentation diagonal is overestimated by five per cent?"],
+    ["section-3","ダイヤモンドに積層欠陥を導入すると硬さが増す理由を探ります。","How can stacking faults make diamond harder?"]
   ],
   "high-k": [
     ["section-1","半導体の製造世代を示す数字と絶縁膜の厚さを区別します。","Distinguish a process-node label from the thickness of an insulating film."],
@@ -145,14 +145,14 @@
     ["section-3","ゲートと配線で求める誘電率が異なる理由を探ります。","Why favour high permittivity at the gate and low permittivity around wiring?"]
   ],
   "lattice": [
-    ["figure","格子定数の誤差の大きさと向きを読み取ります。","Identify calculations that overestimate or underestimate lattice constants."],
-    ["section-1","計算手法による格子定数のずれを銅で比べます。","How much does the predicted lattice constant of copper depend on the method?"],
-    ["section-2","実験値を絶対零度に換算する理由を探ります。","Why correct measured values to zero kelvin before comparing them with theory?"]
+    ["figure","格子定数の計算値と実験値の差を、符号と大きさで読み取ります。","Identify calculations that overestimate or underestimate lattice constants."],
+    ["section-1","銅の格子定数を例に、計算手法による実測値とのずれを比べます。","How much does the predicted lattice constant of copper depend on the method?"],
+    ["section-2","格子定数の実測値を絶対零度に換算して比べる理由を探ります。","Why correct measured values to zero kelvin before comparing them with theory?"]
   ],
   "magnets": [
-    ["section-1","減磁曲線から残留磁束密度と保磁力を読み取ります。","Locate remanence and coercivity on a demagnetisation curve."],
+    ["section-1","永久磁石の減磁曲線から残留磁束密度と保磁力を読み取ります。","Locate remanence and coercivity on a demagnetisation curve."],
     ["section-2","高温での拡散処理と、その後の焼きなましの役割を区別します。","Separate the diffusion treatment from the anneal that follows it."],
-    ["section-3","磁石の表面と内部で粒界の組成を比べます。","How does grain-boundary chemistry change with depth in a magnet?"]
+    ["section-3","拡散処理した磁石の表面付近と内部で、粒界の組成を比べます。","How does grain-boundary chemistry change with depth in a magnet?"]
   ],
   "materials-timeline": [
     ["figure","約1万年の時間軸に、材料が使われ始めた時期を並べます。","Place the earliest uses of materials on a ten-thousand-year timeline."],
@@ -160,28 +160,28 @@
     ["section-2","材料を発明した時期と、社会に広く普及した時期を区別します。","Distinguish the date of invention from the start of widespread use."]
   ],
   "materials/light-loss": [
-    ["section-4","透明なガラスの中で光が散るのはなぜでしょうか。","Why does even clear glass scatter light?"],
-    ["section-8","ガラス管の厚さから光が漏れる波長を求めます。","See how wall thickness determines the wavelengths that leak."],
-    ["section-12","中空にする利点が接続損失を上回る距離を求めます。","How far must light travel for the lower loss to offset the extra loss at the joints?"]
+    ["section-4","透明なガラスの中で光が散る理由を、内部の構造から探ります。","Why does even clear glass scatter light?"],
+    ["section-8","中空ファイバーのガラス管の厚さから光が漏れる波長を求めます。","See how wall thickness determines the wavelengths that leak."],
+    ["section-12","中空化による伝送損失の低減が接続損失を上回る距離を求めます。","How far must light travel for the lower loss to offset the extra loss at the joints?"]
   ],
   "materials/ore-to-port": [
-    ["section-3","原鉱1,000 tのうち何tを船に載せるのでしょうか。","How much of 1,000 tonnes of ore goes on a ship?"],
-    ["section-6","黄銅鉱を酸化すると水滴が広がる理由を探ります。","Find out why water spreads on oxidised chalcopyrite."],
-    ["section-12","鉱山で銅板にする場合と精鉱で運ぶ場合を比べます。","Compare producing copper at the mine with shipping concentrate."]
+    ["section-3","原鉱千トンから、船で運ぶ銅精鉱が何トンできるか計算します。","How much of 1,000 tonnes of ore goes on a ship?"],
+    ["section-6","黄銅鉱の表面が酸化すると水滴が広がりやすい理由を探ります。","Find out why water spreads on oxidised chalcopyrite."],
+    ["section-12","鉱山で銅板にする場合と、精鉱のまま船で運ぶ場合を比べます。","Compare producing copper at the mine with shipping concentrate."]
   ],
   "melting": [
-    ["section-1","部品が融点に達する前に機能を失う理由を探ります。","Why can a component fail well below its melting point?"],
-    ["section-2","試料の厚さと貫通時間から、損耗の速さを比べます。","Compare material loss using specimen thickness and time to burn through."],
+    ["section-1","材料の融点に達する前に、部品が機能を失う理由を探ります。","Why can a component fail well below its melting point?"],
+    ["section-2","試料の厚さと穴が開くまでの時間から、損耗の速さを比べます。","Compare material loss using specimen thickness and time to burn through."],
     ["section-3","高温で表面にできた酸化物が内部を守る仕組みを追います。","Trace how oxides formed at high temperature can protect the underlying material."]
   ],
   "metals/aluminium-electricity": [
     ["section-1","アルミの消費電力原単位を電解工程と事業所全体で比べます。","Compare electricity per kilogram of aluminium on a potline and across the whole site."],
-    ["section-7","陰極の電圧損失を50 mV減らす効果を計算します。","Calculate the energy saved by reducing the cathode voltage drop by 50 mV."],
+    ["section-7","陰極の電圧損失を50 mV減らして節約できる電力量を求めます。","Calculate the energy saved by reducing the cathode voltage drop by 50 mV."],
     ["section-13","アルミを「電気の缶詰」と呼ぶ意味を製錬の工程から考えます。","What does it mean to describe aluminium as stored electricity?"]
   ],
   "metals/atlas": [
     ["section-1","銅を掘る国と地金をつくる国で世界地図が変わります。","How does a map of copper mining differ from one of refined production?"],
-    ["section-5","二枚の地図で各国の生産シェアの差を測ります。","Measure the gap between national production shares on two maps."],
+    ["section-5","採掘と製錬の二つの地図から、各国の生産シェアの差を測ります。","Measure the gap between national production shares on two maps."],
     ["section-10","貿易統計から日本の製錬所に届く銅の産地をたどります。","Trace copper reaching Japanese smelters through trade records."]
   ],
   "metals/battery-mineral-demand": [
@@ -192,7 +192,7 @@
   "metals/copper-aluminium-joints": [
     ["section-1","銅とアルミの板を重ねる順序で接合の結果が変わります。","How does the stacking order of copper and aluminium affect a joint?"],
     ["section-6","長さの違う板の抵抗を測り、接続部の抵抗を取り出します。","Use different conductor lengths to isolate joint resistance."],
-    ["section-12","材料費の差から、どこに銅を残すかを考えます。","Where is it worth keeping copper once metal costs are included?"]
+    ["section-12","銅とアルミの材料費を比べ、どの部分に銅を残すかを考えます。","Where is it worth keeping copper once metal costs are included?"]
   ],
   "metals/copper-cost-price": [
     ["section-1","総費用が変わらず銅の生産単価が下がる理由を探ります。","Why did the cost per unit of copper fall while total costs barely changed?"],
@@ -200,14 +200,14 @@
     ["section-11","精鉱をさらに選別する費用を、増える収入と比べます。","Would the extra revenue cover another round of concentration?"]
   ],
   "metals/copper-electrowinning": [
-    ["section-1","直列につないだ電解槽で銅の析出量を計算します。","Calculate how much copper deposits in a series of cells."],
+    ["section-1","直列の電解槽で、電流と通電時間から銅の析出量を求めます。","Calculate how much copper deposits in a series of cells."],
     ["section-6","陽極のつくり方が銅1トン当たりの消費電力を左右します。","How does anode preparation affect electricity use per tonne of copper?"],
     ["section-12","電力計の記録と回収した銅の重さを同じ期間で照合します。","Match metered electricity with copper harvested over the same period."]
   ],
   "metals/copper-emission-sources": [
     ["section-1","工程別の排出量を引き算で求められる条件を確かめます。","When does subtracting two footprints isolate one production stage?"],
     ["section-6","低品位の鉱石ほど、銅1トン当たりの粉砕電力が増えます。","Why can lower ore grades raise grinding electricity use per tonne of copper?"],
-    ["section-12","製錬所の入出荷量を照合して排出量を検証します。","Match smelter inputs with copper output to check emissions per tonne."]
+    ["section-12","製錬所の入出荷記録から、銅１トン当たりの排出量を検証します。","Match smelter inputs with copper output to check emissions per tonne."]
   ],
   "metals/copper-in-steel-scrap": [
     ["section-1","選別した鉄の純度と、取り除けた銅の割合を区別します。","Distinguish the purity of sorted steel from the fraction of copper removed."],
@@ -241,7 +241,7 @@
   ],
   "metals/rare-metal-scarcity": [
     ["section-1","レアメタルの分類は、元素の存在量だけで決まるのでしょうか。","What besides abundance determines whether a metal is classed as rare?"],
-    ["section-6","複数の選別工程を経た金属の回収率を計算します。","Calculate overall recovery across successive separation stages."],
+    ["section-6","選別の各段階で金属が残る割合から、全体の回収率を求めます。","Calculate overall recovery across successive separation stages."],
     ["section-11","タンタルとニオブの生産国を比べ、調達先の偏りを調べます。","How concentrated is mine supply for tantalum and niobium?"]
   ],
   "metals/tellurium-supply": [
@@ -252,7 +252,7 @@
   "metals/three-way-catalyst": [
     ["section-1","同じ重さの貴金属でも、反応に使える表面積は異なります。","Equal masses of precious metal can expose different areas to exhaust gases."],
     ["section-6","白金の量を変えずに排ガスの浄化温度を下げる方法を探ります。","How can a catalyst reach 90 per cent conversion at a lower temperature with the same platinum loading?"],
-    ["section-11","白金とパラジウムの価格と触媒性能を比べます。","Compare price and performance before substituting platinum for palladium."]
+    ["section-11","排ガス浄化に使う白金とパラジウムの価格と触媒性能を比べます。","Compare price and performance before substituting platinum for palladium."]
   ],
   "metals/urban-mine-grades": [
     ["section-1","鉱石と廃携帯電話に含まれる金の量を同じ重さで比べます。","Compare the gold content of equal masses of ore and discarded phones."],
@@ -262,7 +262,7 @@
   "motor-core": [
     ["figure","磁極の数と回転数から、鉄心を通る磁束の周波数を求めます。","Calculate magnetic frequency from pole count and rotor speed."],
     ["section-1","電磁鋼板の鉄損を比べるには、磁束密度と周波数をそろえます。","Compare electrical steels at the same flux density and frequency."],
-    ["section-2","鋼板の打ち抜きが鉄損に与える影響を調べます。","How does punching steel laminations affect motor core losses?"]
+    ["section-2","電磁鋼板を打ち抜く前と後で鉄損を測り、加工の影響を調べます。","How does punching steel laminations affect motor core losses?"]
   ],
   "nobel/blue-led": [
     ["section-1","青色の光子を生むのに必要なエネルギーを波長から求めます。","Calculate the energy of a blue photon from its wavelength."],
@@ -291,7 +291,7 @@
   ],
   "nobel/giant-magnetoresistance": [
     ["section-1","磁場で鉄とクロムの多層膜の抵抗はどう変わりますか。","Track how a magnetic field alters resistance in an iron–chromium multilayer."],
-    ["section-7","電流と磁化の向きから抵抗変化の原因を探ります。","Which angle controls the resistance when current and magnetisation directions change?"],
+    ["section-7","電流と磁化の角度と、二層の磁化の間の角度を分けて考えます。","Which angle controls the resistance when current and magnetisation directions change?"],
     ["section-13","厚さ1 nmの銅を入れる位置で抵抗はどう変わりますか。","Why does the location of a one-nanometre copper layer matter?"]
   ],
   "nobel/imaging-atoms": [
@@ -300,49 +300,49 @@
     ["section-12","撮影条件を変え、明るい点が原子かどうかを探ります。","Change the imaging conditions to test whether a bright spot marks an atom."]
   ],
   "nobel/introduction": [
-    ["section-1","論文の発表順と受賞順で発見の時系列を比べます。","Which discoveries fall together when papers are ordered by publication date?"],
+    ["section-1","発見を論文の発表順とノーベル賞の受賞順に並べて比べます。","Which discoveries fall together when papers are ordered by publication date?"],
     ["section-7","抵抗が急に下がった試料を磁場に入れる理由を探ります。","Why test a sample in a magnetic field after its resistance drops?"],
     ["section-12","電圧を変えると原子像の明暗が逆転する理由を探ります。","Why do the same sites change from bright to dark when the voltage changes?"]
   ],
   "nobel/lithium-ion-voltage": [
     ["section-1","正極の電位を示すには、比較の基準となる電極が必要です。","An electrode potential only has meaning relative to a reference."],
     ["section-6","高電圧で充電したときに正極を守る二種類の被膜を比べます。","Compare two coatings designed to protect a cathode during high-voltage charging."],
-    ["section-12","第三の電極で正極と負極の電位を別々に測ります。","A third electrode separates the contributions of the two electrodes to cell voltage."]
+    ["section-12","第三の電極を基準に、正極と負極の電位の変化を別々に測ります。","A third electrode separates the contributions of the two electrodes to cell voltage."]
   ],
   "nobel/mof-adsorption": [
     ["section-1","溶媒を除いた結晶に分子が入れる空間は残るでしょうか。","Will accessible pores survive when the solvent leaves the crystal?"],
-    ["section-6","吸着量の差から取り出せる気体の量を計算します。","Calculate deliverable gas from uptake at two pressures."],
+    ["section-6","充填時と供給終了時の吸着量の差から使える気体の量を求めます。","Calculate deliverable gas from uptake at two pressures."],
     ["section-12","結晶がよく水を吸っても装置で回収しにくい理由を探ります。","Why might a device collect little water even when the crystals adsorb plenty?"]
   ],
   "nobel/quantum-dot-colour": [
     ["section-1","量子ドットが吸収する光と放つ光の波長を区別します。","Distinguish the wavelengths a quantum dot absorbs from those it emits."],
     ["section-6","粒径から計算したエネルギーが実測を上回る理由を探ります。","Why can the energy predicted from particle size exceed the measured value?"],
-    ["section-12","発光の色が同じなら、粒の大きさも同じでしょうか。","Must two dots that emit the same colour have the same diameter?"]
+    ["section-12","同じ色に光る量子ドットなら、粒の大きさも同じでしょうか。","Must two dots that emit the same colour have the same diameter?"]
   ],
   "nobel/quantum-tunneling": [
     ["section-1","電子と位相差がそれぞれ通り抜ける障壁を区別します。","Distinguish the barrier for electrons from the barrier for the phase difference across a junction."],
-    ["section-8","約10万回の測定から、回路の脱出率を求めます。","Estimate the escape rate from about 100,000 switching events."],
-    ["section-16","接合の数とマイクロ波の周波数から電流を求めます。","Calculate the current from the number of synchronised junctions and the microwave frequency."]
+    ["section-8","電圧が現れる瞬間を約10万回記録し、回路の脱出率を求めます。","Estimate the escape rate from about 100,000 switching events."],
+    ["section-16","同期した接合の数とマイクロ波の周波数から、電流を求めます。","Calculate the current from the number of synchronised junctions and the microwave frequency."]
   ],
   "nobel/semiconductor-heterostructures": [
     ["section-1","ゲルマニウムと2本の針で信号を増幅する仕組みを追います。","How did two contacts on germanium amplify a signal?"],
     ["section-6","電子を薄い層に閉じ込めると、選べるエネルギーが限られます。","Confinement in a thin layer restricts the energies available to electrons."],
-    ["section-12","表面と内部の界面で、凹凸による散乱を見分けます。","How can measurements separate surface roughness from scattering at a buried interface?"]
+    ["section-12","半導体の表面と内部の界面で、凹凸による電子散乱を見分けます。","How can measurements separate surface roughness from scattering at a buried interface?"]
   ],
   "phone": [
     ["figure","スマホの部品を選び、そこで働く元素の役割を調べます。","Choose a phone component and identify the elements that make it work."],
     ["section-1","ガラスと半導体では、同じケイ素が違う働きをします。","Silicon plays different roles in cover glass and a semiconductor chip."],
-    ["section-2","基板10 gに含まれる金の量を分析値から求めます。","Use a circuit-board assay to estimate the gold in a ten-gram sample."]
+    ["section-2","携帯電話の基板10 gに含まれる金の量を分析値から求めます。","Use a circuit-board assay to estimate the gold in a ten-gram sample."]
   ],
   "prices": [
     ["section-1","ロジウムの価格は、比べる年を変えるとどう見えるでしょうか。","How does the choice of years affect the apparent rhodium price trend?"],
     ["section-2","ロジウムの相場を触媒一個当たりの材料費に換算します。","Convert the market price of rhodium into a metal cost per catalyst."],
-    ["section-3","ロジウムを減らしても触媒性能を保てるでしょうか。","Which tests show whether a catalyst still works with less precious metal?"]
+    ["section-3","排ガス触媒のロジウムを減らしても、浄化性能を保てますか。","Which tests show whether a catalyst still works with less precious metal?"]
   ],
   "products/ballpoint": [
-    ["section-2","球と紙の間で液膜が分かれる様子を追います。","Follow the ink bridge as it splits between the ball and a paper fibre."],
-    ["section-4","線の幅と体積からインクの厚さを求めます。","Calculate the equivalent ink thickness from the line width and volume."],
-    ["section-7","ペンを止めた後も点が広がる理由を探ります。","See how a dot can grow after the ball stops."]
+    ["section-2","ペン先の球と紙の間で、インクの膜が分かれる様子を追います。","Follow the ink bridge as it splits between the ball and a paper fibre."],
+    ["section-4","紙に引いた線の幅とインクの体積から、膜の厚さを求めます。","Calculate the equivalent ink thickness from the line width and volume."],
+    ["section-7","紙の上でペンを止めた後もインクの点が広がる理由を探ります。","See how a dot can grow after the ball stops."]
   ],
   "products/casing": [
     ["section-2","空気圧と断面の半径から、タイヤの外皮に働く張力を求めます。","Estimate casing tension from inflation pressure and the radius of the tyre cross section."],
@@ -350,47 +350,47 @@
     ["section-5","同じ空気圧でも、路面に接する部分の形は変わります。","Contact patches can have different shapes at the same pressure."]
   ],
   "products/cover-glass": [
-    ["section-1","塩に浸す時間とガラスの曲げ強度の関係を調べます。","How does the bending strength of glass change with time in a salt bath?"],
+    ["section-1","塩に浸して強化する時間と、ガラスの曲げ強度の関係を調べます。","How does the bending strength of glass change with time in a salt bath?"],
     ["section-3","大きなイオンが入ると、ガラスの表面に圧縮応力が残ります。","Larger ions leave the surface of the glass in compression."],
     ["section-7","傷の深さを変えて、割れ始めるときの応力を比べます。","Compare the stress needed to start a crack at different flaw depths."]
   ],
   "products/eraser": [
-    ["section-2","黒鉛が紙からかすに移る経路を追います。","Track graphite from the paper to the crumbs."],
-    ["section-4","こする速さと表面が戻る時間を比べます。","Compare the time between surface contacts with recovery time."],
-    ["section-7","かすの質量差をどこまで読めるか確かめます。","Check whether a balance can resolve a small mass difference."]
+    ["section-2","黒鉛が紙から消しゴムを経て、消しかすに移る過程を追います。","Track graphite from the paper to the crumbs."],
+    ["section-4","消しゴムが紙の凹凸を通る時間と、表面が戻る時間を比べます。","Compare the time between surface contacts with recovery time."],
+    ["section-7","消しかすの質量差を、はかりの表示でどこまで読めるか考えます。","Check whether a balance can resolve a small mass difference."]
   ],
   "products/flask": [
-    ["section-2","飲み口の金属を薄くすると熱の流れが変わります。","Trace how a thinner neck changes heat flow."],
-    ["section-4","真空を隔てた壁の間でも熱は移ります。","See how energy crosses the evacuated gap."],
-    ["section-6","６時間後の保温表示をワットに換算します。","Convert a six-hour temperature rating to watts."]
+    ["section-2","飲み口の金属を薄くすると、外へ逃げる熱の量が変わります。","Trace how a thinner neck changes heat flow."],
+    ["section-4","真空を隔てた壁の間を放射で熱が移る仕組みを探ります。","See how energy crosses the evacuated gap."],
+    ["section-6","６時間後の温度表示から水筒の平均放熱速度をワットで求めます。","Convert a six-hour temperature rating to watts."]
   ],
   "products/glass": [
-    ["section-2","温度が同じだけ下がるときの縮みを比べます。","Compare free contraction under the same cooling step."],
-    ["section-4","水と空気で冷え方が変わる理由を考えます。","Find why cooling in water differs from cooling in air."],
-    ["section-6","傷の深さと割れ始める応力を結びつけます。","Relate flaw depth to the stress needed to start a crack."]
+    ["section-2","ガラス全体が同じ温度だけ冷えたときの縮み方を比べます。","Compare free contraction under the same cooling step."],
+    ["section-4","温度差が同じでも空気中と水中で冷え方が異なる理由を探ります。","Find why cooling in water differs from cooling in air."],
+    ["section-6","ガラスの傷の深さから、割れ始めるときの引張応力を求めます。","Relate flaw depth to the stress needed to start a crack."]
   ],
   "products/graphite-sheet": [
     ["section-3","黒鉛の層に沿って、どんな格子振動が熱を運ぶのでしょうか。","Which lattice vibrations carry heat along graphite layers?"],
-    ["section-5","層の間に入った炭素原子が熱の通り道になります。","A carbon atom between layers can form a thermal bridge."],
+    ["section-5","黒鉛の層間の炭素原子が熱の通り道になる仕組みを探ります。","A carbon atom between layers can form a thermal bridge."],
     ["section-6","薄いシートでは、なぜ熱が裏面に抜けやすいのでしょうか。","Why can heat cross a thin sheet so easily?"]
   ],
   "products/introduction": [
     ["section-2","牛乳パックの屋根を開く力と注ぎ口を引き出す力を比べます。","Compare the forces needed to spread the carton roof and pull out the spout."],
     ["section-5","折り筋をつけた板紙が、曲げると厚くなる理由を探ります。","Why can a creased board grow thicker when folded?"],
-    ["section-7","製品の使い心地をどう測るか、全5章の例で考えます。","Explore how five chapters connect everyday experiences with measurable properties."]
+    ["section-7","製品の使い心地をどんな量で測れるか、全５章の例から考えます。","Explore how five chapters connect everyday experiences with measurable properties."]
   ],
   "products/pan": [
-    ["section-3","重ねた金属のうち熱を横へ運ぶ層を探します。","Find which layer spreads heat sideways."],
-    ["section-4","底を貫く熱の流れを妨げる層を比べます。","Compare resistance to heat crossing the base."],
-    ["section-7","薄焼き卵の焼け方を加熱条件から読み解きます。","Connect cooking conditions to the way a thin omelette sets."]
+    ["section-3","フライパンの底を横に伝わる熱をどの金属が多く運ぶか調べます。","Find which layer spreads heat sideways."],
+    ["section-4","底を厚さ方向に通る熱に対して、各金属層の熱抵抗を比べます。","Compare resistance to heat crossing the base."],
+    ["section-7","同じ電力で焼いた薄焼き卵から、加熱条件の影響を読み取ります。","Connect cooking conditions to the way a thin omelette sets."]
   ],
   "products/pencil": [
-    ["section-2","芯の硬さと筆跡の濃さの測り方を比べます。","Compare hardness testing with optical density measurements."],
-    ["section-5","芯が硬くても多く削れる条件を求めます。","Find when a harder core can lose more material."],
-    ["section-7","同じ濃さに見える二本の線を見分けます。","Distinguish two marks that look equally dark."]
+    ["section-2","鉛筆の芯の硬さと、紙に残った線の濃さを測る方法を比べます。","Compare hardness testing with optical density measurements."],
+    ["section-5","同じ力で線を引いても、硬い芯が多く削れる条件を求めます。","Find when a harder core can lose more material."],
+    ["section-7","同じ濃さに見える鉛筆の線を拡大し、黒鉛の付き方を比べます。","Distinguish two marks that look equally dark."]
   ],
   "products/smudge": [
-    ["section-2","透明な油が黒い画面で白く見える仕組みを探ります。","Why does transparent oil look white on a dark screen?"],
+    ["section-2","指紋に含まれる透明な油が、黒い画面で白く光る理由を探ります。","Why does transparent oil look white on a dark screen?"],
     ["section-5","油滴の前と後ろで接触角が違うと、油は動きにくくなります。","A difference between the two contact angles can hold an oil drop in place."],
     ["section-7","指紋を拭くたびに、明るさや曇りがどう変わるかを追います。","Track brightness and haze as a fingerprint is wiped away."]
   ],
@@ -402,11 +402,11 @@
   "products/temple": [
     ["section-3","つるを1割薄くすると、締め付ける力は何割減るでしょうか。","How much does clamping force fall if the arms are ten per cent thinner?"],
     ["section-5","結晶構造の変化を利用すると、大きな変形も元に戻せます。","A reversible change in crystal structure can recover a large strain."],
-    ["section-7","表面処理による曲げ疲労寿命の違いを読み解きます。","How does surface treatment affect fatigue life in repeated bending?"]
+    ["section-7","眼鏡のつるの表面処理による曲げ疲労寿命の違いを比べます。","How does surface treatment affect fatigue life in repeated bending?"]
   ],
   "products/touch-panel": [
     ["section-2","指を置くと、ガラスの下の電極が受け取る電荷が減ります。","A fingertip reduces the charge reaching a buried electrode."],
-    ["section-3","電極の幅を変え、容量の変化量と変化率を比べます。","How does electrode width affect absolute and relative changes in capacitance?"],
+    ["section-3","電極の幅を変えて、指が触れた際の容量変化と変化率を比べます。","How does electrode width affect absolute and relative changes in capacitance?"],
     ["section-5","隣り合う電極の信号から、その間にある指の位置を求めます。","Use signals from neighbouring electrodes to locate a finger between them."]
   ],
   "products/towel": [
@@ -427,7 +427,7 @@
   "rarity": [
     ["section-1","地殻全体の元素濃度と、採掘する鉱石の品位を比べます。","Compare average crustal abundance with the grade of mined ore."],
     ["section-2","タンタルが地中にあっても供給が限られる理由を探ります。","How can tantalum resources exist without providing a ready supply?"],
-    ["section-3","タンタル箔の表面積と静電容量の関係を調べます。","How does increasing the surface area of tantalum foil affect capacitance?"]
+    ["section-3","タンタル箔の表面積とコンデンサーの静電容量の関係を調べます。","How does increasing the surface area of tantalum foil affect capacitance?"]
   ],
   "research-map": [
     ["figure","著者の所属機関を手がかりに、論文の分布を地図に表します。","Map research output using the institutional affiliations of authors."],
@@ -436,12 +436,12 @@
   ],
   "reserves": [
     ["section-1","生産量が毎年2%増える場合の累計採掘量を計算します。","Calculate cumulative extraction when annual production grows by two per cent."],
-    ["section-2","過去の埋蔵量を超えて採掘できた理由を調べます。","How could mines produce more than an earlier estimate of reserves?"],
+    ["section-2","銅の採掘量の累計が過去の埋蔵量を超えた理由を探ります。","How could mines produce more than an earlier estimate of reserves?"],
     ["section-3","低品位の硫化鉱から銅を取り出す試験を読み解きます。","What do field trials reveal about extracting copper from low-grade sulphide ore?"]
   ],
   "scrap": [
     ["figure","鉄に混じった銅の濃度を、それぞれの質量から求めます。","Use mass balance to calculate the copper content of steel scrap."],
-    ["section-1","鉄を溶かしても銅が残りやすい理由を探ります。","Why does copper tend to stay in steel when scrap is melted?"],
+    ["section-1","鉄スクラップを溶かしても、銅が残りやすい理由を探ります。","Why does copper tend to stay in steel when scrap is melted?"],
     ["section-2","鉄の回収率が高くても、銅の混入が再利用の用途を限ります。","Residual copper can restrict reuse even when most of the steel is recovered."]
   ],
   "self-sufficiency": [
@@ -465,7 +465,7 @@
     ["section-3","高圧水素化物の転移温度を昇温と冷却に分けて読みます。","Check whether a hydride transition was recorded on warming or cooling."]
   ],
   "thermal": [
-    ["section-1","残留抵抗比と低温での銅の熱伝導率を比べます。","How does the residual resistance ratio affect heat transport in cold copper?"],
+    ["section-1","銅の残留抵抗比が違うと、低温での熱伝導率はどう変わりますか。","How does the residual resistance ratio affect heat transport in cold copper?"],
     ["section-2","温度で変わる熱伝導率を使って、銅の棒を通る熱量を求めます。","Integrate temperature-dependent conductivity to find heat flow through a copper rod."],
     ["section-3","冷却板と支持棒では、望ましい熱の伝わり方が異なります。","Why choose different thermal properties for a cold plate and a support?"]
   ],
@@ -480,329 +480,329 @@
     ["section-3","選別と製錬のどちらで金を失うか、工程ごとに追います。","Track gold through sorting and smelting to locate losses."]
   ],
   "wire": [
-    ["section-1","同じ抵抗になる銅線とアルミ線の直径を求めます。","Compare the diameters of copper and aluminium wires with equal resistance."],
+    ["section-1","同じ長さで抵抗が等しくなる銅線とアルミ線の直径を求めます。","Compare the diameters of copper and aluminium wires with equal resistance."],
     ["section-2","アルミ線が重さと材料費の両方で有利になる条件を求めます。","When does the lighter wire also cost less in raw materials?"],
     ["section-3","電池の接合抵抗を測るための端子の位置を確かめます。","Where should voltage probes sit to measure a battery joint’s resistance?"]
   ],
   "ai-discovery/introduction": [
-    ["section-2","組成が同じでも原子の並びは変わります。","Crystals of the same composition can have different atomic arrangements."],
+    ["section-2","同じ組成の結晶でも、単位胞の中の原子の並びは変わります。","Crystals of the same composition can have different atomic arrangements."],
     ["section-5","同じ回折データから組成が違って見える理由を探ります。","We examine why the same diffraction data can yield different compositions."],
-    ["section-6","目標の200 GPaと実験値の差を読み解きます。","We compare the 200 GPa target with estimates from indentation."]
+    ["section-6","目標の200 GPaと圧子を押し込んで得た推定値を比べます。","We compare the 200 GPa target with estimates from indentation."]
   ],
   "industry/introduction": [
-    ["section-3","一層の厚さが容量と電場に及ぼす影響を比べます。","We compare how one thin layer affects capacitance and electric field."],
+    ["section-3","誘電体の一層だけを薄くし、全体の容量と層内の電場を比べます。","We compare how one thin layer affects capacitance and electric field."],
     ["section-4","内部電極の金属を変えると寿命はどう変わるでしょうか。","How does changing the electrode metal affect lifetime?"],
-    ["section-6","故障ゼロから分かる範囲は試験個数で変わります。","What we can infer from zero failures depends on the sample size."]
+    ["section-6","故障が一件もないとき、試験個数から故障率の上限を考えます。","What we can infer from zero failures depends on the sample size."]
   ],
   "ai-discovery/fidelity": [
-    ["fig-gap","シリコンの吸収端が動く理由を探ります。","See why the absorption edge of silicon shifts."],
-    ["fig-pool","計算の件数を増やすと予測はどう動くでしょうか。","See what happens when calculations outnumber measurements."],
-    ["section-6","実験値を予測する精度の確かめ方を学びます。","Learn how to test predictions against measurements."]
+    ["fig-gap","シリコンの光吸収端が動く理由を格子振動から探ります。","See why the absorption edge of silicon shifts."],
+    ["fig-pool","計算の件数を増やすと、予測値はどの値に近づくでしょうか。","See what happens when calculations outnumber measurements."],
+    ["section-6","実験値の一部を隠し、計算を使った予測の精度を確かめます。","Learn how to test predictions against measurements."]
   ],
   "ai-discovery/negative-results": [
-    ["fig-layer","異相が次の原料になる例を見てみましょう。","See how an unwanted phase can become a precursor."],
+    ["fig-layer","二つの異相を原料に、目的の組成を作れるか考えます。","See how an unwanted phase can become a precursor."],
     ["fig-notes","失敗の記録を減らすと成功率はどう見えるでしょうか。","Explore how lost records change apparent success rates."],
-    ["section-5","回折で見えない相をどう記録するか学びます。","Learn how to report a phase below the diffraction detection limit."]
+    ["section-5","回折で見えなかった結晶相を、実験記録にどう残すか考えます。","Learn how to report a phase below the diffraction detection limit."]
   ],
   "ai-discovery/crystal-split": [
-    ["fig-stack","同じ組成でも電子の広がりは変わります。","See how stacking changes where electrons can spread."],
-    ["fig-draw","似た結晶が学習側に残る確率を計算します。","Calculate the chance of finding a relative in training."],
-    ["section-6","新しい結晶に適した評価の方法を選べます。","Choose a test for the type of new crystal you want to predict."]
+    ["fig-stack","原子層の積み方で、同じ組成でも電子の広がりが変わります。","See how stacking changes where electrons can spread."],
+    ["fig-draw","試験に使う結晶と似た構造が学習データに残る確率を求めます。","Calculate the chance of finding a relative in training."],
+    ["section-6","探す結晶に合わせて、学習用と試験用の分け方を選びます。","Choose a test for the type of new crystal you want to predict."]
   ],
   "industry/formability": [
-    ["fig-hole","穴広げ率から割れたときの直径を計算します。","Convert a hole expansion ratio to a diameter at failure."],
-    ["section-3","伸びを保つために加工硬化がどう働くか学びます。","Explore how strain hardening delays necking."],
-    ["fig-phase","割れの起点と硬い組織の形を照合します。","Relate damage sites to the shape of hard regions."]
+    ["fig-hole","穴の初期直径と穴広げ率から、割れたときの直径を求めます。","Convert a hole expansion ratio to a diameter at failure."],
+    ["section-3","鋼板が細くなっても、加工硬化で荷重を支える仕組みを追います。","Explore how strain hardening delays necking."],
+    ["fig-phase","鋼板の破断面付近で、割れの起点と硬い組織の形を照合します。","Relate damage sites to the shape of hard regions."]
   ],
   "industry/electrical-steel": [
-    ["fig-angle","鉄の磁化しやすさが向きで変わる理由を探ります。","Explore how direction affects magnetisation in iron."],
-    ["section-4","磁束と磁界の一周期から鉄損を読み取ります。","Read energy loss from a cycle of flux density and field."],
-    ["fig-test","圧縮応力と測定方向の影響を切り分けます。","Separate the effects of compression and test direction."]
+    ["fig-angle","鉄の単結晶で、磁化しやすい向きと結晶の方位の関係を調べます。","Explore how direction affects magnetisation in iron."],
+    ["section-4","磁束密度と磁界が一周期で描く曲線から、鉄損を読み取ります。","Read energy loss from a cycle of flux density and field."],
+    ["fig-test","電磁鋼板で、圧縮応力の影響と測定方向の違いを切り分けます。","Separate the effects of compression and test direction."]
   ],
   "industry/bearing-steel": [
-    ["fig-origin","小さな粒からき裂が伸びる理由を探ります。","See how a crack can grow from a small particle."],
-    ["fig-extreme","試験片の数と最大寸法の関係を読み解きます。","Find out why the expected maximum depends on the number of specimens."],
-    ["fig-volume","検査でゼロ個なら何が言えるでしょうか。","Explore what a count of zero implies."]
+    ["fig-origin","軸受鋼の内部の小さな粒を起点に、き裂が伸びる理由を探ります。","See how a crack can grow from a small particle."],
+    ["fig-extreme","試験片を増やすと、見つかる最大の粒の寸法はどう変わりますか。","Find out why the expected maximum depends on the number of specimens."],
+    ["fig-volume","検査した体積から、粒が一つも見つからない確率を求めます。","Explore what a count of zero implies."]
   ],
   "ai-discovery/polymorphs": [
-    ["fig-links","酸素の共有の仕方で結晶を見分けます。","Distinguish structures by the oxygen atoms they share."],
-    ["fig-bragg","格子が伸びると回折線はどちらへ動くでしょうか。","See how lattice expansion shifts a diffraction peak."],
-    ["fig-xr","計算と実測で予測の成績を比べます。","Compare predictions from calculated and measured patterns."]
+    ["fig-links","隣り合う八面体が共有する酸素の数で、結晶構造を見分けます。","Distinguish structures by the oxygen atoms they share."],
+    ["fig-bragg","ルチルの格子が伸びると、回折線はどちらに移るでしょうか。","See how lattice expansion shifts a diffraction peak."],
+    ["fig-xr","計算と実測の回折図形で、結晶構造の正答率を比べます。","Compare predictions from calculated and measured patterns."]
   ],
   "ai-discovery/synthesizability": [
-    ["fig-hull","分解の相手を変えて安定性を判定します。","See how competing phases change the stability test."],
-    ["fig-melt","結晶が生まれる前の液体に注目します。","Examine what happens in the liquid before crystallisation."],
-    ["fig-compete","原料同士の反応から合成の難しさを読みます。","Compare competing reactions at the precursor interface."]
+    ["fig-hull","どの物質に分解するかを変え、同じ結晶の安定性を判定します。","See how competing phases change the stability test."],
+    ["fig-melt","結晶が生まれる前の液体で、濃度の揺らぎが育つ条件を探ります。","Examine what happens in the liquid before crystallisation."],
+    ["fig-compete","原料の副反応と生成物の分解から、合成の難しさを読み取ります。","Compare competing reactions at the precursor interface."]
   ],
   "ai-discovery/uncertainty": [
-    ["fig-films","予測を上回った薄膜の実測値を読みます。","Compare the winning film with its forecast."],
-    ["fig-odds","予測の幅が選択をどう変えるかを見ます。","See how the spread of a forecast affects the choice."],
-    ["fig-gain","目標を動かすと候補の順位は変わるでしょうか。","Find out when a different target changes the ranking."]
+    ["fig-films","二枚の薄膜で予測値と実測値の順位が入れ替わる例を追います。","Compare the winning film with its forecast."],
+    ["fig-odds","予測値のばらつきで、記録を超える確率はどう変わりますか。","See how the spread of a forecast affects the choice."],
+    ["fig-gain","現在の最高値を変えると、次に試す候補の順位は変わりますか。","Find out when a different target changes the ranking."]
   ],
   "industry/crystal-pulling": [
-    ["fig-lattice","空孔と格子間原子が出会うとどうなるでしょうか。","See what happens when an interstitial reaches a vacancy."],
-    ["fig-radial","同じ速さで育つ中心と縁の違いを計算します。","Calculate how the centre and rim differ at one growth speed."],
-    ["fig-nitrogen","窒素を加えた結晶で速度の許容範囲を比べます。","Compare growth windows with and without nitrogen."]
+    ["fig-lattice","結晶の格子間原子が空孔を埋めて欠陥が消える過程を追います。","See what happens when an interstitial reaches a vacancy."],
+    ["fig-radial","引き上げ速度をそろえ、結晶の中心と縁で温度勾配を比べます。","Calculate how the centre and rim differ at one growth speed."],
+    ["fig-nitrogen","窒素添加の有無で、引き上げ速度の許容範囲を比べます。","Compare growth windows with and without nitrogen."]
   ],
   "industry/planarization": [
-    ["fig-contact","研磨布が凸部を強く押す理由をたどります。","Trace how a pad concentrates its load on ridges."],
-    ["fig-step","凹部の削れ方で残る段差がどう変わるでしょうか。","See how removal in a recess affects the remaining step."],
-    ["fig-slurry","酸化膜と窒化膜の削れ方を比べます。","Compare measured oxide and nitride removal."]
+    ["fig-contact","研磨布が膜の凸部を強く押し、段差が縮んでいく過程を追います。","Trace how a pad concentrates its load on ridges."],
+    ["fig-step","凹部を削る速さを変えると、研磨後の段差はどう変わりますか。","See how removal in a recess affects the remaining step."],
+    ["fig-slurry","同じ時間だけ磨いた酸化膜と窒化膜で、削れた厚さを比べます。","Compare measured oxide and nitride removal."]
   ],
   "industry/photoresist": [
-    ["fig-edges","線の蛇行と幅の揺らぎを見分けます。","Distinguish a wandering line from a changing width."],
-    ["fig-shots","露光量を変えて光子数の揺らぎを計算します。","Vary exposure to estimate photon fluctuations."],
-    ["fig-noise","光と材料の影響を分けた計算を読みます。","Interpret a simulation that separates optical and material effects."]
+    ["fig-edges","配線の両端の揺れから、線全体の蛇行と線幅の変動を見分けます。","Distinguish a wandering line from a changing width."],
+    ["fig-shots","露光量を変え、レジストが吸収する光子数の揺らぎを計算します。","Vary exposure to estimate photon fluctuations."],
+    ["fig-noise","線幅の揺らぎを、光と材料の影響に分けた計算から読み解きます。","Interpret a simulation that separates optical and material effects."]
   ],
   "ai-discovery/precursors": [
     ["fig-reactants","同じ元素を別の原料から供給すると何が変わるでしょうか。","See what changes when the same elements come from different powders."],
-    ["fig-seedcost","小さな結晶の表面が効く理由を調べます。","Explore why the surface matters so much for a small nucleus."],
-    ["fig-onsets","反応開始の予測を実測と比べます。","Compare forecasts of reaction onset with measurements."]
+    ["fig-seedcost","小さな結晶の核が育つ条件を、表面と体積の効果から考えます。","Explore why the surface matters so much for a small nucleus."],
+    ["fig-onsets","反応の開始温度について、予測と実測のずれを比べます。","Compare forecasts of reaction onset with measurements."]
   ],
   "ai-discovery/phase-mixtures": [
-    ["fig-spinel","酸化しても回折線が似ている理由を探ります。","See why oxidation can leave diffraction patterns so similar."],
-    ["fig-width","粒が小さくなると二本の線はどう見えるでしょうか。","See how small domains obscure neighbouring peaks."],
-    ["fig-age","回折と磁化の変化を照らし合わせます。","Compare diffraction with independent magnetic measurements."]
+    ["fig-spinel","鉄の酸化が進んでも、回折線の位置が似ている理由を探ります。","See why oxidation can leave diffraction patterns so similar."],
+    ["fig-width","結晶が小さくなると、隣り合う二本の回折線はどう見えますか。","See how small domains obscure neighbouring peaks."],
+    ["fig-age","同じ条件で作った粉末の回折像と磁化の変化を照合します。","Compare diffraction with independent magnetic measurements."]
   ],
   "ai-discovery/atomic-order": [
-    ["fig-planes","原子の並びで反射が消える理由を追います。","Trace the disappearance of a reflection to the layer sequence."],
-    ["fig-orderratio","回折強度から原子の入れ替わりを見積もります。","Use intensities to estimate how often atoms trade places."],
-    ["fig-domainflip","同じ規則度でも粒の中は同じでしょうか。","Ask how different structures can give the same apparent order."]
+    ["fig-planes","鉄と白金の並び方で、特定の回折線が消える理由を探ります。","Trace the disappearance of a reflection to the layer sequence."],
+    ["fig-orderratio","回折線の強度から、鉄と白金が入れ替わった割合を見積もります。","Use intensities to estimate how often atoms trade places."],
+    ["fig-domainflip","規則度が同じでも、結晶粒の中の原子配列は同じでしょうか。","Ask how different structures can give the same apparent order."]
   ],
   "industry/dielectric-layers": [
-    ["fig-biascase","電源につないだときの実効容量を比べます。","Compare capacitance under operating voltage."],
-    ["fig-thinfilm","誘電体を半分に薄くすると何が変わるでしょうか。","See what changes when the dielectric thickness is halved."],
-    ["fig-boundaryvolts","粒界に電圧が集中する理由を探ります。","Find out why voltage can concentrate at a grain boundary."]
+    ["fig-biascase","コンデンサーに同じ電圧をかけ、実際に使える容量を比べます。","Compare capacitance under operating voltage."],
+    ["fig-thinfilm","誘電体を半分の厚さにすると、同じ高さに何層入るでしょうか。","See what changes when the dielectric thickness is halved."],
+    ["fig-boundaryvolts","誘電体の薄い粒界に電圧が集中する理由を直列モデルで探ります。","Find out why voltage can concentrate at a grain boundary."]
   ],
   "industry/cofiring": [
-    ["fig-necking","粒がつながることと収縮の違いを確かめます。","Distinguish neck growth from shrinkage."],
-    ["fig-mismatch","先に縮む層にどんな力が働くでしょうか。","Find which layer is in tension."],
-    ["fig-spacers","電極に絶縁体の粉を混ぜる理由を探ります。","See why an insulating powder goes into a conductor."]
+    ["fig-necking","焼結で粒同士のつなぎ目が太ることと、全体の収縮を区別します。","Distinguish neck growth from shrinkage."],
+    ["fig-mismatch","電極とセラミックスのうち、先に縮む層に働く力を調べます。","Find which layer is in tension."],
+    ["fig-spacers","金属電極に絶縁体の粉を混ぜ、収縮を調整する仕組みを追います。","See why an insulating powder goes into a conductor."]
   ],
   "industry/aluminium-nitride": [
-    ["fig-gradealn","基板の温度で熱伝導率はどう変わるでしょうか。","Compare substrates at two temperatures."],
-    ["fig-avacancy","酸素が入るとアルミニウムが抜ける理由を追います。","Follow charge balance from oxygen to aluminium vacancies."],
-    ["fig-contactloss","接合部が温度差を左右する条件を調べます。","Explore when a bond dominates the temperature drop."]
+    ["fig-gradealn","窒化アルミニウム基板の熱伝導率を、温度を変えて比べます。","Compare substrates at two temperatures."],
+    ["fig-avacancy","酸素が入るとアルミニウムの位置に空孔が生じる理由を探ります。","Follow charge balance from oxygen to aluminium vacancies."],
+    ["fig-contactloss","基板と接合部の熱抵抗を比べ、温度差を左右する条件を探ります。","Explore when a bond dominates the temperature drop."]
   ],
   "ai-discovery/structure-match": [
-    ["fig-zntetra","原子数が四倍違う記録を照合します。","Match records with a fourfold difference in atom count."],
-    ["fig-znpile","隣の原子が同じでも積み方は変わります。","See how the same neighbours allow different stacking."],
-    ["fig-zndiff","二つの構造を見分ける回折線を探します。","Find reflections that distinguish the two structures."]
+    ["fig-zntetra","単位胞の取り方を変え、原子数が四倍違う記録を照合します。","Match records with a fourfold difference in atom count."],
+    ["fig-znpile","隣の原子の並びが同じでも、三層目の位置が異なる例を追います。","See how the same neighbours allow different stacking."],
+    ["fig-zndiff","積み重ね方の違う二つの結晶を見分ける回折線を探します。","Find reflections that distinguish the two structures."]
   ],
   "ai-discovery/phase-origin": [
-    ["fig-jump","抵抗率の急減とゼロ抵抗を区別します。","Distinguish a sharp drop from zero resistance."],
-    ["fig-bypass","細い経路に電流が集中する条件を探ります。","Find when a thin path carries most of the current."],
-    ["fig-controls","電気と磁気で同じ相を見ているでしょうか。","Ask whether transport and magnetism probe the same phase."]
+    ["fig-jump","硫化銅の抵抗率の急激な低下とゼロ抵抗を区別します。","Distinguish a sharp drop from zero resistance."],
+    ["fig-bypass","断面積の小さな第二相に電流の大部分が集中する条件を探ります。","Find when a thin path carries most of the current."],
+    ["fig-controls","電気と磁気の測定で、試料中の同じ相を見ているか確かめます。","Ask whether transport and magnetism probe the same phase."]
   ],
   "ai-discovery/replication": [
-    ["fig-rrtransfer","研究室どうしで何を交換すればよいでしょうか。","Choose what to exchange between laboratories."],
-    ["fig-rrpellet","粒の内部と焼結体全体の伝導率を比べます。","Compare conductivity within grains and through a pellet."],
-    ["fig-rrtemp","室温の違いで予測値がどれだけ動くか試します。","Estimate the effect of a small change in room temperature."]
+    ["fig-rrtransfer","合成結果を再現するために、研究室間で何を交換するか考えます。","Choose what to exchange between laboratories."],
+    ["fig-rrpellet","結晶粒内の伝導率と粒界の影響を含む焼結体の伝導率を比べます。","Compare conductivity within grains and through a pellet."],
+    ["fig-rrtemp","室温の違いで、予測した伝導率がどれだけ変わるか調べます。","Estimate the effect of a small change in room temperature."]
   ],
   "industry/carbonisation": [
-    ["fig-cfline","炉の中で原料の糸がどう変わるかを追います。","Trace the changes in a precursor filament as it travels through the furnaces."],
-    ["fig-cfdraw","強さと伸びにくさを分けて読みます。","Distinguish strength from resistance to stretching."],
-    ["fig-cfspan","試験する長さを変えて強度を見積もります。","Estimate how test length affects measured strength."]
+    ["fig-cfline","糸を加熱して、分子鎖から炭素の層が育つ過程を追います。","Trace the changes in a precursor filament as it travels through the furnaces."],
+    ["fig-cfdraw","炭素化の途中で糸を伸ばすと、強度と弾性率はどう変わりますか。","Distinguish strength from resistance to stretching."],
+    ["fig-cfspan","つかみ具の間隔を変え、試験長さと繊維強度の関係を調べます。","Estimate how test length affects measured strength."]
   ],
   "industry/fibre-interface": [
-    ["fig-ifpull","樹脂の一滴を引き抜く試験を読み解きます。","Interpret a test on a single droplet of resin."],
-    ["fig-ifrecover","破断した繊維に力が戻る仕組みを追います。","Follow the recovery of stress after a break."],
-    ["fig-ifdistance","繊維の太さで必要な長さはどう変わるでしょうか。","Explore how fibre diameter changes the length required."]
+    ["fig-ifpull","樹脂の一滴から繊維を引き抜き、界面の強さを調べます。","Interpret a test on a single droplet of resin."],
+    ["fig-ifrecover","切れた繊維に樹脂を通じて再び力が伝わる仕組みを探ります。","Follow the recovery of stress after a break."],
+    ["fig-ifdistance","繊維の太さを変え、力が戻るまでに必要な長さを求めます。","Explore how fibre diameter changes the length required."]
   ],
   "industry/delamination": [
-    ["fig-utecho","見えない層の境目で音が返る理由を探ります。","Explain why a hidden interface reflects sound."],
-    ["fig-uttime","反射波の遅れから深さを計算します。","Convert echo delay into depth."],
-    ["fig-utpanels","損傷面積と圧縮荷重の変化を比べます。","Compare changes in damage area and compression load."]
+    ["fig-utecho","積層板の層間の隙間で超音波が反射する理由を探ります。","Explain why a hidden interface reflects sound."],
+    ["fig-uttime","反射波が戻るまでの時間と音速から、はがれの深さを求めます。","Convert echo delay into depth."],
+    ["fig-utpanels","衝撃を受けた積層板の損傷面積と耐えられる圧縮荷重を比べます。","Compare changes in damage area and compression load."]
   ],
   "industry/electrode-drying": [
-    ["fig-dryweb","銅箔と黒鉛をつなぐ材料を見てみます。","Identify what holds graphite to copper."],
-    ["fig-dryfront","水の流れに乗る結着剤の行方を追います。","Trace the binder carried by moving water."],
-    ["fig-drywindow","乾燥を途中で緩める効果を比べます。","Compare drying schedules that slow down midway."]
+    ["fig-dryweb","電池の負極で銅箔と黒鉛の粒をつなぐ結着剤の役割を調べます。","Identify what holds graphite to copper."],
+    ["fig-dryfront","乾燥中の水の流れに乗って結着剤が移動する様子を追います。","Trace the binder carried by moving water."],
+    ["fig-drywindow","途中で乾燥を緩めたときの乾燥時間と電極の密着性を比べます。","Compare drying schedules that slow down midway."]
   ],
   "industry/calendering": [
-    ["fig-calroll","同じ量の黒鉛を薄くした効果を調べます。","See what changes when the same graphite fits into a thinner layer."],
-    ["fig-calturn","隙間のつながり方で抵抗が変わります。","Vary the resistance of the paths between particles."],
-    ["fig-calholes","電極に穴を設けると必ず有利でしょうか。","Find out when channels help an electrode charge faster."]
+    ["fig-calroll","黒鉛の量を変えずに電極を押し縮め、厚さと空隙率を比べます。","See what changes when the same graphite fits into a thinner layer."],
+    ["fig-calturn","空隙率が同じでもイオンの通り道の曲がり方で抵抗が変わります。","Vary the resistance of the paths between particles."],
+    ["fig-calholes","電極の密度を変えると、穴を設ける効果はどう変わりますか。","Find out when channels help an electrode charge faster."]
   ],
   "industry/cell-formation": [
-    ["fig-formfilm","黒鉛を覆う膜は何を通すのでしょうか。","Which particles can cross the film on graphite?"],
-    ["fig-formwindow","正極に残る空きと抵抗の関係を探ります。","See how vacant sites in the positive electrode affect resistance."],
-    ["fig-formpulse","残量を変えて検査で見える差を比べます。","Compare the voltage signals near empty and near full."]
+    ["fig-formfilm","黒鉛を覆う膜がリチウムイオンと電子をどう通すかを比べます。","Which particles can cross the film on graphite?"],
+    ["fig-formwindow","放電の終わりに正極に残る空きと電池の抵抗の関係を探ります。","See how vacant sites in the positive electrode affect resistance."],
+    ["fig-formpulse","電池の残量を変え、検査時の電圧の落ち幅を比べます。","Compare the voltage signals near empty and near full."]
   ],
   "industry/tungsten-carbide": [
-    ["fig-wcgrain","炭素を囲む六つの原子を見てみましょう。","See how six tungsten atoms surround each carbon atom."],
-    ["fig-wcpress","同じ荷重でくぼみの広さを比べます。","Compare contact areas under the same load."],
-    ["fig-wcstats","粒の向きをどこまでそろえて測るのでしょうか。","How closely must the grains line up for a hardness test?"]
+    ["fig-wcgrain","炭素の上下にタングステン原子が三つずつ並ぶ構造を調べます。","See how six tungsten atoms surround each carbon atom."],
+    ["fig-wcpress","同じ力で圧子を押し込み、結晶の向きごとに接触面積を比べます。","Compare contact areas under the same load."],
+    ["fig-wcstats","結晶粒の選び方が硬さの平均値に与える影響を調べます。","How closely must the grains line up for a hardness test?"]
   ],
   "industry/cobalt-binder": [
-    ["fig-copool","金属が粒の間にどう広がるかを見ます。","See how metal spreads between the hard grains."],
-    ["fig-cobridge","き裂が開くのを金属がどう抑えるのでしょうか。","How do metal bridges hold a crack shut?"],
-    ["fig-codrill","母材だけを替えたドリルの寿命を比べます。","Compare drills tested with only the substrate changed."]
+    ["fig-copool","焼結中にコバルトが硬い粒の隙間に広がる様子を追います。","See how metal spreads between the hard grains."],
+    ["fig-cobridge","き裂の両側をつなぐ金属が伸びて開きを抑える仕組みを探ります。","How do metal bridges hold a crack shut?"],
+    ["fig-codrill","ドリルの形と被膜をそろえ、母材だけを替えて寿命を比べます。","Compare drills tested with only the substrate changed."]
   ],
   "industry/tool-coatings": [
-    ["fig-coatrake","切りくずが刃のどこをこするか見てみましょう。","Locate the track of a chip across a cutting tool."],
-    ["fig-coatmix","熱を受けた膜の中で原子の並びが変わります。","See how heat rearranges atoms in the coating."],
-    ["fig-coatwear","薄い膜ほど早く擦り減るのでしょうか。","Does a thinner coating always wear faster?"]
+    ["fig-coatrake","切りくずがこする面と、加工面に近い側を刃の断面で見分けます。","Locate the track of a chip across a cutting tool."],
+    ["fig-coatmix","加熱した被膜の結晶内で、組成の違う領域が育つ過程を追います。","See how heat rearranges atoms in the coating."],
+    ["fig-coatwear","厚さと成膜法が違う五つの被膜で、摩耗の速さを比べます。","Does a thinner coating always wear faster?"]
   ],
   "memory/introduction": [
-    ["fig-photo-path","電源を切っても写真が残る場所をたどります。","Trace where a photograph survives a power cut."],
-    ["fig-charge-cells","電子をどこに閉じ込めるかで何が変わるのでしょうか。","What changes when electrons are confined in different places?"],
-    ["fig-readout","しきい値と分極が別々に変わる例を読み解きます。","See how a threshold can shift without a change in polarization."]
+    ["fig-photo-path","撮影から電源を切るまで、画像データの行き先を追います。","Trace where a photograph survives a power cut."],
+    ["fig-charge-cells","電子を電極に蓄える場合と、絶縁膜に閉じ込める場合を比べます。","What changes when electrons are confined in different places?"],
+    ["fig-readout","分極としきい値が同じようには変化しない例を読み解きます。","See how a threshold can shift without a change in polarization."]
   ],
   "memory/sram": [
-    ["fig-cachelevels","一次キャッシュを大きくすると必ず速くなりますか。","Does a larger L1 cache always save time?"],
-    ["fig-sramline","配線の容量から読み出しに必要な時間を求めます。","Use bitline capacitance to estimate how long sensing takes."],
-    ["fig-srambutterfly","電圧が揺れても記憶を保てる範囲を図で読みます。","Read the voltage margin for retaining a bit from a pair of curves."]
+    ["fig-cachelevels","一次キャッシュの容量を増やすと読み出しは必ず速くなりますか。","Does a larger L1 cache always save time?"],
+    ["fig-sramline","ビット線の容量から、記憶した値を読み出す時間を求めます。","Use bitline capacitance to estimate how long sensing takes."],
+    ["fig-srambutterfly","電圧が揺れても記憶を保てる範囲を、二つの曲線から読みます。","Read the voltage margin for retaining a bit from a pair of curves."]
   ],
   "memory/dram": [
-    ["fig-dramshare","読むときに電圧の差が縮む理由を図で追います。","See why connecting a cell to read it shrinks the voltage difference."],
-    ["fig-dramleak","漏れ電流から次の補給までの時間を求めます。","Estimate how long a cell can wait for refresh at a given leakage current."],
-    ["fig-dramsets","同じセルが毎回読み出しに失敗するのでしょうか。","Do the same cells fail every time we test them?"]
+    ["fig-dramshare","セルと配線に電荷が分かれ、電圧の差が縮む仕組みを追います。","See why connecting a cell to read it shrinks the voltage difference."],
+    ["fig-dramleak","漏れ電流の大きさから、電荷を補うまでの時間を求めます。","Estimate how long a cell can wait for refresh at a given leakage current."],
+    ["fig-dramsets","繰り返し読み出すと、毎回同じセルで誤りが起きるでしょうか。","Do the same cells fail every time we test them?"]
   ],
   "memory/hbm": [
-    ["fig-hbmstack","電荷を蓄える層と信号を運ぶ配線を見分けます。","Locate the layers that store charge and the wires that carry signals."],
-    ["fig-hbmpins","配線の本数と一本の速度から帯域幅を求めます。","Calculate bandwidth from the number of lines and the rate per line."],
-    ["fig-hbmside","発熱する場所の近くに銅を置くと何が変わりますか。","What changes when copper is placed next to a hot spot?"]
+    ["fig-hbmstack","積層メモリで、電荷を蓄える層と信号を運ぶ配線を見分けます。","Locate the layers that store charge and the wires that carry signals."],
+    ["fig-hbmpins","配線の本数と一本当たりの転送速度から帯域幅を求めます。","Calculate bandwidth from the number of lines and the rate per line."],
+    ["fig-hbmside","発熱部の近くに銅を置くと、熱の逃げ方はどう変わりますか。","What changes when copper is placed next to a hot spot?"]
   ],
   "memory/3d-nand": [
-    ["fig-nandcuts","穴の壁のどの膜が電子を捕まえるのでしょうか。","Which film along the wall of a memory hole traps electrons?"],
-    ["fig-nandwrite","電子を書き込む経路と電流を読む経路を比べます。","Compare the paths for electron injection and read current."],
-    ["fig-nandpos","電子の位置だけを変えて電圧の差を求めます。","Change only the position of the electrons to calculate a threshold shift."]
+    ["fig-nandcuts","積み重ねた層を貫く穴の壁から、電子を捕まえる膜を探します。","Which film along the wall of a memory hole traps electrons?"],
+    ["fig-nandwrite","電子を書き込む向きと、読み出す電流が流れる向きを比べます。","Compare the paths for electron injection and read current."],
+    ["fig-nandpos","電子を捕まえた位置だけを変え、しきい電圧の差を求めます。","Change only the position of the electrons to calculate a threshold shift."]
   ],
   "memory/nand-flash": [
-    ["fig-qlcpeaks","1ビット増やすと電圧の間隔はどう変わりますか。","How does one more bit change the spacing between voltages?"],
-    ["fig-qlcmap","一つの桁を読むのに必要な境界を数えます。","Count how many boundaries we need to read one bit position."],
-    ["fig-qlcref","判定電圧を動かして両側の誤り率を比べます。","Move the reference and compare the error probabilities on the two sides."]
+    ["fig-qlcpeaks","１セルの記録を１ビット増やすと電圧の間隔はどう変わりますか。","How does one more bit change the spacing between voltages?"],
+    ["fig-qlcmap","多値メモリの一桁を読むために、判定が必要な境界を数えます。","Count how many boundaries we need to read one bit position."],
+    ["fig-qlcref","二つの分布の間で判定電圧を動かし、両側の誤り率を比べます。","Move the reference and compare the error probabilities on the two sides."]
   ],
   "memory/flash-retention": [
-    ["fig-wearwall","電子を捕まえる場所で何が変わるのでしょうか。","How does the location of an electron trap change what it does?"],
-    ["fig-wearcycles","書き換え回数と欠陥の増え方を比べます。","Compare the growth of two trap populations as cycling continues."],
-    ["fig-weartail","判定の境界を先に越えるセルを探します。","Find the cells that cross a read boundary first."]
+    ["fig-wearwall","電子が蓄積膜に届く場合と、手前の欠陥に捕まる場合を比べます。","How does the location of an electron trap change what it does?"],
+    ["fig-wearcycles","書き換えを繰り返すと、膜の欠陥がどう増えるか調べます。","Compare the growth of two trap populations as cycling continues."],
+    ["fig-weartail","しきい電圧の分布から、判定の境界を先に越えるセルを探します。","Find the cells that cross a read boundary first."]
   ],
   "memory/ferroelectric-hafnia": [
-    ["fig-hfox","酸素のずれが打ち消し合う並びを見分けます。","Which arrangements of oxygen cancel the polarization?"],
-    ["fig-hfshare","結晶粒の割合から膜の分極を見積もります。","Estimate the polarization of a film from the fraction of polar grains."],
-    ["fig-hfthin","薄くすると有利な組成も変わるのでしょうか。","Does the best composition change as the film gets thinner?"]
+    ["fig-hfox","酸素のずれが分極を強める並びと、打ち消し合う並びを比べます。","Which arrangements of oxygen cancel the polarization?"],
+    ["fig-hfshare","強誘電性の結晶粒の面積割合から、膜全体の分極を見積もります。","Estimate the polarization of a film from the fraction of polar grains."],
+    ["fig-hfthin","膜を薄くすると、大きな分極が得られる組成も変わるでしょうか。","Does the best composition change as the film gets thinner?"]
   ],
   "memory/feram": [
-    ["fig-frcell","分極を反転させた後、誰が元に戻すのでしょうか。","What restores the original polarization after a read?"],
-    ["fig-frpulse","電流の波形から反転した電荷を見積もります。","Estimate the switching charge from two current traces."],
-    ["fig-frcap","配線の容量で判定の余裕はどう変わるでしょうか。","How does line capacitance affect the margin for deciding a bit?"]
+    ["fig-frcell","読み出しで分極が反転した後、元の値を書き戻す回路を追います。","What restores the original polarization after a read?"],
+    ["fig-frpulse","同じ電圧を二度かけて電流の差から分極反転の電荷を求めます。","Estimate the switching charge from two current traces."],
+    ["fig-frcap","ビット線の容量を変え、電圧を判定する余裕を比べます。","How does line capacitance affect the margin for deciding a bit?"]
   ],
   "memory/fefet": [
-    ["fig-ftstack","捕まった電子が分極の効果を弱める理由を探ります。","Why can a trapped electron weaken the effect of polarization?"],
-    ["fig-fttwo","同じ素子で二種類の電流を測り分けます。","Compare two currents measured on the same device."],
-    ["fig-ftscale","分極の低下だけで信号の減り方を説明できますか。","Can a fall in polarization alone explain the signal loss?"]
+    ["fig-ftstack","膜に捕まった電子が分極による電圧変化を弱める理由を探ります。","Why can a trapped electron weaken the effect of polarization?"],
+    ["fig-fttwo","同じ素子でチャネル電流とゲート電流を測り分けます。","Compare two currents measured on the same device."],
+    ["fig-ftscale","残留分極の低下だけで、読み出し信号の減少を説明できますか。","Can a fall in polarization alone explain the signal loss?"]
   ],
   "memory/ferroelectric-tunnelling": [
     ["fig-tjfaces","分極を反転すると、どちらの電極に電子が集まりますか。","Which electrode attracts electrons when polarization reverses?"],
-    ["fig-tjcalc","障壁の幅を変えて電流比を計算します。","Vary the barrier width to calculate the current ratio."],
-    ["fig-tjarea","面積を小さくすると読み取りは楽になりますか。","Does shrinking a junction make it easier to read?"]
+    ["fig-tjcalc","電子が通る障壁の幅を変え、二つの状態の電流比を求めます。","Vary the barrier width to calculate the current ratio."],
+    ["fig-tjarea","接合面積を小さくすると、二つの電流を見分けやすくなりますか。","Does shrinking a junction make it easier to read?"]
   ],
   "memory/magnetic-tunnel-junction": [
-    ["fig-mjpair","磁石が二枚とも反転したら電流は変わりますか。","What happens to the current if both magnets reverse?"],
-    ["fig-mjsym","酸化マグネシウムを通りやすい波を探ります。","Which electron waves travel farthest through magnesium oxide?"],
-    ["fig-mjbound","抵抗のばらつきから判定の余裕を計算します。","Use the spread in resistance to estimate the read margin."]
+    ["fig-mjpair","二枚の磁石が同時に反転すると読み出し電流は変わるでしょうか。","What happens to the current if both magnets reverse?"],
+    ["fig-mjsym","鉄から酸化マグネシウム膜を通り抜けやすい電子の波を探ります。","Which electron waves travel farthest through magnesium oxide?"],
+    ["fig-mjbound","抵抗のばらつきから電流で二つの状態を見分ける余裕を求めます。","Use the spread in resistance to estimate the read margin."]
   ],
   "memory/stt-mram": [
-    ["fig-sttorque","電子のスピンは磁石に何を渡すのでしょうか。","What do electron spins transfer to a magnet?"],
-    ["fig-stcompare","厚さの違う磁石に同じ長さのパルスを送ります。","Compare writes of equal duration in magnets of different thicknesses."],
-    ["fig-stzero","失敗ゼロから誤り率の上限を求めます。","Set an upper bound on error probability from zero observed failures."]
+    ["fig-sttorque","電子が角運動量を渡し、記録層の磁化を傾ける過程を追います。","What do electron spins transfer to a magnet?"],
+    ["fig-stcompare","同じ長さのパルスで、磁石の厚さによる書き込みの差を比べます。","Compare writes of equal duration in magnets of different thicknesses."],
+    ["fig-stzero","書き込み失敗がゼロなら、試行回数から誤り率の上限を求めます。","Set an upper bound on error probability from zero observed failures."]
   ],
   "memory/sot-mram": [
-    ["fig-sofork","書き込み電流が絶縁膜を迂回する道をたどります。","Trace how the write current bypasses the insulator."],
-    ["fig-sotilt","磁石の置き方で配線の幅はどう変わりますか。","How does rotating the magnet change the width of the track?"],
-    ["fig-sowidth","幅を変えて電流と発熱を比べます。","Compare current and heating as track width changes."]
+    ["fig-sofork","書き込み電流が絶縁膜を迂回し別の端子へ流れる経路を追います。","Trace how the write current bypasses the insulator."],
+    ["fig-sotilt","磁石を配線の上で回すと、必要な配線幅はどう変わりますか。","How does rotating the magnet change the width of the track?"],
+    ["fig-sowidth","配線を広げたとき、書き込みに必要な電流と発熱を比べます。","Compare current and heating as track width changes."]
   ],
   "memory/reram": [
-    ["fig-rrsites","酸素と空孔が逆向きに動く様子を追います。","Follow an oxygen ion and a vacancy in opposite directions."],
-    ["fig-rrbridge","結晶がつながると抵抗はどこまで下がりますか。","Does a continuous crystal guarantee the lowest resistance?"],
-    ["fig-rrlocal","道の太さを変え、発熱の集中を比べます。","Vary the diameter to see how tightly heating is confined."]
+    ["fig-rrsites","酸素が隣の位置に移ると、空孔が逆向きに動く仕組みを追います。","Follow an oxygen ion and a vacancy in opposite directions."],
+    ["fig-rrbridge","電極の間で結晶の道がつながると、抵抗はどこまで下がりますか。","Does a continuous crystal guarantee the lowest resistance?"],
+    ["fig-rrlocal","同じ電力で導電路の太さを変え、発熱の集中の度合いを比べます。","Vary the diameter to see how tightly heating is confined."]
   ],
   "memory/selectors": [
-    ["fig-selpath","目的のセルを通らない電流をたどります。","Trace a current that bypasses the target."],
-    ["fig-selpair","電源を切っても記録が残るのはどちらの膜ですか。","Which film retains its state after power is removed?"],
-    ["fig-selcount","行数を変えて一列に集まる電流を調べます。","Change the row count to see how leakage adds up in one column."]
+    ["fig-selpath","読みたいセルを通らず、周囲のセルを回り込む電流を追います。","Trace a current that bypasses the target."],
+    ["fig-selpair","電源を切った後の抵抗から記録を保つ膜と選択素子を見分けます。","Which film retains its state after power is removed?"],
+    ["fig-selcount","行数を変え、読み出す一列に集まる漏れ電流を見積もります。","Change the row count to see how leakage adds up in one column."]
   ],
   "memory/phase-change-switching": [
-    ["fig-pcplug","電極のどこをガラスで覆うと電流が減りますか。","Which part of the electrode must glass cover to reduce current?"],
-    ["fig-pctemp","電流を切ったあとの温度を比べます。","Compare temperatures after the current stops."],
-    ["fig-pcgrain","結晶の数と伸びる速さを区別します。","Distinguish the number of new crystals from the speed of growth."]
+    ["fig-pcplug","電極のどこをガラスで覆うと、結晶の電流経路を断てますか。","Which part of the electrode must glass cover to reduce current?"],
+    ["fig-pctemp","電流を切った後の温度を比べ、熱の逃がし方の影響を調べます。","Compare temperatures after the current stops."],
+    ["fig-pcgrain","冷却中に生じる結晶の数と、結晶が育つ速さを区別します。","Distinguish the number of new crystals from the speed of growth."]
   ],
   "memory/phase-change-memory": [
-    ["fig-drpair","判定の基準を動かせば記録を読めますか。","Can moving the threshold recover the data?"],
-    ["fig-drcontact","電極と膜の抵抗を分けて測る方法を調べます。","Separate contact resistance from film resistance."],
-    ["fig-drbond","結合の長さがそろうガラスの構造を見ます。","Explore the structure of a glass with similar bond lengths."]
+    ["fig-drpair","抵抗が増えた後でも、判定の基準を動かせば記録を読めますか。","Can moving the threshold recover the data?"],
+    ["fig-drcontact","電極の間隔を変え、電極と記録膜の抵抗を分けて測ります。","Separate contact resistance from film resistance."],
+    ["fig-drbond","クロムの周りで結合の長さがそろうガラスの構造を調べます。","Explore the structure of a glass with similar bond lengths."]
   ],
   "memory/heat-assisted-recording": [
-    ["fig-hmdiam","磁石の粒を小さくすると何が失われますか。","What changes when magnetic grains shrink?"],
-    ["fig-hmwindow","冷える途中で磁場が効く時間を探ります。","Find when the field can write a cooling grain."],
-    ["fig-hmwidth","記録幅が同じでも隣の温度は違います。","Tracks of equal width can heat their neighbors differently."]
+    ["fig-hmdiam","小さな磁性粒子ほど熱で記録が消えやすい理由を探ります。","What changes when magnetic grains shrink?"],
+    ["fig-hmwindow","加熱した粒が冷える間に、書き込み磁場が効く時間を求めます。","Find when the field can write a cooling grain."],
+    ["fig-hmwidth","記録幅が同じでも、隣のトラックに伝わる熱が違う例を比べます。","Tracks of equal width can heat their neighbors differently."]
   ],
   "memory/magnetic-tape": [
-    ["fig-mtwind","厚さから一巻きの長さを見積もります。","Estimate the length on a reel from tape thickness."],
-    ["fig-mttrack","トラックの左右にはどれだけ余裕が要りますか。","How much clearance does a track need on each side?"],
-    ["fig-mtloss","距離を変えて二つの波長の信号を比べます。","Vary the gap and compare two recorded wavelengths."]
+    ["fig-mtwind","同じ太さに巻いた磁気テープの長さを、厚さから求めます。","Estimate the length on a reel from tape thickness."],
+    ["fig-mttrack","位置のずれを見込み、トラックの両側に必要な余白を求めます。","How much clearance does a track need on each side?"],
+    ["fig-mtloss","ヘッドとテープの距離を変え、波長ごとの信号減衰を比べます。","Vary the gap and compare two recorded wavelengths."]
   ],
   "memory/optical-discs": [
-    ["fig-odwrite","消去するときに原子はどう並びますか。","What happens to the atoms when a mark is erased?"],
-    ["fig-odfilm","透明な膜の厚さを変えて反射率を比べます。","Change the coating thickness and compare reflectances."],
-    ["fig-odread","小さなマークが続くと波形はどう変わりますか。","How do closely spaced marks change the waveform?"]
+    ["fig-odwrite","光ディスクに記録するときと消去するときの原子配列を比べます。","What happens to the atoms when a mark is erased?"],
+    ["fig-odfilm","透明膜の厚さを変え、結晶とガラスの反射率の違いを調べます。","Change the coating thickness and compare reflectances."],
+    ["fig-odread","光点に二つの記録マークが入ると、波形はどう変わりますか。","How do closely spaced marks change the waveform?"]
   ],
   "memory/glass-storage": [
-    ["fig-gsmark","ガラスの中の点に何を書き分けますか。","What distinguishes the symbols in each tiny spot?"],
-    ["fig-gscap","層数と実際に使える容量を比べます。","Compare layer counts with usable capacity."],
-    ["fig-gstime","寿命が同じでも信号の減り方は違います。","See how signals with the same characteristic lifetime can decay differently."]
+    ["fig-gsmark","石英ガラスに光学異方性の向きと強さで情報を書き分けます。","What distinguishes the symbols in each tiny spot?"],
+    ["fig-gscap","ガラスに記録できる層の数と、実際に使える記憶容量を比べます。","Compare layer counts with usable capacity."],
+    ["fig-gstime","同じ特性時間でも、信号の弱まり方が異なる二つの例を追います。","See how signals with the same characteristic lifetime can decay differently."]
   ],
   "memory/in-memory-computing": [
-    ["fig-impair","二つの列を使って負の重みを表します。","Represent a negative weight with two columns."],
-    ["fig-impulse","電圧をかける時間でも掛け算ができます。","Multiply by varying the duration of a voltage pulse."],
-    ["fig-imload","素子を増やすと届く電圧はどう変わりますか。","How much voltage reaches the cells as more draw current?"]
+    ["fig-impair","二列の素子から流れる電流の差を使い、負の重みを表します。","Represent a negative weight with two columns."],
+    ["fig-impulse","電圧をかける時間を変え、電荷の量で掛け算の答えを読みます。","Multiply by varying the duration of a voltage pulse."],
+    ["fig-imload","同時に使う素子が増えると、素子に届く電圧はどう変わりますか。","How much voltage reaches the cells as more draw current?"]
   ],
   "memory/inference-drift": [
-    ["fig-idcases","正解率に表れない判定の変化を数えます。","Count decisions that change at fixed accuracy."],
-    ["fig-idcross","二つの電流は何秒後に逆転しますか。","When do two falling currents trade places?"],
-    ["fig-gdtemp","保管温度と測定温度の影響を分けます。","Separate storage temperature from read temperature."]
+    ["fig-idcases","画像を一枚ずつ照合し、正解率に表れない判定の変化を数えます。","Count decisions that change at fixed accuracy."],
+    ["fig-idcross","減衰の速さが違う二つの電流が逆転する時刻を求めます。","When do two falling currents trade places?"],
+    ["fig-gdtemp","素子を保管する温度と、電流を測る温度の影響を切り分けます。","Separate storage temperature from read temperature."]
   ],
   "memory/energy-per-image": [
-    ["fig-eimeas","速く処理すると一枚当たりの消費量も減りますか。","See when the faster setting costs more energy per image."],
-    ["fig-eicharge","配線の充放電で熱が生じる仕組みを追います。","Trace how charging and discharging a wire produces heat."],
-    ["fig-eibatch","校正の負担は何枚で取り戻せますか。","How many images does it take to offset the cost of calibration?"]
+    ["fig-eimeas","画像処理を速めると、一枚当たりの消費エネルギーも減りますか。","See when the faster setting costs more energy per image."],
+    ["fig-eicharge","配線の充放電で、電気エネルギーが熱に変わる過程を追います。","Trace how charging and discharging a wire produces heat."],
+    ["fig-eibatch","画像何枚の処理で、校正に使ったエネルギーを取り戻せますか。","How many images does it take to offset the cost of calibration?"]
   ],
   "memory/gold-nanoparticles": [
-    ["fig-augap","金粒子の間を電子はどう渡るのでしょうか。","How does an electron cross the gap between gold particles?"],
-    ["fig-autune","電子一つを加えるエネルギーを計算します。","Calculate the cost of adding one electron."],
-    ["fig-autemp","温めると反転が消える様子を追います。","Follow the loss of inversion on warming."]
+    ["fig-augap","金の微粒子の間で、電子が分子層を通り抜ける仕組みを探ります。","How does an electron cross the gap between gold particles?"],
+    ["fig-autune","金の微粒子に電子を一つ加えるためのエネルギーを計算します。","Calculate the cost of adding one electron."],
+    ["fig-autemp","電圧を保って加熱し、出力の反転が消える様子を追います。","Follow the loss of inversion on warming."]
   ],
   "memory/and-xor": [
-    ["fig-axlogic","二進法の足し算を二つの論理に分けます。","Split binary addition into two logic operations."],
-    ["fig-axplane","XORを直線で分けられない理由を探ります。","Why can’t a straight line separate XOR?"],
-    ["fig-axsweep","四つの電流から読み出しの余裕を求めます。","Find the available readout margin from four currents."]
+    ["fig-axlogic","二進法の足し算で、和の末尾と繰り上がりを別々に求めます。","Split binary addition into two logic operations."],
+    ["fig-axplane","入力を図に置き、直線でXORを判別できない理由を探ります。","Why can’t a straight line separate XOR?"],
+    ["fig-axsweep","四通りの入力で測った電流から、出力を判定する余裕を求めます。","Find the available readout margin from four currents."]
   ],
   "memory/device-variation": [
-    ["fig-dvcounts","探索の成功率と製造歩留まりを区別します。","Distinguish a successful search from manufacturing yield."],
-    ["fig-dvpaired","再調整で使えるようになった素子を数えます。","Count how many devices tuning recovers."],
-    ["fig-dvsearch","電圧を何通り試すと設定が見つかるでしょうか。","How many voltage combinations should we try?"]
+    ["fig-dvcounts","電圧の調整に成功した割合と、素子の製造歩留まりを区別します。","Distinguish a successful search from manufacturing yield."],
+    ["fig-dvpaired","同じ素子を調整の前後で追い、新たに使える個数を数えます。","Count how many devices tuning recovers."],
+    ["fig-dvsearch","電圧を試す回数と条件に合う設定が見つかる確率を結びつけます。","How many voltage combinations should we try?"]
   ],
   "memory/phase-change-neuron": [
-    ["fig-pntime","冷めた後にも残る変化は何でしょうか。","Which changes survive cooling?"],
-    ["fig-pntrial","結晶が育つ速さから発火までの回数を考えます。","Relate growth speed to the number of pulses before firing."],
-    ["fig-pnpaths","結晶のつながり方で電流がどう変わるか比べます。","See how crystal connectivity affects the current."]
+    ["fig-pntime","パルスで加熱した材料が冷めた後に残る構造の変化を調べます。","Which changes survive cooling?"],
+    ["fig-pntrial","結晶が成長する速さから、発火までに必要なパルス数を考えます。","Relate growth speed to the number of pulses before firing."],
+    ["fig-pnpaths","結晶の体積比が同じでも、つながり方で電流はどう変わりますか。","See how crystal connectivity affects the current."]
   ],
   "memory/synaptic-weights": [
-    ["fig-swread","二つの電流の差で重みの符号を表します。","Represent a signed weight with two currents."],
-    ["fig-swsteps","書き込み一発の効果は一定でしょうか。","Does every pulse produce the same change?"],
-    ["fig-swbalance","強めて弱めた後に残るずれを計算します。","Calculate the residual after reversing an update."]
+    ["fig-swread","二つの素子に同じ電圧をかけ、電流の差で重みの正負を表します。","Represent a signed weight with two currents."],
+    ["fig-swsteps","書き込みを繰り返すと、一発ごとの重みの変化は一定でしょうか。","Does every pulse produce the same change?"],
+    ["fig-swbalance","重みを強めてから弱める操作を繰り返し、残るずれを計算します。","Calculate the residual after reversing an update."]
   ],
   "memory/spike-timing": [
-    ["fig-stbundle","同期する入力を回路が選ぶ仕組みを追います。","See how a circuit selects synchronized inputs."],
-    ["fig-stwindow","時間差を変えて書き込みの極性を比べます。","Vary the delay and compare the two write polarities."],
-    ["fig-stpatch","分極が反転した面積から電流を求めます。","Calculate the read current from the switched area."]
+    ["fig-stbundle","複数の信号から、同期した入力を回路が選ぶ仕組みを追います。","See how a circuit selects synchronized inputs."],
+    ["fig-stwindow","入力と出力の時間差を変え、書き込みの極性と時間を比べます。","Vary the delay and compare the two write polarities."],
+    ["fig-stpatch","強誘電体の分極が反転した面積から、読み出し電流を求めます。","Calculate the read current from the switched area."]
   ],
   "memory/firing-variability": [
-    ["fig-fvfirst","発火した回数と累積の割合を区別します。","Distinguish firing on a pulse from firing by that pulse."],
-    ["fig-fvscale","素子数を増やした効果を計算します。","Calculate what a larger population buys you."],
-    ["fig-fvaxes","共通の揺れを二群の差で消せる条件を調べます。","See when subtraction removes shared noise."]
+    ["fig-fvfirst","４発目に発火した回数と、４発目までに発火した割合を比べます。","Distinguish firing on a pulse from firing by that pulse."],
+    ["fig-fvscale","共通の電源で素子を増やすと、揺れはどこまで減りますか。","Calculate what a larger population buys you."],
+    ["fig-fvaxes","二群の発火率の差を取り、共通の揺れを消せる条件を調べます。","See when subtraction removes shared noise."]
   ],
   "memory/fading-memory": [
     ["fig-fmoxide","酸素空孔の拡散とともに、電流が元の値に戻る過程を追います。","Trace the slow return of the read current."],
@@ -810,18 +810,18 @@
     ["fig-fmtrial","刺激の間隔を変えて、1回前と3回前の復元精度を比べます。","Compare recall at different pulse intervals."]
   ],
   "memory/nonlinear-response": [
-    ["fig-nlgrid","一本の直線で九通りを分けられるか考えます。","Try to separate nine pulse pairs with a single line."],
-    ["fig-nlpath","光路の長さで二つの光の時刻をそろえます。","Use a path delay to bring two pulses together."],
-    ["fig-nltrial","位相のずれが生む誤報を数えます。","Count false alarms caused by phase errors."]
+    ["fig-nlgrid","二度の入力を組み合わせた九点を、直線で分けられるか考えます。","Try to separate nine pulse pairs with a single line."],
+    ["fig-nlpath","光が通る道の長さを変え、二つの光が到着する時刻をそろえます。","Use a path delay to bring two pulses together."],
+    ["fig-nltrial","位相をずらし、どの入力の組み合わせで誤報が出るか調べます。","Count false alarms caused by phase errors."]
   ],
   "memory/magnetic-patterns": [
-    ["fig-mptexture","丸い磁区の縁で磁化の向きを追います。","Follow the magnetization around the edge of a spot."],
-    ["fig-mptrial","水玉の半径を変えて電圧の差を求めます。","Vary the radius of the spots and calculate the voltage change."],
-    ["fig-mpresult","一つ前の波形を見分ける精度を比べます。","Compare how well two magnetic states reveal the preceding waveform."]
+    ["fig-mptexture","円形の磁区の縁を一周すると、磁化の向きはどう変わりますか。","Follow the magnetization around the edge of a spot."],
+    ["fig-mptrial","水玉状の磁区の半径を変え、読み出す電圧の差を求めます。","Vary the radius of the spots and calculate the voltage change."],
+    ["fig-mpresult","磁場を変え、一周期前の波形を見分ける精度を比べます。","Compare how well two magnetic states reveal the preceding waveform."]
   ],
   "memory/readout-learning": [
-    ["fig-rlread","二度測った電圧から何を読み取れるでしょうか。","What can two readings of the same voltage reveal?"],
-    ["fig-rlturn","分極が回ると結晶の伸びる向きも変わります。","See how switching polarization can change the axis of strain."],
-    ["fig-rltrial","未知の区間で予測の誤差を比べます。","Compare prediction errors on data held out of training."]
+    ["fig-rlread","二度測った電圧の平均と差から、何が分かるでしょうか。","What can two readings of the same voltage reveal?"],
+    ["fig-rlturn","分極が回転すると結晶の伸びる向きも変わる理由を探ります。","See how switching polarization can change the axis of strain."],
+    ["fig-rltrial","学習に使わない区間で、重みの制限と予測誤差の関係を調べます。","Compare prediction errors on data held out of training."]
   ]
 }
