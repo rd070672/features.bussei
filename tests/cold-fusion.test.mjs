@@ -16,7 +16,12 @@ for(const chapter of issue.chapters)for(const key of chapter.articles??[]){
       const page=readFileSync('dist/'+prefix+'cold-fusion/'+slug+'/index.html','utf8')
       const article=page.split('<article>')[1].split('</article>')[0]
       for(const id of Object.keys(data.figures))assert.ok(article.includes('id="fig-'+id+'"'))
-      assert.equal(article.match(/<li id="ref-/g).length,Object.keys(data.sources).length)
+      // Conference papers can have separate page links within one proceedings volume.
+      const urls=Object.values(data.sources).map(([url])=>url)
+      const documents=new Set(urls.map(url=>url.replace(/#page=\d+$/i,'')))
+      assert.equal(article.match(/<li id="ref-/g).length,documents.size)
+      const refs=article.match(/<li id="ref-.*?<\/li>/gs).join('')
+      for(const url of urls)assert.ok(refs.includes('href="'+url+'"'),url)
       assert.doesNotMatch(article,/undefined|NaN/)
       if(prefix)assert.doesNotMatch(article,/[ぁ-んァ-ヶ一-龥]/)
     }

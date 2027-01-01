@@ -848,5 +848,10 @@
     ["fig-doeCell","同じ槽で熱と粒子を測る理由。","Why measure particles and heat in the same cell?"],
     ["fig-doeVotes","専門家の意見を二分したのは何か。","Which question split the reviewers?"],
     ["fig-doeGas","採取した気体からヘリウムの総量を追う。","How do gas samples constrain the helium balance?"]
+  ],
+  "cold-fusion/nhe-project": [
+    ["fig-nhBoundary","電極の温度と取り出せる熱はどう違うか。","How does electrode temperature differ from usable heat?"],
+    ["fig-nhRods","熱を報告した四本の棒に共通する処理。","What treatment did the four rods have in common?"],
+    ["fig-nhTest","既知の熱を加え、装置の感度を調べる。","How a known heat pulse tests sensitivity."]
   ]
 }

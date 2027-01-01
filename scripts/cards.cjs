@@ -56,13 +56,23 @@ const read=f=>fs.readFileSync(f,'utf8')
        footer:before{content:"";width:48px;height:4px;background:#ffda92}
       </style><header>Bussei.jp <span>Features</span><b>${n}${stamp}</b></header><main><h1>${heading}</h1>${graphic}</main>
       <footer>features.bussei.jp${url.pathname}</footer>${credit?'<small style="position:absolute;right:65px;bottom:24px;color:#c7d4df;font-size:16px">'+credit+'</small>':''}</html>`)
-      await p.evaluate(()=>{
+      await p.evaluate(checkWords=>{
         const h=document.querySelector('h1')
-        for(let font=parseInt(getComputedStyle(h).fontSize);h.scrollHeight>336 || h.scrollWidth>592;){
+        // Prefer the largest natural wrap that keeps Japanese words intact.
+        const words=checkWords && h.childNodes.length===1
+          ? [...new Intl.Segmenter('ja',{granularity:'word'}).segment(h.textContent)].filter(w=>w.isWordLike)
+          : []
+        const splitsWord=()=>words.some(({index,segment})=>{
+          const range=document.createRange()
+          range.setStart(h.firstChild,index)
+          range.setEnd(h.firstChild,index+segment.length)
+          return range.getClientRects().length>1
+        })
+        for(let font=parseInt(getComputedStyle(h).fontSize);h.scrollHeight>336 || h.scrollWidth>592 || (font>48 && splitsWord());){
           if(font<34)throw Error(h.innerText)
           h.style.fontSize=(--font)+'px'
         }
-      })
+      },preview?.id==='cold-fusion' && !en)
       await p.screenshot({path:filename})
     }
     console.log('Cards generated',process.argv.slice(2).join(' ')||'for all pages')

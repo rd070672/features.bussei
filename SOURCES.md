@@ -2271,3 +2271,17 @@ DuらのFig. 1の条件を参照し、指数緩和を仮定。現入力を含め
 - [Enhanced nuclear fusion in the sub-keV energy regime · Nature Communications (2026), abstract and Fig. 3d](<https://doi.org/10.1038/s41467-026-74421-1>)
 
 1989年勧告4と2004年設問1〜3を照合。提案者資料と省の評価を区別。表は審査回答を要約し、回答者数の推定はしない。模式図は独自作図。仮想出力差0.20 W×1800 sと−0.05 W×7200 sの和を比較。360 J/(23.8×10⁶×1.602176634×10⁻¹⁹ J)＝9.44×10¹³。
+
+## 第8回 第2章　新水素エネルギー計画と札幌の実験（2027-01-02確認）
+
+- [H. Kamimura et al. · Excess Heat in Fuel Cell Type Cells from Pure Pd Cathodes Annealed at High Temperatures, ICCF-6 (1996), pp. 45–50, Tables 1–2, Eq. 1 and Figs. 1–9](<https://lenr-canr.org/acrobat/NEDOthesixthin.pdf#page=60>)
+- [A. Kubota et al. · Development and Experiments on a Flow Calorimetry System, ICCF-6 (1996), pp. 52–58, §§2.4–3.3 and Figs. 1–6](<https://lenr-canr.org/acrobat/NEDOthesixthin.pdf#page=67>)
+- [J. Kasagi & Y. Iwamura · Country History of Japanese Work on Cold Fusion, ICCF-14 (2008), §2 and Fig. 2, retrospective account of the final assessment](<https://lenr-canr.org/acrobat/KasagiJcountryhis.pdf#page=3>)
+- [日本原子力研究所「常温核融合」検討グループ · レビュー「常温核融合」、JAERI-Review 95-003（1995年）、2.3節、4章のNHEラボの研究](<https://jopss.jaea.go.jp/pdfdata/JAERI-Review-95-003.pdf#page=14>)
+- [Y. Iwamura · Current Status of Research and Development of Condensed Matter Nuclear Science in Japan, J. Condensed Matter Nucl. Sci. 41 (2026), §1.2](<https://jcmns.org/article/163334.pdf#page=3>)
+- [N. Asami et al. · Material Behaviour of Highly Deuterium Loaded Palladium by Electrolysis, ICCF-6 (1996), p. 67, abstract and microstructural observations](<https://lenr-canr.org/acrobat/NEDOthesixthin.pdf#page=82>)
+- [T. Senjuh et al. · Experimental Study of Electrochemical Deuterium Loading of Pd Cathodes in the LiOD/D₂O System, J. Alloys Compd. 253–254 (1997), §§2–3.2, Figs. 1–4](<https://www.lenr-canr.org/acrobat/SenjuhTexperiment.pdf>)
+- [電力中央研究所 · 常温核融合の基礎的検討（2）パラジウム陰極中の重水素吸蔵率測定系の開発、T94017（1995年）、概要](<https://criepi.denken.or.jp/hokokusho/pb/reportDetail?reportNoUkCode=T94017>)
+- [T. A. Green & T. I. Quickenden · Calorimetric studies of highly loaded deuterides and hydrides of palladium, J. Electroanal. Chem. 389 (1995), abstract](<https://doi.org/10.1016/0022-0728(95)03925-7>)
+
+ICCF-6印刷頁47–50の式1・表2・図5、54–58の2.4節・図3〜6を原表で確認。試料1–8をエッチング有無別に再集計、横線を0にしない。最大吸蔵比と同時刻値を区別。10×0.983=9.83 W、10.2×0.983=10.0266 W。予算は計画と回顧資料を区別し、終了時の総括は笠木・岩村の回顧による。模式図は独自作図。

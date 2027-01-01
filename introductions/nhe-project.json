@@ -1,0 +1,236 @@
+{
+  "summary": [
+    "同じ研究所で、熱が見えた実験と見えなかった実験。札幌の研究者が測り方を変えた理由を追います。",
+    "Two experiments in one laboratory gave different answers. Why did the Sapporo researchers change how they measured heat?"
+  ],
+  "ja": [
+    "## 札幌から届いた二つの報告",
+    "1996年10月、北海道の洞爺湖畔で開かれた常温核融合の国際会議に、札幌の研究所から二つの報告が届いた。一つには、電解槽に入れた電力の7〜18％にあたる余分な熱が出たとある。もう一つには、0.2 Wの熱を見分けられる装置を用意したが、余分な熱は見つからなかったとある。二つの論文には、共通の著者がいる。{rod flow history}",
+    "最初の論文が報告したのは、最大で0.75 Wの発熱だった。0.2 Wを見分けられるなら、十分に見える大きさだ。しかも、二つ目の実験では、先に熱が出たときと同じ材料、同じ処理、同じ電流の流し方を再現しようとしていた。いったい何が違ったのか。{rod flow}",
+    "研究者たちは、熱を測る方法を変えた。最初に見ていたのは、電極がどれだけ温まるかだった。次に測ったのは、電解槽から冷却水がどれだけの熱を持ち去るかである。ところが冷却水を流すと、熱の測り方と一緒に、重水素を吸い込む金属の温度まで変わった。日本の新水素エネルギー研究計画が直面した難しさが、この二つの論文の間に表れている。{rod flow}",
+    "@nhBoundary",
+    "## 札幌は実証を、大学は基礎研究を担った",
+    "新水素エネルギーの英語名はNew Hydrogen Energy、略称はNHEだった。水を電気分解して水素をつくり、燃料として使う技術と間違えやすい。札幌で確かめようとしたのは、電気分解に使ったエネルギーや、すでに知られた化学反応の熱だけでは説明できない発熱が、繰り返し起こるかどうかである。{jaeri history}",
+    "1993年11月に事業が始まり、12月1日に札幌の実証ラボが発足した。当時の通商産業省の補助を受け、新エネルギー・産業技術総合開発機構（NEDO）がエネルギー総合工学研究所に事業を委託した。三菱重工業、日立製作所、東芝、アイシン精機、田中貴金属工業、原子燃料工業の六社から研究者が集まった。電解槽を組む人も、その中の金属をつくる人も、同じ課題に取り組むことになった。{jaeri history rod}",
+    "もう一つの柱が、企業からの資金で支えた大学の基礎研究である。日本原子力研究所が当時まとめた資料によると、初年度には北海道大学から長崎大学まで八大学が支援を受けた。例えば、横浜国立大学などが熱を検出する方法を調べる一方で、東北大学などでは加速した粒子を使って核反応を調べた。大学で粒子を観測することと、札幌で熱源の実証に成功することは、別々の成果だった。{jaeri history current}",
+    "この事業の規模は、どの時点の記録を開くかで数字が違う。1995年の原研の報告書は当初の実証研究計画を4年間で30億円と記した。2008年に笠木と岩村が振り返った実証事業は5年間で約25億円、岩村の2026年の総説では計画の規模は30億円となっている。計画額と実際の支出を結び付ける決算の内訳がなければ、5億円の差をそのまま予算の削減額とは読めない。{jaeri history current}",
+    "## 純度が同じ九本の棒",
+    "会議録に戻って、最初の実験に使われた金属を見よう。直径4 mm、長さ20 mmのパラジウムの棒で、純度は少なくとも99.99％。棒を重水の電解液に浸して陰極とし、その周囲に気体が通る陽極を配置した。論文に燃料電池型とあるのは、この陽極に燃料電池の技術を使ったためで、装置から電力を取り出したわけではない。{rod}",
+    "九本のうち一本は、200 ℃でガスを抜く処理だけを施した比較用の棒である。残りの八本では、真空で焼きなます温度を850 ℃と1000 ℃、時間を1時間と10時間の二通りずつにした。さらに、焼きなます前に表面を薬液で削るものと削らないものを用意した。二通りの選択を三つ組み合わせると、ちょうど八本になる。{rod}",
+    "高純度の金属でも、一本の棒が端から端まで同じ向きの結晶とは限らない。向きの違う結晶の粒が集まり、隣の粒との境に粒界がある。棒を加工すると内部にひずみが残る。焼きなますと加工によるひずみが減り、新しい結晶粒ができる。重水素が出入りする表面も、同時に変わる。{rod micro}",
+    "@nhGrains",
+    "比較用の棒では、光学顕微鏡で見た結晶粒の大きさは100〜300 µmと幅があった。焼きなました棒では50〜100 µmだった。ここで大切なのは、焼きなました八本の間では、処理温度や時間による粒の大きさの違いを研究者が見いだせなかったことだ。もし1時間と10時間で発熱に違いがあっても、この観察だけから結晶粒の大きさが原因だとは言えない。{rod}",
+    "同じ会議で、研究所の材料研究グループは電解後のパラジウム表面を調べ、一部の試料に粒界に沿った微細な割れや、表面の膨れがあったと報告した。電解後に見た割れが、重水素が入る前からあったのか、入った後でできたのかは、観察の時期で意味が変わる。割れがあったというだけで、九本のうち熱が出た棒を言い当てることはできない。{micro}",
+    "## 気体の減り方から原子を数える",
+    "密閉した容器に重水素の気体を入れておくと、電解が進むにつれて気体の圧力が下がる。気体の温度も記録して、初めにあった重水素分子の物質量をn₀、ある時点で気相に残る量をn₁とする。減った分がすべてパラジウムに入るとしたら、金属がどれだけ重水素を取り込んだかを次の式で見積もれる。{rod}",
+    "=nhLoading",
+    "xはパラジウム原子一個当たりの重水素原子の数で、論文ではD/Pdと書かれている。分母は棒に含まれるパラジウムの物質量で、分子の係数2は気体の一分子に重水素原子が二個あるためだ。例えばパラジウム10 mmolに対し、気体が4.4 mmol減れば、取り込んだ重水素は原子で数えて8.8 mmol、比は0.88になる。",
+    "この換算が成り立つには、容器の中で気体が移り得る場所を把握していなければならない。例えば電解液から気体が抜けてくれば、金属に入った分の一部が見かけ上、帳消しになる。冷却水を使う装置では、容器も電極を固定する部品も大きくなった。研究者は電解液だけでなく、固定具から出る気体の影響も検討している。{flow}",
+    "そこで、気体を数える代わりに金属の電気抵抗を測る手がある。札幌の研究者が1997年に発表した別の実験では、パラジウムに小さな交流を流し、電流を流す端子とは別の二端子で電圧を測った。電極に重水素が入ると抵抗が変わるので、あらかじめ調べた対応関係から吸蔵量を推定できる。電力中央研究所も、気体の圧力と金属の電気伝導度の両方から吸蔵量を追う装置を開発していた。{res criepi}",
+    "札幌の抵抗測定では、最初の電流密度を1平方センチメートル当たり20 mAとする一連の操作で、D/Pdは0.90に達した。200 mAから始めると0.83だった。最後に何アンペアを流したかだけでなく、そこまでどう電流を上げたかが効く。これは吸蔵量を調べた別の電極の結果であり、次に見る九本の発熱量を測り直したわけではない。{res}",
+    "## 10時間焼きなました四本に現れた差",
+    "最初の装置では、まずニッケルを陰極に使い、電力をいくら入れると温度がどこまで上がるかを測った。その関係を曲線にしておき、パラジウムに替えたときの温度から、同じ温度に達するのにニッケルなら何ワット必要だったかを読み取る。実際に入れた電力との差を、研究者は過剰な熱出力と見積もった。{rod}",
+    "校正を繰り返した五例でのずれは±2％以内だったため、研究者は5％を超えた場合を発熱の判定に使った。次の表では、温度と時間をそろえた二本を隣り合わせで比べる。数値は実験中の最大値であって、実験期間を通じた平均出力ではない。{rod}",
+    "@nhRods",
+    "右の二列に数値が並ぶのは、10時間焼きなました行だけだ。例えば850 ℃で10時間処理した二本は、D/Pdの最大値がともに0.87でありながら、発熱の最大値には0.70 Wと0.35 Wという2倍の開きがある。一方、1000 ℃で1時間処理した二本では、どちらも吸蔵比が0.88に達したのに、発熱の欄に数値がない。同じ表から、焼きなまし時間と吸蔵量とで違った傾向が見えてくる。{rod}",
+    "ただし、この組み合わせでは一条件に一本しかない。10時間処理した四本をひとまとめにしても、全く同じ条件で四回繰り返したことにはならない。また、吸蔵量と熱出力が最大になった時刻は同じとは限らない。両方の最大値を一組の座標として打ち、発熱が始まる濃度を決めるのは早計だ。{rod}",
+    "## 余分な熱をわざと加える",
+    "電極が同じ温度に達したとき、必ず同じ熱が出ているだろうか。例えば、熱が水槽に逃げにくくなるだけでも、同じ電力で電極の温度は上がる。ニッケルで校正した後に装置を組み直すと、温度計の位置もわずかに動き得る。そこで札幌の別のチームは、容器を囲むように冷却水を流し、入口と出口の水温を比べた。{flow}",
+    "=nhFlow",
+    "ここでṁは毎秒流れる水の質量、cは水の比熱、ΔTは出口の水温から入口の水温を引いた値だ。質量をグラム、比熱をJ/(g·K)で表すと、三つの積は水が毎秒運ぶ熱、すなわちワットになる。これを熱の回収率ηで割って、水以外へ逃げた分を補い、電解とヒーターに入れた電力の和を引く。残りが余分な熱出力だ。回収率を測ったときと同じ割合で熱が逃げ、装置に熱が蓄積しない状態を想定している。{flow}",
+    "@nhTest",
+    "この装置では、電解に使う電力を増やすとき、ヒーターに入れる電力をその分だけ減らした。合計を10 Wに保ち、熱量計全体が温まったり冷めたりするのを抑えるためである。白金の陰極とヒーターを使った校正で、熱の回収率は0.983±0.010と報告された。代表値の0.983を使うと、水が運ぶのは10 Wのうち9.83 Wになる。{flow}",
+    "続いて研究者は、独立した試験用ヒーターで0.2 Wを2時間加えた。余分な熱が出た状況を、答えを知った上でつくったわけだ。追加分は1440 J。回収率が同じなら、流れる水が運ぶ熱は毎秒9.83 Jから約10.03 Jに増える。論文の図4には、試験用ヒーターを入れた時間に合わせて、差し引き後の出力に小さな山が現れている。{flow}",
+    "ここで回収率が100％から外れた分の0.17 Wを、測定の限界と取り違えてはいけない。毎回同じだけ逃げるなら、補正できるからだ。重要なのは補正後の値がどれだけ揺れるかで、研究者は10 Wに保った校正で、ばらつきの標準偏差の3倍に相当する値を装置ごとに0.09〜0.16 Wと見積もった。0.2 Wを見分けられるとした根拠は、この揺らぎとヒーターを入れた試験にある。{flow}",
+    "## 測定を変えても試料を変えないために",
+    "パラジウムに替えると、流量式の一連の試験では余分な熱を確認できなかった。吸蔵比は一例で0.89に達している。別の研究機関でも、グリーンとクイッケンデンが0.90を超える比を得ながら、測定誤差の±1.5％を超える発熱を見いだせなかった。多くの重水素を取り込んだという事実だけでは、熱が出るかどうかは決まらない。{flow high}",
+    "では、最初の信号は温度計のせいだったのか。二つの装置の違いを調べた研究者は、電極の温度そのものに注目した。最初の装置では、入力を1 W増すと温度が約10 ℃上がった。流量式では総入力を10 Wに保つと陰極は約38 ℃だった。電極に同じ電流を流しても、同じ温度の履歴をたどるとは限らなかった。{flow}",
+    "@nhPaths",
+    "この違いを解くには、同じ槽に二つの測定法を同居させたい。冷却水の入口温度を調節し、最初の装置で記録した電極の温度履歴を再現する。電極に取り付けた温度計の読みが校正曲線から外れたとき、水の持ち去る熱も増えるかを同時に記録する。電極の周りの熱の伝わり方だけが変わったなら、温度が落ち着いた後、水の側に同じ大きさの増加は残らない。両方に差が残れば、次は化学反応を含むエネルギーの出入りを調べる番である。",
+    "笠木と岩村の回顧によれば、札幌では500を超える試料について熱が調べられた。計画は1998年6月に終わり、期待した規模の発熱を実証できず、当時の技術での実用化は難しいとの結論が残った。この総括を、すべての温度計が一度も異常を示さなかったという意味に取ると、洞爺湖で報告された四本の棒の記録を見落としてしまう。{history current}",
+    "熱源をつくるには、温度計が示す差を、外へ取り出して使える熱として何度でも確かめる必要がある。札幌の二つの報告がそろって初めて、そのために何をそろえるべきかが見える。電極の純度や焼きなまし時間に加えて、熱を取り出す操作が金属をどんな状態に保つのかまでが、再現すべき実験条件なのである。{rod flow}"
+  ],
+  "en": [
+    "## Two reports from Sapporo",
+    "In October 1996, a laboratory in Sapporo brought two reports to a cold fusion conference on the shores of Lake Toya in Hokkaido. One described excess heat equivalent to 7–18% of the electrical input to an electrolytic cell. The other reported no excess heat with equipment sensitive to 0.2 W. The papers had an author in common.{rod flow history}",
+    "The largest excess power reported in the first paper was 0.75 W, well within reach of a device that could resolve 0.2 W. The second team had tried to reproduce the material, pretreatment and current protocol used when heat was observed. What had changed?{rod flow}",
+    "The researchers had changed the way they measured heat. First they watched how warm the electrode became. Then they measured the heat carried away by cooling water. But running water through the apparatus also changed the temperature of the metal taking up deuterium. The two papers capture a difficulty at the heart of Japan's New Hydrogen Energy programme.{rod flow}",
+    "@nhBoundary",
+    "## Demonstration in Sapporo, basic research at universities",
+    "New Hydrogen Energy, or NHE, could easily be mistaken for a programme to split water and use the hydrogen as fuel. The Sapporo team wanted to know whether electrolysis could repeatedly produce more heat than the energy supplied and known chemical reactions could explain.{jaeri history}",
+    "The project began in November 1993 and the Sapporo demonstration laboratory opened on December 1. With support from the Ministry of International Trade and Industry, the New Energy and Industrial Technology Development Organization (NEDO) commissioned the Institute of Applied Energy to carry out the work. Mitsubishi Heavy Industries, Hitachi, Toshiba, Aisin Seiki, Tanaka Kikinzoku and Nuclear Fuel Industries sent researchers. The people who built the cells and the people who made the metal inside them could now tackle the same problem.{jaeri history rod}",
+    "Companies also funded basic research at universities. According to a contemporary account by the Japan Atomic Energy Research Institute, eight universities, from Hokkaido to Nagasaki, received support in the first fiscal year. Yokohama National University and others studied heat detection, while teams including one at Tohoku University used accelerated particles to study nuclear reactions. Detecting particles at a university and demonstrating a heat source in Sapporo were distinct achievements.{jaeri history current}",
+    "The scale of the project depends on which record one consults. The institute's 1995 report described an initial four-year demonstration plan of 3 billion yen. In 2008, Kasagi and Iwamura recalled a five-year demonstration effort of about 2.5 billion yen. Iwamura's 2026 review puts the scale of the programme at 3 billion yen. Without accounts linking planned and actual expenditure, the difference of 500 million yen cannot be called a budget cut.{jaeri history current}",
+    "## Nine rods of the same purity",
+    "Consider the metal in the first conference paper. The palladium rods were 4 mm in diameter, 20 mm long and at least 99.99% pure. Each rod served as the cathode in a heavy-water electrolyte, surrounded by a gas diffusion anode. The term “fuel cell type” refers to the technology used for that anode. The apparatus was not generating electricity.{rod}",
+    "One reference rod was simply degassed at 200 °C. For the remaining eight, the team chose two vacuum annealing temperatures, 850 and 1,000 °C, and two durations, one and ten hours. They also varied whether the surface was chemically etched before annealing. Three choices with two options each account for all eight rods.{rod}",
+    "Even very pure metal need not be a single crystal. Grains of different orientations meet at grain boundaries. Working a rod leaves residual strain. Annealing can relieve strain and produce new grains. It can also change the surface through which deuterium passes.{rod micro}",
+    "@nhGrains",
+    "Under an optical microscope, grain sizes in the reference rod ranged from 100 to 300 µm. In annealed rods they ranged from 50 to 100 µm. Crucially, the researchers could not distinguish grain sizes among the eight annealed rods by treatment temperature or duration. Even if one and ten hours gave different heat signals, these observations alone could not explain the difference by grain size.{rod}",
+    "At the same meeting, a materials team from the centre reported fine cracks along grain boundaries and blisters on some palladium surfaces after electrolysis. A crack seen after electrolysis means different things depending on whether it predated deuterium uptake or formed during it. The observation alone cannot tell us which of the nine rods gave a heat signal.{micro}",
+    "## Counting atoms as gas disappears",
+    "As electrolysis proceeds in a sealed vessel filled with deuterium gas, the pressure falls. Taking gas temperature into account, let n₀ be the initial amount of molecular deuterium and n₁ the amount still in the gas phase at a later time. If the entire difference enters the palladium, we can estimate the loading as follows.{rod}",
+    "=nhLoading",
+    "The ratio x, written D/Pd in the paper, counts deuterium atoms per palladium atom. The denominator is the amount of palladium in the rod. The factor of two accounts for the two atoms in each gas molecule. For example, if 4.4 mmol of gas disappear into 10 mmol of palladium, the metal takes up 8.8 mmol of deuterium atoms, giving a ratio of 0.88.",
+    "This conversion requires an inventory of other places gas can go. Gas released from the electrolyte, for instance, can mask part of the uptake by the metal. The water-cooled apparatus had a larger vessel and larger electrode fixtures. The team considered gas released by the fixtures as well as by the electrolyte.{flow}",
+    "An alternative is to measure the electrical resistance of the metal. In a separate study published in 1997, researchers in Sapporo passed a small alternating current through palladium and measured voltage with a second pair of contacts. Resistance changes as deuterium enters, so a prior calibration gives an estimate of loading. The Central Research Institute of Electric Power Industry also built equipment to track loading by both gas pressure and metal conductivity.{res criepi}",
+    "In the Sapporo resistance study, a sequence starting at 20 mA per square centimetre gave a D/Pd ratio of 0.90. A sequence starting at 200 mA per square centimetre gave 0.83. How the current was raised mattered, not just its final value. These measurements tracked loading in different electrodes. They were not a second measurement of heat from the nine rods.{res}",
+    "## What set the four rods annealed for ten hours apart?",
+    "In the first apparatus the researchers began with a nickel cathode. They measured how far the temperature rose at each input power. When they switched to palladium, they read off the power nickel would have required to reach the observed temperature. Subtracting the actual input gave their estimate of excess power.{rod}",
+    "Five calibration runs showed deviations within ±2%. The team used a threshold above 5% to identify excess heat. Each row below pairs two rods annealed at the same temperature for the same time. The figures are maxima during a run, not averages over its duration.{rod}",
+    "@nhRods",
+    "Only the ten-hour rows have entries in the two power columns. At 850 °C for ten hours both rods reached a maximum D/Pd of 0.87, yet their peak excess powers were 0.70 and 0.35 W. At 1,000 °C for one hour both rods reached 0.88, but neither has a reported excess power. Annealing time and maximum loading tell different stories in the same table.{rod}",
+    "There was just one rod per combination. Pooling the four ten-hour rods does not give four repeats under identical conditions. Nor do maximum loading and peak power necessarily occur at the same time. Plotting the two maxima as a pair of coordinates would be a poor way to infer a threshold concentration for heat production.{rod}",
+    "## Adding extra heat on purpose",
+    "Does reaching the same electrode temperature always require the same heat release? A less efficient path to the water bath would raise the temperature at the same input. Reassembly after calibration with nickel could also shift the temperature probe slightly. A second Sapporo team circulated water around the cell and compared inlet and outlet temperatures.{flow}",
+    "=nhFlow",
+    "Here ṁ is the mass of water flowing per second, c its specific heat capacity and ΔT the outlet temperature minus the inlet temperature. With mass in grams and specific heat in joules per gram per kelvin, the product is the power carried by the water in watts. Dividing by the heat recovery fraction η accounts for heat escaping by other routes. Subtracting the combined power supplied to electrolysis and the heater leaves the excess power. This assumes that the same fraction escapes as during calibration and that the apparatus is not storing heat.{flow}",
+    "@nhTest",
+    "As the team increased the power for electrolysis, they reduced the heater power by the same amount. Holding the sum at 10 W limited warming and cooling of the calorimeter. Calibration with a platinum cathode and a heater gave a reported recovery fraction of 0.983 ± 0.010. At the central value, the water carries away 9.83 W of the 10 W supplied.{flow}",
+    "The researchers then switched on a separate test heater supplying 0.2 W for two hours. They had created an excess with a known answer: 1,440 J. At unchanged recovery, the heat carried away each second should rise from 9.83 to about 10.03 J. Figure 4 in the paper shows small peaks in the residual power when the test heater was on.{flow}",
+    "The 0.17 W shortfall from full recovery is not the detection limit. A reproducible loss can be corrected. What matters is how much the corrected result fluctuates. At a fixed 10 W, the researchers estimated three standard deviations at 0.09–0.16 W across cells. Those fluctuations and the test pulses underpinned their claim that the system could resolve 0.2 W.{flow}",
+    "## Changing the measurement without changing the sample",
+    "With palladium, the flow calorimeters showed no excess heat in this series. One run reached a loading ratio of 0.89. In an independent study, Green and Quickenden exceeded 0.90 but found no excess heat beyond an estimated experimental uncertainty of ±1.5%. High loading alone could not predict a heat signal.{flow high}",
+    "Was the thermometer to blame for the original signal? The researchers comparing the two instruments drew attention to the temperature of the electrode itself. In the first apparatus, each additional watt raised the temperature by about 10 °C. In the flow system the cathode was at about 38 °C with total input held at 10 W. Matching the current through the electrode did not guarantee the same temperature history.{flow}",
+    "@nhPaths",
+    "A way to resolve this would be to combine the two methods in one cell. Adjust the inlet water temperature to reproduce the electrode temperature recorded in the first apparatus. When the electrode probe departs from the calibration curve, does the water carry away more heat at the same time? If only the local path for heat transfer has changed, no matching increase should persist in the water at steady state. If both signals persist, the next step is to account for other energy exchanges, including chemical reactions.",
+    "According to Kasagi and Iwamura, the Sapporo laboratory tested more than 500 specimens for heat. The project ended in June 1998 without demonstrating heat at the scale expected. Practical use appeared unlikely with the technology of the day. Reading that conclusion to mean that no thermometer ever showed an anomaly would erase the record of the four rods reported at Lake Toya.{history current}",
+    "A working heat source must repeatedly deliver the extra heat inferred from a temperature reading. Together the two reports show what has to be reproduced. Alongside electrode purity and annealing time, the experimental conditions include the state in which the process of extracting heat leaves the metal.{rod flow}"
+  ],
+  "sources": {
+    "rod": [
+      "https://lenr-canr.org/acrobat/NEDOthesixthin.pdf#page=60",
+      "H. Kamimura et al. · Excess Heat in Fuel Cell Type Cells from Pure Pd Cathodes Annealed at High Temperatures, ICCF-6 (1996), pp. 45–50, Tables 1–2, Eq. 1 and Figs. 1–9"
+    ],
+    "flow": [
+      "https://lenr-canr.org/acrobat/NEDOthesixthin.pdf#page=67",
+      "A. Kubota et al. · Development and Experiments on a Flow Calorimetry System, ICCF-6 (1996), pp. 52–58, §§2.4–3.3 and Figs. 1–6"
+    ],
+    "history": [
+      "https://lenr-canr.org/acrobat/KasagiJcountryhis.pdf#page=3",
+      "J. Kasagi & Y. Iwamura · Country History of Japanese Work on Cold Fusion, ICCF-14 (2008), §2 and Fig. 2, retrospective account of the final assessment"
+    ],
+    "jaeri": [
+      "https://jopss.jaea.go.jp/pdfdata/JAERI-Review-95-003.pdf#page=14",
+      "日本原子力研究所「常温核融合」検討グループ · レビュー「常温核融合」、JAERI-Review 95-003（1995年）、2.3節、4章のNHEラボの研究",
+      "Japan Atomic Energy Research Institute · Review of Cold Fusion, JAERI-Review 95-003 (1995), §2.3 and ch. 4, NHE laboratory"
+    ],
+    "current": [
+      "https://jcmns.org/article/163334.pdf#page=3",
+      "Y. Iwamura · Current Status of Research and Development of Condensed Matter Nuclear Science in Japan, J. Condensed Matter Nucl. Sci. 41 (2026), §1.2"
+    ],
+    "micro": [
+      "https://lenr-canr.org/acrobat/NEDOthesixthin.pdf#page=82",
+      "N. Asami et al. · Material Behaviour of Highly Deuterium Loaded Palladium by Electrolysis, ICCF-6 (1996), p. 67, abstract and microstructural observations"
+    ],
+    "res": [
+      "https://www.lenr-canr.org/acrobat/SenjuhTexperiment.pdf",
+      "T. Senjuh et al. · Experimental Study of Electrochemical Deuterium Loading of Pd Cathodes in the LiOD/D₂O System, J. Alloys Compd. 253–254 (1997), §§2–3.2, Figs. 1–4"
+    ],
+    "criepi": [
+      "https://criepi.denken.or.jp/hokokusho/pb/reportDetail?reportNoUkCode=T94017",
+      "電力中央研究所 · 常温核融合の基礎的検討（2）パラジウム陰極中の重水素吸蔵率測定系の開発、T94017（1995年）、概要",
+      "CRIEPI · Development of measurement system for deuterium loading ratio in palladium cathode, T94017 (1995), summary"
+    ],
+    "high": [
+      "https://doi.org/10.1016/0022-0728(95)03925-7",
+      "T. A. Green & T. I. Quickenden · Calorimetric studies of highly loaded deuterides and hydrides of palladium, J. Electroanal. Chem. 389 (1995), abstract"
+    ]
+  },
+  "figures": {
+    "nhBoundary": {
+      "kind": "diagram",
+      "title": [
+        "電極の温度と水の温度差",
+        "A local probe or a water circuit?"
+      ],
+      "caption": [
+        "左は棒の温度を校正曲線に照らす。右は水が持ち去る熱を測る。紫の点は入口と出口の測温点。装置の模式図。",
+        "Left: compare rod temperature with a calibration curve. Right: measure heat carried away by water. Purple dots mark the inlet and outlet probes. Schematic."
+      ],
+      "refs": "rod flow"
+    },
+    "nhGrains": {
+      "kind": "diagram",
+      "title": [
+        "金属の表面に残る変形の跡",
+        "Traces of deformation at the surface"
+      ],
+      "caption": [
+        "結晶の向きが変わる境界と、電解後の一部の試料で見られた割れや膨れ。別の観察を組み合わせた概念図で、同じ場所の前後写真ではない。",
+        "Grains of different orientations meet at boundaries. Cracks and blisters were seen on some specimens after electrolysis. These sketches combine observations, not before-and-after images of one site."
+      ],
+      "refs": "rod micro"
+    },
+    "nhRods": {
+      "kind": "table",
+      "title": [
+        "八本の陰極の最大過剰熱出力",
+        "Peak excess power for eight cathodes"
+      ],
+      "args": [
+        [
+          "温度|Anneal",
+          "時間|Time",
+          "表面処理あり|Etched",
+          "なし|Unetched"
+        ],
+        [
+          [
+            "850 ℃",
+            "1 h",
+            "—",
+            "—"
+          ],
+          [
+            "850 ℃",
+            "10 h",
+            "0.70 W",
+            "0.35 W"
+          ],
+          [
+            "1000 ℃",
+            "1 h",
+            "—",
+            "—"
+          ],
+          [
+            "1000 ℃",
+            "10 h",
+            "0.70 W",
+            "0.75 W"
+          ]
+        ]
+      ],
+      "caption": [
+        "原表2の試料1〜8を組み替えた。表面処理は焼きなまし前のエッチング。横線は原表に発熱の数値がなく、0 Wを意味しない。",
+        "Samples 1–8 from Table 2, paired by annealing condition. Etching preceded annealing. A dash denotes no reported excess value, not zero watts."
+      ],
+      "refs": "rod"
+    },
+    "nhTest": {
+      "kind": "diagram",
+      "title": [
+        "合計を保ち、別の熱源で確かめる",
+        "Fixed total input, separate test pulse"
+      ],
+      "caption": [
+        "通常のヒーターと電解の配分は説明用。独立した0.2 Wを2時間加えた校正を示す。電極からの発熱ではない。",
+        "The split between heater and electrolysis is illustrative. The separate 0.2 W pulse lasted two hours during calibration. It did not originate in the electrode."
+      ],
+      "refs": "flow"
+    },
+    "nhPaths": {
+      "kind": "diagram",
+      "title": [
+        "同じ温度上昇を生む二つの原因",
+        "Two ways to raise the electrode temperature"
+      ],
+      "caption": [
+        "左は熱源が強くなり、右は熱が逃げにくくなった場合。浴温を固定し、定常状態で外に流れる熱を矢印で比較した仮説図。",
+        "Left: more power. Right: greater thermal resistance. Arrows compare steady heat flow at fixed bath temperature. Hypothetical cases."
+      ],
+      "refs": "rod flow"
+    }
+  }
+}

@@ -1886,7 +1886,41 @@ function foilSides(c){
  path('M215 91L153 57L67 57',purple,2.2,guide)+dot(67,57,6,purple)+label(46,62,'n',purple)+
  label(101,236,c('ビーム側','Beam side'),warm)+label(330,236,c('電解槽側','Cell side'),sea)
 }
+function nheBoundary(c){
+ const tank=x=>box(x,86,116,120,'#c4e9e9',2)+path('M'+x+' 63v143h116V63')+box(x-5,59,126,9,navy,2)+box(x+47,67,22,119,'#788ea2',2)+label(x+58,121,'Pd','#fff',14)+
+ series(2,j=>box(x+14+j*80,95,8,87,sea,1))
+ return tank(43)+tank(258)+label(101,29,c('温度計','Thermometer'),warm)+path('M101 36V85',warm,4)+dot(101,88,6,warm)+
+ path('M228 46V222H405V46',sea,8)+arrow(228,40,228,85,navy,3)+arrow(405,86,405,38,navy,3)+dot(228,125,7,purple)+dot(405,125,7,purple)+
+ label(249,27,c('入口','Inlet'),sea)+label(385,27,c('出口','Outlet'),sea)+arrow(275,222,338,222,navy)+
+ label(101,259,c('電極の温度','Electrode temperature'))+label(316,259,c('水の温度差','Water ΔT'))
+}
+function nheGrains(c){
+ const texture=(x,a)=>series(5,j=>line(x+10+j*11,93,x+10+j*11+a,138,'#789cb0',2))
+ const face=(x,crack)=>box(x,68,170,117,'#dee9f2',0)+path('M'+x+' 68h170')+path('M'+(x+70)+' 68l14 44 -17 36 8 37M'+(x+84)+' 112l56 19 30 -15M'+(x+140)+' 131l-12 54',navy,2.2)+
+ texture(x,6)+series(5,j=>line(x+97+j*13,81,x+86+j*13,106,sea,2))+series(3,j=>line(x+84,152+8*j,x+123,159+8*j,sea,2))+
+ (crack?path('M'+(x+70)+' 65l14 47 -11 26',warm,6)+path('M'+(x+109)+' 68q20 -34 40 0',warm,4)+series(3,j=>line(x+8+j*13,69,x+24+j*13,85,warm,2.8)):'')
+ return face(20,false)+face(238,true)+label(105,30,c('結晶粒','Grains'))+label(367,29,c('膨れ','Blister'),warm)+arrow(352,34,365,48,warm,2)+
+ label(105,230,c('粒界','Boundary'))+arrow(101,211,91,155,navy,2)+label(282,230,c('粒界の割れ','Crack'),warm)+arrow(286,211,312,141,warm,2)+
+ label(262,29,c('すべり帯','Slip bands'),warm)+arrow(261,36,259,66,warm,2)
+}
+function nheHeater(c){
+ const split=(x,a,b)=>box(x,60,55,a*14,'#fad2ae',0)+box(x,60+a*14,55,b*14,'#92d8d1',0)+label(x+27,65+a*7,a+' W')+label(x+27,65+a*14+b*7,b+' W')+label(x+27,224,'10 W')
+ return label(96,29,c('配分を変える','Rebalance'))+split(23,8,2)+split(115,4,6)+arrow(81,135,110,135)+
+ box(27,245,17,17,'#fad2ae',1)+label(100,260,c('ヒーター','Heater'))+box(27,275,17,17,'#92d8d1',1)+label(100,290,c('電解','Electrolysis'))+
+ line(196,14,196,294,navy,1,guide)+label(313,29,c('試験用ヒーター','Test heater'),purple)+
+ box(238,66,150,132,'#d5e6f1')+box(254,80,118,103,'#fff')+path('M279 60V92l-14 9 28 10 -28 10 28 10 -14 8v27',purple,3)+
+ box(336,61,15,104,sea,1)+label(344,122,'Pt','#fff',13)+arrow(305,114,328,114,warm)+arrow(305,137,328,137,warm)+
+ label(313,230,'+0.2 W × 2 h',purple,18)+label(313,267,'1,440 J',navy,21)
+}
+function nhePaths(c){
+ const view=(x,more)=>box(x,60,168,147,'#d2eaef',3)+box(x+24,75,120,117,more?'#f6f8fb':'#91a4b8',5)+
+ box(x+40,87,88,93,'#fff2dc')+box(x+73,77,22,91,'#cb652c',3)+series(more?3:1,j=>{const y=more?104+j*24:128;return arrow(x+70,y,x+7,y,warm,2.5)+arrow(x+98,y,x+161,y,warm,2.5)})+
+ label(x+84,236,more?c('熱流が増す','More heat flow'):c('熱流は同じ','Same heat flow'),sea)
+ return label(108,32,c('発熱が増す','More power'),warm)+label(322,32,c('熱抵抗が増す','Higher resistance'))+view(24,true)+view(238,false)
+}
 const views={
+ nhBoundary:[nheBoundary,277],nhGrains:[nheGrains,250],nhTest:[nheHeater,306],nhPaths:[nhePaths,253],
+
  doeCell:[matchedCells,292],doeArea:[powerAreas,310],doeGas:[gasLedger,288],doeBeam:[foilSides,252],
 
  repGeometry:[equalArea,318],repInventory:[loadingProbes,298],repControl:[heatStorage,299],
