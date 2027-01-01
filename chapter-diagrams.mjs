@@ -1410,7 +1410,39 @@ function imPulse(c){
  })
 }
 
+function idCases(c){
+ return label(273,21,c('今日','Today'),navy,17)+label(69,67,c('昨日','Yesterday'),navy,16)+
+  series(2,j=>{
+   const txt=j?c('不正解','Wrong'):c('正解','Correct')
+   return label(204+140*j,51,txt,navy,16)+label(69,107+81*j,txt,navy,16)
+  })+series(4,j=>{
+   const x=139+(j%2)*140,y=66+Math.floor(j/2)*81
+   return box(x,y,130,70,j===0||j===3?sea:warm,6)+label(x+65,y+44,[890,30,30,50][j],'#fff',23)
+  })
+}
+function gdTemp(c){
+ return series(2,j=>{
+  const y=97+j*127,a=j?269:124,b=315
+  return label(220,y-74,j?c('保管は同じ、読み取りだけ高温','Hot only during readout'):c('保管だけ高温、読み取りは同じ','Hot only during storage'),navy,16)+
+   label(49,y-35,'65 °C',warm,15)+label(49,y+5,'25 °C',sea,15)+
+   line(88,y-40,405,y-40,navy,1,guide)+line(88,y,405,y,sea,2.5,guide)+
+   path('M88 '+y+'H'+a+'v-40H'+b+'v40H405',warm,2.7)+
+   dot(375,y,6,sea)+(j?dot(292,y-40,6,warm):'')+
+   label(374,y+24,c('測定','Read'),sea,14)+(j?label(290,y-17,c('測定','Read'),warm,14):'')
+ })
+}
+function idMotif(c){
+ const oct=(x,y,a)=>'<g transform="translate('+x+' '+y+') rotate('+a+')">'+
+  path('M0 -77L-64 -14L17 -27L64 14L-17 27L-64 -14L0 77L64 14L0 -77L-17 27L0 77',sea,2)+
+  path('M0 -77L17 -27L0 77',sea,1.6,guide)+
+  [[0,-77],[0,77],[-64,-14],[64,14],[-17,27],[17,-27]].map(([u,v])=>line(0,0,u,v,navy,1.4)+dot(u,v,8,sea)).join('')+
+  dot(0,0,11,warm)+'</g>'
+ return oct(86,91,15)+oct(209.6,123.8,-10)+oct(335.5,101.2,-35)+
+  dot(32,211,8,warm)+label(60,217,'Cr')+dot(375,211,8,sea)+label(403,217,'Te')
+}
+
 const views={
+ idcases:[idCases,237],gdtemp:[gdTemp,263],idmotif:[idMotif,239],
  imdefects:[imDefects,230],impair:[imPair,262],impulse:[imPulse,234],
  gslayers:[gsLayers,252],gsmark:[gsMark,235],gsoven:[gsOven,283],
  odwrite:[odWrite,236],odpaths:[odPaths,267],odread:[odRead,246],

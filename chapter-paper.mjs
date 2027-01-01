@@ -22,6 +22,9 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ idpower:frac(i('G')+br(i('t')),i('G')+br(sub('t',0)))+eq+pow(br(frac(i('t'),sub('t',0))),minus+i('ν')),
+ idturn:frac(sub('t','x'),sub('t',0))+eq+pow(br(frac(sub('G',1),sub('G',2))),frac(one,sub('ν',1)+minus+sub('ν',2))),
+ idtemp:i('G')+o('≈')+i('A')+exp(minus+frac(i('E'),i('k')+i('T'))),
  imohm:i('I')+eq+frac(i('V'),i('R'))+eq+i('G')+i('V'),
  imsum:sub('I','j')+eq+sum('i',sub('G','ij')+sub('V','i')),
  imcharge:i('Q')+eq+i('G')+i('V')+i('t'),
@@ -239,6 +242,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ idcross:[['ν = 0.08','0','20 µS'],['ν = 0.04','0','20 µS']],
  imload:[['各5 µS|5 µS each','0','100%'],['各20 µS|20 µS each','0','100%']],
  gstime:[['β = 0.427','0','100%'],['β = 1','0','100%']],
  odfilm:[['非晶質|Amorphous','0','100%'],['結晶|Crystalline','0','100%']],

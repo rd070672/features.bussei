@@ -1980,3 +1980,19 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [IBM Research, Programming Weights to Analog In-Memory Computing Cores by Direct Minimization of the Matrix-Vector Multiplication Error (2023)](https://research.ibm.com/publications/programming-weights-to-analog-in-memory-computing-cores-by-direct-minimization-of-the-matrix-vector-multiplication-error)
 
 写真の差、2×2配列、ADC、電荷と100 Ωの給電抵抗はいずれも説明用の条件。差は(2.10−0.90)µA / 2 µA＝0.60。Liらの0.46％は補正後の差を測定範囲で正規化した分布の標準偏差。Huaらの図2fは書き換えではなく読み出し。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第7章 第2節　同じ画像を明日も同じように分類できるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/inference-drift/) ／ [English](https://features.bussei.jp/en/memory/inference-drift/)
+
+- [V. Joshi et al., Accurate deep neural network inference using computational phase-change memory, Nature Communications 11, 2473 (2020), Figs. 4–5 and Methods](https://doi.org/10.1038/s41467-020-16108-9)
+- [B. Kersting et al., Measurement of Onset of Structural Relaxation in Melt-Quenched Phase Change Materials, Advanced Functional Materials (2021)](https://doi.org/10.1002/adfm.202104422)
+- [Ballmaier et al., Resistance Drift of Phase Change Materials Beyond the Power Law, Advanced Electronic Materials (2025)](https://doi.org/10.1002/aelm.202400905)
+- [IBM Research, Temperature sensitivity of analog in-memory computing using phase-change memory, IEDM (2021)](https://research.ibm.com/publications/temperature-sensitivity-of-analog-in-memory-computing-using-phase-change-memory)
+- [X. Wang et al., Amorphous phase-change memory alloy with no resistance drift, Nature Materials (2025), Figs. 2–3](https://www.nature.com/articles/s41563-025-02361-0)
+- [IBM Research, State-Independent Low Resistance Drift SiSbTe Phase Change Memory for Analog In-Memory Computing Applications (2024)](https://research.ibm.com/publications/state-independent-low-resistance-drift-sisbte-phase-change-memory-for-analog-in-memory-computing-applications)
+- [N. N. Sirhan et al., Where to Compensate Conductance Drift, Computers 15, 979 (2026), simulations with finite ADC resolution](https://doi.org/10.3390/computers15120979)
+- [US8913426B2, Read distribution management for phase change memory (2014), reference cell currents](https://patents.google.com/patent/US8913426B2/en)
+- [IBM Research, Demonstration of transformer-based ALBERT model on a 14 nm analog AI inference chip (2025)](https://research.ibm.com/publications/demonstration-of-transformer-based-albert-model-on-a-14nm-analog-ai-inference-chip)
+
+千枚の正誤は仮定。指数を0.08、0.04と置き、25秒後からの二つの値の交差を25×1.25²⁵＝6,617秒と試算。Joshiらの図4・5、本文とMethodsで一日の補正、学習写真2,600枚を確認。温度比較は本稿の実験案。 原著の図表は転載せず、模式図と試算を独自に作成した。

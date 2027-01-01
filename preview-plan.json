@@ -470,9 +470,11 @@
           "メモリの中で計算すると、電力はどこまで減るのか"
         ],
         "articles": [
-          "memory-in-memory-computing"
+          "memory-in-memory-computing",
+          "memory-inference-drift"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01"
         ]
       }

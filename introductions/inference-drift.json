@@ -1,0 +1,252 @@
+{
+  "summary": [
+    "昨日と今日の正解率が同じでも、見逃した傷は同じでしょうか。相変化メモリの中で進む構造の緩和と、判定を保つための補正を追います。",
+    "If accuracy holds steady overnight, does a camera miss the same scratches? Follow structural relaxation inside a memory cell and the corrections used to keep decisions stable."
+  ],
+  "sources": {
+    "jo": [
+      "https://doi.org/10.1038/s41467-020-16108-9",
+      "V. Joshi et al., Accurate deep neural network inference using computational phase-change memory, Nature Communications 11, 2473 (2020), Figs. 4–5 and Methods"
+    ],
+    "onset": [
+      "https://doi.org/10.1002/adfm.202104422",
+      "B. Kersting et al., Measurement of Onset of Structural Relaxation in Melt-Quenched Phase Change Materials, Advanced Functional Materials (2021)"
+    ],
+    "law": [
+      "https://doi.org/10.1002/aelm.202400905",
+      "Ballmaier et al., Resistance Drift of Phase Change Materials Beyond the Power Law, Advanced Electronic Materials (2025)"
+    ],
+    "temp": [
+      "https://research.ibm.com/publications/temperature-sensitivity-of-analog-in-memory-computing-using-phase-change-memory",
+      "IBM Research, Temperature sensitivity of analog in-memory computing using phase-change memory, IEDM (2021)"
+    ],
+    "cr": [
+      "https://www.nature.com/articles/s41563-025-02361-0",
+      "X. Wang et al., Amorphous phase-change memory alloy with no resistance drift, Nature Materials (2025), Figs. 2–3"
+    ],
+    "si": [
+      "https://research.ibm.com/publications/state-independent-low-resistance-drift-sisbte-phase-change-memory-for-analog-in-memory-computing-applications",
+      "IBM Research, State-Independent Low Resistance Drift SiSbTe Phase Change Memory for Analog In-Memory Computing Applications (2024)"
+    ],
+    "adc": [
+      "https://doi.org/10.3390/computers15120979",
+      "N. N. Sirhan et al., Where to Compensate Conductance Drift, Computers 15, 979 (2026), simulations with finite ADC resolution"
+    ],
+    "ref": [
+      "https://patents.google.com/patent/US8913426B2/en",
+      "US8913426B2, Read distribution management for phase change memory (2014), reference cell currents"
+    ],
+    "chip": [
+      "https://research.ibm.com/publications/demonstration-of-transformer-based-albert-model-on-a-14nm-analog-ai-inference-chip",
+      "IBM Research, Demonstration of transformer-based ALBERT model on a 14 nm analog AI inference chip (2025)"
+    ]
+  },
+  "ja": [
+    "## 正解率は昨日も今日も92％だった",
+    "工場の検査装置に、金属表面の写真を千枚、同じ順に二度見せる。一度目は判定に使う係数をメモリに書いた直後、二度目は翌朝だ。傷の有無を正しく答えたのは、どちらも920枚だった。昨日、出荷を止めた部品は、今日も同じように止まるだろうか。",
+    "仮に、昨日正しかったうち30枚を今日は間違え、昨日間違えたうち30枚を今日は正しく答えたとする。正解率は変わらない。けれども、判定が入れ替わった写真は60枚もある。どれが傷の見逃しで、どれが良品の取り違えなのかは、正解した枚数だけからは分からない。",
+    "@idcases",
+    "前節では、電流の流れやすさをメモリに記憶させ、画像の明るさに係数を掛ける計算をした。この係数を重みと呼ぶ。電流の流れやすさが朝と夕方で変われば、同じ写真でも返ってくる数が違う。では、値が少し変わるだけで、必ず判定まで変わるのか。相変化メモリを使った画像分類の実験を手掛かりに、素子一個の変化から順に追ってみよう。{jo}",
+    "## 電源を切っても、原子は動いている",
+    "相変化メモリ、PCMでは、金属電極の間に薄い記録材料を挟む。ゲルマニウム、アンチモン、テルルからなる合金はその代表だ。電流で狭い領域を溶かしてから急冷すると、原子の並びが乱れた非晶質の領域ができる。電流の通り道のうち、どれだけをこの領域が占めるかによって抵抗を調整できる。{jo onset}",
+    "急冷したばかりの材料は、原子がより低いエネルギーの配置を探す時間を十分に取れなかった状態にある。室温まで冷えた後でも、局所的に結合の長さや角度が変わり、落ち着いた配置へ少しずつ移る。これを構造緩和という。長い距離にわたって原子が規則正しく並ぶ結晶化とは、異なる変化である。{onset law}",
+    "原子の位置がわずかに変わるだけでも、電子の移動に必要なエネルギーは変わりうる。よく調べられてきた非晶質の相変化材料では、抵抗が時間とともに増えていく。抵抗の逆数であるコンダクタンスGは小さくなる。一定の電圧で読み出す電流も、それにつれて減る。このように、長い目で見ると一定の方向に値が動く傾向をドリフトと呼ぶ。{jo law}",
+    "測るたびに値が揺らぐ雑音も重なる。一回の読み出しで昨日より小さな電流が出た、というだけでは二つを分けられない。短い時間に何度か読み、その平均が長い時間でどう動くかを調べる。ゆっくり変わる雑音は、短い間隔で続けて読んでも似た値を返すので、測定間隔を変えて確かめる必要もある。{jo}",
+    "## 十倍長く待つと、電流はどれだけ減るか",
+    "書き込んでからの時間をt、最初に比較の基準を取った時刻をt₀としよう。温度と読み出し条件を一定に保つと、ある時間範囲で、コンダクタンスの変化を次のべき乗の式で近似できる。正の指数νが大きい素子ほど、同じ時間で大きく値を失う。{jo law}",
+    "=idpower",
+    "ジョシらが画像分類に使ったPCMでは、指数の平均は約0.06だった。この値を使うと、待ち時間が十倍になるたびにGは直前の約87％になる。25秒後から250秒後までの225秒間と、250秒後から2,500秒後までの2,250秒間とで、同じ割合だけ減る計算だ。毎秒決まった量が減ると考えると見通しを誤る。{jo}",
+    "書き込み25秒後から一日後までは、時間の比にして3,456倍だ。指数がずっと0.06なら、Gは初めの約61％まで下がる。一方、指数が0.04の場合は約72％残る。たった0.02の違いが、読み出し電流には無視できない差となって表れる。これは指数を固定して一個の素子を追った試算である。{jo}",
+    "この式を時刻ゼロまで戻すと、Gが無限大になってしまう。実際に書いた直後はどうか。バルマイアーらは、テルル化ゲルマニウムの素子を電気パルスや極めて短い光パルスで非晶質にし、最初のナノ秒にまでさかのぼって抵抗を追った。1マイクロ秒より短い領域では、単純なべき乗からのずれが見えた。温度が高いときには、秒の領域でもずれを観測した。{law}",
+    "## どちらの電流も減るのに、差は逆転する",
+    "傷があると判定する得点と、傷がないと判定する得点を、二つの列から得た電流で表してみる。大きい方に票を入れる、最も単純な二択だ。書き込み25秒後の時点で、二列に対応する実効コンダクタンスが20 µSと16 µSだとしよう。読み出し電圧が同じなら、初めは一列目の得点が高い。",
+    "両方とも同じ比率で減ればどうか。一日後にそれぞれ初めの六割になったとしても、12 µSと9.6 µSで、大小関係は変わらない。ところが、電流の大きい方が速く減ると、途中で順序が逆になる。{jo si}",
+    "@idcross",
+    "一列目の指数を0.08、二列目を0.04と仮定した。初めの時間の百倍に当たる2,500秒後では、約13.84 µSと約13.31 µSで一列目がまだ大きい。千倍になると、約11.51 µSと約12.14 µSで二列目が上に来る。両方の電流が滑らかに変わっても、装置が返す「傷あり」「傷なし」は、ある時刻で突然入れ替わる。",
+    "逆転時刻をtₓと書こう。初めの値をG₁とG₂、それぞれの指数をν₁とν₂とし、G₁がG₂より大きく、ν₁もν₂より大きい場合を考える。二つのべき乗の式を等しいと置けば、逆転までに必要な時間の比が求まる。",
+    "=idturn",
+    "初めの比は1.25、指数の差は0.04だ。したがって1.25の25乗で約265倍。25秒を掛けると約6,600秒、書き込みから一時間五十分ほどで追い付かれる。全体を一律に二倍に増幅しても、この順序は戻らない。",
+    "実際の分類では、数多くの素子からの電流を足し引きし、何層もの演算を経て得点をつくる。各列を単一の指数で表せる範囲は限られる。それでも、初めの一位と二位の得点差が小さかった画像を別に集めておくと、全体の正解率に隠れた変化を早く見つけやすい。{jo}",
+    "## 温めた影響と、待った影響を分ける",
+    "昨日の夕方の検査装置は、一日動いた後で熱かった。今朝は電源を入れたばかりで冷えている。これだけで昨日と今日の電流は変わりうる。非晶質の領域で熱の助けを借りて電子が移動する場合には、温めると、同じ原子配置のままでも電流が流れやすくなるからだ。{temp onset}",
+    "構造を固定し、小さな電圧で読むときの最も簡単な近似を置こう。電子が移動するために必要な活性化エネルギーをE、絶対温度をT、ボルツマン定数をkとする。係数Aの温度変化を無視できる範囲では、熱で励起される電子の寄与を次のように表せる。{temp onset}",
+    "=idtemp",
+    "温度が上がると指数の負の値がゼロに近づき、Gが増える。一方、温めて待つと構造の緩和も速まり、冷まして測り直したときに、もとのGより小さくなっていることがある。温かい間に流れる電流だけを見ていると、二つの効果が互いを隠してしまう。{temp onset}",
+    "@gdtemp",
+    "そこで、例えば基準温度を25 ℃に決め、同じ条件で書いた素子を二群に分ける。一方は25 ℃、他方は高めの温度で保つ。経過時間をそろえて取り出し、両方を25 ℃に戻し、温度が落ち着いてから比べる。戻す時間も記録に含める。これで、少なくとも測る瞬間の温度は同じにできる。{temp}",
+    "別の組では保管の条件をそろえ、読む間だけ温度を変えて、元の温度で再測定する。短い温度変化でも緩和が進む可能性があるから、温度を変えず同じ時間だけ待つ組も要る。加えて、読み出す回数の違いが素子に影響しないか、最後に一度だけ読む組と比べたい。{onset temp}",
+    "## 三十六万個の重みを一日追った実験",
+    "ジョシらは十種類の物体を見分ける画像集CIFAR-10と、ResNet-32というニューラルネットワークを使った。重みの数は361,722個。一つを正負二個の素子で表し、合計723,444個の相変化素子に書き込んだ。学習の段階でも重みに雑音を加え、小さなずれに耐えやすくしてある。{jo}",
+    "この実験で一日かけて繰り返し測ったのは、チップ上の素子のコンダクタンスだ。各時刻の測定値を重みに換算し、画像を分類する処理はソフトウェアで行った。装置全体の温度も電源も動かしながら一日中画像を流し続けた試験とは、結果の読み方が違う。{jo}",
+    "@idacc",
+    "書き込みから25秒後の正解率は93.75％だった。補正を行わないと、およそ千秒以内に、十種類から当てずっぽうに選ぶのと同じ約10％まで下がったと著者らは報告している。二列の例では、同じ割合で下がれば順序は変わらなかった。多層の回路で何が違うのか。{jo}",
+    "例えば、次の層が、入力から一定の値を差し引いて、正の部分だけを通すとしよう。0.6から0.5を引けば0.1が残る。入力の0.6だけが七割に減れば0.42になり、同じ0.5を引いた後の出力はゼロになる。一律に掛かった倍率でも、途中に固定された基準があると、特徴が次の層まで届かなくなる。{jo}",
+    "研究チームは、アレイの一部の列に一定の電圧をかけ、電流の合計が初期値のどれだけ残っているかを求めた。その比で各層の出力を割り戻すと、一日にわたって92.6％を上回る正解率を保てた。参照用のセルを読み、以前の電流と比較してメモリの判定基準を直すという発想は、データ保存用のPCMの特許にも見られる。{jo ref}",
+    "ここで、正解率が保たれたことから、どの画像の判定も変わらなかったとは言えない。一枚ごとの予測を二時点で対応させ、違いを数える必要がある。{jo}",
+    "さらに、学習用の画像から2,600枚を校正に使い、各層で次へ渡す値の平均と分散を測り直した。学習時に決めた重みを全部書き直さずに、値を正規化するための統計量を更新する。この方法では、一日を通じて93.5％を上回った。校正に使う写真と、成績を付けるテスト画像は区別する必要がある。{jo}",
+    "## 補正をかける場所にも意味がある",
+    "信号が半分になったら、測った値を二倍すればよいのか。前節で登場したアナログ・デジタル変換器、ADCを思い出そう。弱まる前には隣り合う二つの区間に入っていた電流が、弱まった後で同じ区間に収まったとする。同じ数字に丸められた二つの出力に二を掛けても、元の差は戻らない。{adc}",
+    "2026年12月に発表されたシミュレーション研究では、変換後の数を補正する方法と、変換前に測定範囲を縮めて信号を細かく読めるようにする方法を比べた。実測に基づくPCMのモデルと六ビットの変換器を使った計算では、前者で失われた約一ビット分の実効的な分解能を、後者で保てる例を示した。ただし、同じ研究で調べた、信号全体の縮みよりもばらつきが増える二種類の抵抗変化メモリのモデルでは、補正の位置による明確な差がなかった。素子の種類と雑音源で、効く対策は変わる。{adc}",
+    "実機での検討も進む。2025年に報告された、文章を扱う言語モデルALBERTの試験では、14 nm世代のアナログ演算チップを使い、三十日間で見られた約5％の精度低下を再校正で1％未満に抑えた。画像分類とは課題も指標も違う。長く使うときに途中の校正が効くという点に注目したい。{chip}",
+    "## 値を動きにくくする材料、そろって動く材料",
+    "材料そのものから変える手もある。ワンらはテルル化クロムCrTe₃に着目した。非晶質でも、クロムを六つのテルルが囲む八面体の単位が保たれやすい。八面体のつながり方は不規則でも、一つ一つの形が安定していれば、時間とともに変わる余地は小さいという考えだ。{cr}",
+    "@idmotif",
+    "作製直後の膜を25 ℃と150 ℃でそれぞれ十時間測り、室温で三日間置いた後、もう一度十時間測った例では、指数は約0.001だった。電気パルスで溶かして急冷した素子でも、室温で同程度の値が得られた。指数0.001を先ほどの式に入れると、待ち時間が千倍になってもコンダクタンスの低下は約0.69％だ。小さな値を論じるには、どの温度と時間幅で測ったかが大切になる。{cr}",
+    "もう一つの方向は、動き方をそろえることだ。シリコン、アンチモン、テルルを使ったPCMでは、65 ℃で、書き込んだ値によらず約0.04という指数が報告されている。先ほどの二列が同じ割合で変わる例に近づけば、一つの倍率で補正できる部分が増える。平均の指数と、素子ごと、状態ごとのばらつきは分けて知りたい。{si jo}",
+    "検査装置の担当者に渡す記録なら、正解率の隣に、昨日と今日で判定が違った画像の番号を残す。さらに、同じ重みのまま短時間に繰り返したときの不一致率、傷を見逃した枚数、一位と二位の得点差を記す。多値の状態を区切ってビットに戻す試験なら、誤ったビットの数を読んだ総ビット数で割る。アナログ演算では、その区切りを一度もまたがずに電流の差だけが変わりうる。ビットをいくつ誤って読んだか、画像を何枚間違えたか、同じ写真に同じ答えを返したかは、それぞれ別の問いである。",
+    "こうして補正を重ねれば、明日も精度を保てる見通しは立つ。だが、参照用の電流を測り、校正用の画像を何千枚も処理するのにも電力が要る。次は、写真一枚を判定するまでに使うエネルギーを、メモリの外側まで含めて数えよう。"
+  ],
+  "en": [
+    "## Accuracy was 92% yesterday and 92% today",
+    "A factory inspection system sees the same thousand photographs of metal surfaces twice in the same order. The first run takes place just after its classification coefficients are written into memory, the second the following morning. Both times it correctly identifies the presence or absence of a scratch in 920 photographs. Will it hold back the same parts from shipment today?",
+    "Suppose it now gets 30 of yesterday’s correct answers wrong and corrects 30 of yesterday’s mistakes. Accuracy is unchanged, yet 60 photographs have switched labels. The count of correct answers alone cannot tell us which scratches slipped through or which good parts were rejected.",
+    "@idcases",
+    "In the previous article we stored electrical conductance in memory to multiply pixel values by coefficients called weights. If conductance changes between morning and evening, the numbers returned for a photograph will change too. Does every small change affect the decision? We can follow an image classification experiment with phase-change memory, starting at the level of one device.{jo}",
+    "## Atoms keep moving after power goes off",
+    "Phase-change memory, or PCM, places a thin recording material between metal electrodes. An alloy of germanium, antimony and tellurium is a common example. A current pulse melts a small region. Rapid cooling then creates an amorphous region with disordered atomic positions. How much of the conduction path that region occupies helps determine the resistance.{jo onset}",
+    "During a rapid quench the atoms have little time to find arrangements of lower energy. Even after the material cools to room temperature, small changes in local bond lengths and angles allow it to settle into more favorable arrangements. This process is called structural relaxation. Crystallization would require regular order extending over much longer distances.{onset law}",
+    "Even slight atomic displacements can alter the energy needed for electronic transport. In many familiar amorphous phase-change materials, resistance increases with time. Its reciprocal, conductance G, decreases. Read current at a fixed voltage falls along with it. This gradual directional trend over time is called drift.{jo law}",
+    "Noise adds fluctuations from read to read. A single current reading below yesterday’s value cannot separate the two effects. We can take several readings over a short interval and track how their average moves over longer periods. Slowly varying noise can yield similar values on consecutive reads, so it helps to vary the sampling interval too.{jo}",
+    "## What happens when the wait is ten times longer?",
+    "Let t be time since programming and t₀ the time of the initial reference measurement. At fixed temperature and read conditions, a power law can approximate the change in conductance over a certain time window. A larger positive exponent ν means a greater loss over the same interval.{jo law}",
+    "=idpower",
+    "The PCM devices used for image classification by Joshi and colleagues had a mean exponent of about 0.06. At this value, each tenfold increase in time leaves about 87% of the preceding conductance. The 225 seconds from 25 to 250 seconds give the same fractional loss as the 2,250 seconds from 250 to 2,500 seconds. Assuming a fixed loss per second would give a very different prediction.{jo}",
+    "From 25 seconds after programming to one day the time ratio is 3,456. A constant exponent of 0.06 would leave about 61% of the initial G. An exponent of 0.04 would leave about 72%. A difference of just 0.02 can make an appreciable difference to read current. This calculation follows one hypothetical device with a fixed exponent.{jo}",
+    "Extending the equation back to time zero would give an infinite conductance. What happens immediately after writing? Ballmaier and colleagues amorphized germanium telluride devices with electrical or ultrashort optical pulses and followed the resistance back to the first nanoseconds. They found departures from a simple power law below one microsecond. At elevated temperatures they also saw deviations on the scale of seconds.{law}",
+    "## Two currents fall and their order reverses",
+    "Let currents from two columns represent the scores for a scratch and for a clean surface. The larger score wins this simple two-way decision. Suppose the effective conductances are 20 µS and 16 µS at 25 seconds after programming. At equal read voltage the first column starts ahead.",
+    "What if both decline in the same proportion? Even if each retains just 60% after a day, the values are 12 µS and 9.6 µS and the order is unchanged. But if the larger current declines faster, the two can cross.{jo si}",
+    "@idcross",
+    "We chose exponents of 0.08 and 0.04 for the first and second columns. At 2,500 seconds, a hundred times the reference time, the first is still ahead at about 13.84 µS versus 13.31 µS. At a thousand times the reference time the values are about 11.51 µS and 12.14 µS. The second now leads. Both currents vary smoothly, yet the output switches abruptly from “scratch” to “clean.”",
+    "Call the crossing time tₓ. Let the initial values be G₁ and G₂ with exponents ν₁ and ν₂. Consider the case where G₁ exceeds G₂ and ν₁ exceeds ν₂. Equating the two power laws gives the time ratio at which the currents cross.",
+    "=idturn",
+    "The initial ratio is 1.25 and the difference in exponents is 0.04. Raising 1.25 to the power of 25 gives about 265. Multiply by 25 seconds and the crossover occurs at about 6,600 seconds, or an hour and fifty minutes after programming. Doubling both signals with a common amplifier cannot restore the original order.",
+    "Real classifiers add and subtract currents from many devices and form scores over many layers. A single exponent per column is a limited approximation. Even so, tracking images that started with a small gap between the two highest scores can help reveal changes hidden by overall accuracy.{jo}",
+    "## Separating warmth from waiting",
+    "Yesterday evening the inspection system was warm after a full day of operation. This morning it was cold at startup. That alone can change the current. For thermally activated electronic transport in an amorphous region, heating can increase the flow of current even with the atoms in the same configuration.{temp onset}",
+    "Consider a simple low-voltage approximation at fixed structure. Let E be an activation energy for transport, T the absolute temperature and k the Boltzmann constant. Where the temperature dependence of the prefactor A is negligible, we can describe the contribution of thermally excited carriers as follows.{temp onset}",
+    "=idtemp",
+    "As temperature rises, the negative exponent approaches zero and G increases. But waiting at a higher temperature can also accelerate structural relaxation. After cooling we may find a conductance below the initial value. Measuring only while the device is hot can hide the two opposing effects.{temp onset}",
+    "@gdtemp",
+    "For example, set the reference temperature to 25 °C and divide identically programmed devices into two groups. Store one at 25 °C and the other at a higher temperature. After equal intervals, bring both to 25 °C and wait for the temperature to settle before comparing them. Include the return time in the record. At least the temperature at the instant of measurement is now matched.{temp}",
+    "In a separate set, keep storage conditions identical, change temperature briefly for the read and repeat the measurement at the initial temperature. Even a short excursion may advance relaxation. Include controls that simply wait the same time without a temperature change. A group read only once at the end can also reveal whether repeated reading affects the devices.{onset temp}",
+    "## Tracking more than 360,000 weights for a day",
+    "Joshi and colleagues used CIFAR-10, a set of images in ten object categories, with a neural network called ResNet-32. They programmed 361,722 weights, each on a positive and a negative device, using 723,444 PCM devices in total. During training they had added noise to the weights to help the network tolerate small deviations.{jo}",
+    "What the team measured repeatedly over one day was the conductance of the devices on the chip. They converted those measurements into weights at each time and classified the images in software. This distinction matters when comparing the result with an inspection system processing a continuous stream of images under changing power and temperature conditions.{jo}",
+    "@idacc",
+    "Accuracy at 25 seconds after programming was 93.75%. Without compensation, the authors reported a decline to about 10%, the level of random guessing among ten categories, within roughly a thousand seconds. In our two-column example, shrinking both inputs in the same proportion preserved their order. What changes in a multilayer circuit?{jo}",
+    "Suppose the next layer subtracts a constant and passes only the positive part. An input of 0.6 minus 0.5 leaves 0.1. If the input alone shrinks to 70%, it becomes 0.42 and the output after subtraction drops to zero. Even a uniform change in scale can stop a feature reaching the next layer when some references stay fixed.{jo}",
+    "The team applied a fixed voltage to a subset of columns and measured what fraction of the initial summed current remained. Dividing the output of each layer by this fraction kept accuracy above 92.6% over a day. A patent for PCM data storage also describes reading reference cells and comparing their currents with earlier values to adjust a decision threshold.{jo ref}",
+    "Maintaining accuracy does not tell us whether every image retained its label. We need to pair the predictions for each image at the two times and count the disagreements.{jo}",
+    "The researchers also used 2,600 training images for calibration and measured the mean and variance of signals passing through the layers again. They updated the statistics used for normalization without rewriting all the trained weights. This approach kept accuracy above 93.5% throughout the day. The calibration images have to be kept separate from the test images used to score performance.{jo}",
+    "## Where we apply the correction matters",
+    "If the signal halves, can we simply double the measured number? Recall the analog-to-digital converter, or ADC, from the previous article. Two currents that originally fell into neighboring intervals can fall into the same interval after shrinking. Once both have been rounded to the same digital value, doubling them cannot recover the difference.{adc}",
+    "A simulation study published in December 2026 compared correcting the digital value after conversion with narrowing the range before conversion to resolve the smaller signals. With a measurement-based PCM model and a six-bit ADC, the second approach could preserve about one effective bit of resolution lost in the first. In two resistive RAM models dominated by increasing scatter rather than a common loss of signal, the same study found no clear benefit from changing the location of the correction. The appropriate remedy depends on the device and the noise source.{adc}",
+    "There is also evidence from operating chips. A 2025 study ran the ALBERT language model on a 14 nm analog inference chip. Recalibration reduced a reported accuracy loss of about 5% over thirty days to less than 1%. Language and image tasks have different benchmarks. What the experiment adds here is an example of the benefit of calibration during extended operation.{chip}",
+    "## Slowing drift or making it uniform",
+    "Can we change the material itself? Wang and colleagues studied chromium telluride, CrTe₃. Even the amorphous phase tends to retain octahedral units in which six tellurium atoms surround a chromium atom. Their connections can be disordered while the individual shapes remain stable. This leaves less scope for rearrangement with time.{cr}",
+    "@idmotif",
+    "The team followed freshly made films at 25 °C and 150 °C for ten hours each, stored them at room temperature for three days and repeated the ten-hour measurements. The exponent was about 0.001. A device melted and quenched by an electrical pulse gave a similar value at room temperature. Substituting 0.001 into our equation gives a conductance loss of only about 0.69% for a thousandfold increase in time. Temperature and the measurement window matter when interpreting such small values.{cr}",
+    "A second approach aims for uniform drift. In PCM made with silicon, antimony and tellurium, researchers reported an exponent near 0.04 at 65 °C across the programmed conductance range. The closer we come to two columns shrinking in the same proportion, the more a common gain can correct. Along with the average exponent, we need its spread across devices and programmed states.{si jo}",
+    "For the inspection team I would record the identifiers of images that changed labels alongside overall accuracy. I would add the disagreement rate on rapid repeats with the same weights, the number of missed scratches and the gap between the two leading scores. A digital test that partitions the levels into bit patterns divides the number of incorrect bits by the total read. In analog operation the difference between currents can change without ever crossing one of those thresholds. Bit errors, classification errors and consistency on the same photograph answer three separate questions.",
+    "Calibration offers a way to preserve performance into tomorrow. But measuring reference currents and running thousands of calibration images also consume energy. Next we count the energy required to classify one photograph, including the work outside the memory itself."
+  ],
+  "figures": {
+    "idcases": {
+      "kind": "diagram",
+      "title": [
+        "千枚を一枚ずつ照合する",
+        "Matching the same thousand images"
+      ],
+      "caption": [
+        "二択での仮想例。緑は正誤が同じ、橙は判定の変わった写真。橙の二枠を足すと60枚になる。",
+        "Illustrative binary test. Green cells retain their original outcome. The orange cells add up to 60 changed labels."
+      ],
+      "refs": "jo"
+    },
+    "idcross": {
+      "kind": "trial",
+      "title": [
+        "初めに大きかった方が速く減る",
+        "The initial leader fades faster"
+      ],
+      "args": [
+        "書き込みから|Time since write",
+        25,
+        25000,
+        25,
+        2500
+      ],
+      "caption": [
+        "25秒後の20 µSと16 µSを基準にした仮想例。共通の読み出し電圧では棒の長さが電流に比例する。雑音は省いた。",
+        "Hypothetical conductances of 20 and 16 µS at 25 s. Bars scale with current for equal read voltages. Noise omitted."
+      ],
+      "refs": "jo law"
+    },
+    "gdtemp": {
+      "kind": "diagram",
+      "title": [
+        "読むときの温度をそろえる試験と、変える試験",
+        "Two tests isolate the effects of temperature"
+      ],
+      "caption": [
+        "基準を25 ℃、高温を例として65 ℃とした比較案。上は保管後に25 ℃へ戻す。下は短時間だけ測定温度を変える。横方向の時間は模式的。",
+        "Proposed comparison with 25 °C as the baseline and 65 °C as an example. Return to baseline after storage above. Change temperature briefly for the read below. Time is schematic."
+      ],
+      "refs": "temp onset"
+    },
+    "idacc": {
+      "kind": "table",
+      "title": [
+        "同じ記録から計算しても補正で変わる正解率",
+        "Accuracy with different corrections"
+      ],
+      "args": [
+        [
+          "条件|Condition",
+          "正解率|Accuracy",
+          "時点・期間|Time"
+        ],
+        [
+          [
+            "書き込み後|Initial",
+            "93.75%",
+            "25 s"
+          ],
+          [
+            "補正なし|Uncorrected",
+            "約10%|≈10%",
+            "約千秒以内|Within ≈1,000 s"
+          ],
+          [
+            "全体を補正|Layer scaling",
+            ">92.6%",
+            "一日間|Over 1 day"
+          ],
+          [
+            "統計量を更新|Updated statistics",
+            ">93.5%",
+            "一日間|Over 1 day"
+          ]
+        ]
+      ],
+      "caption": [
+        "JoshiらのResNet-32とCIFAR-10。実素子の値を読み、分類はソフトウェアで実行。下二行は期間を通じて上回った水準。",
+        "ResNet-32 on CIFAR-10 in Joshi et al. Software inference with measured device values. The last two rows give lower bounds throughout the day."
+      ],
+      "refs": "jo"
+    },
+    "idmotif": {
+      "kind": "diagram",
+      "title": [
+        "不規則につながっても残る八面体",
+        "Octahedra can persist without long-range order"
+      ],
+      "caption": [
+        "CrTe₃中の局所構造の模式図。中心がCr、頂点がTe。隣り合う八面体は頂点や辺を共有する。結合長や角度は説明用。",
+        "Local motif in CrTe₃. Cr sits at the center and Te at the vertices. Neighboring octahedra may share corners or edges. Distances and angles are schematic."
+      ],
+      "refs": "cr"
+    }
+  }
+}

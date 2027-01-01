@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'idcross':{
+   const a=20*(v/25)**(-0.08),b=16*(v/25)**(-0.04)
+   return [[v.toLocaleString('en-US')+' s',a.toFixed(2)+' µS',b.toFixed(2)+' µS'],[a*5,b*5]]
+  }
   case 'imload':{
    const a=100/(1+v*0.0005),b=100/(1+v*0.002)
    return [[String(v),a.toFixed(1)+'%',b.toFixed(1)+'%'],[a,b]]

@@ -758,5 +758,10 @@
     ["fig-impair","二つの列を使って負の重みを表します。","Represent a negative weight with two columns."],
     ["fig-impulse","電圧をかける時間でも掛け算ができます。","Multiply by varying the duration of a voltage pulse."],
     ["fig-imload","素子を増やすと届く電圧はどう変わりますか。","How much voltage reaches the cells as more draw current?"]
+  ],
+  "memory/inference-drift": [
+    ["fig-idcases","正解率に表れない判定の変化を数えます。","Count decisions that change at fixed accuracy."],
+    ["fig-idcross","二つの電流は何秒後に逆転しますか。","When do two falling currents trade places?"],
+    ["fig-gdtemp","保管温度と測定温度の影響を分けます。","Separate storage temperature from read temperature."]
   ]
 }
