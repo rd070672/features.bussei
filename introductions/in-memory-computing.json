@@ -1,0 +1,245 @@
+{
+  "summary": [
+    "写真の左右の明るさを電圧に変え、四個のメモリ素子で境目を探します。電流に表れた答えがずれる理由を、材料と配線の両方から調べます。",
+    "Feed two pixel values into four memory cells to locate an edge. Trace a small error in the output current back to the material and the wiring."
+  ],
+  "sources": {
+    "li": [
+      "https://www.nature.com/articles/s41928-017-0002-z",
+      "C. Li et al., Analogue signal and image processing with large memristor crossbars, Nature Electronics 1, 52–59 (2018), Fig. 2 and Supplementary Note 3"
+    ],
+    "pd": [
+      "https://www.nature.com/articles/s44172-026-00650-3",
+      "E. Hua et al., PdNeuRAM, forming-free, multi-bit Pd/HfO₂ ReRAM for energy-efficient neuromorphic computing, Communications Engineering (2026), Figs. 2 and 5"
+    ],
+    "her": [
+      "https://www.nature.com/articles/s41928-023-01010-1",
+      "M. Le Gallo et al., A 64-core mixed-signal in-memory compute chip based on phase-change memory for deep neural network inference, Nature Electronics 6 (2023)"
+    ],
+    "ibm": [
+      "https://research.ibm.com/blog/the-hardware-behind-analog-ai",
+      "IBM Research, The hardware behind analog AI, PCM array and signal path"
+    ],
+    "pos": [
+      "https://www.nature.com/articles/s41467-025-56345-4",
+      "Rapid learning with phase-change memory-based in-memory computing through learning-to-learn, Nature Communications (2025), differential 4R8T unit cell"
+    ],
+    "pat": [
+      "https://patents.google.com/patent/US12355443B2/en",
+      "US12355443B2, In-memory computation system with built-in subtraction mode for handling matrix vector multiplication of signed feature data and signed computational weight data (2025)"
+    ],
+    "adc": [
+      "https://www.analog.com/en/resources/technical-articles/defining-and-testing-dynamic-parameters-in-highspeed-adcs-part-1.html",
+      "Analog Devices, Defining and Testing Dynamic Parameters in High-Speed ADCs, Part 1, ideal quantization"
+    ],
+    "prog": [
+      "https://research.ibm.com/publications/programming-weights-to-analog-in-memory-computing-cores-by-direct-minimization-of-the-matrix-vector-multiplication-error",
+      "IBM Research, Programming Weights to Analog In-Memory Computing Cores by Direct Minimization of the Matrix-Vector Multiplication Error (2023)"
+    ]
+  },
+  "ja": [
+    "## 写真の中の境目を電流で探す",
+    "ガラス板から読み戻した顕微鏡写真に、細い筋が一本ある。粒と粒の境目だろうか。画面を左から右へたどると、暗い場所から急に明るくなる。境目の候補を拾うだけなら、隣り合う二つの画素の明るさを引き算して、大きく変わる場所を探せばよい。",
+    "この計算を、四個のメモリ素子に任せてみよう。写真を読み出した後、今度はメモリに計算の規則を書き込んでおく。画素の明るさを電圧に変えて与えると、素子を通って流れてくる電流の中に、すでに引き算に必要な二つの数ができている。{li her}",
+    "なぜ、記憶するための素子が掛け算を引き受けられるのか。そして、正しい値を書き込んだはずなのに、どこで計算を間違えるのか。まず素子を一個だけ取り出して、電流の単位から確かめたい。",
+    "## 抵抗の逆数を記憶させる",
+    "電気抵抗が50 kΩの素子に0.10 Vをかける。流れる電流は2 µAだ。電圧を半分にすると1 µAになるとしよう。このように小さな電圧の範囲で、電圧と電流がほぼ比例する素子を考える。電圧Vを抵抗Rで割る代わりに、抵抗の逆数Gを使って電流Iを書いてみる。{li}",
+    "=imohm",
+    "Gをコンダクタンスという。単位はジーメンスで、記号はSだ。50 kΩなら20 µSになる。一ボルトをかけたときに何アンペア流れるかを表す量だが、メモリに実際に一ボルトをかけて測る必要はない。大きな電圧をかけると、これから使う値そのものを書き換えてしまうことがある。{li pd}",
+    "先ほどの式には、掛け算に使う二つの数がある。写真を取り替えるたびに変えるのはVだ。Gの方は、同じ特徴を探す限り、何枚の写真を見ても同じでよい。計算の中で入力に掛ける係数を重みと呼ぶ。電源を切ってもGを保てる素子なら、重みをその場所に置いておける。{her ibm}",
+    "例えば明るさをゼロから一までの数で表し、一に相当する電圧を0.10 Vと決める。重み一に相当するコンダクタンスを20 µSと決めれば、積が一のときの電流は2 µAだ。明るさ0.8を入力して1.6 µAが戻れば、基準の2 µAで割って積の0.8を取り出せる。単位のある電流を、どういう約束で数に戻すかまで決めて、掛け算が完成する。",
+    "## 同じ膜に八通りの値を書き込む",
+    "抵抗変化メモリ、ReRAMでは、金属酸化物の中を電子が通りやすい状態と通りにくい状態に切り替える。途中にも安定した状態があれば、同じ素子に二通りを超える重みを書ける。ここで難しいのは、電圧を少し強くするたびに、狙った量だけ通り道が変わってくれるかどうかだ。{pd li}",
+    "2026年にホアらが報告した素子では、厚さ5 nmの酸化ハフニウムを使い、電極にパラジウムを用いた。チタンの薄い層も挟んでいる。比較したのは、電極に白金を使う構成だ。酸化物の厚さだけが、電子の流れやすさを決めているわけではない。{pd}",
+    "研究チームは界面の観察と電気特性の測定などから、パラジウムと酸素、ハフニウムが接する場所で、酸素が抜けた欠陥ができたり移動したりする際の障壁が下がると解釈した。電子が欠陥の間を移るとき、一本の細い経路に電流が集中する場合と、界面に分布した多数の経路を通る場合では、経路の一部が切れたときの電流の変わり方も違う。{pd}",
+    "@imdefects",
+    "この素子では、抵抗を大きくする操作で、負の電圧をどこまで深くかけて止めるかによって、読み出したときのGが変わった。論文の図2では、異なる八つの状態を0.1 Vでそれぞれ一万二千回にわたって読み、区別できることを示している。最初に強い電場で通り道をつくる特別な処理も省けた。{pd}",
+    "八通りなら三ビット分の記号を表せる。けれども掛け算で使いたいのは、どの状態かを見分けられることに加えて、その状態の電流が入力にどれだけ正確に比例するかだ。0.1 Vで二つの状態を見分けられても、0.02 Vで同じ比の電流が流れる保証はない。さらに、一万二千回という回数は読み出しの回数だ。重みを一万二千回書き直せるかは、別の試験になる。{pd li}",
+    "## 一本の縦線に電流が集まる",
+    "次に、左の画素と右の画素のために、二本の横線を用意する。縦線を一本通し、二つの交点に一個ずつ素子を置く。各素子の一方の端はそれぞれ別の横線、もう一方の端は共通の縦線につながる。電流が二個の素子を順に通る直列つなぎとは違う。{li}",
+    "縦線の電位を、読み出し回路でほぼゼロに保つ。上の横線から流れ込んだ電流と下の横線から流れ込んだ電流は、縦線の出口で合流する。定常状態で途中に電荷がたまり続けることはできないので、出口に流れる電流は二つの和になる。キルヒホッフの電流則が足し算を引き受けている。{li her}",
+    "行をi、列をjとし、交点のコンダクタンスをGᵢⱼと書く。横線の電圧をVᵢとして、列の電流を行について足せばよい。配線による電圧の低下と、電圧を切り替えた直後に配線を充電する電流は、いまは無視する。{li}",
+    "=imsum",
+    "縦線を何本も並べると、入力の組は同じでも、列ごとに違う重みを使える。一列で左から右への変化を拾い、別の列で二画素の平均を取るといった具合だ。ひと組の入力と重みの表から複数の答えをまとめて取り出す演算を、行列とベクトルの積という。{li her}",
+    "## 負の重みをどう書くか",
+    "ここで冒頭の写真に戻ろう。欲しいのは右の明るさから左の明るさを引いた値だ。左の画素にはマイナス一を掛けたい。ところが、普通の抵抗に正の電圧をかければ、流れる電流は同じ向きだ。そこで出力を二列用意する。{pos pat}",
+    "@impair",
+    "正の列には左の画素に5 µS、右に25 µSを書き、負の列ではこの二つを入れ替える。引き算をするのはそれぞれの列の電流を集めた後だ。正の列から負の列を引くと、左の画素に掛かる係数はマイナス20 µS、右にはプラス20 µSとなる。二つの素子の差が一つの重みを表す。{pos}",
+    "左の明るさを0.2、右を0.8とすると、入力はそれぞれ20 mVと80 mVになる。素子の電流は四つだ。表では、どの電流がどの列に入るかを追ってほしい。",
+    "@imvalues",
+    "正の列には2.10 µA、負の列には0.90 µAが集まる。差は1.20 µAだ。先ほど決めた2 µAで割ると0.60になる。確かに右の0.8から左の0.2を引いた答えだ。写真の明暗を左右反転すると、今度は同じ素子のままマイナス0.60が得られる。",
+    "もう一つ、両方が0.8で同じ明るさのときを考えよう。答えはゼロでも、二列にはそれぞれ2.40 µAずつ流れる。左右とも0.2なら、それぞれ0.60 µAで済む。同じゼロにも、四倍違う電流が隠れている。",
+    "仮に正の列の読み取り回路だけが実際より1％大きな値を返したらどうなるか。明るい一様な領域で差は0.024 µA、暗い一様な領域で0.006 µAになる。基準で割ると、存在しない境目の強さがそれぞれ0.012と0.003になる。これを見つけるには、まず入力を両方ともゼロにして、入力がなくても出るずれを測る。次に、同じ明るさを左右に与えて、暗い灰色から白へ何段階か上げる。差が明るさに比例して増えれば、電流を数に変える倍率の違いが疑われる。実際の試作チップにも、読み取り回路ごとの倍率の違いを調整する仕組みが入っている。{her}",
+    "## 電圧の高さを変えず、長さを変える",
+    "ここまでの計算は、電圧を二倍にすれば電流も二倍という前提に立っていた。現実のメモリでは、電場で電子が障壁を越えやすくなったり、極性を変えると電流の大きさが変わったりする。電圧の高さを数に対応させると、入力の大きさによって同じはずの重みが違って見える。{pd her}",
+    "一つの対策が、一定の電圧をかける時間で入力を表す方法だ。相変化メモリ、PCMでは結晶と非晶質の配置で電流の流れやすさを調整できる。読み出す電圧を一つに決め、その電圧で測ったGを使う。時間tの間に通った電荷Qは、電流がほぼ一定なら次のようになる。{her ibm}",
+    "=imcharge",
+    "0.10 Vを20 µSの素子にかけ、10ナノ秒流せば20 fC、40ナノ秒なら80 fCだ。電流の高さが同じでも、運ばれた電荷は四倍になる。立ち上がりに一定の遅れがあると、短いパルスほどその影響の割合が大きくなる点には注意したい。{her}",
+    "@impulse",
+    "IBMのル・ガロらが発表した試作チップには、こうしたパルス幅の変調を使う演算コアが64個載っている。一つのコアが扱う重みの表は256行256列で、一つの重みに正側二個、負側二個の相変化素子を使う。先ほどの例は正負に一個ずつだったから、重みの数が分かっても、そのまま素子の数にはならない。{her pos}",
+    "このチップでは、入力と重みの正負の組み合わせを一度に扱う方法のほかに、四回に分ける方法も試した。一回ごとに同じ極性の電圧で読めば、極性による電流の違いを避けやすい。何回の読み出しで一つの積をつくるのかは、計算の精度にも所要時間にも関わる。{her}",
+    "## 大きな表の端まで同じ電圧は届くか",
+    "一個ずつ正しく掛け算できても、一斉に動かすとずれることがある。横線の入り口にある配線が、すべての枝に向かう電流をまとめて運ぶからだ。配線の抵抗がわずかでも、流れる電流が増えれば、その部分で失う電圧も大きくなる。{li}",
+    "その効果だけを計算してみよう。電源の電圧をV₀、枝分かれする手前の抵抗をr、そこから先の配線の抵抗はゼロとする。同じGの素子がN個並列につながり、反対側はすべてゼロボルトだ。各素子に届く電圧Vを使うと、入り口を通る電流は一個分のN倍になる。その電流とrの積だけ電圧が下がるので、式を整理するとこうなる。",
+    "=imline",
+    "@imload",
+    "直列抵抗を100 Ωと仮定する。一個が20 µSなら抵抗は50 kΩで、100 Ωの影響は小さく見える。ところが64個が同時に電流を引くと、素子に届く電圧は元の約89％、256個では約66％しかない。一個当たり5 µSに抑えると、256個でも約89％が届く。代わりに、一個から取り出す信号も小さくなる。{li}",
+    "実際には、素子の並ぶ途中にも配線抵抗がある。手前の素子と奥の素子では通る区間が違い、他の列にどんな重みを書いたかによっても結果が変わる。例えばリーらの試作アレイでは、配線の一区間当たりの抵抗は行方向に0.35 Ω、列方向に0.32 Ωだった。これらは操作図で仮定した共通の抵抗とは位置も意味も異なる。誤差がいつも同じ割合なら、最後に一定の数を掛けて戻せる。入力や場所で変わる誤差は、そう簡単には取り除けない。{li prog}",
+    "## 電流を数字に戻すところに、もう一つの境目がある",
+    "最後に電流をデジタルの数に戻す。この役目を担うのがアナログ・デジタル変換器、ADCだ。説明のため、ゼロから3.2 µAまでを16等分する四ビットの変換器を一列ずつに付けよう。一段は0.20 µAだ。各区間の中央の値を返すとすると、範囲内での丸め誤差は一列につき最大0.10 µAになる。{adc}",
+    "例えば二列の電流が2.04 µAと1.96 µAなら、両者は2.00 µAの境目を挟んでいる。返る値は2.10 µAと1.90 µAで、元は0.08 µAの差が0.20 µAに広がる。2.12 µAと2.04 µAなら、同じ0.08 µAの差が今度は消える。大きな電流に備えて測定範囲を広げれば、同じ四ビットでは一段がさらに粗くなる。二列の差を取ってから数に変える方法と、一列ずつ変えてから引く方法で、見える輪郭が変わりうる。{adc pat}",
+    "実験ではどこまで合ったのか。リーらは酸化ハフニウムを使った64行64列のアレイで、画像の明るさを空間的な変化の細かさごとに分ける離散コサイン変換を試した。4,096点の出力について、補正した測定値と計算値の差を読み取り範囲で割ると、誤差分布に当てはめた標準偏差は0.46％だった。個々の正解を分母にした相対誤差でも、画像の誤分類率でもない。{li}",
+    "素子のGを一個ずつ理想値に近づける以外に、複数の入力を実際に与え、行列とベクトルの積のずれが小さくなるよう書き込みを調整する研究もある。その効果は、調整に使わなかった画像で試したい。平均的な誤差が小さくても、見つけたい細い筋が埋もれては困る。{prog}",
+    "冒頭の写真なら、左右の明暗差を一定に保って両方を少しずつ明るくする。同じ筋の強さが階段状に変わるなら変換器を、同時に使う列を増やしたときに弱まるなら配線を疑う。一列だけを読んだときの電流と、その列を含む全列を動かしたときの電流を比較すれば、同じ画素と重みを使ったまま負荷だけを変えられる。どちらのずれも、記憶させた重みが変わらなくても起こりうる。",
+    "では、回路の条件も写真もそろえたのに、明日になると答えが違っていたらどうだろう。次は、書き込んだ重みが時間とともに動くとき、画像の分類まで変わる条件を調べる。"
+  ],
+  "en": [
+    "## Finding an edge in a photograph with current",
+    "A fine line runs through the microscope image we recovered from glass. Could it be a grain boundary? Moving from left to right, we see a dark region give way abruptly to a brighter one. One way to find candidate edges is to subtract the brightness of adjacent pixels and look for large changes.",
+    "Let four memory devices do that calculation. Having retrieved the photograph, we now store a rule for processing it in memory. Apply voltages representing the pixel values and the currents through the cells already contain the two numbers we need for the subtraction.{li her}",
+    "How can a device built for memory multiply numbers? And where could a calculation go wrong even if we programmed the right values? Start with a single device and the units of current.",
+    "## Storing the reciprocal of resistance",
+    "Apply 0.10 V to a device with a resistance of 50 kΩ. The current is 2 µA. Suppose halving the voltage gives 1 µA. We are considering a device with a nearly linear current response over a small voltage range. Instead of dividing voltage V by resistance R, write current I using the reciprocal of resistance, G.{li}",
+    "=imohm",
+    "G is the conductance, measured in siemens, abbreviated S. A resistance of 50 kΩ gives 20 µS. The unit tells us how many amperes flow per volt. We need never apply a whole volt to measure the value. A large voltage could change the very quantity we intend to use.{li pd}",
+    "The equation contains two factors. We change V with each new photograph. G can stay the same across many photographs as long as we are looking for the same feature. A coefficient multiplying an input is called a weight. A device that retains G without power can keep the weight right where it is needed.{her ibm}",
+    "Represent brightness by a number from zero to one and assign 0.10 V to full brightness. Set 20 µS to mean a weight of one. A product of one then corresponds to 2 µA. If an input of 0.8 returns 1.6 µA, dividing by the reference current of 2 µA recovers a product of 0.8. We complete the multiplication by specifying how a physical current maps back to a number.",
+    "## Writing eight values into the same film",
+    "Resistive random-access memory, or ReRAM, changes how readily electrons move through a metal oxide. Stable intermediate states let one cell represent more than two weights. The challenge is to control how much the conducting paths change with each increase in programming voltage.{pd li}",
+    "In a device reported by Hua and colleagues in 2026, palladium electrodes surrounded a stack containing 5 nm of hafnium oxide and a thin titanium layer. A comparison device used platinum electrodes. Oxide thickness alone cannot account for the ease of electron transport.{pd}",
+    "Based on interface characterization and electrical measurements, the researchers proposed that configurations involving palladium, oxygen and hafnium lower the barriers to creating and moving oxygen vacancies. When electrons hop between defects, disrupting part of a distributed network at an interface can have a different effect on current from breaking a single narrow path carrying most of the current.{pd}",
+    "@imdefects",
+    "In this device, the most negative voltage reached during a reset determined the subsequent read conductance. Figure 2 of the paper shows eight distinguishable states over 12,000 reads at 0.1 V. The devices also worked without the special high-field step often used to establish an initial conduction path.{pd}",
+    "Eight states can represent three bits. Multiplication demands more than distinguishing those states. We need to know how faithfully the current in each state scales with the input. Two states distinguishable at 0.1 V need not exhibit the same current ratio at 0.02 V. The 12,000 operations were reads. Reprogramming a weight 12,000 times would be a separate test.{pd li}",
+    "## Currents meet on one column",
+    "Provide two horizontal wires, one for the left pixel and one for the right. Run a vertical wire across them and put a device at each crossing. One terminal of each device connects to its own horizontal wire and the other to the common column. Each current passes through just one of the devices.{li}",
+    "A read circuit holds the column near zero potential. Current from the top row joins current from the lower row at the output. In steady state charge cannot accumulate indefinitely along the path, so the output current is their sum. Kirchhoff’s current law performs the addition.{li her}",
+    "Denote the conductance at row i and column j by Gᵢⱼ. With a voltage Vᵢ on each row, sum contributions over rows to find the column current. For now we neglect voltage drops along wires and charging currents just after switching the voltages.{li}",
+    "=imsum",
+    "With many vertical wires, each column can apply different weights to the same inputs. One could detect a change from left to right while another averages the two pixels. Producing several outputs at once from a table of weights and a set of inputs is a matrix–vector multiplication.{li her}",
+    "## Writing a negative weight",
+    "Return to the photograph. We want the brightness on the right minus the brightness on the left. The left pixel needs a weight of minus one. Applying a positive voltage to an ordinary resistor always drives current in the same direction. We can use two output columns to handle the sign.{pos pat}",
+    "@impair",
+    "In the positive column write 5 µS for the left pixel and 25 µS for the right. Exchange the values in the negative column. We subtract after collecting the current in each column. Positive minus negative gives an effective coefficient of minus 20 µS on the left and plus 20 µS on the right. The difference between two devices represents one weight.{pos}",
+    "For a brightness of 0.2 on the left and 0.8 on the right, the inputs are 20 mV and 80 mV. Four currents flow. Follow each contribution to its column in the table.",
+    "@imvalues",
+    "The positive column collects 2.10 µA and the negative column 0.90 µA. Their difference is 1.20 µA. Divide by our reference of 2 µA and we recover 0.60, just as expected from subtracting 0.2 from 0.8. Interchanging the pixels gives minus 0.60 with the same devices.",
+    "Now give both pixels a brightness of 0.8. The answer is zero, yet each column carries 2.40 µA. At a uniform brightness of 0.2 each carries just 0.60 µA. Two identical zeros can hide a fourfold difference in current.",
+    "What if the positive readout alone reports a value 1% too high? The difference becomes 0.024 µA in the bright region and 0.006 µA in the dark one. Dividing by the reference gives false edges of strength 0.012 and 0.003. To detect this effect, first set both inputs to zero and measure the residual offset. Then apply equal values from dark gray to white in steps. A difference proportional to brightness suggests unequal gain in the two readouts. A prototype chip includes circuitry to trim gain differences between converters.{her}",
+    "## Change the pulse length at fixed voltage",
+    "So far doubling voltage has doubled current. In real memories, an electric field can ease electron transport over a barrier, and reversing the polarity can change the current magnitude. Encoding a number as a voltage amplitude can make the same weight appear different at different inputs.{pd her}",
+    "One solution is to apply a fixed voltage for a time proportional to the input. In phase-change memory, or PCM, the arrangement of crystalline and amorphous regions controls conductance. Choose a single read voltage and use the conductance measured there. If the current stays nearly constant, the charge Q transferred over time t follows a simple rule.{her ibm}",
+    "=imcharge",
+    "Apply 0.10 V to a 20 µS device for 10 nanoseconds and 20 fC passes through it. In 40 nanoseconds the charge reaches 80 fC. The current amplitude stays the same and the charge quadruples. A fixed delay at the leading edge takes up a larger fraction of a shorter pulse.{her}",
+    "@impulse",
+    "The prototype chip reported by Le Gallo and colleagues at IBM contains 64 compute cores using pulse-width modulation. Each core handles a 256 by 256 weight matrix. Four PCM devices represent a weight, two on the positive side and two on the negative side. Our example used one per side. Knowing the number of weights does not tell us the number of devices.{her pos}",
+    "This chip can process combinations of input and weight signs in a single operation or in four separate phases. Using the same read polarity in each of four phases reduces the effect of polarity-dependent current. The number of reads per product affects both accuracy and latency.{her}",
+    "## Does the full voltage reach the far end of a large array?",
+    "Devices that multiply accurately on their own can still give unexpected results together. At the start of a row, the wire carries current for every branch. Even a small wire resistance causes a significant voltage loss as the total current grows.{li}",
+    "To isolate that effect, let V₀ be the source voltage and r the resistance before the branches. Set all subsequent wire resistances to zero. Connect N equal conductances G in parallel with the far terminals at zero volts. If V reaches the devices, the current at the entrance is N times the current in one branch. Multiplying that total by r gives the voltage drop. Rearranging gives the fraction that reaches each device.",
+    "=imline",
+    "@imload",
+    "Assume a series resistance of 100 Ω. For one device at 20 µS, the resistance is 50 kΩ and the extra 100 Ω seems small. When 64 devices draw current together, about 89% of the voltage reaches them. At 256 only about 66% remains. Reducing each conductance to 5 µS restores about 89% even at 256 devices, at the cost of a weaker signal from each one.{li}",
+    "Real wires also have resistance between devices. Near and far cells see different paths, and even the weights programmed into other columns matter. In a prototype reported by Li and colleagues, each wire segment contributed 0.35 Ω along a row and 0.32 Ω along a column. Those distributed segments occupy different positions in the circuit from the shared resistance in our interactive example. A constant proportional error could be removed by a single gain adjustment. Errors that depend on input or position are harder to correct.{li prog}",
+    "## One last boundary in turning currents into numbers",
+    "An analog-to-digital converter, or ADC, turns the current back into a digital value. Imagine a four-bit converter on each column that divides the range from zero to 3.2 µA into 16 intervals. Each step is 0.20 µA. If the converter returns the midpoint of each interval, the maximum rounding error within range is 0.10 µA per column.{adc}",
+    "For example, 2.04 µA and 1.96 µA straddle the 2.00 µA boundary. They return 2.10 µA and 1.90 µA, expanding a difference of 0.08 µA to 0.20 µA. With 2.12 µA and 2.04 µA the same initial difference disappears. Widening the range to accommodate larger currents makes each step coarser at the same four bits. The visible edge can depend on whether we subtract before digitizing or digitize each column first.{adc pat}",
+    "How close have experiments come? Li and colleagues used a 64 by 64 hafnium oxide array to perform a discrete cosine transform, which separates image variations by spatial frequency. Over 4,096 outputs they divided the difference between corrected measurement and prediction by the sensing range. The fitted standard deviation was 0.46%. The denominator was the full sensing range. This number says nothing directly about the fraction of images misclassified.{li}",
+    "Another programming strategy is to apply a set of inputs and adjust the stored weights to reduce error in the resulting matrix–vector products. That complements targeting conductance one device at a time. The real test is performance on images left out of the adjustment. A small average error is little consolation if the fine line we need disappears.{prog}",
+    "For our photograph, hold the left–right difference constant and gradually brighten both pixels. Steps in the apparent edge strength would point toward the converter. A weaker edge as more columns become active would suggest wire losses. Comparing the same column alone and with all columns active changes the load while preserving the chosen inputs and weights. Both errors can occur with perfectly stable stored values.",
+    "What if the photograph and the circuit conditions stay the same but tomorrow brings a different answer? Next we look at when changes in stored weights over time can change the classification of an image."
+  ],
+  "figures": {
+    "imdefects": {
+      "kind": "diagram",
+      "title": [
+        "電流が通る経路は一本とは限らない",
+        "More than one way through an oxide"
+      ],
+      "caption": [
+        "酸化膜内で電流が集中する様子と、界面付近で複数の経路がつながる様子を模式化。丸は欠陥の位置の例で、実測した原子像ではない。",
+        "A narrow path through an oxide and a network with multiple branches near an interface. Dots represent possible defect sites. Conceptual illustration."
+      ],
+      "refs": "pd"
+    },
+    "impair": {
+      "kind": "diagram",
+      "title": [
+        "四個の素子で、右の明るさから左を引く",
+        "Four cells subtract left from right"
+      ],
+      "caption": [
+        "行は入力電圧、交点は素子のコンダクタンス。各素子は横線と縦線の間に入る。下端で正の列から負の列を引く。数値は説明用。",
+        "Rows supply voltages. Each labeled conductance connects one row to one column. Subtract the negative column current from the positive one. Illustrative values."
+      ],
+      "refs": "li pos"
+    },
+    "imvalues": {
+      "kind": "table",
+      "title": [
+        "出口で合流する四つの電流",
+        "Four currents flow to two outputs"
+      ],
+      "args": [
+        [
+          "入力|Input",
+          "正の列|Positive",
+          "負の列|Negative"
+        ],
+        [
+          [
+            "左 20 mV|Left 20 mV",
+            "0.10 µA",
+            "0.50 µA"
+          ],
+          [
+            "右 80 mV|Right 80 mV",
+            "2.00 µA",
+            "0.40 µA"
+          ],
+          [
+            "合計|Sum",
+            "2.10 µA",
+            "0.90 µA"
+          ]
+        ]
+      ],
+      "caption": [
+        "図2の各交点で電圧とコンダクタンスを掛けた計算値。配線抵抗はゼロとした。",
+        "Calculated from the voltage and conductance at each intersection in Fig. 2 with ideal wires."
+      ],
+      "refs": "li"
+    },
+    "impulse": {
+      "kind": "diagram",
+      "title": [
+        "パルスの面積が示す電荷の量",
+        "The pulse area gives the charge"
+      ],
+      "caption": [
+        "高さは電流、幅は時間。垂直に立ち上がる理想的な電流を仮定した。面積の比が運ばれた電荷の比に等しい。",
+        "Height is current, width is time. For ideal rectangular current pulses the areas are proportional to charge transferred."
+      ],
+      "refs": "her"
+    },
+    "imload": {
+      "kind": "trial",
+      "title": [
+        "共通の配線を通して何個の素子を動かすか",
+        "How many devices share the supply?"
+      ],
+      "args": [
+        "同時に使う素子数|Active cells",
+        1,
+        512,
+        1,
+        64
+      ],
+      "caption": [
+        "電源側に100 Ωを一つ置いた並列回路の計算。棒は電源電圧に対する素子の電圧。枝分かれした後の配線抵抗は無視した。",
+        "Calculated cell voltage as a share of supply voltage with a single 100 Ω feed resistance. Wires after the split are ideal."
+      ],
+      "refs": "li prog"
+    }
+  }
+}

@@ -1965,3 +1965,18 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [Library of Congress, Digital Collections Management Compendium, Bit Level Preservation and Long Term Usability](https://www.loc.gov/programs/digital-collections-management/digital-formats/bit-level-preservation-and-long-term-usability/)
 
 容量はNature拡張データ表1の報告値。操作図はMethodsの伸長指数0.427と仮想の1を同一の時間尺度で比較。活性化エネルギー3.28 eV、500 ℃から290 ℃へ外挿した時間倍率は約9.40×10⁷。0.10 eV変動、半減判定、光路差と背景、点間隔の変更は独自の仮定例。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第7章 第1節　メモリに電圧をかけるだけで、なぜ掛け算ができるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/in-memory-computing/) ／ [English](https://features.bussei.jp/en/memory/in-memory-computing/)
+
+- [C. Li et al., Analogue signal and image processing with large memristor crossbars, Nature Electronics 1, 52–59 (2018), Fig. 2 and Supplementary Note 3](https://www.nature.com/articles/s41928-017-0002-z)
+- [E. Hua et al., PdNeuRAM, forming-free, multi-bit Pd/HfO₂ ReRAM for energy-efficient neuromorphic computing, Communications Engineering (2026), Figs. 2 and 5](https://www.nature.com/articles/s44172-026-00650-3)
+- [M. Le Gallo et al., A 64-core mixed-signal in-memory compute chip based on phase-change memory for deep neural network inference, Nature Electronics 6 (2023)](https://www.nature.com/articles/s41928-023-01010-1)
+- [IBM Research, The hardware behind analog AI, PCM array and signal path](https://research.ibm.com/blog/the-hardware-behind-analog-ai)
+- [Rapid learning with phase-change memory-based in-memory computing through learning-to-learn, Nature Communications (2025), differential 4R8T unit cell](https://www.nature.com/articles/s41467-025-56345-4)
+- [US12355443B2, In-memory computation system with built-in subtraction mode for handling matrix vector multiplication of signed feature data and signed computational weight data (2025)](https://patents.google.com/patent/US12355443B2/en)
+- [Analog Devices, Defining and Testing Dynamic Parameters in High-Speed ADCs, Part 1, ideal quantization](https://www.analog.com/en/resources/technical-articles/defining-and-testing-dynamic-parameters-in-highspeed-adcs-part-1.html)
+- [IBM Research, Programming Weights to Analog In-Memory Computing Cores by Direct Minimization of the Matrix-Vector Multiplication Error (2023)](https://research.ibm.com/publications/programming-weights-to-analog-in-memory-computing-cores-by-direct-minimization-of-the-matrix-vector-multiplication-error)
+
+写真の差、2×2配列、ADC、電荷と100 Ωの給電抵抗はいずれも説明用の条件。差は(2.10−0.90)µA / 2 µA＝0.60。Liらの0.46％は補正後の差を測定範囲で正規化した分布の標準偏差。Huaらの図2fは書き換えではなく読み出し。 原著の図表は転載せず、模式図と試算を独自に作成した。

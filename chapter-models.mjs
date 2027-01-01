@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'imload':{
+   const a=100/(1+v*0.0005),b=100/(1+v*0.002)
+   return [[String(v),a.toFixed(1)+'%',b.toFixed(1)+'%'],[a,b]]
+  }
   case 'gstime':{
    const a=100*Math.exp(-Math.pow(v,0.427)),b=100*Math.exp(-v)
    return [[v.toFixed(2)+' τ',a.toFixed(1)+'%',b.toFixed(1)+'%'],[a,b]]

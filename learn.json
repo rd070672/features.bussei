@@ -753,5 +753,10 @@
     ["fig-gsmark","ガラスの中の点に何を書き分けますか。","What distinguishes the symbols in each tiny spot?"],
     ["fig-gscap","層数と実際に使える容量を比べます。","Compare layer counts with usable capacity."],
     ["fig-gstime","寿命が同じでも信号の減り方は違います。","See how signals with the same characteristic lifetime can decay differently."]
+  ],
+  "memory/in-memory-computing": [
+    ["fig-impair","二つの列を使って負の重みを表します。","Represent a negative weight with two columns."],
+    ["fig-impulse","電圧をかける時間でも掛け算ができます。","Multiply by varying the duration of a voltage pulse."],
+    ["fig-imload","素子を増やすと届く電圧はどう変わりますか。","How much voltage reaches the cells as more draw current?"]
   ]
 }

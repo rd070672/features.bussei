@@ -1376,7 +1376,42 @@ function gsOven(c){
   label(311,256,c('回折光','Diffracted beam'),purple,16)+line(311,237,311,211,purple,1.2)
 }
 
+function imDefects(c){
+ const panel=(x,k)=>{
+  const seq=(pts,col)=>path('M'+pts.map(([a,b])=>(x+a)+' '+b).join('L'),col,2.5,guide)+pts.map(([a,b])=>dot(x+a,b,5,col)).join('')
+  return label(x,23,k?c('分岐する経路','Branching paths'):c('細い経路','Narrow path'),navy,16)+
+   box(x-92,38,184,178,pale,5)+box(x-92,38,184,31,navy,3)+box(x-92,185,184,31,navy,3)+
+   label(x,59,c('電極','Electrode'),'#fff',15)+label(x,206,c('電極','Electrode'),'#fff',15)+
+   series(13,j=>dot(x+73*Math.cos(j*2.2),85+((j*37)%88),3.8,'#adc5d7'))+
+   (k?seq([[-60,69],[-51,94],[-34,112],[-20,140],[4,158],[12,185]],sea)+
+    seq([[57,69],[45,92],[15,103],[-20,140]],sea)+seq([[-51,94],[-14,82],[15,103],[38,126],[4,158]],sea):
+    seq([[1,69],[-4,90],[5,119],[-6,139],[6,156],[1,185]],warm))
+ }
+ return panel(108,0)+panel(322,1)
+}
+function imPair(c){
+ return series(2,j=>{
+  const x=205+145*j,y=73+83*j,col=j?warm:sea
+  return label(x,22,j?c('負の列','Negative'):c('正の列','Positive'),col,17)+
+   arrow(x,35,x,220,col,3)+label(x,248,j?'0.90 µA':'2.10 µA',col,18)+
+   label(64,y-11,j?c('右','Right'):c('左','Left'))+label(64,y+15,j?'80 mV':'20 mV')+line(109,y,415,y,navy,2.8)
+ })+series(4,k=>{
+  const x=k%2?350:205,y=k<2?73:156
+  return box(x-44,y-22,88,44,k%2?warm:sea,7)+label(x,y+6,k===0||k===3?'5 µS':'25 µS','#fff',17)
+ })
+}
+function imPulse(c){
+ return series(2,j=>{
+  const y=j*111,w=j?240:60
+  return label(46,y+50,'2 µA',navy,16)+box(95,y+28,w,47,j?'#c4e8e0':'#fad9ca',0)+
+   path('M78 '+(y+75)+' H95 v-47 h'+w+' v47 H405',j?sea:warm,3)+
+   label(95+w/2,y+19,j?'40 ns':'10 ns',navy,15)+label(369,y+54,j?'80 fC':'20 fC',j?sea:warm,16)+
+   arrow(78,y+94,406,y+94,navy,1.8)
+ })
+}
+
 const views={
+ imdefects:[imDefects,230],impair:[imPair,262],impulse:[imPulse,234],
  gslayers:[gsLayers,252],gsmark:[gsMark,235],gsoven:[gsOven,283],
  odwrite:[odWrite,236],odpaths:[odPaths,267],odread:[odRead,246],
  mtwind:[mtWind,273],mtlayers:[mtLayers,238],mttrack:[mtTrack,238],
