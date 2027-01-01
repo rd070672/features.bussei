@@ -1,0 +1,256 @@
+{
+  "summary": [
+    "0と1が区別できなくなっても、膜の分極は反転できることがあります。二つの電流を測り分け、電子が捕まる場所と、読み出す時刻の影響を調べます。",
+    "A film can still switch after its transistor loses the distinction between zero and one. Two current measurements reveal why trap location and read timing matter."
+  ],
+  "sources": {
+    "stack": [
+      "https://doi.org/10.1021/acsami.6c05258",
+      "A. Das et al. · Endurance Paradox in Hafnium-Oxide-Based Silicon-Channel Ferroelectric Transistors, ACS Applied Materials & Interfaces 18, 27823–27835 (2026), Figs. 2–7 and Fig. S6"
+    ],
+    "fast": [
+      "https://doi.org/10.1016/j.mee.2024.112284",
+      "M. M. Dahan et al. · Origin of charges in bulk Si:HfO₂ FeFET probed by nanosecond polarization measurements, Microelectronic Engineering 296, 112284 (2025), abstract and device structure"
+    ],
+    "eta": [
+      "https://doi.org/10.1021/acsaelm.6c01293",
+      "A. Das et al. · Quantifying Endurance-Driven Loss of Polarization-to-Channel Charge Coupling in HfO₂-Based Ferroelectric Field-Effect Transistors, ACS Applied Electronic Materials 8, 7271–7278 (2026), Figs. 1–3, Eqs. 6, 7 and 15–17"
+    ],
+    "method": [
+      "https://doi.org/10.1002/smtd.202100781",
+      "O. Kwon et al. · Quantitative Local Probing of Polarization with Application on HfO₂-Based Thin Films, Small Methods (2021), Fig. 1a"
+    ],
+    "road": [
+      "https://doi.org/10.1063/5.0148068",
+      "J. P. B. Silva et al. · Roadmap on ferroelectric hafnia- and zirconia-based materials and devices, APL Materials 11, 089201 (2023), phase stability and electrical characterization"
+    ],
+    "xps": [
+      "https://doi.org/10.1016/j.jeurceramsoc.2024.116709",
+      "J. Wang, D. N. Mueller and E. J. Crumlin · Recommended strategies for quantifying oxygen vacancies with X-ray photoelectron spectroscopy, Journal of the European Ceramic Society (2024), 116709"
+    ],
+    "delay": [
+      "https://doi.org/10.1109/IRPS48204.2025.10983406",
+      "S. Ma et al. · Investigating Read-After-Write Delay in Ferroelectric FET with Gate-Side Injection, IEEE IRPS (2025), abstract"
+    ],
+    "kioxia": [
+      "https://www.kioxia.com/ja-jp/rd/technology/topics/topics-67.html",
+      "キオクシア「界面層へのメタル添加により電荷トラップと分極を制御した高サイクル耐性FeFET」図1–3、鈴木らのIEDM 2023発表35-5",
+      "Kioxia · High-Endurance FeFET with Metal-Doped Interfacial Layer for Controlled Charge Trapping and Stabilized Polarization, Figs. 1–3, K. Suzuki et al., IEDM 2023, 35-5 (Japanese)"
+    ],
+    "bias": [
+      "https://patents.google.com/patent/US12200942B2/en",
+      "US 12,200,942 B2 · Methods of operating ferroelectric (Fe) FET based non-volatile memory circuits and related control circuits (2025), claims 1 and 2"
+    ],
+    "pump": [
+      "https://www.iue.tuwien.ac.at/phd/entner/node17.html",
+      "R. Entner · Charge Pumping Method, TU Wien, doctoral thesis, §4.1"
+    ]
+  },
+  "ja": [
+    "## 0と1を読めなくなった膜を、もう一度調べる",
+    "同じトランジスタに0と1を交互に書き込む。最初は、同じ電圧で読んでも二つの電流に大きな差があった。一万回ほど書き換えると、その差がほとんど見えなくなった。記録を担っていた強誘電体の膜は、もう分極の向きを変えられないのだろうか。2026年、ダスらが使い込んだ同じ素子でゲートに流れる電流を測ると、分極が反転するときの電流の山は、正負のどちらにもはっきり残っていた。{stack}",
+    "この実験に使ったのは、強誘電体をトランジスタの中に組み込んだFeFETと呼ばれるメモリだ。強誘電体には、電圧を切っても、結晶の中で正と負の電荷の中心がずれたままになる性質がある。そのずれが作る分極の向きを電圧で変えて、情報を書き込む。{road}",
+    "コンデンサに分極を記録する方式では、読むときにも反転を起こし、その際に出入りする電荷の差から元の向きを知ることができる。FeFETでは、強誘電体の下に電流の通り道を設けておく。分極の向きを変えずに読めるほど弱い電界でも、通り道の電子の数は分極の向きに応じて違う。そこに流れる電流から向きを推定するのが、この方式の利点だ。{road stack}",
+    "ただし、分極が変わらなくても、通り道にいる電子の数を変えられるものが、薄膜の中にもう一つある。電圧を戻したときに、電子が薄膜の中や境目で捕まったままになることだ。冒頭で二つの測定が異なる答えを返した理由を、膜を横から見て考えよう。{fast eta}",
+    "## 電子を引き寄せる面に、電子が捕まると",
+    "上から順に、電圧を加える金属のゲート、強誘電体の酸化物、薄い絶縁膜、そしてシリコンが並んでいる。薄い絶縁膜は、強誘電体とシリコンの間にあるので界面層と呼ばれる。下の図で電流が左右に流れるのは、シリコンのごく表面にできるチャネルだ。両端にはソースとドレインという電極がある。{stack fast}",
+    "@ftstack",
+    "電子が電流を運ぶn型のトランジスタを考えよう。ゲートに正の電圧を加え、分極を下向きにそろえると、強誘電体の下面には正の電荷が現れる。シリコン側には負の電荷を持つ電子が引き寄せられる。正の電圧を十分にかけて書いた後なら、ゲートの電圧を下げても電流が流れやすい。{eta}",
+    "分極を上向きにすると、同じ面には負の電荷が現れる。今度は電子が遠ざけられるから、電流を同じ値にするには、ゲートの電圧をもっと高くする必要がある。決めておいた電流が流れるときのゲート電圧を、ここではしきい値電圧とする。分極を下に向けるとしきい値は低く、上に向けると高くなる。{stack eta}",
+    "ところが、電子を引き寄せる強い電界は、シリコンから電子を薄い絶縁膜へも送り込む。酸化物の中や界面には、電子を一時的に捕まえられる局所的な状態がある。こうした場所をトラップという。強誘電体の下面近くで電子が捕まると、その負の電荷が、下面に現れた正の電荷の作る電界を一部打ち消す。{eta delay}",
+    "電極で電圧を調節する立場から考えると、分極を下向きに変えたことは、しきい値を下げる側に働く。同じ書き込み中に電子が捕まったことは、しきい値を上げる側に働く。一回の操作が、逆向きの変化を二つ同時に生む。外から見えるのは、両方が起きた後のしきい値だ。{eta}",
+    "## 電流が1 µAになる点を二つ探す",
+    "ダスらは、ソースとドレインの間の電圧を0.1 Vに保った。書き込んだ後に、ゲート電圧をマイナス0.5 Vからプラス1.5 Vまで動かし、ドレインに1 µAが流れる点を探した。図の横線に先に届くのは、低いしきい値を持つ方だ。{stack}",
+    "@ftread",
+    "二通りの書き込み後のしきい値を、高い方から順にV₁、V₂と呼ぼう。この二点の間隔Wをメモリウインドウと呼ぶ。{stack}",
+    "=ftwin",
+    "例えば、しきい値が0.1 Vと0.9 Vなら、0.5 Vで読めば片方だけが1 µAを超える。両方が同じだけ右へ動き、0.6 Vと1.4 Vになれば、前と同じ0.5 Vで読んだときは、どちらも1 µAに達しない。だが間隔は0.8 Vのままで、読み出し電圧を1.0 Vに変えれば区別できる。",
+    "これに対し、二点が0.45 Vと0.55 Vまで近づくと、間隔は0.10 Vしかない。中央で読んでも片側の余裕は0.05 Vだ。たくさんのセルのしきい値がこれと同じ程度ばらつくようなら、全セルに共通の読み出し電圧を選ぶのは難しい。二点の位置が動いたのか、間隔が縮んだのかを区別するために、両方の曲線を測っておく。",
+    "## 同じ回数だけ使ったところで、別の電流を測る",
+    "冒頭の実験では、窒化タンタルの電極、ハフニウムとジルコニウムを含む強誘電体の酸化物HZO、二酸化シリコンの界面層を重ねた素子を使った。正負5 V、幅0.5 µsのパルスで繰り返し電界をかけ、途中で正負6 Vの書き込みに対する応答を調べた。一万回近くになると、高い方のしきい値が下がり、低い方はあまり動かなかった。{stack}",
+    "ここで、シリコンの表面に沿って流れる電流から、上のゲート電極に出入りする電流へ測定を切り替える。ソース、ドレイン、シリコン基板を同じ電位に置き、ゲートに電圧をかける。今度は、先ほどの読み出しとは違い、わざと分極を反転させる。{stack}",
+    "あらかじめ負の電圧をかけてから、正のパルスを二度続ける。一度目は分極が反転し、二度目はすでにそろった向きに電界がかかる。二つの電流の差を時間について積分すれば、通常の充放電の分を差し引いて、分極反転に伴う電荷を見積もれる。負の側でも繰り返すのがPUND法だ。{method stack}",
+    "@fttwo",
+    "分極を変える能力そのものがほとんど失われたなら、しきい値の差が消えた時点で、反転に伴う余分な電流も消えるはずだ。ところが、一回、百回、千回、一万回と比べると、初めに肩のあった電流の山がまとまり、一万回でも山が残った。電流を積分して得た分極の履歴曲線にも、形や大きさに多少の変化はあったが、二つの向きが残っている。{stack}",
+    "この違いは別の研究グループも観察している。ダハンらは、シリコンを添加した酸化ハフニウムを使い、約20 nsの速いパルス測定で、ソース、ドレイン、基板に流れる電流を別々に記録した。正の書き込みではシリコンの伝導帯の電子が、負の操作では価電子帯の正孔が主に応答した。書き込みと消去のパルスを5,000回加えた後、しきい値の窓が消えた素子でも分極の履歴は測れた。{fast}",
+    "## 分極のうち、しきい値に効くのはどれだけか",
+    "ここからは、電圧の差と分極を同じ単位で比べたい。ダスらは同じ年に発表した別の論文で、ゲートとシリコンの間がどれだけの電荷を蓄えられるかを測った。電圧の変化に容量を掛ければ、電荷の変化に換算できるからだ。{eta}",
+    "まず、電極の下に強誘電体と界面層の二枚が重なっていることが効いてくる。各層を単独に見たときの単位面積あたりの容量をそれぞれC₁とC₂とする。分極が反転しない範囲で電圧を少し変えたとき、同じ電荷の増分に対して二枚に生じる電圧を足すと、全体の単位面積あたりの容量Cは次のように求まる。{eta}",
+    "=ftseries",
+    "例えば1 cm²あたりの容量が強誘電体で3 µF、界面層で6 µFなら、重ねた膜では2 µFになる。間にある薄い膜だけの容量で電荷を見積もると、この例では三倍も大きく出る。しかも実際の容量は電圧と測定周波数でも変わる。著者らは膜を重ねた状態で測った容量を使った。{eta}",
+    "一つの書き込み状態のしきい値Vₜが、基準V₀からどれだけ動いたかを測る。基準には、ゲート電圧を一方向に変えて得た容量の曲線の中点から定めた値を使う。このずれと同じ効果を持つ電荷の面密度をqとすると、符号を除いた大きさは次のように見積もれる。{eta}",
+    "=ftcharge",
+    "先ほどの2 µF/cm²の例で、基準からのずれが0.30 Vなら、0.60 µC/cm²だ。これはシリコン側に現れた効果を電荷に換算した値で、捕まった電子を一個ずつ数えた量とは違う。ここで使った基準からのずれと、二つのしきい値どうしの間隔も区別しておきたい。{eta}",
+    "一方、ゲートの反転電流からは、電圧をゼロに戻したときに残る分極の大きさPᵣを見積もれる。こちらも単位はµC/cm²だ。著者らは、しきい値から求めた値をこの分極で割り、分極がどれだけチャネルに効いたかを比べる指標ηとした。{eta}",
+    "=ftfrac",
+    "分母は片側の残留分極であり、正負の差の2Pᵣではない。ここを二倍にすれば、同じ測定結果から計算した指標が半分になってしまう。下の表では、特に分子と分母の減り方を比べてほしい。{eta}",
+    "@ftdata",
+    "電荷に換算した値は0.71から0.09へ、初めの約13％に減っている。これに対して残留分極は一万回後も10〜12 µC/cm²あった。初期の代表値20と比べても半分ほどはある。もし、分極の減少に比例して信号が小さくなるだけなら、どれくらい残るはずだろう。{eta}",
+    "@ftscale",
+    "初めの0.71を20で割った比が保たれると仮定すると、分極が10でも電荷の見積もりは0.355 µC/cm²になる。報告された0.09はその約四分の一だ。逆に、0.09を一万回後の分極で割ると、分極が10なら0.90％、12なら0.75％になる。分極がかなり残っていても、しきい値への効き方が弱まったことが分かる。{eta}",
+    "この比較には二つ注意が要る。論文でパルス幅を変えた測定は正負4 Vで、繰り返し試験は正負5 V、幅50 µsで行われた。同じ工程で作った別のトランジスタを使っている。初めの分極には4 Vで得た代表値を使っているため、比の小数点以下までを同じ一個の素子の変化として読むべきではない。{eta}",
+    "また、こちらの50 µsは冒頭の研究の0.5 µsの百倍だ。電圧をかけている間に、分極の反転だけでなく欠陥への電子の出入りも進む。どちらも一万回という数字が出てくるが、二つの試験を一本の寿命曲線につなぐことはできない。{eta stack}",
+    "## 欠陥が増えた証拠と、正体を知る手掛かり",
+    "分極が残っているだけで、信号を弱めた原因が特定できたわけではない。例えばゲートの絶縁膜が破れて電流が漏れ始めても、しきい値を読む条件は変わる。冒頭の研究では、一万回までゲートの漏れ電流に大きな変化が見られなかった。一方で、チャージポンピングと呼ばれる測定の電流は増えた。{stack}",
+    "この測定では、シリコン表面に電子が集まる状態と、正孔が集まる状態を交互に作る。境目の欠陥が電子を捕まえてから、次の半周期に正孔と再結合させると、一周期ごとに電荷の受け渡しが繰り返される。温度や周波数、パルスの振れ幅をそろえれば、この動作に参加できる欠陥が多いほど、基板を流れる電流が大きくなる。ただし、パルスの短い時間内に電子を受け渡せない欠陥まで、すべて数えられるわけではない。{stack pump}",
+    "これで、電気的に応答する界面の欠陥が増えたという説明は強まる。では、その欠陥は酸素原子が抜けた穴、すなわち酸素空孔なのか。ダスらは、X線を当てて飛び出す電子のエネルギーから、酸素の周りの結合状態も調べた。酸素の内殻電子に由来する信号のうち、結合エネルギーが531〜532 eV付近の成分が、書き換えを重ねると変わった。{stack}",
+    "ただし、酸素の抜けた場所そのものから酸素の電子は飛び出さない。近くにある原子の結合が変わることで、空孔の影響を間接的に見る。ワンらは、酸素の信号をいくつかに分けた面積だけに頼る危うさを指摘し、金属イオンの価数や、金属に対する酸素の量なども調べる方法を提案している。空孔が何個移動したかを信号の変化から割り出すには、独立した手掛かりが要る。{xps}",
+    "## 捕まる電子を減らせばよいのか",
+    "スイッチを使う側から見ると、書いてからいつ読むかも重要だ。正の電圧を取り去った直後には、捕まった電子が分極の効果を打ち消している。分極を下に向けたまま、その電子だけが抜けていけば、しきい値は時間を置くと低くなる。直後に読めなかった値を少し待つと読めるのは、分極反転が遅かった場合だけではない。{delay fast}",
+    "2025年にマらは、強誘電体の上、金属ゲートとの間にも窒化シリコンを使った電荷捕獲層を入れた。チャネル側とは反対からも電荷を入れられる構造で、書き込みから読み出しまでの時間をマイクロ秒の範囲から1秒まで延ばしても、低い側のしきい値がほとんどずれない例を報告した。{delay}",
+    "キオクシアの鈴木らは、チャネル側の界面層に金属と窒素を加え、書き換え中の電荷の捕獲を利用して、薄い界面層にかかる電界を弱めた。代償として、余分に捕まった電荷が分極の効果を打ち消し、初めのしきい値の間隔は狭まった。そこで読み出す前に、余分な電荷を減らすための電圧パルスを加えた。この組み合わせで、一千万回後も2 Vを超える間隔を報告している。{kioxia}",
+    "書き込んだ直後に書き込みと逆向きの電圧を一定時間かける方法も、米国の特許に記載されている。待っている間にゲートをゼロにしたか、電圧をかけておいたかも、実験を再現するには必要な情報だ。特許の操作と鈴木らの試作結果を同じ素子の性能として扱うことはできない。{bias kioxia}",
+    "しきい値が動いても、それだけでは分極が変わったとは言えない。同じ回数だけ書き換えた素子を何組か用意して、書いた後の待ち時間だけを変えたい。弱い電界でしきい値を測り、その後で分極を反転させて電荷を測る。順序を逆にすると調べたい状態を先に書き換えてしまう。{stack method}",
+    "分極の大きさが保たれ、しきい値だけが時間とともに戻るなら、電子が捕まり、抜ける過程を調べよう。では、横に流れる電流の代わりに、数nmの強誘電体を直接通り抜ける電子を使って分極を読めば、電荷の捕獲と分極の向きを見分けやすくなるだろうか。"
+  ],
+  "en": [
+    "## A second test on a film that has lost its zeros and ones",
+    "Write zeros and ones alternately to the same transistor. Initially, reading at a single voltage gives two very different currents. After about ten thousand cycles, the difference has all but vanished. Has the ferroelectric film lost the ability to reverse its polarization? In 2026 Das and colleagues measured current at the gate of the same worn device. The current peaks associated with switching were still clearly visible in both polarities.{stack}",
+    "The memory in this experiment is a ferroelectric field-effect transistor, or FeFET. In a ferroelectric, the centres of positive and negative charge in the crystal can remain displaced after a voltage is removed. We write information by using a voltage to change the direction of the resulting polarization.{road}",
+    "In a capacitor memory we can reverse the polarization during a read and infer its original direction from the charge exchanged. A FeFET has a conducting path under the ferroelectric. Even in a field weak enough to leave the polarization intact, the number of electrons in that path depends on which way the polarization points. This lets us sense the direction by measuring the current along the path.{road stack}",
+    "Something else inside the film can change the number of electrons in the path while the polarization stays constant. Electrons can remain trapped inside the film or at a boundary after the voltage returns to zero. A cross section helps explain why the two measurements can give different answers.{fast eta}",
+    "## When the surface that attracts electrons also traps them",
+    "From the top down we find a metal gate, a ferroelectric oxide, a thin insulator and silicon. The thin insulator between the ferroelectric and silicon is called the interfacial layer. In the drawing, current flows sideways through a channel just inside the silicon surface. The contacts at the two ends are the source and drain.{stack fast}",
+    "@ftstack",
+    "Consider an n-channel transistor, where electrons carry the current. A positive gate voltage aligns the polarization downwards, placing positive bound charge on the lower face of the ferroelectric. This attracts electrons on the silicon side. After a sufficiently strong positive write pulse, current can flow readily even at a lower gate voltage.{eta}",
+    "Reverse the polarization and negative charge appears on that face. Electrons move away, so the gate voltage has to rise to obtain the same current. Here we define the threshold voltage as the gate voltage at which the current reaches a specified value. Downward polarization lowers the threshold and upward polarization raises it.{stack eta}",
+    "The strong field that attracts electrons can also inject them from silicon into the thin insulator. Localized states in the oxides and at their interfaces can temporarily hold electrons. These sites are called traps. Negative charge trapped near the lower face of the ferroelectric partially screens the field from its positive bound charge.{eta delay}",
+    "From the point of view of the gate, turning the polarization down tends to lower the threshold. Trapping electrons during that same write tends to raise it. One operation produces two opposing shifts. We see the threshold after both have taken place.{eta}",
+    "## Find the two points where current reaches 1 µA",
+    "Das and colleagues held the source-to-drain bias at 0.1 V. After writing, they swept the gate from −0.5 to +1.5 V and found where the drain current reached 1 µA. The curve reaching the horizontal line first has the lower threshold.{stack}",
+    "@ftread",
+    "Call the higher and lower thresholds after the two write operations V₁ and V₂, respectively. Their separation W is the memory window.{stack}",
+    "=ftwin",
+    "Suppose the thresholds are 0.1 V and 0.9 V. At a read voltage of 0.5 V only one current exceeds 1 µA. Shift both thresholds to the right by the same amount, to 0.6 V and 1.4 V. At the old read voltage of 0.5 V neither current reaches 1 µA. Yet the window is still 0.8 V wide. Reading at 1.0 V separates them again.",
+    "Now bring the two points together to 0.45 V and 0.55 V. The gap is only 0.10 V. Even at the midpoint we have just 0.05 V to spare on each side. If thresholds vary by that much from cell to cell, choosing a single read voltage for the entire array becomes difficult. Recording both curves lets us tell a shift of the pair from a loss of separation.",
+    "## At each cycle count, measure a second current",
+    "In the opening experiment the team stacked a tantalum nitride electrode, a ferroelectric hafnium zirconium oxide film known as HZO and a silicon dioxide interfacial layer. They cycled the device with ±5 V pulses lasting 0.5 µs and stopped at intervals to check the response to ±6 V writes. By about ten thousand cycles the high threshold had moved down while the low threshold had barely moved.{stack}",
+    "Now switch from the current along the silicon surface to the one entering or leaving the gate. With source, drain and silicon substrate at the same potential, apply a voltage to the gate. This measurement deliberately reverses the polarization.{stack}",
+    "Start with a negative voltage and apply two positive pulses in succession. The first reverses the polarization and the second acts on a state already aligned. Integrating the current difference over time subtracts ordinary charging to estimate the switching charge. Repeat for the negative polarity to complete the positive-up-negative-down test, or PUND.{method stack}",
+    "@fttwo",
+    "If the film had almost entirely lost its ability to switch, the extra current should have disappeared along with the threshold separation. Instead, traces recorded at 1, 100, 1,000 and 10,000 cycles show a peak with an early shoulder evolving into a single peak that persists at 10,000 cycles. The polarization loops reconstructed by integrating current changed somewhat in shape and magnitude but retained both directions.{stack}",
+    "An independent group saw a similar discrepancy. Dahan and colleagues used silicon-doped hafnium oxide and recorded source, drain and substrate currents separately in fast pulse measurements on a timescale of about 20 ns. Electrons in the silicon conduction band supplied the main response to positive programming, and holes in the valence band to negative erasure. After 5,000 program and erase pulses, a device with no remaining threshold window still showed polarization hysteresis.{fast}",
+    "## How much of the polarization shows up at the channel?",
+    "To compare a voltage shift with polarization we need common units. In a second paper that year, Das and colleagues measured how much charge the stack between the gate and silicon could store. Multiplying a voltage change by capacitance converts it into charge.{eta}",
+    "Two layers sit beneath the electrode. Call the capacitances per unit area of the ferroelectric and interfacial layer C₁ and C₂. Consider a small voltage change that leaves the polarization direction intact. Add the voltage drops produced by the same increment of charge across each layer to get the combined capacitance per area C.{eta}",
+    "=ftseries",
+    "If the ferroelectric gives 3 µF per square centimetre and the interfacial layer gives 6 µF per square centimetre, the stack gives 2 µF per square centimetre. Using the interfacial layer alone would overestimate the charge threefold in this example. Capacitance can also depend on voltage and measurement frequency. The authors used the capacitance measured on the stack.{eta}",
+    "Measure how far the threshold Vₜ for one written state lies from a reference V₀. The reference comes from the midpoint of the capacitance curve obtained on a forward gate-voltage sweep. The magnitude q of the charge per area that would produce the observed shift can be estimated as follows.{eta}",
+    "=ftcharge",
+    "With the 2 µF/cm² used above, an offset of 0.30 V corresponds to 0.60 µC/cm². This expresses the observed effect on the silicon side in units of charge. It cannot tell us the number of trapped electrons. The offset from a reference also differs from the distance between the two thresholds.{eta}",
+    "From the gate switching current we can estimate the magnitude Pᵣ of the polarization remaining at zero voltage, also in µC/cm². The authors divided the apparent charge density inferred from the threshold by this polarization. Their ratio η measures how strongly the polarization manifests itself in the channel.{eta}",
+    "=ftfrac",
+    "The denominator is the remanent polarization on one branch. Using the separation 2Pᵣ between opposite branches would halve the ratio for the same data. Compare the changes in the numerator and denominator in the table.{eta}",
+    "@ftdata",
+    "The apparent charge density fell from 0.71 to 0.09, leaving about 13% of its starting value. The remanent polarization was still 10 to 12 µC/cm² after ten thousand cycles, about half the initial representative value of 20. How much signal should remain if it simply scales with the polarization?{eta}",
+    "@ftscale",
+    "Keep the initial ratio of 0.71 to 20. Even at a polarization of 10, the predicted charge density is 0.355 µC/cm². The reported 0.09 is about a quarter of that prediction. Conversely, dividing 0.09 by the polarization after cycling gives 0.90% for 10 and 0.75% for 12. Considerable polarization remains, but its influence on the threshold has weakened.{eta}",
+    "Two details matter here. The pulse-width study used ±4 V and the endurance test used ±5 V for 50 µs. They used separate transistors made by the same process. The initial polarization estimate uses a representative value measured at 4 V. We cannot interpret every decimal place of the ratio as a change tracked in one transistor.{eta}",
+    "Also, 50 µs is a hundred times the 0.5 µs of the opening experiment. While the voltage is on, both polarization reversal and exchange of electrons with defects can proceed. The two studies share a landmark of ten thousand cycles, but their results cannot be joined into one lifetime curve.{eta stack}",
+    "## Evidence for more defects and clues to their identity",
+    "The persistence of polarization alone cannot establish why the signal faded. A ruptured gate dielectric could also change read conditions by letting current leak through. In the opening study the gate leakage current changed little up to ten thousand cycles. Yet a current measured by a technique called charge pumping grew.{stack}",
+    "In this test, electrons and holes accumulate in turn at the silicon surface. If a defect at the interface traps an electron and lets it recombine with a hole in the next half-cycle, charge transfers on each cycle. At fixed temperature, frequency and pulse amplitude, more participating defects give a larger substrate current. Defects that cannot exchange charge in the short time available can escape this count.{stack pump}",
+    "That strengthens the case for an increase in electrically active interface defects. Are they oxygen vacancies, sites where oxygen atoms are missing? Das and colleagues also examined oxygen bonding by measuring the energies of electrons ejected by X-rays. A component of the oxygen core-level signal at a binding energy of about 531 to 532 eV changed with cycling.{stack}",
+    "An empty oxygen site cannot itself emit an oxygen electron. We see the indirect effects of a vacancy on neighbouring atoms. Wang and colleagues have warned against relying on the areas of components fitted to the oxygen spectrum alone. They propose examining quantities such as cation valence and the amount of oxygen relative to the metal. Converting a spectral change into a count of vacancies that moved requires independent evidence.{xps}",
+    "## Should we try to trap fewer electrons?",
+    "For a circuit designer, the delay between writing and reading matters. Just after a positive pulse, trapped electrons can screen the polarization. If they escape while the polarization still points down, the threshold will fall with time. A value that becomes readable only after a wait can have another explanation besides slow polarization switching.{delay fast}",
+    "In 2025 Ma and colleagues added a silicon nitride charge-trapping layer above the ferroelectric, between it and the metal gate. Their structure also allowed injection from the side opposite the channel. They reported a low-threshold state that barely shifted as the delay between writing and reading increased from microseconds to one second.{delay}",
+    "Suzuki and colleagues at Kioxia added metal and nitrogen to the interfacial layer on the channel side. They used trapped charge to reduce the field across that thin layer during cycling. Extra trapped charge also screened the polarization, narrowing the initial threshold separation. They added a pulse before reading to reduce the excess charge. With this combination they reported a window above 2 V after ten million cycles.{kioxia}",
+    "A US patent describes holding a bias opposite to the write polarity for a time immediately after writing. Reproducing a delay experiment requires knowing whether the gate was held at zero or biased during the wait. The patent describes a separate scheme from the prototype tested by Suzuki and colleagues.{bias kioxia}",
+    "A shift in threshold alone cannot establish a change in polarization. For a further test, prepare groups of devices cycled equally and vary only the wait after writing. Measure the threshold in a weak field first, then reverse the polarization to measure the charge. Reversing this order would overwrite the state under investigation.{stack method}",
+    "If the polarization magnitude holds steady and only the threshold recovers with time, investigate electron trapping and release. What if we sense polarization through electrons crossing a ferroelectric just a few nanometres thick, instead of current running along the silicon? Would that make it easier to distinguish trapped charge from the direction of polarization?"
+  ],
+  "figures": {
+    "ftstack": {
+      "kind": "diagram",
+      "title": [
+        "分極は同じ、捕まった電子が違う",
+        "Same polarization, different trapped charge"
+      ],
+      "caption": [
+        "下向きの分極で下面に正の電荷が現れる。橙は界面付近に捕まった電子。シリコン表面の緑は移動できる電子。記号の数や厚さは模式的に示す。",
+        "Downward polarization gives positive bound charge at the lower face. Orange marks trapped electrons near the interface and green marks mobile electrons at the silicon surface. Counts and thicknesses are schematic."
+      ],
+      "refs": "eta fast"
+    },
+    "ftread": {
+      "kind": "diagram",
+      "title": [
+        "二つのしきい値が近づくとき",
+        "When the thresholds converge"
+      ],
+      "caption": [
+        "横軸はゲート電圧、縦軸はドレイン電流。1 µAを横切る点の電圧を読む。0.1 Vと0.9 V、0.45 Vと0.55 Vの仮想例。曲線は実測の再現ではない。",
+        "Gate voltage horizontally and drain current vertically. Read the voltage at each crossing of 1 µA. The pairs of 0.1 and 0.9 V and 0.45 and 0.55 V are illustrative."
+      ],
+      "refs": "stack"
+    },
+    "fttwo": {
+      "kind": "diagram",
+      "title": [
+        "チャネル電流とゲート電流",
+        "Channel current and gate current"
+      ],
+      "caption": [
+        "Sはソース、Dはドレイン。左はシリコンを流れる電流、右は分極を反転させる外部回路の電流を測る。紫の矢印は反転前後の向き。橙は電極に流れる電流を示す。",
+        "S denotes source and D drain. Measure current through silicon at left and in the external gate lead at right. Paired purple arrows show the directions before and after switching. Orange marks the current to the electrode."
+      ],
+      "refs": "stack method"
+    },
+    "ftdata": {
+      "kind": "table",
+      "title": [
+        "電荷に換算した値と残留分極",
+        "Apparent charge and remanent polarization"
+      ],
+      "args": [
+        [
+          "測定量|Quantity",
+          "初期の例|Initial",
+          "1万回後|After 10,000"
+        ],
+        [
+          [
+            "q|q",
+            "0.71",
+            "0.09"
+          ],
+          [
+            "Pᵣ|Pᵣ",
+            "約20|≈20",
+            "10–12"
+          ],
+          [
+            "η|η",
+            "約3.5%|≈3.5%",
+            "0.75–0.90%"
+          ]
+        ]
+      ],
+      "caption": [
+        "qとPᵣの単位はµC/cm²。ダスらの別報の図1〜3と式16、17による。ηの範囲は分母を10〜12として再計算。誤差範囲ではない。",
+        "q and Pᵣ in µC/cm². From Figs. 1–3 and Eqs. 16–17 of the second paper by Das et al. The range for η uses denominators of 10 to 12. It is not an uncertainty interval."
+      ],
+      "refs": "eta"
+    },
+    "ftscale": {
+      "kind": "trial",
+      "title": [
+        "分極だけが減ったと仮定する",
+        "Let only polarization decline"
+      ],
+      "args": [
+        "残留分極|Remanent polarization",
+        10,
+        20,
+        0.5,
+        10
+      ],
+      "caption": [
+        "上は初期の比0.71/20を一定とした計算。下は一万回後の報告値で固定。横軸を時間や書き換え回数に対応させていない。",
+        "Top, predicted charge density at a fixed initial ratio of 0.71/20. Bottom, reported value after 10,000 cycles held fixed. The slider changes polarization, independently of time or cycle count."
+      ],
+      "refs": "eta"
+    }
+  }
+}

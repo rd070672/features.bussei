@@ -688,5 +688,10 @@
     ["fig-frcell","分極を反転させた後、誰が元に戻すのでしょうか。","What restores the original polarization after a read?"],
     ["fig-frpulse","電流の波形から反転した電荷を見積もります。","Estimate the switching charge from two current traces."],
     ["fig-frcap","配線の容量で判定の余裕はどう変わるでしょうか。","How does line capacitance affect the margin for deciding a bit?"]
+  ],
+  "memory/fefet": [
+    ["fig-ftstack","捕まった電子が分極の効果を弱める理由を探ります。","Why can a trapped electron weaken the effect of polarization?"],
+    ["fig-fttwo","同じ素子で二種類の電流を測り分けます。","Compare two currents measured on the same device."],
+    ["fig-ftscale","分極の低下だけで信号の減り方を説明できますか。","Can a fall in polarization alone explain the signal loss?"]
   ]
 }

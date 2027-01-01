@@ -383,9 +383,11 @@
         ],
         "articles": [
           "memory-ferroelectric-hafnia",
-          "memory-feram"
+          "memory-feram",
+          "memory-fefet"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01",
           "2027-01-01"
         ]

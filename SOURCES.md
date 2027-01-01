@@ -1746,3 +1746,20 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [A. Al-Zein et al. · Zr-shift at the origin of the exceptional piezoelectric properties of PbZr₀.₅₂Ti₀.₄₈O₃, Physical Review B 81, 174110 (2010), abstract](https://doi.org/10.1103/PhysRevB.81.174110)
 
 図1はOkunoらの図3〜4の回路動作を簡略化。図2は10 ns×6 µA÷2＝30 fCの仮想例。式1はPUNDの電流差の積分。図3は大面積素子の2Pr≈40 µC/cm²を0.4 µm²へ仮定して160 fC。100/250/300/500 fFで差1.6/0.64/0.533/0.32 V、余裕は半分。0.41 V超は同論文図10、11の下限表現。図4・5はT9.4。d＝60 nm、h/d＝17、側面比68。占有面積規格化の1,100 µC/cm²×0.0028 µm²＝30.8 fC。別の回路の容量なら30.8÷250＝0.1232 V。初期活性化と疲労は別試料、T6-5はアレイの試験回数。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第3章 第3節　FeFETのしきい値が動いたら、分極も変わったのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/fefet/) ／ [English](https://features.bussei.jp/en/memory/fefet/)
+
+- [A. Das et al. · Endurance Paradox in Hafnium-Oxide-Based Silicon-Channel Ferroelectric Transistors, ACS Applied Materials & Interfaces 18, 27823–27835 (2026), Figs. 2–7 and Fig. S6](https://doi.org/10.1021/acsami.6c05258)
+- [M. M. Dahan et al. · Origin of charges in bulk Si:HfO₂ FeFET probed by nanosecond polarization measurements, Microelectronic Engineering 296, 112284 (2025), abstract and device structure](https://doi.org/10.1016/j.mee.2024.112284)
+- [A. Das et al. · Quantifying Endurance-Driven Loss of Polarization-to-Channel Charge Coupling in HfO₂-Based Ferroelectric Field-Effect Transistors, ACS Applied Electronic Materials 8, 7271–7278 (2026), Figs. 1–3, Eqs. 6, 7 and 15–17](https://doi.org/10.1021/acsaelm.6c01293)
+- [O. Kwon et al. · Quantitative Local Probing of Polarization with Application on HfO₂-Based Thin Films, Small Methods (2021), Fig. 1a](https://doi.org/10.1002/smtd.202100781)
+- [J. P. B. Silva et al. · Roadmap on ferroelectric hafnia- and zirconia-based materials and devices, APL Materials 11, 089201 (2023), phase stability and electrical characterization](https://doi.org/10.1063/5.0148068)
+- [J. Wang, D. N. Mueller and E. J. Crumlin · Recommended strategies for quantifying oxygen vacancies with X-ray photoelectron spectroscopy, Journal of the European Ceramic Society (2024), 116709](https://doi.org/10.1016/j.jeurceramsoc.2024.116709)
+- [S. Ma et al. · Investigating Read-After-Write Delay in Ferroelectric FET with Gate-Side Injection, IEEE IRPS (2025), abstract](https://doi.org/10.1109/IRPS48204.2025.10983406)
+- [キオクシア「界面層へのメタル添加により電荷トラップと分極を制御した高サイクル耐性FeFET」図1–3、鈴木らのIEDM 2023発表35-5](https://www.kioxia.com/ja-jp/rd/technology/topics/topics-67.html)
+- [US 12,200,942 B2 · Methods of operating ferroelectric (Fe) FET based non-volatile memory circuits and related control circuits (2025), claims 1 and 2](https://patents.google.com/patent/US12200942B2/en)
+- [R. Entner · Charge Pumping Method, TU Wien, doctoral thesis, §4.1](https://www.iue.tuwien.ac.at/phd/entner/node17.html)
+
+図1〜3は電荷の位置、一定電流法、PUNDの測定端子を模式化。図2は0.9−0.1＝0.8、0.55−0.45＝0.10 V。本文の式2、3、4はDasら（ACS Applied Electronic Materials 2026）の式7、6（絶対値）、15に対応。3と6の直列合成は2 µF/cm²。図4、5は同報の図1〜3、式16、17に基づく概算。0.09/0.71＝12.68%、0.09/12＝0.75%。10、12、15、20 µC/cm²での固定比予測は0.355、0.426、0.5325、0.710 µC/cm²。測定誤差は含めない。2報のストレス時間、別素子の電圧を区別。 原著の図表は転載せず、模式図と試算を独自に作成した。

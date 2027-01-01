@@ -913,7 +913,53 @@ function frCylinder(c){
   label(86,231,'π(d/2)²',warm,18)+label(293,231,c('電極と向き合う面','Facing the electrode'),sea,16)
 }
 
+function ftStack(c){
+ const pair=(x,traps)=>{
+  const minusDot=(u,v,col)=>dot(u,v,8,col)+line(u-4,v,u+4,v,'white',2)
+  return label(x+95,25,traps?c('捕獲あり','With traps filled'):c('捕獲なし','No trapped charge'),navy,16)+
+   box(x,43,190,28,navy,2)+label(x+95,63,c('ゲート','Gate'),'white',16)+
+   box(x,71,190,79,'#e7e3f5',0)+box(x,150,190,29,'#f7e6cf',0)+box(x,179,190,80,'#d1edeb',1)+
+   label(x+72,104,c('強誘電体','Ferroelectric'),purple,16)+arrow(x+151,79,x+151,118,purple,3)+
+   series(6,k=>label(x+20+30*k,143,'+',purple,21))+
+   (traps?series(3,k=>minusDot(x+49+46*k,164,warm)):label(x+95,170,c('界面層','Interfacial layer'),warm,15))+
+   series(traps?3:6,k=>minusDot(x+(traps?49+46*k:20+30*k),197,sea))+
+   label(x+95,245,c('シリコン','Silicon'),navy,16)
+ }
+ return pair(13,false)+pair(227,true)
+}
+function ftRead(c){
+ const panel=(x,w)=>{
+  const v=w?[0.1,0.9]:[0.45,0.55],X=t=>x+31+t*102
+  return label(x+80,23,w?c('広い窓','Wide window'):c('狭い窓','Narrow window'),navy,16)+
+   arrow(x,196,x+171,196,navy,1.8)+arrow(x,196,x,39,navy,1.8)+
+   label(x+9,50,'I',navy,15,'start')+label(x+157,217,'V',navy,15)+
+   line(x,123,x+167,123,navy,1.3,guide)+label(x+162,114,'1 µA',navy,14,'end')+
+   v.map((t,k)=>{
+    const a=X(t),col=k?purple:sea
+    return path('M'+(a-29)+' 182Q'+(a-9)+' 181 '+a+' 123L'+(a+12)+' 42',col,3)+
+     dot(a,123,4.5,col)+line(a,129,a,199,col,1.4,guide)+
+     line(a,199,x+40+83*k,218,col,1.5)+label(x+40+83*k,238,t+' V',col,15)
+   }).join('')+label(x+83,263,w?'W = 0.80 V':'W = 0.10 V',navy,16)
+ }
+ return panel(18,true)+panel(234,false)
+}
+function ftTwo(c){
+ const row=(x,sw)=>label(x+94,24,sw?c('反転を測る','Switch'):c('方向を読む','Read'),navy,17)+
+  box(x,163,188,57,'#d1edeb',2)+box(x+29,136,130,27,'#f7e6cf',0)+
+  box(x+29,91,130,45,'#e7e3f5',0)+box(x+29,68,130,23,navy,2)+
+  label(x+94,85,c('ゲート','Gate'),'white',14)+
+  (sw?arrow(x+94,31,x+94,65,warm,3.4)+label(x+113,55,'I',warm,16,'start'):line(x+94,39,x+94,68,navy,1.8))+
+  series(3,k=>arrow(x+59+35*k,97,x+59+35*k,129,purple,2.8))+
+  (sw?series(3,k=>arrow(x+76+35*k,129,x+76+35*k,97,purple,2.8)):'')+
+  box(x+3,163,34,31,sea,1)+box(x+151,163,34,31,sea,1)+label(x+20,184,'S','white',15)+label(x+168,184,'D','white',15)+
+  (sw?line(x+20,194,x+20,206,navy,2)+line(x+20,206,x+168,206,navy,2)+line(x+168,206,x+168,194,navy,2):
+   arrow(x+145,178,x+43,178,sea,3)+label(x+95,207,'I',sea,16))+
+  label(x+94,247,sw?c('パルスを比較','Compare pulses'):c('しきい値を測る','Find the threshold'),navy,15)
+ return row(14,false)+row(228,true)
+}
+
 const views={
+ ftstack:[ftStack,275],ftread:[ftRead,270],fttwo:[ftTwo,262],
  frcell:[frCell,306],frpulse:[frPulse,252],frcyl:[frCylinder,244],
  hfox:[hfOxygen,246],hfaxis:[hfAxis,252],hfthin:[hfThin,249],
  wearwall:[wearWall,264],wearspan:[wearSpan,242],weartail:[wearTail,280],

@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'ftscale':{
+   const a=0.71*v/20
+   return [[v+' µC/cm²',a.toFixed(3)+' µC/cm²','0.09 µC/cm²'],[a*100/0.75,12]]
+  }
   case 'frcap':{
    const dv=160/v
    return [[v+' fF',dv.toFixed(3)+' V',(dv/2).toFixed(3)+' V'],[dv*100/1.6,dv*50/1.6]]

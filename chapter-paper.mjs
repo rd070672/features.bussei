@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ ftwin:i('W')+eq+sub('V',1)+minus+sub('V',2),
+ ftseries:frac(one,i('C'))+eq+frac(one,sub('C',1))+plus+frac(one,sub('C',2)),
+ ftcharge:i('q')+eq+i('C')+abs(sub('V','t')+minus+sub('V',0)),
+ ftfrac:i('η')+eq+frac(i('q'),sub('P','r')),
  frint:i('Δ')+i('Q')+o('≈')+'<msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup>'+br(sub('I',1)+minus+sub('I',2))+'<mi mathvariant="normal">d</mi>'+i('t'),
  frdq:i('Δ')+i('Q')+eq+two+sub('P','r')+i('A'),
  frline:i('Δ')+i('V')+o('≈')+frac(i('Δ')+i('Q'),i('C')),
@@ -175,6 +179,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ ftscale:[['比を固定した予測|Fixed-ratio estimate','0','0.75 µC/cm²'],['1万回後の報告値|After 10,000 cycles','0','0.75 µC/cm²']],
  frcap:[['電圧差|Voltage separation','0','1.6 V'],['基準までの余裕|Margin to midpoint','0','1.6 V']],
  hfshare:[['全て上向き|All aligned','0','34 µC/cm²'],['平均成分が80％|80% alignment','0','34 µC/cm²']],
  wearcycles:[['界面の増加分|Interface increase','0','30×'],['膜中の増加分|Bulk increase','0','30×']],
