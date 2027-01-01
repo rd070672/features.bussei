@@ -1,0 +1,208 @@
+{
+  "summary": [
+    "二度の発光で中性子を見分けても、発生源が電極とは限りません。原論文のグラフから、背景の引き方と検出効率の意味を読み解きます。",
+    "Two flashes can identify a neutron, but did it come from the electrode? The original plots show how background subtraction and detector efficiency affect the answer."
+  ],
+  "ja": [
+    "## 二度の光で中性子を見分ける",
+    "小さな電解槽の下に、光を通さないように覆った容器がある。中で一度、かすかな光が出た。それだけでは中性子と数えない。別の材料からもう一度、決まった時間内に光が届いたとき、初めて一つの中性子が入ったと数える。1989年、米国ブリガムヤング大学のスティーブン・ジョーンズらが常温核融合の証拠を探した装置は、こうして二度の光を待っていた。{jones}",
+    "同じ年、ユタ大学のフライシュマンとポンズらは、重水の電気分解で発生する熱が予想より大きいと報告した。ジョーンズらの論文にも、重水と金属を入れた容器が出てくる。だが、こちらの論文で山の高さを読もうとしているグラフの縦軸は、発熱の大きさではない。装置が粒子を捉えた回数だ。{fp jones}",
+    "重水素の原子核どうしが融合する反応には、ヘリウム3の原子核と中性子が生まれる経路がある。反応前の運動エネルギーが十分に小さければ、放出された中性子は約2.45 MeVの運動エネルギーを持つ。電極の中でこの反応が起きたなら、外に飛び出した中性子を手がかりにできる。金属に温度計を取り付けなくても調べられるのは、そのためだ。{beam}",
+    "ただし、実験室には、電流を流していないときにも中性子が飛んでくる。二度の光で中性子だとわかったとして、どうすれば、そのうちの何個が電極から来たと言えるのだろう。原論文に並ぶグラフを、光が生じた順に読んでみよう。",
+    "## 液体で減速し、ガラスに捕まる",
+    "ジョーンズらは直径約4 cmの小さな容器に約20 mLの電解液を入れ、通常は四つから八つの槽を同時に使った。陰極はチタンまたはパラジウム、陽極は金箔だった。槽を検出器の上や脇に置く。測りたい金属は槽の中にあり、光が出るのはその外、検出器の中だ。まずこの二つの場所を分けておこう。{jones}",
+    "@jonesCell",
+    "中性子は電荷を持たないので、電子や陽子のように、通り道にある電子を電気の力で次々とはじき飛ばすことはない。そこで、衝突で動き出した原子核に仕事をさせる。検出器を満たす有機液体には、水素がたくさん含まれている。中性子が水素の原子核である陽子にぶつかると、陽子が勢いよく飛び出す。両者の質量はほぼ等しく、正面衝突なら運動エネルギーのほとんどを受け渡せる。{jones}",
+    "弾き出された陽子には電荷がある。陽子が液体の中を進むと、周囲の分子がエネルギーを受け取り、その一部を光として放つ。こうした発光を利用する材料がシンチレーターである。一度の衝突で中性子が渡すエネルギーは、ぶつかる角度で変わる。何度も衝突した結果を光として集めれば、最初にどれだけのエネルギーを持っていたかを推定できる。{jones}",
+    "ここで、中性子がまだ検出器の中にいることが重要になる。十分に減速すると、液体に差し込んだガラス板の中で、リチウム6の原子核に捕まることがある。このとき、三重水素の原子核とヘリウム4の原子核が飛び出す。どちらも電荷を持つので、ガラスが光る。最初の発光が衝突の記録なら、二度目は捕獲の記録だ。{jones}",
+    "@jonesTime",
+    "液体とガラスでは、発光の強さや時間変化が違う。装置の両端に置いた光電子増倍管は、弱い光を電気信号に換え、増幅する。ジョーンズらは二種類の信号を見分け、時間差が20マイクロ秒以内なら一組として受け付けた。これは約5万分の1秒である。電極で反応が起きてから中性子が検出器に着くまでの飛行時間を測ったのではない。{jones}",
+    "短い時間内に二つの信号を求めれば、無関係な光を組にしてしまう機会は減る。その代わり、液体の外へ逃げた中性子や、待ち時間が過ぎてから捕獲された中性子を数え落とす。実際に放出された数に戻るには、この選別でどれだけ取りこぼしたかも必要になる。",
+    "## 2.45 MeVはグラフのどこにあるか",
+    "最初の光から作った電気信号には、高さの違いがある。低いものから順に番号を振った箱に、一件ずつ仕分けると考えよう。この箱が波高分析器のチャンネルである。原論文の図2の横軸には、エネルギーの単位ではなく、この番号が刻まれている。100番の箱に入ったという情報だけでは、まだ2.45 MeVかどうかはわからない。{jones}",
+    "そこで研究チームは加速器を使い、エネルギーがわかっている中性子を検出器に入れた。校正に使ったのは2.9 MeVと5.2 MeVの中性子である。同じエネルギーの中性子を入れても、信号は一つの箱には集まらず、広い範囲に分布した。この測定をもとに、2.45 MeVの中性子なら主に45番から150番に現れると見積もった。{jones}",
+    "入ってくる中性子のエネルギーが一つに決まっていても、どの方向に何回散乱するかは一個ずつ違う。受け取ったエネルギーが光に変わる割合も、発生した光のうち光電子増倍管に届く割合も、測定の幅に効く。装置がどのような分布を返すかまで含めて、予想と照らし合わせなければならない。",
+    "実験の合間には、カリホルニウム252の核分裂で生じる中性子を使って検出器の応答が変わっていないかを確かめた。エネルギーと箱の番号を結び付ける校正と、昨日と今日で同じように数えられるかを見る安定性の確認は、役割が異なる。長く測れば測るほど、この区別が大切になる。{jones}",
+    "## 背景を何倍して引いたのか",
+    "重水を軽水に替えて電流を流す。あるいは重水を入れたまま電流を切る。ジョーンズらはこうした条件でも信号を集めた。いずれも目的の反応が起きにくいと見込んだ比較対象で、そこに残る計数を背景と呼ぶ。背景の測定には、本測定のおよそ2倍のデータを集めたという。両方のグラフをそのまま引き算するわけにはいかない。{jones}",
+    "あるチャンネル範囲に入った本測定の件数をF、背景測定の件数をBとする。背景の大きさを本測定に合わせる係数をaとすれば、差し引き後の件数Sは次のようになる。{jones}",
+    "=jonesNet",
+    "例えば本測定で500件、背景測定で1000件を数えたとしよう。本測定と背景測定で、検出器が信号を受け付けられた時間の比が1対2で、背景の発生率が一定なら、aは0.50だ。差し引くとゼロになる。ところが、aを0.46とすれば40件、0.44なら60件が残る。これは係数の影響を調べるための例で、論文に載った件数ではない。",
+    "@jonesScale",
+    "原論文は、どの範囲を使って係数を決めたかを記している。まず、表示した全範囲で総数が一致するように背景を0.46倍した。このとき45〜150番の計数は、背景から統計的なばらつきの標準偏差の4倍近く上に出た。次に、山のすぐ下と上の領域で両者が合うようにすると、係数は0.44になり、差は標準偏差の5倍近くになったという。{jones}",
+    "なぜ全体で合わせると山が低くなるのか。仮に本測定だけに信号があると、その分だけ本測定の総数は増えている。総数をそろえる操作は、信号の一部まで背景の増加として引いてしまう。一方、山の両脇だけで合わせるには、その両脇に信号がほとんどなく、山の下でも背景の形が同じという前提が要る。どちらの方法で大きな差が出たかだけでは、選べない。",
+    "差のグラフに釣り鐘形の曲線を当てはめた結果は、中心が101番、分布の標準偏差が28チャンネルだった。ここでの28は山の横方向の広がりであり、先ほどの「標準偏差の5倍」に使う縦方向の計数のばらつきとは違う。山の位置と幅が校正からの予想に合うことを、著者らは重水素の核融合を支持する理由に挙げた。{jones}",
+    "## ばらつきの大きさと、山の由来",
+    "計数のばらつきも概算してみよう。互いに独立な事象が一定の割合で起きるとき、一定時間の件数はポアソン分布に従い、その分散は平均件数に等しい。本測定と背景測定が独立で、係数aは別の測定から十分正確に決まっているとする。平均件数を実際の件数で近似すれば、差の標準偏差は次のように見積もれる。{stats nist}",
+    "=jonesSigma",
+    "引き算でも、互いに独立なばらつきの分散は足す。先ほどの仮想例でaが0.44なら、背景の1000件に0.44の二乗を掛けると193.6になる。これに本測定の500を足す。平方根は約26件だ。差の60件はこの約2.3倍になる。件数だけを示されても、その背景をどれだけの時間をかけて測ったかがわからないと、差の確かさを判断できない。",
+    "原論文では、同じスペクトルの一部を使って係数自体を決めた。係数にもばらつきがあり、どの範囲から求めたかによっては、引き算の相手と独立でもない。上の式に論文の係数だけを入れても、著者らの報告した有意性を再現したことにはならない。再計算するには、各区間の元の件数、計測できた時間、係数を決めた範囲が要る。{jones}",
+    "さらに、電極とは無関係な中性子が本測定の間だけ多くなれば、それも差に残る。著者らは、宇宙線に由来する中性子は周囲の物質で減速し、滑らかな背景になるので、局所的な山は説明しにくいと考えた。一方、ウィリアムズらは独立した実験から、計数回路の雑音や宇宙線による背景の変動が偽の信号を生み得ると指摘した。これは元の山の原因を特定したという意味ではない。{jones will}",
+    "## 第6測定だけを取り出す理由",
+    "ジョーンズらは1988年末から翌年3月にかけて14回の測定を行った。各回の本測定と背景の比を見ると、毎回同じだけ山が盛り上がったわけではない。途中で電子回路に手を加えたため背景の計数率も変わった。また、第8測定の記録は失われ、回別の比を示す図4には点があるが、スペクトルをまとめた図2と図3には入っていない。{jones}",
+    "論文が反応率の計算例に選んだのは、合計約3 gのチタンを使った第6測定だった。電解を始めて約1時間後に計数率が上がり、約8時間後には下がったという。電極には鉄を主成分とする暗灰色の被膜が見つかった。電解液から表面に別の金属が析出すれば、重水素の入り方も変わり得る。ただし、この観察から、膜が信号を止めたとまでは言えない。{jones}",
+    "@jonesRate",
+    "この回について、背景を引いた計数率は毎秒0.0041個、不確かさは毎秒0.0008個と報告された。平均すると約4分に1個の差である。検出器を外れて飛ぶ分なども含めて、放出された中性子のうち数えられる割合を、著者らはシミュレーションから（1.0 ± 0.3）％と見積もった。中心値を使えば毎秒0.0041個を0.010で割って、発生率は毎秒約0.41個になる。{jones}",
+    "この換算には、差がすべて電極からの中性子だという仮定がある。検出効率だけでも相対的な不確かさが3割ある。さらに、原子核の対一つ当たりの反応頻度に直すには、チタンにどれだけの重水素が入っていたかが要る。著者らは水素の入る四面体位置がほぼ埋まった状態を仮定した。電極のどこで反応したかも含め、ここから先は金属の状態をどう見積もるかに左右される。{jones}",
+    "## 電極を替えずに確かめる",
+    "別の研究室の結果はどうだったか。カシーらは、パラジウム原子一つに対する重水素の数が0.6の電極で、金属1 g当たり毎秒0.002個未満という中性子放出の上限を示した。これは標準偏差の2倍を基準とした上限であり、チタンを用いた第6測定の全体の発生率と直接は比べられない。アベルダムらはパラジウムとチタンの両方で電解と加圧による吸蔵を調べ、中性子放出の証拠を得なかった。{kashy limit}",
+    "最近の研究では、重水素イオンを加速して金属に入れる装置で、条件を一つずつ切り替えている。2025年の報告ではイオンを加速する電圧を切った区間を設けた。2026年の報告では、照射も電気化学的な補給も止めた背景測定を本測定の間に挟み、合計350時間を超える記録を得た。照射せず補給だけを続ける条件でも、調べたエネルギー域に陽子や中性子の有意な増加は見られなかった。{beam recent}",
+    "この二つの条件は、同じ「ビームなし」でも意味が違う。両方を止めれば装置の背景を測れる。補給だけを残せば、電気化学的な操作で信号が出るかを試せる。加速器を使ったときの核反応を確認することと、電解だけで反応が起きることの間には、この比較がある。{recent}",
+    "二度の光が教えるのは、検出器の中で一個の中性子が減速し、捕獲されたらしいということだ。電極が発生源かどうかは、そこから先の比較で決まる。同じ電極を動かさずに通電と休止の順を入れ替え、離れた場所にも同じ型の検出器を置く。二台が一緒に増えたか、槽に近い一台だけが通電に伴って増えたか。山をもう一度探すとき、残しておきたいのは二台の検出時刻をそろえた記録である。"
+  ],
+  "en": [
+    "## Two flashes for one neutron",
+    "Beneath a small electrolytic cell sits a vessel shielded from outside light. A faint flash inside is not enough to register a neutron. A second flash must come from a different material within a set time. In 1989, Steven Jones and his colleagues at Brigham Young University in the United States looked for evidence of cold fusion by waiting for these pairs of flashes.{jones}",
+    "That same year, Fleischmann and Pons at the University of Utah reported more heat than expected from the electrolysis of heavy water. The Jones paper also featured a vessel containing heavy water and metal. But the vertical axis on the plot where this group sought a peak was not a heating rate. It was a count of detected events.{fp jones}",
+    "One branch of fusion between two deuterium nuclei produces a helium-3 nucleus and a neutron. If the initial kinetic energy is small, the neutron carries away about 2.45 MeV of kinetic energy. A neutron escaping from the metal could therefore tell us about a reaction inside the electrode without our ever attaching a thermometer.{beam}",
+    "Neutrons also pass through a laboratory when the current is off. Even if two flashes identify a neutron, how can we tell how many came from the electrode? Let us follow the light from its origin to the plots in the paper.",
+    "## Slowing down in liquid, getting caught in glass",
+    "The team put about 20 mL of electrolyte into each of several small jars about 4 cm in diameter. They typically operated four to eight cells at once, with titanium or palladium cathodes and gold foil anodes. The jars stood on top of the detector or alongside it. The metal under study was inside the jars. The flashes came from outside them, in the detector.{jones}",
+    "@jonesCell",
+    "Unlike an electron or a proton, a neutron carries no charge. It cannot readily knock electrons out of its path by electrical forces. Instead, the detector relies on nuclei set in motion by collisions. The organic liquid contains plenty of hydrogen. When a neutron strikes a hydrogen nucleus, the proton recoils. Their masses are so similar that a head-on collision can transfer nearly all the neutron’s kinetic energy.{jones}",
+    "The recoiling proton is charged. As it travels through the liquid, neighbouring molecules absorb energy and release some of it as light. A material that produces light this way is called a scintillator. The energy transferred in a single collision depends on the angle of impact. Collecting the light from a series of collisions gives an estimate of the neutron’s initial energy.{jones}",
+    "For the next step the neutron must still be inside the detector. Once it has slowed down, a lithium-6 nucleus in one of the glass plates embedded in the liquid can capture it. The reaction releases a tritium nucleus and a helium-4 nucleus. Both are charged, and they make the glass flash. The first light records scattering; the second records capture.{jones}",
+    "@jonesTime",
+    "Light from the glass differs from light in the liquid in both intensity and time profile. Photomultiplier tubes at the two ends convert faint flashes to electrical pulses and amplify them. The team distinguished the two kinds of pulse and accepted pairs no more than 20 microseconds apart. That is one fifty-thousandth of a second. It is not a measurement of the flight time from the electrode to the detector.{jones}",
+    "A short window reduces the chance of pairing unrelated events. It also misses neutrons that escape from the liquid or are captured too late. To infer how many were emitted we will need to account for those losses.",
+    "## Where is 2.45 MeV on the plot?",
+    "The first flash produces an electrical pulse whose height varies from event to event. Imagine sorting the pulses into numbered bins in order of height. Those bins are the channels of a pulse-height analyser. The horizontal axis in Fig. 2 of the paper gives channel numbers, not energies. Channel 100 alone tells us nothing about 2.45 MeV.{jones}",
+    "To establish the scale, the team used accelerator neutrons of known energy, 2.9 and 5.2 MeV. Even neutrons of a single energy produced a broad spread of pulses. The calibration led the team to expect 2.45 MeV neutrons mainly in channels 45 to 150.{jones}",
+    "Two neutrons entering with the same energy can scatter in different directions and undergo different numbers of collisions. The fraction of deposited energy converted to light, and the fraction of that light reaching the photomultipliers, also affect the spread. The prediction must include the distribution the instrument will return.",
+    "Between runs the team checked the detector with neutrons from the fission of californium-252. Establishing how energy maps to channel number is one task. Checking that the detector counts as it did yesterday is another. The longer the measurement, the more important the distinction.{jones}",
+    "## How much background should be subtracted?",
+    "The researchers ran cells with ordinary water in place of heavy water. They also left heavy water in the cells but switched off the current. The reaction of interest was thought unlikely under either condition. Counts remaining in the controls formed the background. The team collected about twice as much background data as foreground data, so they could not simply subtract the two plots.{jones}",
+    "For a given range of channels, let F be the foreground count and B the background count. With a factor a to put the background on the foreground scale, the net count S is{jones}",
+    "=jonesNet",
+    "Suppose we record 500 foreground counts and 1,000 background counts. If the detector was able to accept events for twice as long in the background run and the underlying background rate was constant, a would be 0.50. Subtraction would leave zero. Use 0.46 instead and 40 counts remain. Use 0.44 and 60 remain. These are illustrative counts, not the authors’ data.",
+    "@jonesScale",
+    "The paper explains how the team chose the scale factor. They first multiplied the background by 0.46 to match the total counts over the full range displayed. The excess in channels 45–150 was then nearly four standard deviations. Matching the regions just below and above the peak instead gave a factor of 0.44. The authors reported an excess of nearly five standard deviations with that choice.{jones}",
+    "Why does matching the full range give a lower peak? A signal present only in the foreground raises the foreground total. Matching totals then subtracts part of that signal as background. Using only the flanks assumes that they contain little signal and that the background retains its shape beneath the peak. The size of the resulting excess cannot tell us which assumption to choose.",
+    "A Gaussian fit to the difference spectrum put the centre at channel 101 with a standard deviation of 28 channels. This is the horizontal spread of the peak. It is not the vertical counting uncertainty behind the phrase “five standard deviations”. The team argued that the position and width agreed with the calibration and supported deuterium fusion.{jones}",
+    "## The size of a fluctuation and the origin of a peak",
+    "We can estimate the counting uncertainty. For independent events occurring at a constant rate, the count in a fixed interval follows a Poisson distribution. Its variance equals its mean. Suppose foreground and background counts are independent and a is known accurately from a separate measurement. Using the observed counts to estimate their means gives this approximate standard deviation for the difference:{stats nist}",
+    "=jonesSigma",
+    "Even when counts are subtracted, independent variances add. With a set to 0.44 in our example, we add 500 to 1,000 times the square of 0.44, or 193.6. The square root of the sum is about 26 counts. The net 60 counts are about 2.3 times that uncertainty. Without the duration of the background measurement, the net count alone is hard to interpret.",
+    "In the paper the researchers estimated the scale factor from the spectra themselves. The estimate has its own uncertainty and, depending on which channels are used, need not be independent of the counts being subtracted. Inserting their scale factor into this simple formula would not reproduce their significance calculation. We would need the original counts, detector live times and exact normalisation regions.{jones}",
+    "An increase in unrelated neutrons during the foreground run could also survive subtraction. Jones and colleagues argued that surrounding material would slow cosmic-ray neutrons, creating a smooth background unlikely to explain a local peak. In independent experiments, Williams and colleagues identified counter noise and variations in cosmic-ray background as possible sources of spurious signals. They did not establish the cause of this particular peak.{jones will}",
+    "## Why the paper singled out run 6",
+    "The team conducted fourteen runs between late December 1988 and March 1989. The foreground-to-background ratio varied from one run to another. Changes in the electronics also affected background rates. Data from run 8 were lost: the ratio appears in Fig. 4, but the run does not contribute to the combined spectra in Figs. 2 and 3.{jones}",
+    "For their rate estimate the authors chose run 6, with about 3 g of titanium. The rate rose roughly an hour after electrolysis began and fell about eight hours into the run. A dark grey coating on the electrodes consisted mainly of iron. Deposition of a different metal from the electrolyte could change how deuterium enters the surface. The observation alone does not show that the coating stopped the signal.{jones}",
+    "@jonesRate",
+    "For this run the authors reported a net rate of 0.0041 counts per second with an uncertainty of 0.0008 per second. That is one extra count about every four minutes on average. Their simulation put the fraction of emitted neutrons detected, including losses from geometry, at (1.0 ± 0.3)%. Dividing 0.0041 by the central estimate of 0.010 gives about 0.41 neutrons emitted per second.{jones}",
+    "That conversion assumes the entire excess came from neutrons emitted by the electrode. The relative uncertainty in efficiency alone is 30%. Inferring a rate per pair of nuclei requires another input: how much deuterium the titanium held. The authors assumed nearly full occupancy of the tetrahedral sites. From here on, the result depends on the state of the metal and the region in which reactions are assumed to occur.{jones}",
+    "## Testing the source without moving the electrode",
+    "What did other laboratories find? Kashy and colleagues reported a two-standard-deviation upper limit of 0.002 neutrons per second per gram of palladium at a deuterium-to-palladium atomic ratio of 0.6. That limit per gram cannot be compared directly with the total rate inferred for titanium in run 6. Aberdam and colleagues studied both palladium and titanium loaded by electrolysis or pressurisation and found no evidence for neutron emission.{kashy limit}",
+    "Recent work with accelerated deuterium ions has separated experimental conditions one at a time. In a 2025 study the researchers switched off the accelerating voltage at intervals. In a 2026 study the team interleaved background runs with neither beam nor electrochemical loading, accumulating more than 350 hours of background data. With loading alone and no beam, they also saw no excess of protons or neutrons in the energy channels under study.{beam recent}",
+    "Both controls have the beam off, but they answer different questions. Switching everything off measures the background. Leaving electrochemical loading on tests whether that operation alone produces a signal. This comparison separates evidence of fusion with an accelerator from evidence of fusion driven by electrolysis alone.{recent}",
+    "Two flashes suggest that a neutron slowed down and was captured inside the detector. Establishing where it came from takes a further comparison. Keep the electrode in place, vary the order of current-on and current-off intervals, and put a second matched detector farther away. Do both rates rise together, or does only the nearer detector respond to the current? The next search for a peak should preserve both time records."
+  ],
+  "sources": {
+    "jones": [
+      "https://doi.org/10.1038/338737a0",
+      "S. E. Jones et al. · Observation of cold nuclear fusion in condensed matter, Nature 338 (1989), pp. 737–740, Figs. 1–4 and Eq. 4"
+    ],
+    "fp": [
+      "https://doi.org/10.1016/0022-0728(89)80006-3",
+      "M. Fleischmann & S. Pons · Electrochemically induced nuclear fusion of deuterium, J. Electroanal. Chem. 261 (1989), pp. 301–308, experiments 1–3, Tables 1–2"
+    ],
+    "beam": [
+      "https://doi.org/10.1038/s41586-025-09042-7",
+      "Electrochemical loading enhances deuterium fusion rates in a metal target · Nature (2025), reaction energies and Extended Data Fig. 1"
+    ],
+    "stats": [
+      "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm",
+      "NIST/SEMATECH · e-Handbook of Statistical Methods, §1.3.6.6.19, Poisson distribution, mean and standard deviation"
+    ],
+    "nist": [
+      "https://physics.nist.gov/cuu/Uncertainty/combination.html",
+      "NIST · Combining uncertainty components, law of propagation of uncertainty"
+    ],
+    "will": [
+      "https://doi.org/10.1038/342375a0",
+      "D. E. Williams et al. · Upper bounds on ‘cold fusion’ in electrolytic cells, Nature 342 (1989), abstract"
+    ],
+    "kashy": [
+      "https://doi.org/10.1103/PhysRevC.40.R1",
+      "E. Kashy et al. · Search for neutron emission from deuterium-loaded palladium, Phys. Rev. C 40 (1989), abstract"
+    ],
+    "limit": [
+      "https://doi.org/10.1103/PhysRevLett.65.1196",
+      "D. Aberdam et al. · Limits on neutron emission following deuterium absorption into palladium and titanium, Phys. Rev. Lett. 65 (1990), abstract"
+    ],
+    "recent": [
+      "https://doi.org/10.1038/s41467-026-74421-1",
+      "M. E. Karahadian & J. N. Munday · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications (2026), controls and background measurements"
+    ]
+  },
+  "figures": {
+    "jonesCell": {
+      "kind": "diagram",
+      "title": [
+        "電極の外で光を拾う",
+        "Detecting light outside the cell"
+      ],
+      "caption": [
+        "電解槽を上に置いた例。水色は液体シンチレーター、縦の3枚はリチウム6を含むガラス。中性子の経路は一例で、出発点を特定したものではない。",
+        "One arrangement with a cell above the detector. Blue marks liquid scintillator; the three vertical plates contain lithium-6. The example path does not establish a neutron’s origin."
+      ],
+      "refs": "jones"
+    },
+    "jonesTime": {
+      "kind": "diagram",
+      "title": [
+        "衝突と捕獲を一組にする",
+        "Pairing a recoil with a capture"
+      ],
+      "caption": [
+        "上は液体での散乱とガラスでの捕獲。下は二つの信号を照合する時間窓。波形と時間差は模式図で、実測の波高や寿命は示していない。",
+        "Scattering in liquid and capture in glass produce two pulses. The lower panel shows the coincidence window. Shapes and delays are schematic, not measured amplitudes or lifetimes."
+      ],
+      "refs": "jones"
+    },
+    "jonesScale": {
+      "kind": "diagram",
+      "title": [
+        "山の下の背景をどう決めるか",
+        "Which channels set the background?"
+      ],
+      "caption": [
+        "色を付けた範囲で背景と本測定を合わせる。形は手順を示すための模式図。破線は背景、実線は本測定。係数は原著の図2・3に対応する本文から。",
+        "Shading marks the regions used for normalisation. These schematic curves illustrate the method, not measured counts. Dashed: background. Solid: foreground. Factors from the text accompanying Figs. 2–3."
+      ],
+      "refs": "jones"
+    },
+    "jonesRate": {
+      "kind": "table",
+      "title": [
+        "第6測定の計数から発生率へ",
+        "From counts to emission in run 6"
+      ],
+      "args": [
+        [
+          "量|Quantity",
+          "値|Value"
+        ],
+        [
+          [
+            "正味の計数率|Net count rate",
+            "0.0041 ± 0.0008 s⁻¹"
+          ],
+          [
+            "検出効率|Efficiency",
+            "(1.0 ± 0.3)%"
+          ],
+          [
+            "推定発生率|Inferred emission rate",
+            "0.41 s⁻¹"
+          ]
+        ]
+      ],
+      "caption": [
+        "上2行は原著の式（4）直後に示された値。最下段は中心値の比。電極の位置と検出器の形に依存する効率を使い、14回の平均には適用していない。",
+        "First two rows: values following Eq. 4. The last row divides the central estimates. Efficiency depends on geometry; the conversion is for this run, not an average of all fourteen."
+      ],
+      "refs": "jones"
+    }
+  }
+}

@@ -833,5 +833,10 @@
     ["fig-fpLength","26.8 Wを実際の棒の長さに戻す。","The reported 26.8 W scales back to a much shorter rod."],
     ["section-3","気体が槽内で重水に戻ると発熱はどう変わるか。","How much heat can recombination explain?"],
     ["fig-fpRods","棒の太さを変えて熱源の位置を探る。","Rod diameter offers a clue to where the heat originates."]
+  ],
+  "cold-fusion/jones-neutrons": [
+    ["fig-jonesTime","液体とガラスはなぜ順に光るのか。","Why does the liquid flash before the glass?"],
+    ["fig-jonesScale","背景の合わせ方で山の高さが変わる。","The height of a peak depends on how the background is scaled."],
+    ["fig-jonesRate","約4分に1個の差から発生率を見積もる。","How does one extra count in four minutes translate into an emission rate?"]
   ]
 }

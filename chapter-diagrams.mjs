@@ -1763,7 +1763,61 @@ function gasPaths(c){
  arrow(288,103,304,77,sea)+arrow(364,103,348,77,purple)+label(326,66,'D₂O',navy,18)+
  arrow(326,78,326,139,warm)+label(326,166,c('発熱','Heat'),warm)+label(104,231,'f = 1')+label(326,231,'f = 0')
 }
+function neutronCell(c){
+ const flare=(x,y)=>series(8,j=>{
+  const a=j*Math.PI/4
+  return line(x+7*Math.cos(a),y+7*Math.sin(a),x+14*Math.cos(a),y+14*Math.sin(a),warm,2)
+ })+dot(x,y,5,'#f69b2d')
+ return box(151,46,128,49,'#ceebed',0)+path('M150 19V96H280V19',navy,3)+
+ box(177,23,11,59,'#8593a5',1)+box(241,23,11,59,'#bd8619',1)+
+ label(88,36,c('陰極','Cathode'))+label(88,58,'Ti / Pd',sea)+line(121,49,176,49,sea,2)+
+ label(343,36,c('陽極','Anode'))+label(343,58,'Au',warm)+line(253,49,309,49,warm,2)+
+ label(215,69,'D₂O')+label(215,88,c('＋塩類','+ salts'),navy,14)+
+ box(73,121,284,126,'#d1e9f5',15)+
+ series(3,j=>box(139+74*j,121,8,126,purple,1))+
+ series(2,j=>box(9+354*j,138,58,92,navy,9)+label(38+j*354,190,'PMT','white',16))+
+ path('M177 75L159 154L194 195L213 166',sea,3,guide)+label(151,112,'n',sea,19)+
+ flare(159,154)+flare(213,166)+arrow(148,161,68,183,warm,2)+arrow(228,171,362,190,warm,2)+
+ label(178,225,c('液体','Liquid'),navy,15)+line(291,244,291,263,purple,2)+
+ label(293,284,c('⁶Li ガラス','⁶Li glass'),purple)+label(98,284,c('PMT：光電子増倍管','PMT: light sensor'),navy,15)
+}
+function neutronTiming(c){
+ return box(12,10,194,100,'#d5edf9')+box(222,10,196,100,'#ede6f9')+
+ label(109,34,c('液体内の衝突','Recoil in liquid'),navy,16)+label(320,34,c('ガラスでの捕獲','Capture in glass'),purple,16)+
+ dot(48,68,11,sea)+label(48,73,'n','white',14)+arrow(63,68,95,68,sea)+
+ dot(107,68,10,warm)+arrow(118,64,162,48,warm)+label(177,53,'p',warm,17)+
+ path('M111 76L149 93H237L266 74',sea,2.3,guide)+label(188,84,'n',sea)+
+ dot(281,69,19,purple)+label(281,74,'⁶Li','white',15)+arrow(302,64,355,51,purple)+arrow(302,74,355,89,purple)+label(380,56,'T',purple)+label(380,94,'⁴He',purple)+
+ box(103,151,252,117,'#fbedd6',0)+label(230,140,c('20 µs 以内','Within 20 µs'),warm)+
+ line(103,148,103,267,warm,1.4,guide)+line(355,148,355,267,warm,1.4,guide)+
+ label(47,188,c('液体','Liquid'),sea,15)+label(47,249,c('ガラス','Glass'),purple,15)+
+ path('M82 194H103L108 157Q114 191 138 194H401',sea,3)+
+ path('M82 254H264Q270 199 277 212Q285 246 319 254H401',purple,3)+
+ arrow(82,278,401,278)+label(244,300,c('検出時刻','Detection time'),navy,15)
+}
+function normalisation(c){
+ // Illustrative spectrum: a local peak on 0.44 B. Match its integral to 0.02 B.
+ const bins=Array.from({length:345},(_,j)=>j)
+ const bg=bins.map(j=>32+155*Math.exp(-j/158))
+ const peak=bins.map(j=>Math.abs(j-140)<39?Math.cos((j-140)*Math.PI/78)**2:0)
+ const sum=arr=>arr.reduce((a,b)=>a+b,0)
+ const scale=0.02*sum(bg)/sum(peak)
+ const curve=(a,signal)=>bins.map(j=>(j?'L':'M')+(55+j)+' '+(140-a*bg[j]-(signal?scale*peak[j]:0)).toFixed(2)).join('')
+ const panel=(y,full)=>{
+  const shade=(x,w)=>box(x,42,w,98,'#c9e8e2',0)
+  return '<g transform="translate(0 '+y+')">'+
+   label(119,26,full?c('全範囲で一致','Match full range'):c('山の両脇で一致','Match sidebands'),sea,17)+
+   label(332,26,full?'a = 0.46':'a = 0.44',navy,17)+
+   (full?shade(55,344):shade(104,51)+shade(235,51))+
+   path('M55 40V140H404',navy,1.6)+
+   path(curve(0.44,true),sea,3.4)+
+   path(curve(full?0.46:0.44,false),warm,2.6,guide)+
+   label(28,94,c('計数','Count'),navy,14)+label(221,160,c('チャンネル','Channel'),navy,15)+'</g>'
+ }
+ return panel(0,true)+panel(178,false)
+}
 const views={
+ jonesCell:[neutronCell,300],jonesTime:[neutronTiming,315],jonesScale:[normalisation,348],
  fpLength:[rodLengths,238],fpCell:[calorimeter,300],fpGas:[gasPaths,252],
  rlread:[rlRead,215],rlband:[rlBand,257],rlturn:[rlTurn,236],
  mptexture:[mpTexture,241],mpprobe:[mpProbe,241],mpequal:[mpEqual,190],

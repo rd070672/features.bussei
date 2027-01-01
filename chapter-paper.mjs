@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ jonesNet:i('S')+eq+i('F')+minus+a+i('B'),
+ jonesSigma:sub('σ','S')+eq+sqrt(i('F')+plus+sq(a)+i('B')),
  fpBalance:i('P')+eq+i('C')+frac(d+T,d+i('t'))+plus+i('K')+i('Δ')+T,
  fpNormal:sub('P',0)+eq+i('I')+br(i('U')+minus+i('f')+sub('U','t')),
  rlsum:'<mover>'+i('y')+o('^')+'</mover>'+eq+sub('w',1)+sub('x',1)+plus+sub('w',2)+sub('x',2)+plus+i('b'),

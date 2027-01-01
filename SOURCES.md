@@ -2226,3 +2226,17 @@ DuらのFig. 1の条件を参照し、指数緩和を仮定。現入力を含め
 - [Project Callisto · Electrochemical loading, replication tests, Figs. 7.1(a–b) and 7.4 (8 September 2026)](<https://callisto.report/>)
 
 原図の転載なし。図1と4は原著表1の棒の行を使用。512 mA/cm²の26.8 Wを10/1.25で除して3.35 W、体積π×0.2²×1.25 cm³で除して21.33 W/cm³（原表21.4）。端面を除き0.512×π×0.4×1.25 Aに1.54 Vを乗じて1.239 W。10 W×120 h×3600 s/h＝4.32 MJは閾値の計算で、3.35 Wの持続時間は不明。図2は速報の実験2と訂正、図3は気体放出と再結合の両極限。熱容量200 J/K、温度勾配0.30 K/min、電力5 Wの例はいずれも仮定。1990年続報の実験方法（電流変更・補給・ヒーター加熱）と1993年の全20槽の総時間を区別。
+
+## 第8回 第1章　ジョーンズらが捉えた中性子の信号（2027-01-02確認）
+
+- [S. E. Jones et al. · Observation of cold nuclear fusion in condensed matter, Nature 338 (1989), pp. 737–740, Figs. 1–4 and Eq. 4](<https://doi.org/10.1038/338737a0>)
+- [M. Fleischmann & S. Pons · Electrochemically induced nuclear fusion of deuterium, J. Electroanal. Chem. 261 (1989), pp. 301–308, experiments 1–3, Tables 1–2](<https://doi.org/10.1016/0022-0728(89)80006-3>)
+- [Electrochemical loading enhances deuterium fusion rates in a metal target · Nature (2025), reaction energies and Extended Data Fig. 1](<https://doi.org/10.1038/s41586-025-09042-7>)
+- [NIST/SEMATECH · e-Handbook of Statistical Methods, §1.3.6.6.19, Poisson distribution, mean and standard deviation](<https://www.itl.nist.gov/div898/handbook/eda/section3/eda366j.htm>)
+- [NIST · Combining uncertainty components, law of propagation of uncertainty](<https://physics.nist.gov/cuu/Uncertainty/combination.html>)
+- [D. E. Williams et al. · Upper bounds on ‘cold fusion’ in electrolytic cells, Nature 342 (1989), abstract](<https://doi.org/10.1038/342375a0>)
+- [E. Kashy et al. · Search for neutron emission from deuterium-loaded palladium, Phys. Rev. C 40 (1989), abstract](<https://doi.org/10.1103/PhysRevC.40.R1>)
+- [D. Aberdam et al. · Limits on neutron emission following deuterium absorption into palladium and titanium, Phys. Rev. Lett. 65 (1990), abstract](<https://doi.org/10.1103/PhysRevLett.65.1196>)
+- [M. E. Karahadian & J. N. Munday · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications (2026), controls and background measurements](<https://doi.org/10.1038/s41467-026-74421-1>)
+
+図1–3は原著pp.738–740の記述から独自に描いた概念図。波形・スペクトルは手順の説明で測定値の複製ではない。図2は同時計数の20 µs窓。図3の0.46は全範囲、0.44は両側の領域。仮想例500−1000a、標準偏差√(500＋1000a²)は独立・係数既知の場合のみ。原著の第8測定は統合スペクトルに不算入。図4は第6測定の正味0.0041 s⁻¹、1/0.0041/60＝4.07分、効率0.010で除して発生率0.41 s⁻¹。検出率と放出率、質量当たりの上限は別の量。 図3の模式曲線は345点の仮想背景Bに対し、0.44Bに総面積0.02ΣBの局所的な山を加えた。全域と山の外側で係数を別々に算出できるようにしており、縦軸に実測目盛りは付していない。
