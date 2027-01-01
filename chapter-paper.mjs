@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ doeIntegral:i('E')+eq+sum('i',i('Δ')+sub('P','i')+i('Δ')+sub('t','i')),doeYield:i('N')+eq+frac(i('E'),i('Q')),
+
  repRod:frac(i('V'),i('A'))+eq+frac(d,n(4)),
  repBias:i('Δ')+i('E')+eq+b+i('t'),
 

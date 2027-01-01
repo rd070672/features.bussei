@@ -1855,7 +1855,40 @@ function heatStorage(c){
   label(98,278,up?c('容器に蓄熱','Storing energy'):c('容器から放熱','Releasing energy'),sea)+'</g>'
  return cell(7,true)+line(215,38,215,280,navy,1,guide)+cell(222,false)
 }
+function matchedCells(c){
+ const cell=(x,y)=>box(x,y,58,80,'#cdeeed',4)+path('M'+x+' '+(y-12)+'v92h58v-92')+box(x+11,y-15,8,77,navy,1)+box(x+39,y-15,8,77,sea,1)+series(4,j=>dot(x+25+5*(j%2),y+10+j*12,3,sea))
+ const heat=x=>series(3,j=>path('M'+(x+j*13)+' 69q-8 -7 0 -14t0 -14',warm,3))+label(x+13,27,c('熱','Heat'),warm)
+ const sensor=x=>box(x-30,205,60,14,purple,3)+line(x,160,x,204,purple,2.5,guide)+dot(x,180,4,purple)+label(x,242,c('検出器','Detector'),purple)
+ return line(214,18,214,250,navy,1,guide)+cell(32,97)+heat(48)+cell(121,97)+sensor(150)+cell(295,97)+heat(311)+sensor(324)+label(106,276,c('別々の槽','Separate cells'))+label(323,276,c('同じ槽','Same cell'))
+}
+function powerAreas(c){
+ const axes=(y,deficit)=>arrow(64,y,401,y)+arrow(64,y+28,64,y-69)+label(31,y-44,'+0.20',warm,15)+label(45,y+5,'0')+
+ box(320,y-48,64,48,'#f6c7a1',0)+path('M320 '+y+'v-48h64v48',warm,2)+label(352,y-19,'+360 J',navy,15)+
+ (deficit?box(64,y,256,12,'#8bd3ce',0)+path('M64 '+y+'v12h256v-12',sea,2)+label(31,y+19,'−0.05',sea,15)+label(186,y+33,'−360 J',sea):line(64,y,320,y,sea,3))+
+ label(320,y+25,'2')+label(383,y+25,'2.5')+label(187,y-30,deficit?'E = 0 J':'E = 360 J')
+ return label(67,24,'ΔP (W)')+axes(110,false)+axes(242,true)+label(334,298,c('時間 (h)','Time (h)'))
+}
+function gasLedger(c){
+ return box(117,72,196,174,'#e6eff6')+box(117,152,196,94,'#b8e4e3',0)+path('M117 72h196v174H117Z')+
+ box(109,63,212,14,navy,2)+box(185,169,61,62,'#839eb7',3)+label(216,206,'Pd','#fff',19)+
+ series(5,j=>dot(143+j*35,98+23*(j%2),5,purple))+label(275,146,c('気相','Gas'))+
+ box(14,86,49,112,'#d7e7f5',17)+box(28,72,20,19,navy,3)+path('M38 72V42H157V65',sea,3)+arrow(157,46,157,90,sea)+
+ box(361,110,54,89,'#d7e7f5',12)+box(378,91,20,21,navy,3)+path('M278 90V42H388V94',warm,3)+arrow(388,73,388,126,warm)+
+ label(88,26,c('補充','Refill'),sea)+label(334,26,c('採取','Sample'),warm)+
+ path('M85 145L180 119',purple,2.5,guide)+arrow(163,123,180,119,purple)+label(85,170,c('外気','Air'),purple,15)+
+ line(215,170,215,105,purple,2.5,guide)+arrow(215,117,215,104,purple)+label(215,272,c('金属から放出？','Release from metal?'),purple)
+}
+function foilSides(c){
+ return box(14,48,199,157,'#e7ecf6')+box(244,48,172,157,'#c8ecea')+box(211,38,36,177,'#7893af',2)+
+ label(98,28,c('加速したイオン','Accelerated ions'))+label(229,28,'Pd')+label(337,28,c('重水','Heavy water'),sea)+
+ series(3,j=>arrow(54,90+37*j,212,90+37*j,warm,3)+dot(51,90+37*j,6,warm)+label(29,96+37*j,'D⁺',warm))+
+ series(4,j=>dot(222+j%2*14,70+36*j,5,sea)+arrow(345,70+36*j,249,70+36*j,sea)+dot(357,70+36*j,6,sea))+
+ path('M215 91L153 57L67 57',purple,2.2,guide)+dot(67,57,6,purple)+label(46,62,'n',purple)+
+ label(101,236,c('ビーム側','Beam side'),warm)+label(330,236,c('電解槽側','Cell side'),sea)
+}
 const views={
+ doeCell:[matchedCells,292],doeArea:[powerAreas,310],doeGas:[gasLedger,288],doeBeam:[foilSides,252],
+
  repGeometry:[equalArea,318],repInventory:[loadingProbes,298],repControl:[heatStorage,299],
 
  jonesCell:[neutronCell,300],jonesTime:[neutronTiming,315],jonesScale:[normalisation,348],

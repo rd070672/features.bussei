@@ -2256,3 +2256,18 @@ DuらのFig. 1の条件を参照し、指数緩和を仮定。現入力を含め
 - [Callisto Review · Peer Review of the Project Callisto Reports on Cold Fusion (October 2026), commentary by researchers in the field, summary and introduction](<https://callisto.review/review.html>)
 
 図1は円柱側面の面積比を1、直径比を2とした幾何例。論文の直径比6.35/1.4=4.54、逆数22％。図2の計測原理は電中研T94017から独自作図、分布例(0.94+0.80)/2=0.87は仮定。図3はGreenら1994年と1995年の別実験。図4は熱容量の効果。MilesらのFigs.3–4に対応する平均0.14 W×9×86400秒＝108864 J。発熱の核起源は仮定しない。Callistoと研究者の論評は立場を区別。
+
+## 第8回 第1章　米国エネルギー省は何を評価したのか（2027-01-02確認）
+
+- [US DOE, Office of Science · Report of the Review of Low Energy Nuclear Reactions (1 December 2004), pp. 1–5, Review and Process, Charge Elements 1–3. Archived copy, New Energy Times](<https://www.newenergytimes.com/v2/government/DOE2004/DOE-CF-Final-120104.pdf>)
+- [US DOE, Energy Research Advisory Board · Cold Fusion Research, DOE/S-0073 (November 1989), Executive Summary and Recommendations 1–6, pp. 1–4](<https://www.osti.gov/servlets/purl/5144772>)
+- [Fleischmann & Pons · Electrochemically induced nuclear fusion of deuterium (1989), calorimetry](<https://doi.org/10.1016/0022-0728(89)80006-3>)
+- [Jones et al. · Observation of cold nuclear fusion in condensed matter, Nature (1989), neutron spectra](<https://doi.org/10.1038/338737a0>)
+- [Hagelstein et al. · New Physical Effects in Metal Deuterides (2004), introduction, Figs. 5 and 7, conclusions. Submission to DOE, archived by New Energy Times](<https://newenergytimes.com/v2/library/2004/2004Hagelstein-NewPhysicalEffects.pdf>)
+- [NIST · 2022 CODATA adjustment, Energy Equivalents, eV to J, p. 1](<https://physics.nist.gov/cuu/pdf/factors_2022.pdf>)
+- [US DOE, ARPA-E · Funding for projects studying low-energy nuclear reactions (2023), eight selections](<https://arpa-e.energy.gov/news-and-events/news-and-insights/us-department-energy-announces-10-million-funding-projects-studying-low-energy-nuclear-reactions>)
+- [ARPA-E · LENR project descriptions, p. 1, University of Michigan, Ionizing Radiation Detection for Exploratory Experiments](<https://arpa-e.energy.gov/sites/default/files/2025-01/Project%20Descriptions_LENR.pdf>)
+- [Electrochemical loading enhances deuterium fusion rates in a metal target · Nature (2025), Fig. 3](<https://doi.org/10.1038/s41586-025-09042-7>)
+- [Enhanced nuclear fusion in the sub-keV energy regime · Nature Communications (2026), abstract and Fig. 3d](<https://doi.org/10.1038/s41467-026-74421-1>)
+
+1989年勧告4と2004年設問1〜3を照合。提案者資料と省の評価を区別。表は審査回答を要約し、回答者数の推定はしない。模式図は独自作図。仮想出力差0.20 W×1800 sと−0.05 W×7200 sの和を比較。360 J/(23.8×10⁶×1.602176634×10⁻¹⁹ J)＝9.44×10¹³。

@@ -1,0 +1,228 @@
+{
+  "summary": [
+    "発熱を認めても、核融合とは限らない。米国の二度の評価を、熱とヘリウムの測定から読み解きます。",
+    "Evidence for heat need not establish fusion. Two US reviews show how to compare heat with helium measurements."
+  ],
+  "ja": [
+    "## 何について意見が半々に分かれたのか",
+    "米国エネルギー省が常温核融合を再検討したとき、専門家の意見はほぼ半々に分かれた。ところが同じ報告書の次のページでは、核反応が起きたことを実証できたと答えた人は一人しかいない。2004年12月に公表されたわずか5ページの文書に、なぜこれほど違う数字が並ぶのだろう。{review}",
+    "半々に分かれたのは、電解槽から予想を上回る熱が出たという証拠をどう見るかである。一人という数は、その熱の原因を含めて、低いエネルギーで原子核が反応したとまで言えるかを尋ねた結果だ。二つの答えの間には、余分な熱を何ジュールと見積もり、その熱を生んだとされる反応の痕跡をいくつ見つけたかという、実験で埋めるべき隔たりがある。{review}",
+    "では、核反応の証拠が不十分なら、次の実験に公費を投じる理由もなくなるのか。ここでも報告書の答えは違う。研究の継続についての問いには、よく練った個々の提案を審査の対象にすべきだという意見が、ほぼ全員から寄せられた。何を見れば判断が変わるのか。最初の報告書が示した一つの注文から読み直してみよう。{review erab}",
+    "## 熱と粒子を同じ電解槽で測る",
+    "1989年春、ユタ州の二つのグループが相次いで発表したのは、同じ種類の証拠ではなかった。フライシュマンとポンズらは重水の電気分解で発生する熱に、ジョーンズらは検出器にわずかに現れる中性子の信号に注目した。仮に両方の測定が正しかったとしても、一方の研究室で出た熱の原因を、もう一方の研究室で検出した粒子から決めることはできない。{fp jones}",
+    "米国エネルギー省のエネルギー研究諮問委員会は、同年11月の報告書で、発熱を報告した実験の多くが、核融合の生成物を同じ電解槽で同時に測っていないと指摘した。勧告の第4項は、さらに一歩踏み込んでいる。核融合に由来すると主張するなら、発生した熱に見合う量の生成物を示すように求めたのである。{erab}",
+    "@doeCell",
+    "左の配置で、熱量計の出力が最も大きかった午後に、隣の槽でも中性子の計数が増えたとしよう。隣の電極が同じロットのパラジウムでも、内部に取り込んだ重水素の量や、気泡に覆われた面積は同じとは限らない。二つの測定を組み合わせるときには、反応が二つの槽で同じ速さで進んだという、検証したいはずの仮定を先に置くことになる。{erab}",
+    "右の配置なら、熱の増えた時間帯を決めて、その間に検出器が数えた粒子と比べられる。ただし、発生した粒子のすべてが検出器に届くわけではない。あらかじめ測った検出効率から、予想される計数が背景の揺らぎに埋もれないかを調べる必要がある。測れないほど小さい信号を予想する実験で何も見えなくても、仮説の当否は分からない。{erab}",
+    "委員会は当時の証拠から、異常な熱を核反応と結びつけることにも、実用的なエネルギー源が得られると見込むことにも、説得力が足りないとした。一方、微弱な中性子の信号が確認できれば、エネルギー利用の見込みがなくても科学的に興味深いと書いている。発電に足りる強さと、新たな物理現象を検出できる強さは、同じでなくてよい。{erab}",
+    "## 十五年後に審査したもの",
+    "再検討を求めたのは研究者の側だった。2003年末に申し入れを受けたエネルギー省科学局は、重要と考える観測と論文を選び、追加の研究が必要な点を示すよう求めた。ハーゲルスタインら五人がまとめた文書は、重水素を含む金属の発熱と、そこから出る粒子や放射線に焦点を絞った。分野全体の論文を一定の基準で漏れなく集めた調査ではない。{proposal review}",
+    "2004年7月に資料が提出され、まず九人が書面で審査した。8月23日には別の九人が六つの研究グループから説明を受けた。後の九人には、先に届いた匿名の意見も渡されていた。十八人分の意見が寄せられたといっても、同じ情報だけを与えた十八人に独立に賛否を問うたわけではない。{review}",
+    "研究者が提出した文書には、必要な条件を再現すれば発熱も再現できるとの主張がある。ところが、科学局がまとめた審査結果では、発熱を支持した側も含め、多くの評価者が再現性や実験記録に問題を認めている。前者を読んで「米国政府が再現性を認めた」と解釈すると、審査を求めた人と審査した人が入れ替わってしまう。{proposal review}",
+    "## 出力の山を面積に直す",
+    "発熱の評価を二分した理由の一つは、どの時点からどの時点までを比べるかだった。熱出力は、電解槽から毎秒何ジュールの熱が出るかをワットで表したものだ。実験の途中で、既知の入力から予想する値を上回る時間があったとする。その瞬間の差を一日分に引き延ばせば、実際には測っていない時間の熱まで数えることになる。{review}",
+    "そこで、測った出力から既知の寄与を差し引いた残りを、時間の短い区間ごとに求める。第i区間の平均の差をΔPᵢ、区間の長さをΔtᵢとして、全区間で次の和をとる。",
+    "=doeIntegral",
+    "ΔPᵢをワット、Δtᵢを秒で表せば、残ったエネルギーEの単位はジュールになる。差が負の区間も符号を変えずに足す。この計算で発熱の原因が分かるわけではないが、正の山だけを抜き出した場合と何が変わるかは、方眼紙の上でも確かめられる。{review}",
+    "@doeArea",
+    "どちらの例も最後の30分間は出力が0.20 W多い。増えた分は1800秒を掛けて360 Jとなる。ところが下の例では、その前の2時間、出力が0.05 W足りない。小さなくぼみでも7200秒続けば差はマイナス360 Jとなり、山の面積とちょうど相殺する。山の高さだけでなく、幅まで同じでも、全体の収支は違う。",
+    "こうした形は、容器や電極の温度が変わるだけでも現れる。温まる途中には投入したエネルギーの一部が装置に蓄えられ、冷めるときに遅れて出ていく。実験の始めと終わりで温度をそろえるのは、この差を小さくするためだ。ただし温度が戻っても、電極中の重水素や容器内に残った気体の量が違えば、化学エネルギーまで元に戻ったとは限らない。{erab review}",
+    "審査では、報告された差が外部入力の数パーセントにすぎない場合、校正のずれでも説明し得るとの指摘があった。例えば10 Wの入力に対する2％は、図の山と同じ0.20 Wだ。一定のずれなら、測定を長くするほど見かけのエネルギーは増す。そこで電解槽の代わりに既知の電力を与えたヒーターを使い、同じ時間の積算でどれだけの差が残るかも調べたい。{review}",
+    "## 何人が何を認めたのか",
+    "審査の対象には、重水を電気分解する実験のほか、加速した重水素のイオンを金属箔に打ち込む実験も含まれた。後者を好意的に評価しながら、電解槽で自発的に核融合が起きるかという問いには直接答えていないと考えることもできる。報告書の数字を読むときには、対象の広さに加えて、どの設問に答えた人を数えたかにも注意が要る。{review}",
+    "@doeVotes",
+    "特に紛らわしいのは、第1問の集計と第2問の結論だ。第1問では、この問いに言及した人のうち約3分の2が、核反応の証拠は決定的でないとした。第2問については、実証されたとした人は一人で、何人かは回答していない。したがって、十八人から一人を引き、十七人が核反応を否定したと書くことはできない。{review}",
+    "証拠が決定的でないとする理由も一通りではない。発熱量の推定そのものに疑問があれば、まず熱量計を調べるだろう。熱量計の精度に納得しても、核反応の痕跡が見当たらなければ、発熱の原因は保留になる。その二つの判断をつなぐ例として、提案者が重視したヘリウムの測定を見てみよう。{review proposal}",
+    "## ヘリウムはどこへ行ったか",
+    "通常の重水素同士の核融合では、中性子とヘリウム3、または陽子とトリチウムが生じる二つの経路が主となる。ヘリウム4と高いエネルギーのガンマ線を生む経路は、報告書が比較に使った条件でおよそ一千万回に一回だった。提案者はこれとは違い、金属の中では主にヘリウム4が生じ、ガンマ線の代わりに金属の結晶格子にエネルギーが渡ると考えた。{review proposal}",
+    "この仮説には、熱量からヘリウム4の個数を予想できるという特徴がある。一回の反応で一個のヘリウム4が生まれ、放出エネルギーQがすべて測定した熱になるなら、エネルギーEに対応する生成数Nは次のようになる。{proposal}",
+    "=doeYield",
+    "提案者の使ったQは23.8 MeVで、ジュールに直すと約3.81×10⁻¹² Jである。図2上段の360 Jをすべてこの反応で説明するなら、必要なヘリウム4は約9.4×10¹³個になる。下段では正味の熱から生成を求める根拠がない。熱の積算範囲を変えれば、探すべき原子の数まで変わる。{proposal si}",
+    "では、実際にどう数えたか。提案書の図7には、M4と呼ばれる電解槽から四回にわたって気体を採取した結果が載っている。最初の試料に含まれたヘリウム4の体積分率は1.556±0.007 ppmで、提案者が見積もった濃度の約62％だった。ところが、採取した分をヘリウムの少ない気体で補ったのに、約六日後の試料では濃度が上がっていた。{proposal}",
+    "@doeGas",
+    "採取のたびに容器の外へ持ち出したヘリウムと、補充した気体に含まれるヘリウムがある。提案者はさらに、金属にとどまっていたヘリウムが遅れて出てきたと考え、電極への重水素の出入りを促した。気体を入れ替えた分などを補正した最終的な収支は、予想量の104±10％と報告された。最初の62％と違い、最後の採取瓶の濃度そのものを比べた数字ではない。{proposal}",
+    "金属からの放出で濃度が増えたのか、外から混じったのか。大気にもヘリウム4が含まれるため、分析計が同位体を正しく識別しても、原子がどこから来たかまでは分からない。審査報告は、発熱したとされた十六例のうち検出が報告されたのは五例で、背景に近い値が多かったと要約した。これは提出資料に対する評価で、M4の四回の採取を数えたものでも、全研究での成功率でもない。{review proposal}",
+    "この二つの説明を分けるには、発熱しなかった槽でも、同じ時刻に同じ弁を操作し、同じ気体を補う。既知量のヘリウムを加えた別の槽で回収率を測り、発熱の記録を伏せたまま試料を分析する。発熱量の違う槽を並べたとき、回収率を補正した原子の増加数が式（2）の予測に沿うのか、それとも弁を開いた回数に沿うのか。一本の採取瓶よりも多くのことを、この比較から学べる。",
+    "## 研究費がつくと何が変わるか",
+    "1989年の委員会は専用の研究拠点や特別な計画の新設を勧めず、既存の制度で課題を絞った共同実験を支援することには理解を示した。2004年も専用の連邦研究計画を勧めた評価者はいなかった。一方で、金属に別の元素を加えたり、結晶の並びが線状にずれた転位を調べたりする材料研究と、薄い金属箔から出る粒子を精密に測る研究が、具体的な候補に挙がった。{erab review}",
+    "その後、資金の出し方は変わった。2023年、エネルギー省のエネルギー高等研究計画局は、低エネルギー核反応を調べる八件に計一千万ドルの支援を発表した。例えばミシガン大学の一件は、中性子やガンマ線、イオンを測り、背景を把握する能力を他の実験に提供する計画だ。反応が見つからなかったときにも、どの強さまで探せたかを示せる装置に研究費を投じる意味がある。{arpa projects}",
+    "材料研究と粒子測定を組み合わせた例も現れた。2025年の論文では、パラジウムに加速したイオンを打ち込みながら、反対側から電気化学的に重水素を加えると、中性子の発生率が平均で15±2％増えた。2026年にはパラジウムとチタンを使い、さらに低い入射エネルギーで陽子の収量を調べた報告が出た。両者とも、金属の状態を変えると、入射粒子が起こす反応がどう変わるかを調べた実験である。{beam low}",
+    "@doeBeam",
+    "ビームを使って反応を起こしやすい材料を見つけても、ビームを止めた電解槽で熱が出るとは限らない。ここで1989年の注文がもう一度役に立つ。その熱を測ったのはどの槽で、その時間に、熱量から予想しただけの生成物が同じ槽に残ったか、あるいは外へ出たか。発熱に納得した人が核融合の判断を保留できる理由は、この一組の測定にある。{erab review}"
+  ],
+  "en": [
+    "## What divided the reviewers?",
+    "When the US Department of Energy revisited cold fusion, its reviewers were almost evenly split. Turn the page and only one reviewer thought a nuclear reaction had been demonstrated. How can both statements appear in the same five-page report, issued in December 2004?{review}",
+    "The split concerned evidence that an electrolytic cell gave off more heat per second than expected. The second question went further: did the evidence establish that nuclei reacted at low energies? Between those judgments lie two measurements. How many joules of heat remain unexplained, and how many traces of the proposed reaction did the experimenters find?{review}",
+    "If the evidence for a nuclear reaction fell short, did the case for public funding fall with it? Here the reviewers gave a third answer. Almost all thought agencies should consider individual, well-designed proposals. To see what experiment might change a reviewer's mind, it helps to go back to one request in the original report.{review erab}",
+    "## Measure heat and particles in the same cell",
+    "In the spring of 1989, two groups in Utah presented very different kinds of evidence. Fleischmann, Pons and their colleagues emphasized heat from the electrolysis of heavy water. Jones and colleagues focused on a faint neutron signal. Even if both measurements were correct, particles detected in one laboratory could not establish what produced the heat in the other.{fp jones}",
+    "In November the Energy Research Advisory Board reported that most experiments claiming excess heat had not monitored fusion products in the same cell at the same time. Its fourth recommendation went further. To attribute the heat to fusion, researchers would have to find reaction products in amounts consistent with the heat released.{erab}",
+    "@doeCell",
+    "Suppose the neutron count in the second cell on the left rose on the very afternoon when heat output peaked in the first. Even if both electrodes came from the same batch of palladium, they need not have absorbed the same amount of deuterium or had the same fraction of surface covered by bubbles. Combining the two measurements assumes that reactions proceeded at the same rate in both cells, an assumption the experiment ought to test.{erab}",
+    "On the right, one can identify an interval of elevated heat output and compare it with the particle count over that interval. Only a fraction of the particles produced will register. A prior measurement of detection efficiency tells us whether the expected count should stand out above fluctuations in the background. A null result tells us little if the predicted signal was too small to see.{erab}",
+    "The panel found little reason to attribute the anomalous heat to a nuclear process or to expect a useful source of energy. Yet it also saw scientific interest in a weak neutron signal if confirmed, even without prospects for energy production. A signal strong enough to reveal new physics need not be strong enough to run a generator.{erab}",
+    "## What came up for review fifteen years later",
+    "Researchers asked the Department to take another look in late 2003. The Office of Science asked them to select the observations and papers they considered most important and identify questions that warranted further work. Peter Hagelstein and four colleagues focused on heat from deuterated metals and on particles and radiation emitted by them. They did not attempt a systematic survey of the entire literature.{proposal review}",
+    "The researchers submitted their material in July 2004. Nine scientists reviewed it by mail. On August 23, a second group of nine heard presentations from six research teams. The second group had also received anonymous comments from the first. Eighteen individuals submitted comments, but this was not a poll in which eighteen people independently saw the same evidence.{review}",
+    "The researchers argued in their submission that the heat effect could be reproduced by recreating the necessary conditions. Yet the Office of Science reported that most reviewers, including some persuaded by the heat measurements, saw problems with reproducibility and documentation. To conclude that the US government endorsed reproducibility would be to mistake the applicants' case for the reviewers' assessment.{proposal review}",
+    "## The area under a power peak",
+    "Part of the disagreement over heat turned on where to start and stop the clock. Thermal power, in watts, measures how many joules of heat leave the cell each second. Suppose the output exceeds what known inputs would predict for part of a run. Extrapolating that difference to a full day counts heat over a period for which there is no such measurement.{review}",
+    "Instead, subtract the known contributions from the measured power over a series of short intervals. Let ΔPᵢ be the mean difference in interval i and Δtᵢ its duration. Sum over all intervals.",
+    "=doeIntegral",
+    "With ΔPᵢ in watts and Δtᵢ in seconds, the residual energy E is in joules. Negative intervals enter with their signs intact. The sum cannot identify the source of the heat, but a sheet of graph paper will show what we miss by counting only the positive peak.{review}",
+    "@doeArea",
+    "In both examples the output is 0.20 W higher than expected over the last half hour. Multiplying by 1,800 seconds gives 360 J. In the lower example, however, there was a shortfall of 0.05 W for the preceding two hours. A shallow dip lasting 7,200 seconds contributes −360 J, exactly cancelling the peak. Peaks identical in both height and width can leave different energy balances.",
+    "A change in the temperature of the vessel or electrodes can produce this pattern. Part of the input energy stays in the apparatus as it warms and leaves later as it cools. Starting and ending at the same temperature reduces this effect. Even then, a change in the deuterium content of the electrode or the gas inventory of the vessel can leave a difference in stored chemical energy.{erab review}",
+    "Some reviewers noted that calibration errors could account for reported differences of a few percent of the applied power. At an input of 10 W, a 2% error equals the 0.20 W peak in the figure. A constant bias accumulates with time. One useful check would be to substitute a heater of known power for the cell and integrate the residual over the same period.{review}",
+    "## Who answered which question?",
+    "The review covered not only electrolysis of heavy water but also experiments directing accelerated deuterium ions at metal foils. A reviewer might welcome the beam studies while finding them tangential to spontaneous fusion in an electrolytic cell. To interpret the numbers we need to know both what was under review and who answered each question.{review}",
+    "@doeVotes",
+    "The distinction between the first two questions is particularly easy to miss. About two-thirds of those who addressed the first found the evidence for nuclear reactions inconclusive. On the second, one reviewer considered the case proven and several did not respond. Subtracting one from eighteen would not justify saying that seventeen reviewers ruled out nuclear reactions.{review}",
+    "There are several ways to find the evidence inconclusive. If the estimate of heat output is suspect, the calorimeter is the first place to look. Even if its accuracy is beyond doubt, the origin of the heat remains open without a trace of the reaction. The helium measurements central to the proponents' case show what it takes to connect those two judgments.{review proposal}",
+    "## Where did the helium go?",
+    "Ordinary deuterium fusion proceeds mainly by two routes, yielding a neutron and helium-3 or a proton and tritium. Under the conditions cited in the report, only about one reaction in ten million produced helium-4 and a high-energy gamma ray. The proponents argued that helium-4 production predominated in the metal and that the energy went to the crystal lattice instead of a gamma ray.{review proposal}",
+    "That hypothesis predicts a number of helium-4 atoms from a measurement of heat. If each reaction yields one helium-4 atom and all the energy Q released per reaction appears as measured heat, then energy E implies the following number N of atoms.{proposal}",
+    "=doeYield",
+    "The proposed Q of 23.8 MeV is about 3.81 × 10⁻¹² J. Accounting for all 360 J in the upper example would require about 9.4 × 10¹³ helium-4 atoms. In the lower example the net heat gives no reason to infer production. The integration interval changes the number of atoms one should look for.{proposal si}",
+    "How were the atoms counted? Figure 7 of the submission shows four gas samples from a cell designated M4. The first sample contained 1.556 ± 0.007 parts per million of helium-4 by volume, about 62% of the predicted concentration according to the authors. Despite replacing the gas withdrawn with gas poorer in helium, they found a higher concentration in the next sample about six days later.{proposal}",
+    "@doeGas",
+    "Each sample removed some helium, and the replacement gas brought some back. The authors proposed that helium had also remained in the metal and escaped slowly. They cycled deuterium into and out of the electrode to encourage release. After accounting for gas exchanges, they reported a final helium balance of 104 ± 10% of the expected amount. Unlike the initial 62%, this was not a comparison of concentrations in a single sample.{proposal}",
+    "Did helium come out of the metal or enter from outside? Air contains helium-4. Even perfect isotope identification cannot establish where an atom came from. The Department summarized reports of helium detection in five of sixteen cases with apparent excess heat, often at levels close to background. Those figures describe the submitted evidence, not the four samples from M4 or a success rate for the field.{review proposal}",
+    "To distinguish the explanations, operate the same valves at the same times on cells with no excess heat, using the same replacement gas. Measure recovery in another cell spiked with a known amount of helium. Keep the analysts blind to the heat records. Across cells with different heat outputs, does the corrected increase in atom count follow equation (2) or the number of valve operations? This comparison can tell us more than a single sample bottle.",
+    "## What changes when funding arrives?",
+    "In 1989 the panel advised against special centers or programs but was open to modest support for focused collaborations through existing channels. In 2004 no reviewer recommended a dedicated federal program. Reviewers did see opportunities in studying the effects of alloying and dislocations, line defects in a crystal, and in sensitive measurements of particles emitted from thin metal foils.{erab review}",
+    "Funding arrangements later changed. In 2023 the Department's Advanced Research Projects Agency–Energy announced $10 million for eight projects investigating low-energy nuclear reactions. One University of Michigan project would provide other experiments with measurements of neutrons, gamma rays and ions and help characterize backgrounds. An instrument can be worth funding even if no reaction is found: it can tell us how faint a signal the experiment could have detected.{arpa projects}",
+    "Recent work brings materials research and particle detection together. In a 2025 study, accelerated ions struck one face of a palladium target. Adding deuterium electrochemically from the other side increased the neutron production rate by an average of 15 ± 2%. A 2026 paper reported proton yields at still lower incident energies in palladium and titanium. Both experiments asked how the state of a metal affects reactions driven by incoming particles.{beam low}",
+    "@doeBeam",
+    "Finding a material that favors beam-induced reactions does not establish that the cell gives off heat with the beam off. The 1989 request remains useful. Which cell produced the heat? Over that interval, did the predicted number of reaction products stay in that cell or leave it? The need to match these measurements explains why someone persuaded by the evidence for heat can still reserve judgment on fusion.{erab review}"
+  ],
+  "sources": {
+    "review": [
+      "https://www.newenergytimes.com/v2/government/DOE2004/DOE-CF-Final-120104.pdf",
+      "US DOE, Office of Science · Report of the Review of Low Energy Nuclear Reactions (1 December 2004), pp. 1–5, Review and Process, Charge Elements 1–3. Archived copy, New Energy Times"
+    ],
+    "erab": [
+      "https://www.osti.gov/servlets/purl/5144772",
+      "US DOE, Energy Research Advisory Board · Cold Fusion Research, DOE/S-0073 (November 1989), Executive Summary and Recommendations 1–6, pp. 1–4"
+    ],
+    "fp": [
+      "https://doi.org/10.1016/0022-0728(89)80006-3",
+      "Fleischmann & Pons · Electrochemically induced nuclear fusion of deuterium (1989), calorimetry"
+    ],
+    "jones": [
+      "https://doi.org/10.1038/338737a0",
+      "Jones et al. · Observation of cold nuclear fusion in condensed matter, Nature (1989), neutron spectra"
+    ],
+    "proposal": [
+      "https://newenergytimes.com/v2/library/2004/2004Hagelstein-NewPhysicalEffects.pdf",
+      "Hagelstein et al. · New Physical Effects in Metal Deuterides (2004), introduction, Figs. 5 and 7, conclusions. Submission to DOE, archived by New Energy Times"
+    ],
+    "si": [
+      "https://physics.nist.gov/cuu/pdf/factors_2022.pdf",
+      "NIST · 2022 CODATA adjustment, Energy Equivalents, eV to J, p. 1"
+    ],
+    "arpa": [
+      "https://arpa-e.energy.gov/news-and-events/news-and-insights/us-department-energy-announces-10-million-funding-projects-studying-low-energy-nuclear-reactions",
+      "US DOE, ARPA-E · Funding for projects studying low-energy nuclear reactions (2023), eight selections"
+    ],
+    "projects": [
+      "https://arpa-e.energy.gov/sites/default/files/2025-01/Project%20Descriptions_LENR.pdf",
+      "ARPA-E · LENR project descriptions, p. 1, University of Michigan, Ionizing Radiation Detection for Exploratory Experiments"
+    ],
+    "beam": [
+      "https://doi.org/10.1038/s41586-025-09042-7",
+      "Electrochemical loading enhances deuterium fusion rates in a metal target · Nature (2025), Fig. 3"
+    ],
+    "low": [
+      "https://doi.org/10.1038/s41467-026-74421-1",
+      "Enhanced nuclear fusion in the sub-keV energy regime · Nature Communications (2026), abstract and Fig. 3d"
+    ]
+  },
+  "figures": {
+    "doeCell": {
+      "kind": "diagram",
+      "title": [
+        "二つの測定を一つの槽に集める",
+        "Two measurements on one cell"
+      ],
+      "caption": [
+        "橙の波線は熱、破線は粒子の経路。同じ槽の同じ時間帯で比べるという勧告を模式化した。",
+        "Orange waves indicate heat, dashed lines a particle path. The panel recommended monitoring both in the same cell over the same interval."
+      ],
+      "refs": "erab"
+    },
+    "doeArea": {
+      "kind": "diagram",
+      "title": [
+        "同じ山でも収支が違う",
+        "Identical peaks, different totals"
+      ],
+      "caption": [
+        "横軸は時間、縦軸は熱出力の差。仮想例で、橙と青緑の面積は等しく、符号が逆。",
+        "Illustrative power differences over time. Orange and teal have equal areas but opposite signs."
+      ],
+      "refs": "review"
+    },
+    "doeVotes": {
+      "kind": "table",
+      "title": [
+        "2004年の審査で問われたこと",
+        "Questions in the 2004 review"
+      ],
+      "args": [
+        [
+          "対象|Subject",
+          "報告書の要約|Summary of responses"
+        ],
+        [
+          [
+            "過剰な熱出力|Excess power",
+            "評価はほぼ半々|Roughly evenly split"
+          ],
+          [
+            "核反応の証拠|Nuclear evidence",
+            "回答者の約3分の2は決め手を欠くと判断|About two-thirds of respondents found it inconclusive"
+          ],
+          [
+            "核反応の実証|Proof of reactions",
+            "実証と判断したのは一人|One considered it proven"
+          ],
+          [
+            "個別提案の審査|Individual proposals",
+            "ほぼ全員が支持|Almost unanimous support"
+          ]
+        ]
+      ],
+      "caption": [
+        "上の2行は第1問、続く2行は第2問と第3問。各設問の回答者数は明記されていない。",
+        "The first two rows refer to question 1, the others to questions 2 and 3. The report gives no exact denominator for each question."
+      ],
+      "refs": "review"
+    },
+    "doeGas": {
+      "kind": "diagram",
+      "title": [
+        "採取瓶の外にもあるヘリウム",
+        "Helium outside the sample bottle"
+      ],
+      "caption": [
+        "気体の出入りは実線。金属からの放出と外気の混入は検討すべき経路として破線で示した。点の数は濃度を表さない。",
+        "Solid arrows indicate gas exchange. Dashed arrows mark possible release from metal and air ingress. Dots do not encode concentration."
+      ],
+      "refs": "proposal review"
+    },
+    "doeBeam": {
+      "kind": "diagram",
+      "title": [
+        "金属箔の表と裏で役割が違う",
+        "Two sides of the foil"
+      ],
+      "caption": [
+        "一方からイオンを加速して入れ、裏側の重水から重水素を供給する。2025年の装置の原理図。矢印は粒子の進む向きで、寸法や飛跡は模式的に示した。",
+        "Ions arrive from one side and heavy water supplies deuterium from the other. Schematic of the 2025 experiment; paths and dimensions are illustrative."
+      ],
+      "refs": "beam"
+    }
+  }
+}

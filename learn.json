@@ -843,5 +843,10 @@
     ["fig-repGeometry","表面積をそろえても金属の量は変わる。","Equal surface areas need not mean equal volumes."],
     ["section-4","重水素を多く含むだけで発熱するのか。","Does high deuterium loading guarantee excess heat?"],
     ["fig-repControl","入力を下げると一時的に出力が上回る理由。","Why can output briefly exceed input after a power reduction?"]
+  ],
+  "cold-fusion/doe-reviews": [
+    ["fig-doeCell","同じ槽で熱と粒子を測る理由。","Why measure particles and heat in the same cell?"],
+    ["fig-doeVotes","専門家の意見を二分したのは何か。","Which question split the reviewers?"],
+    ["fig-doeGas","採取した気体からヘリウムの総量を追う。","How do gas samples constrain the helium balance?"]
   ]
 }
