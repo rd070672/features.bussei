@@ -163,3 +163,13 @@
  .memory .mem-table :is(th,td){padding:8px 5px}
  .memory .mem-switch{flex-wrap:wrap}
 }
+
+.issue-intro.cold-fusion{--hue:#935011;--light:#ffcb86}
+.cold-fusion figure .fusion-diagram{width:min(100%,430px)}
+.fusion-targets{border-collapse:collapse;width:100%;font-size:clamp(13px,2.5vw,16px)}
+.fusion-targets :is(th,td){border-bottom:1px solid var(--edge);padding:10px 2px;text-align:center}
+.fusion-targets thead{background:var(--frost)}
+.cold-fusion .column h2:lang(ja){text-wrap:balance;word-break:auto-phrase}
+.cold-fusion .feature-cover p:lang(ja){word-break:auto-phrase;text-wrap:balance;line-break:strict}
+.cold-fusion .column p:lang(ja){line-break:strict}
+.cold-fusion .fusion-targets td{white-space:nowrap}

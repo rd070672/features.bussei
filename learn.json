@@ -823,5 +823,10 @@
     ["fig-rlread","二度測った電圧の平均と差から、何が分かるでしょうか。","What can two readings of the same voltage reveal?"],
     ["fig-rlturn","分極が回転すると結晶の伸びる向きも変わる理由を探ります。","See how switching polarization can change the axis of strain."],
     ["fig-rltrial","学習に使わない区間で、重みの制限と予測誤差の関係を調べます。","Compare prediction errors on data held out of training."]
+  ],
+  "cold-fusion/introduction": [
+    ["fig-boundary","気体が水に戻る場所で測れる熱が変わる。","Where the gases recombine changes the heat recovered."],
+    ["fig-waterflow","水の流量を変えて温度計のずれを見分ける。","Varying the flow helps distinguish a sensor offset from heat."],
+    ["fig-targets","中性子が15％増えると熱はどれだけ増えるか。","How much power does a 15% rise in neutron production represent?"]
   ]
 }

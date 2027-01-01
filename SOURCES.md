@@ -2191,3 +2191,24 @@ DuらのFig. 1の条件を参照し、指数緩和を仮定。現入力を含め
 - [J. Donald et al., Matching of signal, noise and hardware timescales for filtering and forecasting of correlated noise signals, arXiv:2610.10037 (7 October 2026, preprint), Fig. 2.](https://arxiv.org/abs/2610.10037)
 
 撮影は序章と同じ合成例。先読みは仮想課題。内積−1、長さ√3から分極回転109.47°を計算。図4は無次元の自作例で学習・検証・試験の順に四組ずつ。重み0.4/(0.04+λ)を学習用から求め、二乗誤差の平均の平方根を表示。λは0、0.04、0.06、0.16から検証用で選択し0.06に固定。試験用RMSEは√0.1、正則化なしは√2.875、直近値の持続は1。Sunらの図4と方法・考察を照合。原著の0.1秒×50＝5秒、50×(30+1)＝1,550、2,500−600−1,220＝680。原著の式3に基づき、全評価組の二乗誤差の平均の平方根を正解の標準偏差で割った。Chenらの話者分類は7×8＝56、500録音、20回の平均で、時系列予測とは別の指標。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第8回　常温核融合の現在地　序章　金属から余分な熱が出たら、何を疑うか
+
+2027年1月2日確認。表紙・解説図・操作図は独自作図。原図の転載なし。原著記載の数値・書誌事項のみを引用し、技術報告は著者による検証範囲を明記した。
+
+- [Project Callisto · Technical reports, Electrochemical loading: replication tests and 60-day experiment (8 September 2026)](<https://callisto.report/>)
+- [NIST Chemistry WebBook · Water, condensed phase thermochemistry, ΔfH° (liquid), Chase (1998)](<https://webbook.nist.gov/cgi/formula?ID=C7732185&Mask=2>)
+- [Analysis of the published calorimetric evidence for electrochemical fusion of deuterium in palladium · Science (1989)](<https://pubmed.ncbi.nlm.nih.gov/17748706/>)
+- [Fleischmann & Pons · Electrochemically induced nuclear fusion of deuterium (1989)](<https://doi.org/10.1016/0022-0728(89)80006-3>)
+- [Jones et al. · Observation of cold nuclear fusion in condensed matter, Nature (1989)](<https://doi.org/10.1038/338737a0>)
+- [Neutron-diffraction observations on the palladium-hydrogen and palladium-deuterium systems · β phase (1957)](<https://doi.org/10.1016/0022-3697(57)90033-1>)
+- [Structure of a seeded palladium nanoparticle and its dynamics during the hydride phase transformation · Communications Chemistry (2021), lattice expansion and strain maps](<https://doi.org/10.1038/s42004-021-00500-7>)
+- [National Bureau of Standards · Measurements of heat capacity and heat of vaporization of water in the range 0° to 100° C (1939), values at 25 °C](<https://nvlpubs.nist.gov/nistpubs/jres/23/jresv23n2p197_a1b.pdf>)
+- [ARPA-E · LENR Workshop (2021), Greco, slide 3: D–D reaction energies](<https://arpa-e.energy.gov/sites/default/files/migrated/2021LENR_workshop_Greco.pdf#page=3>)
+- [NIST · CODATA electron volt–joule relationship (exact)](<https://physics.nist.gov/cgi-bin/cuu/Value?Revj>)
+- [Upper limits on neutron and γ-ray emission from cold fusion · Nature (1989)](<https://doi.org/10.1038/340029a0>)
+- [Electrochemical loading enhances deuterium fusion rates in a metal target · Nature (2025), Fig. 3 and Methods](<https://doi.org/10.1038/s41586-025-09042-7>)
+- [Enhanced nuclear fusion in the sub-keV energy regime · Nature Communications (2026), yield plateau and beam-off controls](<https://doi.org/10.1038/s41467-026-74421-1>)
+- [Revisiting the cold case of cold fusion · Nature (2019), abstract and conclusions](<https://doi.org/10.1038/s41586-019-1256-6>)
+
+10 W入力と11 W出力は仮想例。軽水の生成熱は0.23/18.0×285830/3600 W。格子の自由膨張は1.035³。図3は比熱4.18 J/(g K)、質量流量m（g/s）、温度差1/(4.18m) K、0.10 Kの偏りによる誤差0.418m W。図4はD–Dの主な2分岐を等確率と仮定し、平均放出エネルギー3.65 MeVに1.602176634×10⁻¹³ J/MeVを乗じた。図5はNature (2025) Fig. 3に伴う本文の飽和値を転記。増加率は100×(後/前−1)、単純平均15.198％。最初の標的の差21.2 n/sからの概算は2×21.2×3.65×1.602176634×10⁻¹³ W。熱出力の実測や利得ではない。

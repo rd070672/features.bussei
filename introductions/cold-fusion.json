@@ -1,0 +1,160 @@
+{
+  "sources": {
+    "callisto": [
+      "https://callisto.report/",
+      "Project Callisto · Technical reports, Electrochemical loading: replication tests and 60-day experiment (8 September 2026)"
+    ],
+    "water": [
+      "https://webbook.nist.gov/cgi/formula?ID=C7732185&amp;Mask=2",
+      "NIST Chemistry WebBook · Water, condensed phase thermochemistry, ΔfH° (liquid), Chase (1998)"
+    ],
+    "analysis": [
+      "https://pubmed.ncbi.nlm.nih.gov/17748706/",
+      "Analysis of the published calorimetric evidence for electrochemical fusion of deuterium in palladium · Science (1989)"
+    ],
+    "fp": [
+      "https://doi.org/10.1016/0022-0728(89)80006-3",
+      "Fleischmann & Pons · Electrochemically induced nuclear fusion of deuterium (1989)"
+    ],
+    "jones": [
+      "https://doi.org/10.1038/338737a0",
+      "Jones et al. · Observation of cold nuclear fusion in condensed matter, Nature (1989)"
+    ],
+    "pd": [
+      "https://doi.org/10.1016/0022-3697(57)90033-1",
+      "Neutron-diffraction observations on the palladium-hydrogen and palladium-deuterium systems · β phase (1957)"
+    ],
+    "strain": [
+      "https://doi.org/10.1038/s42004-021-00500-7",
+      "Structure of a seeded palladium nanoparticle and its dynamics during the hydride phase transformation · Communications Chemistry (2021), lattice expansion and strain maps"
+    ],
+    "cp": [
+      "https://nvlpubs.nist.gov/nistpubs/jres/23/jresv23n2p197_a1b.pdf",
+      "National Bureau of Standards · Measurements of heat capacity and heat of vaporization of water in the range 0° to 100° C (1939), values at 25 °C"
+    ],
+    "dd": [
+      "https://arpa-e.energy.gov/sites/default/files/migrated/2021LENR_workshop_Greco.pdf#page=3",
+      "ARPA-E · LENR Workshop (2021), Greco, slide 3: D–D reaction energies"
+    ],
+    "si": [
+      "https://physics.nist.gov/cgi-bin/cuu/Value?Revj",
+      "NIST · CODATA electron volt–joule relationship (exact)"
+    ],
+    "lewis": [
+      "https://doi.org/10.1038/340029a0",
+      "Upper limits on neutron and γ-ray emission from cold fusion · Nature (1989)"
+    ],
+    "beam": [
+      "https://doi.org/10.1038/s41586-025-09042-7",
+      "Electrochemical loading enhances deuterium fusion rates in a metal target · Nature (2025), Fig. 3 and Methods"
+    ],
+    "low": [
+      "https://doi.org/10.1038/s41467-026-74421-1",
+      "Enhanced nuclear fusion in the sub-keV energy regime · Nature Communications (2026), yield plateau and beam-off controls"
+    ],
+    "google": [
+      "https://doi.org/10.1038/s41586-019-1256-6",
+      "Revisiting the cold case of cold fusion · Nature (2019), abstract and conclusions"
+    ]
+  },
+  "ja": [
+    "## 10 W入れて、11 W出た",
+    "実験台に、金属板を沈めた小さな電解槽がある。電源の表示は10 W。槽を囲む水に流れ出す熱を測ると、毎秒11 J、つまり11 Wだった。差し引き1 W。金属の中に新しい熱源があるのだろうか。まず電源を切ってみよう。しばらくは水が温まり続けるはずだ。では、その間の熱も、未知の反応が生んだのだろうか。",
+    "これは実際の発見を再現した数字ではない。どの時刻からどの時刻まで、装置のどこを囲んで測ったかによって、同じ1 Wの意味が変わることを考えるための例だ。湯を沸かしたあとの電気ケトルなら、コンセントを抜いても周囲に熱を渡す。ケトルから出る熱と、その瞬間にコードを通る電力だけを比べれば、出力が入力を上回る。",
+    "電解槽がケトルよりも厄介なのは、電気の仕事を温度以外の形でもため込める点だ。電極から気泡が立ち上る。別の場所では、目に見えない量の水素が金属に入る。電源を切った時点では、最初に入れた水と新品の金属板に戻っていない。気体と電極にどれだけのエネルギーが移ったかを知るには、温度計のほかに何が要るだろう。{callisto}",
+    "@boundary",
+    "図の破線をたどると、電線だけでなく、冷却水の配管と気体の出口にも行き当たる。気体を外に逃がす場合と、槽の中で水に戻す場合とでは、冷却水に渡る熱が違う。まず出口を数える。この手順を踏むと、常温核融合をめぐる二つの問いが見えてくる。余分な熱は本当にあったのか。あったとすれば、その熱を生んだ反応は何か。",
+    "## 気泡が消えた場所を探す",
+    "水を電気分解してできた水素と酸素を別々に集めれば、あとで両者を反応させて熱を取り出せる。普通の水について、25 ℃で標準状態の水素と酸素から液体の水が1 molできるとき、放出する熱は定圧で約286 kJだ。これは水の標準生成エンタルピーの符号を反転した値である。重水を使う実験では別の値が必要になる。{water}",
+    "仮に、先に集めた気体が少しずつ反応し、1時間で水が約0.23 gできたとしよう。水のモル質量を18.0 g/molとすれば約0.0128 mol。放出する熱は約3.65 kJだから、3,600秒で割るとおよそ1 Wになる。実験前後のわずかな液量の差が、冒頭の数字に匹敵する。",
+    "ここで大切なのは「再結合ならいつでも余分な熱が出る」と考えないことだ。最初から最後まで完全に閉じた装置で、水を分解したあと元に戻し、温度も圧力も元に戻ったなら、途中で取り出せる熱を生むために、先に電気の仕事をしている。再結合が繰り返し使える正味のエネルギー源になるわけではない。",
+    "では、何が測定を狂わせるのか。発生した気体はすべて外に出たと見積もり、その分のエネルギーを電気入力から差し引いていたとする。実際には一部が装置内で水に戻り、その熱が温度計に届いた。すると、計算からは除いた熱を測定では拾う。逆に、外に置いた触媒で水に戻せば、その場所で出た熱は槽を囲んだ熱量計には届きにくい。{analysis callisto}",
+    "気体の出口に流量計を付け、流れた電気量から見積もる発生量と突き合わせると、どれだけの気体が行方不明かが分かる。ただし、気体にならずに電極へ入った水素もある。出口で足りない分をすべて再結合と見なすと、今度は金属が引き受けた分を数え違える。",
+    "## 金属板の中にも出入り口がある",
+    "1989年、マーティン・フライシュマンとスタンリー・ポンズが、重水を電気分解する実験で選んだ負極はパラジウムだった。軽水素の原子核は陽子一つ、重水素の原子核は陽子一つと中性子一つからなる。重水素を含む水を使い、金属の内部に重水素を集める。二人はこの系で報告した発熱を核融合と結び付けた。ほぼ同じ時期にスティーブン・ジョーンズらが報告したのは、微弱な中性子の信号だった。最初から二つの研究は、同じものを測っていたわけではない。{fp jones}",
+    "パラジウムでは、金属原子が面心立方格子をつくっている。立方体の角と各面の中心にパラジウム原子を置いてみよう。立方体の真ん中は空いていて、上下、左右、前後の六つの面の中心から等しい距離にある。ここが水素の入ることのできる八面体位置の一つだ。名前は、周囲の六つの原子を頂点として結ぶと八面体ができることに由来する。{pd}",
+    "@interstitial",
+    "水素が増えると、隣り合う金属原子の距離も変わる。パラジウムと軽水素の系で、水素に富むβ相ができると、格子定数の増加は約3.5％に達する。仮に立方体が各方向に一様にその割合で伸びれば、体積は1.035の3乗、約1.109倍になる。長さでは数％でも、体積差は約11％だ。これは自由に膨らめる結晶の見積もりであって、電極全体の体積を測った値ではない。{strain}",
+    "一つの粒子の中で、水素の多い領域だけが膨らもうとしたらどうなるか。周囲が押し返すので、境界の近くにひずみが生じる。実際、単一のパラジウム微粒子にX線を当て、回折した波から結晶の変位を復元した研究では、水素化の前から欠陥の周囲にひずみがあり、相変化の途中で分布が変わる様子が調べられている。{strain}",
+    "同じ重さの板を同じ電流で処理しても、板を作るときの圧延や焼きなましで欠陥の分布が違えば、水素の入り方まで同じとは限らない。そこで、気体の流量と同時に回折ピークの位置と形を追う。ピークが二つに分かれたら、一つの平均格子定数で水素量を読んでよいかを考え直す。熱の変化が水素の出入りに伴うのかを調べるにも、金属の履歴が要る。",
+    "## 1 Wの差を温度計で見分けるには",
+    "さて、冷却水に戻ろう。流れが定常で、水が沸騰せず、比熱を一定と見なせるなら、水が毎秒持ち去る熱は次の式で求められる。",
+    "=flowHeat",
+    "左辺は水が運び去る熱の流れをWで表す。右辺のṁは毎秒流れる水の質量、cは定圧比熱、ΔTは出口と入口の温度差だ。流量を毎秒1.00 g、比熱を1 g当たり1 Kにつき4.18 Jと置く。10 Wをすべて水が受け取れば、温度差は約2.39 K。11 Wなら約2.63 Kだ。二つの条件を分けるのは、わずか約0.24 Kの違いだ。{cp}",
+    "@waterflow",
+    "流量を2倍にすると、同じ熱が2倍の水に分配されるので、1 Wに相当する温度差は半分になる。一方、入口と出口の温度計のずれが一定なら、流量を増やしてもずれは半分にならない。たとえば出口の温度計だけが0.10 K高く出れば、毎秒1 gでは約0.42 W、毎秒2 gでは約0.84 Wも熱を多く見積もる。条件を変える方向を、誤差の特徴から選べる。",
+    "ただし流量を変えると、容器の壁から室内に逃げる熱も変わり得る。そこで電極の位置に既知の電力を消費する抵抗器を置き、流量ごとに、与えた電力と温度差の関係を調べる。10 Wの一点に合わせるだけでなく、前後の数点で確かめ、実験後にも繰り返す。取り付け位置や液面の高さが変わっただけで関係が動くなら、実験前の換算式を使い続けることはできない。{callisto}",
+    "二本の温度計を同じ水槽に入れたときに読みに差がないことと、装置に入れた熱をすべて測れることも別だ。前者は温度計どうしの比較、後者は装置全体の校正である。目盛りが細かい温度計を選ぶだけでは、配管や導線に沿って逃げた熱は戻ってこない。",
+    "## 中性子を数えると、熱の見積もりはどう変わるか",
+    "熱量計に原因が見当たらなくても、差の1 Wにまだ反応の名前は付かない。ここで考える順序を逆にする。原因を一つ仮定して、それが正しいとすれば、熱量計以外の装置に何が見えるかを計算するのだ。",
+    "二つの重水素の原子核が融合する通常の反応には、主な出口が二つある。ヘリウム3と中性子が出る反応では3.27 MeV、三重水素と陽子が出る反応では4.03 MeVが放出される。MeVは百万電子ボルト。ここでは二つの経路が半分ずつ起こると仮定し、反応1回当たりの平均放出エネルギーを3.65 MeVとする。{dd}",
+    "@branches",
+    "電子ボルトをジュールに直すと、1回当たりのエネルギーは約5.85×10⁻¹³ Jになる。反応の総出力をP、平均放出エネルギーをQ、中性子が出る割合をbとすれば、毎秒生まれる中性子の数は次のようになる。{si}",
+    "=neutronRate",
+    "左辺は中性子の発生率だ。Pに1 Wを代入すれば、反応は毎秒約1.71兆回。その半数で中性子が生じるので、毎秒約8,500億個になる。ここでいう1 Wは、核反応が毎秒1 Jのエネルギーを放つという意味だ。中性子が装置を飛び出してエネルギーを外に運ぶなら、熱量計が受け取るのは一部にすぎない。同じ1 Wを熱として測るには、仮定した反応がさらに多く必要になる。",
+    "もちろん、放出された中性子がすべて検出器に入るわけではない。試料から見て検出器が占める角度、途中での散乱、検出器に入った中性子が信号を生む確率が効く。既知の線源を使って、発生から記録までを含む効率を調べる。反応を起こさないときの計数の揺らぎも測る。こうして初めて、検出できなかったという記述を、発生率の上限に読み替えられる。{lewis}",
+    "## 15％の増加と、1 Wの隔たり",
+    "2025年に発表された実験では、パラジウム板の片面に重水素イオンを打ち込んだ。イオンを加速するため、標的には真空容器に対してマイナス30 kVの電圧をかけた。板の反対側には電解液があり、電気化学的に重水素を補給できる。補給を始める前から、すでに核融合による中性子が出ていた。{beam}",
+    "この実験で比較したのは、ビームの有無ではなく、重水素の補給の有無だ。三枚の標的について、補給の前後で中性子の発生率がそれぞれ一定に近づいたところを比べてみよう。{beam}",
+    "@targets",
+    "一枚目は毎秒135.5個から156.7個へ。差の21.2個を補給前の135.5個で割ると15.6％になる。同じ計算で二枚目は11.4％、三枚目は18.5％だ。三つの増加率を単純平均すると15.2％となり、論文が報告した（15 ± 2）％の増加と対応する。三枚の間にある差は、一枚ずつの測定値の最後の桁をどれほど精密に決めても消えない。{beam}",
+    "では、一枚目で増えた毎秒21.2個を先ほどの式で反応の出力に換算するとどうなるか。中性子一つにつき平均で二回の反応だから、約2.5×10⁻¹¹ Wだ。熱を直接測った値ではない。冒頭の1 Wと比べると、約400億分の1にすぎない。",
+    "2026年には、パラジウムやチタンを使い、入射する重水素のエネルギーをさらに下げた実験が報告された。研究グループは、重心系で2 keVを下回る領域で、入射粒子当たりの反応数が予想どおりには下がらず、ほぼ一定になったと報告した。一方、ビームを止めて電気化学的な補給だけを行った対照実験では、対象としたエネルギー域に、背景を超える陽子や中性子の信号は認められなかった。{low}",
+    "金属板全体の温度と、飛び込む一個のイオンが持つ運動エネルギーは別の量だ。「常温の金属で核融合が起きた」とだけ書くと、反応を起こすために外から何を与えたかが抜け落ちる。",
+    "## 実験を終えたとき、何が元に戻ったか",
+    "電気分解だけで余分な熱を得たという報告はどうなったのか。2019年、グーグルが支援した共同研究は、調べた条件では常温核融合の証拠を得られなかったと発表した。2026年9月に技術報告書を公開したプロジェクト・カリストも、1989年の実験を基に条件を変えたものを含め、40回を超える追試を行った。元の報告には再現に必要な情報がすべて残っていたわけではない。{google callisto}",
+    "同プロジェクトの別の60日間の実験では、ほとんどの電解槽でパラジウム原子100個当たり80個を超える重水素を保っても、定常時の熱出力と電気入力の比はほぼ1だった。途中で出力が大きく見えた場面について、研究チームは電力の集計や気体の再結合で説明している。この結果は、重水素を多く入れさえすれば過剰熱が出るという見方に制約を与える。一方、材料も加熱方法も異なる実験の結果までは決めない。{callisto}",
+    "冒頭の電解槽をもう一度見よう。通電前から記録を取り、電源を切ったあと、冷却水の温度が元に戻るまで測る。気体を回収し、金属に残った水素も調べる。温度だけでなく物質の出入りまでそろえて、一巡の電気入力と回収した熱を比べたい。1 Wの差が一日続けば86.4 kJになる。その差が運転を繰り返すたびに積み上がるか、初回だけで消えるかが最初の分かれ目だ。",
+    "熱が残れば、次に問うのは、その量を説明できるだけの反応生成物が同じ時間に現れたかどうかだ。熱量計の記録と粒子の記録を同じ時間軸に置く。こうして見ると、1989年の発表に戻ってまず読みたいのは、装置の最高温度ではない。二人がどの時間帯に何を測り、どの量を計算で補って、余分な熱が出たと判断したのかである。"
+  ],
+  "en": [
+    "## Ten watts in, eleven out",
+    "A metal plate sits in a small electrolysis cell on a lab bench. The power supply reads 10 W. Water circulating around the cell carries away 11 joules every second, or 11 W. Has the metal produced an extra watt? Switch off the power. For a while the cell will still warm the water. Would we attribute that heat to an unknown reaction too?",
+    "These are hypothetical readings. Their meaning depends on when we start and stop the clock and where we draw the boundary around the apparatus. An electric kettle gives off heat long after we unplug it. Compare the heat leaving the kettle with the electrical power entering through the cord at that instant, and output exceeds input.",
+    "A cell is trickier than a kettle because it can store electrical work in forms other than a rise in temperature. Bubbles leave the electrodes while an invisible quantity of hydrogen enters the metal. Switching off the current does not restore the original water and pristine plate. What else besides a thermometer would tell us where the energy went?{callisto}",
+    "@boundary",
+    "Trace the dashed line. Wires, water pipes and a gas outlet all cross it. Let the gases escape or let them recombine inside the cell and the cooling water will collect different amounts of heat. Counting the exits separates two questions at the heart of the cold fusion debate. Was there excess heat? If so, what reaction produced it?",
+    "## Where did the bubbles go?",
+    "Collect the hydrogen and oxygen from electrolysis separately and they can release heat when they react later. At 25 °C and constant pressure, forming one mole of ordinary liquid water from hydrogen and oxygen in their standard states releases about 286 kJ. This is the negative of the standard enthalpy of formation of water. Heavy water requires a different value.{water}",
+    "Suppose gases collected earlier slowly recombine to form 0.23 g of water in an hour. At a molar mass of 18.0 g/mol, that is about 0.0128 mol. Divide the 3.65 kJ released by 3,600 seconds and the result is close to one watt. A change in liquid inventory small enough to overlook could match the difference on the bench.",
+    "This does not mean recombination always adds excess heat. Imagine a sealed apparatus in which water splits and then reforms. Once temperature, pressure and composition have returned to their starting values, the heat recovered during recombination must be set against the electrical work done earlier. The cycle does not supply net energy indefinitely.",
+    "How could this affect a measurement? Suppose we assume that all the gas escapes and subtract its energy from the electrical input when predicting the heat output. Some gas actually recombines inside the apparatus. The calorimeter picks up heat that the calculation excluded. Move the recombination catalyst outside the calorimeter and much less of that heat reaches the cell jacket.{analysis callisto}",
+    "A flow meter on the gas outlet lets us compare the amount collected with the amount predicted from the charge passed. But some hydrogen entered the electrode without forming gas. Ascribing the entire shortfall to recombination would ignore what the metal took up.",
+    "## An entrance into the metal",
+    "In 1989 Martin Fleischmann and Stanley Pons chose palladium as the cathode for electrolysis of heavy water. An ordinary hydrogen nucleus is a single proton. A deuterium nucleus contains a proton and a neutron. The idea was to concentrate deuterium from heavy water inside the metal. The pair attributed heat they reported in this system to fusion. Around the same time, Steven Jones and colleagues reported a weak neutron signal. From the outset the two groups were measuring different quantities.{fp jones}",
+    "Palladium atoms form a face-centred cubic lattice. Place an atom at each corner of a cube and at the centre of each face. The centre of the cube is vacant, equidistant from the centres of the six faces. Hydrogen can occupy this interstitial site. Join the six neighbouring atoms and the resulting octahedron explains the name of the site.{pd}",
+    "@interstitial",
+    "Hydrogen also changes the spacing between metal atoms. In palladium containing ordinary hydrogen, formation of the hydrogen-rich β phase can increase the lattice parameter by about 3.5%. A cube expanding uniformly by that fraction in every direction would grow to 1.035 cubed, or about 1.109 times its original volume. A few per cent in length translates into nearly 11% in volume. This estimate is for a free crystal, not a measurement of the whole electrode.{strain}",
+    "What happens when only a hydrogen-rich region within a particle tries to expand? The surroundings resist, producing strain near the boundary. Researchers used X-ray diffraction to reconstruct atomic displacements within a single palladium nanoparticle. They mapped strain around defects present before hydrogen uptake and followed its redistribution during the transformation.{strain}",
+    "Two plates of equal mass carrying the same current need not absorb hydrogen in the same way. Rolling and annealing can leave different defect populations. One could track diffraction peak positions and shapes alongside gas flow. If one peak splits into two, can a single average lattice parameter still tell us the hydrogen content? The history of the metal matters even when the immediate question is whether heat follows hydrogen uptake and release.",
+    "## How well can we resolve one watt?",
+    "Return to the cooling water. With steady flow, no boiling and nearly constant specific heat capacity, the rate at which the water removes heat is",
+    "=flowHeat",
+    "The left side is the heat removal rate in watts. On the right, ṁ is the mass of water passing each second, c its specific heat capacity at constant pressure and ΔT the outlet temperature minus the inlet temperature. Take a flow of 1.00 g/s and a heat capacity of 4.18 J per gram per kelvin. If the water collects all 10 W, its temperature rises by about 2.39 K. At 11 W the rise is about 2.63 K. Only 0.24 K separates the two readings.{cp}",
+    "@waterflow",
+    "Double the flow and the same heat is shared by twice as much water. The temperature difference corresponding to one watt halves. A fixed offset between the thermometers does not. If the outlet sensor reads 0.10 K high, the inferred power is high by about 0.42 W at 1 g/s and 0.84 W at 2 g/s. The way an error scales suggests which experimental condition to vary.",
+    "Changing flow can also change heat leakage through the vessel wall. Put a resistor of known power at the electrode position and measure temperature rise at each flow rate. Use several power levels on either side of 10 W and repeat after the experiment. If moving the heater or changing the liquid level alters that relationship, the original calibration no longer applies.{callisto}",
+    "Two thermometers agreeing in the same bath is not the same as an apparatus recovering all the heat supplied to it. The first check compares sensors. The second calibrates the entire system. Finer temperature resolution cannot recover heat lost along pipes or wires.",
+    "## What would a neutron detector see?",
+    "Even if we find no fault with the calorimeter, the extra watt still has no reaction assigned to it. Reverse the question. Assume one specific cause and predict what an instrument other than the calorimeter should see.",
+    "Ordinary fusion of two deuterons has two main branches. Helium-3 and a neutron carry away 3.27 MeV in one branch, tritium and a proton 4.03 MeV in the other. One MeV is a million electronvolts. For this estimate we give the branches equal weight, yielding an average of 3.65 MeV per reaction.{dd}",
+    "@branches",
+    "In joules, each reaction releases about 5.85 × 10⁻¹³ J on average. Let P be the total fusion power, Q the mean energy released per reaction and b the fraction of reactions producing a neutron. The neutron production rate is then{si}",
+    "=neutronRate",
+    "At one watt, about 1.71 trillion reactions would occur every second. Half of them would produce neutrons, about 850 billion per second. The watt here refers to the total energy released per second. If neutrons carry energy beyond the calorimeter, it captures only a fraction of the total. Recovering a full watt as heat would require even more reactions under these assumptions.",
+    "Only some neutrons reach a detector. The solid angle it subtends at the sample, scattering along the way and the probability of recording an incident neutron all matter. A known source can calibrate the overall efficiency from emission to recording. Measure fluctuations in the background count as well. Only then can a non-detection be converted into an upper limit on the production rate.{lewis}",
+    "## The gap between 15 per cent and one watt",
+    "In an experiment published in 2025, deuterium ions struck one side of a palladium foil. A bias of −30 kV relative to the vacuum chamber accelerated the ions. An electrolyte on the other side supplied additional deuterium electrochemically. Fusion was already producing neutrons before that supply was turned on.{beam}",
+    "The team switched on the extra supply of deuterium. Compare the neutron production rates for three targets after the rates had levelled off in each phase.{beam}",
+    "@targets",
+    "For the first target the rate rose from 135.5 to 156.7 per second. Divide the difference of 21.2 by the initial 135.5 and the increase is 15.6%. The corresponding increases for the other two targets are 11.4% and 18.5%. Their unweighted mean across all three is 15.2%, consistent with the 15 ± 2% reported in the paper. Measuring each individual rate to more decimal places would not eliminate the differences between targets.{beam}",
+    "What additional fusion power corresponds to those extra 21.2 neutrons per second? With two reactions per neutron on average, the estimate is about 2.5 × 10⁻¹¹ W. This is not a direct heat measurement. It is smaller than the watt in our example by a factor of about 40 billion.",
+    "In 2026 a team reported experiments with lower incident energies using palladium and titanium. Below a centre-of-mass energy of about 2 keV the yield per incident particle levelled off instead of declining as expected. In a control with electrochemical loading but no beam, the group saw no proton or neutron signal above background in the energy channels in question.{low}",
+    "The temperature of a metal foil and the kinetic energy of an incoming ion describe different things. Saying only that fusion occurred in a room-temperature metal leaves out what drove the reaction.",
+    "## What returned to its starting state?",
+    "What of reports that electrolysis alone produced excess heat? In 2019 a Google-funded collaboration reported no evidence for cold fusion under the conditions it investigated. Project Callisto, which released technical reports in September 2026, made more than 40 attempts to reproduce the 1989 work, including variants. Some details needed for an exact reconstruction were missing from the original accounts.{google callisto}",
+    "In a separate 60-day experiment the project maintained more than 80 deuterium atoms per 100 palladium atoms in nearly all cells, yet the steady ratio of heat output to electrical input stayed close to one. The team attributed apparent excursions to power accounting and gas recombination. This constrains the idea that high loading alone guarantees excess heat. It cannot settle the outcome of tests using different materials and heating methods.{callisto}",
+    "Return to the cell on the bench. Start recording before switching on and continue after shutdown until the water temperature returns to its starting value. Collect the gases and measure the hydrogen left in the metal. Compare electrical input with heat recovered over a full cycle, accounting for material flows as well as temperature. One extra watt sustained for a day amounts to 86.4 kJ. Does that difference accumulate with each cycle or disappear after the first?",
+    "If excess heat persists, do enough reaction products appear over the same interval to explain it? Put the heat and particle records on a common time axis. When we return to the 1989 paper, the first thing to look for is not the highest temperature. It is what the researchers measured, over which intervals, and what they had to calculate to infer excess heat."
+  ]
+}
