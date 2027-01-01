@@ -1,4 +1,3 @@
-import {memoryPreview,recordingNotice} from './recording-notice.mjs'
 import {introId,introTitle} from './routes.mjs'
 import {future,futureChapters,futureContents} from './future.mjs'
 import {mineralContents} from './mineral-index.mjs'
@@ -48,7 +47,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
       return `<${tag} class="series-cover upcoming ${section.id}"${open}>
         <div class="series-title">
           ${mark(section,i,index)}
-          <${h}>${t(section.title).replace(/(身近な製品の|AIは新材料を|日本の産業を)/,'$1<wbr>')}</${h}>
+          <${h}>${t(section.title).replace(/(身近な製品の|AIは新材料を|日本の産業を|記録デバイスと)/,'$1<wbr>')}</${h}>
           <p>${t(section.description)}</p>
           ${index?`<span class="open-series">${t('目次を見る')}${arrow}</span>`:''}
         </div>
@@ -75,7 +74,6 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
   const oldChapters=['prologue',...minerals.map(g=>g.id)].map(id=>legacy(id,first.id)).join('')
   const hub=`<main class="bussei-frame features hub">
     <header><h1>${choose('Features <span>特集</span>','Features')}</h1><p>${wrap(t('物質と社会のつながりを、データと図解で読み解きます。'))}</p></header>
-    ${recordingNotice(choose,href)}
     <div class="series-grid">${collections.map((s,i)=>banner(s,i,true)).join('')}</div>
     ${legacyLinks}
   </main>`
@@ -94,7 +92,7 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
       <nav class="jump-links" aria-label="${t('章から探す')}">
         ${groups[i].map((g,j)=>`<a href="#${g.id}">${chapter(j)} ${t(g.name)}</a>`).join('')}
       </nav>
-      ${section.id==='industry'?legacy('recording',memoryPreview.id,''):''}
+      ${section.id==='industry'?legacy('recording','memory',''):''}
       ${i===0?mineralContents(minerals,t,choose,href):''}
       ${body}
       <nav class="collection-nav lower" aria-label="${t('特集の目次')}">${links(true)}</nav>
@@ -144,7 +142,6 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
   const prizeSources=`<aside><h2>${t('データと出典について')}</h2><p>${t('章の構成とテーマの選定はBussei.jpによるものです。共同受賞の場合は、テーマに関連する功績に焦点を当てています。')}</p><p><a href="https://commons.wikimedia.org/wiki/File:AlfredNobel_adjusted.jpg">${choose('表紙写真　アルフレッド・ノーベルの肖像（1896年以前）','Cover photograph of Alfred Nobel, before 1896')}</a> · Gösta Florman / The Royal Library · Wikimedia Commons (public domain)</p></aside>`
   return {
     hub,
-    [memoryPreview.id]:recordingNotice(choose,href,true),
     numbers:`<main class="bussei-frame features numbers" id="library">
       <nav class="collection-nav"><a href="${home}">← ${t('特集一覧')}</a></nav>
       <div class="numbers-heading"><div><div class="series-mark"><strong>${choose('過去の特集','Past features')}</strong></div>

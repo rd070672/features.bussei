@@ -1,0 +1,180 @@
+{
+  "sources": {
+    "pixel": [
+      "https://research.google/blog/hdr-with-bracketing-on-pixel-phones/",
+      "Google Research · HDR+ with Bracketing on Pixel Phones (2021), Capture strategy"
+    ],
+    "umcp": [
+      "https://investors.micron.com/news/press-release/2020/Micron-Samples-the-Industrys-First-uMCP-Product-With-LPDDR5-to-Increase-Performance-and-Battery-Life-in-5G-Smartphones-03-10-2020/default.aspx",
+      "Micron · uMCP5 with LPDDR5, NAND and an onboard controller (10 March 2020)"
+    ],
+    "qlc": [
+      "https://www.kioxia.com/ja-jp/business/news/2026/20260128-1.html",
+      "キオクシア · QLC技術を採用したUFS 4.1のサンプル出荷（2026年1月28日）、注2～4",
+      "Kioxia · QLC UFS 4.1 samples (28 January 2026), notes 2–4 [Japanese]"
+    ],
+    "sram": [
+      "https://pages.hmc.edu/harris/class/e158/lect15-sram.pdf#page=6",
+      "D. Harris · SRAM, lecture 15, 6T cell and read operation, slides 6–9"
+    ],
+    "dram": [
+      "https://people.inf.ethz.ch/omutlu/pub/dram-retention-time-characterization_isca13.pdf",
+      "J. Liu et al. · An Experimental Study of Data Retention Behavior in Modern DRAM Devices, ISCA (2013), Figs. 2 and 7, §4.1"
+    ],
+    "cap": [
+      "https://patents.google.com/patent/US20260255618A1/en",
+      "Applied Materials · Liner to form composite high-k dielectric, US20260255618A1 (27 August 2026), DRAM electrodes"
+    ],
+    "hbm": [
+      "https://semiconductor.samsung.com/dram/hbm/",
+      "Samsung Semiconductor · High Bandwidth Memory, TSV stacking and bandwidth"
+    ],
+    "nitride": [
+      "https://www.mdpi.com/2072-666X/12/11/1297",
+      "W.-J. Jung & J.-Y. Park · Micromachines 12, 1297 (2021), §§1–2, charge-trap layer"
+    ],
+    "nand": [
+      "https://arxiv.org/pdf/1807.05140",
+      "Y. Luo et al. · Improving 3D NAND Flash Memory Lifetime by Tolerating Early Retention Loss and Process Variation, arXiv:1807.05140, §§3 and 4.3, Figs. 2 and 7"
+    ],
+    "ferro": [
+      "https://link.springer.com/article/10.1186/s40580-025-00520-2",
+      "H. Hwang et al. · Nano Convergence 12, 55 (2025), ferroelectric materials and device architectures"
+    ],
+    "mr": [
+      "https://www.imec-int.com/en/articles/novel-sot-mram-architecture-opens-doors-high-density-last-level-cache-memory-applications",
+      "imec · SOT-MRAM for high-density last-level cache memory, Fig. 1"
+    ],
+    "devices": [
+      "https://www.mdpi.com/2076-3417/11/23/11254",
+      "G. Molas & E. Nowak · Applied Sciences 11, 11254 (2021), OxRAM, PCM and STT-MRAM"
+    ],
+    "tape": [
+      "https://research.ibm.com/publications/barium-ferrite-particulate-media-for-high-recording-density-tape-storage-systems",
+      "IBM Research · Barium-ferrite particulate media for high-recording-density tape storage systems (2010)"
+    ],
+    "glass": [
+      "https://www.microsoft.com/en-us/research/publication/laser-writing-in-glass-for-dense-fast-and-efficient-archival-data-storage/",
+      "J. Allison et al. · Laser writing in glass for dense, fast and efficient archival data storage, Nature 650, 606–612 (2026)"
+    ],
+    "fefet": [
+      "https://www.kioxia.com/ja-jp/rd/technology/topics/topics-97.html",
+      "K. Suzukiほか · VLSI Symposium 2026, T9-2、キオクシア技術解説（2026年10月27日）、図3(a)",
+      "K. Suzuki et al. · VLSI Symposium 2026, T9-2, Kioxia technical report (27 October 2026), Fig. 3a [Japanese]"
+    ],
+    "wang": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9959327/",
+      "J. Wang et al. · Nanomaterials 13, 638 (2023), Figs. 2, 4–5, effects of charge trapping"
+    ]
+  },
+  "ja": [
+    "## シャッターを押す前の五枚",
+    "子どもが水たまりに飛び込む。水しぶきが上がった瞬間にスマホのシャッターを押す。あとで写真を拡大すると、水滴の向こうに、日陰にいた子どもの顔までよく写っている。この一枚に、指が画面に触れる前に撮った画像が五枚も使われていたとしたら、スマホはそれをどこに取っておいたのだろうか。{pixel}",
+    "グーグルがスマートフォン「Pixel」の撮影機能を解説した図に、こんな例がある。シャッターを押す前に露光時間を短くして五枚、押したあとに長くして一枚を撮り、位置を合わせて合成する。短い露光では明るい水滴が白く飛びにくい。長い露光では、暗い顔からも多くの光を集められる。被写体が動けば二つの像がずれるので、合成にはどの部分をどのコマから使うかという判断も要る。{pixel}",
+    "撮影前の像を使えるのは、少し前までさかのぼれるように、画像を一時的に取ってあるからだ。その場所をバッファという。古いコマを順に新しいコマで置き換えれば、何分もカメラを構えていても、直前の数枚に必要な場所は増えない。一方、気に入って保存した一枚が、次の撮影のたびに消えては困る。{pixel}",
+    "撮影が終わり、端末への保存を確かめてからスマホの電源を切る。翌朝、通信を切ったまま写真を開いてみよう。昨日の合成に使った途中の計算結果を失っても、写真は開ける。残す必要があったのは、完成した画像をもう一度取り出し、画面に描くのに必要な情報だ。",
+    "@photo-path",
+    "カメラから保存先までの途中で、画像の中身も変わる。数値に変えた光の強さをもとに位置を合わせ、色や明るさを調整し、画像を圧縮する。処理の途中で読み書きするデータの量と、最後にファイルとして保存する量は違う。シャッターの前後に何枚撮るかも撮影モードで変わる。{pixel}",
+    "## 一つの部品に、二つのメモリ",
+    "スマホを分解したら、作業用と保存用の部品を一つずつ指させるだろうか。マイクロンが2020年にサンプル出荷を発表した部品には、作業用のLPDDR5と、保存用のNANDフラッシュ、それに保存を管理する制御回路が同じパッケージに入っている。箱が一つでも、中で情報を保つ仕組みは二つある。先ほどのPixelの部品を特定したわけではない。{umcp}",
+    "LPDDRは、消費電力を抑える工夫をしたDRAMの一種だ。これに対して、スマホの仕様表で見かけるUFSはフラッシュメモリと制御回路を使う記憶装置の規格だ。例えば「メモリ8 GB、ストレージ256 GB」という表示なら、前者はアプリや画像処理の作業場所、後者は写真やアプリを電源を切っても残しておく場所を指す。二つを足して写真の保存容量にすることはできない。{umcp qlc}",
+    "では、作業場所はどれほど要るのか。縦横に並ぶ画素の総数をN、画素当たりのビット数をb、コマ数をnとする。値を隙間なく並べたときのデータ量Dをバイトで求めよう。ここでは撮像素子の一つの画素から値を一つだけ読む。",
+    "=payload",
+    "4000×3000画素で、値が12ビットなら、一枚は1800万バイト、十進の単位で18 MBになる。六枚分なら108 MBだ。12ビットの値を一つずつ16ビットの枠に入れると、同じ画素数、同じ階調数のまま144 MBに増える。空いた4ビットに新しい景色が写るわけではない。計算の都合で値の並べ方を変えただけで36 MBもの差がつく。",
+    "しかも、先に届いた部分から計算して場所を空ければ、全コマを同時に置く必要はない。逆に、位置合わせの途中で別の画像を何枚も作ると、作業場所は増える。実機で確かめるには、処理ごとにどれだけの領域を確保し、いつ手放したかを時間軸上に並べる。同時に使う量が最大になる時刻を探すのだ。",
+    "## 同じ電子を、どこに閉じ込めるか",
+    "DRAMもNANDも電荷を使う。それなら、どうして片方だけが電源を切った翌朝にも読めるのだろう。二つの素子の断面を比べてみると、電子が出入りする道に違いがある。{dram nitride}",
+    "@charge-cells",
+    "DRAMで1ビットを記憶するセルには、二枚の電極の間に電気を通しにくい誘電体を挟んだキャパシタがある。トランジスタをオンにして電極に電荷を送り、オフにして切り離す。もう一度オンにすると、その電極は同じ列のセルに沿って延びる配線につながる。これが読み出しに使うビット線だ。{dram}",
+    "読み出す直前のセル側の電位をVₛ、ビット線の電位をVᵦとする。両者の電気容量をそれぞれCₛ、Cᵦとし、反対側の電極の電位は固定する。読み出す前後のビット線の電位差をΔVと書く。つないだ直後に電荷が逃げず、増幅回路が働く前に両者が同じ電位になるとすれば、電荷の保存からビット線の電位変化が求まる。{dram}",
+    "=share",
+    "ビット線の容量をセルの9倍、初めの電位差を0.5 Vと仮定すると、配線に現れる変化は50 mVだ。配線の容量を保ってセルの容量だけが半分になると、変化は約26 mVまで小さくなる。セルに十分な電圧を書き込めても、読み出す瞬間に信号が小さくなるのだ。回路はこのわずかな差を増幅し、判定した値をセルに書き戻す。{dram}",
+    "基板の上で一つのセルが占める面積を小さくしながら、この信号を保ちたい。そこで電極を立体的にして向かい合う面積を稼ぎ、誘電率の高い膜を挟む。2026年に公開された米国の特許出願には、窒化チタンの電極に酸化ジルコニウムとごく薄い酸化アルミニウムを重ねる構成が記されている。薄い膜で隣の電極との間を絶縁できるかが、容量と並ぶ設計上の課題になる。{cap}",
+    "読み出さずに置いても、オフにしたトランジスタや絶縁膜を通って少しずつ電荷が移る。判別できるうちに読み、電荷を補うのがリフレッシュだ。どこまで間隔を空けられるかを調べるには、既知の値を書いたあと、補給を休む時間を少しずつ延ばし、最初に読み間違えるセルを探せばよい。{dram}",
+    "## 温度が10度上がると、待てる時間はどう変わるか",
+    "リウらは、五つのメーカーのDDR3チップ計248個でデータの保持を調べた。温度の影響を詳しく追ったのは、そのうち温度センサーを備えた一つの型番の製品群だ。50 ℃で保持の限界を観測できたセルに着目し、複数の書き込みパターンと繰り返し試験のうち、各温度で最も短い保持時間を採った。{dram}",
+    "同じセルの50 ℃での値を基準にすると、温度が上がるにつれて、保持時間の比の分布が短い側に動いた。論文の図7では、セルが最も多く集まるところと、時間の短い側の裾を別々に近似している。温度TからΔTだけ上がったときの保持時間tの比を、著者らが求めた温度係数kを使って近似する。{dram}",
+    "=retention",
+    "温度差を10 Kとし、分布の山で求めた係数0.0498 K⁻¹を入れると、保持時間は元の約61％になる。裾の係数0.0625 K⁻¹なら約54％だ。例えば初めに100ミリ秒待てたと仮定すれば、それぞれ61ミリ秒と54ミリ秒。次の補給まで60ミリ秒待つ設計なら、二つの見積もりで合否が分かれる。{dram}",
+    "この数字はスマホ用DRAMの動作保証値ではない。試験を繰り返すと、同じセルでも保持時間が変わることがある。隣にどの値を書いたかでも違う。温度を一つに決めて一度だけ測った結果から、安全に待てる時間を決めにくいのはこのためだ。電源を切れば、そもそも補給も判定も続けられない。{dram}",
+    "## 翌朝、何を手掛かりに写真を読むのか",
+    "電荷を捕まえる方式の3次元NANDでは、窒化シリコンなどの絶縁膜そのものが電子の居場所になる。原子の結合の乱れなどによって、電子が周りへ自由に動き回れないエネルギー状態が生じる。これをトラップという。書き込むときは強い電場をかけ、薄い絶縁層を電子がトンネル効果で通り抜けてトラップに入るようにする。{nitride nand}",
+    "電圧を取り去ると電子が障壁を越えたり、通り抜けたりする頻度が下がる。閉じ込めた負電荷は、近くの半導体に電子を呼び寄せるゲート電圧の働きを弱める。電子を多く捕まえたセルほど、同じ電流を流すのに高いゲート電圧が要る。この電圧の目安がしきい値だ。保存した電子を一つずつ取り出さずに、電流が流れるかどうかを調べて読める。{nitride nand}",
+    "キオクシアは2026年1月、一つのセルに4ビットを記録するQLC方式のUFS 4.1製品でサンプル出荷を始めた。4ビットには16通りの組み合わせがある。これを、しきい値の低い方から高い方まで、16の範囲に分けて記録する。同じ広さの電圧範囲に8通りを並べるときに比べて、一つの範囲に割ける幅は均等割りなら半分になる。{qlc}",
+    "実際には同じ値を書いたセルのしきい値にも幅がある。時間とともに隣の分布に裾がかかれば、境界をどこに置いても読み間違いが残る。そこで、少し余分な情報も一緒に書いておき、読み出した列に含まれる誤りを訂正する。目の前の写真に乱れが見えないとき、セルではどの程度のずれが起きているのだろうか。{qlc nand}",
+    "ルオらは3次元NANDに既知のデータを書き、訂正前に読み違えたビットの割合を20 ℃で追った。書き込みと消去を1万回繰り返した試料では、書き込みの7分後から約3時間後までに誤り率が約一桁増えた。そこからさらに一桁増えるのは、書き込みから約11日たった頃だった。初めの数時間に見た変化を一定の速さで翌年まで延ばすと、大きく見誤る。{nand}",
+    "この実験は一つのセルに2ビットを記録する世代のもので、先ほどの4ビットの製品とは異なる。誤り率が十倍という結果から、写真が十枚に一枚消えるともいえない。ファイルの破損を見積もるには、誤りが一か所に集中するか、訂正できる範囲に収まるか、制御回路が読み直すときに判定の境界を変えられるかまで知る必要がある。{nand qlc}",
+    "## 写真を開く速さと、残せる長さ",
+    "写真を開き、二本の指で引き伸ばす。指の動きに合わせて何度も使う数値は、演算回路のすぐ近くに置きたい。そこでは、二つの回路が互いの出力を受けて電圧の高低を保つSRAMが活躍する。一方、サーバーで一度に大量の画像を分類する場合には、DRAMを積み、チップを貫く多数の配線でつないだHBMを使う例がある。積み重ねて変えたのは、主に一度に運べる情報量だ。{sram hbm}",
+    "@device-map",
+    "では、運べる量を二倍にすれば、いつでも半分の時間で写真が出るのか。一度に運ぶデータ量をDバイト、転送中の速さをBバイト毎秒とする。転送前に毎回τ秒だけ待つとすれば、所要時間tは次のように表せる。",
+    "=transfer",
+    "@photo-time",
+    "18 MBを毎秒1 GBで運ぶなら転送に18ミリ秒かかる。待ち時間を2ミリ秒と仮定すると計20ミリ秒。毎秒2 GBに増やしても計11ミリ秒かかる。小さなサムネイルを何枚も別々に呼び出すときは、わずかずつでも繰り返す待ち時間が効いてくる。機器の性能を比べるなら、データ量を変えて所要時間を測り、直線の傾きと切片を別々に調べたい。",
+    "その反対に、一度預けたあとは何年も開かない写真なら、どんな材料に残せるだろう。2026年にアリソンらが発表した実験では、一辺120 mm、厚さ2 mmのガラスの内部に、レーザーで301層にわたって情報を書き込んだ。報告された容量は4.8 TBだ。別にホウケイ酸ガラスで行った加速劣化試験から、記録が1万年を超えて持つ可能性も示された。{glass}",
+    "ただし、加速試験で追ったのはガラスの中の微小な記録点だ。光学装置をどう残すか、点の並びをどうやって元の画像に戻すかは別に考える必要がある。端末でも長期保管庫でも、材料に痕跡が残ることと、写真として読み出せることの間には、いくつもの段階がある。{glass}",
+    "## しきい値が動いても、分極は動かない",
+    "最後に、読み出しの手掛かりが一つでは足りなかった実験を見てみよう。強誘電体の結晶では、外から電場をかけなくても、正と負の電荷の中心がずれている。そのずれに由来する分極の向きを電場で反転させ、電場を切ったあとも残る二つの状態を使い分けるのが強誘電体メモリだ。{ferro}",
+    "例えば、チタン酸ジルコン酸鉛（PZT）を使ったキャパシタ型のFeRAMでは、分極を反転させたときに外部回路を流れる電荷を調べる。酸化ハフニウム（HfO₂）系の強誘電膜をトランジスタのゲートに組み込むFeFETなら、分極が半導体に及ぼす電場を通じて、しきい値の違いを読める。だが、しきい値を変える働きは、先ほどNANDの絶縁膜でも見た。{ferro wang}",
+    "@readout",
+    "キオクシアの鈴木らは、積層したFeFETで、他のセルを読む際にかかる電圧の影響を調べた。8 Vのパルスを100回加えた段階で、分極量に変化が見えないのに、しきい値はすでに動いていた。さらに1000万回まで繰り返す過程では分極反転も観測された。初期のずれをすべて分極の変化に帰すと、肝心の百回目の観測を説明できない。{fefet}",
+    "ワンらは、ハフニウムとジルコニウムを含む酸化膜を使った別のFeFETで、消去パルスの幅を10マイクロ秒に固定し、電圧を変えた。書き込み後と消去後のしきい値の差は、消去電圧の絶対値が4.5 Vを超えると、かえって小さくなった。捕獲された電荷が分極の効果を打ち消すという解釈だ。この電圧はその試料の結果で、積層した素子にそのまま当てはめることはできない。{wang}",
+    "二つの効果を見分けるために、温度とパルスの回数をそろえ、最後のパルスから読むまでの時間だけを変えてみたい。分極の反転に伴う電荷が一定のまま、しきい値だけが戻れば、捕まっていた電荷が抜けた可能性がある。温度を変えて、戻るまでの時間がどう伸び縮みするかも手掛かりになる。両方が動くなら、分極の向きが元に戻る過程も調べる。測る量をもう一つ増やして初めて、材料のどこを変えるべきかが見えてくる。{fefet wang}",
+    "では、水しぶきの写真はどこに残ったのか。端末に保存し終えた一枚は、電源を切った間、NANDの多くのセルに分かれて残る。翌朝、しきい値の違いを読み、誤りを訂正し、画像を展開すると、作業用のメモリに再び水滴の明るさが並ぶ。昨日の五枚をずっと覚えておく必要はなかった。"
+  ],
+  "en": [
+    "## Five frames before the shutter",
+    "A child jumps into a puddle. You tap the shutter just as the water flies up. Zoom in later and you can see the child's face in the shade behind the bright spray. Suppose that single picture drew on five frames taken before your finger touched the screen. Where did the phone keep them?{pixel}",
+    "Google illustrates one way its Pixel phones put a photograph together. In this example the camera takes five short exposures before the tap and one longer exposure afterwards. The short exposures preserve detail in the brightest droplets. A longer exposure collects more light from the face in shadow. If the child moves, the images will no longer line up. The software must align the frames and decide which parts of each one to use.{pixel}",
+    "To reach back in time, the camera needs somewhere to keep recent frames. That temporary store is a buffer. Let each incoming frame take the place of the oldest and the space needed for the last few frames stays the same, even if you spend minutes lining up the shot. You would hardly want the next photograph to displace one you chose to keep.{pixel}",
+    "Wait until the phone has saved the picture locally, then switch it off. The next morning, open the photo while the device is still offline. It makes no difference that the intermediate results of yesterday’s calculations are gone. What had to survive was enough information to retrieve the finished image and draw it on the screen again.",
+    "@photo-path",
+    "The image itself changes along the way. The phone aligns the frames using digital measurements of light, adjusts colour and brightness and compresses the result. The amount of data read and written along the way differs from the size of the final file. Even the number of frames on either side of the shutter press depends on the camera mode.{pixel}",
+    "## Two memories in one package",
+    "If you took the phone apart, could you point to one component for processing and another for storage? In 2020 Micron announced samples of a single package containing LPDDR5 for working memory, NAND flash for storage and a storage controller. One package can house two distinct ways of retaining information. This example tells us nothing about who supplied the components in the Pixel.{umcp}",
+    "LPDDR is a low-power form of dynamic random-access memory, or DRAM. UFS, another abbreviation on phone specification sheets, is a standard for storage devices that combine flash memory with a controller. In a phone advertised with 8 GB of memory and 256 GB of storage, the first figure describes workspace for apps and image processing. The second describes space for photos and apps that survive a shutdown. You cannot add the two to find how many photos will fit.{umcp qlc}",
+    "How much room might a burst take up? Let N be the number of pixels in a frame, b the number of bits per pixel and n the number of frames. Assume one sample per sensor pixel. Pack the samples together without gaps and we can calculate the data volume D in bytes.",
+    "=payload",
+    "At 4,000 by 3,000 pixels and 12 bits per sample, one frame occupies 18 million bytes, or 18 MB in decimal units. Six take up 108 MB. Put each sample into a 16-bit slot and the total rises to 144 MB for exactly the same pixels and tonal resolution. The four spare bits capture nothing new about the scene. A choice about how to lay out numbers for processing has cost 36 MB.",
+    "A pipeline that processes the first part of a frame as it arrives can release space before all six frames arrive. Conversely, creating several intermediate images during alignment can drive the peak higher. To measure the real requirement, trace the allocation and release of each block of memory. Look for the instant when the most bytes are in use together.",
+    "## Two ways of confining electrons",
+    "Both DRAM and NAND use electric charge. Why should only one remain readable after a night without power? Look at how electrons get into and out of the two cells.{dram nitride}",
+    "@charge-cells",
+    "A DRAM cell stores one bit in a capacitor consisting of two electrodes separated by an insulating material, the dielectric. A transistor turns on to let charge flow to an electrode and off to isolate it. Turn it on again and the electrode connects to a wire running along a column of cells. That wire is the bitline used to read the cell.{dram}",
+    "Call the initial potentials of the storage node and bitline Vₛ and Vᵦ and their capacitances Cₛ and Cᵦ. Hold the opposite electrodes at fixed potentials. We want the change ΔV in bitline potential. Suppose no charge escapes as the two nodes come to a common potential, before the sense amplifier takes over. Conservation of charge then gives the following result.{dram}",
+    "=share",
+    "Suppose the bitline has nine times the capacitance of the cell and their initial potentials differ by 0.5 V. The signal on the wire is just 50 mV. Halve the cell capacitance while keeping the bitline unchanged and the signal falls to about 26 mV. Even a full voltage swing at the cell can leave the reader with very little to go on. The sense amplifier amplifies the difference and restores the value to the cell.{dram}",
+    "How can a smaller footprint still deliver a readable signal? Extending the electrodes vertically preserves facing area. A dielectric with a high permittivity helps too. A US patent application published in 2026 describes a stack of zirconium oxide and an ultrathin layer of aluminium oxide on a titanium nitride electrode. Maintaining insulation across a narrow gap matters just as much as achieving a large capacitance.{cap}",
+    "Even when nobody reads the cell, charge can leak through the transistor in its off state or through the insulating film. Reading and restoring the value while it is still distinguishable is called refresh. To see how long a cell can wait, write a known pattern and progressively extend the pause between refreshes. Which cell gives the first wrong answer?{dram}",
+    "## How much time does a ten-degree rise cost?",
+    "Jamie Liu and colleagues studied retention in 248 DDR3 chips from five manufacturers. For the temperature study they used just one family of modules equipped with temperature sensors. They followed cells that had exhibited a failure at 50 °C. At each temperature, they took the shortest retention time observed for each cell across data patterns and repeated tests.{dram}",
+    "Dividing each time by the value for that cell at 50 °C showed how the distribution shifted towards shorter times as the modules warmed. Figure 7 in their paper fits the peak of the distribution and its short-time tail separately. Using their temperature coefficient k, we can approximate the ratio of retention times t for a rise of ΔT from temperature T.{dram}",
+    "=retention",
+    "For a rise of 10 K, the coefficient at the peak, 0.0498 K⁻¹, gives about 61% of the original retention time. At the tail, 0.0625 K⁻¹ gives about 54%. Starting from a hypothetical 100 milliseconds in each case leaves 61 and 54 milliseconds. A design that waits 60 milliseconds between refreshes would pass one estimate and fail the other.{dram}",
+    "These numbers carry no guarantee for mobile DRAM. The same cell can give different retention times on successive runs. The pattern written to nearby cells can also make a difference. A single measurement at a single temperature gives a poor basis for choosing a safe interval. Power down the phone and even the circuits that sense and restore the bits are out of action.{dram}",
+    "## How the phone reads yesterday’s picture",
+    "In charge-trap 3D NAND, the electrons reside in an insulating film such as silicon nitride. Local variations in atomic bonding can give rise to energy states in which electrons have little freedom to move. These states are called traps. During programming, a strong electric field allows electrons to tunnel through a thin insulating layer into the traps.{nitride nand}",
+    "Once the voltage is removed, electrons are much less likely to cross the barrier or tunnel back through it. Trapped negative charge works against the gate voltage that draws electrons into the nearby semiconductor. With more electrons trapped, the gate needs a higher voltage to produce a given current. That voltage provides a measure of the threshold. Testing whether current flows lets the device read the cell without removing the stored electrons one at a time.{nitride nand}",
+    "In January 2026 Kioxia began sampling UFS 4.1 devices with quad-level cell flash. A QLC stores four bits. There are sixteen possible four-bit combinations, each assigned a range of threshold voltages. Divide a fixed voltage span into sixteen equal ranges instead of eight and each range is only half as wide.{qlc}",
+    "Even cells programmed to the same value have a spread of thresholds. Once the tails of adjacent distributions overlap, no single boundary can separate the two perfectly. The controller writes extra information so it can correct errors when it reads the bits back. How much can change at the cell level while the picture still looks flawless?{qlc nand}",
+    "Yixin Luo and colleagues wrote known data to 3D NAND and tracked the fraction of bits read incorrectly before correction at 20 °C. In a sample subjected to 10,000 program and erase cycles, that fraction rose by roughly an order of magnitude between the first measurement at seven minutes and about three hours after programming. A second tenfold rise took until about day eleven. Extrapolating the early rate of change over a year would be seriously misleading.{nand}",
+    "The researchers tested a generation storing two bits per cell. Kioxia’s device stores four. Nor does a tenfold rise in raw errors mean that one photo in ten will disappear. To predict file corruption, we would need to know whether errors cluster, how many the code can correct in each block and whether the controller can adjust the decision boundaries on a second read.{nand qlc}",
+    "## Quick to open, or safe for decades?",
+    "Open a photo and spread two fingers to zoom in. Some numbers will be used over and over as your fingers move. It pays to keep them close to the processor. Static RAM, or SRAM, does this with two circuits that feed their outputs back to one another to sustain high and low voltages. A server sorting images in large batches may use high bandwidth memory, or HBM. It stacks DRAM dies and connects them with many conductors passing through the silicon. This changes how much data can travel in parallel.{sram hbm}",
+    "@device-map",
+    "Will doubling the transfer rate halve the time it takes to see the photo? Let D be the number of bytes to move and B the sustained rate in bytes per second. If each transfer begins after a fixed wait of τ seconds, we can calculate the total time t.",
+    "=transfer",
+    "@photo-time",
+    "Moving 18 MB at 1 GB per second takes 18 milliseconds. Allow two more milliseconds for the wait and the total is 20. At 2 GB per second it still takes 11 milliseconds. Requesting many tiny thumbnails separately can make those short waits add up. Try measuring elapsed time for several payload sizes. The slope of the line and its intercept tell different stories.",
+    "What if you put a photograph away and do not open it for years? In an experiment published in 2026, James Allison and colleagues used a laser to write 301 layers of data inside a square of glass 120 mm on a side and 2 mm thick. They reported a capacity of 4.8 TB. In a separate accelerated ageing test on borosilicate glass, the results suggested that the marks could last more than 10,000 years.{glass}",
+    "The ageing test tracked individual marks inside the glass. Keeping the optical equipment available and preserving the instructions for turning an array of marks back into an image pose separate problems. On a phone or in an archive, several steps stand between a physical trace and a picture we can see.{glass}",
+    "## The threshold moved. Did the polarization?",
+    "One experiment shows why a single electrical signal can mislead us. In a ferroelectric crystal, the centres of positive and negative charge can be displaced even in the absence of an applied field. An electric field can reverse the resulting polarization. Ferroelectric memories exploit two states that persist after the field is removed.{ferro}",
+    "In a capacitor-based FeRAM using lead zirconate titanate (PZT), the reader measures the charge that flows through an external circuit when polarization reverses. A ferroelectric transistor, or FeFET, can use a film based on hafnium oxide (HfO₂) in its gate. Polarization affects the field in the semiconductor, so the reader can distinguish the states by their threshold voltages. We have already seen another way of shifting a threshold in the insulating layer of NAND.{ferro wang}",
+    "@readout",
+    "K. Suzuki and colleagues at Kioxia investigated the voltage that stacked FeFETs experience when a neighbouring cell is read. After 100 pulses of 8 V, the threshold had already shifted with no detectable change in polarization. As the team extended the sequence to ten million pulses, they also observed polarization switching. Attributing the entire initial shift to polarization would leave the observation after the hundredth pulse unexplained.{fefet}",
+    "Jianjian Wang and colleagues varied the erase voltage in a different FeFET with a hafnium zirconium oxide film, keeping the pulse width at ten microseconds. Once the magnitude of the erase voltage exceeded 4.5 V, the separation between the programmed and erased thresholds actually shrank. They attributed this to trapped charge counteracting the effect of polarization. The crossover voltage belongs to that sample and cannot simply be carried over to the stacked device.{wang}",
+    "One way to separate the two effects would be to hold temperature and pulse count fixed and vary only the delay before reading. If the threshold drifts back while the charge associated with polarization reversal stays constant, trapped charge may be escaping. Repeating the experiment at different temperatures would reveal how the recovery time changes. If both signals move, we should also check whether the polarization is switching back. That second measurement can help identify which part of the material needs attention.{fefet wang}",
+    "So where did the photograph of the splash go? Once saved locally, it survived the night distributed across many NAND cells. In the morning the phone reads the threshold differences, corrects errors and decodes the image. The brightness of the droplets takes shape in working memory again. The five frames from yesterday have long since served their purpose."
+  ]
+}

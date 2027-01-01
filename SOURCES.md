@@ -1572,3 +1572,28 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 | 7 | [Yu & Hutchinson, Delamination of thin film strips, Thin Solid Films (2003), Eqs. 2 and 4, energy density and edge relaxation](<https://groups.seas.harvard.edu/hutchinson/papers/thinfilmstrips.pdf#page=2>) | §3、図03 |
 | 8 | [住友電工ハードメタル「鋼・鋳鉄加工用超硬コーティングドリル マルチドリル MDH型」、多層膜と母材側の膜](<https://www.sumitool.com/products/cutting-tools/drills/mdh.html>) | §6 |
 | 9 | [住友電工「鋳鉄旋削用コーティング材種 AC4125Kを開発、発売開始」（2023年）、鋳鉄断続加工と圧縮応力](<https://sumitomoelectric.com/jp/press/2023/11/prs143>) | §6 |
+
+## 第7回　記録デバイスと材料設計　序章（2027年1月1日確認）
+
+[スマホで撮った一枚の写真は、どこに残るのか](https://features.bussei.jp/memory/introduction/) ／ [English](https://features.bussei.jp/en/memory/introduction/)
+
+- [Google Research · HDR+ with Bracketing on Pixel Phones (2021), Capture strategy](https://research.google/blog/hdr-with-bracketing-on-pixel-phones/)
+- [Micron · uMCP5 with LPDDR5, NAND and an onboard controller (10 March 2020)](https://investors.micron.com/news/press-release/2020/Micron-Samples-the-Industrys-First-uMCP-Product-With-LPDDR5-to-Increase-Performance-and-Battery-Life-in-5G-Smartphones-03-10-2020/default.aspx)
+- [キオクシア · QLC技術を採用したUFS 4.1のサンプル出荷（2026年1月28日）、注2～4](https://www.kioxia.com/ja-jp/business/news/2026/20260128-1.html)
+- [D. Harris · SRAM, lecture 15, 6T cell and read operation, slides 6–9](https://pages.hmc.edu/harris/class/e158/lect15-sram.pdf#page=6)
+- [J. Liu et al. · An Experimental Study of Data Retention Behavior in Modern DRAM Devices, ISCA (2013), Figs. 2 and 7, §4.1](https://people.inf.ethz.ch/omutlu/pub/dram-retention-time-characterization_isca13.pdf)
+- [Applied Materials · Liner to form composite high-k dielectric, US20260255618A1 (27 August 2026), DRAM electrodes](https://patents.google.com/patent/US20260255618A1/en)
+- [Samsung Semiconductor · High Bandwidth Memory, TSV stacking and bandwidth](https://semiconductor.samsung.com/dram/hbm/)
+- [W.-J. Jung & J.-Y. Park · Micromachines 12, 1297 (2021), §§1–2, charge-trap layer](https://www.mdpi.com/2072-666X/12/11/1297)
+- [Y. Luo et al. · Improving 3D NAND Flash Memory Lifetime by Tolerating Early Retention Loss and Process Variation, arXiv:1807.05140, §§3 and 4.3, Figs. 2 and 7](https://arxiv.org/pdf/1807.05140)
+- [H. Hwang et al. · Nano Convergence 12, 55 (2025), ferroelectric materials and device architectures](https://link.springer.com/article/10.1186/s40580-025-00520-2)
+- [imec · SOT-MRAM for high-density last-level cache memory, Fig. 1](https://www.imec-int.com/en/articles/novel-sot-mram-architecture-opens-doors-high-density-last-level-cache-memory-applications)
+- [G. Molas & E. Nowak · Applied Sciences 11, 11254 (2021), OxRAM, PCM and STT-MRAM](https://www.mdpi.com/2076-3417/11/23/11254)
+- [IBM Research · Barium-ferrite particulate media for high-recording-density tape storage systems (2010)](https://research.ibm.com/publications/barium-ferrite-particulate-media-for-high-recording-density-tape-storage-systems)
+- [J. Allison et al. · Laser writing in glass for dense, fast and efficient archival data storage, Nature 650, 606–612 (2026)](https://www.microsoft.com/en-us/research/publication/laser-writing-in-glass-for-dense-fast-and-efficient-archival-data-storage/)
+- [K. Suzukiほか · VLSI Symposium 2026, T9-2、キオクシア技術解説（2026年10月27日）、図3(a)](https://www.kioxia.com/ja-jp/rd/technology/topics/topics-97.html)
+- [J. Wang et al. · Nanomaterials 13, 638 (2023), Figs. 2, 4–5, effects of charge trapping](https://pmc.ncbi.nlm.nih.gov/articles/PMC9959327/)
+
+写真は [Vidar Løkken, Harddrive platters (2006)](https://commons.wikimedia.org/wiki/File:Harddrive_platters.jpg)（Public domain）。表紙にトリミングと紺色の重ね合わせを施した。本文の図・表は独自の模式図と試算で、原著の文章・画像・原表は転載しない。特許は材料構成の例、メーカーの発表は公表段階と試験条件に限る。図1の撮影例とメモリ構成例は別資料。図2の電子数や膜厚に尺度はない。図3は用途・材料の例で、製造元を特定しない。
+
+画像量は4000×3000画素、1値/画素、12または16ビットを8で割り、十進MBで表示。ビット線の電荷共有は漏れなし、電位差0.5 V、容量比1対9と0.5対9。温度差10 Kで保持時間の比はLiuらの図7の近似係数から exp(−0.498) と exp(−0.625)。最初の100 msは説明用の仮定。Luoらの図7は室温20 ℃、1万回消去・書込後の3D MLCの訂正前の値。図4は仮定した2 msにデータ量（MB）を転送速度（GB/s）で割った値（ms）を足す。実機の遅延測定ではない。図5はSuzukiらの8 Vでのパルス回数の違い。Wangらの10 µsでの振幅依存性と区別した。

@@ -7,8 +7,8 @@ const read=file=>readFileSync('dist/'+file,'utf8')
 for(const prefix of ['','en/'])test('第4〜6回は序章と全章を公開 /'+prefix,()=>{
   const hub=read(prefix+'index.html')
   const paths=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
-  assert.deepEqual(previews.map(p=>p.id),['products','ai-discovery','industry'])
-  for(const [i,{id,art,photo,chapters}] of previews.entries()){
+  assert.deepEqual(previews.map(p=>p.id),['products','ai-discovery','industry','memory'])
+  for(const [i,{id,art,photo,chapters}] of previews.slice(0,3).entries()){
     const url='/'+prefix+id+'/'
     const live=chapters.flatMap(c=>c.article?[c]:c.articles?.map(article=>({id:article.slice(id.length+1)}))??[])
     const count={products:5,'ai-discovery':4,industry:6}[id]
@@ -55,7 +55,7 @@ for(const prefix of ['','en/'])test('第4〜6回は序章と全章を公開 /'+p
   }
 })
 
-test('第5・6回の各序章は日英同じ構成で、章案内と操作図から独立して参照できる',()=>{
+test('第5〜7回の各序章は日英同じ構成で、章案内と操作図から独立して参照できる',()=>{
   for(const issue of previews.slice(1)){
     const {id,chapters}=issue
     const spec=JSON.parse(readFileSync('introductions/'+id+'.json','utf8'))
@@ -66,9 +66,9 @@ test('第5・6回の各序章は日英同じ構成で、章案内と操作図か
       const page=read(path+'index.html')
       const article=page.split('<article>')[1].split('</article>')[0]
       assert.equal(article.match(/<section id="section-/g).length,7)
-      assert.equal(article.match(/<figure id="fig-/g).length,id==='industry'?5:4)
-      assert.equal(article.match(/<input type="range"/g).length,id==='industry'?2:1)
-      assert.equal(article.match(/<li id="ref-/g).length,12)
+      assert.equal(article.match(/<figure id="fig-/g).length,id==='ai-discovery'?4:5)
+      assert.equal(article.match(/<input type="range"/g).length,id==='ai-discovery'?1:2)
+      assert.equal(article.match(/<li id="ref-/g).length,id==='memory'?16:12)
       assert.equal(article.match(/class="numbered-eq"/g).length,4)
       assert.match(page,/src="\/introduction-ui\.mjs\?v=/)
       assert.doesNotMatch(page,/確認稿|Unpublished draft|noindex|proof56|editorial\//)

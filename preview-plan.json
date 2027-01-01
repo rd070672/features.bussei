@@ -114,7 +114,10 @@
     "intro": "新しい結晶構造と、新しい材料は同じか",
     "introArticle": "ai-discovery-introduction",
     "introDate": "2026-12-31",
-    "introSummary": ["同じ粉末の分析から、タンタルの割合が二通り報告されました。AIが描いた結晶と実際にできた材料を、回折データと弾性率から照合します。", "Two analyses of one powder gave different tantalum contents. Diffraction and elasticity help us compare the crystal an AI proposed with the material the researchers made."],
+    "introSummary": [
+      "同じ粉末の分析から、タンタルの割合が二通り報告されました。AIが描いた結晶と実際にできた材料を、回折データと弾性率から照合します。",
+      "Two analyses of one powder gave different tantalum contents. Diffraction and elasticity help us compare the crystal an AI proposed with the material the researchers made."
+    ],
     "chapters": [
       {
         "id": "data",
@@ -201,7 +204,10 @@
     "intro": "試作で得た性能を、量産でどうそろえるのか",
     "introArticle": "industry-introduction",
     "introDate": "2026-12-31",
-    "introSummary": ["百層のうち一層だけが薄いとき、部品全体の検査で気づけるでしょうか。コンデンサの断面から、鋼板やウエハー、航空機の材料に共通する課題をたどります。", "Would a test on a whole capacitor reveal one thin layer in a hundred? A cross section helps us ask similar questions about steel, silicon wafers and aircraft materials."],
+    "introSummary": [
+      "百層のうち一層だけが薄いとき、部品全体の検査で気づけるでしょうか。コンデンサの断面から、鋼板やウエハー、航空機の材料に共通する課題をたどります。",
+      "Would a test on a whole capacitor reveal one thin layer in a hundred? A cross section helps us ask similar questions about steel, silicon wafers and aircraft materials."
+    ],
     "chapters": [
       {
         "id": "steel",
@@ -298,6 +304,112 @@
           "industry-tool-coatings"
         ],
         "date": "2027-01-01"
+      }
+    ]
+  },
+  {
+    "id": "memory",
+    "title": "記録デバイスと材料設計",
+    "description": "スマホからAIサーバーまで、情報を記憶する材料とその仕組みをたどります。",
+    "art": "recording-banner.jpg",
+    "photo": {
+      "width": 2544,
+      "height": 1760,
+      "ja": "ハードディスクの記録面とヘッド",
+      "en": "Platters and head inside a hard disk drive",
+      "author": "Vidar Løkken",
+      "year": 2006,
+      "source": "https://commons.wikimedia.org/wiki/File:Harddrive_platters.jpg",
+      "license": "Public domain",
+      "terms": "https://commons.wikimedia.org/wiki/File:Harddrive_platters.jpg#Licensing"
+    },
+    "intro": "スマホで撮った一枚の写真は、どこに残るのか",
+    "introArticle": "memory-introduction",
+    "introDate": "2027-01-01",
+    "introSummary": [
+      "シャッターを押す前の五枚を使って、写真を一枚に仕上げる。電源を切ったあとも残るのはどの情報でしょうか。スマホの中で電子の居場所をたどります。",
+      "A phone uses five frames taken before you tap the shutter to make one photograph. What survives when you turn it off? Follow the electrons through two kinds of memory."
+    ],
+    "chapters": [
+      {
+        "id": "working",
+        "name": "計算中のデータはどこにあるのか",
+        "focus": "演算のそばのSRAMから積層DRAMまで、読み出しの速さを決める条件を探ります。",
+        "topics": [
+          "CPUのすぐそばに、なぜ小さなメモリが要るのか",
+          "DRAMは、なぜ何度も電荷を補うのか",
+          "HBMは、積み重ねるとなぜ速くなるのか"
+        ],
+        "articles": []
+      },
+      {
+        "id": "flash",
+        "name": "フラッシュメモリは電子をどこに閉じ込めるのか",
+        "focus": "縦に積んだセルの断面から、しきい値の分布と読み間違いの関係を考えます。",
+        "topics": [
+          "積み重ねたNANDの深い穴に、どう電子を蓄えるのか",
+          "SSDの一つのセルで、どう16段階を見分けるのか",
+          "書き換えを繰り返すと、どこからデータが消えるのか"
+        ],
+        "articles": []
+      },
+      {
+        "id": "ferroelectrics",
+        "name": "強誘電体メモリと分極反転",
+        "focus": "分極の向きを、電荷、しきい値、トンネル電流の違いから読み取ります。",
+        "topics": [
+          "HfO₂の薄膜は、どんな条件で強誘電体になるのか",
+          "FeRAMは、分極の向きをどう電荷に変えて読むのか",
+          "FeFETのしきい値が動いたら、分極も変わったのか",
+          "数nmの膜を通る電流で、分極の向きがわかるのか"
+        ],
+        "articles": []
+      },
+      {
+        "id": "spin",
+        "name": "磁石をチップに埋め込む",
+        "focus": "磁石を二枚重ねた素子で、磁化の向きを読み取り、電流で書き換えます。",
+        "topics": [
+          "MRAMは、磁石の向きをどう読み取るのか",
+          "電流で磁化を反転させるには、何が必要か",
+          "書く配線と読む配線を分けると、何が変わるのか"
+        ],
+        "articles": []
+      },
+      {
+        "id": "resistance",
+        "name": "抵抗の違いを記録にする",
+        "focus": "酸化物の中の導電路と合金の原子配列が、抵抗を変える仕組みを調べます。",
+        "topics": [
+          "酸化物の中に、どう電流の通り道ができるのか",
+          "交差した配線から、一つのセルだけをどう選ぶのか",
+          "電流で溶かした合金を、どうガラスに変えるのか",
+          "相変化メモリは、なぜ書いた情報が変化するのか"
+        ],
+        "articles": []
+      },
+      {
+        "id": "archives",
+        "name": "写真を大量に、長く残すには",
+        "focus": "磁気と光で書いた記録がどれだけ細かく、どれだけ長く読めるかを比べます。",
+        "topics": [
+          "HDDは、なぜ書き込む瞬間だけ加熱するのか",
+          "磁気テープは、なぜ今も大容量化できるのか",
+          "光ディスクは、原子の並びをどう読み取るのか",
+          "ガラスの中に書いた記録は、何年読めるのか"
+        ],
+        "articles": []
+      },
+      {
+        "id": "computing",
+        "name": "記憶した場所で計算できるか",
+        "focus": "メモリの中で積和演算をするときの精度と、周辺回路を含めた消費電力を考えます。",
+        "topics": [
+          "メモリに電圧をかけるだけで、なぜ掛け算ができるのか",
+          "同じ画像を明日も同じように分類できるのか",
+          "メモリの中で計算すると、電力はどこまで減るのか"
+        ],
+        "articles": []
       }
     ]
   }

@@ -1,5 +1,5 @@
 const lang=document.documentElement.lang
-for(const input of document.querySelectorAll('.issue-intro figure input')){
+for(const input of document.querySelectorAll('.issue-intro figure .trial input')){
  const box=input.closest('figure'),out=box.querySelectorAll('output'),bars=box.querySelectorAll('[data-track]')
  const update=()=>{
    const v=Number(input.value)
@@ -23,4 +23,34 @@ for(const input of document.querySelectorAll('.issue-intro figure input')){
  }
  input.addEventListener('input',update)
  update()
+}
+
+const power=document.querySelector('[data-power]')
+if(power){
+ const path=power.closest('figure')
+ const ja=lang==='ja'
+ power.addEventListener('click',()=>{
+  const off=power.getAttribute('aria-pressed')!=='true'
+  power.setAttribute('aria-pressed',String(off))
+  path.classList.toggle('mem-off',off)
+  power.textContent=off?(ja?'電源を戻す':'Power on'):(ja?'電源を切る':'Switch power off')
+  path.querySelector('[role=status]').textContent=off?
+    (ja?'電源オフ。保存済みの写真は残ります。':'Power off. The saved file survives.'):
+    (ja?'新しい撮影例を表示しています。':'Showing a fresh capture.')
+ })
+}
+const timing=document.querySelector('.mem-time')
+if(timing){
+ const inputs=timing.querySelectorAll('input')
+ const showTime=()=>{
+  const [size,rate]=Array.from(inputs,i=>Number(i.value))
+  const ms=size/rate
+  const format=n=>Number(n.toFixed(2))+' ms'
+  inputs.forEach((input,i)=>timing.querySelector('output[for="'+input.id+'"]').textContent=input.value+(i?' GB/s':' MB'))
+  timing.querySelector('[data-moving]').textContent=format(ms)
+  timing.querySelector('[data-total]').textContent=format(ms+2)
+  timing.style.setProperty('--wait',100*2/(ms+2)+'%')
+ }
+ timing.addEventListener('input',showTime)
+ showTime()
 }

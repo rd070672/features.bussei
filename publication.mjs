@@ -32,7 +32,7 @@ const resources=[
   ['industry/bearing-steel steel aluminium-energy','tools','/tools/ellingham','エリンガム図','Ellingham Diagram'],
   ['metals/rare-metal-scarcity metals/tellurium-supply metals/metal-reserve-life future/cooling products/flask products/pan products/glass products/graphite-sheet products/touch-panel','tools','/tools/elements','元素周期表と物性データ','Periodic Table and Material Properties'],
   ['industry/formability future/electrolysis electrolysis future/moon','tools','/tools/composition','組成の換算（at.%・wt.%）','Composition Converter'],
-  ['industry/introduction','ai','/dielectric','無機結晶の誘電特性','Dielectric properties'],
+  ['industry/introduction memory/introduction','ai','/dielectric','無機結晶の誘電特性','Dielectric properties'],
   ['ai-discovery/introduction ai-discovery/negative-results ai-discovery/crystal-split industry/electrical-steel nobel/crystals-and-quasicrystals products/pencil products/temple products/cover-glass','notes','/exp/xrd','X線回折（XRD）の原理と測定法','Principles and Methods of X-ray Diffraction'],
   ['ai-discovery/fidelity nobel/semiconductor-heterostructures','notes','/calc/bloch','ブロッホの定理','Bloch’s Theorem and Electronic Bands']
 ]
@@ -188,8 +188,10 @@ export function publish(pending,opts){
   const list=[...articles.values()]
   // Keep new chapters in reading order, including when two issues share a date.
   const newChapter=a=>a.group>=5&&a.section.introArticle!==a.id
+  // The new series starts on the same day as the final chapters of the preceding issues.
   const priority=a=>newChapter(a)?opts.collections.length+3+a.section.chapters.findIndex(c=>c.id===a.anchor):a.section.introArticle===a.id&&a.section.introDate?opts.collections.length+2:a.group===0?opts.collections.length+1:a.group
-  const byDate=[...list].reverse().sort((a,b)=>b.date.localeCompare(a.date)||priority(b)-priority(a)||
+  const byDate=[...list].reverse().sort((a,b)=>b.date.localeCompare(a.date)||
+    Number(b.section.id==='memory')-Number(a.section.id==='memory')||priority(b)-priority(a)||
     (a.group===0||newChapter(a)?a.order-b.order:0))
   const hub=pending.get('')
   hub[3]=hub[3].replace('</main>',()=>directory(list,opts)+'</main>')

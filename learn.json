@@ -643,5 +643,10 @@
     ["fig-coatrake","切りくずが刃のどこをこするか見てみましょう。","Locate the track of a chip across a cutting tool."],
     ["fig-coatmix","熱を受けた膜の中で原子の並びが変わります。","See how heat rearranges atoms in the coating."],
     ["fig-coatwear","薄い膜ほど早く擦り減るのでしょうか。","Does a thinner coating always wear faster?"]
+  ],
+  "memory/introduction": [
+    ["fig-photo-path","電源を切っても写真が残る場所をたどります。","Trace where a photograph survives a power cut."],
+    ["fig-charge-cells","電子をどこに閉じ込めるかで何が変わるのでしょうか。","What changes when electrons are confined in different places?"],
+    ["fig-readout","しきい値と分極が別々に変わる例を読み解きます。","See how a threshold can shift without a change in polarization."]
   ]
 }

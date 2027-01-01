@@ -1,3 +1,4 @@
+import {memoryFigure} from './memory-figures.mjs'
 import {chapterMath,chapterChart} from './chapter-paper.mjs'
 import {readFileSync} from 'node:fs'
 import {seriesRail} from './series-rail.mjs'
@@ -6,6 +7,10 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 function equation(id){
  const i=s=>`<mi>${s}</mi>`,num=n=>`<mn>${n}</mn>`,op=s=>`<mo>${s}</mo>`,row=s=>`<mrow>${s}</mrow>`,frac=(a,b)=>`<mfrac>${row(a)}${row(b)}</mfrac>`,sub=(a,b)=>`<msub>${i(a)}${b==='0'?num('0'):i(b)}</msub>`,bracket=s=>op('(')+s+op(')'),one=num('1'),x=i('x'),N=s=>sub('N',s)
  const expressions={
+  payload:i('D')+op('=')+frac(i('n')+i('N')+i('b'),num(8)),
+  share:i('Δ')+i('V')+op('=')+frac(sub('C','s'),sub('C','s')+op('+')+sub('C','b'))+bracket(sub('V','s')+op('−')+sub('V','b')),
+  retention:frac(i('t')+bracket(i('T')+op('+')+i('Δ')+i('T')),i('t')+bracket(i('T')))+op('≈')+'<msup><mi mathvariant="normal">e</mi>'+row(op('−')+i('k')+i('Δ')+i('T'))+'</msup>',
+  transfer:i('t')+op('=')+i('τ')+op('+')+frac(i('D'),i('B')),
   x:x+op('=')+frac(N('Ta'),N('Ta')+op('+')+N('Cr')),
   hull:op('Δ')+i('E')+op('=')+i('E')+op('−')+sub('E','0'),
   f:`<mover accent="true">${i('f')}<mo>¯</mo></mover>`+op('=')+x+sub('f','Ta')+op('+')+bracket(one+op('−')+x)+sub('f','Cr'),
@@ -68,7 +73,7 @@ function chart(id,c,refs){
  if(id==='risk')return fig(c('故障ゼロでも残る幅','What zero failures can tell us'),
   slider('trials',100,3000,100,300,c('試験した個数 n','Parts tested n'),[c('故障率1％でも全数合格する確率','Chance of all passing if 1% fail'),c('故障確率の片側95％信頼上限','One-sided 95% upper bound on failure probability')],[],c('信頼上限は、全数合格する確率が5％になる故障確率。','The upper bound is the failure probability that gives a 5% chance of all passing.')),
   c('独立で故障確率が同じ部品を、同じ時間まで試験した計算例。故障ゼロを観測した場合に限る。特定製品の検査実績ではない。','Binomial illustration for independent parts tested to the same time with a common failure probability. The bound assumes zero observed failures. No factory data are used.'),'nist',c('操作図　·　故障数0','Interactive · zero observed failures'))
- throw Error('Unknown chart '+id)
+ return memoryFigure(id,c,fig)
 }
 
 function introProse(text){
@@ -104,7 +109,7 @@ export function introduction(page,{t,c,en,href,shareOnX},entry){
    const [,prose,keys]=s.match(/^(.+?)(?:\{([\w ]+)\})?$/)
    return '<p>'+(entry?introProse(prose):esc(prose))+'</p>'+refs(keys)
  }).join('\n')+'</section>'
- const heading=en?title:title.replace(/(新しい結晶構造と、|試作で得た性能を、|量産でどう|実測値と計算値を|合成に失敗した|記録が抜けると|似た結晶を|学習用と評価用に|分けると|自動車用鋼板の|強さと成形性を|電磁鋼板の|結晶方位は|モーターの鉄損に|軸受鋼の介在物を|どこまで|同じ組成から|どんな結晶構造を|分解に対する|安定性は|合成のしやすさを|予測の確かさと|性能のどちらを|シリコン単結晶の|引き上げ速度で|研磨粒子は|ウエハーの段差を|フォトレジストの|線幅は|原料と焼成温度を|粉末回折のピークが|重なっても|原子の並びの違いを|積層セラミック|コンデンサーの|誘電体を|内部電極と|セラミックスの|焼結収縮を|窒化アルミニウム|基板の放熱を|別の名前で|報告された|同じ物質を|測った物性は|目的の相に|別の研究室でも|同じ試料を|炭素繊維の|焼成条件は|繊維と樹脂の|界面で力を|航空機の複合材に|隠れた層間剝離を|電極を速く乾かすと、|接着剤は|電極を押し固めると、|急速充電は|電池の寿命は、|最初の充電で|タングステンと炭素は、|なぜ硬い材料を|硬い粒を|金属でつなぐと、|なぜ欠けにくく|わずか数µmの膜で、|工具の寿命を)/g,'$1<wbr>')
+ const heading=en?title:title.replace(/(スマホで撮った|一枚の写真は、|新しい結晶構造と、|試作で得た性能を、|量産でどう|実測値と計算値を|合成に失敗した|記録が抜けると|似た結晶を|学習用と評価用に|分けると|自動車用鋼板の|強さと成形性を|電磁鋼板の|結晶方位は|モーターの鉄損に|軸受鋼の介在物を|どこまで|同じ組成から|どんな結晶構造を|分解に対する|安定性は|合成のしやすさを|予測の確かさと|性能のどちらを|シリコン単結晶の|引き上げ速度で|研磨粒子は|ウエハーの段差を|フォトレジストの|線幅は|原料と焼成温度を|粉末回折のピークが|重なっても|原子の並びの違いを|積層セラミック|コンデンサーの|誘電体を|内部電極と|セラミックスの|焼結収縮を|窒化アルミニウム|基板の放熱を|別の名前で|報告された|同じ物質を|測った物性は|目的の相に|別の研究室でも|同じ試料を|炭素繊維の|焼成条件は|繊維と樹脂の|界面で力を|航空機の複合材に|隠れた層間剝離を|電極を速く乾かすと、|接着剤は|電極を押し固めると、|急速充電は|電池の寿命は、|最初の充電で|タングステンと炭素は、|なぜ硬い材料を|硬い粒を|金属でつなぐと、|なぜ欠けにくく|わずか数µmの膜で、|工具の寿命を)/g,'$1<wbr>')
  const credit='<p>'+c('表紙','Cover')+' · <a href="'+photo.source+'">'+esc(photo[lang])+'</a> · '+esc(photo.author)+' ('+photo.year+') · Wikimedia Commons · <a href="'+photo.terms+'">'+photo.license+'</a>'+c('（切り抜き、紺色の重ね合わせ）',' (cropped with a navy overlay)')+'</p>'
  return {description,html:`<main class="bussei-frame story issue-intro ${id} reader${entry?' chapter-paper':''}">
  <div class="reader-tools">
@@ -116,7 +121,7 @@ export function introduction(page,{t,c,en,href,shareOnX},entry){
  <article><div class="feature-cover"><div class="copy"><div class="kicker" data-number="${entry?entry.index+1:0}"><b>${(entry?.date??page.introDate).replaceAll('-','.')}</b></div><h1>${heading}</h1><p>${esc(description)}</p></div><img src="/${page.art}" width="${photo.width}" height="${photo.height}" alt="${esc(photo[lang])}">${shareOnX(article,title)}</div>
  <div class="column">
  ${sections}
- <aside><h2 id="sources">${c('出典','Sources')}</h2><!--bibliography--><p>${c('資料は2026年12月31日に確認しました。図表は独自に作成し、条件と計算手順を本文と図注に示しました。','Sources checked on 31 December 2026. Original diagrams and charts. The text and captions give the assumptions and calculations.')}</p>${credit}</aside>
+ <aside><h2 id="sources">${c('出典','Sources')}</h2><!--bibliography--><p>${id==='memory'?c('資料は2027年1月1日に確認しました。図表は独自に作成し、条件と計算手順を本文と図注に示しました。','Sources checked on 1 January 2027. The text and captions give the assumptions and calculations behind the original figures.'):c('資料は2026年12月31日に確認しました。図表は独自に作成し、条件と計算手順を本文と図注に示しました。','Sources checked on 31 December 2026. Original diagrams and charts. The text and captions give the assumptions and calculations.')}</p>${credit}</aside>
  <!--article-trail-->
  </div></article></div></main>`}
 }
