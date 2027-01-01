@@ -10,6 +10,7 @@ import {futureArticle} from './future-intro.mjs'
 import {analyticsScript} from './analytics.mjs'
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, rmSync } from 'node:fs'
 import {metals as minerals,discoveries as chapters,introId,introTitle,futureIntro,futureStories,standalone,numberStories,pagePath,moved,redirectPage} from './routes.mjs'
+import {memoryPreview} from './recording-notice.mjs'
 import {collections,collectionPages,numbers,pastFeatures} from './collections.mjs'
 import {seriesRail} from './series-rail.mjs'
 import {publish,feeds} from './publication.mjs'
@@ -38,7 +39,7 @@ const names=JSON.parse(read('countries.json'))
 const land=JSON.parse(read('land.json'))
 // The bilingual catalogue, article numbers, link previews and pager share the same reading order.
 const live=plan.flatMap(g=>g.topics).filter(row=>row[2])
-const directories=[...collections,...pastFeatures]
+const directories=[...collections,memoryPreview,...pastFeatures]
 // A local rebuild may still contain files generated before these examples were retired.
 const retired=['copper.mjs','copper-ui.mjs','copper.css','future-ui.mjs']
 for(const {slug} of JSON.parse(read('copper-archive.json'))){
