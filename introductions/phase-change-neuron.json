@@ -1,0 +1,238 @@
+{
+  "summary": [
+    "同じ電気信号を繰り返すと、何発目かで急に応答が現れます。メモリの中で育つ小さな結晶を追い、刺激を数える人工ニューロンの仕組みを探ります。",
+    "A train of identical electrical pulses suddenly elicits a response. Follow the growth of tiny crystals to see how an artificial neuron can count stimuli."
+  ],
+  "sources": {
+    "tuma": [
+      "https://www.nature.com/articles/nnano.2016.70",
+      "T. Tuma et al., Stochastic phase-change neurons, Nature Nanotechnology 11, 693–699 (2016), Fig. 2"
+    ],
+    "ibm": [
+      "https://research.ibm.com/publications/stochastic-phase-change-neurons",
+      "IBM Research, Stochastic phase-change neurons, research abstract (2016)"
+    ],
+    "news": [
+      "https://uk.newsroom.ibm.com/2016-Aug-03-IBM-Scientists-Imitate-the-Functionality-of-Neurons-with-a-Phase-Change-Device",
+      "IBM Research, IBM Scientists Imitate the Functionality of Neurons with a Phase-Change Device, 3 August 2016"
+    ],
+    "ped": [
+      "https://re.public.polimi.it/retrieve/e0c31c0f-fe5a-4599-e053-1705fe0aef77/jxcdc20.pdf#page=3",
+      "G. Pedretti et al., A Spiking Recurrent Neural Network With Phase-Change Memory Neurons and Synapses for the Accelerated Solution of Constraint Satisfaction Problems, IEEE JXCDC (2020), Figs. 1–3, DOI 10.1109/JXCDC.2020.2992691"
+    ],
+    "corr": [
+      "https://www.nature.com/articles/s41467-017-01481-9.pdf",
+      "Temporal correlation detection using computational phase-change memory, Nature Communications (2017), Fig. 2"
+    ],
+    "gap": [
+      "https://ora.ox.ac.uk/objects/uuid%3Abdc68242-81aa-45ef-b9d9-2c41f72cc66b/files/r8049g613z",
+      "Device-scale atomistic modelling of phase-change memory materials, Nature Electronics 6, 746–754 (2023), Fig. 2d, DOI 10.1038/s41928-023-01030-x"
+    ],
+    "ace": [
+      "https://arxiv.org/pdf/2502.08393#page=16",
+      "Y. Zhou et al., Full-cycle device-scale simulations of memory materials with a tailored atomic-cluster-expansion potential, Fig. 4 in the author manuscript (2025), DOI 10.1038/s41467-025-63732-4"
+    ],
+    "ge": [
+      "https://onlinelibrary.wiley.com/doi/10.1002/pssr.202500481",
+      "Mignerot et al., Crystallization Investigations of Ge-Rich GST Cells Using In Situ Thermal Pulses Coupled With STEM–EDX and HR-TEM Analyses, Phys. Status Solidi RRL (2026)"
+    ],
+    "sn": [
+      "https://www.nature.com/articles/s41467-018-04485-1.pdf",
+      "Signal and noise extraction from analog memory elements for neuromorphic computing, Nature Communications (2018)"
+    ]
+  },
+  "ja": [
+    "## 電流を止めた後に、何が残るのか",
+    "幅50ナノ秒の電気信号を一発送る。何も出てこない。もう一発送る。まだ応答はない。ところが、同じ強さの信号を繰り返すうち、突然、出力に鋭いパルスが現れる。その後しばらくは、また静かになる。2016年、IBMのトゥマらは、メモリに使う材料でこのような人工ニューロンを作った。{tuma ibm}",
+    "毎回同じ刺激を受けているのに、なぜ最後の一発だけが特別なのか。素子に流れる電流を、刺激と刺激の間にも小さな電圧をかけて調べてみよう。外へ信号を出す前から、内部の電気の通りやすさは変わっている。途中で刺激をやめて温度が下がっても、それまでに起きた変化の一部が残る。次の刺激は、前とは違う材料に加わることになる。{tuma ped}",
+    "## 刺激を受けた回数を、原子の並びに残す",
+    "神経細胞は、多くの入力を受けて細胞膜の内外の電位差を変える。その変化がしきい値に達すると、活動電位と呼ばれる短い信号を生じる。入力を蓄えることを積分、信号を出すことを発火と呼び、この二つを抜き出したのが積分発火モデルだ。人工ニューロンに必要なのは、途中まで積み上げた分を次の入力が来るまで保持できる物理量である。{tuma news}",
+    "金属の電極を二枚置き、その間にゲルマニウム、アンチモン、テルルを含む相変化材料を挟む。元素記号の頭文字でGSTと呼ばれる。第5章で見た、この材料の二つの状態を思い出そう。原子が規則正しく並ぶ結晶と、長い距離にわたる周期的な並びを持たない非晶質だ。小さな電圧で測ると、結晶の方が電気を通しやすい。{news ped}",
+    "下側の電極だけを細くすると、そこに電流が集中し、ジュール熱で電極の先が局所的に熱くなる。短く強いパルスでこの部分をいったん溶かし、急に電流を止めて冷やす。原子が規則正しく並び直す前に動きにくくなり、細い電極を覆うように非晶質の領域が残る。電流を通しにくい初期状態ができた。この操作がリセットである。{corr ped}",
+    "@pncell",
+    "次に、溶かし直すほどは温度を上げずに、原子が並び替わる時間を与える。非晶質の一部が結晶になる。これを一回で済ませると、メモリの低抵抗状態への書き込みになる。結晶化が途中まで進んだところで加熱をやめれば、残りを次の一発に持ち越せる。短い刺激を数えられるようにするには、一度で書き終わらないことに意味がある。{corr tuma}",
+    "## 積み上がるのは熱か、結晶か",
+    "冷める前に次のパルスを送ると、確かに熱も積み重なる。だからといって、刺激の回数に応じて電流が増えたという事実だけで、熱が記憶を担ったとは言えない。熱と構造では、刺激を止めたときの時間の進み方が異なる。",
+    "まず、発熱する部分を一つの温度で代表し、温度が周囲よりどれだけ高いかをΔTとする。熱容量をC、外へ熱が逃げにくい度合いを熱抵抗Rと書く。電圧Vと電流Iの積だけ熱が毎秒生じ、温度差を熱抵抗で割った分だけ外へ流れ出すとすれば、温度の変化は次のようになる。{corr}",
+    "=pnheat",
+    "電流を切ると右辺の発熱項が消える。熱容量と熱抵抗が一定なら、余分な温度は二つの積を時定数として指数関数的に下がる。時定数の五倍だけ待つと、上昇分の約0.67％しか残らない。パルスを入れるたびに100 Kずつ上がる仮想的な小領域なら、一発の後の温度上昇は0.7 K足らずに戻る。{corr}",
+    "=pncool",
+    "ところが、原子が並び直した部分は、冷やしただけで元の非晶質には戻らない。次のパルスが来るまでに十分冷めても、結晶と非晶質の境界は、前の一発が終わったときに近い位置からまた動き出せる。熱が逃げるまでの時間よりもずっと長く、構造は入力の履歴を残せる。{ibm corr}",
+    "@pntime",
+    "この違いを実験でどう見分けるか。パルスの強さと幅はそろえ、間隔だけを広げる。加熱が終わるたびに同じ温度まで冷やしてから抵抗を読み、何発目に出力が現れたかを比べる。十分に間隔を空けても積算が続けば、余熱だけで回数を説明するのは難しい。逆に、間隔を少し詰めただけで回数が大きく減るなら、次の刺激が届く時点の温度を測る意味がある。",
+    "## 温めている50ナノ秒を、そのまま使えるか",
+    "一発で結晶がどれだけ育つかを、長さに直してみよう。結晶と非晶質の境界が動く速さをvと書く。速さが温度で決まるとすれば、加熱から冷却まで、時々刻々の温度に対応する速さを時間について足し合わせれば、境界の移動距離が分かる。{corr gap}",
+    "=pngrow",
+    "温度が低いうちは、結晶が安定であっても、原子はほとんど動けない。温度を上げると、隣の原子と結合を組み替えて、結晶の並びに加わる機会が増える。一方、融点の近くでは、液体に比べて結晶になることで得をする自由エネルギーの差が小さくなる。さらに加熱して溶かせば、せっかく並んだ部分まで失う。結晶が速く育つのは、この両端の間の限られた温度域だ。{gap corr}",
+    "2023年に発表された原子シミュレーションでは、あらかじめ百原子ほどの結晶の種を三つ入れ、600 Kでどれほど速く育つかを調べた。三つの結晶粒で平均した成長速度は毎秒約0.7 m。ナノメートルで測ると、一ナノ秒で0.7 nm進む速さだ。初めから種があるため、最初に結晶が生まれるまでの待ち時間を含まない。{gap}",
+    "この速さを50ナノ秒に掛けると35 nmにもなる。それなら、数十ナノメートルの非晶質は一発でなくなるのではないか。ここで、電圧をかけた時間と、境界が600 Kで進み続けたと考えてよい時間を分けよう。温まり始めは速度が小さく、中心と外側でも温度が違う。電流を止めた後の冷却中に進む分もある。{gap corr}",
+    "## 何発目に境界が届くかを計算する",
+    "一つの境界だけが進むと仮定しよう。出力の判定に必要な位置までの距離をLとする。一発ごとに同じ長さだけ進めば、残りの距離を一発の移動量で割り、端数を切り上げた回数で、初めてその位置に届く。ここでは核が生まれるまでの待ち時間も、読み出し回路の遅れも含めない。たとえあと0.1 nmでも足りなければ、もう一発待つことになる。",
+    "=pncount",
+    "@pntrial",
+    "操作図では、一発の移動量を600 Kで何ナノ秒進んだ分に相当するかで指定できる。二ナノ秒分なら一発で1.4 nm進む。14 nm先なら十発、21 nm先なら十五発だ。三ナノ秒分なら、それぞれ七発と十発になる。一発の幅を連続的に変えられても、発火を待つ回数は階段状に変わる。",
+    "トゥマらの実験には、幅50ナノ秒の結晶化パルスを100ナノ秒ごとに加えた例がある。この周期で十発目の末尾まで待つと、一発目の始まりから950ナノ秒だ。十発分の加熱時間の合計は500ナノ秒。操作図の二ナノ秒分という仮定なら、成長に換算した時間は合計20ナノ秒にすぎない。入力を与える時間、答えを待つ時間、材料の中で結晶が育つ時間は、同じ十発でもこれだけ違う。{tuma gap}",
+    "## 結晶は外側からだけ育つのか",
+    "ここまでの計算には、はっきりした弱点がある。非晶質の内側に新しい結晶が生まれたら、外から境界が届くまで待つ必要がなくなる。原子が局所的に結晶のような並びを作っても、小さいうちは周りとの界面を作るためのエネルギーがかさみ、また崩れやすい。ある大きさを超えて成長を続けられる集まりができる過程を核生成という。{ace gap}",
+    "2025年にジョウらは、細い電極の上にできる非晶質を模した原子の集まりを計算機の中に作った。溶かす範囲を変え、急冷した後に600 Kで結晶化させる。初めからある結晶に連なって並び直した原子と、内側に新しくできた結晶から育った部分を分けて数えた。電流を測る実験だけでは見分けにくい違いだ。{ace}",
+    "@pnorigins",
+    "著者稿の図4では、最初に溶かした範囲の直径が約50 nmのとき、再結晶化した原子のうち、もとの界面からの成長に由来する割合は54％、新しくできた核に由来する割合は46％だった。約70 nmまで広げると、後者が65％を占めた。広い非晶質の中には、新しい結晶が生まれる場所も多い。外から進む距離が長くても、内側から同時に育てば、結晶化の時間はそれほど延びない。{ace}",
+    "同じGSTという略称でも、組成が変わると、どんな結晶が先に育つかまで変わる。2026年、ミニュロらは、ゲルマニウムの多い試料に熱パルスを加え、電子顕微鏡で元素の分布と原子の並びを追った。この試料では350 ℃で結晶のゲルマニウムが先に現れ、390 ℃で立方晶のGSTが続いた。これらはその試料と加熱手順で結晶を見つけた温度だ。人工ニューロンが発火する温度として使うことはできない。{ge}",
+    "## 抵抗が半分になれば、半分が結晶か",
+    "電極の間で電流を測っている限り、見ているのは原子の数よりも、電気の通り道だ。非晶質が電極をすっぽり覆っていれば、電子はどこを通っても高抵抗の部分を横切る。小さな結晶が内部にいくつ生まれても、互いに離れている間は、電流には目立った変化が出ないかもしれない。一か所でも電極から電極まで通りやすい道ができると、事情が変わる。{corr ped}",
+    "極端な例で比べてみよう。電流の通りやすさが百倍違う材料を同じ体積ずつ使い、同じ長さと断面積の棒を二本作る。一本目は長さの半分ずつをつなぐ。電流は必ず両方を通る。二本目では断面を半分ずつに分け、どちらも端から端まで届かせる。電流は通りやすい方に集中できる。",
+    "棒全体を通りにくい材料だけで作ったときの抵抗を1とする。長さを半分にすれば抵抗は半分になる。直列につないだ一本目の抵抗は0.5と0.005を足した0.505だ。一方、断面を半分にした二本目の各部分は、抵抗が倍になる。抵抗2の経路と0.02の経路が並列に並ぶので、逆数の和は50.5になる。これが棒全体のコンダクタンスだ。",
+    "@pnpaths",
+    "一本目のコンダクタンスは0.505の逆数で約1.98だ。両方とも体積の半分を結晶に見立てたのに、後者の方がおよそ25倍も電流が流れる。両者の体積からこの差は読み取れない。実際の粒の形はもっと複雑だが、電気の通りやすさと結晶になった割合を一対一に対応させるのが危ういことは分かる。電流の変化が急に大きくなった瞬間を捉えても、その瞬間にすべての原子が並び直したとは言えない。{ped corr}",
+    "## 最後の一発を決めるのは誰か",
+    "ペドレッティらが2020年に発表した実験では、相変化素子を高抵抗に戻してから短いパルスを繰り返し、電流の流れやすさを表すコンダクタンスを測った。同じ素子で百回やり直して記録を重ねると、初めはほとんど変化のない区間があり、続いて急に増え、やがて頭打ちになる。初めの静かな区間は潜伏期間と呼ばれる。{ped}",
+    "研究者は、頭打ちになったときのコンダクタンスの半分を基準にして、そこへ届くまでのパルス数を調べた。結晶化させるパルスの電圧を上げると、必要な回数は平均して減った。逆に、初めに非晶質へ戻すパルスの電圧を上げると、回数は増えた。最初に作る非晶質の領域が広がるためだと著者らは説明している。{ped}",
+    "先ほどのジョウらの計算では、初めに溶かす範囲の違いが結晶化の速さにあまり響かなかった。片方は温度を600 Kに保ち、再び結晶になった原子を数えている。もう片方は電圧を繰り返しかけ、電極間の電流で決めた境目に達するのを待っている。初期抵抗が違えば、同じ電圧でも流れる電流が変わり、発熱量も違う。どちらの結果が自分の装置に近いかを考えるには、何をそろえて、どこを終点としたかを確かめたい。{ace ped}",
+    "発熱をもう少し詳しく見よう。素子に実際にかかっている電圧を固定すれば、電流が増えるにつれて電力も増す。発熱で結晶化がさらに進めば、変化を速める正のフィードバックになる。反対に、電流を一定に保てば、抵抗の低下とともに電力は下がる。時間変化の途中で電流の上限に達する回路なら、同じ一発の中で両方が起こり得る。{tuma corr}",
+    "トゥマらの原著の図2には、コンダクタンスが2 µSに達すると、発火して素子を初期状態に戻す例がある。抵抗にすれば500 kΩだ。仮に読み出し電圧を0.1 Vとすれば、判定する電流は0.2 µAになる。この境目に達したかどうかを読み出し回路が調べ、外へ一発の信号を出す。結晶化を少しずつ進めてきた材料の応答と、出力を一発にそろえる回路の働きが合わさって、冒頭の突然の発火になる。{tuma ped}",
+    "なお、相変化メモリの論文には、非晶質に十分な電場をかけたとき、急に電流が流れやすくなる現象も登場する。これは電気的なしきい値スイッチングだ。加熱のために電流を通す過程で起きる現象と、何発か与えた後のコンダクタンスを読み、発火と判定する基準は区別しておきたい。{ped}",
+    "発火したところで、もう一度強いパルスで溶かして冷やす。こうして次の刺激を数え始められる。何発で発火するかが毎回まったく同じかどうかは、別の問題だ。非晶質を作り直すたびに原子の並びが変わり、読み取る電流にも揺らぎがある。繰り返し測った分布の意味は、第4節で取り上げる。{ibm sn}",
+    "ここでは発火のたびに途中の記録を消した。では、入力を受けた後の電気の通りやすさをあえて残し、次に同じ信号が届いたときの効き方を変えたらどうなるか。次節では、信号を受け取る側から、二つのニューロンの間で信号を伝えるシナプスへ目を移そう。"
+  ],
+  "en": [
+    "## What remains when the current stops?",
+    "Send a 50-nanosecond electrical pulse. Nothing comes out. Send another. Still nothing. Yet after a succession of identical stimuli, a sharp pulse suddenly appears at the output. Then all is quiet again. In 2016 Tuma and colleagues at IBM built an artificial neuron that behaves this way out of a material used for data storage.{tuma ibm}",
+    "What makes the last pulse special if all the inputs are alike? Probe the device with a small voltage between stimuli. Its ability to conduct electricity begins to change before it sends any signal out. Even if we stop and let the device cool, some of that change remains. The next pulse encounters a material that is already different.{tuma ped}",
+    "## The atomic arrangement records past stimuli",
+    "A neuron receives many inputs that change the potential difference across its membrane. When the change reaches a threshold, the cell produces a brief signal called an action potential. The integrate-and-fire model captures two features of this process, accumulating inputs and emitting a signal. An artificial neuron needs a physical quantity that can retain the accumulated change until the next input arrives.{tuma news}",
+    "Sandwich a phase-change material containing germanium, antimony and tellurium between two metal electrodes. The chemical symbols give the abbreviation GST. Recall the two states from Chapter 5. The crystal has a regular atomic arrangement. The amorphous solid lacks long-range periodicity. At a low read voltage the crystal conducts more readily.{news ped}",
+    "A narrow bottom electrode concentrates the current. Joule heating raises the temperature locally at its tip. A short, intense pulse melts this region. Cut off the current abruptly and the melt cools so quickly that atomic motion slows before an ordered structure can form. An amorphous cap covers the electrode, creating a poorly conducting starting state. This operation is called RESET.{corr ped}",
+    "@pncell",
+    "Now give the atoms time to rearrange without heating them enough to melt again. Part of the amorphous region crystallizes. Completing the process in one operation writes a low-resistance memory state. Stop the heating partway through and the next pulse can pick up where the first left off. Counting stimuli becomes possible precisely because one pulse leaves the job unfinished.{corr tuma}",
+    "## What accumulates, heat or crystal?",
+    "Sending the next pulse before the device cools can certainly build up heat. But a current that increases with pulse count does not by itself identify heat as the memory. Temperature and structure evolve on different timescales once the stimulus ends.",
+    "Represent the heated region by a single temperature and write ΔT for its rise above ambient. Let C be the heat capacity and R the thermal resistance to the surroundings. Voltage V times current I supplies heating power. Heat escapes at a rate given by the temperature difference divided by thermal resistance. The balance determines how fast the temperature changes.{corr}",
+    "=pnheat",
+    "Switch off the current and the heating term vanishes. For constant heat capacity and thermal resistance the excess temperature decays exponentially with a time constant equal to their product. After five time constants only about 0.67% of the rise remains. In an illustrative region heated by 100 K in one pulse, the remaining temperature rise would be less than 0.7 K.{corr}",
+    "=pncool",
+    "Cooling alone does not turn the newly ordered region back into a glass. Even after the device cools completely, the boundary between crystal and glass can resume moving from close to where it stopped. The structure can retain a history of inputs long after the heat has escaped.{ibm corr}",
+    "@pntime",
+    "How might we distinguish the two effects? Keep pulse amplitude and width fixed and increase the spacing. Let the device cool to the same temperature after each heating step, read the resistance and compare the pulse counts at firing. Continued integration at long intervals would be hard to explain by residual heat alone. If a modest reduction in spacing sharply reduces the count, measure the temperature just as the next stimulus arrives.",
+    "## Can the crystal grow for all 50 nanoseconds?",
+    "How far does a crystal advance per pulse? Call the speed of the boundary between crystal and glass v. If temperature determines the speed, we can add up the distance travelled at each instantaneous temperature from heating through cooling.{corr gap}",
+    "=pngrow",
+    "At low temperature a crystal may be stable but atoms have little mobility. Warming gives them opportunities to rearrange bonds and join the lattice. Near the melting point, however, the free-energy advantage of the crystal over the liquid shrinks. Heat further and melting destroys order already established. Rapid growth is confined to a range between these extremes.{gap corr}",
+    "An atomistic simulation published in 2023 started with three crystalline seeds of about a hundred atoms each and tracked their growth at 600 K. The mean speed over the three grains was about 0.7 m per second, or 0.7 nm per nanosecond. Starting with seeds excludes the wait for the first crystal to form.{gap}",
+    "Multiply this speed by 50 nanoseconds and we get 35 nm. Should an amorphous region tens of nanometres across disappear in one shot? We need to distinguish the time under voltage from the equivalent time spent growing at the 600 K rate. Growth is slow at first, the centre and edges have different temperatures and some growth may occur during cooling after the current stops.{gap corr}",
+    "## Which pulse brings the boundary to its destination?",
+    "Suppose a single boundary must advance a distance L to reach the readout criterion. If it travels the same distance per pulse, divide L by that distance and round up to find the first pulse that reaches the target. This calculation excludes any wait for nucleation and any delay in readout. Even a shortfall of 0.1 nm means waiting for another pulse.",
+    "=pncount",
+    "@pntrial",
+    "Set the distance per pulse in terms of the equivalent time spent growing at 600 K. Two nanoseconds give 1.4 nm per pulse. The boundary takes ten pulses to cover 14 nm and fifteen to cover 21 nm. Three nanoseconds give seven and ten pulses respectively. Even when the pulse width is continuously adjustable, the number of pulses to firing changes in steps.",
+    "One experiment by Tuma and colleagues used crystallizing pulses 50 nanoseconds wide at intervals of 100 nanoseconds between starts. At this period the tenth pulse ends 950 nanoseconds after the first begins. The ten pulses supply 500 nanoseconds of heating in total. Under the illustrative assumption of two equivalent nanoseconds per pulse, growth accounts for only 20 equivalent nanoseconds. The same ten pulses give three different measures of time.{tuma gap}",
+    "## Does the crystal always grow from the outside?",
+    "The calculation has an important weakness. If a crystal forms inside the glass, there is no need to wait for an outside boundary to reach it. Small clusters of locally ordered atoms can fall apart again because the interface with their surroundings costs energy. The formation of a cluster large enough to keep growing is called nucleation.{ace gap}",
+    "In 2025 Zhou and colleagues modelled the amorphous region above a narrow electrode atom by atom. They varied the size of the molten region, quenched it and then crystallized it at 600 K. They counted separately the atoms that joined existing crystals and those that became part of grains originating from new nuclei inside the glass. A current measurement alone would struggle to distinguish them.{ace}",
+    "@pnorigins",
+    "In Fig. 4 of the authors’ manuscript, when the initial molten region was about 50 nm across, 54% of the recrystallized atoms were attributed to growth from the original interface and 46% to new nuclei. At about 70 nm the latter share rose to 65%. A larger amorphous volume offers more places for new crystals to form. Even with a longer distance to cover from the outside, simultaneous growth from within can keep the crystallization time nearly unchanged.{ace}",
+    "Changing the composition within the GST family can even change which crystal appears first. In 2026 Mignerot and colleagues heated a germanium-rich sample with thermal pulses and used electron microscopy to follow both composition and atomic order. Crystalline germanium appeared first at 350 °C and cubic GST followed at 390 °C. These are detection temperatures for the particular sample and heating protocol. They cannot serve as firing temperatures for an artificial neuron.{ge}",
+    "## Does half the resistance mean half the material has crystallized?",
+    "Electrodes probe conducting paths. If glass covers the bottom electrode completely, every path crosses a high-resistance region. Small isolated crystallites may initially make little difference to the current. Even one easy path reaching from electrode to electrode can change that picture.{corr ped}",
+    "Consider two materials whose conductivities differ by a factor of one hundred. Use equal volumes to make two bars of identical length and cross-section. In the first, each material occupies half the length, forcing current through both. In the second, each occupies half the cross-section and extends from end to end. Current can concentrate in the better conductor.",
+    "Take the resistance of a full bar of the poorer conductor as one unit. Halving the length halves the resistance. The first bar has two series contributions of 0.5 and 0.005, giving 0.505. Halving the cross-section in the second bar doubles each resistance. Paths of resistance 2 and 0.02 run in parallel. Their reciprocals add to give a conductance of 50.5 in the corresponding units.",
+    "@pnpaths",
+    "The first bar has a conductance of about 1.98, the reciprocal of 0.505. At the same nominal crystal fraction of one half, the second bar carries about 25 times the current at equal voltage. Actual grains have more complex shapes. Yet this example shows why conductance need not map uniquely to crystalline fraction. A sudden change in current does not imply that all the atoms rearranged at that instant.{ped corr}",
+    "## What determines the final pulse?",
+    "In an experiment published in 2020 Pedretti and colleagues returned a phase-change cell to high resistance, applied short pulses and measured its conductance. Superimposing a hundred runs on one cell revealed an initial interval of little change, a steep rise and eventual saturation. The quiet interval is known as incubation.{ped}",
+    "The researchers counted the pulses to half the saturation conductance. Increasing the voltage of the crystallizing pulses reduced the average count. Raising the amplitude of the initial RESET pulse increased the count. The authors attributed the latter effect to a larger initial volume of glass.{ped}",
+    "In the simulations by Zhou and colleagues, the initial extent of melting had little effect on the crystallization time. One study held the temperature at 600 K and counted recrystallized atoms. The other applied repeated voltage pulses and waited for a criterion based on current between electrodes. Different starting resistances give different currents and heating powers at the same voltage. To judge which result applies to a device, ask what was held fixed and how the endpoint was defined.{ace ped}",
+    "Consider heating more closely. At fixed voltage across the device, rising current increases power. If heating then accelerates crystallization, the effect is positive feedback. At constant current, in contrast, power falls as resistance decreases. A circuit that reaches a current limit partway through a pulse can experience both regimes within one stimulus.{tuma corr}",
+    "Figure 2 of the Tuma paper gives an example in which the neuron fires and resets when conductance reaches 2 µS. This corresponds to 500 kΩ. With an illustrative read voltage of 0.1 V the decision current would be 0.2 µA. A circuit checks for the crossing and emits a pulse. Progressive crystallization in the material and a circuit that converts a crossing to one output pulse together give the abrupt firing we saw at the start.{tuma ped}",
+    "Phase-change memory papers also describe a sudden rise in conductivity under a sufficiently large electric field in the glass. This is electrical threshold switching. It occurs in the process of driving current for heating. The criterion for firing is a separate threshold applied to conductance read after a series of inputs.{ped}",
+    "A strong pulse melts the active region again and rapid cooling prepares it for another count. Whether it takes exactly the same number of stimuli to fire next time is a separate question. Each quench rearranges atoms and the measured current also fluctuates. Section 4 will examine the distribution over repeated trials.{ibm sn}",
+    "Here we erased the accumulated change at each firing. What if we kept the altered conductance so it changed the effect of a future signal? The next article moves from the receiving neuron to the synapse that conveys a signal from one neuron to another."
+  ],
+  "figures": {
+    "pncell": {
+      "kind": "diagram",
+      "title": [
+        "細い電極を覆う非晶質が小さくなる",
+        "The amorphous cap shrinks"
+      ],
+      "caption": [
+        "相変化素子の断面。紫は非晶質、緑は結晶。強い加熱と急冷で左に戻す。原子の並びは模式的に示した。",
+        "Device cross-sections. Purple marks glass and green the crystal. Melting and quenching restore the left state. Atomic positions are schematic."
+      ],
+      "refs": "tuma corr ped"
+    },
+    "pntime": {
+      "kind": "diagram",
+      "title": [
+        "熱は逃げ、構造の変化は残る",
+        "Heat escapes while structural changes persist"
+      ],
+      "caption": [
+        "パルス間隔が十分長い場合の模式図。上は周囲からの温度上昇、下は結晶になった部分の割合。縦の破線は入力時刻。",
+        "Illustrative, widely spaced pulses. Temperature rise above ambient is shown above and crystalline fraction below. Dashed lines mark inputs."
+      ],
+      "refs": "corr ibm"
+    },
+    "pntrial": {
+      "kind": "trial",
+      "title": [
+        "何発目に境界が届くか",
+        "Which pulse reaches the target?"
+      ],
+      "caption": [
+        "毎秒0.7 mで同じ時間ずつ進むと仮定。14 nmと21 nmは判定位置までの仮想距離。核生成や電圧の変化は含まない。",
+        "Growth at 0.7 m/s for equal times per pulse. The two distances are illustrative. This model omits nucleation and voltage changes."
+      ],
+      "refs": "gap ped",
+      "args": [
+        "一発当たりの等価時間|Equivalent time per pulse",
+        0.5,
+        5,
+        0.1,
+        2
+      ]
+    },
+    "pnorigins": {
+      "kind": "diagram",
+      "title": [
+        "結晶になった原子はどこから育ったか",
+        "Where did the new crystal originate?"
+      ],
+      "caption": [
+        "緑は外からの成長、紫は内部の核に由来する原子。直径は溶けた領域の概数。600 Kで再結晶化した原子を分類した計算値。",
+        "Green denotes growth from the interface and purple growth from new nuclei. Calculated shares among atoms recrystallized at 600 K for two initial melt diameters."
+      ],
+      "refs": "ace"
+    },
+    "pnpaths": {
+      "kind": "table",
+      "title": [
+        "同じ体積比で、電流の向きを変える",
+        "Equal fractions, different current paths"
+      ],
+      "caption": [
+        "電気伝導率を1対100とした仮想例。全体を低伝導率の材料で作った棒の値をそれぞれ1とする。",
+        "Illustrative conductivity ratio of 1 to 100. Each column is normalized to a bar made entirely of the poorer conductor."
+      ],
+      "refs": "ped corr",
+      "args": [
+        [
+          "つなぎ方|Connection",
+          "抵抗|Resistance",
+          "コンダクタンス|Conductance"
+        ],
+        [
+          [
+            "直列|Series",
+            "0.505",
+            "1.98"
+          ],
+          [
+            "並列|Parallel",
+            "0.0198",
+            "50.5"
+          ]
+        ]
+      ]
+    }
+  }
+}

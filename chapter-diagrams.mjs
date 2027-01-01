@@ -1529,7 +1529,27 @@ function dvMix(c){
  })+line(18,114,410,114,navy,1,guide)
 }
 
+function pnCell(c){
+ return series(3,j=>{
+  const x=12+141*j,r=[52,33,15][j]
+  return label(x+62,27,[c('急冷後','Quenched'),c('途中','Partway'),c('発火時の例','At firing')][j],navy,15)+box(x,51,124,15,navy,2)+box(x,66,124,114,'#bde2d9',0)+box(x+49,180,26,33,navy,1)+series(80,k=>dot(x+8+12*(k%10),75+14*Math.floor(k/10),3.3,sea))+'<path d="M'+(x+62-r)+' 180a'+r+' '+r+' 0 1 1 '+2*r+' 0Z" fill="'+purple+'"/>'+series([24,12,3][j],a=>{
+   const t=(a*2.399)%Math.PI,l=r*.87*Math.sqrt((a+1)/[24,12,3][j])
+   return dot(x+62+l*Math.cos(t),179-l*Math.sin(t),2.6,'#eddffd')
+  })
+ })+arrow(49,237,381,237,sea)+label(215,257,c('短い加熱を繰り返す','Repeated short heating pulses'),sea,15)
+}
+function pnTime(c){
+ return label(22,24,c('温度上昇','Temperature rise'),warm,16,'start')+label(22,142,c('結晶の割合','Crystalline fraction'),sea,16,'start')+series(2,j=>arrow(34,102+126*j,406,102+126*j))+series(4,j=>line(66+84*j,32,66+84*j,227,'#96abbb',1.4,guide))+path('M35 101'+series(4,j=>'H'+(66+84*j)+'l6 -62'+series(28,k=>'L'+(72+84*j+2.6*k)+' '+(101-62*Math.exp(-k/4.6)))),warm,3)+path('M35 224'+series(4,j=>'H'+(66+84*j)+'l9 -'+[11,17,27,15][j])+'H399',sea,3)+label(380,250,c('時間','Time'))
+}
+function pnOrigins(c){
+ return box(23,20,15,15,sea,2)+label(45,33,c('界面から','Interface'),navy,16,'start')+box(218,20,15,15,purple,2)+label(240,33,c('内部の核から','New nuclei'),navy,16,'start')+series(2,j=>{
+  const y=69+75*j,f=j?.35:.54
+  return label(15,y+25,[50,70][j]+' nm',navy,16,'start')+box(88,y,320*f,40,sea,0)+box(88+320*f,y,320*(1-f),40,purple,0)+label(88+160*f,y+26,[54,35][j]+'%','#fff',18)+label(248+160*f,y+26,[46,65][j]+'%','#fff',18)
+ })
+}
+
 const views={
+ pncell:[pnCell,265],pntime:[pnTime,262],pnorigins:[pnOrigins,218],
  dvcouple:[dvCouple,238],dvpaired:[dvPaired,239],dvmix:[dvMix,248],
  axplane:[axPlane,235],axorder:[axOrder,269],axpeak:[axPeak,267],
  aunet:[auNet,280],augap:[auGap,240],aulevel:[auLevel,270],

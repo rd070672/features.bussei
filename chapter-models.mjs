@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'pntrial':{
+   const dt=Math.round(v*10),r=[200,300].map(x=>Math.ceil(x/dt))
+   return [[v.toFixed(1)+' ns',...r.map(String)],r.map(x=>100*x/60)]
+  }
   case 'dvsearch':{
    const values=[.05,.005].map(p=>-100*Math.expm1(v*Math.log1p(-p)))
    return [[String(v),...values.map(x=>x>99.995?'>99.99%':x.toFixed(2)+'%')],values]

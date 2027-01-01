@@ -150,6 +150,7 @@ memory/energy-per-image chips data imaging semiconductors
 memory/gold-nanoparticles chips interfaces data semiconductors
 memory/and-xor chips interfaces data semiconductors
 memory/device-variation chips interfaces data semiconductors
+memory/phase-change-neuron chips interfaces data semiconductors
 memory/introduction semiconductors interfaces data imaging
 industry/introduction interfaces failure data
 industry/formability steel mechanics structure

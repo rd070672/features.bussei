@@ -783,5 +783,10 @@
     ["fig-dvcounts","探索の成功率と製造歩留まりを区別します。","Distinguish a successful search from manufacturing yield."],
     ["fig-dvpaired","再調整で使えるようになった素子を数えます。","Count how many devices tuning recovers."],
     ["fig-dvsearch","電圧を何通り試すと設定が見つかるでしょうか。","How many voltage combinations should we try?"]
+  ],
+  "memory/phase-change-neuron": [
+    ["fig-pntime","冷めた後にも残る変化は何でしょうか。","Which changes survive cooling?"],
+    ["fig-pntrial","結晶が育つ速さから発火までの回数を考えます。","Relate growth speed to the number of pulses before firing."],
+    ["fig-pnpaths","結晶のつながり方で電流がどう変わるか比べます。","See how crystal connectivity affects the current."]
   ]
 }

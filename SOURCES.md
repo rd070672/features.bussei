@@ -2064,3 +2064,19 @@ Boseらの図3の温度変化と、総容量10 aFの単一島の例を分離。e
 - [An in-materia neural-network hardware accelerator, npj Unconventional Computing (2026), RNPU architecture, local buffers and control](https://www.nature.com/articles/s44335-026-00101-4)
 
 金粒子のNAND探索11/12とシリコン12素子の電界効果を区別。素子の合否20個は仮定。独立な試行で少なくとも一回成功する確率を各群で計算。Wilson 95%区間は0.6461–0.9851。室温の活性化エネルギー差の例は300 K。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第9章 第1節　小さな刺激を繰り返すと、なぜ突然発火するのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/phase-change-neuron/) ／ [English](https://features.bussei.jp/en/memory/phase-change-neuron/)
+
+- [T. Tuma et al., Stochastic phase-change neurons, Nature Nanotechnology 11, 693–699 (2016), Fig. 2](https://www.nature.com/articles/nnano.2016.70)
+- [IBM Research, Stochastic phase-change neurons, research abstract (2016)](https://research.ibm.com/publications/stochastic-phase-change-neurons)
+- [IBM Research, IBM Scientists Imitate the Functionality of Neurons with a Phase-Change Device, 3 August 2016](https://uk.newsroom.ibm.com/2016-Aug-03-IBM-Scientists-Imitate-the-Functionality-of-Neurons-with-a-Phase-Change-Device)
+- [G. Pedretti et al., A Spiking Recurrent Neural Network With Phase-Change Memory Neurons and Synapses for the Accelerated Solution of Constraint Satisfaction Problems, IEEE JXCDC (2020), Figs. 1–3, DOI 10.1109/JXCDC.2020.2992691](https://re.public.polimi.it/retrieve/e0c31c0f-fe5a-4599-e053-1705fe0aef77/jxcdc20.pdf#page=3)
+- [Temporal correlation detection using computational phase-change memory, Nature Communications (2017), Fig. 2](https://www.nature.com/articles/s41467-017-01481-9.pdf)
+- [Device-scale atomistic modelling of phase-change memory materials, Nature Electronics 6, 746–754 (2023), Fig. 2d, DOI 10.1038/s41928-023-01030-x](https://ora.ox.ac.uk/objects/uuid%3Abdc68242-81aa-45ef-b9d9-2c41f72cc66b/files/r8049g613z)
+- [Y. Zhou et al., Full-cycle device-scale simulations of memory materials with a tailored atomic-cluster-expansion potential, Fig. 4 in the author manuscript (2025), DOI 10.1038/s41467-025-63732-4](https://arxiv.org/pdf/2502.08393#page=16)
+- [Mignerot et al., Crystallization Investigations of Ge-Rich GST Cells Using In Situ Thermal Pulses Coupled With STEM–EDX and HR-TEM Analyses, Phys. Status Solidi RRL (2026)](https://onlinelibrary.wiley.com/doi/10.1002/pssr.202500481)
+- [Signal and noise extraction from analog memory elements for neuromorphic computing, Nature Communications (2018)](https://www.nature.com/articles/s41467-018-04485-1.pdf)
+
+Tumaら図2のパルス条件、Pedrettiらの実測手順、Zhouら著者稿図4の計算を別々に記載。操作図の距離は例示、0.7 nm/nsを仮定し整数比で切り上げ。 原著の図表は転載せず、模式図と試算を独自に作成した。

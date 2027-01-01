@@ -524,8 +524,12 @@
           "信号が届く順番で、結合の強さはどう変わるのか",
           "発火のばらつきは、計算の邪魔になるのか"
         ],
-        "articles": [],
-        "dates": []
+        "articles": [
+          "memory-phase-change-neuron"
+        ],
+        "dates": [
+          "2027-01-01"
+        ]
       },
       {
         "id": "reservoir",
