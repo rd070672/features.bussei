@@ -798,5 +798,10 @@
     ["fig-stbundle","同期する入力を回路が選ぶ仕組みを追います。","See how a circuit selects synchronized inputs."],
     ["fig-stwindow","時間差を変えて書き込みの極性を比べます。","Vary the delay and compare the two write polarities."],
     ["fig-stpatch","分極が反転した面積から電流を求めます。","Calculate the read current from the switched area."]
+  ],
+  "memory/firing-variability": [
+    ["fig-fvfirst","発火した回数と累積の割合を区別します。","Distinguish firing on a pulse from firing by that pulse."],
+    ["fig-fvscale","素子数を増やした効果を計算します。","Calculate what a larger population buys you."],
+    ["fig-fvaxes","共通の揺れを二群の差で消せる条件を調べます。","See when subtraction removes shared noise."]
   ]
 }

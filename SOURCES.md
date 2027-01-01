@@ -2112,3 +2112,19 @@ Tumaら図2のパルス条件、Pedrettiらの実測手順、Zhouら著者稿図
 - [B. Dang et al., Spiking neural networks with fatigue spike-timing-dependent plasticity learning using hybrid memristor arrays, Nature Electronics 9, 213–224 (2026).](https://www.nature.com/articles/s41928-025-01554-4)
 
 二相パルス（−0.6 Vを1 ms、+0.6 Vを3 ms）の重なりと16区画の並列電流は独自の計算例。変化量は後−前とし、StoliarらのFig. 3とは逆。同期入力を切り替えた実験はPreziosoらのFig. 5。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第9章 第4節　発火のばらつきは、計算の邪魔になるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/firing-variability/) ／ [English](https://features.bussei.jp/en/memory/firing-variability/)
+
+- [T. Tuma et al., Stochastic phase-change neurons, Nature Nanotechnology 11, 693–699 (2016), Figs. 2, 5](https://www.nature.com/articles/nnano.2016.70)
+- [IBM Research, Stochastic phase-change neurons, research abstract (2016)](https://research.ibm.com/publications/stochastic-phase-change-neurons)
+- [G. Pedretti et al., A Spiking Recurrent Neural Network With Phase-Change Memory Neurons and Synapses for the Accelerated Solution of Constraint Satisfaction Problems, IEEE JXCDC (2020), Figs. 1–3, DOI 10.1109/JXCDC.2020.2992691](https://re.public.polimi.it/retrieve/e0c31c0f-fe5a-4599-e053-1705fe0aef77/jxcdc20.pdf#page=3)
+- [Y. Dong et al., Compact photonic spiking neuron with inherent stochasticity based on phase-change material for probabilistic computing, Nature Communications (2026), Fig. 3.](https://www.nature.com/articles/s41467-026-73070-8)
+- [Huazhong University of Science and Technology, Photonic probabilistic computing with a phase-change neuron (26 May 2026, in Chinese).](https://ismd.hust.edu.cn/info/1041/2917.htm)
+- [Kim et al., Noise-Tunable Memristor Enabling Programmable Probabilistic Neurons for Frequency-Selective Time-Series Signal Encoding, Advanced Materials (2026), Fig. 4.](https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.74529)
+- [R. Moreno-Bote et al., Information-limiting correlations, Nature Neuroscience 17, 1410–1417 (2014).](https://pubmed.ncbi.nlm.nih.gov/25195105/)
+- [G. Mahuas et al., Strong, but not Weak, Noise Correlations are Beneficial for Population Coding, PRX Life 3, 033012 (2025).](https://doi.org/10.1103/nhvz-6grt)
+- [Signal and noise extraction from analog memory elements for neuromorphic computing, Nature Communications (2018)](https://www.nature.com/articles/s41467-018-04485-1.pdf)
+
+初回の発火数は16回の仮想例。集団は同一発火確率で独立または正の等相関を仮定。光素子はDongらの図3と付記された温度計算、三角波の実験はTumaらの図5を参照。 原著の図表は転載せず、模式図と試算を独自に作成した。

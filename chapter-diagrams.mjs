@@ -1593,7 +1593,32 @@ function stPatch(c){
  })+arrow(181,101,243,101,warm,3)+path('M324 66H393V102H324Z',warm,2.8,guide)
 }
 
+function fvFirst(c){
+ const counts=[1,4,6,4,1],cum=[1,5,11,15,16],u=j=>80+73*j,v=n=>218-10*n
+ return box(38,12,22,13,sea,2)+label(68,25,c('初回','First firing'),sea,16,'start')+line(219,18,248,18,warm,3)+dot(234,18,4,warm)+label(255,24,c('累積','Cumulative'),warm,16,'start')+
+ series(5,k=>line(44,v(k*4),408,v(k*4),k?'#c6d4df':navy,1.4)+label(29,v(k*4)+5,k*4,navy,14))+
+ series(5,j=>box(u(j)-20,v(counts[j]),40,counts[j]*10,sea,2)+label(u(j),239,j+2,navy,16))+
+ series(4,j=>line(u(j),v(cum[j]),u(j+1),v(cum[j+1]),warm,3))+series(5,j=>dot(u(j),v(cum[j]),5,warm))+
+ label(u(2),99,'11',warm,17)+label(u(2),191,'6','#fff',18)+label(225,262,c('入力した発数','Input pulse number'),navy,15)
+}
+function fvRaster(c){
+ return series(2,k=>{
+  const rows=k?['11001001','00111010','01010101','10100110']:Array(4).fill('10100110')
+  return label(118+200*k,26,k?c('入れ替わる','Membership varies'):c('同じ4個','Same four'),k?purple:sea,16)+
+  series(32,j=>dot(39+200*k+22*(j%8),54+32*Math.floor(j/8),9,rows[Math.floor(j/8)][j%8]==='1'?(k?purple:sea):'#cfdeeb'))+
+  series(8,j=>label(39+200*k+22*j,180,j+1,navy,14))
+ })+line(216,38,216,163,'#a6bacb',1.4)+series(4,j=>label(13,59+32*j,j+1,navy,14))
+}
+function fvAxes(c){
+ return label(329,23,'A − B',navy,16)+box(107,10,18,12,sea,2)+label(139,23,'A',sea,17)+box(175,10,18,12,purple,2)+label(207,23,'B',purple,17)+
+ series(3,j=>{
+  const x=[.5,.6,.6][j],y=[.5,.4,.6][j],h=38+j*64
+  return label(91,h+24,[c('基準','Start'),c('入力','Signal'),c('共通','Shared')][j],navy,16,'end')+box(109,h,200*x,17,sea,2)+box(109,h+22,200*y,17,purple,2)+label(124+200*x,h+14,x,sea,14)+label(124+200*y,h+36,y,purple,14)+label(333,h+26,(x-y).toFixed(1),navy,19)
+ })+line(273,36,273,209,'#a3bacc',1.5)
+}
+
 const views={
+ fvfirst:[fvFirst,270],fvraster:[fvRaster,193],fvaxes:[fvAxes,234],
  stbundle:[stBundle,268],stpulse:[stPulse,270],stpatch:[stPatch,219],
  swread:[swRead,231],swerror:[swError,256],swion:[swIon,254],
  pncell:[pnCell,265],pntime:[pnTime,262],pnorigins:[pnOrigins,218],

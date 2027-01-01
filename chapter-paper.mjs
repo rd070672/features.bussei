@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ fvcdf:i('F')+br(i('k'))+eq+i('P')+br(i('K')+o('≤')+i('k'))+eq+'<munderover>'+o('∑')+row(i('j')+eq+one)+i('k')+'</munderover>'+i('P')+br(i('K')+eq+i('j')),
+ fvmean:'<mover>'+i('p')+o('^')+'</mover>'+eq+frac(one,i('N'))+sum('j',sub('X','j')),
+ fvind:i('σ')+eq+sqrt(frac(i('p')+br(one+minus+i('p')),i('N'))),
+ fvcorr:i('σ')+eq+sqrt(i('p')+br(one+minus+i('p'))+br(i('ρ')+plus+frac(one+minus+i('ρ'),i('N')))),
  stdelay:i('Δ')+i('t')+eq+sub('t','b')+minus+sub('t','a'),
  stvoltage:i('V')+br(i('t'))+eq+i('A')+br(i('t'))+minus+i('B')+br(i('t')),
  starea:i('G')+eq+br(one+minus+i('f'))+sub('G','L')+plus+i('f')+sub('G','H'),
@@ -270,6 +274,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ fvscale:[['独立|Independent','0','50 pp'],['ρ = 0.04','0','50 pp']],
  stwindow:[['+1.2 V','0','1 ms'],['−1.2 V','0','1 ms']],
  swbalance:[['+20 / −20 nS','0','0.4 µS'],['+20 / −18 nS','0','0.4 µS']],
  pntrial:[['14 nm','0','60'],['21 nm','0','60']],

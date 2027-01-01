@@ -1,0 +1,235 @@
+{
+  "summary": [
+    "一つでは発火の時刻が定まらない素子を500個集めると、速く変わる信号が見えてきます。役立つばらつきと、平均を取っても残る揺らぎを比べます。",
+    "Gather 500 neurons with uncertain firing times and a fast signal comes into view. Which variations help, and which fluctuations survive averaging?"
+  ],
+  "sources": {
+    "tuma": [
+      "https://www.nature.com/articles/nnano.2016.70",
+      "T. Tuma et al., Stochastic phase-change neurons, Nature Nanotechnology 11, 693–699 (2016), Figs. 2, 5"
+    ],
+    "ibm": [
+      "https://research.ibm.com/publications/stochastic-phase-change-neurons",
+      "IBM Research, Stochastic phase-change neurons, research abstract (2016)"
+    ],
+    "ped": [
+      "https://re.public.polimi.it/retrieve/e0c31c0f-fe5a-4599-e053-1705fe0aef77/jxcdc20.pdf#page=3",
+      "G. Pedretti et al., A Spiking Recurrent Neural Network With Phase-Change Memory Neurons and Synapses for the Accelerated Solution of Constraint Satisfaction Problems, IEEE JXCDC (2020), Figs. 1–3, DOI 10.1109/JXCDC.2020.2992691"
+    ],
+    "dong": [
+      "https://www.nature.com/articles/s41467-026-73070-8",
+      "Y. Dong et al., Compact photonic spiking neuron with inherent stochasticity based on phase-change material for probabilistic computing, Nature Communications (2026), Fig. 3."
+    ],
+    "hust": [
+      "https://ismd.hust.edu.cn/info/1041/2917.htm",
+      "Huazhong University of Science and Technology, Photonic probabilistic computing with a phase-change neuron (26 May 2026, in Chinese)."
+    ],
+    "kim": [
+      "https://advanced.onlinelibrary.wiley.com/doi/10.1002/adma.74529",
+      "Kim et al., Noise-Tunable Memristor Enabling Programmable Probabilistic Neurons for Frequency-Selective Time-Series Signal Encoding, Advanced Materials (2026), Fig. 4."
+    ],
+    "corr": [
+      "https://pubmed.ncbi.nlm.nih.gov/25195105/",
+      "R. Moreno-Bote et al., Information-limiting correlations, Nature Neuroscience 17, 1410–1417 (2014)."
+    ],
+    "mah": [
+      "https://doi.org/10.1103/nhvz-6grt",
+      "G. Mahuas et al., Strong, but not Weak, Noise Correlations are Beneficial for Population Coding, PRX Life 3, 033012 (2025)."
+    ],
+    "sn": [
+      "https://www.nature.com/articles/s41467-018-04485-1.pdf",
+      "Signal and noise extraction from analog memory elements for neuromorphic computing, Nature Communications (2018)"
+    ]
+  },
+  "ja": [
+    "## 4発目までに光ったのは何個か",
+    "同じ電圧を同じ長さだけかけても、あるときは電気信号が出て、次には何も起こらない。写真を一枚、メモリに保存するなら困った話だ。ところが、少しずつ強くなる刺激を測るときには、毎回同じところで切り替わる素子ばかりを並べると、かえって読み取りにくいことがある。{tuma ibm}",
+    "同じ入力につないだ16個の素子を想像してみよう。一度発火したら、その回の測定が終わるまで表示灯をつけておく。全員がちょうど4発目に発火するなら、3発までの点灯数はゼロ、4発目でいきなり16個だ。少し早い素子と遅い素子が混じれば、4発目には11個、5発目には15個という具合に、途中の値が現れる。",
+    "ここで役に立ったのは、発火する時点がそろわないことだ。では、同じ入力をもう一度与えたとき、11個だった表示が8個や14個に動いてしまったらどうか。入力の小さな違いが見えるようになることと、同じ入力を再現よく測れること。この二つを分けて考えると、ばらつきのどこまでを残したいかが見えてくる。{tuma corr}",
+    "## 一つの素子で何度も試す",
+    "第1節の相変化ニューロンでは、結晶とアモルファスで電気の流れやすさが異なることを利用した。リセットのときに材料の一部を融かし、急冷して原子の並びが不規則な領域を作る。小さな刺激を重ねて結晶化が進むと電流が増す。検出回路が所定の値を超えたと判定したところで、発火したと数える。{tuma ibm}",
+    "リセットのたびに同じ抵抗に戻ったとしても、原子が同じ場所に戻ったとは限らない。結晶がどこまで残り、その周囲にどんな配列が凍りついたかで、次に熱を加えたときに結晶が広がる道筋が変わる。Tumaらは、融解と急冷に伴う原子配列の作り直しを、同じ相変化ニューロンの発火間隔が試行ごとに変わる原因として挙げた。{tuma ibm}",
+    "一方、電極の寸法や熱の逃げやすさが素子間で異なれば、何度試しても早く発火しやすい個体が現れる。最初の16個に戻ろう。毎回同じ11個が光るのか。11個という数は似ていても、中身が毎回入れ替わるのか。どちらも一枚の写真では同じに見える。各素子に番号を付け、リセットと刺激を繰り返して初めて区別できる。{tuma sn}",
+    "Pedrettiらは、相変化メモリのコンダクタンスが飽和値の半分に初めて達するまで、同じ書き込みパルスが何発必要かを調べた。リセット電圧を2.4 Vに固定しても、続く結晶化パルスの電圧で分布が変わる。結晶化に使う電圧を高くすると平均の発数は少なくなり、逆にリセット電圧を高めて初めのアモルファス領域を大きくすると、多くの刺激が必要になった。{ped}",
+    "@fvfirst",
+    "初めて基準を超えた発数をKとしよう。図の仮想例では、2発目から6発目までに発火した回数が順に1、4、6、4、1回だ。平均は4発だが、ちょうど4発目に発火するのは16回のうち6回にすぎない。冒頭の点灯数を求めるには、もっと早く発火した回も足し合わせる。",
+    "=fvcdf",
+    "左辺は、k発目までに発火する確率だ。16回の記録から見積もると、3発目までなら5/16、4発目までなら11/16。差の6/16は、ちょうど4発目に初めてしきい値を超える割合と一致する。横軸を一つ進めたとき、縦軸がどれだけ変わるか。それが刺激を一発多く受けたことを読み取る手掛かりになる。",
+    "## 時間をかけるか、面積を使うか",
+    "同じ素子で16回測るには、毎回リセットし、入力を初めから再生しなければならない。ゆっくり変わる信号なら繰り返す時間を取れる。目の前を一度だけ通り過ぎる物体の明るさを、その瞬間に知りたい場合はどうだろう。一つの入力を16個の素子に分けて配り、同時に試すという選択肢がある。{tuma}",
+    "この置き換えには条件がある。どの素子にとっても4発目までに光る確率が同じで、しかも各素子の結果が統計的に独立だとしよう。このとき、1個で繰り返した16回の独立な試行と、16個の一斉測定は、点灯数の分布に関して同等だ。いつも最初に光る個体があれば、前提の一つはすでに崩れている。",
+    "@fvraster",
+    "いま、同じ長さの観測区間を設け、その間に一度でも発火した素子を1、発火しなかった素子を0と書く。この二値の記録をX、素子数をNとする。一度の測定で発火した割合を、確率の推定値として使う。",
+    "=fvmean",
+    "10回発火した素子があっても、ここでは1個としか数えない。全素子から届くスパイクを一発残らず数えて時間で割れば、別の量である発火率が得られる。観測区間を延ばすと、一度でも発火する確率の方は1に近づいて頭打ちになりやすい。繰り返し発火できる回路では、この違いが効く。{kim tuma}",
+    "2026年にKimらが発表した回路は、酸化タンタルをルテニウムと白金で挟んだ素子の電流雑音を発火に利用する。抵抗状態を変えると、細い導電経路を流れる電流の揺らぎ方が変わる。実験では区間内に少なくとも一度発火する確率を使い、0.4〜10 Hzの入力には128 ms、20 Hz〜8 kHzには25 msという異なる長さの窓を設けた。確率だけを並べても、窓の長さを知らなければ周波数に対する感度は比べられない。{kim}",
+    "## 素子を4倍にしてようやく半分",
+    "各素子の発火確率をpとし、まずは別々に揺らぐ場合を考える。0か1しか取らないので、値を二乗しても同じだ。二乗の平均から平均の二乗を引くと、1個の分散はpからpの二乗を引いた値になる。独立なN個の和では分散がN倍になり、割合を求めるために和をNで割ると、その和の分散をNの二乗で割ることになる。したがって発火割合の標準偏差は次のようになる。",
+    "=fvind",
+    "最もばらつきの大きい確率0.5で考えよう。100個を並べると平均で50個が光る。標準偏差は個数で5個、割合で0.05、つまり5ポイントだ。400個に増やせば、点灯数の標準偏差は10個に増す。それでも400で割ったあとの揺らぎは2.5ポイントに減る。数と割合では、素子を増やしたときに変化する方向さえ逆になる。",
+    "そこで、測りたい刺激の単位にもう一歩戻ってみる。100個の発火割合が、入力を1発増やすと0.40から0.60へ変わる領域と、0.48から0.52にしか変わらない領域を比べよう。どちらも中央付近での揺らぎは約5ポイントだ。前者では1発の違いが20ポイントの変化を生み、後者では4ポイントにしかならない。",
+    "この区間で応答を直線とみなし、揺らぎを1発当たりの変化で割ると、入力に換算した標準偏差は前者で0.25発分、後者で1.25発分だ。端数は刺激を細かく切り分けたという意味ではない。読み取りの曖昧さを一発の効果と比べた値である。分布を広げすぎると、途中の値は増えても隣り合う入力の違いが見えにくくなる。",
+    "この計算を使うと、実験で得た確率の桁数も吟味できる。2026年にDongらは、シリコンの光導波路に相変化材料SbTe₉を組み合わせ、同じ条件の電気パルスを100回ずつ加えて、光信号が出る割合を調べた。幅10 µsの条件で報告された値は23％だった。{dong hust}",
+    "@fvoptics",
+    "この素子では加熱中に膜の一部が融け、光の吸収の強さが変わる。加熱をやめると再び固まる。10 µsでの膜温度の計算値は約697 Kで、論文が用いた融点の目安は約695 K。どこに液体の核が生じ、それが加熱中にどれだけ広がるかが、同じ幅でも発火する場合としない場合が生じる鍵になる。固体の中に結晶を成長させて記憶を積算する先ほどの素子とは、使う過程が異なる。{dong hust}",
+    "仮に100回が互いに独立で、発火確率に0.23を代入すれば、標準偏差の見積もりは約4.2ポイントになる。もう100回試して20％だったとしても、3ポイントのずれだけから材料が変質したと結論するのは早い。反対に、100回すべて光った条件でも、次の一発が必ず光るとは言えない。真の確率が0.99でも、独立な100回が全部成功する確率は0.99の100乗、約37％もある。",
+    "もう一つ確認したいのが試行の独立性だ。Dongらは出力を0と1の列に変換し、同じ列を時間方向にずらして重ねたときの自己相関も調べた。調べた時間差で自己相関はゼロに近かった。それでも、一つの素子の「今と次」の関係から、隣り合う二つの素子の「今と今」の関係までは決まらない。集団を設計するには後者を別に測る必要がある。{dong}",
+    "## 全員が同じ方向にずれたら",
+    "電源電圧が少し高いときだけ全員が光りやすくなるなら、素子を何個用意しても同じ電源の揺れを見ている。温度の緩やかな変化や共通の読み出し回路でも似たことが起こり得る。逆に入力そのものが強くなって全員の発火が増すのは、測りたい信号だ。雑音の相関を調べるときには、まず入力を固定する。{corr}",
+    "異なる素子のどの組にも同じ相関係数ρがあり、発火確率は共通とする。和の分散を計算すると、各素子自身の項がN個、異なる二つの素子を掛け合わせた項は順序を含めてNにN−1を掛けた個数だけ現れる。これを使うと、発火割合の標準偏差は次のように書ける。{corr}",
+    "=fvcorr",
+    "@fvscale",
+    "相関がわずか0.04でも、100個のときの標準偏差は約11.1ポイントだ。独立な場合の5ポイントよりずっと大きい。さらに素子を増やし続けると、平方根の中でNに反比例する部分は消えても、相関の分は残る。発火確率が0.5なら下限は10ポイント。独立な25個を並べたときと同じだ。",
+    "この下限は、すべての出力を等しく足し合わせるという読み方で、すべての組に同じ正の相関を仮定したときに現れる。たとえば、入力が強くなると一方の群は発火が増し、もう一方は減るように作れたとする。電源の変動が両方を同じだけ押し上げるなら、二群の差を取ると電源の影響だけを打ち消せる。両群の発火割合が0.5ずつの状態から、入力を強めて0.6と0.4になれば、差は0から0.2に変わる。一方、電源だけが変動して0.6と0.6になれば、差はゼロにとどまる。{corr mah}",
+    "@fvaxes",
+    "神経集団の情報量を研究したMoreno-Boteらは、雑音のうち、刺激をわずかに変えたときの応答と同じ向きに現れる成分に注目した。これが大きいと、本当に入力が変わったのかを見分けにくくなる。2025年にMahuasらが解析したモデルには、強い相関がかえって情報を増やす条件もある。相関係数を小さくすることだけを設計目標にはできない。{corr mah}",
+    "## 一個では追えない三角波を読む",
+    "Tumaらは、最大500個の相変化ニューロンに、基本周波数10 kHzの三角波を表す刺激を与えた。三角波が一往復する時間は100 µs。個々のニューロンの発火頻度はおよそ5〜15 kHzだった。1周期当たりに直せば、平均で0.5〜1.5発しかない。どこで折り返したかを一つの出力だけから追うのは難しい。{tuma}",
+    "それでも、発火する時刻が素子ごとにずれていれば、ある素子が静かな間に別の素子から知らせが来る。研究では直近の10 µsの集団の発火を使って、入力の変化を追った。一つの周期を十の区間に分けて見る計算になる。ここで読んだのは、先の二値の作例よりも時間の情報を多く含む集団の活動だ。{tuma ibm}",
+    "この測定で個々の素子が急に速くなったわけではない。500個分の出力を同時に集め、別々の時点に起きた出来事を利用している。入力を強くしたときに何個が応答を変えるか、入力を一定にしたときに何個が一緒に揺らぐか。二つの測定をそろえると、素子を増やす価値が分かる。{tuma corr}",
+    "回路を試すなら、三角波の立ち上がりと折り返しを分け、窓を半分に縮めた場合も比べたい。短い窓では一度に集まる発火が少なくなり、読み値が揺れやすい。長い窓では折り返す前と後の発火を一緒に数えてしまい、頂点が丸くなる。時間に対する解像度と、同じ時刻に読み取った値の精度を、両方測る必要がある。",
+    "最後に、発火しなかった一個に注目しよう。表示灯は消えたままでも、最初の刺激で結晶は少し広がっているかもしれない。では、別の材料を選び、刺激の跡が時間とともに薄れていくようにしたら、次の刺激が来たときの応答から、前の刺激がいつ来たかを知ることはできるだろうか。"
+  ],
+  "en": [
+    "## How many lights are on by the fourth pulse?",
+    "Apply the same voltage for the same time twice. A device sends a pulse the first time and stays silent the second. That would be a problem if we were saving a photograph. Yet when measuring a stimulus that gradually increases, an array of devices that all switch at exactly the same point can make the signal harder to read.{tuma ibm}",
+    "Imagine 16 devices connected to one input. Once a device fires, its indicator stays on until the end of the measurement. If all 16 fire on pulse four, we get zero lights through pulse three and all 16 at once on pulse four. With a mix of early and late responses, intermediate readings become possible, say 11 lights by pulse four and 15 by pulse five.",
+    "The spread of firing times helped us here. But what if the 11 lights turn into eight or 14 on the next run with the same input? Distinguishing small changes in the input and measuring a fixed input reproducibly are two different goals. Separating them tells us which kinds of variability we might want to keep.{tuma corr}",
+    "## Repeating the experiment on one device",
+    "The phase-change neuron in the first article of this chapter uses a difference in conductance between crystalline and amorphous material. A reset melts and rapidly cools part of the material, leaving a disordered region. Repeated small stimuli advance crystallization and raise the current. The circuit registers a spike when it detects a threshold crossing.{tuma ibm}",
+    "Returning to the same resistance after each reset does not guarantee that the atoms return to their previous positions. The remaining crystals and the arrangement frozen around them influence where crystals grow the next time the device heats up. Tuma and colleagues traced variation in the intervals between spikes of a single phase-change neuron to the rearrangement of atoms during melting and quenching.{tuma ibm}",
+    "Differences in electrode dimensions or heat flow between devices can also make some consistently fire earlier. Back in our array, are the same 11 lights on each time? Or do we get about 11 lights with a different membership on every run? A single photograph could look the same in both cases. Label the devices and repeat the reset and stimulation to tell the cases apart.{tuma sn}",
+    "Pedretti and colleagues counted the identical programming pulses needed for the conductance of a phase-change cell to first reach half its saturation value. Even with the reset voltage fixed at 2.4 V, the distribution depended on the voltage of the subsequent crystallizing pulses. A higher crystallizing voltage reduced the mean count. Increasing the reset voltage enlarged the initial amorphous region and increased the count required.{ped}",
+    "@fvfirst",
+    "Call the pulse number at the first crossing K. In this illustrative set of 16 trials, the numbers of first crossings on pulses two through six are 1, 4, 6, 4 and 1. The mean is four pulses, but only six trials fired exactly on the fourth. To count lit indicators we also need the earlier crossings.",
+    "=fvcdf",
+    "The left side is the probability of firing by pulse k. Our estimate from 16 trials rises from 5/16 by pulse three to 11/16 by pulse four. The difference of 6/16 is the fraction that first crossed on pulse four. The vertical step for one additional input pulse tells us how well we might detect that pulse.",
+    "## Spend time or use more area?",
+    "To measure one device 16 times we must reset it and replay the input on each trial. A slowly varying signal might leave enough time. What if we want the brightness of an object as it passes us just once? We could distribute one input to 16 devices and measure them simultaneously.{tuma}",
+    "This substitution has conditions. Suppose each device has the same probability of lighting up by pulse four and the outcomes are statistically independent. Sixteen independent trials on one device and one measurement on 16 devices then give the same distribution of counts. A device that reliably comes first would give us reason to question that assumption.",
+    "@fvraster",
+    "Choose a common observation window. Record a 1 for each device that fires at least once in that window and a 0 otherwise. Call the binary observation X and the population size N. Use the fraction that fired in this measurement to estimate the probability.",
+    "=fvmean",
+    "Even a device that fires ten times contributes only one. Counting every spike from all devices and dividing by time gives a different quantity, the population firing rate. As the window gets longer, the probability of at least one spike tends to saturate near one. The distinction matters in circuits capable of repeated firing.{kim tuma}",
+    "In 2026, Kim and colleagues reported a circuit driven by current noise in a tantalum oxide device between ruthenium and platinum electrodes. Programming the resistance changes how the current fluctuates in narrow conducting paths. They measured the probability of at least one spike within 128 ms for inputs from 0.4 to 10 Hz and within 25 ms for inputs from 20 Hz to 8 kHz. Comparing frequency sensitivity requires knowing the window lengths as well as the probabilities.{kim}",
+    "## Four times as many devices halve the spread",
+    "Give each device a firing probability p and assume independent outcomes. Squaring a zero or a one leaves it unchanged. Subtract the square of the mean from the mean square and the variance for one device is p minus p squared. The variance of the sum of N independent observations is N times larger. Dividing the sum by N to get a fraction divides that variance by N squared. The standard deviation of the fraction follows.",
+    "=fvind",
+    "Consider the most variable case, a probability of 0.5. Out of 100 lights, an average of 50 will be lit. The standard deviation is five lights, equivalent to a fraction of 0.05 or five percentage points. Increase the array to 400 and the standard deviation of the count grows to ten. Yet after division by 400 the spread falls to 2.5 percentage points. The count and the fraction change in opposite directions.",
+    "Now convert that spread to units of input. In one operating range, an extra pulse raises the firing fraction from 0.40 to 0.60. In another it moves from 0.48 to 0.52. Near the midpoint both give a spread of about five percentage points for 100 devices. But one extra pulse buys a change of 20 points in the first range and only four in the second.",
+    "Approximate the response as linear over each interval and divide the spread by the change per pulse. The input-equivalent standard deviations are 0.25 and 1.25 pulses. The fractions express the uncertainty relative to the effect of a whole pulse. Spreading the switching points too widely can give more intermediate readings while making neighboring inputs harder to distinguish.",
+    "The same reasoning can help us judge the precision of published firing probabilities. In 2026, Dong and colleagues combined a silicon optical waveguide with the phase-change material SbTe₉. They measured the fraction of optical spikes in batches of 100 identical electrical pulses. At a width of 10 µs the reported fraction was 23%.{dong hust}",
+    "@fvoptics",
+    "Part of the film melts during heating, changing its optical absorption. It solidifies again when heating stops. At 10 µs the calculated film temperature was about 697 K, close to the reference melting temperature of about 695 K. Where liquid nuclei form and how much they grow during heating help determine whether an optical spike occurs for a given pulse width. The earlier integrating neuron relied on crystal growth in a solid.{dong hust}",
+    "For 100 independent trials, substituting 0.23 for the firing probability gives an estimated standard deviation of about 4.2 percentage points. A second batch yielding 20% would hardly establish material degradation on its own. Even a perfect 100 out of 100 does not guarantee the next spike. At a true probability of 0.99, the chance of 100 independent successes is 0.99 to the hundredth power, about 37%.",
+    "Are the trials independent? Dong and colleagues converted the output to a binary sequence and measured its autocorrelation by comparing the sequence with time-shifted copies. The values were close to zero at the lags tested. The relationship between now and later in one device still tells us little about the simultaneous responses of neighboring devices. A population needs that second measurement too.{dong}",
+    "## What if all the devices drift together?",
+    "If a small increase in supply voltage makes every device more likely to fire, adding devices still leaves them all exposed to the same fluctuation. Slow temperature changes and shared read circuits can have similar effects. An increase in firing caused by a stronger input, by contrast, is the signal we want. Hold the stimulus fixed when measuring noise correlations.{corr}",
+    "Assume a common firing probability and the same correlation coefficient ρ for every distinct pair. The variance of the sum contains N individual variance terms and N(N − 1) ordered cross terms. Including them gives the following standard deviation for the firing fraction.{corr}",
+    "=fvcorr",
+    "@fvscale",
+    "Even a correlation of 0.04 gives about 11.1 percentage points for 100 devices, well above the five points for independent responses. As the population grows, the term inversely proportional to N vanishes, but the correlation term remains. At a firing probability of 0.5 the limiting spread is ten points, as large as the spread for just 25 independent devices.",
+    "That floor applies to an equally weighted average with the same positive correlation across all pairs. Suppose stronger input raises firing in one group and lowers it in another. A supply fluctuation that raises both equally cancels in their difference. Starting at 0.5 in both groups, a signal that moves the fractions to 0.6 and 0.4 changes their difference from zero to 0.2. A supply change that moves both to 0.6 leaves the difference at zero.{corr mah}",
+    "@fvaxes",
+    "Moreno-Bote and colleagues studied the information carried by a population of neurons. They identified a troublesome component of noise that moves the response in the same direction as a small change in the stimulus. It then becomes hard to tell whether the stimulus really changed. In models analyzed by Mahuas and colleagues in 2025, strong correlations could even increase information under some conditions. A smaller correlation coefficient alone makes a poor design target.{corr mah}",
+    "## Following a triangle wave too fast for one neuron",
+    "Tuma and colleagues drove populations of up to 500 phase-change neurons with a stimulus representing a 10 kHz triangle wave. Each cycle lasted 100 µs. Typical firing rates of about 5 to 15 kHz correspond to just 0.5 to 1.5 spikes per neuron per cycle. A single output offers little evidence of exactly when the slope reverses.{tuma}",
+    "When firing times are staggered, another neuron can contribute a spike while the first is silent. The researchers tracked the input using activity across the population in the preceding 10 µs, enough to divide a cycle into ten intervals. The population activity here retains more timing information than our earlier binary observation over a single window.{tuma ibm}",
+    "The individual devices still operated at their original speeds. The experiment collected up to 500 outputs together and used events occurring at different times. Two measurements help decide what adding devices is worth. How many respond differently when the input grows stronger? How many fluctuate together at fixed input?{tuma corr}",
+    "One useful follow-up would halve the window and compare the rising edge with the turning point. Short windows contain fewer events, so estimates can fluctuate more. Long windows combine spikes from both sides of the peak, rounding it off. We need to measure both time resolution and the precision of the value at a given time.",
+    "Finally, consider a device that stayed silent. Its indicator may be dark even though the first stimulus extended a crystal slightly. If we chose a different material in which the trace gradually faded, could the next response tell us when the previous stimulus arrived?"
+  ],
+  "figures": {
+    "fvfirst": {
+      "kind": "diagram",
+      "title": [
+        "4発目に6回、4発目までに11回",
+        "Six on pulse four, eleven by pulse four"
+      ],
+      "caption": [
+        "仮想の16試行。棒はその発数で初めて発火した回数、折れ線はそこまでの累積回数。どちらも縦軸は回数。",
+        "Illustration with 16 trials. Bars count first firings on that pulse. The line gives the cumulative count on the same scale."
+      ],
+      "refs": "ped tuma"
+    },
+    "fvraster": {
+      "kind": "diagram",
+      "title": [
+        "光った数が同じでも顔ぶれは変わる",
+        "Same count, different devices"
+      ],
+      "caption": [
+        "各行は1回の測定。8個中4個の点灯が4回続いた例。右では素子ごとに結果が変わる。",
+        "Illustration with four measurements of eight devices per panel. Four fire in each row. Only the right panel changes membership."
+      ],
+      "refs": "tuma sn"
+    },
+    "fvoptics": {
+      "kind": "table",
+      "title": [
+        "加熱を長くすると光る割合が上がる",
+        "Longer heating raises the chance of a spike"
+      ],
+      "caption": [
+        "DongらのSbTe₉光素子。温度は数値計算、割合は電気パルス100回ごとの光出力から求めた値。横線は本表で数値を示していない箇所。",
+        "SbTe₉ photonic device of Dong and colleagues. Temperatures are simulated. Fractions come from optical responses to batches of 100 electrical pulses. A dash means no value is listed here."
+      ],
+      "refs": "dong hust",
+      "args": [
+        [
+          "幅|Width",
+          "膜温度（計算）|Film temperature (model)",
+          "発火割合（測定）|Firing fraction (measured)"
+        ],
+        [
+          [
+            "3 µs",
+            "≈581 K",
+            "0%"
+          ],
+          [
+            "10 µs",
+            "≈697 K",
+            "23%"
+          ],
+          [
+            "50 µs",
+            "—",
+            "100%"
+          ]
+        ]
+      ]
+    },
+    "fvscale": {
+      "kind": "trial",
+      "title": [
+        "同じ電源で揺れると平均が効きにくい",
+        "A shared fluctuation limits averaging"
+      ],
+      "caption": [
+        "発火確率0.5での発火割合の標準偏差。単位はパーセントポイント。相関をすべての組で一定とした試算。",
+        "Standard deviation of the firing fraction in percentage points (pp) at p = 0.5. Calculated with a common pairwise correlation."
+      ],
+      "refs": "corr",
+      "args": [
+        "素子数|Devices",
+        1,
+        500,
+        1,
+        100
+      ]
+    },
+    "fvaxes": {
+      "kind": "diagram",
+      "title": [
+        "二群の差に残るのはどちらか",
+        "Which change survives subtraction?"
+      ],
+      "caption": [
+        "二群A、Bの発火割合を同じ目盛りで比較。共通のずれは差を取ると消える。仮定を置いた例。",
+        "Illustrative firing fractions of A and B on a shared scale. Subtraction removes an equal shift in both groups."
+      ],
+      "refs": "corr mah"
+    }
+  }
+}

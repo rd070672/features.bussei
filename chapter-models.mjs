@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'fvscale':{
+   const a=[0,.04].map(r=>50*Math.sqrt(r+(1-r)/v))
+   return [[String(v),...a.map(x=>x.toFixed(2)+' pp')],a.map(x=>2*x)]
+  }
   case 'stwindow':{
    const a=Math.abs(v),t=Math.max(0,Math.min(1,a,4-a))
    const ts=[v>0?t:0,v<0?t:0]
