@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'hbmpins':{
+   const b=v*1024/8000
+   return [[v.toFixed(1)+' Gb/s',b.toFixed(4)+' TB/s',(2*b).toFixed(4)+' TB/s'],[b*100/3.5,2*b*100/3.5]]
+  }
   case 'dramleak':{
    const t=2000/v,q=v*.064
    return [[v+' fA',Number(t.toFixed(1))+' ms',Number(q.toFixed(2))+' fC'],[t*100/160,q*100/8]]

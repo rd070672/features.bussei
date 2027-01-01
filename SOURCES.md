@@ -1633,3 +1633,23 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [Samsung · Power, communication and thermal chip solutions for server DDR5 DIMMs, S2FTD01 temperature sensor](https://semiconductor.samsung.com/news-events/tech-blog/samsungs-power-thermal-and-communication-chip-solutions-for-server-ddr5-dimm-pmic-spd-ts/)
 
 図1は10/(100＋10)×600＝54.55 mV。図2は容量10 fF、許容低下0.20 V、電流12.5、31.25、62.5、125 fAのときの時間が160、64、32、16 ms。図3は機構図。Choiら（+0.8 V）、Chungら（換算膜厚0.9 nm未満）、Lvら（371 K、±0.6 V）の電極・膜の試験を区別した。図4はPatelらの図3～5を読むための仮想例。Liuらの図7の分布短時間側は10 ℃で1−exp(−0.625)＝46.47％短縮。表はMicronの8 Gb DDR4の8192回とSamsungの表52。350 nsを7.8、3.9 µsで割ると4.49、8.97％。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第1章 第3節　HBMは、積み重ねるとなぜ速くなるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/hbm/) ／ [English](https://features.bussei.jp/en/memory/hbm/)
+
+- [Z. Wang et al. · Shuhai: Benchmarking High Bandwidth Memory on FPGAs, FCCM (2020), Tables IV–V, notes 9 and 11](https://wangzeke.github.io/doc/shuhai_fccm_20.pdf#page=1)
+- [SK hynix · Creating New Values in DRAM Using Through-Silicon-Via Technology, TSV and in-package HBM](https://news.skhynix.com/en/creating-new-values-in-dram-using-through-silicon-via-technology-for-continued-scaling-in-memory-system-performance-and-capacity/)
+- [SK hynix · Volume production of 12-layer HBM3E (2024), die thickness, capacity and assembly](https://news.skhynix.com/en/sk-hynix-begins-volume-production-of-the-world-first-12-layer-hbm3e/)
+- [Micron · HBM3E Product Brief, Rev. C (2023), p. 2, 8H and 12H specifications](https://assets.micron.com/adobe/assets/urn%3Aaaid%3Aaem%3Ab710d8f2-7f66-44c1-a234-456e2b986347/original/as/hbm3e-product-brief.pdf#page=2)
+- [Samsung Electronics · Commercial HBM4 shipments (2026), data pins, transfer rates and maximum bandwidth per stack](https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing)
+- [A. Olgun et al. · Understanding the Power Consumption of Modern High Bandwidth Memory, arXiv:2610.14244 (2026), §§4–5, Figs. 11–13](https://arxiv.org/abs/2610.14244)
+- [SK hynix · Hybrid Bonding, Tech Note 2, copper and dielectric interfaces](https://news.skhynix.com/en/tech-note-series-ep2/)
+- [SK hynix · MR-MUF heat control, mass reflow and epoxy molding compound](https://news.skhynix.com/en/rulebreaker-revolutions-mr-muf-unlocks-hbm-heat-control/)
+- [E. P. Hong and S. W. Yoon · Heat Dissipation Improvement Using Plugged Sidewall for Three-dimensional Package of High-stacked HBM, JSTS 26 (2026), Tables 1–2 and Figs. 3–5](https://doi.org/10.5573/JSTS.2026.26.2.97)
+- [US 2026/0271308 A1 · Technologies for base die thermal management in high-bandwidth memory systems (2026), Fig. 5](https://patents.google.com/patent/US20260271308A1/en)
+- [imec · Thermal modelling of 3D HBM-on-GPU architectures, IEDM (2025)](https://www.imec-int.com/en/press/imec-mitigates-thermal-bottleneck-3d-hbm-gpu-architectures-using-system-technology-co)
+- [J. D. C. Little · A Proof for the Queuing Formula L = λ W, Operations Research 9 (1961), 383–387](https://doi.org/10.1287/opre.9.3.383)
+- [B. Li et al. · The importance of localized modes spectral contribution to thermal conductivity in amorphous polymers, Communications Physics 5 (2022)](https://doi.org/10.1038/s42005-022-01103-x)
+
+図1は配置を簡略化した断面。図2はデータ線1024/2048本の計算。1本8 Gb/sで1.024/2.048、11.7で1.4976/2.9952、13で1.664/3.328 TB/s。図3はWangら表IV。表Vの425 GB/sは脚注11より13.27×32の推計。10 GB/s×100 ns÷32 B＝31.25件。図4はOlgunらのプレプリント図13の記述から1.2 VのVDDC・VDDQ合算平均。図5はHongら表1、2と図5を踏まえた概念図。熱伝導率比400/0.8＝500、最高温度差113.0−97.4＝15.6 ℃はシミュレーションの差。 原著の図表は転載せず、模式図と試算を独自に作成した。

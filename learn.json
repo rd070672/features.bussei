@@ -658,5 +658,10 @@
     ["fig-dramshare","読むときに電圧の差が縮む理由を図で追います。","See why connecting a cell to read it shrinks the voltage difference."],
     ["fig-dramleak","漏れ電流から次の補給までの時間を求めます。","Estimate how long a cell can wait for refresh at a given leakage current."],
     ["fig-dramsets","同じセルが毎回読み出しに失敗するのでしょうか。","Do the same cells fail every time we test them?"]
+  ],
+  "memory/hbm": [
+    ["fig-hbmstack","電荷を蓄える層と信号を運ぶ配線を見分けます。","Locate the layers that store charge and the wires that carry signals."],
+    ["fig-hbmpins","配線の本数と一本の速度から帯域幅を求めます。","Calculate bandwidth from the number of lines and the rate per line."],
+    ["fig-hbmside","発熱する場所の近くに銅を置くと何が変わりますか。","What changes when copper is placed next to a hot spot?"]
   ]
 }

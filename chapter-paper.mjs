@@ -22,6 +22,9 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ hbmwidth:i('B')+eq+frac(i('N')+i('r'),n(8)),
+ hbmlittle:i('M')+eq+frac(i('B')+i('τ'),i('s')),
+ hbmtherm:i('R')+eq+frac(i('L'),i('k')+i('A')),
  dramshareq:i('Δ')+i('V')+eq+frac(sub('C','s'),sub('C','s')+plus+sub('C','l'))+i('V'),
  dramholdq:i('t')+eq+frac(sub('C','s')+i('U'),i('I')),
  dramcapq:sub('C','s')+eq+sub('ε',0)+i('κ')+frac(i('A'),i('d')),
@@ -155,6 +158,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ hbmpins:[['1024本|1,024 lines','0','3.5 TB/s'],['2048本|2,048 lines','0','3.5 TB/s']],
  dramleak:[['2 fCを失う時間|Time to lose 2 fC','0','160 ms'],['64 msの損失|Loss in 64 ms','0','8 fC']],
  sramline:[['動かす電荷|Charge moved','0','9 fC'],['差がつくまで|Signal time','0','450 ps']],
  wcpress:[['柱面|Prismatic','0','0.60 µm²'],['底面|Basal','0','0.60 µm²']],

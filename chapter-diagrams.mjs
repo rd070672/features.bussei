@@ -707,7 +707,35 @@ function dramSets(c){
    }).join('')
 }
 
+function hbmStack(c){
+ const dr=(y)=>box(24,y,176,26,'#bce4dc',3)+label(86,y+19,'DRAM',sea,17)+
+  series(3,i=>box(139+22*i,y,5,34,warm,1))
+ return label(112,25,'HBM',navy,19)+series(4,i=>dr(38+i*34))+
+  box(24,174,176,31,navy,4)+label(112,195,c('ベースダイ','Base die'),'white',17)+
+  box(285,101,119,104,'#e4ddf3',5)+label(344,158,'GPU',purple,21)+
+  box(14,214,402,45,pale,6)+series(3,i=>path('M'+(141+22*i)+' 205V'+(236-7*i)+'H'+(379-26*i)+'V205',warm,3))+
+  label(214,254,c('インターポーザー','Silicon interposer'),navy,16)+
+  label(300,41,c('シリコン貫通電極','Through-silicon via'),warm,16)+
+  label(299,66,'TSV',warm,17)+arrow(269,62,188,53,warm,2)
+}
+function hbmSide(c){
+ const half=(x,wall)=>{
+  const col=wall?sea:purple
+  return box(x,39,192,160,pale,7)+box(x,39,192,20,'#91bad3',3)+
+   label(x+96,27,wall?c('銅の壁を追加','With copper wall'):c('従来の封止','Conventional'),navy,17)+
+   series(4,i=>box(x+44,66+24*i,110,20,'#b9ded6',3))+
+   box(x+9,166,174,26,navy,3)+label(x+107,184,c('ベースダイ','Base die'),'white',15)+
+   (wall?box(x+16,60,17,106,'#d68d50',2)+box(x+160,60,17,106,'#d68d50',2):'')+
+   dot(x+25,174,12,'#ffc778')+dot(x+25,174,7,warm)+
+   path('M'+(x+32)+' 169L'+(x+90)+' 148V93',purple,3)+arrow(x+90,95,x+90,53,purple,3)+
+   (wall?arrow(x+25,163,x+25,53,navy,3):'')+
+   label(x+96,227,wall?'97.4 °C':'113.0 °C',col,20)
+ }
+ return half(12,false)+half(226,true)
+}
+
 const views={
+ hbmstack:[hbmStack,266],hbmside:[hbmSide,246],
  dramshare:[dramShare,245],drampaths:[dramPaths,258],dramsets:[dramSets,230],
  sramcell:[sramCell,260],srambutterfly:[sramWings,290],sramwindow:[sramWindow,225],
  wcgrain:[wcgrain,290],wcslip:[wcslip,286],copool:[copool,282],cobridge:[cobridge,285],

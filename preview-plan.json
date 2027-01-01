@@ -342,9 +342,11 @@
         ],
         "articles": [
           "memory-sram",
-          "memory-dram"
+          "memory-dram",
+          "memory-hbm"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01",
           "2027-01-01"
         ]

@@ -1,0 +1,271 @@
+{
+  "summary": [
+    "一画素を読むときは長く待つのに、画像を丸ごと運ぶと速い。積み重ねたメモリから、隣の演算器までの配線と熱の流れを追います。",
+    "A memory that takes longer to return one pixel can deliver a whole picture faster. Follow the wires and the heat from a stack of DRAM dies beside a processor."
+  ],
+  "sources": {
+    "shuhai": [
+      "https://wangzeke.github.io/doc/shuhai_fccm_20.pdf#page=1",
+      "Z. Wang et al. · Shuhai: Benchmarking High Bandwidth Memory on FPGAs, FCCM (2020), Tables IV–V, notes 9 and 11"
+    ],
+    "tsv": [
+      "https://news.skhynix.com/en/creating-new-values-in-dram-using-through-silicon-via-technology-for-continued-scaling-in-memory-system-performance-and-capacity/",
+      "SK hynix · Creating New Values in DRAM Using Through-Silicon-Via Technology, TSV and in-package HBM"
+    ],
+    "stack": [
+      "https://news.skhynix.com/en/sk-hynix-begins-volume-production-of-the-world-first-12-layer-hbm3e/",
+      "SK hynix · Volume production of 12-layer HBM3E (2024), die thickness, capacity and assembly"
+    ],
+    "brief": [
+      "https://assets.micron.com/adobe/assets/urn%3Aaaid%3Aaem%3Ab710d8f2-7f66-44c1-a234-456e2b986347/original/as/hbm3e-product-brief.pdf#page=2",
+      "Micron · HBM3E Product Brief, Rev. C (2023), p. 2, 8H and 12H specifications"
+    ],
+    "samsung": [
+      "https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing",
+      "Samsung Electronics · Commercial HBM4 shipments (2026), data pins, transfer rates and maximum bandwidth per stack"
+    ],
+    "power": [
+      "https://arxiv.org/abs/2610.14244",
+      "A. Olgun et al. · Understanding the Power Consumption of Modern High Bandwidth Memory, arXiv:2610.14244 (2026), §§4–5, Figs. 11–13"
+    ],
+    "bond": [
+      "https://news.skhynix.com/en/tech-note-series-ep2/",
+      "SK hynix · Hybrid Bonding, Tech Note 2, copper and dielectric interfaces"
+    ],
+    "muf": [
+      "https://news.skhynix.com/en/rulebreaker-revolutions-mr-muf-unlocks-hbm-heat-control/",
+      "SK hynix · MR-MUF heat control, mass reflow and epoxy molding compound"
+    ],
+    "hong": [
+      "https://doi.org/10.5573/JSTS.2026.26.2.97",
+      "E. P. Hong and S. W. Yoon · Heat Dissipation Improvement Using Plugged Sidewall for Three-dimensional Package of High-stacked HBM, JSTS 26 (2026), Tables 1–2 and Figs. 3–5"
+    ],
+    "pat": [
+      "https://patents.google.com/patent/US20260271308A1/en",
+      "US 2026/0271308 A1 · Technologies for base die thermal management in high-bandwidth memory systems (2026), Fig. 5"
+    ],
+    "imec": [
+      "https://www.imec-int.com/en/press/imec-mitigates-thermal-bottleneck-3d-hbm-gpu-architectures-using-system-technology-co",
+      "imec · Thermal modelling of 3D HBM-on-GPU architectures, IEDM (2025)"
+    ],
+    "little": [
+      "https://doi.org/10.1287/opre.9.3.383",
+      "J. D. C. Little · A Proof for the Queuing Formula L = λ W, Operations Research 9 (1961), 383–387"
+    ],
+    "polymer": [
+      "https://doi.org/10.1038/s42005-022-01103-x",
+      "B. Li et al. · The importance of localized modes spectral contribution to thermal conductivity in amorphous polymers, Communications Physics 5 (2022)"
+    ]
+  },
+  "ja": [
+    "## 一画素を待つ時間と、一枚を送り切る時間",
+    "水滴の輪郭をたどる画像処理を、今度は研究室のサーバーで試す。ある画素の明るさを読んでから、次は右へ行くか、下へ行くかを決める方法がある。一方、画像を細かく分け、何千もの場所で同時に明るさの差を求める方法もある。メモリを高速なものに替えたとき、先に効果が表れるのはどちらだろう。",
+    "AIの計算に使うGPUの隣には、薄いDRAMのチップを何枚も重ねたメモリが載っている。英語でHigh Bandwidth Memory、略してHBMという。名前にある帯域幅とは、ここでは毎秒何バイトを受け渡せるかを表す。最初の一件を頼んでから返事があるまでの待ち時間とは、測り方が違う。{tsv brief}",
+    "その違いがはっきりした実験がある。同じボードの上でHBMと、パソコンの主記憶にも使われるDDR4を比べた。読みたいデータを含む行がすでに選ばれているとき、データが戻るまでにかかったのは、DDR4の73.3ナノ秒に対して、HBMでは106.7ナノ秒だった。HBMのほうが長く待ったのに、並列に読み出せる量では大きく上回ると見積もられた。何を重ね、どこをつなぐと、こうした逆転が起こるのか。{shuhai}",
+    "## チップの縁を回らず、面を貫いてつなぐ",
+    "まず、HBMを横から見てみよう。実際の部品では黒い樹脂に覆われているところを、下の図では透かして描いた。薄い板の一枚一枚が、シリコンのウエハーから切り出したチップである。半導体の実装では一枚をダイと呼び、積み重ねたひとまとまりをスタックと呼ぶ。{tsv stack}",
+    "@hbmstack",
+    "青緑の層でデータを覚える仕組みはDRAMのままだ。小さなキャパシタに電荷を蓄え、行を選ぶと、列の配線に生じるわずかな電圧の差を増幅する。外部にたくさんの端子を設けても、一つのセルに蓄えた電荷が増えたり、増幅にかかる時間がそれだけ短くなったりはしない。{power}",
+    "変わったのは、読み出した後の通り道だ。チップの縁に並べた電極から細い金属線を引き出す方法では、線を増やそうとしてまず縁の長さに突き当たる。そこでシリコンを貫く穴を設け、周囲と絶縁した上で銅などの導体を入れる。シリコン貫通電極、略してTSVだ。チップの表面にも裏面にも接点ができ、面の中の多数の場所で上下のチップをつなげる。{tsv bond}",
+    "一辺10 mmの正方形に、仮に0.1 mm間隔で接点を設けるとしよう。外周一列ならおよそ400か所だが、全面を格子状に使えれば約1万か所になる。縁では一辺の長さに比例して増え、面では長さの二乗で増える。この違いは大きい。ただし、電源や接地、命令を送る線にも場所を割くので、穴の数を数えても、データを一度に何ビット運べるかは分からない。{tsv}",
+    "下まで来た信号はどうやってGPUに届くのか。図の底にあるベースダイには、積層したメモリと外部とをつなぐ回路がある。その下には、細かい配線を横に並べたシリコンの中継基板、インターポーザーがある。GPUとメモリを隣り合わせに載せ、二つの部品の間だけで多数の線を短く引き回す。せっかく縦に多くの経路を作っても、最後に数本ずつの配線へまとめてしまえば、そこで順番を待つことになる。{tsv samsung}",
+    "## 8段を12段に変えると何が増えるか",
+    "一枚当たり3 GBのDRAMを8段から12段に増やせば、容量は24 GBから36 GBになる。SKハイニックスが2024年に量産を発表した12段のHBM3Eでは、以前の8段品と同じ厚さに収めるため、DRAMのダイを従来より40％薄くした。枚数は増えても、外から見た部品の高さは変わらない。{stack}",
+    "では、帯域幅も1.5倍になるのか。マイクロンのHBM3Eの資料を見ると、8段の24 GB品と12段の36 GB品があり、8段と12段に共通の仕様として16チャネル、毎秒1.2 TBを超える帯域幅が示されている。チャネルは、命令を出してデータを受け渡す経路の単位だ。容量を増やしても、外部に通じる経路が同じなら、一度に出せる量は同じである。{brief}",
+    "一つのスタックの外に出ているデータ線をN本、一本当たりの転送速度を毎秒rビットとしよう。全線を使い切ったときの帯域幅Bは、次のようになる。ビットで数えた値をバイトに直すため、最後に8で割る。",
+    "=hbmwidth",
+    "サムスン電子が2026年に出荷を発表したHBM4は、前世代のHBM3Eで1024本だったデータ線を2048本に増やした。一本当たり毎秒11.7ギガビットなら、積は毎秒2万3961.6ギガビット。バイトに直すと毎秒2995.2 GB、すなわち毎秒約3.0 TBだ。ここでは千倍ごとにギガからテラへと単位を変える。{samsung}",
+    "@hbmpins",
+    "図で一本当たりの速度をそろえて、二つの棒を比べると、差はちょうど二倍になる。では、同社の発表にある最大毎秒3.3 TBはどこから出たのか。一本の速度を、同時に発表された上限の毎秒13ギガビットに変えると、毎秒3.328 TBになる。通常の値と上限を混ぜずに計算すれば、丸め方まで説明できる。{samsung}",
+    "前世代の上限として示された毎秒9.6ギガビットと1024本の組み合わせなら、毎秒1.2288 TBだ。二つの上限の比は約2.71倍で、そのうち二倍は本数の違いが生んだ。どの計算にも積層した枚数は掛けていない。ここで求めたのは一本も休ませずにデータを運べたときの値で、画像処理のプログラムが実際に得た速度ではない。{samsung}",
+    "## 一件ずつ頼むと、何が起きるか",
+    "冒頭の実験に戻ろう。Wangらは、回路の接続を利用者が書き換えられる半導体、FPGAを載せたAlveo U280というボードを使った。HBMは二つのスタック、DDR4は二つのチャネルがある。待ち時間を測るときは、先に出した要求が残っていない状態で32バイトを読む。HBMでは、別の経路にもつなぎ替えられる切替回路を使わず、担当するメモリに直接アクセスした。{shuhai}",
+    "@hbmidle",
+    "同じHBMの中でも、別の行が開いていると、読みたい行が開いているときに比べて31.1ナノ秒長い。前の行を閉じ、配線を基準電位に戻し、次の行を開いてから読むからだ。さらに、メモリの種類をまたいで比べるときは、要求を出す側の回路や動作周波数まで変わる。この表の差を、シリコンを縦に貫いた信号の移動時間と読むことはできない。{shuhai}",
+    "一方、待っている間に別々の場所へ次々と要求を出せるなら、先の要求がまだ戻っていなくても、ほかのチャネルで読み出しを進められる。同じ論文の別の表には、HBM側で毎秒425 GB、DDR4側で毎秒36 GBという数値が並ぶ。ここで見落とせないのが、表に関する脚注だ。{shuhai}",
+    "HBM側では一つの経路で毎秒13.27 GBを得た。二つのスタックを合わせた32系統がそれぞれ近くのメモリを使い、互いに干渉せず同じ量を運ぶと仮定し、32倍して毎秒約425 GBと推計している。脚注11に示されたこの仮定が、毎秒36 GBに対する約12倍という差の前提だ。例えば要求が一つの経路に偏れば、隣がどれほど空いていても、この見積もりどおりにはならない。{shuhai}",
+    "いったい何件を同時に頼めればよいのか。毎秒Bバイトが戻ってくる定常状態で、一件が完了するまでの時間を平均τ秒とする。その間に受け取る量に相当するデータを、平均してどこかで待っていることになる。一件の大きさがsバイトで一定なら、毎秒の完了件数はBをsで割った値だ。これに平均待ち時間を掛けると、完了を待つ平均件数Mになる。待ち行列の理論でリトルの法則と呼ぶ関係だ。{little}",
+    "=hbmlittle",
+    "例えば32バイトずつ、平均100ナノ秒かかる経路から、毎秒10 GBを受け取りたい。平均で31.25件、つまり常時30件ほどを進行させておく必要がある。前の返事を読まないと次の場所が分からない場合は、何件も前もって頼めない。反対に、写真を分割してそれぞれの画素を別々に処理できれば、同時に進められる仕事が増える。要求を増やしすぎて行列が延びれば平均の待ち時間も変わるので、32件出せば目標を達成できるという保証はない。",
+    "## データ線を動かすたびに、電荷も動く",
+    "多数の経路を使い続けるには電力も要る。配線の電位を低い状態から高い状態に切り替えるとき、周りの導体との間にできた容量に電荷を送り込む。次に低くすると、蓄えたエネルギーは主に熱になる。一本を短くして容量を小さくできれば、同じ電圧で一回の切り替えに使う電気エネルギーは減る。ところが、本数と切り替える回数を増やせば、毎秒使うエネルギーは増えうる。{power}",
+    "Olgunらが2026年に公表したプレプリントでは、36個のHBM2で電流を調べている。行を開いたまま読み出しを繰り返したとき、転送の頻度を毎秒6億回から12億回に上げると、チップ当たりの平均電流は約1.47 Aから約2.87 Aに増えた。各条件の測定の最後の1分間に、1秒おきに得た値を使っている。{power}",
+    "@hbmcurrent",
+    "両端の値の比は約1.96倍だ。供給電圧と一回ごとの電位の変化が同じなら、容量に出し入れする電荷が毎秒ほぼ二倍になると考えた予想に近い。ただし、測定した値は、内部回路と入出力回路に電力を供給する二つの1.2 V電源の合計電流だ。チップの内部でも複数の配線にデータを渡し、行を開いた状態を維持する回路も働く。{power}",
+    "同じ研究の温度試験では、決めた動作を30分間繰り返すうちに、チップは自分の発熱で温まった。代表例では最も温かいときの読み出し電流が、最も冷たいときに比べて3.9％大きかった。ここで測っているのは電流である。温度を外から一定に保って比べた実験でもなく、転送速度が3.9％下がったという結果でもない。{power}",
+    "## 銅をどこに置けば、熱が逃げるか",
+    "ここで取り上げる積層方式では、小さな金属の突起を介して上下をつなぐ。隙間を樹脂で満たすと接合部を保護でき、薄いダイの反りも抑えられる。SKハイニックスは、はんだをまとめて溶かして接合した後、隙間にエポキシ系の材料を充填する方法を使っている。接合部は信号が通る場所であると同時に、熱が次の層へ抜ける場所でもある。{stack muf}",
+    "銅では電気を運ぶ自由電子が、熱エネルギーも効率よく運ぶ。絶縁性の樹脂では主に原子や分子の振動が熱を伝える。非晶質の高分子を解析したLiらによると、一つの分子鎖に局在する振動が数多くある一方で、熱輸送に大きく寄与する振動は複数の鎖にまたがっていた。鎖と鎖の間でエネルギーをどう渡すかが効いてくる。金属と樹脂が隣り合うとき、どちらに熱が流れるかは材料の熱伝導率だけで決まるだろうか。{polymer}",
+    "長さL、断面積A、熱伝導率kの一様な部材の両端に温度差をつける。側面から熱が逃げない定常状態なら、両端の温度差を、毎秒通過する熱量で割った熱抵抗Rは次のようになる。単位は1ワット当たりの温度差を示すケルビン毎ワットだ。",
+    "=hbmtherm",
+    "HongとYoonが2026年に発表した計算で使った熱伝導率は、銅が400、封止樹脂が0.8で、単位はいずれもワット毎メートル毎ケルビンだ。同じ長さで同じ温度差がかかれば、断面積が樹脂の500分の1しかない銅にも、樹脂と同量の熱が流れる計算になる。では、発熱の多いベースダイの端から、冷却する面までの間に銅を置くとどうなるか。{hong}",
+    "@hbmside",
+    "二人は、積層したDRAMを囲むように銅の壁を設けた場合と、周囲を従来どおり樹脂で封じた場合を、三次元の有限要素法で比較した。12段では、パッケージの最高温度が113.0 ℃から97.4 ℃に下がった。熱の流れを調べると、積層部に向かっていた熱の一部が側面に回った。発熱する場所のすぐ近くから上へ抜ける経路が増えたためだ。{hong}",
+    "最高温度の差は15.6 ℃。これは計算上の差で、製品の保証値には使えない。熱が銅の壁まで横に広がる距離や、接触面で生じる温度の落差もある。別の案として、シリコンのブロックに銅を埋め込んだ放熱用の柱を作る構造も特許出願に描かれている。さらにメモリをGPUの真上に載せる方式では、下のGPUから来る熱も加わる。隣に載せる場合とは、冷やしたい場所と冷却面との位置関係が変わる。{hong pat imec}",
+    "## 温まった後も、一枚を送り切れるか",
+    "冒頭の二つの方法のうち、HBMの広い帯域を生かしやすいのは、離れた画素を同時に読めるほうだ。チップを重ねて容量を確保しながら、面を使った縦の配線と、隣の演算器までの短い横の配線を組み合わせる。独立な要求がいくつもあってこそ、多数の線が同時に働く。",
+    "その速さが続くかを調べるには、同じ大きさの画像を、演算器の近くの小さなメモリに収まりきらない枚数だけ用意する。同じ順に繰り返し読み、毎秒受け取った有効なバイト数、チップ温度、動作周波数を一緒に記録する。次に冷却だけを強める。温度の上昇とともに周波数と転送量が落ち、冷却を強めると低下の始まりが遅れるなら、温度に応じた制御を疑える。冷えている初めから遅ければ、まず要求がどの経路に集中しているかを確かめたい。",
+    "計算を終えた画像を、電源を切った後も残したい。保存先のSSDでも、メモリを縦に積み重ねる。今度は、重なった層を貫く細い穴の壁そのものに、電子を閉じ込める仕組みを作る。次は、立体的なNANDフラッシュの断面で、その場所を探そう。"
+  ],
+  "en": [
+    "## Waiting for a pixel and transferring a whole picture",
+    "Take the photograph of a water droplet to a lab server and try two ways of finding its outline. One program reads a pixel’s brightness before deciding whether to move right or down. The other divides up the picture and computes differences in brightness at thousands of locations at once. Which program stands to gain more from faster memory?",
+    "Beside the GPU in an AI accelerator sit stacks of thin DRAM chips. The name HBM stands for high-bandwidth memory. Here bandwidth tells us how many bytes the memory can deliver each second. We need a different measurement to find out how long we wait for the first request to come back.{tsv brief}",
+    "One experiment makes the distinction particularly clear. Researchers compared HBM and DDR4, a common type of PC memory, on the same board. With the requested row already open, DDR4 returned data in 73.3 nanoseconds. HBM took 106.7 nanoseconds. The wait was longer for HBM, yet the researchers estimated that parallel reads could deliver far more data per second. What do we stack, and how do we connect it, to get that reversal?{shuhai}",
+    "## Through the face of a chip instead of around its edge",
+    "Look at the stack from the side. The drawing lets us see through the dark resin that usually hides the layers. Each thin slab is a chip cut from a silicon wafer. In packaging terminology one such chip is a die. Several mounted one above another form a stack.{tsv stack}",
+    "@hbmstack",
+    "The teal layers still use DRAM cells. A tiny capacitor stores charge. Selecting a row produces a small change in voltage on a column wire, and a circuit amplifies it. Adding external terminals does nothing by itself to increase the charge in a cell or shorten the time needed to amplify the signal.{power}",
+    "What changes is the route out. If fine wires run from pads around the edge of a die, the perimeter limits how many fit. An alternative is to make holes through the silicon, insulate the walls and fill the holes with a conductor such as copper. A through-silicon via, or TSV, provides contacts on the front and back of a die. Now neighbouring dies can connect at many points across their faces.{tsv bond}",
+    "Imagine a square die 10 mm on a side with contacts spaced 0.1 mm apart. A single row around the edge gives roughly 400 positions. A grid over the whole face gives about 10,000. The first count scales with side length, the second with its square. Power, ground and command lines need contacts too. A count of holes alone cannot tell us how many data bits can travel at once.{tsv}",
+    "How does a signal get from the bottom of the stack to the GPU? The base die in the drawing contains circuits that connect the stack to the outside. Under it lies a silicon interposer with closely spaced lateral wiring. Placing the GPU and memory side by side lets many short wires run between them. If all the vertical paths had to converge on just a few wires at the very end, the data would queue up there.{tsv samsung}",
+    "## What changes when eight layers become twelve?",
+    "Stack eight DRAM dies of 3 GB each and you get 24 GB. Twelve give you 36 GB. For the 12-layer HBM3E that SK hynix put into volume production in 2024, the company made each DRAM die 40% thinner to fit the stack into the same height as its earlier eight-layer product. The package stayed the same height despite the extra dies.{stack}",
+    "Does bandwidth rise by 50% as well? Micron lists 24 GB and 36 GB versions of HBM3E with eight and twelve layers. Its common specifications for the two heights list 16 channels and more than 1.2 TB/s of bandwidth. A channel is a path for issuing commands and transferring data. Adding storage leaves the amount that can cross the external interface at once unchanged if the interface stays the same.{brief}",
+    "Let N be the number of data lines leaving a stack and r the rate in bits per second on each line. If every line is busy, the following expression gives the bandwidth B. The factor of eight converts bits to bytes.",
+    "=hbmwidth",
+    "In 2026 Samsung announced shipments of HBM4 with 2,048 data lines, up from 1,024 on HBM3E. At 11.7 gigabits per second per line the product is 23,961.6 gigabits per second. In bytes that is 2,995.2 GB/s, or about 3.0 TB/s. We use decimal units, with 1,000 gigabytes to the terabyte.{samsung}",
+    "@hbmpins",
+    "Compare the two bars at the same rate per line. One is exactly twice as long. Where does the maximum of 3.3 TB/s in Samsung’s announcement come from? Set the rate to the stated upper limit of 13 gigabits per second per line. The result is 3.328 TB/s. Keeping the two operating points separate accounts even for the rounding.{samsung}",
+    "For the preceding generation the corresponding maximum is 9.6 gigabits per second on each of 1,024 lines, or 1.2288 TB/s. The ratio of the two maxima is about 2.71. A factor of two comes from the number of lines alone. The layer count never enters this calculation. These rates assume all the data lines are busy. An image processing program may see much less.{samsung}",
+    "## What happens with just one request at a time?",
+    "Wang and colleagues ran the opening experiment on an Alveo U280 board with an FPGA, a chip whose internal connections the user can configure. The board has two HBM stacks and two DDR4 channels. For latency measurements, they read 32 bytes with no earlier request pending. On the HBM side they disabled a switch that could route requests elsewhere, giving each port a direct path to its local memory.{shuhai}",
+    "@hbmidle",
+    "Even within HBM, having the wrong row open adds 31.1 nanoseconds to the time for a hit in the open row. The controller has to close the previous row, bring the lines back to a reference potential and open the new row before reading. Comparing two types of memory also changes the interface circuitry and clock frequencies. We cannot take the difference in the table as the time a signal spends travelling vertically through silicon.{shuhai}",
+    "If we can send requests to different locations while we wait, another channel can start a read before the first one returns. A separate table in the same paper lists 425 GB/s for HBM and 36 GB/s for DDR4. An important detail appears in a footnote.{shuhai}",
+    "The team obtained 13.27 GB/s on one HBM path. They multiplied by 32 to estimate about 425 GB/s, assuming that each of the 32 paths across both stacks served its own local memory at the same rate without interference. That assumption in footnote 11 underlies the nearly twelvefold advantage over 36 GB/s. If requests cluster on one path, the others can sit idle and the estimate will be out of reach.{shuhai}",
+    "How many requests do we need in flight? In steady state, let B be the bytes returned each second and τ the mean time in seconds to complete a request. On average the system has to keep a volume of data in flight equal to what it returns during that time. For requests of a fixed size s bytes, dividing B by s gives the completion rate. Multiplying by the mean time gives the average number M of outstanding requests. This is Little’s law from queueing theory.{little}",
+    "=hbmlittle",
+    "Suppose we want 10 GB/s in 32-byte chunks with an average latency of 100 nanoseconds. That takes 31.25 outstanding requests on average, or roughly thirty at any moment. If the previous answer determines the next address, we cannot issue many requests ahead of time. Splitting the image into independent regions gives us more work to overlap. Too many requests can lengthen the queue and increase the mean latency, so issuing 32 requests is no guarantee of hitting the target.",
+    "## Each transition on a data line moves charge",
+    "Keeping many paths busy takes power. As a wire switches from low to high, charge flows into the capacitance between the wire and the surrounding conductors. When the voltage falls again, most of the stored energy dissipates as heat. Making a wire shorter can reduce its capacitance and the energy needed for one transition at a given voltage. More wires switching more often can still raise energy use per second.{power}",
+    "In a 2026 preprint, Olgun and colleagues reported current measurements on 36 HBM2 chips. They repeatedly read from open rows. When the rate rose from 600 million to 1,200 million transfers per second, the mean current per chip rose from about 1.47 to 2.87 A. They sampled once a second during the final minute of each measurement loop.{power}",
+    "@hbmcurrent",
+    "The ratio of the two currents is about 1.96. At a fixed supply voltage and with similar voltage swings, we would expect close to twice the charge to move through the capacitances per second. The measurement combines two 1.2 V supplies for the core and the input and output circuits. Inside the chip the data also travel over several buses, and circuitry keeps the rows open.{power}",
+    "In a temperature test in the same study, the chips warmed up under their own power as the team repeated a given operation for 30 minutes. In one example the read current was 3.9% higher at the warmest point than at the coolest. This was a current measurement during self-heating. The researchers did not hold the chips at externally imposed temperatures, and a 3.9% rise in current tells us nothing directly about a drop in throughput.{power}",
+    "## Where should copper go to carry heat away?",
+    "In the assembly process considered here, small metal bumps connect adjacent dies. Resin in the gaps protects the joints and helps control warpage of the thin dies. SK hynix uses a process that melts the solder joints together in one reflow step and fills the gaps with an epoxy compound. Heat crosses the same interfaces as electrical signals on its way to the next layer.{stack muf}",
+    "In copper the mobile electrons that conduct electricity also carry heat efficiently. In an insulating resin, atomic and molecular vibrations carry most of the heat. Li and colleagues found that in the amorphous polymers they studied, many vibrations were confined to individual chains. Yet some of the largest contributions to heat transfer came from vibrations spanning several chains. How energy passes from chain to chain matters. When metal and resin lie side by side, can thermal conductivity alone tell us which carries more heat?{polymer}",
+    "Consider a uniform part of length L, cross-sectional area A and thermal conductivity k with a temperature difference between its ends. In steady state, with no heat loss from its sides, dividing the temperature difference by the rate of heat flow gives the thermal resistance R. Its unit is the kelvin per watt.",
+    "=hbmtherm",
+    "In a study published in 2026, Hong and Yoon used conductivities of 400 watts per metre per kelvin for copper and 0.8 for the molding compound. Given equal lengths and the same temperature difference, copper with just one five-hundredth of the resin’s cross section would carry as much heat as the resin. What if we put copper between the hot edge of the base die and the cooling surface?{hong}",
+    "@hbmside",
+    "The researchers used three-dimensional finite element analysis to compare a stack surrounded by a copper wall with one surrounded by conventional molding compound alone. For twelve layers, the peak package temperature fell from 113.0 to 97.4 °C. Heat flow maps showed that some of the heat previously heading into the stack now flowed toward the sides. An additional path led upward from near the heat source.{hong}",
+    "The difference of 15.6 °C is a simulation result. It cannot serve as a product specification. Heat has to spread laterally to reach the wall, and a temperature drop can develop across each contact. A patent application illustrates another approach with heat-conducting copper pillars in a silicon block. And if memory sits directly above a GPU, heat from the GPU enters the picture. The hot regions and the cooling surface then have a different spatial relationship than in a side-by-side package.{hong pat imec}",
+    "## Can we keep the picture moving as the stack warms up?",
+    "Of the two ways to process the picture, the one that reads widely separated pixels in parallel is better placed to use HBM’s bandwidth. Stacking provides capacity. Vertical wiring across the faces of the dies connects to short horizontal wires leading to a neighbouring processor. It takes many independent requests to keep all those lines busy.",
+    "To test whether that rate holds up, prepare enough images of equal size to exceed the processor’s local caches. Read them repeatedly in the same order, logging useful bytes delivered per second, chip temperature and clock frequency together. Then improve only the cooling. If frequency and throughput fall as the chip warms and stronger cooling delays the onset, temperature-dependent control is a plausible explanation. If the system is slow even when cold, first check how the requests are distributed among paths.",
+    "We want to keep the processed pictures even after power is off. The SSD that saves them also uses vertical layers. This time the wall of a narrow hole through the layers contains the structure that traps electrons. We will look for it in a cross section of 3D NAND flash."
+  ],
+  "figures": {
+    "hbmstack": {
+      "kind": "diagram",
+      "title": [
+        "上下に積んで、隣へ渡す",
+        "Up through the stack, across to the GPU"
+      ],
+      "caption": [
+        "GPUの横にHBMを載せる配置の模式断面。青緑が記録を担うDRAM、橙が貫通電極と中継基板上の配線。層数と配線数を減らして示した。",
+        "Schematic cross section of side-by-side integration. Teal marks the DRAM dies storing the bits. Orange marks vertical vias and lateral interposer wiring. Only a few layers and wires are shown."
+      ],
+      "refs": "tsv bond"
+    },
+    "hbmpins": {
+      "kind": "trial",
+      "title": [
+        "同じ速度で何本の線を使うか",
+        "One line rate, two bus widths"
+      ],
+      "args": [
+        "一本の転送速度|Rate per line",
+        8,
+        13,
+        0.1,
+        11.7
+      ],
+      "caption": [
+        "一つのスタックの理論値。すべての線を同じ速度で使い続ける仮定。1024本を毎秒9.6ギガビットより速く動かす部分は比較用の試算で、前世代の製品仕様を超える。",
+        "Theoretical throughput of one stack with every line busy. For 1,024 lines, rates above 9.6 Gb/s per line are hypothetical and exceed the earlier device specification."
+      ],
+      "refs": "samsung"
+    },
+    "hbmidle": {
+      "kind": "table",
+      "title": [
+        "32バイトの返事を待つ時間",
+        "Waiting for 32 bytes"
+      ],
+      "args": [
+        [
+          "行の状態|Row state",
+          "HBM",
+          "DDR4"
+        ],
+        [
+          [
+            "該当行が開いている|Hit",
+            "106.7 ns",
+            "73.3 ns"
+          ],
+          [
+            "どの行も開いていない|Closed",
+            "122.2 ns",
+            "89.9 ns"
+          ],
+          [
+            "別の行が開いている|Conflict",
+            "137.8 ns",
+            "106.6 ns"
+          ]
+        ]
+      ],
+      "caption": [
+        "Alveo U280での実測。先行要求なし、HBMの経路切替は無効。原表の代表値で誤差幅の記載なし。現在のHBM4の値ではない。",
+        "Measurements on an Alveo U280 with no outstanding request and the HBM switch disabled. Table IV gives no uncertainty intervals. These are not HBM4 results."
+      ],
+      "refs": "shuhai"
+    },
+    "hbmcurrent": {
+      "kind": "bars",
+      "title": [
+        "転送の頻度と読み出し電流",
+        "Read current at three transfer rates"
+      ],
+      "args": [
+        3000,
+        " mA",
+        [
+          [
+            "600 MT/s",
+            1467.1
+          ],
+          [
+            "900 MT/s",
+            2181
+          ],
+          [
+            "1200 MT/s",
+            2870.1
+          ]
+        ]
+      ],
+      "caption": [
+        "HBM2の連続読み出し。MT/sは毎秒百万回の転送を単位とする。36個のチップの平均。図13に付された本文の数値を使用し、測定系間の範囲は省略した。プレプリントの報告値。",
+        "Back-to-back reads on HBM2. MT/s means millions of transfers per second. Means for 36 chips from the text accompanying Fig. 13 of a preprint. The range across test boards is omitted."
+      ],
+      "refs": "power"
+    },
+    "hbmside": {
+      "kind": "diagram",
+      "title": [
+        "発熱する端からの経路を増やす",
+        "A second path out of a hot edge"
+      ],
+      "caption": [
+        "左は樹脂で封止、右は銅の壁を追加。矢印は主な熱の流れ。数値は12段のパッケージの最高温度を求めた有限要素解析の結果。図では層数を省略した。",
+        "Left, conventional molding. Right, an added copper wall. Arrows indicate heat flow. Temperatures are simulated peaks for a 12-die package. The drawing omits layers for clarity."
+      ],
+      "refs": "hong"
+    }
+  }
+}
