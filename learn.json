@@ -818,5 +818,10 @@
     ["fig-mptexture","丸い磁区の縁で磁化の向きを追います。","Follow the magnetization around the edge of a spot."],
     ["fig-mptrial","水玉の半径を変えて電圧の差を求めます。","Vary the radius of the spots and calculate the voltage change."],
     ["fig-mpresult","一つ前の波形を見分ける精度を比べます。","Compare how well two magnetic states reveal the preceding waveform."]
+  ],
+  "memory/readout-learning": [
+    ["fig-rlread","二度測った電圧から何を読み取れるでしょうか。","What can two readings of the same voltage reveal?"],
+    ["fig-rlturn","分極が回ると結晶の伸びる向きも変わります。","See how switching polarization can change the axis of strain."],
+    ["fig-rltrial","未知の区間で予測の誤差を比べます。","Compare prediction errors on data held out of training."]
   ]
 }

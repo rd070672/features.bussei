@@ -10,7 +10,7 @@ const resources=[
   ['industry/tungsten-carbide','notes','/calc/elastic-constant','電子論に基づく弾性定数の導出','Elastic Constants from Electronic Structure'],
   ['industry/tool-coatings','tools','/tools/feff','XAFSシミュレーション（FEFF10）','XAFS Simulation with FEFF10'],
   ['industry/cell-formation','review','/topic/2605/2026-05-09_battery-formation-bayesian','多目的ベイズ最適化による電池フォーメーション設計','Designing Battery Formation with Multi-Objective Bayesian Optimization'],
-  ['memory/fading-memory memory/firing-variability memory/device-variation memory/and-xor memory/sram ai-discovery/phase-origin','notes','/exp/low-noise','低雑音電圧計測と前置増幅器','Low-noise Voltage Measurements and Preamplifiers'],
+  ['memory/readout-learning memory/fading-memory memory/firing-variability memory/device-variation memory/and-xor memory/sram ai-discovery/phase-origin','notes','/exp/low-noise','低雑音電圧計測と前置増幅器','Low-noise Voltage Measurements and Preamplifiers'],
   ['ai-discovery/replication industry/calendering','review','/topic/2605/2026-05_EIS-RL-AutoREC','強化学習が解く電気化学インピーダンス分光の逆問題','Reinforcement Learning for Electrochemical Impedance Spectroscopy'],
   ['industry/carbonisation industry/electrode-drying','notes','/exp/xps','X線光電子分光法（XPS）の基礎','X-ray Photoelectron Spectroscopy'],
   ['industry/fibre-interface industry/delamination industry/cobalt-binder','notes','/data/fracture-mechanics','破壊力学　亀裂の力学から構造健全性評価まで','Fracture Mechanics and Structural Integrity'],

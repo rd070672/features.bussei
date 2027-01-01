@@ -22,6 +22,11 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ rlsum:'<mover>'+i('y')+o('^')+'</mover>'+eq+sub('w',1)+sub('x',1)+plus+sub('w',2)+sub('x',2)+plus+i('b'),
+ rlangle:i('cos')+i('θ')+eq+minus+frac(one,n(3)),
+ rlcost:i('L')+eq+sum('j',sq(br(sub('q','j')+minus+i('w')+sub('d','j'))))+plus+i('λ')+sq(i('w')),
+ rlweight:i('w')+eq+frac(sum('j',sub('d','j')+sub('q','j')),sum('j',sq(sub('d','j')))+plus+i('λ')),
+ rlerror:i('E')+eq+frac(one,sigma)+sqrt(frac(sum('j',sq(sub('e','j'))),i('N'))),
  mpanis:i('u')+eq+i('K')+sq(i('sin'))+i('θ'),
  mparea:i('m')+eq+one+minus+two+i('f'),
  mpvolt:i('Δ')+i('V')+eq+minus+two+i('I')+i('R')+i('f'),
@@ -287,6 +292,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ rltrial:[['学習用の誤差|Training RMSE','0','1.6'],['検証用の誤差|Validation RMSE','0','1.6']],
  mptrial:[['面積率|Area fraction','0','13%'],['電圧変化の大きさ|Voltage change','0','6.5 µV']],
  nltrial:[['3 → 3','0','6'],['正解率|Accuracy','0','100%']],
  fmtrial:[['1回前|One back','0','0.25'],['3回前|Three back','0','0.25']],

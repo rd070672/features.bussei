@@ -157,6 +157,7 @@ memory/firing-variability chips interfaces data semiconductors
 memory/fading-memory chips interfaces data semiconductors
 memory/nonlinear-response chips data imaging semiconductors
 memory/magnetic-patterns chips interfaces data magnets
+memory/readout-learning chips magnets data interfaces
 memory/introduction semiconductors interfaces data imaging
 industry/introduction interfaces failure data
 industry/formability steel mechanics structure

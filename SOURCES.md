@@ -2173,3 +2173,21 @@ DuらのFig. 1の条件を参照し、指数緩和を仮定。現入力を含め
 - [S. D. Pollard et al., Observation of stable Néel skyrmions in cobalt/palladium multilayers with Lorentz transmission electron microscopy, Nature Communications 8, 14761 (2017).](https://pmc.ncbi.nlm.nih.gov/articles/PMC5353624/)
 
 図3の5分割交差検証を周期別に比較。99.3−94.4＝4.9ポイント。最大450 Vを15 kV/cmで割ると0.30 mm。3 µVと1.5 µVをそれぞれ0.5 mAで割ると6 mΩと3 mΩ。操作図は均一な感度と二値磁化を仮定。半径をnmでrとして、面積率4πr²/10⁶、電圧変化の絶対値は面積率の50倍（µV）。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第10章 第4節　材料を作り替えずに、どう学習させるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/readout-learning/) ／ [English](https://features.bussei.jp/en/memory/readout-learning/)
+
+- [Google Research, HDR+ with Bracketing on Pixel Phones (23 April 2021), capture strategy and example burst.](https://research.google/blog/hdr-with-bracketing-on-pixel-phones/)
+- [TDK, Analog reservoir AI chip prototype developed with Hokkaido University (2 October 2025, in Japanese), CEATEC demonstration.](https://www.tdk.com/ja/news_center/press/20251002_01.html)
+- [Y. Sun et al., Experimental demonstration of a skyrmion-enhanced strain-mediated physical reservoir computing system, Nature Communications 14, 3434 (2023), Fig. 4, Eq. 3, Discussion and Methods, pp. 4–8.](https://www.nature.com/articles/s41467-023-39207-9)
+- [S. Zhang et al., Bipolar loop-like non-volatile strain in the (001)-oriented Pb(Mg₁/₃Nb₂/₃)O₃-PbTiO₃ single crystals, Scientific Reports 4, 4591 (2014), Figs. 2–4.](https://www.nature.com/articles/srep04591)
+- [K. D. Stenning et al., Neuromorphic overparameterisation and few-shot learning in multilayer physical neural networks, Nature Communications 15, 7377 (2024), Figs. 1–2.](https://www.nature.com/articles/s41467-024-50633-1)
+- [J. Chen et al., Spectral dynamics reservoir computing: High-performance neuromorphic computation from coarse spectra, Science Advances 12, eaei3204 (2026), Figs. 2, 4–6 and Methods, Speech-recognition task.](https://doi.org/10.1126/sciadv.aei3204)
+- [National Institute for Materials Science, Reading spectral fluctuations with simple circuits (28 November 2026, in Japanese), research announcement accompanying Chen et al.](https://www.nims.go.jp/press/2026/11/202611280.html)
+- [Y. Guo, R. Degraeve and P. Saraza Canflanca, One-transistor reservoir computer using floating body effect, WO 2026/131096 A1 (25 June 2026), read pulses and feature vectors, published patent application.](https://patents.google.com/patent/WO2026131096A1/en)
+- [A. E. Hoerl and R. W. Kennard, Ridge Regression: Biased Estimation for Nonorthogonal Problems, Technometrics 12, 55–67 (1970), §2.](https://homepages.math.uic.edu/~lreyzin/papers/ridge.pdf)
+- [H. Hewamalage, K. Ackermann and C. Bergmeir, Forecast evaluation for data scientists: common pitfalls and best practices, Data Mining and Knowledge Discovery 37, 788–832 (2023), data leakage and naïve benchmarks.](https://pmc.ncbi.nlm.nih.gov/articles/PMC9718476/)
+- [J. Donald et al., Matching of signal, noise and hardware timescales for filtering and forecasting of correlated noise signals, arXiv:2610.10037 (7 October 2026, preprint), Fig. 2.](https://arxiv.org/abs/2610.10037)
+
+撮影は序章と同じ合成例。先読みは仮想課題。内積−1、長さ√3から分極回転109.47°を計算。図4は無次元の自作例で学習・検証・試験の順に四組ずつ。重み0.4/(0.04+λ)を学習用から求め、二乗誤差の平均の平方根を表示。λは0、0.04、0.06、0.16から検証用で選択し0.06に固定。試験用RMSEは√0.1、正則化なしは√2.875、直近値の持続は1。Sunらの図4と方法・考察を照合。原著の0.1秒×50＝5秒、50×(30+1)＝1,550、2,500−600−1,220＝680。原著の式3に基づき、全評価組の二乗誤差の平均の平方根を正解の標準偏差で割った。Chenらの話者分類は7×8＝56、500録音、20回の平均で、時系列予測とは別の指標。 原著の図表は転載せず、模式図と試算を独自に作成した。

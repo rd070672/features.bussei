@@ -9,6 +9,11 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'rltrial':{
+   const w=.4/(.04+v)
+   const errors=[Math.abs(1-.1*w),Math.hypot(1-.2*w,1-.3*w)/Math.SQRT2]
+   return [[v.toFixed(2)+'  (w = '+w.toFixed(2)+')',...errors.map(x=>x.toFixed(2))],errors.map(x=>100*x/1.6)]
+  }
   case 'mptrial':{const f=4*Math.PI*v*v/1e6;return [[v+' nm',(f*100).toFixed(2)+'%',(f*50).toFixed(2)+' µV'],[f*10000/13,f*5000/6.5]]
   }
   case 'nltrial':{

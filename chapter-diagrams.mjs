@@ -1698,7 +1698,43 @@ function mpEqual(c){
  label(215,94,'=',navy,32)+label(96,179,'1 × π (100 nm)²',navy,17)+label(334,179,'4 × π (50 nm)²',navy,17)
 }
 
+function rlRead(c){
+ return label(95,24,c('測定した波形','Voltage trace'))+
+ box(10,37,174,140,pale)+line(23,162,172,162,navy,1.5)+
+ path('M23 153Q36 148 44 88C49 46 63 40 88 78Q110 106 132 111.6T170 135',sea,3.2)+
+ line(88,78,88,162,navy,1.5,guide)+line(132,111.6,132,162,navy,1.5,guide)+
+ dot(88,78,5,navy)+dot(132,111.6,5,navy)+label(99,61,'5 mV',navy,15)+label(148,98,'3 mV',navy,15)+
+ label(97,201,c('時刻','Time')+' →')+
+ arrow(193,110,220,110,navy,2.5)+label(321,24,c('重みの組','Weight pairs'))+
+ box(230,37,186,74,'#d8eeeb')+label(323,62,'(+½, +½)',sea,17)+label(323,94,c('平均','Mean')+'   4 mV',navy,18)+
+ box(230,121,186,74,'#f9e8dc')+label(323,146,'(−1, +1)',warm,17)+label(323,178,c('差','Change')+'   −2 mV',navy,18)
+}
+function rlBand(c){
+ const col=j=>[navy,sea,purple,warm][j%4]
+ return label(104,23,c('スピン波','Spin waves'))+label(327,23,c('周波数帯','Frequency band'))+
+ box(11,42,184,180,pale)+
+ series(6,j=>path('M'+(29+j*3)+' '+(122-j*13)+'Q'+(45+j*18)+' 131 '+(29+j*3)+' '+(140+j*13),sea,2))+
+ box(22,100,7,62,warm,2)+label(103,68,'YIG',navy,14)+
+ series(7,j=>box(138,57+j*22,26,6,navy,2)+label(179,65+j*22,String(j+1),navy,13))+
+ arrow(201,127,228,127,sea,3)+
+ series(8,j=>label(247+j*22,48,String(j+1),col(j),14))+
+ series(7,k=>series(8,j=>box(238+j*22,54+k*22,18,14,col(j),2)))+
+ label(103,245,c('検出位置 1〜7','Detectors 1–7'))+label(324,235,'7 × 8 = 56',navy,19)
+}
+function rlTurn(c){
+ return label(109,23,c('結晶内 109°','In the crystal · 109°'))+label(324,23,c('上から見た分極','Top view'))+
+ path('M38 36L122 60L180 114V210L96 186L38 132ZM38 36L96 90L180 114M96 90V186','#8096a9',1.6)+
+ path('M38 132L122 156L180 210M122 60V156','#8096a9',1.5,guide)+
+ path('M87.2 125.8A22 22 0 0 1 113.45 101.45',navy,2)+
+ arrow(109,123,122,60,sea,4)+arrow(109,123,38,132,warm,4)+dot(109,123,4,navy)+
+ label(110,231,c('二成分が反転','Two signs flip'),navy,14)+
+ box(243,45,162,162,pale,2)+line(324,126,253,197,sea,2.4,guide)+line(324,126,395,197,warm,2.4,guide)+
+ arrow(324,126,395,55,sea,4)+arrow(324,126,253,55,warm,4)+dot(324,126,4,navy)+
+ path('M311 113L324 100L337 113',navy,2)+label(324,89,'90°',navy,18)+label(324,231,c('面内の二つの軸','In-plane axes'),navy,14)
+}
+
 const views={
+ rlread:[rlRead,215],rlband:[rlBand,257],rlturn:[rlTurn,236],
  mptexture:[mpTexture,241],mpprobe:[mpProbe,241],mpequal:[mpEqual,190],
  nlgrid:[nlGrid,244],nlpath:[nlPath,250],nlmix:[nlMix,219],
  fmoxide:[fmOxide,232],fmcurve:[fmCurve,274],fmmix:[fmMix,220],

@@ -1,0 +1,260 @@
+{
+  "summary": [
+    "水しぶきが上がるまで、あと何秒でしょうか。変化し続ける材料のどこを測り、どう重みをつければ、次の動きを予測できるかを探ります。",
+    "How long until the splash? We explore what to measure in a changing material and how to weight those readings to predict the next movement."
+  ],
+  "sources": {
+    "pixel": [
+      "https://research.google/blog/hdr-with-bracketing-on-pixel-phones/",
+      "Google Research, HDR+ with Bracketing on Pixel Phones (23 April 2021), capture strategy and example burst."
+    ],
+    "tdk": [
+      "https://www.tdk.com/ja/news_center/press/20251002_01.html",
+      "TDK, Analog reservoir AI chip prototype developed with Hokkaido University (2 October 2025, in Japanese), CEATEC demonstration."
+    ],
+    "sun": [
+      "https://www.nature.com/articles/s41467-023-39207-9",
+      "Y. Sun et al., Experimental demonstration of a skyrmion-enhanced strain-mediated physical reservoir computing system, Nature Communications 14, 3434 (2023), Fig. 4, Eq. 3, Discussion and Methods, pp. 4–8."
+    ],
+    "zhang": [
+      "https://www.nature.com/articles/srep04591",
+      "S. Zhang et al., Bipolar loop-like non-volatile strain in the (001)-oriented Pb(Mg₁/₃Nb₂/₃)O₃-PbTiO₃ single crystals, Scientific Reports 4, 4591 (2014), Figs. 2–4."
+    ],
+    "sten": [
+      "https://www.nature.com/articles/s41467-024-50633-1",
+      "K. D. Stenning et al., Neuromorphic overparameterisation and few-shot learning in multilayer physical neural networks, Nature Communications 15, 7377 (2024), Figs. 1–2."
+    ],
+    "chen": [
+      "https://doi.org/10.1126/sciadv.aei3204",
+      "J. Chen et al., Spectral dynamics reservoir computing: High-performance neuromorphic computation from coarse spectra, Science Advances 12, eaei3204 (2026), Figs. 2, 4–6 and Methods, Speech-recognition task."
+    ],
+    "nims": [
+      "https://www.nims.go.jp/press/2026/11/202611280.html",
+      "National Institute for Materials Science, Reading spectral fluctuations with simple circuits (28 November 2026, in Japanese), research announcement accompanying Chen et al."
+    ],
+    "guo": [
+      "https://patents.google.com/patent/WO2026131096A1/en",
+      "Y. Guo, R. Degraeve and P. Saraza Canflanca, One-transistor reservoir computer using floating body effect, WO 2026/131096 A1 (25 June 2026), read pulses and feature vectors, published patent application."
+    ],
+    "ridge": [
+      "https://homepages.math.uic.edu/~lreyzin/papers/ridge.pdf",
+      "A. E. Hoerl and R. W. Kennard, Ridge Regression: Biased Estimation for Nonorthogonal Problems, Technometrics 12, 55–67 (1970), §2."
+    ],
+    "test": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9718476/",
+      "H. Hewamalage, K. Ackermann and C. Bergmeir, Forecast evaluation for data scientists: common pitfalls and best practices, Data Mining and Knowledge Discovery 37, 788–832 (2023), data leakage and naïve benchmarks."
+    ],
+    "noise": [
+      "https://arxiv.org/abs/2610.10037",
+      "J. Donald et al., Matching of signal, noise and hardware timescales for filtering and forecasting of correlated noise signals, arXiv:2610.10037 (7 October 2026, preprint), Fig. 2."
+    ]
+  },
+  "ja": [
+    "## 水しぶきが上がる一瞬前",
+    "子どもが水たまりに向かって跳ぶ。スマホで撮った動画を途中で止めると、靴底と水面の間にわずかな隙間が見える。この一枚から、水しぶきが上がるまであと何秒か、分かるだろうか。",
+    "靴の高さが同じでも、跳び上がる途中と着地の直前では、次の一枚に写るものが違う。少し前のコマと比べれば上下どちらに動いているかが分かる。序章で見た撮影例では、シャッターを押す前の五枚を、明暗の差が大きい場面をきれいに残すために使っていた。今度はその五枚から次の動きを予測してみたい。{pixel}",
+    "2025年にTDKと北海道大学が共同開発した試作チップは、じゃんけんで動きの先を読む。手に着けた加速度センサーで指の動きを捉え、手の形が完成する前に何を出すかを判定する。人が替われば指の開き方も変わる。そのたびに回路を作り直すわけにはいかない。{tdk}",
+    "## 測った電圧にどんな役割を与えるか",
+    "物質や回路に刺激を与えると、次の刺激が来るまで影響が残ることがある。刻々と変わる内部の状態を計算に利用するのが、物理リザバーコンピューティングだ。外から読めるのは端子の電圧や、ある周波数の電磁波をどれだけ吸収したかといった量だ。{sun sten}",
+    "例えば、一つの刺激を与えた直後と、少し時間を置いた後の二度、電圧を測る。二つの値の平均を取れば、長く続く変化を拾える。後の値から先の値を引けば、両方に等しく乗った電圧は消え、短い時間にどれだけ変化したかが残る。測定をやり直さなくても、どちらを知りたいかに合わせて足し方を選べる。",
+    "@rlread",
+    "測定値xにそれぞれ重みwを掛けて足す部分を読み出し層と呼ぶ。測定が二回なら、予測したい量yの推定値は次のようになる。添字は測った順番、bは一定のずれを調整する量だ。{sun sten}",
+    "=rlsum",
+    "電圧から靴の高さを予測するなら、重みの単位はm/V、bはメートルだ。着地まで撮り終えた映像なら次の瞬間の高さも分かる。予測がその正解に近づくよう、何組もの測定から重みとbを決める。これがここでいう学習である。",
+    "学習で調整するのは、この読み出し層だけだ。材料の状態は入力のたびに変わる。固定するのは、刺激にどう応答するかを決める条件だ。二通りの動きから同じ測定値しか得られなければ、どんな重みを選んでも見分けられない。どこで、いつ、何を測るかが先に問われる。{sten chen}",
+    "## どの周波数に耳を澄ますか",
+    "磁石の中で磁気モーメントが磁場の向きから少し傾くと、こまの軸のように磁場の周りを回る。この首振り運動が隣へ伝わるのがスピン波だ。試料にマイクロ波を当て、周波数を変えていくと、首振りのリズムと合うところでエネルギーがよく吸収される。局所的な磁場は周りの磁石の向きにも左右される。吸収の強い周波数を調べると、試料がそれまでにたどった磁化の変化を探る手掛かりになる。{sten chen}",
+    "Stenningらは、小さな磁石を多数並べた試料に磁場を加え、マイクロ波の吸収を測った。ある配列では、7.9〜8.1 GHz付近の応答は以前に加えた入力と強く相関し、7 GHz付近では入力に対して強い非線形性を示した。同じ試料から、違う性質の信号を選び出せる。{sten}",
+    "2026年11月、物質・材料研究機構と東京理科大学のChenらは、イットリウム鉄ガーネットの単結晶を伝わるスピン波を七か所で検出した。各地点の信号を八つの周波数帯に分け、それぞれの信号の強さが時間とともにどう変わるかをダイオードで取り出した。読み出し層に渡す値は七つの場所と八つの帯域の組み合わせで、合計56個になる。{chen nims}",
+    "@rlband",
+    "数字を読み上げた録音を使い、五人のうち誰が話したかを当てる。読み出す値を56個にそろえると、時刻をずらしながら波形を測った場合は正解率43.1％、周波数帯に分けて読んだ場合は98.0％だった。500件の録音を学習用400件、試験用100件に分け直して20回測った平均だ。五人は学習中にも登場する。試されたのは、聞き覚えのある五人を別の録音で聞き分ける能力だ。{chen}",
+    "磁場を変えると、スピン波の周波数は動く。一方、装置に取り付けたフィルターが通す範囲は1.5〜2.5 GHzに固定されていた。研究チームが別の課題で磁場の強さを変えると、スピン波の主な成分が通過帯域を外れるにつれて成績が落ちた。読み出しの重みを選ぶ前に、測りたい運動と測れる帯域が重なっている必要がある。{chen}",
+    "ダイオードもこの条件では主に入力振幅の二乗に比例する信号を出し、計算に寄与する。信号を分ける際の約9 dBの損失は増幅器で補った。省エネルギーの効果を確かめるなら、こうした周辺回路も含めて一件の判定に要するエネルギーを測りたい。{chen}",
+    "2026年6月に公開されたGuoらの国際特許出願には、トランジスタごとに何度か読んだ電流の値を足し合わせ、学習に使う案がある。和だけを残せば、同じ二つの値が逆の順に現れた場合は区別できなくなる。{guo}",
+    "## 予測用の大きな電圧はどこから来たか",
+    "今度は、先の時刻の値をどこまで予測できるかを調べよう。Sunらが使ったのは、圧電体の結晶に磁性薄膜を重ねた素子だ。基板に電圧をかけると結晶がひずむ。それにつれて膜の磁化の模様が変わり、電流を流した膜を横切る向きに測った電圧が変化する。前節では、この仕組みで一つ前の波形を識別できた。{sun}",
+    "ところが、入力が少しずつ変わる時系列の予測では事情が違った。磁化の変化に伴う電圧の振れ幅は数µVほど。そこからさらに小さな違いを見つけようとすると、1 µVに満たない測定系の雑音でも無視できない。研究チームは、先に基板に負の電場をかけて分極の状態を整える操作を加えた。すると、横方向に読み取る電圧はmVの大きさで変化するようになった。{sun}",
+    "ここで信号を大きくした主役は、研究チームの解釈によると、ひずみによって変化する薄膜の長手方向の抵抗だった。横向きの端子で測った電圧にもその一部が混じり込む。磁化に由来する異常ホール電圧の寄与は、この条件ではわずかだ。では、なぜ土台に一度かけた電場の影響が残るのか。{sun}",
+    "基板に使われたPMN–PTという強誘電体の結晶を考える。立方体が対角線に沿ってわずかにひずんだ菱面体相では、分極の向きには立方体の中心から八つの頂点へ向かう八通りの候補がある。電場によって分極の向きが変わるとき、それに伴って結晶がどちらに伸びるかも変わり得る。{zhang}",
+    "@rlturn",
+    "例えば、右、奥、上を正とする座標で、分極が右奥の上の頂点から左奥の下の頂点へ切り替わったとしよう。三つの成分のうち二つの符号が変わる。各成分の大きさを1とすると、切り替わる前後のベクトルの内積は−1、長さはどちらも3の平方根だ。三次元での回転角をθとすれば、次の関係が得られる。",
+    "=rlangle",
+    "角度に直せば約109度だ。ところが上から見ると、右奥から左奥へ、分極の投影は直角に回る。これに伴い、面内の伸びの軸も直角に回る。分極が真反対へ180度回る場合には、矢印の先は入れ替わっても、伸びる軸は同じだ。向きを変えた領域がどの種類に属するかで、電場を切った後のひずみに差が出る。{zhang}",
+    "Zhangらが同じ公称組成の結晶をX線回折で調べた別の実験では、109度の切り替わりに伴う領域の割合の正味の変化が約20％に達した試料と、ほとんど変わらない試料があった。電場を除いても二つのひずみの状態が残ったのは前者だった。Sunらもこの機構を候補に挙げている。20％は予測に使った素子で測った値ではない。{zhang sun}",
+    "## 学習中の誤差がゼロなら安心か",
+    "読み出した電圧を使って重みの決め方を試してみよう。ここからの十二組は計算用に作った例だ。各量をそれぞれの基準値で割り、単位のない数にそろえた。現在の値にいくら足すと次の値になるか。その増減を予測する。",
+    "各組で、後に測った電圧から先に測った電圧を引いた差をdとする。これに重みwを掛けて、次の一歩で起きる増減qを当てる。学習に使う最初の四組で、dが順に0.1、−0.1、0.1、−0.1、実際の増減が1、−1、1、−1だったとしよう。重みを10にすると、四組ともぴったり合う。最初の読み出し層に戻れば、二つの重みを−10と10にして、一定のずれをゼロとした場合に当たる。",
+    "けれども、もし電圧差に0.03の測定誤差が混じれば、予測は0.3も動く。そこで、予測の外れ方と重みの大きさを同時に評価しよう。添字jで学習用の組を区別する。次の量Lを最小にするように重みを決める方法がリッジ回帰だ。{ridge}",
+    "=rlcost",
+    "右辺の第一項は予測が外れた分を二乗して足した値だ。第二項は、重みが大きくなるほど増える。係数λはゼロ以上で、大きな重みをどれだけ避けるかを決める。ゼロなら、学習中の外れ方だけで重みが決まる。二次式をwについて微分し、傾きがゼロになる点を探すと、最適な重みが求まる。{ridge}",
+    "=rlweight",
+    "学習用の四組を代入すると、分子は0.4、分母は0.04にλを足した値になる。λを0.06にすると重みは4だ。学習中の四組はどれも0.6ずつ外れるが、先ほどと同じ測定誤差で予測が動く幅は0.12まで小さくなる。",
+    "次の四組は検証用だ。これでλを0、0.04、0.06、0.16の四候補から選ぶ。電圧差は順に0.2、0.3、−0.3、−0.2で、実際の増減は1、1、−1、−1だ。外れた量を二乗し、四つの平均を取って平方根を求めた値を誤差の指標にしよう。小さい方がよい。",
+    "@rltrial",
+    "λを0から0.04、0.06と増やすと、学習用の誤差は0、0.50、0.60と増える。逆に検証用では約1.58、0.35、0.20と小さくなる。ところが0.16まで増やすと、予測する変化が小さすぎて検証用でも約0.51に増えた。",
+    "## 重みを決めてから最後の四組を見る",
+    "ここまでで、λを0.06、重みを4に決めて固定する。最後まで残しておいた試験用の四組は、電圧差が0.15、−0.35、−0.20、0.30、実際の増減が1、−1、−1、1だった。これでようやく、選んだ重みが未知の区間でどれだけ役に立つかを測れる。{test}",
+    "予測は0.6、−1.4、−0.8、1.2になる。二乗した誤差は順に0.16、0.16、0.04、0.04だ。平均の平方根は約0.32。重み10なら約1.70である。現在の値をそのまま次の値にする、つまり増減をいつもゼロとする予測なら誤差は1だ。学習用で満点だった重みは、この単純な予測にも負ける。",
+    "試験用の四組を見てからλを選び直すと、この四組も決め方を教える側に回る。測定値から平均を引くときも要注意だ。全期間の平均を使うと、まだ観測していないはずの未来の値が学習用の電圧に入り込む。平均や尺度は学習区間だけで決める。{test}",
+    "## 二十歩先を読むのに何を残したか",
+    "Sunらの実験に戻ろう。使ったのは、過去の値が少し遅れて現在の変化率に効いてくるマッキー・グラス方程式から作った時系列だ。似た波が繰り返し現れても、少しずつ山の高さや谷の位置がずれる。今の値を知ったときに次の値を予測する場合と、二十歩先を直接予測する場合とで、別々の重みを学習した。{sun}",
+    "入力一つに対して、あらかじめ決めた50個の数をそれぞれ掛け、電場の強さに変換して順番に基板に加える。各回の間隔は0.1秒だ。元の時系列の一歩に、測定では計5秒かける。こうして得た50点の電圧を使う場合と、さらに過去30歩分の電圧も並べる場合を比べた。後者では一度の予測に50個ずつ31組、計1,550個の値が使える。{sun}",
+    "元の時系列は2,500点。初めの600点を素子の初期状態の影響を減らすために使い、採点から外した。二十歩先の場合、続く1,220点のうち、最初の1,200点に対応する測定列と、二十歩ずらした1,200点の正解を組にしてリッジ回帰で学習した。残り680点が試験区間だ。先ほどの十二組の例とは入力の尺度も違い、論文で用いた正則化の係数は0.0001である。{sun}",
+    "試験区間で正解の標準偏差をσ、予測と正解の差をe、採点する組数をNと書く。先ほど使った二乗平均の平方根を、正解の振れ幅の目安になるσで割ると、規格化した誤差Eが得られる。論文でNRMSEと呼んでいる指標だ。{sun}",
+    "=rlerror",
+    "@rlresult",
+    "二十歩先の誤差は0.34から0.20に下がった。これは正解の標準偏差の五分の一ほどの大きさで予測が外れたという意味で、正解率80％と読み替えることはできない。また、過去の電圧を外に保存して渡した効果も含む。材料だけで三十歩分を覚えていたと結論するには、別の実験が要る。{sun}",
+    "2026年10月に公開されたDonaldらのプレプリントでは、多孔質の酸化ニオブを使い、雑音を加える前の波形を復元する課題と、雑音を含む波形の先を予測する課題を比べている。ゆっくり変わる揺れには、直前の値から予測できる部分がある。何を雑音として捨てるべきかさえ、何を正解にするかで変わる。{noise}",
+    "## 次の一歩まで残ればいい記憶",
+    "材料を通す効果を確かめるために、入力そのものを同じ31歩分、読み出し層に渡してみたい。材料を通した場合と同じ試験区間で誤差を比べる。過去の値を渡さず、今の一歩だけでも比べる。さらに日を替えて同じ信号を入力し、前日の重みで成績を保てるかを測れば、偶然の揺れに頼っていなかったかも分かる。",
+    "水しぶきが上がる前に止めた映像に戻ろう。着地の時刻を知りたければ、一枚では足りない。少し前のコマと比べて、水面までの距離がどれだけ縮んだかを読みたい。一人ひとりの跳び方に合わせるには、何度かの跳躍から、どの時刻の変化を重く見るかを学び直せばよい。その手掛かりが電圧に表れている限り、材料は同じままでいい。そして翌年も見たいのは、水しぶきの一粒まで写った一枚かもしれない。同じ一秒の出来事にも、次の一歩まで残ればいい記憶と、電源を切っても残したい記憶がある。"
+  ],
+  "en": [
+    "## Just before the splash",
+    "A child jumps into a puddle. Pause the video on your phone. A narrow gap still separates the sole of a shoe from the water. Can you tell from that frame alone how many seconds remain before the splash?",
+    "At the same height the shoe could be rising or about to land. Compare it with an earlier frame and you can tell which way it is moving. In the photograph that opened this series, the camera used five frames captured before the shutter press to preserve detail in bright and dark areas. What if we used those five frames to predict the next movement?{pixel}",
+    "In 2025 TDK and Hokkaido University developed a prototype chip that anticipates moves in rock-paper-scissors. An accelerometer worn on the hand tracks the motion of the fingers, allowing the system to identify the gesture before it is complete. People open their fingers differently. We can hardly rebuild the circuit for each new player.{tdk}",
+    "## What can a voltage tell us?",
+    "A stimulus can leave a trace in a material or circuit that persists until the next stimulus arrives. Physical reservoir computing makes use of the changing internal state of such a system. From outside we can measure quantities such as terminal voltage or the absorption of microwaves at a particular frequency.{sun sten}",
+    "Measure a voltage twice, first just after a stimulus and again a little later. Averaging the two readings picks up changes that last. Subtracting the first reading from the second cancels any voltage common to both and reveals the change over that brief interval. We can choose the combination to suit the question without repeating the measurement.",
+    "@rlread",
+    "The readout layer multiplies each measurement x by a weight w and adds the products. With two measurements, our estimate of the quantity y takes the following form. Subscripts indicate the order of measurement and b adjusts for a constant offset.{sun sten}",
+    "=rlsum",
+    "If we are predicting the height of the shoe from voltages, the weights are in meters per volt and b is in meters. A video that includes the landing tells us the actual height in the next frame. Learning means choosing the weights and b from many examples to bring the predictions close to those known heights.",
+    "Only the readout layer is trained here. The state of the material changes with every input. What stays fixed is the set of conditions that govern its response. If two different movements always yield identical measurements, no choice of weights can tell them apart. What should we measure, where and when?{sten chen}",
+    "## Which frequencies carry the information?",
+    "A magnetic moment tilted slightly away from the direction of the field can precess around it like the axis of a spinning top. This motion can propagate from one moment to the next as a spin wave. Sweep the frequency of microwaves incident on a sample and absorption peaks when the drive matches the precession. The local field also depends on the orientations of nearby magnets. The frequencies of strong absorption can therefore tell us about the magnetic history of the sample.{sten chen}",
+    "Stenning and colleagues applied a magnetic field to arrays of tiny magnets and measured microwave absorption. In one array the response around 7.9–8.1 GHz correlated strongly with earlier inputs. Around 7 GHz the response was highly nonlinear. A single sample offered signals with different properties.{sten}",
+    "In November 2026, Chen and colleagues at the National Institute for Materials Science and Tokyo University of Science reported detecting spin waves at seven positions on a single crystal of yttrium iron garnet. They split each signal into eight frequency bands and used diodes to track how the signal strength in each band changed over time. Seven positions and eight bands gave the readout layer 56 values to work with.{chen nims}",
+    "@rlband",
+    "The task was to identify which of five speakers had recorded a spoken digit. With 56 readings in each case, sampling the waveform at different times gave 43.1% accuracy. Separating the frequency bands gave 98.0%. These figures are averages over 20 trials, each splitting 500 recordings into 400 for training and 100 for testing. The same five speakers were represented in training. The test was to recognize familiar voices in other recordings.{chen}",
+    "Changing the magnetic field shifts the spin-wave frequencies. The filters in the apparatus covered a fixed range of 1.5–2.5 GHz. When the researchers varied the field in separate benchmark tasks, performance fell as the dominant spin waves moved out of the passbands. Before we choose any weights, the dynamics we want to observe must lie within reach of the detectors.{chen}",
+    "The diodes also contributed to the computation. Under these operating conditions their output was approximately proportional to the square of the input amplitude. Amplifiers compensated for about 9 dB of loss from splitting the signals. To assess energy savings, we would need to measure the energy per decision including this circuitry.{chen}",
+    "An international patent application by Guo and colleagues, published in June 2026, describes summing several current readings from each transistor for use in learning. Keeping just the sum loses the ability to distinguish two readings from the same readings in reverse order.{guo}",
+    "## Where did the larger voltage for forecasting come from?",
+    "How far into the future can we predict a signal? Sun and colleagues placed a magnetic film on a piezoelectric crystal. Applying a voltage strained the crystal, changing the magnetic pattern in the film and the voltage measured across the width of the current-carrying strip. In the previous article we saw how this helped identify the preceding waveform.{sun}",
+    "Forecasting a signal that changed in small increments posed a new problem. Changes in magnetization produced voltage swings of a few microvolts. Resolving fine differences within those swings was difficult even with instrumental noise below a microvolt. The team first applied a negative electric field to prepare the polarization of the substrate. The transverse voltage could then vary on the scale of millivolts.{sun}",
+    "The researchers attributed the larger signal mainly to strain-induced changes in resistance along the film. Some of that longitudinal signal reaches the transverse contacts. The anomalous Hall voltage associated with magnetization contributed little under these conditions. Why would the substrate retain the influence of an earlier electric field?{sun}",
+    "The substrate is a ferroelectric crystal called PMN–PT. In the rhombohedral phase, a cube distorted slightly along a body diagonal represents the crystal geometry. Polarization can point from the center toward any of the eight corners. Switching the polarization with an electric field can change the direction in which the crystal stretches.{zhang}",
+    "@rlturn",
+    "Take right, back and up as the positive coordinate directions. Switch from the upper back right corner to the lower back left. Two of the three components change sign. Setting each component to unit magnitude gives a dot product of −1 between the two vectors, each of length √3. The angle θ between them in three dimensions follows directly.",
+    "=rlangle",
+    "This gives about 109 degrees. Seen from above, the projection swings through a right angle, from back right to back left. The axis of in-plane elongation also turns through a right angle. A 180-degree reversal of the polarization would flip the arrow while leaving that axis unchanged. The strain left after removing the field depends on which types of domains have switched.{zhang}",
+    "In a separate experiment Zhang and colleagues used X-ray diffraction to compare crystals of the same nominal composition. In one, the net fraction of domains undergoing 109-degree switching was about 20%. In another it was close to zero. The first crystal retained two distinguishable strain states after the field was removed. Sun and colleagues proposed a similar mechanism for their device. The 20% figure belongs to the separate diffraction experiment.{zhang sun}",
+    "## Is zero training error reassuring?",
+    "Let us try choosing a weight from voltage readings. The following twelve pairs are illustrative. Each quantity has been divided by a reference value to make it dimensionless. How much should we add to the present value to get the next one? That increment is what we will predict.",
+    "In each pair, subtract the earlier voltage from the later one to obtain d. Multiply d by a weight w to predict the next increment q. In the first four pairs, reserved for training, let d be 0.1, −0.1, 0.1 and −0.1 in order. The actual increments are 1, −1, 1 and −1. A weight of 10 gives a perfect fit. In our original readout this amounts to setting the two weights to −10 and 10 with zero offset.",
+    "But an error of 0.03 in the measured difference would move the prediction by 0.3. Let us consider the size of the weight alongside the prediction errors. Index the training pairs by j. Choosing the weight that minimizes the following quantity L is called ridge regression.{ridge}",
+    "=rlcost",
+    "The first term on the right adds up squared prediction errors. The second grows with the magnitude of the weight. A nonnegative coefficient λ controls how strongly we penalize large weights. At zero only the training errors matter. Differentiate this quadratic with respect to w and set the slope to zero to find the optimal weight.{ridge}",
+    "=rlweight",
+    "Substituting the four training pairs gives 0.4 in the numerator and 0.04 plus λ in the denominator. At λ of 0.06 the weight is 4. Every training example now misses by 0.6, but the same measurement error shifts the prediction by only 0.12.",
+    "The next four pairs are for validation. We use them to choose among four values of λ, namely 0, 0.04, 0.06 and 0.16. The voltage differences are 0.2, 0.3, −0.3 and −0.2. The true increments are 1, 1, −1 and −1. To measure error, square the four discrepancies, average them and take the square root. Smaller is better.",
+    "@rltrial",
+    "As λ increases from 0 to 0.04 and then 0.06, training error rises from 0 to 0.50 and then 0.60. Validation error falls from about 1.58 to 0.35 and then 0.20. At 0.16, however, the predicted changes are too small and validation error rises to about 0.51.",
+    "## Fix the weight before opening the last four pairs",
+    "We now fix λ at 0.06 and w at 4. In the four test pairs held back until now, the voltage differences are 0.15, −0.35, −0.20 and 0.30. The true increments are 1, −1, −1 and 1. We can finally measure how well the chosen weight works on an unseen interval.{test}",
+    "The predictions are 0.6, −1.4, −0.8 and 1.2. Their squared errors are 0.16, 0.16, 0.04 and 0.04. The square root of their mean is about 0.32. A weight of 10 gives about 1.70. Simply carrying the present value forward, always predicting an increment of zero, gives an error of 1. The weight with a perfect training record loses even to this simple forecast.",
+    "Choosing λ again after seeing these four pairs would give them a role in training. Even a simple step like subtracting the mean can introduce bias. Using the mean over the entire record lets future observations influence the training voltages. Estimate means and scales on the training interval alone.{test}",
+    "## What did the system retain to forecast twenty steps ahead?",
+    "Sun and colleagues generated a time series using the Mackey–Glass equation, in which a past value affects the present rate of change after a delay. Similar waves recur with small shifts in peak heights and trough positions. The team trained separate weights to predict the next value and to predict the value twenty steps ahead directly.{sun}",
+    "Each input was multiplied by 50 fixed numbers in turn. The products were converted to electric fields and applied to the substrate at 0.1-second intervals. One step of the original series thus took five seconds of experimental time. The team compared using the resulting 50 voltages alone with also including readings from the preceding 30 steps. The latter gave 31 sets of 50 values, or 1,550 values per forecast.{sun}",
+    "Of the 2,500 original points, the first 600 allowed the influence of the initial device state to subside and were excluded from scoring. For a twenty-step forecast, the researchers took the next 1,220 points and paired measurements from the first 1,200 with 1,200 targets shifted forward by twenty steps. They fit the weights by ridge regression. The remaining 680 points formed the test interval. The input scale differed from our twelve-pair example, and the study used a regularization coefficient of 0.0001.{sun}",
+    "Let σ be the standard deviation of the test targets, e the difference between a prediction and its target, and N the number of pairs scored. Divide the root mean square error used above by σ, a measure of the spread of the targets. This gives the normalized error E, called NRMSE in the paper.{sun}",
+    "=rlerror",
+    "@rlresult",
+    "At twenty steps the error fell from 0.34 to 0.20. The root mean square error was then one-fifth of the standard deviation of the targets. It does not imply 80% accuracy. The improvement includes the benefit of storing previous voltages externally and supplying them to the readout. Establishing how much of that history the material itself retained would take another experiment.{sun}",
+    "In an October 2026 preprint, Donald and colleagues used porous niobium oxide to compare reconstructing a waveform before noise was added with forecasting the noisy waveform itself. Some slowly varying fluctuations can be predicted from recent values. Even the decision to discard a fluctuation as noise depends on what we count as the target.{noise}",
+    "## A memory that lasts until the next step",
+    "To test the contribution of the material, we could feed the same 31 steps of raw input directly to the readout. Compare errors on the same test interval with and without the material. Repeat the comparison using only the present step. Then apply the same signals on another day and see how well yesterday’s weights perform. This would help reveal whether we had relied on chance fluctuations.",
+    "Return to the frame just before the splash. To estimate when the shoe will land, we need more than that frame. An earlier image tells us how quickly the gap is closing. To adapt to a different jumper we can learn from a few jumps which instants deserve the most weight. As long as the voltages carry those clues, the material can stay the same. A year later we might want to see a single photograph with every droplet in focus. That one second calls for two kinds of memory. One only has to last until the next step. The other must survive the loss of power."
+  ],
+  "figures": {
+    "rlread": {
+      "kind": "diagram",
+      "title": [
+        "二つの電圧を平均するか、差を取るか",
+        "Average the voltages or take their difference?"
+      ],
+      "caption": [
+        "同じ波形から5 mVと3 mVを取り出す計算例。二つの重みを変えると、平均と、後の値から先の値を引いた差を読み分けられる。",
+        "Illustrative samples of 5 and 3 mV from one waveform. Changing just the two weights gives either the mean or the later reading minus the earlier one."
+      ],
+      "refs": "sun sten"
+    },
+    "rlband": {
+      "kind": "diagram",
+      "title": [
+        "七つの場所で八つの帯域を読む",
+        "Eight bands at each of seven positions"
+      ],
+      "caption": [
+        "イットリウム鉄ガーネット（YIG）のスピン波。右の各升は一つの測定値。行が検出位置、列が周波数帯。増幅器は省略。",
+        "Spin waves in yttrium iron garnet (YIG). Each cell represents one input to the readout. Rows indicate detectors and columns indicate frequency bands. Amplifiers and other circuitry are omitted."
+      ],
+      "refs": "chen nims"
+    },
+    "rlturn": {
+      "kind": "diagram",
+      "title": [
+        "結晶の中で109度、上から見ると90度",
+        "A 109° switch projects to a right angle"
+      ],
+      "caption": [
+        "緑は切り替え前、橙は後。結晶を立方体で近似し、分極を斜めから見た図と真上からの投影図を並べた。右の破線は面内で伸びる軸の延長。",
+        "Green marks the initial polarization and orange the final one. The undistorted cube shows the directions schematically. Dashed lines extend the two in-plane strain axes in the top view."
+      ],
+      "refs": "zhang"
+    },
+    "rltrial": {
+      "kind": "trial",
+      "title": [
+        "重みを抑えると誤差はどう動くか",
+        "How does limiting the weight affect the errors?"
+      ],
+      "caption": [
+        "各四組の計算例。λを動かすと学習用だけから重みwを求め直す。二つの棒は同じ目盛で、短いほど誤差が小さい。",
+        "Four training and four validation pairs from the example. Each change in λ refits w on the training pairs alone. Both bars use the same scale. Shorter means less error."
+      ],
+      "refs": "ridge test",
+      "args": [
+        "正則化の強さ λ|Penalty λ",
+        0,
+        0.36,
+        0.01,
+        0.06
+      ]
+    },
+    "rlresult": {
+      "kind": "table",
+      "title": [
+        "過去の電圧を渡すと誤差はどう変わるか",
+        "What changes when the readout gets earlier voltages?"
+      ],
+      "caption": [
+        "Sunらの図4と本文。マッキー・グラス時系列の試験区間で求めたNRMSE。50点は今の一歩、1,550点は今と過去30歩分。各列は一度の予測に使う電圧の数。",
+        "Test NRMSE for the Mackey–Glass series in Fig. 4 and the text of Sun and colleagues. Columns count voltage samples per prediction. The 50 current readings become 1,550 when the preceding 30 steps are included."
+      ],
+      "refs": "sun",
+      "args": [
+        [
+          "予測する時点|Horizon",
+          "50点|50 values",
+          "1,550点|1,550 values"
+        ],
+        [
+          [
+            "一歩先|One step",
+            "0.27",
+            "0.16"
+          ],
+          [
+            "二十歩先|20 steps",
+            "0.34",
+            "0.20"
+          ]
+        ]
+      ]
+    }
+  }
+}

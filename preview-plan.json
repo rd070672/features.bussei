@@ -550,9 +550,11 @@
         "articles": [
           "memory-fading-memory",
           "memory-nonlinear-response",
-          "memory-magnetic-patterns"
+          "memory-magnetic-patterns",
+          "memory-readout-learning"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01",
           "2027-01-01",
           "2027-01-01"
