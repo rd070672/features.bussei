@@ -1033,7 +1033,39 @@ function mjSym(c){
  return row(2,false)+row(133,true)
 }
 
+function stTorque(c){
+ return label(103,24,c('入射するスピン','Incoming spin'),navy,17)+label(323,24,c('回転後の横成分','After precession'),navy,17)+
+ line(213,20,213,248,'#c9d8de',1)+
+ line(46,195,46,77,navy,1.4,guide)+line(46,77,170,77,navy,1.4,guide)+line(170,77,170,195,navy,1.4,guide)+
+ arrow(46,195,46,43,purple,3)+label(27,59,'M',purple,18)+arrow(46,195,170,77,sea,3.3)+
+ arrow(46,195,170,195,warm,3.4)+dot(46,195,4,navy)+
+ label(109,224,c('横成分','Transverse'),warm,16)+
+ series(8,k=>arrow(322,132,322+72*Math.cos(k*Math.PI/4),132+72*Math.sin(k*Math.PI/4),warm,2.6))+
+ dot(322,132,7,purple)+dot(322,132,2.5,'white')+label(321,237,c('合計はゼロ','Sum = 0'),navy,16)
+}
+function stLayer(c){
+ const ox=(x,y,w)=>box(x,y,w,13,'#efb87b',0)
+ return label(102,25,c('形状を生かす','Shape'),navy,17)+label(321,25,c('界面を生かす','Interfaces'),navy,17)+
+  ox(52,45,104)+box(52,58,104,152,'#e6e3f6',0)+ox(52,210,104)+
+  series(3,i=>arrow(73+i*31,191,73+i*31,76,purple,3))+
+  series(3,i=>ox(251,45+55*i,140)+box(251,58+55*i,140,42,'#e6e3f6',0)+series(4,k=>arrow(267+36*k,93+55*i,267+36*k,65+55*i,purple,2.7)))+
+  ox(251,210,140)+label(104,251,'15 nm',navy,17)+label(321,251,'3 × 2 nm',navy,17)
+}
+function stTest(c){
+ const trial=(x,y,t,a)=>box(x,y,105,55,'#e6e3f6',3)+
+  arrow(x+21,y+43,x+21,y+12,purple,2.6)+arrow(x+44,y+(a?12:43),x+44,y+(a?43:12),purple,2.6)+label(x+79,y+35,t,navy,16)
+ return label(74,26,c('確認','Verify'),navy,16)+label(212,26,c('書く','Write'),navy,16)+label(356,26,c('再確認','Check'),navy,16)+
+ path('M16 115H49V95H96V115H173V46H251V115H329V95H376V115H414',sea,3.2)+
+ label(74,79,c('弱','Low'),sea,15)+label(357,79,c('弱','Low'),sea,15)+label(211,80,c('強','High'),sea,17)+
+ trial(19,170,'P',false)+
+ line(124,198,155,198,navy,2)+line(155,160,155,235,navy,2)+
+ arrow(155,160,261,160,sea,2.6)+arrow(155,235,261,235,warm,2.6)+
+ label(209,151,c('成功','Success'),sea,15)+label(209,226,c('失敗','Failure'),warm,15)+
+ trial(273,133,'AP',true)+trial(273,208,'P',false)
+}
+
 const views={
+ sttorque:[stTorque,264],stlayer:[stLayer,263],sttest:[stTest,277],
  mjpair:[mjPair,267],mjcount:[mjCount,262],mjsym:[mjSym,260],
  tjfaces:[tjFaces,275],tjwidth:[tjWidth,272],tjpaths:[tjPaths,262],
  ftstack:[ftStack,275],ftread:[ftRead,270],fttwo:[ftTwo,262],

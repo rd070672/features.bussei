@@ -404,9 +404,11 @@
           "書く配線と読む配線を分けると、何が変わるのか"
         ],
         "articles": [
-          "memory-magnetic-tunnel-junction"
+          "memory-magnetic-tunnel-junction",
+          "memory-stt-mram"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01"
         ]
       },

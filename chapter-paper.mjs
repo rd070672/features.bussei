@@ -22,6 +22,11 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ stenergy:i('E')+eq+i('K')+i('V'),
+ stfactor:i('Δ')+eq+frac(i('E'),i('k')+i('T')),
+ sttime:i('τ')+o('≈')+sub('τ',0)+exp(i('Δ')),
+ stcurrent:i('I')+eq+frac(i('π')+sq(i('d')),n(4))+i('J'),
+ stprob:i('Q')+eq+pow(br(one+minus+i('p')),i('N')),
  mjratio:i('r')+eq+frac(sub('R','a')+minus+sub('R','p'),sub('R','p')),
  mjpol:i('P')+eq+frac(sub('D',1)+minus+sub('D',2),sub('D',1)+plus+sub('D',2)),
  mjjul:i('r')+eq+frac(two+sub('P',1)+sub('P',2),one+minus+sub('P',1)+sub('P',2)),
@@ -187,6 +192,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ stzero:[['試行回数の逆数|Reciprocal of trial count','0','3 ppm'],['95%信頼上限|95% upper bound','0','3 ppm']],
  mjbound:[['平行の下限|Lower bound, parallel','0','60 µA'],['反平行の上限|Upper bound, antiparallel','0','60 µA']],
  tjcalc:[['指数項の計算|Exponential estimate','0','170×'],['室温の測定値|Measured at 300 K','0','170×']],
  ftscale:[['比を固定した予測|Fixed-ratio estimate','0','0.75 µC/cm²'],['1万回後の報告値|After 10,000 cycles','0','0.75 µC/cm²']],

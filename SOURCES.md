@@ -1795,3 +1795,20 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [大阪大学・東北大学「閃光で一瞬！スピンデバイスを作る」（2026年5月13日）、実験方法と研究成果。](https://www.tohoku.ac.jp/japanese/2026/05/press20260513-01-MTJ.html)
 
 図1は相対磁化、図2はJulliereのスピン保存を模式化。式1〜3は低抵抗基準で、原著の電流減少率とは分母が異なる。10/6−1＝2/3。図3はButlerらの垂直入射のΔ₁だけ。図4は今井らの図2〜4とMethods。33×2＋32×50＝1666 ms、実点灯33×10×10 µs＝3.3 ms。図5は式4に157 µm²、10 mVと報告された範囲を入れた下限試算。平行43.61 µA、反平行はTMR比0、33、56、60、97、120%で58.15、43.72、37.27、36.34、29.52、26.43 µA。実分布、製品電流ではない。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第4章 第2節　電流で磁化を反転させるには、何が必要か（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/stt-mram/) ／ [English](https://features.bussei.jp/en/memory/stt-mram/)
+
+- [C. Garg et al., Ferrimagnetic Heusler tunnel junctions with fast spin-transfer torque switching enabled by low magnetization. Nature Nanotechnology 20, 360–365 (2025), Figs. 3e and 4 and Methods.](https://doi.org/10.1038/s41565-024-01827-7)
+- [M. D. Stiles and A. Zangwill, Anatomy of spin-transfer torque. Physical Review B 66, 014407 (2002), transverse spin current.](https://doi.org/10.1103/PhysRevB.66.014407)
+- [D. C. Ralph and M. D. Stiles, Spin transfer torques. Journal of Magnetism and Magnetic Materials 320, 1190–1216 (2008), §§3–4, author manuscript.](https://arxiv.org/abs/0711.4608)
+- [J. Igarashi, B. Jinnai et al., Single-nanometer CoFeB/MgO magnetic tunnel junctions with high-retention and high-speed capabilities. npj Spintronics (2024), Figs. 1–3, 5 and Methods.](https://doi.org/10.1038/s44306-023-00003-2)
+- [東北大学「省エネ半導体の切り札STT-MRAMの極限微細化技術を確立」（2024年1月11日）、図1–3。](https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv-press20240111_01web_stt.pdf)
+- [A systematic assessment of W-doped CoFeB single free layers for low power STT-MRAM applications. Electronics 10, 2384 (2021), Arrhenius retention model and breakdown measurements.](https://doi.org/10.3390/electronics10192384)
+- [C. Safranski et al., Reliable sub-nanosecond MRAM with double spin-torque magnetic tunnel junctions. VLSI Technology and Circuits (2022), conference abstract, IBM Research.](https://research.ibm.com/publications/reliable-sub-nanosecond-mram-with-double-spin-torque-magnetic-tunnel-junctions)
+- [P. Das et al., Exploring the role of interfacial Dzyaloshinskii–Moriya interaction in write error rate anomalies of spin-transfer torque magnetic tunnel junctions. npj Spintronics 4, 18 (2026), micromagnetic simulations.](https://doi.org/10.1038/s44306-026-00137-z)
+- [University of Wisconsin–Madison, Statistics 371, Ch. 13, p. 7. Exact one-sided binomial upper bound for zero events.](https://pages.stat.wisc.edu/~wardrop/courses/371chapter13sum15.pdf#page=7)
+- [H. X. Yang et al., First-principles investigation of the very large perpendicular magnetic anisotropy at Fe|MgO and Co|MgO interfaces. Physical Review B 84, 054401 (2011), orbital hybridization and oxidation.](https://doi.org/10.1103/PhysRevB.84.054401)
+
+図1はスピン横成分の模式図。図2・3は五十嵐らの代表例で、Δ＝34と37を仮の試行時間1 nsで換算すると6.75日と135.64日。図4はGargらの方法を簡略化。原著図4b,dの規格化電流密度を1 nsで比較し、1.85/1.38＝1.34。6.05 MA/cm²、直径30 nmを仮定し円面積で換算して59.0、79.1 µA。図5は観測ゼロ、固定回数Nで(1−p)ᴺ＝0.05を解く。100万、500万、1000万回なら片側上限2.996、0.599、0.300 ppm。 原著の図表は転載せず、模式図と試算を独自に作成した。

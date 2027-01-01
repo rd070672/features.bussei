@@ -1,0 +1,274 @@
+{
+  "summary": [
+    "1 nsで書き損じる確率を、半分から百万分の一に下げるには、電流をどれだけ増やせばよいでしょうか。記録層の厚さと磁化から考えます。",
+    "How much more current does a 1 ns write need to bring its failure rate from one in two down to one in a million? The thickness and magnetization of the storage layer offer clues."
+  ],
+  "sources": {
+    "garg": [
+      "https://doi.org/10.1038/s41565-024-01827-7",
+      "C. Garg et al., Ferrimagnetic Heusler tunnel junctions with fast spin-transfer torque switching enabled by low magnetization. Nature Nanotechnology 20, 360–365 (2025), Figs. 3e and 4 and Methods."
+    ],
+    "stiles": [
+      "https://doi.org/10.1103/PhysRevB.66.014407",
+      "M. D. Stiles and A. Zangwill, Anatomy of spin-transfer torque. Physical Review B 66, 014407 (2002), transverse spin current."
+    ],
+    "ralph": [
+      "https://arxiv.org/abs/0711.4608",
+      "D. C. Ralph and M. D. Stiles, Spin transfer torques. Journal of Magnetism and Magnetic Materials 320, 1190–1216 (2008), §§3–4, author manuscript."
+    ],
+    "ig": [
+      "https://doi.org/10.1038/s44306-023-00003-2",
+      "J. Igarashi, B. Jinnai et al., Single-nanometer CoFeB/MgO magnetic tunnel junctions with high-retention and high-speed capabilities. npj Spintronics (2024), Figs. 1–3, 5 and Methods."
+    ],
+    "tuh": [
+      "https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv-press20240111_01web_stt.pdf",
+      "東北大学「省エネ半導体の切り札STT-MRAMの極限微細化技術を確立」（2024年1月11日）、図1–3。",
+      "Tohoku University, Scaling STT-MRAM to single-digit nanometers (11 January 2024), Figs. 1–3, in Japanese."
+    ],
+    "dop": [
+      "https://doi.org/10.3390/electronics10192384",
+      "A systematic assessment of W-doped CoFeB single free layers for low power STT-MRAM applications. Electronics 10, 2384 (2021), Arrhenius retention model and breakdown measurements."
+    ],
+    "ibm": [
+      "https://research.ibm.com/publications/reliable-sub-nanosecond-mram-with-double-spin-torque-magnetic-tunnel-junctions",
+      "C. Safranski et al., Reliable sub-nanosecond MRAM with double spin-torque magnetic tunnel junctions. VLSI Technology and Circuits (2022), conference abstract, IBM Research."
+    ],
+    "das": [
+      "https://doi.org/10.1038/s44306-026-00137-z",
+      "P. Das et al., Exploring the role of interfacial Dzyaloshinskii–Moriya interaction in write error rate anomalies of spin-transfer torque magnetic tunnel junctions. npj Spintronics 4, 18 (2026), micromagnetic simulations."
+    ],
+    "stat": [
+      "https://pages.stat.wisc.edu/~wardrop/courses/371chapter13sum15.pdf#page=7",
+      "University of Wisconsin–Madison, Statistics 371, Ch. 13, p. 7. Exact one-sided binomial upper bound for zero events."
+    ],
+    "orb": [
+      "https://doi.org/10.1103/PhysRevB.84.054401",
+      "H. X. Yang et al., First-principles investigation of the very large perpendicular magnetic anisotropy at Fe|MgO and Co|MgO interfaces. Physical Review B 84, 054401 (2011), orbital hybridization and oxidation."
+    ]
+  },
+  "ja": [
+    "## 半分の確率で書ける電流",
+    "書き込みに使える時間は10億分の1秒。ある磁気メモリの素子に、この長さの電流パルスを送る。何度も試すと半分は書けた。あとの半分は元の値のままだった。もし書き損じを百万回に一回まで減らしたいなら、電流を何倍に増やせばよいだろう。{garg}",
+    "2025年にガーグらが報告した素子では、必要な電流の比は約1.34倍だった。時間は同じ1 nsのままである。わずか三割強の上乗せで、書き損じの確率が約五十万分の一になった。どうしてこれほど急に変わるのか。そして、この1.34という値は、別の材料で作った磁石にも使えるのだろうか。{garg}",
+    "## 電子が磁石に渡していくもの",
+    "磁気メモリのMRAMには、薄い絶縁膜を挟む二枚の磁石がある。片方は向きを保つ参照層で、もう片方は情報を記憶する記録層だ。磁石の中で磁気モーメントが全体としてどちらを向いているかを磁化の向きと呼ぶ。二枚の磁化が平行か反平行かによって、絶縁膜をトンネルする電子の通りやすさが違う。小さな電流で抵抗を読めば、記録層の向きがわかる。{ralph ig}",
+    "この二枚の磁石の間に、もっと大きな電流を流してみよう。電子は電荷に加えてスピンという角運動量を運ぶ。強磁性体を出入りする電子はスピンの向きによって通りやすさが違うため、流れ全体として運ぶ角運動量に偏りが生じる。この流れを記録層に送り込む。{stiles ralph}",
+    "記録層の磁化が、入ってくるスピンの向きに対して少し傾いているとしよう。入ってくる角運動量を磁化に平行な成分と、直角な成分に分ける。磁石の向きを動かすのは、どちらだろう。{stiles}",
+    "@sttorque",
+    "磁石の中で電子のスピンは磁化の周りを回る。結晶中を進む速さや方向が電子によって違うので、同じ距離を進む間に回る角度がずれる。多くの電子について足し合わせると、磁化に直角な成分は互いに打ち消し合う。界面での反射や透過にもスピンの向きによる違いがあり、入る前と出たあとで、電子が運ぶ角運動量の収支が変わる。{stiles}",
+    "電子の流れから失われた横向きの角運動量を磁石が受け取る。単位時間にどれだけ受け取ったかが、磁化の向きを変えようとするトルクだ。これをスピン移行トルクといい、英語の頭文字を取ってSTTと呼ぶ。この作用で記録層に書くのがSTT-MRAMである。{stiles ralph}",
+    "## 初めに少し傾いている方が速い",
+    "上を向いた磁石がわずかに傾くと、磁化は上向きの軸の周りに円を描くように回る。こまの首振りに似た歳差運動だ。エネルギーが散逸すると、円はしだいに小さくなる。これが磁化の緩和である。電流の向きを選ぶと、スピン移行トルクはこの減衰に逆らって、傾きを一周ごとに大きくできる。{ralph}",
+    "電流の向きを逆にすると、同じ姿勢からの傾きは小さくなる。このため電流の極性で、平行から反平行へ書くか、反平行から平行へ戻すかを選べる。一方の向きの電流を増やしても、両方向に同じように書けるわけではない。{ralph ig}",
+    "ここで厄介なのが最初の傾きだ。二枚の磁化が完全に平行か反平行で、磁石全体が一つの向きを取る理想的な場合を考える。入ってくるスピンに横向きの成分がない。スピン移行だけを考えると、ちょうどその姿勢では向きを変えるトルクが働かない。{stiles ralph}",
+    "実際には、電流を流す直前の磁化は熱で揺れている。初めから傾きの大きかった回は、比較的短い時間で反対側に倒れる。たまたま軸に近い向きだった回は、傾きが育つのに時間がかかる。同じ素子に同じ電流を流し、同じ時刻に止めても、間に合う回と間に合わない回が出る。{garg}",
+    "これが短いパルスで書くときに熱の揺らぎが効く一つの経路だ。パルスが長くなると、電流を流している間に熱の助けで磁化が障壁を越す機会も増える。電流をどこまで小さくできるかを長時間の実験から求めても、1 nsに縮めたときの成否を同じ考え方だけで予測するのは難しい。{ig garg}",
+    "## 電源を切ったあとに残る壁",
+    "書く瞬間には助けになる揺らぎが、電源を切ったあとは記録を消す原因になる。磁石にとって、どの向きもエネルギーが同じなら、小さな揺らぎでも向きは変わり続ける。安定な二つの向きを作るのは、向きによってエネルギーが違う磁気異方性だ。{ig}",
+    "膜面に垂直な方向が安定な磁石を考えよう。上向きと下向きのエネルギーが等しく、膜面内を向いたときに最も高いとする。磁化が全体で一緒に回る場合、山の高さに当たるエネルギー障壁Eは、単位体積当たりの有効な異方性エネルギーKと記録層の体積Vの積になる。Kの単位はJ/m³、Vの単位はm³である。{ig}",
+    "=stenergy",
+    "障壁の高さを熱エネルギーで割ると、温度を考慮して安定さを比べられる。これが熱安定性指数Δだ。kはボルツマン定数、Tは絶対温度を表す。{ig dop}",
+    "=stfactor",
+    "電流も外部磁場もなく、一定温度で一つの障壁を熱で越えるとき、元の向きから最初に反転するまでの平均時間τは次のように近似できる。τ₀は反転を試みる頻度の逆数に当たる。{dop}",
+    "=sttime",
+    "τ₀を仮に1 nsにそろえると、Δが34なら約6.8日、37なら約136日になる。わずか3の差が平均時間では約20倍になる。これは同じ温度で何度も試すときの平均だ。最初の一個がその日まで必ず残るという期限でも、チップの全ビットをその期間守れるという保証でもない。{ig dop}",
+    "記録層を小さくすると、体積が減る。円柱の直径を半分にすれば、厚さが一定なら体積は四分の一だ。Kが同じならΔも四分の一になる。そこで厚みを増して体積を取り戻す方法と、単位体積当たりの異方性を強める方法が考えられる。書き込みに使える時間を短くすると、この二つが同じ結果をもたらすとは限らない。{ig tuh}",
+    "## 厚い磁石を一枚か、薄い磁石を三枚か",
+    "東北大学の五十嵐らは、磁性層と酸化マグネシウム（MgO）の重ね方を変え、直径が10 nmに満たない磁気トンネル接合を作った。一方では細長い柱の形を、もう一方では磁性体と酸化物が接する面の数を利用して、上か下を向きやすくした。{ig tuh}",
+    "@stlayer",
+    "磁石の外に漏れ出す磁場を作るにはエネルギーが要る。細長い柱では、長い軸に沿って磁化した方が、横を向くよりもこのエネルギーを小さくできる。これが形状磁気異方性だ。平たい磁性膜が面内を向きやすいのも同じ理由で、直径と厚さの大小関係が逆になると、有利な向きも入れ替わる。{ig tuh}",
+    "一方、コバルト、鉄、ホウ素の合金CoFeBがMgOと接するところでは、内部とは原子の周りの環境が違う。結晶の鉄とMgOを接合した場合の計算では、膜に垂直に伸びる酸素のp軌道と鉄のd軌道が重なり、電子の軌道とスピンの相互作用を通じて垂直な磁化が安定になる。酸素が多すぎても少なすぎても、この効果は弱まった。界面の効果は面積に、磁性体の量は体積に比例する。一枚を薄くして両面をMgOに接すれば、同じ体積でも界面の効き目が増す。{ig tuh orb}",
+    "原著の二つの素子で、Δは先ほど計算に使った34と37だった。磁場パルスで反転する確率から求めた値だ。次は電圧のパルスを使って書き込み、パルスを短くしたとき、平行から反平行、反平行から平行の両方を作れるかを見よう。{ig}",
+    "@stcompare",
+    "100 nsではどちらも反転した。10 nsでは、薄い層を三枚使った接合は両方向に切り替わったが、厚い一枚の方は、試した電圧範囲で反平行から平行への反転が見られなかった。後者も時間を延ばせば書ける。書き込みが速い素子を探すには、保持の指標に加え、決められた時間内にどれだけ速く磁化の傾きが育つかを知る必要がある。{ig}",
+    "記録層全体が感じる異方性の強さを、磁場に換算したものを異方性磁場という。磁化の大きさと減衰の強さが同じなら、異方性磁場が強いほど歳差運動と緩和の時間が短くなり、短い時間で反転させるのに必要な電流の上乗せを小さくできる。体積を増すだけではこの時間は縮まらない。{ig garg}",
+    "比べた二つは直径も磁性体の総量も違う。10 nsで結果が分かれたことだけから、界面を一面増やす効果を取り出すことはできない。原著では異方性磁場を調べ、パルス幅と反転電圧の関係を計算し、厚みと界面数を変えたときの違いを検討している。{ig}",
+    "## 正味の磁化を小さくする",
+    "冒頭の実験では別の方法を採った。記録層に使ったのはマンガンとゲルマニウムからなるMn₃Geである。結晶中の異なる位置を占めるマンガンの磁気モーメントが互いに逆を向き、大きさの差だけが全体の磁化として残る。こうした磁性をフェリ磁性という。{garg}",
+    "正味の磁化が小さくても、磁化を安定な軸から傾けるのに大きな磁場が必要な材料がある。Mn₃Geでは、この組み合わせに着目した。保持に必要な障壁を確保しながら、短いパルスの間に向きを変えるために余分に流す電流を抑えようという狙いだ。{garg}",
+    "実験では直径約30 nm、記録層の厚さ1.7 nmの素子で、まず初期の抵抗を確認し、電流パルスを送ってから弱い電流で読み直した。目標の向きにならなかった試行が、全試行に占める割合を調べる。書き込み誤り率を英語の頭文字でWERと略す。{garg}",
+    "@sttest",
+    "膜面に垂直に流れる電流をI、接合の直径をdとする。電流を断面積で割った電流密度Jがわかれば、選択用のトランジスタにどれだけの電流を供給させるかを見積もれる。円の全面を電流が一様に通るとして換算しよう。",
+    "=stcurrent",
+    "電流密度の目盛りに、パルス幅を変えた実験から著者らが求めた基準値を使う。二つの書き込み方向で5.38と6.71 MA/cm²、両方向を平均した値は約6.05 MA/cm²だ。ここでいう基準値は、短いパルスに必要な上乗せ分を分けるために、反転モデルを測定値に当てはめて求めた。{garg}",
+    "原著の図では、1 nsで半分の試行が失敗する電流密度は基準の約1.38倍だった。失敗率を百万分の一まで下げると約1.85倍になる。したがって必要な電流の比は1.85を1.38で割った約1.34だ。直径を30 nmとして計算すると、約59 µAから約79 µAへの増加に当たる。いずれも二方向の平均を使った換算で、両方向に必要な電流を個別に保証する値ではない。{garg}",
+    "電流を増やすと、小さな傾きから出発しても、パルスが終わるまでに反転できる回が増える。その増え方は、初めの向きの分布や、磁化の傾きが大きくなる速さにもよる。別の材料や寸法で必要な電流を知りたいときには、時間と失敗率を両方指定して測る必要がある。{garg ig}",
+    "## 失敗が一度もなかったら",
+    "ガーグらの論文には、千万回書いて一度も失敗しなかった測定点が白抜きで示されている。白抜き記号には誤り率として千万分の一を割り当ててある。失敗ゼロの実験が、その誤り率を測ったことになるだろうか。{garg}",
+    "仮に試す回数Nを初めに決め、各回が独立で、失敗する確率pが変わらないとする。一度も失敗しない確率Qは、毎回の成功確率をN回掛ければ求められる。{stat}",
+    "=stprob",
+    "pが千万分の一でも、千万回で一度も失敗しない確率は約37%もある。そこで、失敗がゼロになる確率がちょうど5%になるようなpを逆算してみる。これが、失敗を一度も観測しなかったときの、片側95%信頼上限だ。{stat}",
+    "@stzero",
+    "千万回なら、上限は約千万分の三になる。論文の白抜き記号が示す測定回数の逆数の約3倍だ。操作図は試行回数を固定する場合の計算である。原著では失敗が10回に達した場合もそこで打ち切った。測定点の意味を読むには、何回で試験を終える取り決めだったかまで知りたい。{garg stat}",
+    "同じ一個を何度も書く試験と、いくつもの素子で同じ条件を試す実験も役割が違う。IBMの研究チームは、記録層の両面からトルクを受ける構造で、250 psのパルスを使い194個の素子で百万分の一の誤り率を報告した。さらに短い225 psで、氷点下40 ℃から85 ℃まで調べたのは一個の素子だ。{ibm}",
+    "## 電流を増やすと失敗が増える場合",
+    "ここまでの説明には、電流を増やすほど反転が速くなり、失敗が減るという前提があった。だが記録層の片端だけが先に反転したらどうだろう。反対向きの領域を隔てる磁壁が、パルスが切れるまでに向こう端へ動き切るかどうかも問題になる。{das}",
+    "2026年にダスらは、隣り合う磁気モーメントを特定の向きにねじろうとする界面の相互作用を取り入れ、磁化の動きを数値計算した。電流を増やしても、複数の向きが混じった状態が残り、誤り率が再び増す条件があった。これは計算が示した一つの機構で、冒頭の素子で同じことが起きたという観測ではない。{das}",
+    "確かめるなら、パルス幅と温度を固定し、電流を刻んで増やしながら、失敗した回の抵抗を時間を追って記録したい。最初から抵抗が動かなかった回と、いったん中間の抵抗にとどまって元に戻った回がどの割合で現れるか。途中の磁化を画像でも捉えれば、一斉に傾き始めるまでの遅れと、反転が途中で止まる現象を区別できる。{das}",
+    "STT-MRAMでは、強い書き込み電流も、向きを確かめる弱い読み出し電流も、同じ薄い絶縁膜を通る。書くのに必要な電流を増やせば、その電圧に絶縁膜が繰り返し耐えられるかも調べなければならない。磁石の横に別の配線を通し、そこから角運動量を渡すことはできないだろうか。{dop ralph}"
+  ],
+  "en": [
+    "## A current that works half the time",
+    "There is one billionth of a second to write a bit. Send a current pulse that long through a magnetic memory cell. Repeat the experiment and the write succeeds half the time. The other half of the time the old value survives. How much more current would it take to bring the failure rate down to one in a million?{garg}",
+    "For a device reported by Garg and colleagues in 2025, the answer was a factor of about 1.34. The pulse still lasted 1 ns. Increasing the current by just over a third reduced the probability of missing the write by a factor of roughly 500,000. Why such a steep change? Would the same factor of 1.34 work for a different magnetic material?{garg}",
+    "## What electrons leave behind in a magnet",
+    "Magnetic random access memory, or MRAM, uses two magnets separated by a thin insulator. The reference layer keeps its orientation. The storage layer holds the bit. The direction of magnetization describes the collective orientation of the magnetic moments in each film. How easily electrons tunnel through the insulator depends on whether the magnetizations are parallel or antiparallel. Measuring resistance with a small current reveals the orientation of the storage layer.{ralph ig}",
+    "Now pass a larger current between these magnets. Alongside electric charge, electrons carry angular momentum called spin. The ease with which electrons enter and leave a ferromagnet depends on their spin orientation. The stream of electrons can therefore carry a net flow of angular momentum into the storage layer.{stiles ralph}",
+    "Suppose the storage layer’s magnetization is slightly tilted relative to the incoming spin. Resolve the incoming angular momentum into a component parallel to the magnetization and a component perpendicular to it. Which one turns the magnet?{stiles}",
+    "@sttorque",
+    "Inside the magnet, electron spins precess around the magnetization. Electrons move through a crystal at different speeds and angles, so their spins turn through different angles over a given distance. Summed over many electrons, the transverse components tend to cancel. Reflection and transmission at the interface also depend on spin. Together these processes change the balance of angular momentum carried in and out by the electrons.{stiles}",
+    "The magnet receives the transverse angular momentum lost from the electronic flow. The rate of transfer is the torque acting to turn the magnetization. We call it spin-transfer torque, or STT. Using this effect to write the storage layer gives STT-MRAM its name.{stiles ralph}",
+    "## A head start from a slight tilt",
+    "Tilt an upward magnetization slightly and its tip traces a circle around the upward axis, much like a spinning top. This is precession. As energy dissipates, the circle shrinks and the magnetization relaxes. For one current polarity, spin-transfer torque opposes this damping and can increase the tilt on each turn.{ralph}",
+    "Reverse the current and the tilt from the same starting orientation shrinks. Current polarity selects the transition from parallel to antiparallel or back again. Increasing current in one direction cannot write both states equally well.{ralph ig}",
+    "The initial tilt matters. In an ideal magnet with a single uniform orientation, suppose the two layers are exactly parallel or antiparallel. Incoming spins have no transverse component. Spin transfer alone exerts no turning torque in precisely that configuration.{stiles ralph}",
+    "In a real device, thermal motion shakes the magnetization before the pulse starts. On a trial with a large initial tilt it can turn over relatively quickly. On a trial that starts close to the axis it takes time for the tilt to grow. Even with an identical current and cutoff time on the same device, some trials finish in time and others miss the deadline.{garg}",
+    "This is one way thermal fluctuations affect short writes. Longer pulses also leave more opportunities for heat to carry the magnetization across the barrier during the pulse. A long experiment measuring how little current will suffice cannot by itself predict success in 1 ns.{ig garg}",
+    "## The barrier that remains after power is lost",
+    "A fluctuation that helps a write can erase a bit once power is off. If every magnetic direction had equal energy, even small fluctuations could keep changing the orientation. Two stable directions arise from magnetic anisotropy, a dependence of energy on orientation.{ig}",
+    "Consider a magnet that prefers the film normal. Pointing up or down costs the same energy. Lying in the film plane costs the most. If all the moments turn together, the energy barrier E equals the effective anisotropy energy density K times the storage volume V. The units are J/m³ for K and m³ for V.{ig}",
+    "=stenergy",
+    "Divide the barrier by the thermal energy to compare stability at different temperatures. The resulting quantity is the thermal stability factor Δ. Here k is Boltzmann’s constant and T is absolute temperature.{ig dop}",
+    "=stfactor",
+    "With no current or external field, assume a single thermally activated barrier at fixed temperature. The mean waiting time τ to the first reversal from the original state is approximately as follows, where τ₀ is the inverse attempt frequency.{dop}",
+    "=sttime",
+    "Taking τ₀ as 1 ns in both cases gives about 6.8 days for Δ of 34 and about 136 days for 37. Three units change the mean time by a factor of about twenty. This is an average over repeated trials at the same temperature. It guarantees neither survival of the first device until that date nor retention of every bit on a chip.{ig dop}",
+    "Shrinking the storage layer reduces its volume. Halving a cylinder’s diameter at fixed thickness cuts its volume to a quarter. At fixed K that cuts Δ to a quarter as well. Two possible responses are to restore volume by adding thickness or to raise the anisotropy per unit volume. Shorten the write time and the two strategies can give quite different results.{ig tuh}",
+    "## One thick magnet or three thin ones?",
+    "Igarashi and colleagues at Tohoku University varied the stacking of magnetic films and magnesium oxide (MgO) in magnetic tunnel junctions less than 10 nm in diameter. One approach exploited a slender column. The other exploited the number of contacts between magnet and oxide. Both favored an up or down orientation.{ig tuh}",
+    "@stlayer",
+    "Creating a stray magnetic field outside a magnet costs energy. A slender column can reduce this energy by magnetizing along its length. This is shape anisotropy. The same effect favors in-plane magnetization in a flat film. Reversing the relative sizes of diameter and thickness changes the preferred direction.{ig tuh}",
+    "Atoms where the cobalt–iron–boron alloy CoFeB meets MgO have different surroundings from those in the interior. In calculations for crystalline iron against MgO, oxygen p orbitals extending along the normal overlap with iron d orbitals. Spin–orbit coupling then favors perpendicular magnetization. Both too much and too little oxygen weakened this effect. The interface contribution scales with area and the amount of magnetic material with volume. Splitting a magnet into thinner films with MgO on both faces gives interfaces more influence at the same magnetic volume.{ig tuh orb}",
+    "The two devices in the paper had the Δ values used above, 34 and 37, estimated from switching probabilities under magnetic field pulses. Now write with voltage pulses and check both directions as the pulses get shorter, from parallel to antiparallel and back again.{ig}",
+    "@stcompare",
+    "Both switched at 100 ns. At 10 ns the three-film junction switched both ways, while the thick single film showed no antiparallel-to-parallel switch within the voltage range tested. Give the latter more time and it can switch. Finding a fast device requires knowing how quickly the tilt grows within the allotted time as well as how well the device retains data.{ig}",
+    "An equivalent field, the anisotropy field, expresses the strength of the anisotropy experienced by the storage layer. At fixed magnetization magnitude and damping, a larger anisotropy field shortens the precession and relaxation times. It can reduce the extra current needed for a short write. Simply adding volume does not shorten this timescale.{ig garg}",
+    "The two junctions also differed in diameter and total magnetic volume. The 10 ns result alone cannot isolate the benefit of adding one interface. The authors also investigated the anisotropy field and calculated how the switching voltage depends on pulse duration for different thicknesses and interface counts.{ig}",
+    "## Reducing the net magnetization",
+    "The opening experiment took a different approach. Its storage layer was Mn₃Ge, a compound of manganese and germanium. Magnetic moments on distinct manganese sites point in opposite directions. Only the difference in their magnitudes contributes to the net magnetization. This is ferrimagnetism.{garg}",
+    "Some materials have a small net magnetization yet take a large field to tilt the magnetization away from its easy axis. This combination made Mn₃Ge attractive. The aim was to preserve a substantial barrier for retention while limiting the extra current required to turn the magnet in a short pulse.{garg}",
+    "The team tested a device about 30 nm in diameter with a 1.7 nm storage layer. They checked the initial resistance, sent a current pulse and read the state again at low current. The fraction of trials that miss the target state estimates the write error rate, or WER.{garg}",
+    "@sttest",
+    "Let I be the current normal to the film and d the junction diameter. Knowing the current per unit area, J, helps estimate how much current the selection transistor must supply. Assume uniform flow through a circular cross section.",
+    "=stcurrent",
+    "For a current-density scale, take the baseline the authors extracted by varying pulse length. The two switching directions gave 5.38 and 6.71 MA/cm², with an average of about 6.05 MA/cm². They fitted a reversal model to separate this baseline from the extra current needed for a short pulse.{garg}",
+    "For 1 ns pulses the published data give about 1.38 times the baseline at a failure probability of one half. At one failure per million, the factor rises to about 1.85. Dividing 1.85 by 1.38 gives the current ratio of about 1.34. A diameter of 30 nm translates these figures into an increase from about 59 to 79 µA. Both use the average across directions. Each direction needs its own check.{garg}",
+    "As current increases, more trials starting with a small tilt can finish before the pulse ends. The gain depends on the distribution of starting angles and the rate at which the tilt grows. A useful current measurement for a new material or size must specify both the time allowed and the target error rate.{garg ig}",
+    "## What if no write fails?",
+    "Open symbols in the paper by Garg and colleagues mark points with no failures in ten million writes. The authors assigned these symbols an error rate of one in ten million. Has an experiment with no failures measured that rate?{garg}",
+    "Suppose we choose the number of trials N in advance. Trials are independent and each has the same failure probability p. The probability Q of seeing no failures is the product of the success probabilities for all N trials.{stat}",
+    "=stprob",
+    "Even with a true error rate of one in ten million, there is about a 37% chance that all ten million writes succeed. Work backward to find the p that gives exactly a 5% chance of zero failures. This is the one-sided 95% upper confidence bound after observing no failures.{stat}",
+    "@stzero",
+    "For ten million trials the bound is about three in ten million, roughly three times the reciprocal trial count used for the open symbols. The interactive calculation assumes a fixed number of trials. The original experiment could also stop upon reaching ten failures. Reading a data point requires knowing the stopping rule.{garg stat}",
+    "Repeating a write many times on one junction answers a different question from testing many junctions under the same conditions. IBM researchers used a design receiving torque at both faces of the storage layer. They reported a write error rate of one in a million with 250 ps pulses across 194 devices. The test spanning −40 to 85 °C with even shorter 225 ps pulses was on a single device.{ibm}",
+    "## When more current means more failures",
+    "So far we have assumed that increasing current speeds up reversal and reduces failures. What happens if just one edge of the magnet reverses first? The domain wall separating the two orientations may have to reach the other edge before the pulse ends.{das}",
+    "In 2026 Das and colleagues simulated magnetic dynamics with an interfacial interaction that favors a particular sense of twist between neighboring magnetic moments. They found conditions where mixed orientations persisted and error rates rose again as current increased. This is a candidate mechanism from simulation. The calculation does not establish that it occurred in the device at the start of this article.{das}",
+    "To test this, keep pulse width and temperature fixed and increase current in small steps. Record resistance versus time for failed writes. How often does the resistance stay put, and how often does it reach an intermediate level before falling back? Imaging the magnetization during the pulse could help separate a delayed collective tilt from a reversal that stalls partway across.{das}",
+    "In STT-MRAM both the large write current and the small read current cross the same thin insulator. Raising the write current calls for testing whether the insulator can repeatedly sustain the corresponding voltage. Could a separate wire alongside the magnet deliver the angular momentum instead?{dop ralph}"
+  ],
+  "figures": {
+    "sttorque": {
+      "kind": "diagram",
+      "title": [
+        "磁化を傾ける横向きの成分",
+        "The component that tilts the magnetization"
+      ],
+      "caption": [
+        "左の紫は記録層の磁化。緑は入射するスピン角運動量で、点線の長方形の横幅が垂直成分。右は回転角がずれたスピンを磁化の軸に沿って見た模式図。橙の成分が互いに打ち消し合う。",
+        "Left, magnetization in purple and incident spin angular momentum in green. The width of the rectangle gives the transverse component. Right, a view along the magnetization axis. Orange components at different precession angles cancel in this schematic."
+      ],
+      "refs": "stiles ralph"
+    },
+    "stlayer": {
+      "kind": "diagram",
+      "title": [
+        "体積を稼ぐか、界面を増やすか",
+        "Adding volume or interfaces"
+      ],
+      "caption": [
+        "記録層部分の模式断面。紫は磁性体、橙はMgO。左は厚さ15 nm、右は厚さ2 nmの磁性層を三枚使う。直径と厚さの比は模式的。",
+        "Storage layer cross sections. Purple denotes magnetic material and orange MgO. A 15 nm magnet at left and three 2 nm films at right. Dimensions are schematic."
+      ],
+      "refs": "ig tuh"
+    },
+    "stcompare": {
+      "kind": "table",
+      "title": [
+        "パルスを短くすると分かれる結果",
+        "A difference emerges at short pulses"
+      ],
+      "args": [
+        [
+          "構造|Stack",
+          "SGL(15)",
+          "HEXA(2)"
+        ],
+        [
+          [
+            "直径|Diameter",
+            "8.5 nm",
+            "4.5 nm"
+          ],
+          [
+            "Δ|Δ",
+            "34",
+            "37"
+          ],
+          [
+            "1 µs",
+            "反転|Switch",
+            "反転|Switch"
+          ],
+          [
+            "100 ns",
+            "反転|Switch",
+            "反転|Switch"
+          ],
+          [
+            "10 ns",
+            "AP→Pなし|No AP→P",
+            "両方向|Both ways"
+          ]
+        ]
+      ],
+      "caption": [
+        "五十嵐らの図3の二素子。Pは平行、APは反平行。「なし」は測定した電圧範囲で未観測。誤り率をそろえた比較ではない。",
+        "Two devices from Fig. 3 of Igarashi et al. P is parallel, AP antiparallel. No AP→P indicates no observed transition within the tested voltage range. Error rates were not matched."
+      ],
+      "refs": "ig"
+    },
+    "sttest": {
+      "kind": "diagram",
+      "title": [
+        "同じ初期状態から何度も書く",
+        "Write repeatedly from the same initial state"
+      ],
+      "caption": [
+        "平行から反平行に書く例。初期化後の読み出し、強い書き込み、弱い電流での再確認を繰り返す。抵抗の高低で成否を判定する。時間と電流の高さは模式的。",
+        "An attempt to write from parallel to antiparallel. Verify the reset, write, then check at low current. The final resistance determines success. Timing and current are schematic."
+      ],
+      "refs": "garg"
+    },
+    "stzero": {
+      "kind": "trial",
+      "title": [
+        "失敗を一度も観測しなかったとき",
+        "After zero observed failures"
+      ],
+      "args": [
+        "試行回数（百万回）|Trials (millions)",
+        1,
+        10,
+        1,
+        10
+      ],
+      "caption": [
+        "単位は百万回当たりの件数。上は試行回数の逆数、下は同じ失敗率で独立に試したときの片側95%信頼上限。試行数を先に固定する。",
+        "Failures per million trials. Top, reciprocal trial count. Bottom, one-sided 95% upper confidence bound under independent trials with a common error rate and a fixed sample size."
+      ],
+      "refs": "stat garg"
+    }
+  }
+}

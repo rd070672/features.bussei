@@ -703,5 +703,10 @@
     ["fig-mjpair","磁石が二枚とも反転したら電流は変わりますか。","What happens to the current if both magnets reverse?"],
     ["fig-mjsym","酸化マグネシウムを通りやすい波を探ります。","Which electron waves travel farthest through magnesium oxide?"],
     ["fig-mjbound","抵抗のばらつきから判定の余裕を計算します。","Use the spread in resistance to estimate the read margin."]
+  ],
+  "memory/stt-mram": [
+    ["fig-sttorque","電子のスピンは磁石に何を渡すのでしょうか。","What do electron spins transfer to a magnet?"],
+    ["fig-stcompare","厚さの違う磁石に同じ長さのパルスを送ります。","Compare writes of equal duration in magnets of different thicknesses."],
+    ["fig-stzero","失敗ゼロから誤り率の上限を求めます。","Set an upper bound on error probability from zero observed failures."]
   ]
 }
