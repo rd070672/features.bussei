@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ drpower:i('R')+br(i('t'))+eq+sub('R',0)+pow(br(frac(i('t'),sub('t',0))),i('ν')),
+ drratio:frac(sub('R',2)+br(i('t')),sub('R',1)+br(i('t')))+eq+frac(sub('R',2)+br(sub('t',0)),sub('R',1)+br(sub('t',0)))+pow(br(frac(i('t'),sub('t',0))),sub('ν',2)+minus+sub('ν',1)),
+ drline:i('R')+eq+two+sub('R','c')+plus+frac(i('ρ')+i('L'),i('w')+i('d')),
+ drbarrier:frac(sub('I',2),sub('I',1))+eq+exp(minus+frac(i('Δ')+i('U'),i('k')+i('T'))),
  pcpower:i('P')+eq+i('V')+i('I')+eq+sq(i('I'))+i('R'),
  pcbalance:i('C')+frac(i('d')+i('T'),i('d')+i('t'))+eq+i('P')+minus+frac(i('T')+minus+sub('T',0),sub('R','t')),
  pctau:i('τ')+eq+sub('R','t')+i('C'),
@@ -211,6 +215,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ drtime:[['ν₁ = 0.11','0','230 kΩ'],['ν₂ = 0.04','0','230 kΩ']],
  pctemp:[['τ = 0.5 ns','300 K','900 K'],['τ = 2 ns','300 K','900 K']],
  selcount:[['各2 nA|2 nA each','0','21 µA'],['各5 nA|5 nA each','0','21 µA']],
  rrlocal:[['発熱密度|Power density','0','16'],['基準の発熱密度|Reference','0','16']],

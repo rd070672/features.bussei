@@ -34,7 +34,7 @@ const resources=[
   ['industry/formability future/electrolysis electrolysis future/moon','tools','/tools/composition','組成の換算（at.%・wt.%）','Composition Converter'],
   ['industry/introduction memory/introduction','ai','/dielectric','無機結晶の誘電特性','Dielectric properties'],
   ['ai-discovery/introduction ai-discovery/negative-results ai-discovery/crystal-split industry/electrical-steel nobel/crystals-and-quasicrystals products/pencil products/temple products/cover-glass','notes','/exp/xrd','X線回折（XRD）の原理と測定法','Principles and Methods of X-ray Diffraction'],
-  ['memory/phase-change-switching memory/selectors memory/reram memory/sot-mram memory/stt-mram memory/magnetic-tunnel-junction memory/ferroelectric-tunnelling memory/fefet memory/flash-retention memory/nand-flash memory/3d-nand ai-discovery/fidelity nobel/semiconductor-heterostructures','notes','/calc/bloch','ブロッホの定理','Bloch’s Theorem and Electronic Bands']
+  ['memory/phase-change-memory memory/phase-change-switching memory/selectors memory/reram memory/sot-mram memory/stt-mram memory/magnetic-tunnel-junction memory/ferroelectric-tunnelling memory/fefet memory/flash-retention memory/nand-flash memory/3d-nand ai-discovery/fidelity nobel/semiconductor-heterostructures','notes','/calc/bloch','ブロッホの定理','Bloch’s Theorem and Electronic Bands']
 ]
 const feature=n=>['特集 第'+n+'回','Feature '+n]
 const chapter=n=>['第'+n+'章','Chapter '+n]

@@ -1202,7 +1202,42 @@ function pcRim(c){
  return panel(105,false)+panel(325,true)+arrow(201,135,230,135,navy,2.6)
 }
 
+function drPair(c){
+ const x=v=>48+v
+ const levels=(y,t,a,b)=>label(15,y+4,t,navy,14,'start')+
+  line(48,y,398,y,'#b0c9dd',1.8)+dot(x(a),y,8,sea)+dot(x(b),y,8,purple)+
+  label(x(a),y-17,a,sea,16)+label(x(b),y-17,b,purple,16)
+ return levels(54,'1 s',100,150)+levels(154,'10³ s',214,321)+
+  line(x(125),14,x(125),76,warm,2.6,guide)+line(x(125),108,x(125),177,warm,2.6,guide)+label(x(125),99,'125',warm,15)+
+  line(x(267),117,x(267),177,navy,2.6)+label(x(267),107,'267',navy,16)+
+  arrow(48,202,404,202,navy,2)+series(4,j=>line(x(j*100),196,x(j*100),208,navy,1.6)+label(x(j*100),227,j*100,navy,15))+
+  label(380,227,'kΩ',navy,16)
+}
+function drContact(c){
+ const strip=(x,gap,t)=>box(x,45,gap+56,39,'#b3dfd7',2)+box(x,33,28,63,'#9cbadb',2)+box(x+gap+28,33,28,63,'#9cbadb',2)+
+  line(x+28,23,x+gap+28,23,navy,1.5)+line(x+28,18,x+28,28,navy,1.5)+line(x+gap+28,18,x+gap+28,28,navy,1.5)+
+  label(x+gap/2+28,70,t,navy,16)
+ return strip(42,64,'L')+strip(220,128,'2L')+
+  arrow(82,242,385,242,navy,2)+arrow(82,242,82,113,navy,2)+label(56,130,'R',navy,17)+label(392,267,'L',navy,17)+
+  line(82,195,356,121,sea,3.2)+dot(82,195,5,warm)+label(53,200,'2R',warm,16,'end')+label(54,204,'c',warm,12,'start')+
+  series(2,k=>{
+   const x=82+116*(k+1),y=195-116*(k+1)*74/274
+   return line(x,y,x,241,'#748ca3',1.5,guide)+dot(x,y,5,sea)+label(x,266,k?'2L':'L',navy,15)
+  })
+}
+function drBond(c){
+ const three=(y,x,even)=>line(62,y,368,y,navy,3.2)+
+  series(3,k=>{
+   const u=[62,x,368][k]
+   return dot(u,y,21,k===1?purple:sea)+label(u,y+6,even?['Te','Cr','Te'][k]:['B','A','B'][k],'#fff',16)
+  })+label((62+x)/2,y+35,even?'0.272 nm':c('短い','Short'),navy,16)+
+   label((368+x)/2,y+35,even?'0.272 nm':c('長い','Long'),navy,16)
+ return label(215,23,c('長短のある結合','Unequal bonds'),navy,17)+three(62,160,false)+
+  label(215,148,c('非晶質 CrTe₃','Amorphous CrTe₃'),navy,17)+three(186,215,true)
+}
+
 const views={
+ drpair:[drPair,251],drcontact:[drContact,279],drbond:[drBond,249],
  pcplug:[pcPlug,247],pcpulse:[pcPulse,289],pcrim:[pcRim,246],
  selpath:[selPath,251],selgrid:[selGrid,294],selpair:[selPair,278],
  rrsites:[rrSites,246],rrbridge:[rrBridge,283],rrheat:[rrHeat,282],

@@ -1,0 +1,250 @@
+{
+  "summary": [
+    "「0」と「1」を書いたのに、千秒後には二つとも「1」と読めました。ガラスの中と電極との境目で、何が変わったのでしょうか。",
+    "A zero and a one both read as ones after a thousand seconds. What could have changed inside the glass and at the electrodes?"
+  ],
+  "sources": {
+    "read": [
+      "https://doi.org/10.1021/acsnano.3c11019",
+      "R.-G. Nir-Harwood et al., Drift of Schottky barrier height in phase change materials. ACS Nano 18, 8029–8037 (2024), Figs. 1–5, 8 and Table 1."
+    ],
+    "time": [
+      "https://doi.org/10.1002/aelm.202400905",
+      "Ballmaier et al., Resistance drift of phase change materials beyond the power law. Advanced Electronic Materials (2025), Figs. 1–4."
+    ],
+    "cr": [
+      "https://doi.org/10.1038/s41563-025-02361-0",
+      "X. Wang et al., Amorphous phase-change memory alloy with no resistance drift. Nature Materials 25, 456–462 (2026), Figs. 1–3 and Extended Data Fig. 3."
+    ],
+    "release": [
+      "https://en.xjtu.edu.cn/2025-10/01/c_1133365.htm",
+      "Xi’an Jiaotong University, XJTU’s CAID team publishes research in Nature Materials (1 October 2025), CrTe₃ film design and testing."
+    ],
+    "density": [
+      "https://doi.org/10.1038/s41467-019-10980-w",
+      "K. Konstantinou et al., Revealing the intrinsic nature of the mid-gap defects in amorphous Ge₂Sb₂Te₅. Nature Communications 10, 3065 (2019)."
+    ],
+    "li": [
+      "https://doi.org/10.1063/5.0351257",
+      "K. Li et al., Reversing amorphous aging associated with resistance drift in phase-change memory via atomistic rejuvenation. Applied Physics Letters 129, 171901 (2026)."
+    ],
+    "liner": [
+      "https://research.ibm.com/publications/mushroom-type-phase-change-memory-with-projection-liner-an-array-level-demonstration-of-conductance-drift-and-noise-mitigation",
+      "R. L. Bruce et al., Mushroom-type phase change memory with projection liner. IEEE IRPS (2021), IBM Research report on arrays of over 1,000 devices."
+    ],
+    "chip": [
+      "https://research.ibm.com/publications/a-resistance-drift-compensation-scheme-to-reduce-mlc-pcm-raw-ber-by-over-100-for-storage-class-memory-applications",
+      "W.-S. Khwa et al., A resistance drift compensation scheme to reduce MLC PCM raw BER by over 100× for storage class memory applications. IEEE Journal of Solid-State Circuits (2017), IBM Research abstract."
+    ],
+    "ga": [
+      "https://doi.org/10.1002/aelm.70552",
+      "Gao et al., Self-limited switching femtojoule-class RESET energy estimate in deep-confine In-doped Sb₂Te₃ phase-change memory. Advanced Electronic Materials (2026), Figs. 3–4 and §4.4."
+    ]
+  },
+  "ja": [
+    "## 一秒後に読めた値を、千秒後に読む",
+    "同じメモリの中から二つのセルを選び、電流の強さを変えて記録した。一秒後に読んだとき、一方は100 kΩ、もう一方は150 kΩだった。そこで125 kΩより低ければ「0」、高ければ「1」と判定することにした。千秒後にもう一度読むと、両方とも「1」になっていた。二つの記録は、もう区別できないのだろうか。",
+    "これは、相変化メモリの読み方を考えるために作った例だ。このメモリでは、電流で合金の一部を溶かして急冷すると、原子が規則正しく並ぶ前に固まり、電気を通しにくいガラスができる。電極の先を覆うガラスの広がりを変えると、同じ素子にいくつもの抵抗を書き分けられる。{read time}",
+    "困ったことに、電圧を切っておいても、ガラスの抵抗は時間とともに増えていくことが多い。この現象を抵抗ドリフトと呼ぶ。結晶に戻って電流が流れやすくなる変化とは、抵抗の動く向きが逆だ。{time}",
+    "前節で取り上げたインジウム添加Sb₂Te₃の素子でも、室温で千秒の間、高抵抗状態と低抵抗状態の差は二十倍を超えていた。ところが二つの状態を別々に見ると、どちらの抵抗も上がっていた。記録を区別できることと、書いた値が変わらないことは、別々に調べる必要がある。{ga}",
+    "## 同じ歩調で動くなら、読み方を変えられる",
+    "書き込みからの経過時間をtとする。ある時間の範囲で、時間を十倍にするたびに抵抗が決まった倍率で増えることがある。最初に抵抗を測る時刻をt₀、そのときの抵抗をR₀とすると、時刻tの抵抗Rは次の形で表せる。{read time}",
+    "=drpower",
+    "指数νは、ドリフトの大きさを表す無次元の数だ。横軸に時間、縦軸に抵抗をとり、両方の目盛りを対数にして描くと、直線の傾きがνになる。例えばνが0.1なら、時間が十倍になるたびに抵抗は約1.26倍になる。毎秒26%ずつ増えるという意味ではない。{time}",
+    "冒頭の二つの抵抗が、どちらもνが0.11で変化すると仮定しよう。これは、相変化材料としてよく使われる合金Ge₂Sb₂Te₅の非晶質膜について報告された値に近い。三元素の頭文字から、この合金をGSTと略す。{cr}",
+    "@drpair",
+    "十秒後、最初の100 kΩは約129 kΩになる。すでに125 kΩを超えたので、判定は「1」に変わる。一方、最初に150 kΩだった方も約193 kΩまで動いている。二つの抵抗の比は一秒後と変わらず、1.5倍だ。",
+    "千秒後にはそれぞれ約214 kΩと約321 kΩになる。基準も同じ割合で動かして、約267 kΩにすれば、再び二つの値を読み分けられる。時間を記録しておくか、同時に書いた基準のセルを用意すれば、判定を調整できそうだ。{chip}",
+    "実際にクワらは、一つのセルに複数のビットを記録する相変化メモリで、抵抗の変化を補う回路とパルスを試した。約一億二千八百万個のセルを持つチップを使い、固定した基準で読み取ったときの誤り訂正前のビット誤り率を百分の一未満に抑えた。上で考えた単純な基準の移動とは方法が違うが、読み出すまでに生じた変化への対処で、誤りの数が変わることがわかる。{chip}",
+    "ところが、二つの状態で増え方が違う場合は事情が変わる。最初に低い値を書いた側の指数をν₁、高い側をν₂とする。二つの抵抗をそれぞれR₁、R₂として、抵抗の比がどのように変わるかを計算しよう。",
+    "=drratio",
+    "時間がたつにつれて二つが近づくのは、初めに低かった方の指数が大きいときだ。試しに低い方を0.11のままにして、高い方を0.04に変えてみる。千秒後、高い方は約198 kΩまでしか増えない。もともと低かった方が、わずかに高くなる。",
+    "@drtime",
+    "この例で、二つの抵抗がちょうど同じになるのは書き込みから約328秒後だ。その瞬間の抵抗だけを渡されたら、判定の基準をどこへ動かしても、どちらを書いたかはわからない。多数のセルを調べると、最初の抵抗にも指数にもばらつきがある。二つの集団の平均が出会う前から、分布の端が重なって、読み違いは起こりうる。{liner chip}",
+    "## どの時刻から傾きを測るか",
+    "この計算で、一秒後を出発点にしたのには理由がある。電流を切った直後の高温の素子が周囲と同じ温度に戻る途中では、温度が下がるだけでも抵抗が増える。落ち着いたあとの変化と合わせて一本の直線で表してよいかは、時間の範囲を広げて確かめる必要がある。{time}",
+    "バルマイアーらは厚さ30 nmのテルル化ゲルマニウム（GeTe）を使い、光と電気のパルスでガラスを作った。書き込んでから10 ns後の変化まで調べ、実験全体で千秒までの時間を追った。最初と最後の時間には十一桁の隔たりがある。{time}",
+    "光で書いた場合、書き込み後1 µsに満たないうちに、抵抗はその後の直線を延長した予測から外れて、急に増えた。十分に時間をおいても、周囲の温度が高いと、結晶に戻る前に傾きが大きくなる場合があった。結晶に戻ったときには、抵抗が急に下がった。{time}",
+    "ある時刻の抵抗だけで比べると、温度を変えて抵抗が変わった分と、その温度で待ったために構造が変わった分が混ざる。同じ温度に戻して読み直す測定を間に挟めば、温度を戻しても残る変化に注目できる。{time cr}",
+    "## ガラスの中か、電極のすぐそばか",
+    "ガラスが冷えたあとも、わずかな範囲で原子の結合が組み替わり、よりエネルギーの低い配置へ移ることがある。この構造緩和には、結晶のような長距離の規則性が生まれる必要はない。隣り合う二つの原子の間隔が少し変わるだけでも、電子がそこにとどまりやすいかどうかは変わる。{density cr}",
+    "例えば、非晶質のGSTでは、Ge原子の周りに五個の原子がある局所構造が、電子を捕まえる準位と結びついていることが計算で示された。このような場所の数やエネルギーが変われば、電荷を運べる粒子の数が変わる。電気抵抗の変化を、膜の中で電荷が動きにくくなった結果だと考えたくなる。{density}",
+    "しかし、電流計をつないでいるのは合金の両端にある金属だ。測定では、電荷が片方の電極と合金の境目を越え、合金を通り、さらにもう一方の境目を越える。このどこで電圧を多く使っているのだろう。{read}",
+    "@drcontact",
+    "幅w、厚さdの細長い膜に、同じ材料で二つの電極を作る。電極間の距離Lだけを変えた試料を用意する。小さな電圧で測り、二つの電極の接触抵抗は等しいとする。片側の抵抗を添字cで表し、膜の電気抵抗率をρとすれば、測定される抵抗Rは次のようになる。{read}",
+    "=drline",
+    "距離を二倍にすると、膜の抵抗は二倍になる。ところが、出入りする境目の数は二つのままだ。距離に対して抵抗を描けば、直線の傾きは膜の抵抗率に比例し、距離ゼロまで延ばしたときの切片には接触抵抗が残る。これが伝送長法と呼ばれる測定の基本的な考え方だ。{read}",
+    "ニルハーウッドらは、窒化チタンの電極とGSTの組み合わせについて、この測定と、電極の端での電位を利用する測定を組み合わせた。さらに、電荷が膜を通るのと一つの境目を越えるのとで抵抗が等しくなる長さを求めた。{read}",
+    "@drscale",
+    "例えば、電極の面積と膜の断面積が同じで、電流が一様に流れるとする。接触抵抗に面積を掛けた値を、膜の抵抗率で割れば、この長さが得られる。非晶質では約1.6 µmだった。厚さ100 nmの膜と比べれば約十六倍も長い。薄い素子では、電極との境目だけで膜の内部より大きい抵抗が生じうる。{read}",
+    "この比較に使った非晶質の試料は、結晶にGeイオンを打ち込んで作ったものだ。溶かして急冷したメモリのセルが、まったく同じ接触抵抗を持つとは限らない。そこで次は、実際にパルスで書いた直後から電流を測った結果を見よう。{read}",
+    "## 境目の障壁がわずかに高くなったら",
+    "このグループは、上下の金属電極の間にGSTを閉じ込めた素子を使った。直径約150 nm、厚さ約50 nmの例では、周囲を295 Kに保ち、ガラスを作ったあと、間隔を次第に広げながら電圧を掃引した。電流を一つの電圧だけで読む場合と違い、電圧の大きさと向きによって電流がどう変わるかがわかる。{read}",
+    "半導体と金属をつなぐと、両者の間で電子が移り、接触面付近で電子のエネルギーが場所に応じて変わる。ここで電荷の移動を妨げる段差ができると、ショットキー障壁と呼ばれる。研究グループの素子では、電子の抜けたあとに残る正の電荷、正孔が、熱の助けを借りてこの障壁を越えるというモデルが測定結果によく合った。{read}",
+    "このモデルなら、同じ電場で測った電流を絶対温度の二乗で割り、その自然対数を温度の逆数に対して描くと、傾きに障壁の高さが反映される。電場自体にも障壁を低くする働きがあるため、いくつかの電場で測定し、電場をゼロに近づけたときの高さを推定した。{read}",
+    "温度と読み出し電圧をそろえ、電流を決めている境目の障壁がエネルギーΔUだけ高くなったとしよう。ほかの条件が同じなら、変化の前後の電流の比は、次のように見積もれる。I₁は変化の前、I₂は変化のあとの電流の大きさだ。kはボルツマン定数、Tは絶対温度だ。{read}",
+    "=drbarrier",
+    "295 Kでは、熱エネルギーの目安は約25.4 meVになる。障壁が約18 meV高くなるだけで、電流は約半分、測定する抵抗は約二倍になる。研究グループが80 Kから295 Kまでの測定から見積もった障壁の変化は、約1〜30 meVの範囲にあった。{read}",
+    "しかも、障壁が時間の対数に比例して高くなれば、抵抗は時間のべき乗で増える。冒頭の式と同じ形の曲線が、接触面を越える電流からも得られるわけだ。ただし、電圧の多くを使う場所がわかっても、どこの原子が動いたかまでは決まらない。膜の中の電子の状態が変わり、電極との間にできる障壁の高さが変化することも考えられる。{read}",
+    "## 結合の長さがそろう材料を探す",
+    "では、時間がたっても電子の状態が変わりにくいガラスを、初めから設計できないか。ワンらが注目したのは、一つの原子を挟んでほぼ一直線に並ぶ二本の結合だ。結合の片方が短く、もう片方が長くなるひずみを、パイエルスひずみと呼ぶ。このひずみが構造緩和でさらに大きくなると、電子のエネルギー分布も変わる。{cr release}",
+    "@drbond",
+    "研究グループは、クロムとテルルの化合物CrTe₃を調べた。結晶では、一つのCrを六つのTeが取り囲み、六つの頂点が八面体を作っている。ここでの六は、Cr一個のすぐ隣にあるTeの数だ。隣り合う八面体は頂点や辺を共有するので、化学式にある元素の比とは数え方が違う。{cr}",
+    "計算で作ったガラスの一例では、Cr原子五十個のうち四十八個が、六個のTeに囲まれた形を保っていた。さらに、ほぼ一直線の二本の結合を組にして長さを調べると、室温では両方とも0.272 nm付近に分布が集中した。結晶からガラスになっても、すぐ隣の原子までの距離がよくそろっていた。{cr}",
+    "厚さ50 nmの成膜直後のガラスを段階的に加熱し、各温度に一時間ずつ保って抵抗を測ると、室温から150 ℃までの指数は0.001〜0.002、165 ℃で約0.004だった。指数が0.001で一定なら、一秒後から千秒後までの増加は約0.7%にとどまる。{cr}",
+    "タングステン電極と酸化シリコンで囲んだ厚さ約100 nmのCrTe₃を、電流で一度溶かして急冷した場合にも、指数は約0.001だった。原著では二十万回の動作を経た後の高抵抗状態でも、同程度に小さな値を報告している。電流を何回流したかと、最後に書いた記録が何年残るかは、時間の測り方も試験の目的も異なる。{cr}",
+    "## 同じ抵抗を何度も書けるか",
+    "ドリフトが小さくても、結晶の核が生まれる場所や時刻が毎回違えば、同じパルスで書くたびに抵抗が違ってくる。CrTe₃の実験でも、パルスの幅を広げると書き込みのばらつきを抑えられた。一度書いたあとに抵抗を何度も読む試験と、毎回書き直して同じ時刻に読む試験の両方が要る。{cr}",
+    "材料を変えずに、ガラスの脇に電流が通る薄い層を設ける方法もある。読み出しの電流をそちらにも分けると、ガラス自体の抵抗が増えても、外から測る値は変わりにくい。ブルースらは千個を超える素子で、読み出す電流の通りやすさの変化と、その素子ごとのばらつきがともに小さくなることを確かめた。{liner}",
+    "別の方向からは、2026年にリーらが、アンチモンとテルルの合金をもう一度加熱して急冷すると、構造緩和で変化した結合の特徴の一部を元に戻せることを原子シミュレーションで示した。読み出しの境界を動かす方法とは違い、ガラス自体の構造が変わる。書き分けた抵抗の差を保ったまま戻せるかが次に知りたい。{li}",
+    "千秒後に二つとも「1」になったとき、まず記録したいのは、判定前の二つの抵抗だ。値の間にすき間が残っていれば、基準を動かして読み直せる。すき間が消えているなら、二つの抵抗が待っている間に近づいたのか、それとも書いた瞬間から重なっていたのかを、同じセルの履歴に戻って調べたい。",
+    "ここまでは熱を使って原子の並び方を変えた。磁石の向きで情報を残すハードディスクでも、書き込む一瞬だけ、記録する場所を高温にするものがある。熱で磁石の向きが乱れそうなのに、なぜわざわざ熱するのだろうか。"
+  ],
+  "en": [
+    "## Reading at one second and again at a thousand",
+    "Pick two cells in the same memory and program them with different currents. One second later they read 100 kΩ and 150 kΩ. We decide to call anything below 125 kΩ a zero and anything above it a one. A thousand seconds after programming, both read as ones. Have we lost the ability to tell the two records apart?",
+    "This example illustrates how we read phase-change memory. A current pulse melts a small volume of alloy. Quench it and the atoms solidify before they can arrange themselves into a regular crystal. The resulting glass conducts poorly. Vary how far the glass extends over the electrode and we can program several resistance levels into the same cell.{read time}",
+    "Even with the voltage off, the resistance of the glass often rises over time. This is called resistance drift. Recrystallization moves the resistance in the opposite direction as current begins to flow more easily.{time}",
+    "In the indium-doped Sb₂Te₃ devices from the previous article, the high and low resistances stayed more than a factor of twenty apart for a thousand seconds at room temperature. Look at them individually, though, and both rose. We need separate tests for whether the states remain distinguishable and whether each value stays constant.{ga}",
+    "## When the two levels move together",
+    "Let t denote time since programming. Over some intervals, resistance increases by the same factor each time the elapsed time increases tenfold. If the first measurement at t₀ gives R₀, the resistance R at time t then follows this expression.{read time}",
+    "=drpower",
+    "The exponent ν is a dimensionless measure of drift. Plot resistance against time on logarithmic axes and ν is the slope of the line. For example, ν of 0.1 gives a factor of about 1.26 for each tenfold increase in time. This is quite different from gaining 26% every second.{time}",
+    "Suppose both resistances in our example drift with ν of 0.11. This is close to a value reported for amorphous films of Ge₂Sb₂Te₅, a common phase-change alloy. We call it GST after the three elements.{cr}",
+    "@drpair",
+    "By ten seconds, the initial 100 kΩ has risen to about 129 kΩ. It has already crossed 125 kΩ, so we read a one. But the initial 150 kΩ has also risen to about 193 kΩ. The ratio is still 1.5, exactly what it was at one second.",
+    "After a thousand seconds we have about 214 kΩ and 321 kΩ. Move the decision threshold by the same factor to about 267 kΩ and we can tell them apart again. Tracking time or programming a reference cell alongside the data might let us adjust our decision.{chip}",
+    "Khwa and colleagues tested a circuit and pulses to compensate for resistance changes in phase-change memory storing several bits per cell. On a chip with 128 million cells, they reduced the raw bit error rate with fixed read thresholds by more than a factor of a hundred. Their scheme differs from simply moving a threshold. It illustrates how accounting for changes before readout affects the number of errors requiring correction.{chip}",
+    "The picture changes if the two levels rise at different rates. Let ν₁ be the exponent for the initially lower state and ν₂ the exponent for the higher state. Call the resistances R₁ and R₂. How does their ratio evolve?",
+    "=drratio",
+    "The two converge when the initially lower state has the larger exponent. Leave that exponent at 0.11 but reduce the other to 0.04. After a thousand seconds, the initially higher resistance has risen only to about 198 kΩ. The one that started lower is now slightly higher.",
+    "@drtime",
+    "The two resistances coincide about 328 seconds after programming. Given only the resistance at that instant, no choice of threshold can tell us which value was written. Across many cells, both the starting resistance and the exponent vary. The tails of the two distributions can overlap and cause errors well before their means meet.{liner chip}",
+    "## When should we start measuring the slope?",
+    "We chose one second as our starting point for a reason. Just after the current stops, cooling alone can raise the resistance as the hot cell returns to ambient temperature. To see whether this change and the later drift belong on a single straight line we need to widen the observation window.{time}",
+    "Ballmaier and colleagues made glass in 30 nm germanium telluride (GeTe) films with optical and electrical pulses. They resolved changes as early as 10 ns after programming. Across the experiments they tracked resistance out to a thousand seconds, spanning eleven orders of magnitude in time.{time}",
+    "After an optical pulse, resistance rose sharply during the first microsecond, departing from the extrapolation of the later straight line. At elevated ambient temperatures, the slope could also increase at much later times before recrystallization. When the material recrystallized, resistance fell abruptly.{time}",
+    "A single reading can mix the immediate effect of temperature with structural changes accumulated while waiting at that temperature. Reading again after returning to a common temperature helps isolate changes that persist.{time cr}",
+    "## Inside the glass or at the electrode?",
+    "Even after glass cools, bonds can rearrange locally as the atoms find lower-energy configurations. This structural relaxation requires no long-range crystalline order. A small change in the spacing between two neighbors can affect how strongly an electron is confined nearby.{density cr}",
+    "In amorphous GST, for instance, calculations link sites where a Ge atom has five neighbors to states that trap electrons. Changes in the number or energies of such sites could alter the population of mobile carriers. It is tempting to explain an increase in resistance by a loss of conduction inside the film.{density}",
+    "But our meter connects to metals at either end of the alloy. Charge has to cross one metal–alloy interface, travel through the alloy and cross a second interface. Where does most of the voltage drop?{read}",
+    "@drcontact",
+    "Make two electrodes of the same material on a long strip of film of width w and thickness d. Prepare a series that differs only in the distance L between electrodes. Measure at low voltage and assume equal contact resistances. Using subscript c for a single contact and ρ for film resistivity, the measured resistance R is as follows.{read}",
+    "=drline",
+    "Double the distance and the film resistance doubles. The number of interfaces stays at two. On a plot of resistance against distance, the slope is proportional to film resistivity. Extrapolate to zero distance and the intercept contains the contact contribution. This is the idea behind the transfer length method.{read}",
+    "Nir-Harwood and colleagues combined this method with measurements of the potential at the ends of titanium nitride contacts on GST. They determined the length of film that would offer the same resistance as one interface.{read}",
+    "@drscale",
+    "Suppose the contact area equals the film cross section and current flows uniformly. Multiply the contact resistance by area and divide by film resistivity to get this length. For amorphous GST it was about 1.6 µm, roughly sixteen times the thickness of a 100 nm film. In a thin cell a single interface can contribute more resistance than the entire film interior.{read}",
+    "The amorphous test films for this comparison were made by implanting Ge ions into crystals. A melt-quenched memory cell may have a different contact resistance. Let us turn to current measurements made immediately after actual programming pulses.{read}",
+    "## What if the barrier rises just a little?",
+    "The team used devices with GST confined between top and bottom metal electrodes. In one example about 150 nm in diameter and 50 nm thick, they kept the surroundings at 295 K and swept the voltage at progressively longer intervals after forming the glass. The sweeps reveal how current responds to both the magnitude and polarity of the voltage.{read}",
+    "When a metal meets a semiconductor, electrons redistribute. Electron energies near the interface then vary with position. An energy barrier to charge transport can form there, called a Schottky barrier. The data from these devices fit a model in which heat helps holes, the positive carriers left by missing electrons, cross this barrier.{read}",
+    "In this model, divide current at a fixed field by the square of absolute temperature and plot the natural logarithm of that quantity against reciprocal temperature. The slope reflects the barrier height. Because the field itself lowers the barrier, the team used several fields and extrapolated to zero field.{read}",
+    "At fixed temperature and read voltage, suppose the barrier controlling the current rises by an energy ΔU. With other factors unchanged, we can estimate the ratio of current magnitudes I₁ before and I₂ after the change. Here k is the Boltzmann constant and T the absolute temperature.{read}",
+    "=drbarrier",
+    "At 295 K the thermal energy scale is about 25.4 meV. Raising the barrier by just 18 meV roughly halves the current and doubles the measured resistance. Across measurements from 80 to 295 K the team inferred barrier changes of about 1–30 meV.{read}",
+    "If the barrier increases in proportion to the logarithm of time, resistance rises as a power of time. Current across a contact can thus produce the curve we began with. Locating the largest voltage drop still leaves open which atoms moved. Changes in electronic states inside the film could change the barrier at its contact with the electrode.{read}",
+    "## Looking for materials with matching bond lengths",
+    "Could we design a glass whose electronic states change little over time? Wang and colleagues focused on pairs of nearly collinear bonds on either side of an atom. A distortion that makes one bond short and its partner long is called a Peierls distortion. If structural relaxation accentuates that difference, the distribution of electronic energies changes too.{cr release}",
+    "@drbond",
+    "The group investigated chromium telluride, CrTe₃. In its crystal, six Te atoms surround each Cr at the vertices of an octahedron. Six counts the immediate neighbors of a single Cr. Adjacent octahedra share corners and edges, so this count differs from the ratio of elements in the chemical formula.{cr}",
+    "In one simulated glass structure, 48 of 50 Cr atoms retained six Te neighbors. When the team paired nearly collinear bonds at room temperature, the distribution clustered around 0.272 nm for both lengths. The nearest-neighbor distances remained remarkably uniform even in the glass.{cr}",
+    "The team heated a freshly deposited 50 nm glass film in steps and held it at each temperature for an hour. The exponent was 0.001–0.002 from room temperature to 150 °C and about 0.004 at 165 °C. A constant exponent of 0.001 would give an increase of only about 0.7% from one to a thousand seconds.{cr}",
+    "The exponent was also about 0.001 after electrically melting and quenching approximately 100 nm of CrTe₃ confined by tungsten electrodes and silicon oxide. The paper reports similarly low drift in the high-resistance state after 200,000 cycles. Counting how many times a cell has switched and testing how many years the last record survives answer different questions.{cr}",
+    "## Can we write the same resistance repeatedly?",
+    "Even with little drift, identical pulses can produce different resistances if crystal nuclei appear at different times and places. In the CrTe₃ experiments, longer pulses reduced programming variability. We need both repeated reads after one write and repeated writes followed by reads at a fixed delay.{cr}",
+    "Another approach keeps the glass but gives current a thin parallel path alongside it. Diverting some read current makes the measured value less sensitive to increases in the resistance of the glass. In tests on more than a thousand devices, Bruce and colleagues found reductions in both conductance drift and its variation across devices.{liner}",
+    "In 2026 Li and colleagues used atomistic simulations to show that reheating and requenching an antimony–tellurium alloy can restore some bonding features altered by structural relaxation. This changes the glass itself. Can the process preserve the separation between programmed levels?{li}",
+    "When both cells read as ones after a thousand seconds, the first thing to record is the pair of resistances before the readout decision. If a gap survives, we can move the threshold and read again. If the gap is gone, we need the history of each cell to tell whether the levels converged during storage or already overlapped when written.",
+    "So far we have used heat to rearrange atoms. Some hard drives store information in the direction of magnets yet heat each spot briefly during writing. Why deliberately use heat when it can scramble the magnetic directions?"
+  ],
+  "figures": {
+    "drpair": {
+      "kind": "diagram",
+      "title": [
+        "抵抗が増えても、二つの間隔は残る",
+        "Resistance rises but a gap remains"
+      ],
+      "caption": [
+        "初めの抵抗を100、150 kΩとし、どちらも指数0.11とした計算例。破線は固定の基準、実線は抵抗に合わせて動かした基準。横軸は抵抗。",
+        "Example with initial resistances of 100 and 150 kΩ and a common exponent of 0.11. Dashed mark for the fixed threshold, solid mark for a threshold tracking drift. Horizontal scale in resistance."
+      ],
+      "refs": "cr read"
+    },
+    "drtime": {
+      "kind": "trial",
+      "title": [
+        "増え方が違うと、いつ大小が逆転するか",
+        "When do the two levels cross?"
+      ],
+      "args": [
+        "書き込み後の時間|Time since writing",
+        1,
+        1000,
+        1,
+        328
+      ],
+      "caption": [
+        "一秒後に100 kΩと150 kΩ、指数はそれぞれ0.11と0.04とした計算例。ばらつきは含めていない。表示は小数第二位まで。",
+        "Illustration starting at 100 and 150 kΩ after one second, with exponents of 0.11 and 0.04. No statistical spread. Readings are rounded to two decimals."
+      ],
+      "refs": "read cr"
+    },
+    "drcontact": {
+      "kind": "diagram",
+      "title": [
+        "電極を離しても、境目は二つ",
+        "Two contacts at either spacing"
+      ],
+      "caption": [
+        "電極間隔を変えた試料を上から見た模式図。青が金属、緑が薄膜。下図の切片には両側の接触抵抗が含まれる。",
+        "Top views of a film in green with metal contacts in blue. The intercept in the lower sketch includes the resistance of both contacts."
+      ],
+      "refs": "read"
+    },
+    "drscale": {
+      "kind": "table",
+      "title": [
+        "膜の抵抗が一つの接触抵抗と等しくなる長さ",
+        "Film length equivalent to one contact"
+      ],
+      "args": [
+        [
+          "GSTの状態|GST phase",
+          "接触抵抗×面積|Contact R × area",
+          "等価な長さ|Length"
+        ],
+        [
+          [
+            "非晶質|Amorphous",
+            "3.3 mΩ·cm²",
+            "1.57 µm"
+          ],
+          [
+            "結晶|Crystal",
+            "1.6 µΩ·cm²",
+            "0.53 µm"
+          ]
+        ]
+      ],
+      "caption": [
+        "窒化チタンとの接触。原著の表1にある代表値を使用。非晶質試料はGeのイオン注入で作製。中央の列の単位は行によって千倍違う。",
+        "TiN contacts. Representative values from Table 1 of the paper. Ge implantation produced the amorphous sample. The units in the middle column differ by a factor of a thousand."
+      ],
+      "refs": "read"
+    },
+    "drbond": {
+      "kind": "diagram",
+      "title": [
+        "Crの両側で結合の長さを比べる",
+        "Comparing bonds on either side of Cr"
+      ],
+      "caption": [
+        "上は一本が短く他方が長い場合の模式図。下はCrTe₃の非晶質モデルの代表的な距離。ほぼ一直線に並ぶ三原子を取り出した。",
+        "Top, schematic short and long bonds. Bottom, representative distances in the amorphous CrTe₃ model. Each row isolates three nearly collinear atoms."
+      ],
+      "refs": "cr"
+    }
+  }
+}

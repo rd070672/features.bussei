@@ -728,5 +728,10 @@
     ["fig-pcplug","電極のどこをガラスで覆うと電流が減りますか。","Which part of the electrode must glass cover to reduce current?"],
     ["fig-pctemp","電流を切ったあとの温度を比べます。","Compare temperatures after the current stops."],
     ["fig-pcgrain","結晶の数と伸びる速さを区別します。","Distinguish the number of new crystals from the speed of growth."]
+  ],
+  "memory/phase-change-memory": [
+    ["fig-drpair","判定の基準を動かせば記録を読めますか。","Can moving the threshold recover the data?"],
+    ["fig-drcontact","電極と膜の抵抗を分けて測る方法を調べます。","Separate contact resistance from film resistance."],
+    ["fig-drbond","結合の長さがそろうガラスの構造を見ます。","Explore the structure of a glass with similar bond lengths."]
   ]
 }

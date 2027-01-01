@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'drtime':{
+   const a=100*v**0.11,b=150*v**0.04
+   return [[v.toLocaleString('en-US')+' s',a.toFixed(2)+' kΩ',b.toFixed(2)+' kΩ'],[a/2.3,b/2.3]]
+  }
   case 'pctemp':{
    const a=Math.exp(-2*v),b=Math.exp(-v/2)
    return [[v.toFixed(1)+' ns',Math.round(300+600*a)+' K',Math.round(300+600*b)+' K'],[100*a,100*b]]

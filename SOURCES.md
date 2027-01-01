@@ -1879,3 +1879,19 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [W. Zhang et al., Designing crystallization in phase-change materials for universal memory and neuro-inspired computing. Nature Reviews Materials 4, 150–168 (2019), nucleation and growth.](https://doi.org/10.1038/s41578-018-0076-x)
 
 図1、2、4は電流経路、温度の遅れと結晶化の模式図。図3は熱容量・熱抵抗一定の仮定で潜熱を除く。1 ns後は381、664 K。800→500 Kはτ ln(500/200)。図5はGSTセット計算A/Bの比較。15 fJはGao §4.4の電圧からの推定。Sb 100 K、GST、超格子、In添加セルの条件を区別。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第5章 第4節　相変化メモリは、なぜ書いた情報が変化するのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/phase-change-memory/) ／ [English](https://features.bussei.jp/en/memory/phase-change-memory/)
+
+- [R.-G. Nir-Harwood et al., Drift of Schottky barrier height in phase change materials. ACS Nano 18, 8029–8037 (2024), Figs. 1–5, 8 and Table 1.](https://doi.org/10.1021/acsnano.3c11019)
+- [Ballmaier et al., Resistance drift of phase change materials beyond the power law. Advanced Electronic Materials (2025), Figs. 1–4.](https://doi.org/10.1002/aelm.202400905)
+- [X. Wang et al., Amorphous phase-change memory alloy with no resistance drift. Nature Materials 25, 456–462 (2026), Figs. 1–3 and Extended Data Fig. 3.](https://doi.org/10.1038/s41563-025-02361-0)
+- [Xi’an Jiaotong University, XJTU’s CAID team publishes research in Nature Materials (1 October 2025), CrTe₃ film design and testing.](https://en.xjtu.edu.cn/2025-10/01/c_1133365.htm)
+- [K. Konstantinou et al., Revealing the intrinsic nature of the mid-gap defects in amorphous Ge₂Sb₂Te₅. Nature Communications 10, 3065 (2019).](https://doi.org/10.1038/s41467-019-10980-w)
+- [K. Li et al., Reversing amorphous aging associated with resistance drift in phase-change memory via atomistic rejuvenation. Applied Physics Letters 129, 171901 (2026).](https://doi.org/10.1063/5.0351257)
+- [R. L. Bruce et al., Mushroom-type phase change memory with projection liner. IEEE IRPS (2021), IBM Research report on arrays of over 1,000 devices.](https://research.ibm.com/publications/mushroom-type-phase-change-memory-with-projection-liner-an-array-level-demonstration-of-conductance-drift-and-noise-mitigation)
+- [W.-S. Khwa et al., A resistance drift compensation scheme to reduce MLC PCM raw BER by over 100× for storage class memory applications. IEEE Journal of Solid-State Circuits (2017), IBM Research abstract.](https://research.ibm.com/publications/a-resistance-drift-compensation-scheme-to-reduce-mlc-pcm-raw-ber-by-over-100-for-storage-class-memory-applications)
+- [Gao et al., Self-limited switching femtojoule-class RESET energy estimate in deep-confine In-doped Sb₂Te₃ phase-change memory. Advanced Electronic Materials (2026), Figs. 3–4 and §4.4.](https://doi.org/10.1002/aelm.70552)
+
+図1、2は書き込み後1 sの100/150 kΩ、固定125 kΩを仮定。ν₁－ν₂＝0.07なら1.5^(1/0.07)＝327.79 s、両指数0.11なら比1.5。図3、4は電極間隔の模式図と原著Table 1、直流小信号近似。295 Kの18 meV変化で電流比0.49。図5はCrTe₃の計算による局所構造。サイクル数は原著図3と本文に従う。 原著の図表は転載せず、模式図と試算を独自に作成した。

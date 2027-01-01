@@ -427,9 +427,11 @@
         "articles": [
           "memory-reram",
           "memory-selectors",
-          "memory-phase-change-switching"
+          "memory-phase-change-switching",
+          "memory-phase-change-memory"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01",
           "2027-01-01",
           "2027-01-01"
