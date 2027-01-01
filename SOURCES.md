@@ -2128,3 +2128,17 @@ Tumaら図2のパルス条件、Pedrettiらの実測手順、Zhouら著者稿図
 - [Signal and noise extraction from analog memory elements for neuromorphic computing, Nature Communications (2018)](https://www.nature.com/articles/s41467-018-04485-1.pdf)
 
 初回の発火数は16回の仮想例。集団は同一発火確率で独立または正の等相関を仮定。光素子はDongらの図3と付記された温度計算、三角波の実験はTumaらの図5を参照。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第10章 第1節　材料は、少し前の刺激をどこまで覚えているのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/fading-memory/) ／ [English](https://features.bussei.jp/en/memory/fading-memory/)
+
+- [C. Du et al., Reservoir computing using dynamic memristors for temporal information processing, Nature Communications 8, 2204 (2017), Fig. 1.](https://www.nature.com/articles/s41467-017-02337-y)
+- [H. Jaeger, Short Term Memory in Echo State Networks, GMD Report 152 (2002).](https://www.researchgate.net/publication/247514367_Short_Term_Memory_in_Echo_State_Networks)
+- [J. Dambre et al., Information Processing Capacity of Dynamical Systems, Scientific Reports 2, 514 (2012).](https://doi.org/10.1038/srep00514)
+- [A.-H. Wang et al., Temporal dynamics of TiOx memristor for reservoir computing applications, Journal of Physics D 59, 015101 (2026), Fig. 2.](https://doi.org/10.1088/1361-6463/ae23de)
+- [Two Orders of Magnitude Reduction in Computational Load Achieved by Ultrawideband Responses of an Ion-Gating Reservoir, ACS Nano (2025), doi 10.1021/acsnano.5c06174.](https://pubmed.ncbi.nlm.nih.gov/41084209/)
+- [NIMS, Tokyo University of Science, Kobe University & JST, Ion gel and graphene for low-computation AI devices (14 October 2025, in Japanese).](https://www.jst.go.jp/pr/announce/20251014/index.html)
+- [S. K. Shim et al., Monolithic three-dimensionally integrated memristor-thin-film transistor for electrically programmable multimode reservoir computing, Nature Communications 17, 11306 (2026).](https://www.nature.com/articles/s41467-026-78364-5)
+
+DuらのFig. 1の条件を参照し、指数緩和を仮定。現入力を含めた単一状態からの二乗相関を独立入力の等比級数より導出。TiOxは刺激間隔、Shimらは20 pF時の放電時定数を記載。 原著の図表は転載せず、模式図と試算を独自に作成した。

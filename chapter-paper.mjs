@@ -22,6 +22,11 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ fmdecay:frac(i('d')+i('x'),i('d')+i('t'))+eq+minus+frac(i('x'),i('τ')),
+ fmexp:i('x')+br(i('t'))+eq+sub('x',0)+exp(minus+frac(i('t'),i('τ'))),
+ fmstep:sub('x','n')+eq+i('a')+'<msub>'+i('x')+row(i('n')+minus+one)+'</msub>'+plus+sub('u','n')+o(',')+i('a')+eq+exp(minus+frac(i('Δ'),i('τ'))),
+ fmvariance:sq(i('σ'))+eq+one+plus+sq(i('a'))+plus+pow(i('a'),n(4))+plus+o('⋯')+eq+frac(one,one+minus+sq(i('a'))),
+ fmscore:sub('M','k')+eq+br(one+minus+sq(i('a')))+pow(i('a'),two+i('k')),
  fvcdf:i('F')+br(i('k'))+eq+i('P')+br(i('K')+o('≤')+i('k'))+eq+'<munderover>'+o('∑')+row(i('j')+eq+one)+i('k')+'</munderover>'+i('P')+br(i('K')+eq+i('j')),
  fvmean:'<mover>'+i('p')+o('^')+'</mover>'+eq+frac(one,i('N'))+sum('j',sub('X','j')),
  fvind:i('σ')+eq+sqrt(frac(i('p')+br(one+minus+i('p')),i('N'))),
@@ -274,6 +279,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ fmtrial:[['1回前|One back','0','0.25'],['3回前|Three back','0','0.25']],
  fvscale:[['独立|Independent','0','50 pp'],['ρ = 0.04','0','50 pp']],
  stwindow:[['+1.2 V','0','1 ms'],['−1.2 V','0','1 ms']],
  swbalance:[['+20 / −20 nS','0','0.4 µS'],['+20 / −18 nS','0','0.4 µS']],

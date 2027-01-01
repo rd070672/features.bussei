@@ -1,0 +1,235 @@
+{
+  "summary": [
+    "二度目の音に残る、一度目の余韻。材料に残る電流の変化から一つ前の刺激を探すと、長く残るほど読みやすいとは限らない理由が見えてきます。",
+    "An echo of the first tap lingers in the second. Why can a longer-lived electrical trace make the previous stimulus harder to recover?"
+  ],
+  "sources": {
+    "du": [
+      "https://www.nature.com/articles/s41467-017-02337-y",
+      "C. Du et al., Reservoir computing using dynamic memristors for temporal information processing, Nature Communications 8, 2204 (2017), Fig. 1."
+    ],
+    "jaeger": [
+      "https://www.researchgate.net/publication/247514367_Short_Term_Memory_in_Echo_State_Networks",
+      "H. Jaeger, Short Term Memory in Echo State Networks, GMD Report 152 (2002)."
+    ],
+    "dambre": [
+      "https://doi.org/10.1038/srep00514",
+      "J. Dambre et al., Information Processing Capacity of Dynamical Systems, Scientific Reports 2, 514 (2012)."
+    ],
+    "wang": [
+      "https://doi.org/10.1088/1361-6463/ae23de",
+      "A.-H. Wang et al., Temporal dynamics of TiOx memristor for reservoir computing applications, Journal of Physics D 59, 015101 (2026), Fig. 2."
+    ],
+    "gel": [
+      "https://pubmed.ncbi.nlm.nih.gov/41084209/",
+      "Two Orders of Magnitude Reduction in Computational Load Achieved by Ultrawideband Responses of an Ion-Gating Reservoir, ACS Nano (2025), doi 10.1021/acsnano.5c06174."
+    ],
+    "jst": [
+      "https://www.jst.go.jp/pr/announce/20251014/index.html",
+      "NIMS, Tokyo University of Science, Kobe University & JST, Ion gel and graphene for low-computation AI devices (14 October 2025, in Japanese)."
+    ],
+    "shim": [
+      "https://www.nature.com/articles/s41467-026-78364-5",
+      "S. K. Shim et al., Monolithic three-dimensionally integrated memristor-thin-film transistor for electrically programmable multimode reservoir computing, Nature Communications 17, 11306 (2026)."
+    ]
+  },
+  "ja": [
+    "## 一つ前の音を電流から読む",
+    "机を指で二度たたく。トン、トン。二度目だけを録音した短い音から、二つの音の間隔は分かるだろうか。机の振動がすっかり収まっていれば、最初の一打について分かることは少ない。まだ震えていれば、二度目の音には、一度目の余韻が混じる。",
+    "メモリにとって、書き込んだ値が勝手に元へ戻るのは厄介な性質だった。ところが、二つの音の間隔を測るなら、最初の音の跡がどれだけ薄れたかが手掛かりになる。物質に刺激を与えた後、ゆっくりと元へ戻っていく途中の状態を読むと、いま目の前にある入力だけでは分からないことが見えてくる。{du}",
+    "では、戻り方をできるだけ遅くすれば、一つ前の音をいちばん正確に読めるだろうか。問いを少し変えてみる。机をたたく間隔は一定にし、一打ごとに強さを変える。知りたいのは、いまの一打を受けた直後に、一つ前がどれくらい強かったかだ。ここでは、余韻が長すぎても困る理由がある。{jaeger dambre}",
+    "## 酸化物の中で戻っていくもの",
+    "机の代わりに、二つの電極の間に酸化タングステンを挟んだ素子を置く。抵抗の値がそれまでの電圧のかけ方に左右される、メモリスタと呼ばれる素子の一種だ。Duらはこの素子に、振幅1.4 V、幅500 µsの書き込みパルスを送り、その後に0.6 V、幅500 µsのパルスで電流を読んだ。{du}",
+    "書き込みの間隔を詰めると、同じ電圧で測る電流が段々と大きくなった。しばらく刺激を休むと、電流は初めの値に近づく。同じ一発を受けても、直前に何発か受けたばかりの素子と、十分に休んだ素子では、流れる電流が違う。{du}",
+    "@fmoxide",
+    "酸化物の結晶で酸素が入る位置の一部が空いているとする。この空席を酸素空孔という。隣の酸素イオンがそこへ移れば、空席は反対向きに一つ動いたことになる。電場がある間は、電荷を帯びた欠陥の移動に向きの偏りが生じる。電場を外しても熱運動は続き、濃度に偏りがあれば、空孔は拡散によって広がっていく。{du}",
+    "この動きが、電子の通り道の抵抗を変える。電子は読み出しのたびに外から入り、別の電極へ出ていく。先に流した電子を同じ場所につかまえておかなくても、電子が通る材料の状態をしばらく変えておくことはできる。Duらは観測した電流の増減を、電場による空孔の移動と、その後の拡散で説明した。{du}",
+    "一つ注意したい。電流を測ると、素子全体を通った電子の流れが一つの値として得られる。空孔がどこまで進み、どこに何個集まったかを直接撮影したわけではない。電極の近くだけが大きく変わる場合と、膜全体が少しずつ変わる場合とで、電流の変化が似ることもある。電流が元に戻る速さは、まず素子の端子から見える応答として扱おう。{du wang}",
+    "## 50ミリ秒は記憶の有効期限か",
+    "刺激を止めて十分に時間がたったときの電流を基準にする。そこからのずれを最初のずれで割って、単位のない量xを作る。ずれが大きいほど、それに比例して速く元に戻ると仮定しよう。時刻をt、戻るのにかかる時間の目安をτと書く。どちらも同じ時間の単位で測る。",
+    "=fmdecay",
+    "右辺の負号は、増えた分が減っていく向きを表す。最初のずれが二倍なら、最初に減る速さも二倍だ。残った分のうち決まった割合が同じ時間ごとに減るので、初めは目に見えて速く、そのうちゆっくりとしか動かなくなる。指数関数で表される緩和である。初めの値を下付きの0で表そう。",
+    "=fmexp",
+    "Duらが用いた素子で短期記憶の目安となった時定数は、およそ50 msだった。この値を一つの指数関数に入れてみよう。最初に1 µA増えた電流は、50 ms後にも約0.37 µA分が残り、100 ms後にも約0.14 µA分が残る。50 msを境に記憶が突然消えるわけではない。{du}",
+    "@fmcurve",
+    "どこまで読めるかは、電流計にもよる。仮に0.1 µAまでの変化を見分けられれば、1 µAの変化がその水準まで下がる時間は、50 msに10の自然対数を掛けた約115 msだ。最初の変化を半分にすれば、同じ電流計で見えるのは約80 msまでに縮む。材料の時定数は一度も変えていない。",
+    "単一の指数関数が適切かどうかも電流波形から調べられる。基準電流を引き、残った正の値の対数を縦軸に、時刻を横軸に取ってみる。上の式が成り立つなら直線になり、傾きは時定数の逆数に負号を付けた値だ。最初の数点だけで傾きを決めず、後半にも同じ直線が通るかを見る。基準電流をわずかに引き残しただけでも、後半の傾きが緩くなり、実際より遅い過程があるように見えてしまう。",
+    "しかも酸化物の素子がいつも一つの時定数で表せるとは限らない。Wangらは白金と金で酸化チタンを挟んだ素子で、4 V、100 µsのパルスの間隔を8 µsから1,024 µsまで変え、応答の積み上がりを調べた。最初にどう書いたか、最後の刺激の後いつ読んだかも、実験を比べるための条件に入る。{wang}",
+    "## 次の一打が来るたびに混ざり方が変わる",
+    "ここからは、一定の間隔Δで刺激が続く場合を考えよう。一つの刺激が作った変化のうち、次の刺激が来るまでに残る割合をaとする。時定数が50 msなら、間隔を約34.7 msにすると半分が残る。入力を二倍にすると直後の変化も二倍になる範囲に限り、今回の刺激による変化をu、今回の刺激直後の状態をxとし、何回目かを添字nで区別する。",
+    "=fmstep",
+    "前の状態の半分に、今回の入力を足す。例えば初めの状態がゼロで、入力が順に4、2、1なら、直後の状態は4、4、3と変わる。最後の3には、一番古い4の四分の一と、一つ前の2の半分と、現在の1が、それぞれ1ずつ含まれる。",
+    "@fmmix",
+    "では、最後の3だけを渡されたら、真ん中の入力は2だったと言えるか。順に2、3、1と入れても、状態は2、4、3と推移する。最後の値だけでなく、最後の二つの値が一致する。最初の一打の強さが違えば、一つ前の入力が違っていても同じ現在にたどり着く。一つの電流に過去の影響が残ることと、過去の値を一つずつ取り出せることの間には、これだけの隔たりがある。",
+    "物理リザバーコンピューティングは、入力を受けて変わり続ける物理系を使う計算法だ。リザバーと呼ぶ部分に時々刻々の信号を送り、複数の電流や電圧などを読む。読み取った値をどう組み合わせれば求める量に近づくかを、例題を使って決める。少し前の入力を当てる問題は、この仕組みでどんな時間の情報が得られるかを測る基礎試験になる。{du jaeger}",
+    "## 一つ前を当てるのに都合のよい速さ",
+    "一組の例だけでは、過去の入力をどれほど当てられるか決めにくい。そこで各回の入力を、互いに独立で同じ分布の乱数にする。平均を引き、標準偏差で割っておく。正負の数は平均的な刺激からの増減を表す。実験なら基準の電圧を決め、その上下で小さく振ることに相当する。{jaeger dambre}",
+    "現在の状態に一定の係数を掛けて、k回前の入力を推定する。係数は平均二乗誤差が最小になるように選ぶ。どれだけ復元できるかを示すため、真の入力と推定値の相関係数を二乗した無次元の値を使おう。この設定では、入力の分散のうち、直線を当てはめることで説明できる割合に等しい。正解か不正解かを数えた正答率とは意味が違う。{jaeger}",
+    "入力が独立という条件は、実際の音や気温を考えると不自然に思えるかもしれない。けれども気温なら、今の気温をそのまま答えるだけで、一分前の気温にかなり近いだろう。記憶のない温度計でさえ高得点を取れる課題だ。そこで、まず前後に規則性のない信号で素子そのものの記憶を測り、実際の信号で試すときには現在値をそのまま答える方法とも比べる。{jaeger}",
+    "計算を追ってみよう。いまの入力に掛かる係数は1、一つ前はa、二つ前はaの二乗だ。互いに独立で分散が1だから、現在の状態の分散には、これらの係数を二乗した値が一つずつ足される。状態の標準偏差をσとする。十分に長く刺激を続けた後なら、1を初項として公比がaの二乗の等比級数を足せばよい。",
+    "=fmvariance",
+    "そのうちk回前の入力の取り分は、aのk乗をさらに二乗した値だ。状態全体の分散で割れば、k回前についての二乗相関が得られる。この量をMに添字kを付けて表す。ここでは読み出しの雑音も飽和もなく、手元にあるのは現在の一つの値だけとする。{jaeger dambre}",
+    "=fmscore",
+    "一つ前だけに注目すると、aの二乗と、1からaの二乗を引いた値の積になる。足して1になる二数の積が最大になるのは両方が半分のときだ。したがって一つ前の変化が約71％残るとき、二乗相関は最大の0.25になる。50％残る条件とは違うことに注意したい。",
+    "@fmtrial",
+    "操作図で入力間隔を時定数の0.35倍にしてみよう。一つ前の復元はほぼ最良だ。三つ前を読みたいなら、0.14倍のあたりまで詰めた方がよい。時定数を50 msに固定すれば、それぞれ約17.5 msと7 msになる。反対に10 ms間隔で動くセンサーを使うなら、時定数を約29 msと71 msに選ぶことで、ほぼ同じ条件を作れる。",
+    "間隔を詰めると古い一発の寄与は大きくなる。だが、それ以外の刺激の寄与も一緒に増える。目的の一発が全体の中で占める割合は、あるところから小さくなる。時定数を延ばし過ぎても同じことが起こる。単発なら長く見えるのに、連続した入力からは取り出しにくくなる理由だ。",
+    "もう一つ、検算してみよう。現在を表すkがゼロの項も含め、すべての遅れについて二乗相関を足し合わせると、元の等比級数が現れて、和はちょうど1になる。過去だけに絞った合計はaの二乗だ。時定数を長くすれば、過去全体に割り振られる分は増える。だが、そのすべてを、一つ前の復元に振り向けられるわけではない。独立な入力を一つの状態から線形に読み出すという仮定が、ここに効いている。{jaeger dambre}",
+    "## 違う速さの応答を二つ用意する",
+    "ここまで一つの状態に限ったのには理由がある。先ほどの4、2、1と2、3、1の二通りを、今度は一回ごとに四分の一だけ残す素子に入れる。最後の値は順に1.75と1.875だ。半分残る素子の出力はどちらも3だったが、二つ目の素子では0.125の差がつく。この差を読み取れる電流計があれば、少なくとも二つの候補を区別できる。",
+    "同じ応答をする素子を二つ並べた場合とはどう違うのか。同じ素子でも、測定雑音が独立なら平均を取る価値はある。だが、どちらの系列を入れても二つの素子がともに3を返すという重なりは解けない。違う速さの素子が役立つのは、以前の入力に掛かる係数の組み合わせが変わるからだ。{dambre}",
+    "@fmdevices",
+    "異なる速さを得る方法の一つは、性質の異なる物質を組み合わせることだ。2025年に物質・材料研究機構などが報告した素子では、イオンゲルとグラフェンが接している。電圧をかけると界面にイオンが寄り、グラフェン側にも電荷が誘起される。界面に向かい合う電荷の層を電気二重層という。イオンの移動には時間がかかり、その間にもグラフェンを流れる電子や正孔の数は変わっていく。{gel jst}",
+    "一方、回路で速さを調整することもできる。2026年にShimらは、酸化ハフニウムを使ったメモリスタに、酸化インジウムを電流の通り道とする薄膜トランジスタを積み重ねた。トランジスタのゲート電圧で電荷の逃げやすさを変える。容量が20 pFの条件で、回路の遅れを数百ナノ秒から数百マイクロ秒まで調整した。ここで変えたのは、電荷が回路から抜ける速さだ。{shim}",
+    "## 復元できたことをどう確かめるか",
+    "手元にこうした素子があったら、初めに入力間隔と読み出しの時刻を別々に指定する。書き込み直前に読むだけで現在の一発が計算に入らなくなる。すると、一つ前の値を当てる難しさは、今回の計算とは変わってしまう。読み出しの電圧を下げたり、読む回数を減らしたりしても、緩和曲線が変わらないかも確認したい。{du wang}",
+    "次に乱数列を時間順に分け、前半で係数を決めて固定する。後半は別の入力列で測り直し、初期状態の影響が十分小さくなってから採点する。係数を決めたのと同じ記録にもう一度当てはめると、測定時の偶然の揺れまで過去の手掛かりとして拾ってしまう。入力と正解の時刻の対応をばらばらにした場合にも高得点が出るなら、データの渡し方に問題がないかを調べる。",
+    "同じ二つの音を聞くにも、ゆっくり消える応答と速く消える応答を一緒に読めば、残り方の違いを使える。ただし、ここまでのモデルでできるのは入力にそれぞれ係数を掛けて足すことだ。最初の一打があるときだけ、次の一打への応答が変わるとしたらどうだろう。次は、そのような非線形性があると初めて分けられる信号を考える。"
+  ],
+  "en": [
+    "## Reading the previous tap from a current",
+    "Tap twice on a desk. Could a short recording of the second tap reveal how far apart the two taps were? If the desk has stopped vibrating, little in the recording will tell us about the first tap. If it is still vibrating, the first tap leaves an echo in the second.",
+    "A stored value drifting back to its starting point is a nuisance in a memory chip. When timing two sounds, however, the extent to which the first trace has faded is a clue. A material returning slowly to equilibrium can reveal something the present input alone cannot tell us.{du}",
+    "Would the slowest possible return give the most accurate reading of the previous sound? Change the question slightly. Keep the taps evenly spaced and vary their strength. Immediately after the latest tap, we want to estimate the strength of the preceding one. Now a long echo can get in the way.{jaeger dambre}",
+    "## What moves back inside an oxide?",
+    "Replace the desk with a layer of tungsten oxide between two electrodes. The resistance depends on the history of applied voltages. In one such device, a memristor, Du and colleagues used 1.4 V write pulses lasting 500 µs and measured the current with 0.6 V read pulses of the same duration.{du}",
+    "When the write pulses arrived close together, the current at the fixed read voltage grew progressively larger. After a pause, it approached its starting value. A pulse applied soon after several others produces a different read current from the same pulse applied to a rested device.{du}",
+    "@fmoxide",
+    "Imagine a site normally occupied by oxygen in an oxide lattice. An empty site is an oxygen vacancy. When an adjacent oxygen ion moves into that site, the vacancy takes a step in the opposite direction. An electric field biases the motion of charged defects. Thermal motion continues after the field is removed, and diffusion tends to spread out a concentration of vacancies.{du}",
+    "That motion alters resistance along the paths available to electrons. At each read, electrons enter from outside and leave through the opposite electrode. The material they traverse can retain a trace even after the electrons have gone. Du and colleagues attributed the current changes to field-driven vacancy motion followed by diffusion.{du}",
+    "A terminal current gives one number for transport through the entire device. It leaves open the detailed positions and numbers of vacancies. A large change near an electrode and smaller changes throughout the film can give similar electrical signatures. We will treat the return of the current as a response observed at the device terminals.{du wang}",
+    "## Is 50 milliseconds an expiration date?",
+    "Take the current long after stimulation as a baseline. Divide the excess above it by the initial excess to obtain a dimensionless variable x. Suppose the rate of return is proportional to the amount still left. Use t for elapsed time and τ for the characteristic relaxation time, both in the same units.",
+    "=fmdecay",
+    "The minus sign points back toward the baseline. Twice the initial excess gives twice the initial rate of decrease. A fixed fraction of what remains disappears in each equal time interval, giving a rapid change at first and a much slower one later. This is exponential relaxation. The subscript zero marks the initial value.",
+    "=fmexp",
+    "Du and colleagues reported a characteristic short-term memory time of about 50 ms for their devices. Insert this value into a single exponential. An initial increase of 1 µA leaves about 0.37 µA after 50 ms and about 0.14 µA after 100 ms. The trace fades continuously through the 50 ms mark.{du}",
+    "@fmcurve",
+    "How long we can detect the trace depends on the meter too. Suppose it can resolve 0.1 µA. The time for 1 µA to decay to that level is 50 ms times the natural logarithm of ten, about 115 ms. Halve the initial increase and the same meter sees the trace for about 80 ms. The material time constant has stayed fixed.",
+    "To test a single exponential, subtract the baseline and plot the logarithm of the positive residual against time. The equation predicts a straight line with slope equal to the negative reciprocal of the time constant. Fit the early points and see whether the later points follow the same line. Even a small uncorrected baseline can flatten the late slope, creating the impression of a slower process.",
+    "Oxide devices need not follow a single time constant. Wang and colleagues studied a titanium oxide device between platinum and gold. They varied the interval between 4 V, 100 µs pulses from 8 to 1,024 µs to examine the buildup of the response. How the state was written and when it was read after the last stimulus are both part of a meaningful comparison.{wang}",
+    "## Each new tap changes the mixture",
+    "Let successive stimuli arrive at an interval Δ. Call the fraction of a change left by the next stimulus a. For a time constant of 50 ms, an interval of about 34.7 ms leaves half. Work in a range where doubling the input doubles the immediate change. Write u for the change due to the latest stimulus and x for the state just afterwards. The index n counts stimuli.",
+    "=fmstep",
+    "Add the new input to half the preceding state. Start at zero and supply 4, 2 and 1. The states after the three inputs are 4, 4 and 3. The final 3 contains one quarter of the oldest input, half the previous input and all the current input. Each contributes one unit.",
+    "@fmmix",
+    "Given only the final 3, could we conclude that the middle input was 2? The sequence 2, 3, 1 produces states 2, 4, 3. Even the last two states agree. A difference in the first tap compensates for a difference in the second. One current can carry a trace of the past without allowing us to retrieve individual past values.",
+    "Physical reservoir computing uses a physical system whose state evolves as signals arrive. We feed the sequence into this reservoir and observe currents, voltages or other quantities. Examples tell us how to combine those observations to approximate a desired output. Estimating an earlier input is a basic test of the time information available in the responses.{du jaeger}",
+    "## How slowly should a trace decay?",
+    "A single pair of examples tells us little about the typical accuracy of recovery. Instead, draw independent inputs from the same random distribution. Subtract their mean and divide by their standard deviation. Positive and negative numbers now represent excursions above and below the mean stimulus. In a device we might vary the voltage slightly around a bias.{jaeger dambre}",
+    "Multiply the current state by a coefficient chosen to minimize the mean squared error in estimating the input k steps ago. Measure recovery by the squared correlation between the true input and its estimate. Here that dimensionless quantity gives the fraction of input variance explained by the linear fit. It differs from the fraction of guesses classified as correct.{jaeger}",
+    "Independent inputs may sound unnatural for audio or temperature. Yet simply reporting the temperature now would often give a good estimate of the temperature a minute ago. Even a memoryless thermometer could score well. First test the device with an unpredictable input sequence. On real signals, also compare it with the simple strategy of reporting the current value.{jaeger}",
+    "The coefficient of the current input is one, the preceding input has coefficient a, and the input before that has coefficient a squared. The inputs are independent with unit variance, so the variance of the state is the sum of the squared coefficients. Write σ for the standard deviation of the state. After a sufficiently long input sequence this is a geometric series with first term one and ratio a squared.",
+    "=fmvariance",
+    "The input k steps ago contributes the square of a raised to the kth power. Divide its contribution by the total state variance to obtain the squared correlation at lag k, denoted by M with subscript k. We assume no read noise or saturation and access only to the single present state.{jaeger dambre}",
+    "=fmscore",
+    "For one step back the result is the product of a squared and one minus a squared. Two numbers that add to one have their largest product when both equal one half. Recovery therefore peaks at 0.25 when about 71% of the previous change survives. Retaining half the amplitude would leave only a quarter of its squared contribution.",
+    "@fmtrial",
+    "Set the input interval to 0.35 times the relaxation time. Recovery one step back is close to optimal. To read three steps back, shorten the interval to about 0.14 times the relaxation time. At a fixed 50 ms relaxation time these choices give 17.5 and 7 ms. For a sensor delivering a value every 10 ms, choosing time constants of about 29 and 71 ms produces nearly the same conditions.",
+    "Shorter intervals increase the contribution from the pulse we want. They also increase the contributions from other pulses. Eventually our target accounts for a smaller share of the total. Lengthening the time constant too far has the same effect. A single pulse can remain visible for longer while becoming harder to extract from a stream.",
+    "There is a useful check. Sum the squared correlations over all lags, including the present at k equal to zero. The same geometric series appears and the total is exactly one. Summing only the past gives a squared. Slower decay allocates more of the total to the past as a whole, but only part of that goes to the immediately preceding input. The assumptions of independent inputs and a linear readout of a single state matter here.{jaeger dambre}",
+    "## Reading two different relaxation rates",
+    "Now feed our two sequences, 4, 2, 1 and 2, 3, 1, into a device that retains only a quarter at each step. The final readings are 1.75 and 1.875. Both sequences gave 3 in the device that retained half. The second device produces a difference of 0.125. A meter capable of resolving that difference can distinguish at least these two candidates.",
+    "What would two identical devices buy us? Independent measurement noise would still make averaging worthwhile. But both devices would return 3 for either sequence in the absence of noise. The second relaxation rate helps because it changes the relative coefficients of past inputs.{dambre}",
+    "@fmdevices",
+    "One way to obtain different rates is to combine materials. In a device reported in 2025 by NIMS and collaborators, an ion gel contacts graphene. Voltage brings ions toward the interface and induces charge on the graphene side. The facing layers form an electric double layer. Ions take time to move, and the populations of conducting electrons and holes in the graphene change along the way.{gel jst}",
+    "A circuit can also tune the response. In 2026, Shim and colleagues stacked a thin-film transistor with an indium oxide channel and a hafnia-based memristor. The transistor gate controls how readily charge escapes. With a node capacitance of 20 pF, the circuit delay constant ranged from hundreds of nanoseconds to hundreds of microseconds. The adjustable quantity here was the rate of discharge through the circuit.{shim}",
+    "## How to test recovery",
+    "Start by specifying the input spacing and the read time independently. Reading just before the write excludes the latest input. That changes the difficulty of recovering the previous one. Check whether reducing the read voltage or taking fewer readings changes the relaxation curve.{du wang}",
+    "Split the records in time. Fit the coefficient on the first part and freeze it. For the second, drive the device with a fresh sequence and score it after the initial state has had time to fade. Testing on the record used to fit the coefficient can reward accidental fluctuations. If the score remains high after scrambling the correspondence between observations and targets, check the data pipeline.",
+    "Even for two taps, a fast response and a slow one together can exploit differences in what remains. Our model so far only multiplies inputs by coefficients and adds them. What if the first tap changes how strongly the device responds to the next one? The next article explores signals that become separable through just such a nonlinearity."
+  ],
+  "figures": {
+    "fmoxide": {
+      "kind": "diagram",
+      "title": [
+        "電場を切った後にも動く空孔",
+        "Vacancies keep moving after the field is off"
+      ],
+      "caption": [
+        "薄膜を横から見た模式図。白抜きの円は酸素空孔。電場によって偏った分布が拡散で広がる一例を示す。",
+        "Schematic film cross sections. Open circles represent oxygen vacancies. Diffusion spreads out a pileup created by an electric field."
+      ],
+      "refs": "du"
+    },
+    "fmcurve": {
+      "kind": "diagram",
+      "title": [
+        "時定数が同じでも読める時間が違う",
+        "Two crossing times for one decay constant"
+      ],
+      "caption": [
+        "時定数50 msを使った指数緩和の計算例。横の破線は0.1 µA。初期値が半分なら約35 ms早く破線を下回る。",
+        "Calculated exponential decays with a time constant of 50 ms. Halving the starting value brings the crossing of the 0.1 µA line forward by about 35 ms."
+      ],
+      "refs": "du"
+    },
+    "fmmix": {
+      "kind": "diagram",
+      "title": [
+        "最後の3を作る内訳は二通り",
+        "Two mixtures give the same final 3"
+      ],
+      "caption": [
+        "右の長方形は最後の読み値の内訳。時間順に緑、紫、橙。前の値の半分が残る仮想例で、単位は任意。",
+        "Each bar shows the contributions to the final reading in time order from left to right. Half the previous state survives each step. Illustrative units."
+      ],
+      "refs": "jaeger"
+    },
+    "fmtrial": {
+      "kind": "trial",
+      "title": [
+        "1回前と3回前を復元する",
+        "Recall at lags one and three"
+      ],
+      "caption": [
+        "入力間隔を緩和時間で割った値を変える。二乗相関の全範囲は0〜1。棒は0〜0.25を拡大。独立入力と雑音のない単一の緩和を仮定した。",
+        "Vary the input interval divided by the relaxation time. Squared correlation ranges from 0 to 1. Bars magnify 0 to 0.25. One noiseless mode and independent inputs are assumed."
+      ],
+      "refs": "jaeger dambre",
+      "args": [
+        "間隔 / 緩和時間|Interval / decay time",
+        0.05,
+        1.5,
+        0.01,
+        0.35
+      ]
+    },
+    "fmdevices": {
+      "kind": "table",
+      "title": [
+        "どの時間を動かした実験か",
+        "Which time was varied or measured?"
+      ],
+      "caption": [
+        "上から順に緩和の目安、刺激の間隔、回路の放電の時定数。異なる物理量を含むため速さの順位は付けられない。",
+        "A relaxation time, a stimulus interval and a discharge time constant describe different quantities. The entries do not rank devices by speed."
+      ],
+      "refs": "du wang shim",
+      "args": [
+        [
+          "系|System",
+          "条件|Conditions",
+          "時間|Time"
+        ],
+        [
+          [
+            "WOₓ",
+            "書込 1.4 V|Write at 1.4 V",
+            "緩和 約50 ms|Decay ≈50 ms"
+          ],
+          [
+            "TiOₓ",
+            "4 V, 100 µs",
+            "間隔 8〜1,024 µs|Spacing 8–1,024 µs"
+          ],
+          [
+            "HfO₂ / In₂O₃",
+            "20 pF",
+            "放電 数百ns〜数百µs|Discharge, hundreds of ns to hundreds of µs"
+          ]
+        ]
+      ]
+    }
+  }
+}

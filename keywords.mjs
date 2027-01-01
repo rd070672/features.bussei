@@ -154,6 +154,7 @@ memory/phase-change-neuron chips interfaces data semiconductors
 memory/synaptic-weights chips interfaces data semiconductors
 memory/spike-timing chips interfaces data semiconductors
 memory/firing-variability chips interfaces data semiconductors
+memory/fading-memory chips interfaces data semiconductors
 memory/introduction semiconductors interfaces data imaging
 industry/introduction interfaces failure data
 industry/formability steel mechanics structure

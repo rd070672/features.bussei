@@ -1617,7 +1617,36 @@ function fvAxes(c){
  })+line(273,36,273,209,'#a3bacc',1.5)
 }
 
+function fmOxide(c){
+ return series(2,j=>{
+  const x=j*226+16
+  return label(x+85,25,j?c('電場を切った後','Field off'):c('電場をかける','Field on'),navy,17)+box(x,41,171,17,navy,2)+box(x,58,171,115,'#e1ebf4',1)+box(x,173,171,17,navy,2)+series(20,r=>{
+   const h=x+21+32*(r%5),v=74+Math.floor(r/5)*27
+   return (j?[1,8,10,14,17]:[10,15,16,18,19]).includes(r)?dot(h,v,9,warm)+dot(h,v,6,'#fff'):dot(h,v,7,sea)
+  })
+ })+arrow(194,115,234,115,navy,3)+dot(38,212,7,sea)+label(54,218,c('酸素','Oxygen'),sea,16,'start')+dot(254,212,9,warm)+dot(254,212,6,'#fff')+label(271,218,c('空孔','Vacancy'),warm,16,'start')
+}
+function fmCurve(c){
+ const X=t=>54+t*2.3,Y=x=>210-162*x
+ return series(3,k=>line(54,Y(k/2),404,Y(k/2),k?'#c8d6e0':navy,1.5)+label(36,Y(k/2)+5,k/2,navy,14))+label(30,24,'µA',navy,15)+line(54,39,54,210,navy,1.6)+line(54,Y(.1),405,Y(.1),warm,1.8,guide)+label(379,Y(.1)-6,'0.1',warm,15)+
+ series(2,k=>{
+  const a=k?.5:1,h=X(50*Math.log(a/.1)),color=k?purple:sea
+  return path('M'+Array.from({length:151},(_,j)=>X(j)+' '+Y(a*Math.exp(-j/50))).join(' L'),color,3)+dot(h,Y(.1),5,color)+line(h,Y(.1),h,222,color,1.8)+label(h,239,k?'80':'115',color,16)
+ })+label(53,235,'0',navy,15)+label(396,235,'150',navy,15)+label(219,264,c('経過時間 (ms)','Elapsed time (ms)'),navy,16)+label(241,35,'1 µA',sea,16)+label(341,35,'0.5 µA',purple,16)
+}
+function fmMix(c){
+ return label(69,30,c('入力の順','Input order'),navy,16)+label(270,30,c('最後の値の内訳','Final contributions'),navy,16)+
+ series(2,k=>{
+  const y=53+70*k,w=k?[.5,1.5,1]:[1,1,1]
+  return series(3,j=>{
+   const color=[sea,purple,warm][j],x=159+w.slice(0,j).reduce((p,q)=>p+q,0)*72
+   return dot(25+j*42,y+20,17,color)+label(25+j*42,y+26,(k?[2,3,1]:[4,2,1])[j],'#fff',17)+box(x,y,w[j]*72-1,40,color,2)+label(x+36*w[j],y+26,w[j],'#fff',16)
+  })+arrow(130,y+20,150,y+20)+label(402,y+26,'3',navy,20)
+ })+label(215,201,c('直前の状態の半分が残る','Half of the previous state remains'),navy,16)
+}
+
 const views={
+ fmoxide:[fmOxide,232],fmcurve:[fmCurve,274],fmmix:[fmMix,220],
  fvfirst:[fvFirst,270],fvraster:[fvRaster,193],fvaxes:[fvAxes,234],
  stbundle:[stBundle,268],stpulse:[stPulse,270],stpatch:[stPatch,219],
  swread:[swRead,231],swerror:[swError,256],swion:[swIon,254],

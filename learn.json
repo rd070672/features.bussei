@@ -803,5 +803,10 @@
     ["fig-fvfirst","発火した回数と累積の割合を区別します。","Distinguish firing on a pulse from firing by that pulse."],
     ["fig-fvscale","素子数を増やした効果を計算します。","Calculate what a larger population buys you."],
     ["fig-fvaxes","共通の揺れを二群の差で消せる条件を調べます。","See when subtraction removes shared noise."]
+  ],
+  "memory/fading-memory": [
+    ["fig-fmoxide","電流がゆっくり元に戻る理由を探ります。","Trace the slow return of the read current."],
+    ["fig-fmmix","違う入力列が同じ電流を生む例を追います。","Follow two input sequences that give the same final current."],
+    ["fig-fmtrial","刺激の間隔を変えて復元精度を比べます。","Compare recall at different pulse intervals."]
   ]
 }

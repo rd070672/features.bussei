@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'fmtrial':{
+   const r=Math.exp(-2*v),a=[r*(1-r),r**3*(1-r)]
+   return [[v.toFixed(2),...a.map(x=>x.toFixed(4))],a.map(x=>x*400)]
+  }
   case 'fvscale':{
    const a=[0,.04].map(r=>50*Math.sqrt(r+(1-r)/v))
    return [[String(v),...a.map(x=>x.toFixed(2)+' pp')],a.map(x=>2*x)]
