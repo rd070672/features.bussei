@@ -1347,7 +1347,37 @@ function odRead(c){
   arrow(296,154,296,195,warm,2)
 }
 
+function gsLayers(c){
+ return box(18,75,394,157,'#dceef4',6)+series(5,r=>series(13,k=>dot(35+30*k,95+r*29,4,'#9ebaca')))+
+  series(2,j=>{
+   const x=j?305:125,y=j?182:95,col=j?purple:sea
+   return label(x,23,j?c('奥の層','Deeper layer'):c('手前の層','Near layer'),col,17)+
+    box(x-65,40,130,12,navy,6)+series(5,k=>line(x+27*(k-2),53,x,y,col,1.9))+
+    dot(x,y,9,col)+line(x-30,y,x+30,y,col,1.6,guide)
+  })
+}
+function gsMark(c){
+ return label(215,26,c('偏光で向きを選ぶ','Orientation set by polarization'),sea,17)+
+  series(8,j=>{
+   const x=33+52*j,a=j*Math.PI/8
+   return dot(x,72,23,'#dcf1ed')+line(x-15*Math.cos(a),72+15*Math.sin(a),x+15*Math.cos(a),72-15*Math.sin(a),sea,6,'stroke-linecap="round"')
+  })+line(22,115,408,115,navy,1.2,guide)+
+  label(215,147,c('光のエネルギーで強さを選ぶ','Strength set by pulse energy'),purple,17)+
+  series(4,j=>dot(80+90*j,192,23,['#e5def8','#b8a8e6','#927acb',purple][j]))
+}
+function gsOven(c){
+ return series(4,k=>label(106+89*k,22,(k+1)+' h',navy,16))+
+  series(4,j=>{
+   const y=50+31*j
+   return label(10,y+5,(440+20*j)+' °C',navy,15,'start')+line(76,y,373,y,warm,3)+series(4,k=>dot(106+k*89,y,6,warm))
+  })+line(20,172,410,172,navy,1,guide)+box(155,193,34,75,pale,2)+series(6,k=>dot(172,201+12*k,3.5,navy))+
+  arrow(27,230,152,230,sea,3)+label(82,217,'405 nm',sea,16)+
+  line(189,230,403,230,navy,1.6,guide)+arrow(189,230,392,190,purple,3)+
+  label(311,256,c('回折光','Diffracted beam'),purple,16)+line(311,237,311,211,purple,1.2)
+}
+
 const views={
+ gslayers:[gsLayers,252],gsmark:[gsMark,235],gsoven:[gsOven,283],
  odwrite:[odWrite,236],odpaths:[odPaths,267],odread:[odRead,246],
  mtwind:[mtWind,273],mtlayers:[mtLayers,238],mttrack:[mtTrack,238],
  hmgrain:[hmGrain,259],hmhill:[hmHill,255],hmlayer:[hmLayer,238],hmwindow:[hmWindow,278],hmwidth:[hmWidth,224],

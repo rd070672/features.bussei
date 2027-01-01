@@ -1949,3 +1949,19 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [US7033659B2, Optical information recording medium and method of recording and reproducing information on and from optical information recording medium (2006), write-once embodiment](https://patents.google.com/patent/US7033659B2/en)
 
 操作図は空気と半無限のGSTの間に屈折率2の無損失膜を仮定し振幅を多重反射で加算。Wangらの660 nmでの値を正の消衰係数とし、時間依存exp(−iωt)で計算。厚さ70 nmでは2.04%、12.96%。405 nmのBD-REのマークと区別。原子配列と信号の曲線は定性的。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第6章 第4節　ガラスの中に書いた記録は、何年読めるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/glass-storage/) ／ [English](https://features.bussei.jp/en/memory/glass-storage/)
+
+- [Microsoft Research Project Silica Team, Laser writing in glass for dense, fast and efficient archival data storage, Nature 650 (2026), Figs. 2–4 and Extended Data Table 1, Methods (Lifetime conditions)](https://www.nature.com/articles/s41586-025-10042-w)
+- [Microsoft Research, Project Silica’s advances in glass storage technology (2026)](https://www.microsoft.com/en-us/research/blog/project-silicas-advances-in-glass-storage-technology/)
+- [日立製作所・京都大学、石英ガラスの4層記録と加熱試験（2012年9月24日）](https://www.hitachi.co.jp/New/cnews/month/2012/09/0924.html)
+- [日立製作所、石英ガラス内部の100層記録（2014年10月20日）](https://www.hitachi.co.jp/New/cnews/month/2014/10/1020a.html)
+- [J. Zhang et al., Seemingly Unlimited Lifetime Data Storage in Nanostructured Glass, Physical Review Letters 112, 033901 (2014)](https://doi.org/10.1103/PhysRevLett.112.033901)
+- [Microsoft, Phase-modulated optical data storage, US20250087240A1 (2025)](https://patents.google.com/patent/US20250087240A1/en)
+- [Project Silica, Towards Sustainable Cloud Archival Storage in Glass, SOSP (2023)](https://www.microsoft.com/en-us/research/wp-content/uploads/2023/09/ProjectSilica-SOSP23.pdf)
+- [NIST/SEMATECH, Engineering Statistics Handbook, §8.1.5.1, Arrhenius](https://www.itl.nist.gov/div898/handbook/apr/section1/apr151.htm)
+- [Library of Congress, Digital Collections Management Compendium, Bit Level Preservation and Long Term Usability](https://www.loc.gov/programs/digital-collections-management/digital-formats/bit-level-preservation-and-long-term-usability/)
+
+容量はNature拡張データ表1の報告値。操作図はMethodsの伸長指数0.427と仮想の1を同一の時間尺度で比較。活性化エネルギー3.28 eV、500 ℃から290 ℃へ外挿した時間倍率は約9.40×10⁷。0.10 eV変動、半減判定、光路差と背景、点間隔の変更は独自の仮定例。 原著の図表は転載せず、模式図と試算を独自に作成した。

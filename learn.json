@@ -748,5 +748,10 @@
     ["fig-odwrite","消去するときに原子はどう並びますか。","What happens to the atoms when a mark is erased?"],
     ["fig-odfilm","透明な膜の厚さを変えて反射率を比べます。","Change the coating thickness and compare reflectances."],
     ["fig-odread","小さなマークが続くと波形はどう変わりますか。","How do closely spaced marks change the waveform?"]
+  ],
+  "memory/glass-storage": [
+    ["fig-gsmark","ガラスの中の点に何を書き分けますか。","What distinguishes the symbols in each tiny spot?"],
+    ["fig-gscap","層数と実際に使える容量を比べます。","Compare layer counts with usable capacity."],
+    ["fig-gstime","寿命が同じでも信号の減り方は違います。","See how signals with the same characteristic lifetime can decay differently."]
   ]
 }

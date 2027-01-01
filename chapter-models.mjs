@@ -9,6 +9,10 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'gstime':{
+   const a=100*Math.exp(-Math.pow(v,0.427)),b=100*Math.exp(-v)
+   return [[v.toFixed(2)+' τ',a.toFixed(1)+'%',b.toFixed(1)+'%'],[a,b]]
+  }
   case 'odfilm':{
    const phi=8*Math.PI*v/660,a=-1/3
    const power=(n,k)=>{

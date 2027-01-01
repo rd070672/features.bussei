@@ -1,0 +1,263 @@
+{
+  "summary": [
+    "一万年という予測のもとになった加熱試験は、各温度で四時間です。ガラスに記した点の変化から、未来の人が写真を読み出せる条件を考えます。",
+    "A projection of ten thousand years rests on four hours of heating at each test temperature. What must survive for someone to retrieve a photograph in the future?"
+  ],
+  "sources": {
+    "nat": [
+      "https://www.nature.com/articles/s41586-025-10042-w",
+      "Microsoft Research Project Silica Team, Laser writing in glass for dense, fast and efficient archival data storage, Nature 650 (2026), Figs. 2–4 and Extended Data Table 1, Methods (Lifetime conditions)"
+    ],
+    "ms": [
+      "https://www.microsoft.com/en-us/research/blog/project-silicas-advances-in-glass-storage-technology/",
+      "Microsoft Research, Project Silica’s advances in glass storage technology (2026)"
+    ],
+    "hit12": [
+      "https://www.hitachi.co.jp/New/cnews/month/2012/09/0924.html",
+      "日立製作所・京都大学、石英ガラスの4層記録と加熱試験（2012年9月24日）",
+      "Hitachi and Kyoto University, four-layer quartz glass storage and heat test (2012, Japanese)"
+    ],
+    "hit14": [
+      "https://www.hitachi.co.jp/New/cnews/month/2014/10/1020a.html",
+      "日立製作所、石英ガラス内部の100層記録（2014年10月20日）",
+      "Hitachi, 100-layer recording inside quartz glass (2014, Japanese)"
+    ],
+    "prl": [
+      "https://doi.org/10.1103/PhysRevLett.112.033901",
+      "J. Zhang et al., Seemingly Unlimited Lifetime Data Storage in Nanostructured Glass, Physical Review Letters 112, 033901 (2014)"
+    ],
+    "pat": [
+      "https://patents.google.com/patent/US20250087240A1/en",
+      "Microsoft, Phase-modulated optical data storage, US20250087240A1 (2025)"
+    ],
+    "sys": [
+      "https://www.microsoft.com/en-us/research/wp-content/uploads/2023/09/ProjectSilica-SOSP23.pdf",
+      "Project Silica, Towards Sustainable Cloud Archival Storage in Glass, SOSP (2023)"
+    ],
+    "nist": [
+      "https://www.itl.nist.gov/div898/handbook/apr/section1/apr151.htm",
+      "NIST/SEMATECH, Engineering Statistics Handbook, §8.1.5.1, Arrhenius"
+    ],
+    "loc": [
+      "https://www.loc.gov/programs/digital-collections-management/digital-formats/bit-level-preservation-and-long-term-usability/",
+      "Library of Congress, Digital Collections Management Compendium, Bit Level Preservation and Long Term Usability"
+    ]
+  },
+  "ja": [
+    "## 百年後、ガラス板から写真を取り出せるか",
+    "大学の研究室を整理していて、小箱に入った透明なガラス板が出てきたとしよう。箱には「百年前の顕微鏡写真」と書いてある。板は割れていない。目立つ曇りもない。けれども、どこにレンズの焦点を合わせれば、何が見えるのだろう。",
+    "2026年、マイクロソフトの研究チームは、ガラスの内部に書いた記録が一万年を超えて残りうるという研究を発表した。もし百年後の担当者がこの論文を手にしたら、年数の横に一つ書き込んでほしい。何がどこまで減ったときを、寿命と呼んでいるのか。{nat ms}",
+    "前節の書き換え型光ディスクは、結晶と非晶質で光の反射が違うことを利用した。今回は、透明な板を通り抜ける光がわずかに遅れる。その遅れをどうやって写真に戻すのかをたどると、加熱試験で確かめられたことと、これから確かめるべきことの境目が見えてくる。{nat}",
+    "## 透明な板の途中で光を吸わせる",
+    "光が通るからこそ、板の奥にまで光を届けられる。ところが、光をそのまま通してしまう材料のどこにエネルギーを渡せば、消えにくい印を付けられるのか。鍵は、一回の照射に使うエネルギーを、ごく短い時間と狭い空間に集めることにある。{prl nat}",
+    "フェムト秒は千兆分の一秒だ。論文の書き込み条件に近い数値で考えよう。例えば一回のパルスのエネルギーを18 nJ、続く時間を300フェムト秒とすると、単純に割った照射中の電力は約6万Wになる。これを毎秒一千万回繰り返しても、時間平均では0.18 Wだ。どちらも同じ光を、違う時間の幅で眺めた値である。実際のパルスには山があり、瞬間の最大値は形によって変わる。{nat}",
+    "ガラスを通常は通り抜ける波長でも、焦点で光の電場が十分に強くなると、電子が複数の光子からエネルギーを受け取って励起されるなど、光の強さに比例しない吸収が起こる。周囲をほとんど変えず、焦点付近にだけ構造や密度の変わった領域を残せる。三次元の一画素に相当するこの小さな領域をボクセルと呼ぶ。{prl nat}",
+    "@gslayers",
+    "焦点の深さを変えながら記録すれば、一枚の板に何層も書き込める。手前の層で光が強く散乱すると奥の信号が隠れてしまうので、どの点もくっきり見えるように強く書くのが得策とは限らない。手前の点が光をほとんど妨げないことも、奥に別の点を書き、読み戻すための条件になる。{nat sys}",
+    "## 点の向きに書くか、光の遅れに書くか",
+    "同じように見えるガラス板にも、情報の持たせ方が二通りある。まず石英ガラスを見てみよう。純度の高い二酸化ケイ素を主成分とし、結晶の水晶と違って、もとの板には決まった結晶軸がない。そこにレーザーで向きのある微細構造をつくる。{prl nat}",
+    "研究チームは、最初のパルスでごく小さな空洞をつくり、次のパルスでそれを細長く伸ばした。伸びる向きを決めるのは、後から当てる光の電場の振動方向、つまり偏光だ。書いた後は、その場所を通る光を互いに直交する二つの偏光に分けて考えると、それぞれの進む速さが違う。これを複屈折という。{nat ms}",
+    "もう一方の方式では、耐熱ガラスにも使われるホウケイ酸ガラスの中に、一回のパルスで屈折率の異なる点をつくる。光の進む速さが偏光の向きによらず変わる。パルスのエネルギーを加減することで、一点ごとに変化の強弱を書き分ける。異なる強さの点に異なる記号を割り当てる考え方は、2025年に公開された特許出願にも記載されている。{nat pat}",
+    "@gsmark",
+    "二つの方式を一つの式で比べてみよう。光が厚さℓの領域を通る。比べたい二つの光に対する屈折率の差をΔn、真空中の波長をλとすると、通り抜けた波の山がどれだけずれるかを表す位相差φは、屈折率が領域内で一様なら次のようになる。",
+    "=gsphi",
+    "複屈折を使うときは、同じ点を通った二つの偏光の間で比べる。もう一方では、点を通った光と、その周囲を通った光を比べる。後者を論文では位相ボクセルと呼んでいる。ここでいう位相は光の波のどこが山かという意味で、前節の結晶相と非晶質相を指す相とは違う。{nat}",
+    "例えば波長445 nmの光で、屈折率の差を千分の一、長さを1 µmと仮定しよう。光路の差はわずか1 nm。位相差は約0.014ラジアン、角度では約0.81度だ。このようなわずかな遅れは、光の強さだけを測るセンサーにどう映るのだろう。{nat}",
+    "## 一層の記録を二度撮る理由",
+    "理想的な透明の点を通り抜けた直後の光は、波の山が少しずれていても振幅が変わらない。そこで位相差顕微鏡では、背景を通った光と、点で進路を変えた光の一方に、さらに位相のずれを与えて重ねる。小さな遅れが明暗に変わる。生きた細胞を染めずに観察するときにも使われる原理だ。{nat}",
+    "ガラスの中には、焦点を合わせた層の前後にも点がある。少しぼけた別の層の点が背景に重なると、本当は弱く書いた点が、強く書いた点に見えることがある。そこで研究チームは、同じ一層について、焦点をわずかにずらした画像も撮った。{nat}",
+    "数マイクロメートルずらすだけで、狙った点は明暗が反転する。一方、遠くの層から重なったぼけは、あまり変わらない。仮に一枚目で背景が100、点による増分が8、二枚目で背景が100、点による変化がマイナス4なら、引き算で背景が消えて差は12になる。これなら二枚の情報を利用する利点が分かる。{nat}",
+    "実験では、位相ボクセルを一層一枚で読む場合に比べ、二枚を使うことでビット誤り率が半減した。実際の復元には画像で学習させたニューラルネットワークを使って、どの記号が書かれていた可能性が高いかを求める。記号からビットに戻した後にも、余分に書いておいた情報で誤りを訂正する工程がある。{nat}",
+    "面白いのは、読みにくい層を見つけたときの調べ方だ。研究チームが深さごとに誤り訂正に必要な情報量を調べると、200層目から250層目付近でやや不利になった。ところが板を裏返して読むと、この傾向は逆転した。板の同じ場所に書き込みの不具合があるなら、どちらの側から見てもその場所が読みにくいはずだ。裏返すだけで、読み取り光学系の影響を切り分けられる。{nat}",
+    "## 一点に何ビット残るか",
+    "2026年の論文は、一辺120 mm、厚さ2 mmの板について、二通りの方式で利用者が使える容量を見積もっている。表の中でまず注目したいのは層数よりも、一点に何種類の記号を書き分け、そこから何ビット分を取り出せたかだ。{nat}",
+    "@gscap",
+    "八通りの向きには、000から111まで三桁の二進数を割り当てられる。四段階の強さなら二桁だ。ただし、すべてを写真のビットに使うと、隣の記号と読み違えたときに直す手掛かりがなくなる。記号の種類をM、誤り訂正などを考慮して利用者に残る割合をqとすると、一点当たりの実質的なビット数Qはこうなる。{nat}",
+    "=gsbits",
+    "石英ガラスの例では三ビットの85％で2.55ビット、ホウケイ酸ガラスでは二ビットの92％で1.84ビットだ。端数がつくのは、多数の点をまとめて符号化したときの平均だからである。層の間隔も6 µmと7 µmで、平面内の点の間隔も異なる。さらに板の端など、記録に使えない部分も考慮している。4.84 TBと2.02 TBという実効容量の差を、ガラスの化学組成だけに帰すことはできない。{nat}",
+    "点を詰めるほど容量が上がるという予想にも、落とし穴がある。一方向の間隔を一割狭めると、同じ長さに書ける点は約1.11倍になる。その代わり、隣の影響が強まってqが元の九割になると、増えた分はちょうど消える。点を増やした試料ほど、訂正を終えた後に何ビット戻ったかを確かめたい。{nat}",
+    "では、この二枚のどちらが長持ちするのだろう。ここで容量の表から加熱試験の図に移ると、実は寿命を推定した対象は、ホウケイ酸ガラスの位相ボクセルだったことに気付く。最大容量の数字と、最も目を引く保存年数を、同じ板の性能として並べるわけにはいかない。{nat}",
+    "## 炉から取り出して測ったのは回折光",
+    "ガラスを加熱すれば、レーザーで局所的につくった構造の緩和が進み、周囲との屈折率の差が小さくなりうる。それを何百万個もの点について一個ずつ追う代わりに、研究チームは、点が一定間隔に並んでいることを利用した。{nat}",
+    "規則的な間隔で点が並ぶと、ある方向には、個々の点から出た光の山と山が重なる。波長405 nmの光を当て、この方向に回折した光の強さを入射した光の強さで割る。この回折効率ηを、書いた印がどれだけ残っているかの指標にした。データを読むための顕微鏡とは別の測定である。{nat}",
+    "@gsoven",
+    "屈折率の変化が小さい範囲では、回折した光の振幅は屈折率の変化にほぼ比例し、光の強度はその二乗に比例する。変化が半分まで緩和すれば、回折光はおよそ四分の一になる。一番大事な点は、このとき四分の三の写真が失われたとは言えないことだ。{nat}",
+    "炉の温度は440、460、480、500 ℃の四通り。各温度で一時間ずつ、四回に分けて加熱し、その都度、回折効率を測った。四時間で信号が消えるのを待ったわけではない。測った区間の曲線から、それよりも長い時間を推定する場合がある。研究チームが時間tに対する減衰を表すために選んだのは、伸長指数関数と呼ばれる曲線だった。aは強度の基準を決める係数、βは曲線の形、τは時間の尺度である。{nat}",
+    "=gsdecay",
+    "時間がτに達すると、βがいくつでも回折効率はaの約37％になる。これが論文でいう寿命の基準だ。四つの温度に共通のβとして得られた値は0.427だった。単純な指数関数のβは1である。同じ寿命と呼ぶ二本の曲線が、途中でどれだけ違うかを見てみよう。{nat}",
+    "@gstime",
+    "τの十分の一の時点で、実験に合わせた曲線には約69％、単純な指数関数には約90％の信号が残る。ところがτの二倍まで進むと、今度は約26％と約14％で順序が逆になる。初めに速く減り、後にゆっくりとした減衰が続く。もし読み取り装置が半分の信号までしか許容しなければ、実験に合わせた曲線では約0.42τでその水準を下回る。これは仮の判定基準で、実際の読めなくなる時刻は別途測る必要がある。{nat}",
+    "## 四時間の試験から一万年をどう見積もるか",
+    "ある温度で求めたτを、別の温度でのτに結び付けるのがアレニウス則だ。同じ緩和過程が支配し、乗り越えるエネルギー障壁Eと係数が変わらないと仮定する。高い絶対温度をT₁、低い方をT₂、それぞれの特性時間をτ₁、τ₂とする。二つの比を取れば、未知の係数が消える。kはボルツマン定数だ。{nist nat}",
+    "=gsratio",
+    "論文では温度ごとに求めた特性時間から、活性化エネルギーとして3.28 eVを得た。この値を使い、500 ℃での特性時間を一としよう。480 ℃では約3.7倍、460 ℃では約15倍、440 ℃では約63倍になる。式に入れるときは、摂氏温度に273.15を加えてケルビンに直している。{nat nist}",
+    "さらに290 ℃まで下げると、約9,400万倍になる。仮に500 ℃で一時間なら、一年を約8,766時間として一万年を超える計算だ。実際の論文では四温度での当てはめを基に、290 ℃で回折信号の特性時間が一万年を超えると推定した。室温ならさらに長いという見通しも、同じ過程が続くという仮定の上にある。{nat}",
+    "この推定が何に敏感かも確かめられる。500 ℃の特性時間を固定して、活性化エネルギーだけを試しに0.10 eV増やしてみる。440 ℃での予測は約1.13倍に変わるが、290 ℃では約1.75倍に変わる。0.10 eVはここで仮に置いた幅で、論文の測定誤差ではない。測った範囲を遠く離れるほど、傾きの違いが効いてくる。{nist nat}",
+    "## 百年後に渡したいもう一つの記録",
+    "日本でも、日立製作所と京都大学は2012年に石英ガラスを1,000 ℃で二時間加熱し、記録したデータを劣化なく再生できたと発表した。2014年には100層に記録する技術も発表された。高温に耐えて読み戻せた試験と、信号が減る速さを温度ごとに測った試験とでは、得られる答えが違う。温度の高さだけで二つの方式の寿命は比べられない。{hit12 hit14 nat}",
+    "一万年の推定には、ガラスにかかる力や表面の化学的な腐食は含まれていない。局所的な傷で、ある行の記号だけがまとめて読めなくなっても、板全体の回折効率にはほとんど表れないかもしれない。{nat}",
+    "次の試験では、あらかじめ答えの分かっている画像を各層に書きたい。加熱の前後で、回折効率に加え、訂正前の読み違いと、訂正しても復元できなかった区画の位置を残す。さらに炉の温度をこれまでの下限より少し下げ、長く待って測った値が予測した曲線に乗るかを確かめる。同じ回折効率でも失敗が一カ所に集まる板と散らばる板で、写真が戻る割合は変わるだろうか。これなら、材料の寿命と読み出しの限界を一つの実験で結び付けられる。",
+    "冒頭の小箱には、焦点を合わせる目印、記号の対応表、誤り訂正の手順、画像の形式と、正しく読めたかを照合する見本も入れておきたい。ビットがすべて残っても、どの色をどう並べるかが分からなければ写真には戻らない。百年後の人に渡すのは、ガラスの中の点と、その意味を取り出す方法の両方である。{loc sys}",
+    "ここまでは、記録をいかに忠実に取り出すかを見てきた。次章では、一枚の写真が何を写しているのかを判定するために、記憶した値を素子の中でそのまま計算に使う方法を考える。"
+  ],
+  "en": [
+    "## Could you retrieve a photograph from glass a century later?",
+    "While clearing out a university lab, you find a small box holding a transparent glass plate. The label reads “Microscope photographs from a century ago.” The glass is intact and looks clear. Where would you focus a lens, and what would you expect to see?",
+    "In 2026 a Microsoft research team reported that records written inside glass could survive for more than ten thousand years. Imagine the curator a century from now finding that paper. One question deserves a place in the margin next to the number. Which signal had to fall to what level to define a lifetime?{nat ms}",
+    "The rewritable optical disc in the previous article used a difference in reflectance between crystalline and amorphous material. Here, light passing through a transparent plate acquires a tiny delay. Following that delay all the way back to a photograph reveals how far the heating experiments take us and which tests we still need.{nat}",
+    "## Getting light to deposit energy inside a transparent plate",
+    "Light can reach deep into the plate precisely because the glass transmits it. How can we make a lasting mark in a material that lets the beam through? The trick is to concentrate the energy of each exposure into a very short time and a tiny volume.{prl nat}",
+    "A femtosecond is a millionth of a billionth of a second. Take values close to the writing conditions in the paper. Dividing 18 nJ by a pulse duration of 300 femtoseconds gives a power of about 60,000 W during the pulse. Repeat that pulse ten million times a second and the average is just 0.18 W. Both numbers describe the same beam over different time windows. The actual peak depends on the pulse shape.{nat}",
+    "Even at a wavelength normally transmitted by glass, the intense field at the focus can excite electrons through processes such as the absorption of several photons together. Absorption then depends nonlinearly on intensity. A tiny region of altered structure or density can remain near the focus while the surroundings change very little. This three-dimensional counterpart of a pixel is a voxel.{prl nat}",
+    "@gslayers",
+    "Shifting the focus in depth allows many layers in a single plate. If the front layers scatter strongly, they obscure the signals behind them. Making each individual spot as conspicuous as possible can be counterproductive. The ability of light to pass through earlier marks with little disturbance helps us both write and read the deeper ones.{nat sys}",
+    "## Encoding an orientation or an optical delay",
+    "Two similar-looking pieces of glass can carry information in different ways. Consider fused silica, made of high-purity silicon dioxide. Unlike crystalline quartz, the starting material has no preferred crystal axis. A laser can introduce a microscopic structure with an orientation of its own.{prl nat}",
+    "The researchers used a first pulse to create a tiny void and a second to elongate it. The polarization of the second pulse sets the orientation. After writing, light passing through the spot can be resolved into two perpendicular polarizations that travel at different speeds. This is birefringence.{nat ms}",
+    "In the second approach, one pulse makes a spot with an altered refractive index inside borosilicate glass, a material also used in heat-resistant glassware. The speed of light changes independently of polarization. Pulse energy controls the strength of the modification at each spot. A patent application published in 2025 also describes assigning different symbols to spots of different strengths.{nat pat}",
+    "@gsmark",
+    "A single equation helps compare the approaches. Light passes through a region of thickness ℓ. Let Δn be the difference in refractive index experienced by two waves and λ the vacuum wavelength. For uniform indices within the region, the phase difference φ measures the displacement of one wave crest relative to the other.",
+    "=gsphi",
+    "For birefringence we compare two polarizations passing through the same spot. In the second approach we compare light passing through the spot with light passing through the background. The paper calls this a phase voxel. Phase here refers to the position of a wave crest. In the previous article the word also described crystalline and amorphous states of matter.{nat}",
+    "Suppose light of wavelength 445 nm encounters an index difference of one part in a thousand over 1 µm. The optical path difference is only 1 nm. That gives a phase difference of about 0.014 radians, or 0.81 degrees. How could a sensor that measures intensity detect such a slight delay?{nat}",
+    "## Why photograph each layer twice?",
+    "Just beyond an ideal transparent spot, the crests of a wave may have shifted while its amplitude stays the same. A phase-contrast microscope adds a further relative phase shift between light from the background and light deflected by the spot, then recombines them. Small delays become differences in brightness. The same principle lets us observe living cells without staining them.{nat}",
+    "The glass contains points above and below the focal plane. A blurred spot from another layer can make a weak mark look strong. The researchers therefore acquired a second image of the same layer with the focus slightly displaced.{nat}",
+    "Moving the focus a few micrometers reverses the contrast of the target spot. Haze from more distant layers changes very little. Suppose the first image has a background of 100 and a contribution of 8 from the spot. In the second the background is still 100 but the contribution is minus 4. Subtraction cancels the background and leaves a difference of 12. This example illustrates the value of the second image.{nat}",
+    "In the experiment, using two images per layer halved the bit error rate for phase voxels relative to a single image. For actual recovery, a neural network trained on images estimates the probability of each possible symbol. After mapping symbols back to bits, the system uses redundant information written alongside the data to correct errors.{nat}",
+    "One particularly revealing test concerned layers that proved harder to read. From roughly layer 200 to layer 250, the researchers found a slightly less favorable error correction code rate. The depth trend reversed when they turned the glass over. A writing defect in a particular part of the plate should follow that part whichever side faces the reader. Simply flipping the plate helped identify a contribution from the read optics.{nat}",
+    "## How many useful bits survive in a spot?",
+    "The 2026 paper estimates usable capacity for each approach on a square plate 120 mm on a side and 2 mm thick. Before comparing layer counts, look at the number of distinct symbols that fit into one spot and the number of useful bits recovered from it.{nat}",
+    "@gscap",
+    "Eight orientations can represent the three-digit binary numbers from 000 to 111. Four levels of strength can carry two binary digits. Filling every bit with photographic data would leave no redundancy for correcting a mistaken symbol. Let M be the number of symbols and q the fraction available for user data after allowing for error protection. The number Q of useful bits per voxel follows.{nat}",
+    "=gsbits",
+    "The fused silica example yields 85% of three bits, or 2.55 bits. Borosilicate glass yields 92% of two bits, or 1.84 bits. The fractions are averages over many encoded spots. Layer pitches are 6 and 7 µm, and the in-plane spacings also differ. The estimates allow for unusable space such as the edges of the plate. The difference between 4.84 TB and 2.02 TB cannot be attributed to the chemistry of the glass alone.{nat}",
+    "There is a catch in trying to raise capacity by squeezing spots closer together. Reduce one pitch by 10% and about 1.11 times as many spots fit in the same length. If greater interference reduces q to 90% of its previous value, the gain disappears exactly. Especially for dense samples we need to count the bits recovered after error correction.{nat}",
+    "Which plate lasts longer? Moving from the capacity table to the heating experiment reveals an important distinction. The lifetime estimate concerned phase voxels in borosilicate glass. Quoting the highest capacity and the headline retention time together as properties of one plate would conflate two experiments.{nat}",
+    "## What the researchers measured after heating",
+    "Heat can allow a laser-modified structure to relax, reducing the refractive index difference from its surroundings. To follow this process without tracking millions of marks one at a time, the researchers took advantage of the regular spacing of the marks.{nat}",
+    "A regular array sends light from individual marks into certain directions with the wave crests aligned. The team illuminated the array at 405 nm and divided the power diffracted in a selected direction by the incident power. This diffraction efficiency η served as an indicator of how much of the modification remained. It was a separate measurement from reading the data through a microscope.{nat}",
+    "@gsoven",
+    "For small index changes, the diffracted amplitude is roughly proportional to the change in refractive index. Intensity is proportional to its square. If the index change falls by half, about a quarter of the diffracted signal remains. That tells us very little about how many photographs are still recoverable.{nat}",
+    "The team used four furnace temperatures of 440, 460, 480 and 500 °C. At each temperature they heated samples in four successive one-hour steps and measured diffraction efficiency after each step. The signal did not have to disappear within four hours. A curve measured over that interval can be used to estimate a longer time. They fitted a stretched exponential function of time t, where a sets the signal scale, β controls the shape and τ sets the time scale.{nat}",
+    "=gsdecay",
+    "When time reaches τ, diffraction efficiency is about 37% of a for any β. This defines lifetime in the paper. The common value of β fitted across all four temperatures was 0.427. An ordinary exponential has β equal to 1. See how different two curves with the same characteristic lifetime can be at other times.{nat}",
+    "@gstime",
+    "At one tenth of τ the fitted curve retains about 69% of the signal and the ordinary exponential about 90%. At twice τ the order reverses, with about 26% and 14% remaining. The fitted curve combines a rapid initial decline with a long tail. If a reader required at least half the signal, the fitted curve would cross that threshold at about 0.42τ. This threshold is hypothetical. The actual point of read failure needs a separate measurement.{nat}",
+    "## From four hours of testing to ten thousand years",
+    "The Arrhenius law connects τ at one temperature to τ at another. Assume the same relaxation process dominates, with a fixed energy barrier E and a constant prefactor. Let T₁ be the higher absolute temperature and T₂ the lower, with corresponding times τ₁ and τ₂. Taking their ratio eliminates the unknown prefactor. Here k is the Boltzmann constant.{nist nat}",
+    "=gsratio",
+    "The fitted characteristic times gave the researchers an activation energy of 3.28 eV. With that value, take the characteristic time at 500 °C as one unit. At 480 °C it becomes about 3.7 units, at 460 °C about 15 and at 440 °C about 63. We add 273.15 to each Celsius temperature before using it in the equation.{nat nist}",
+    "At 290 °C the factor reaches about 94 million. If the characteristic time at 500 °C were one hour, dividing by about 8,766 hours per year would give over ten thousand years. The paper used the fit across four temperatures to estimate a characteristic diffraction decay time exceeding ten thousand years at 290 °C. The prospect of even longer retention at room temperature assumes the same process continues to dominate.{nat}",
+    "We can check how sensitive this estimate is. Keep the characteristic time at 500 °C fixed and increase the activation energy by 0.10 eV. The prediction at 440 °C grows by a factor of about 1.13, while the prediction at 290 °C grows by about 1.75. The increment of 0.10 eV is an illustrative choice. It is independent of the experimental uncertainty. The farther we extrapolate, the more the slope matters.{nist nat}",
+    "## What else belongs in the box?",
+    "In 2012 Hitachi and Kyoto University reported reading data from quartz glass without degradation after heating it at 1,000 °C for two hours. A demonstration of recording in a hundred layers followed in 2014. Successful recovery after a high-temperature exposure answers a different question from measuring signal decay at several temperatures. Temperature alone cannot rank the two approaches by lifetime.{hit12 hit14 nat}",
+    "The ten-thousand-year estimate excludes mechanical stress and chemical corrosion. A local scratch might obscure a whole row of symbols while barely affecting the diffraction efficiency of the plate as a whole.{nat}",
+    "For a follow-up test I would write known images into each layer. Before and after heating, I would record diffraction efficiency, raw errors and the positions of sectors that remain unreadable after correction. A longer test just below the lowest temperature used so far could check the extrapolated curve. At equal diffraction efficiency, would clustering errors in one region change the fraction of photographs recovered? Such an experiment could link the lifetime of the material to the limits of the reader.",
+    "In the original box I would include focus markers, a symbol map, the error correction procedure, the image format and a test image to verify decoding. Every bit could survive and the photograph could still be lost if nobody knew how to arrange its colors. A future curator needs both the marks in the glass and a way to interpret them.{loc sys}",
+    "So far our aim has been faithful recovery. The next chapter asks how to use the stored values directly in a computation that identifies what a photograph shows."
+  ],
+  "figures": {
+    "gslayers": {
+      "kind": "diagram",
+      "title": [
+        "焦点の深さを変えて書き込む",
+        "Shifting the focus to write at depth"
+      ],
+      "caption": [
+        "同じ板の断面。左と右は別々の時刻の光路を重ねて示した。濃い点が書き込む位置。層数と点の大きさは模式的に示した。",
+        "Cross section of a plate, with two exposures at different times superimposed. Dark dots mark the foci. Layer count and spot sizes are schematic."
+      ],
+      "refs": "nat sys"
+    },
+    "gsmark": {
+      "kind": "diagram",
+      "title": [
+        "八つの向きと四段階の強さ",
+        "Eight orientations and four strengths"
+      ],
+      "caption": [
+        "上は石英ガラス内の異方性の軸。下はホウケイ酸ガラス内の屈折率変化の強さを濃淡で示す。色や形は説明用。",
+        "Top, anisotropy axes in fused silica. Bottom, shading represents the strength of the index change in borosilicate. Shapes and colors are illustrative."
+      ],
+      "refs": "nat pat"
+    },
+    "gscap": {
+      "kind": "table",
+      "title": [
+        "二つの方式で一枚に収まる情報量",
+        "Two ways to fill a glass plate"
+      ],
+      "args": [
+        [
+          "項目|Metric",
+          "石英|Silica",
+          "ホウケイ酸|Borosilicate"
+        ],
+        [
+          [
+            "記号数|Symbols",
+            "8",
+            "4"
+          ],
+          [
+            "有効割合|Useful share",
+            "85%",
+            "92%"
+          ],
+          [
+            "層数|Layers",
+            "301",
+            "258"
+          ],
+          [
+            "層間隔|Pitch",
+            "6 µm",
+            "7 µm"
+          ],
+          [
+            "実効容量|Usable",
+            "4.84 TB",
+            "2.02 TB"
+          ]
+        ]
+      ],
+      "caption": [
+        "2026年の論文の単一ビームに対応する条件。実効容量は板の全域を使えないことなどを考慮した報告値。",
+        "Single-beam cases in the 2026 study. Reported usable capacities include allowances for engineering overhead."
+      ],
+      "refs": "nat"
+    },
+    "gsoven": {
+      "kind": "diagram",
+      "title": [
+        "四つの温度で、同じ手順を繰り返す",
+        "The same sequence at four temperatures"
+      ],
+      "caption": [
+        "各行は一定温度での加熱。丸印が加熱後の測定。下段は回折光の測定方法を示す。角度、強度は模式的。",
+        "Each row represents heating at one temperature. Dots mark measurements after each step. The optical path below is schematic."
+      ],
+      "refs": "nat"
+    },
+    "gstime": {
+      "kind": "trial",
+      "title": [
+        "同じ特性時間をもつ二本の曲線",
+        "Two curves with the same characteristic time"
+      ],
+      "args": [
+        "経過時間|Elapsed time",
+        0,
+        4,
+        0.01,
+        0.1
+      ],
+      "caption": [
+        "基準aに対する回折効率。βが0.427の曲線は論文の当てはめ、1の曲線は比較用。横棒は信号の割合で、読めたデータの割合は示さない。",
+        "Diffraction efficiency relative to a. The published fit has β of 0.427. The simple exponential is a comparison. Bars represent signal levels, independent of file recovery."
+      ],
+      "refs": "nat"
+    }
+  }
+}

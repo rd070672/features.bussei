@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ gsphi:i('φ')+eq+frac(two+i('π')+i('Δ')+i('n')+i('ℓ'),i('λ')),
+ gsbits:i('Q')+eq+i('q')+sub('log',2)+i('M'),
+ gsdecay:i('η')+eq+i('a')+exp(minus+pow(br(frac(i('t'),i('τ'))),i('β'))),
+ gsratio:frac(sub('τ',2),sub('τ',1))+eq+exp(frac(i('E'),i('k'))+br(frac(one,sub('T',2))+minus+frac(one,sub('T',1)))),
  odindex:i('N')+eq+i('n')+plus+i('i')+i('κ'),
  oddepth:i('δ')+eq+frac(i('λ'),n(4)+i('π')+i('κ')),
  odreflect:i('R')+eq+frac(sq(br(i('n')+minus+one))+plus+sq(i('κ')),sq(br(i('n')+plus+one))+plus+sq(i('κ'))),
@@ -231,6 +235,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ gstime:[['β = 0.427','0','100%'],['β = 1','0','100%']],
  odfilm:[['非晶質|Amorphous','0','100%'],['結晶|Crystalline','0','100%']],
  mtloss:[['λ = 100 nm','0','100%'],['λ = 50 nm','0','100%']],
  hmdiam:[['4.5 MJ/m³','0','330'],['3.0 MJ/m³','0','330']],
