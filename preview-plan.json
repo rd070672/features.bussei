@@ -548,9 +548,11 @@
           "材料を作り替えずに、どう学習させるのか"
         ],
         "articles": [
-          "memory-fading-memory"
+          "memory-fading-memory",
+          "memory-nonlinear-response"
         ],
         "dates": [
+          "2027-01-01",
           "2027-01-01"
         ]
       }

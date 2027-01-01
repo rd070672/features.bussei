@@ -1,0 +1,237 @@
+{
+  "summary": [
+    "同じ明るさで二度光ったか、途中で強さが変わったか。光の到着時刻をそろえ、電場を重ねてから電流に変えると、九通りの信号の見え方が変わります。",
+    "Did the brightness change between two flashes? Align the pulses in time and combine their fields before measuring the current to see nine signals in a new way."
+  ],
+  "sources": {
+    "passive": [
+      "https://www.nature.com/articles/ncomms4541",
+      "K. Vandoorne et al., Experimental demonstration of reservoir computing on a silicon photonics chip, Nature Communications 5, 3541 (2014), Figs. 1, 2 and 5."
+    ],
+    "diode": [
+      "https://www.hamamatsu.com/eu/en/news/featured-products_and_technologies/2024/photodiodes-exposed-unlocking-the-characteristics-of-these-crucial-sensors.html",
+      "Hamamatsu Photonics, Photodiodes explained, operating principle and linearity of Si photodiodes (2024), Fig. 5."
+    ],
+    "dambre": [
+      "https://doi.org/10.1038/srep00514",
+      "J. Dambre et al., Information Processing Capacity of Dynamical Systems, Scientific Reports 2, 514 (2012)."
+    ],
+    "loop": [
+      "https://www.nature.com/articles/s41467-025-67983-z",
+      "A. Aadhi et al., Scalable photonic reservoir computing for parallel machine learning tasks, Nature Communications 17, 1225 (2026, online 31 December 2025), Fig. 2."
+    ],
+    "link": [
+      "https://www.nature.com/articles/s41566-026-01968-2",
+      "R. Van Assche et al., Real-time optical signal equalization with a silicon photonic spatially distributed reservoir computer, Nature Photonics 20, 1062–1069 (2026)."
+    ],
+    "input": [
+      "https://doi.org/10.1002/aelm.202500866",
+      "R. Daniels et al., On the Role of Preprocessing and Memristor Dynamics in Reservoir Computing for Image Classification, Advanced Electronic Materials (2026)."
+    ],
+    "ion": [
+      "https://www.tus.ac.jp/today/archive/20230602_1436.html",
+      "Tokyo University of Science, A high-performance transistor using lithium-ion redox reactions, dual reservoir demonstration (2023, in Japanese)."
+    ],
+    "tune": [
+      "https://www.nature.com/articles/s41598-026-39410-w",
+      "A cascaded interferometer-microresonator structure for photonic reservoir computing, Scientific Reports (2026), numerical analysis."
+    ]
+  },
+  "ja": [
+    "## 最後はどれも暗くなる",
+    "照明が二度光って消える。最初は弱く、次は強く光ったのか。それとも二度とも同じ強さだったのか。光が消えた後に撮った写真はどれも真っ暗だ。では、消える直前に受光器が出した一つの電流を残しておけば、二度の光り方を見分けられるだろうか。",
+    "少し光を遅らせる仕掛けがあれば、先に来た光を後の光と同じ時刻に受光器へ届けられる。そのとき二つの光が互いを打ち消すようにしておく。強さが同じなら暗くなり、どちらかが強ければ余った分が見える。光が強くなった場合も、弱くなった場合も、変化があれば明るくなる。この一見簡単な判定に、信号を足し合わせるだけではできない計算が潜んでいる。{passive link}",
+    "## 九通りを一本の直線で分けてみる",
+    "例をはっきりさせるため、同じレーザーから二つのパルスを作る。幅も光の振動方向もそろえる。ここでいう強弱は、光の電場が振れる幅、すなわち振幅で指定しよう。基準の振幅を1として、1、2、3の三段階を使う。二度目が終わったら、必ず入力をゼロに戻す。",
+    "この段階で、受光器で確かめるべき量がある。一度に片方だけを点灯し、振幅が1、2、3になるように光を調整したなら、対応する光パワーの比は1対4対9になる。光パワーを1対2対3に合わせた場合、振幅の比は1対2の平方根対3の平方根だ。以下の九問は前者を使う。{diode passive}",
+    "一度目の振幅をa、二度目をbと書けば、入力は九通りだ。横軸にa、縦軸にbを取って点を打つ。二度とも同じなら点は斜めの線上に並ぶ。強くなった組はその線の上、弱くなった組は下に来る。「変わった」という一つの答えを返したいのに、その仲間は対角線を挟んで両側に分かれる。",
+    "@nlgrid",
+    "二つの値に好きな係数を掛け、足した結果がある値を超えたら「変化あり」と判定してみよう。係数をw、判定の境界を決める定数をcとし、得点sが正なら変化あり、ゼロ以下なら変化なしと決める。得点がちょうどゼロになる場所が図の上で一本の直線になる。",
+    "=nllinear",
+    "方向を一つに絞れば簡単だ。二度目から一度目を引き、正なら明るくなったとすればよい。ところが弱くなった場合も拾おうとすると、正と負の両方を選び、その間のゼロだけを外す必要がある。直線を少し傾けたり、判定の境界を横にずらしたりしても、すべてを正しくは分けられない。",
+    "例えば、1から1と3から3を、どちらも正しく変化なしと判定できたとする。この二点の得点の平均はゼロ以下だ。1から3と3から1の得点を平均しても、aとbの平均がどちらも2なので、まったく同じ値になる。すると、後の二つを両方とも正の側に置くことはできない。少なくとも一つは見逃す。",
+    "同じ議論は対角線上のどの二点を選んでも成り立つ。変化なしの三点すべてを正解すれば、対角線の両側で向かい合う三組から少なくとも一点ずつ、計三つを見逃す。二点だけ正解すれば残る一点と、変化ありの少なくとも一点を誤る。変化なしの正解が一点以下なら、その時点で二つ誤っている。",
+    "つまり九通りを一度ずつ出題し、直線一本で判定する限り、最高でも七問正解だ。実際、二つの振幅の和が2.5を超えれば変化ありとすれば、1から1だけが変化なしになり、九問中七問に正解する。見かけの正解率は約78％だが、変化なしの三問のうち二問を落としている。",
+    "この制約を一つずつ確かめておこう。直線の本数を二本に増やし、対角線を挟む細い帯から出れば変化あり、としても九問を解ける。その場合は、二つの判定を組み合わせる処理が要る。ここでは受光器から出た一つの電流を、決めておいた一つの値と比べるだけにしたい。そのための変換を光で済ませられるかが問題になる。",
+    "## 一度目の光を一拍だけ待たせる",
+    "二つの値を別々に記録できる場合でさえ、いまの制約では七問が上限だった。光の回路では、そもそも異なる時刻の信号をどうやって同じ場所に持ってくるのか。導波路を使った実験から考えよう。{passive}",
+    "シリコンとその周りを囲む材料は、光の屈折率が異なる。光が横方向に広がりにくい細い道を作れば、チップの上を曲がりながら光を伝えられる。入力を二つに分け、一方を遠回りさせてから合流させる。短い道を通った二度目の光と、長い道を通った一度目の光が重なるように、道の長さの差を選ぶ。{passive link}",
+    "@nlpath",
+    "光のパルスの包絡線が進む速さを群速度と呼ぶ。真空の光速をこの群速度で割った量が群屈折率だ。これを下付きのgで区別したnで表す。同じ断面の導波路で、二つの経路の長さがΔLだけ違えば、到着時間の差は次のようになる。ここからcは真空中の光速を表す。",
+    "=nldelay",
+    "2014年にVandoorneらが報告したシリコンの光回路では、16個の節点を結ぶ導波路に長さ2 cmのらせんを使い、接続一つ当たり約280 psの遅れを作った。光速を毎秒約3億メートルとして、この長さと遅れから逆算した群屈折率は約4.2になる。真空中なら同じ時間に光が約8.4 cm進む。{passive}",
+    "ここで必要な調整は二種類ある。パルスの山全体が重なるように到着時刻を合わせる作業と、山の中で細かく振動する光の電場を逆向きに合わせる作業だ。前者は群速度で決まり、後者には光の波長や導波路の実効屈折率が効く。時間がそろっても、一方の電場が上を向くときに他方も上を向けば、二つは強め合ってしまう。{passive link}",
+    "入力全体を時間順に追うと、合流点にはまず短い経路を来た一度目の光だけが届く。次に二つが重なり、最後は長い経路を来た二度目だけが通る。読みたいのは真ん中の時間帯だ。これを選んで電流を記録しておく。すべての光が去った後に初めて電流計のスイッチを入れても、変化は読み取れない。",
+    "## 電場を足した後で二乗する",
+    "二つの光の進む向きと偏光をそろえ、位相をちょうど半周期ずらせたとしよう。合流した一方の出力で、電場の振幅はaからbを引いた値に比例する。途中で二つに分けたり、曲がり角で少し光を失ったりする分は、両経路で等しくなるよう調整し、共通の係数にまとめておく。",
+    "この光をフォトダイオードで受ける。半導体が適切なエネルギーの光子を吸収すると、電子が伝導帯に励起され、価電子帯には正孔が残る。内部の電場が電子と正孔を逆向きに運び、外部回路で電流が読める。波長が同じで、飽和しない範囲なら、入射する光パワーを二倍にすると、毎秒生まれて回収される電荷もほぼ二倍になる。{diode}",
+    "では、受光器は線形なのか。光パワーに対しては、その通りだ。一方、光の電場と磁場が運ぶエネルギーの流れを一周期にわたって平均すると、同じ伝わり方の光では電場の振幅の二乗に比例する。振幅が二倍ならパワーは四倍になる。入力を何で表すかによって、線形かどうかの答えが変わる。{diode passive}",
+    "暗いときの電流を引き、振幅の差が1のときに流れる電流で割った値をyとしよう。位相が合ったとき、読み出しは次のようになる。",
+    "=nlsquare",
+    "@nlmix",
+    "右辺で目を引くのが、二つの時刻の振幅を掛け合わせた項だ。1から3なら、二乗した値の和は10、そこから6を引いて4が残る。3から1でも4になる。3から3では18から18を引いてゼロだ。二度の光を別々の受光器で測って電流を足すと、最後の例では18のままになる。光を重ねてから検出するか、検出後に電流を足すかで、得られる情報が変わる。{passive}",
+    "この読み値に対して、0.5を超えたら変化ありと判定しよう。同じ振幅ならゼロ、違っていれば最小でも1だ。これで九問すべてを分けられる。ただし、1から3と3から1を区別する手掛かりは失われた。順序そのものを知りたければ、片方の経路の強さも別に読んでおくなど、もう一つ観測量がいる。",
+    "## 同じ二発が同じに見えなくなるとき",
+    "実験では、ちょうど打ち消し合う位相から少しずれる。理想的な逆位相からのずれを角度φとしよう。二つの電場を、長さがaとbで向きの違う矢印と考え、その合成の長さを二乗すると、先ほどの積の項に余弦が掛かる。{passive link}",
+    "=nlphase",
+    "@nltrial",
+    "ずれを20度にしてみる。1から1では約0.12、2から2では約0.48に収まる。3から3になると約1.09で、変化がないのに境界の0.5を超える。九問中八問に正解しても、最も明るい組で誤報が起きる。同じ角度のずれが、大きい振幅ほど大きな電流のずれになるためだ。",
+    "九通りすべてに正解するには、二度とも振幅3の入力で、余った光がどれだけ小さければよいか。aとbに3を入れると、読み値は1から余弦を引いた値の18倍になる。これが0.5以下ならよい。余弦が35/36以上、角度で言えば逆位相からのずれが約13.5度以内という条件が得られる。異なる二発の読み値は、この範囲ではもちろん、位相がさらにずれても1を下回らない。",
+    "しかも、判定の境界を上げればいつでも救えるとは限らない。30度ずれたとき、3から3の読み値は約2.41になる。1から2の読み値は約1.54だ。変化のない方が、変化のある方よりも大きい。電流の大小だけを使い、一定値を超えたら変化ありとする方針では、二つを同時に正しく判定できない。",
+    "この例では同じレーザーから来た光が、合流するまで位相の関係を保つことも仮定した。位相が測定中にばらばらに変われば、余弦を含む項は平均してゼロに近づく。二度光る照明をそのまま眺めて、いつでもこの干渉が使えるわけではない。光源から受光までの条件をそろえる必要がある。{passive link}",
+    "## 非線形性は装置のどこにあるか",
+    "Vandoorneらの実験で光が通ったのは、受動的なシリコンの回路だった。光の電場は線形な重ね合わせに従って進み、検出器で振幅の二乗が電気信号に変わる。研究チームは計算機上でも、光の複素振幅に線形な演算だけを施して読む場合を調べた。二つの時刻のビットが異なるかを判定する成績は、検出器の非線形性を使ったときに比べて大きく低下した。{passive}",
+    "同じ働きを、別の場所に持たせることもできる。光を入れる段階で変調器の応答を利用する設計もあれば、イオンが出入りする薄膜を使い、電圧に対して非線形に変わる電子電流とイオン電流を読む設計もある。どの材料がどの計算を担ったのかを知るには、入力を作るところから出力を判定するところまでたどる必要がある。{tune ion}",
+    "入力側の工夫が効く例に、Danielsらのメモリスタを使った画像分類の研究がある。画素を時間順に電圧へ置き換える方法に加え、画素の間の関係を先に計算してから入力する方法を調べた。もし二度の光を比べる前に、変化したかどうかを電子回路で求めて光の強さに変換してしまえば、今回の問題は受光器に届く前に解けてしまう。前処理の寄与を知るには、同じ変換をした信号を素子を通さずに判定する場合と比べる。{input}",
+    "@nltable",
+    "Aadhiらは光が周回する回路に4,000ビットの擬似乱数列を送り、複数の時刻に含まれる1の個数が偶数か奇数かを見分けさせた。報告された識別精度は、2ビットでは100％、3ビットでは97％、4ビットでは80％だった。扱う時刻が増えた場合には、半導体光増幅器の利得などを変え、非線形な応答の寄与を強めることが役立った。{loop}",
+    "一方、2026年にVan Asscheらが発表した光通信の実験では、光ファイバーを通る間に形が崩れた毎秒280億ビットの信号を、シリコンの回路で実時間に補正した。ある時刻の信号に隣のビットの影響が混じる。そこから送り出した値を読み直すため、複数の経路を経た光を組み合わせ、最後のフォトダイオードの非線形性を使った。{link}",
+    "こうした実験と、九問の全問正解は性格が違う。九問は想定した振幅をすべて書き出し、雑音のない計算で答えが一致したものだ。実験に移すなら、九通りを無作為な順序で何度も流し、別の日に取った記録にも同じ境界を適用してみたい。変化の見逃しと、変化のないときの誤報を分けて数えれば、位相のずれに弱い条件が見つけやすい。",
+    "九問の例では、非線形性が役立った場所を特定できる。過去の光を残すのは経路の長さ、別の時刻の情報を積にするのは光の干渉と検出だ。二つがそろってようやく、最後にはどれも暗くなる光から変化を読み取れた。では、光の通り道をいくつも作る代わりに、一枚の磁性薄膜の中に異なる履歴を残すことはできるだろうか。"
+  ],
+  "en": [
+    "## Every sequence ends in darkness",
+    "A light flashes twice and goes out. Was the first flash dim and the second bright, or were both equally bright? A photograph taken after the light goes out looks black either way. Could one current reading, recorded just before the light disappears, tell the two cases apart?",
+    "Delay some of the light and the first flash can reach the detector at the same time as the second. Arrange for the two waves to cancel. Equal flashes give a dark output. If one is stronger, some light gets through. A change in either direction makes the output brighter. Hidden in this simple decision is a calculation that adding signals alone cannot perform.{passive link}",
+    "## Can one straight line separate nine cases?",
+    "Generate two pulses from the same laser with equal widths and the same polarization. Specify their levels by the amplitude of the optical electric field. Use three possible amplitudes, 1, 2 and 3 in units of a reference amplitude. After the second pulse the input always returns to zero.",
+    "Here is an important calibration check. Send one pulse at a time. For field amplitudes of 1, 2 and 3, the corresponding optical powers should be in the ratio 1 to 4 to 9. Setting the powers to 1, 2 and 3 would give amplitudes of 1, the square root of 2 and the square root of 3. We will use the first calibration.{diode passive}",
+    "Write a for the first amplitude and b for the second. Plot the nine possibilities with a on the horizontal axis and b on the vertical. Equal pulses fall on the diagonal. Rising pairs lie above it and falling pairs below. The points we want to label as changes form two groups on opposite sides of the diagonal.",
+    "@nlgrid",
+    "Multiply the two readings by any weights w and add a constant c to set the decision boundary. Assign a positive score s to a change and a zero or negative score to no change. The points where the score is zero form a straight line.",
+    "=nllinear",
+    "Detecting one direction is easy. Subtract the first amplitude from the second and a positive sign tells us the light got brighter. To include dimming we want both positive and negative differences while excluding zero in between. No tilt or shift of a single straight line can make all these decisions correctly.",
+    "Suppose we correctly label both 1 followed by 1 and 3 followed by 3 as unchanged. Their mean score is nonpositive. The mean score for 1 followed by 3 and 3 followed by 1 is exactly the same because the means of a and b are both 2. The latter two scores cannot both be positive. We miss at least one change.",
+    "The argument works for any two points on the diagonal. Get all three unchanged cases right and we miss at least one change in each of three distinct pairs across the diagonal. Get only two right and we miss the third plus at least one change. Get one or fewer right and we already have at least two errors.",
+    "With one presentation per case and a single straight boundary, the best possible score is seven out of nine. We can attain it by reporting a change whenever the sum of the amplitudes exceeds 2.5. Only the pair 1 and 1 is called unchanged. About 78% accuracy conceals two errors among the three unchanged cases.",
+    "The restriction matters. Two lines enclosing a narrow strip around the diagonal would let us label every point outside the strip as a change. That takes a combination of two decisions. We would like to compare a single detector current with one preset threshold. Could light itself perform the transformation we need?",
+    "## Making the first pulse wait",
+    "Seven was the limit under that rule even with both readings available. In an optical circuit, how can signals from different times reach the same place together? Consider a waveguide experiment.{passive}",
+    "Silicon and its surroundings have different refractive indices. A narrow path that confines the light laterally can guide it around bends on a chip. Split the input and send one copy on a detour before recombining them. Choose a path difference that brings the second pulse on the short path into overlap with the first pulse on the long path.{passive link}",
+    "@nlpath",
+    "The speed of the pulse envelope is the group velocity. The vacuum speed of light divided by this velocity is the group index, written n with subscript g. For waveguides with the same cross section and a length difference ΔL, the arrival time difference follows. From here, c denotes the vacuum speed of light.",
+    "=nldelay",
+    "In a silicon circuit reported in 2014, Vandoorne and colleagues used 2 cm spirals between the nodes of a 16-node network. Each connection introduced a delay of about 280 ps. Using a vacuum speed of about 300 million meters per second, we infer a group index of about 4.2. In vacuum the light would travel about 8.4 cm in that time.{passive}",
+    "Two alignments matter. The pulse envelopes must overlap in time, and the rapidly oscillating electric fields inside them must point in opposite directions. Group velocity sets the first condition. The optical wavelength and effective index of the waveguide enter the second. Even coincident pulses reinforce each other if their electric fields point in the same direction.{passive link}",
+    "Follow the whole sequence through the combiner. The first pulse on the short path arrives alone, then two pulses overlap, and finally the second pulse on the long path arrives alone. Record the current in the middle time slot. A meter switched on only after all the light has passed would miss the comparison.",
+    "## Add the fields, then square",
+    "Suppose the light has the same propagation direction and polarization at the output and a phase difference of exactly half a cycle. The signed field at one output port is proportional to a minus b. Balance the losses from splitting and bending in the two arms so we can absorb them into a common coefficient.",
+    "A photodiode receives this light. When a semiconductor absorbs a photon of suitable energy, an electron can enter the conduction band, leaving a hole in the valence band. An internal field sweeps the charges in opposite directions, producing a measurable current. At a fixed wavelength below saturation, doubling the optical power roughly doubles the charge collected per second.{diode}",
+    "Is the detector linear? With respect to optical power, yes. But the energy flux carried by the electric and magnetic fields, averaged over a cycle for a given optical mode, is proportional to the square of the electric field amplitude. Doubling that amplitude quadruples the power. Linearity depends on what quantity we call the input.{diode passive}",
+    "Subtract the dark current and divide by the current for a unit difference in amplitude at ideal phase alignment. Call the normalized output y. At this alignment we have the following relation.",
+    "=nlsquare",
+    "@nlmix",
+    "The key term multiplies amplitudes from different times. For a change from 1 to 3 the sum of squares is 10. Subtract 6 to get 4. A change from 3 to 1 also gives 4. Two pulses of amplitude 3 give 18 minus 18, or zero. Detect the pulses separately and add the currents instead, and the last case stays at 18. Combining light before detection gives access to different information from adding currents afterwards.{passive}",
+    "Report a change if the reading exceeds 0.5. Equal amplitudes give zero, and different amplitudes give at least one. All nine cases are now separable. We have lost the distinction between a rise from 1 to 3 and a fall from 3 to 1. To recover order itself, we need another observation such as the power in one arm.",
+    "## When identical pulses look different",
+    "In an experiment the phase will stray from perfect cancellation. Let φ be the deviation from the ideal phase difference of half a cycle. Draw the two fields as arrows of lengths a and b at an angle to one another. Squaring the length of their vector sum brings a cosine into the product term.{passive link}",
+    "=nlphase",
+    "@nltrial",
+    "Try a 20 degree offset. Two pulses of amplitude 1 give about 0.12, and two of amplitude 2 give about 0.48. Two pulses of amplitude 3 give about 1.09, above the threshold of 0.5 even though the input stayed the same. A score of eight out of nine hides a false alarm for the brightest pair. The same phase error produces a larger current error at higher amplitudes.",
+    "How little light must remain from two pulses of amplitude 3 to get all nine right? Setting both a and b to 3 gives 18 times one minus the cosine. This must stay at or below 0.5. The cosine must therefore be at least 35/36, allowing about 13.5 degrees of deviation from perfect cancellation. Any two unequal amplitudes in our set give at least one, even for larger phase errors.",
+    "Raising the threshold will not always help. At a 30 degree offset, two pulses of amplitude 3 give about 2.41. A change from 1 to 2 gives about 1.54. The unchanged pair now produces the larger reading. No single upper threshold that declares a change above it can classify both correctly.",
+    "We also assumed that light from the same laser preserves a definite phase relationship up to recombination. If the relative phase wanders randomly through a full cycle during detection, the cosine term averages toward zero. Using this effect with a flashing light requires control of the optical path from source to detector.{passive link}",
+    "## Where in the instrument is the nonlinearity?",
+    "The silicon network in the experiment by Vandoorne and colleagues was passive. Optical fields propagated by linear superposition. Detection converted squared amplitudes into electrical signals. The team also simulated a readout operating linearly on the complex optical amplitudes. Its performance on deciding whether bits from two times differed fell sharply relative to the nonlinear detector readout.{passive}",
+    "A transformation can occur elsewhere. Some optical designs exploit the response of a modulator at the input. In films that exchange ions, both electronic and ionic currents can respond nonlinearly to voltage. To identify the computation a material performs, follow the signal all the way from encoding to the final decision.{tune ion}",
+    "Daniels and colleagues studied the contribution of input processing to image classification with memristors. They considered computing relations among pixels before applying a sequence of pulses as well as encoding pixel values directly. If an electronic circuit decided whether the flashes differed and encoded the answer in the light, our problem would be solved before the detector saw it. A useful control is to apply the same preprocessing and classify the result while bypassing the device.{input}",
+    "@nltable",
+    "Aadhi and colleagues sent a pseudorandom sequence of 4,000 bits into an optical loop. The task was to decide whether the number of ones over several time steps was odd or even. Reported accuracies were 100% for two bits, 97% for three and 80% for four. For longer histories it helped to tune the semiconductor optical amplifier gain and other settings to increase the nonlinear contribution.{loop}",
+    "In 2026, Van Assche and colleagues reported real-time equalization of a 28 Gbit/s optical signal distorted in fiber. Neighboring bits influence the signal in a given time slot. Their silicon circuit combined light arriving over multiple paths and used the nonlinearity of the final photodiode to help recover the transmitted values.{link}",
+    "Our perfect score on nine cases has a different meaning. We enumerated the allowed amplitudes and checked them in a noiseless calculation. An experiment could present the nine cases repeatedly in random order and apply the same threshold to a recording made on a different day. Counting misses and false alarms separately would reveal which inputs are most vulnerable to phase drift.",
+    "In our example the path length preserves the earlier light. Interference and detection produce the product of values from different times. Together they reveal a change in sequences that all end in darkness. Could a single magnetic film preserve different histories without building an array of optical paths?"
+  ],
+  "figures": {
+    "nlgrid": {
+      "kind": "diagram",
+      "title": [
+        "変化なしの三点を両側から挟む",
+        "Changes lie on both sides of the diagonal"
+      ],
+      "caption": [
+        "縦は二度目、横は一度目の振幅。白抜きの三点は変化なし。点線は振幅が等しい位置を結ぶ案内線。",
+        "Horizontal and vertical coordinates give the first and second field amplitudes. Open circles mark equal pulses. The dashed line guides the eye."
+      ],
+      "refs": "dambre passive"
+    },
+    "nlpath": {
+      "kind": "diagram",
+      "title": [
+        "短い道と長い道を重ねる",
+        "The long path delays the first pulse"
+      ],
+      "caption": [
+        "模式図。緑は一度目、紫は二度目。長い経路の一度目と短い経路の二度目が真ん中の時間帯で重なる。",
+        "The first pulse is green and the second purple. The first on the long path meets the second on the short path in the middle time slot."
+      ],
+      "refs": "passive link"
+    },
+    "nlmix": {
+      "kind": "diagram",
+      "title": [
+        "受光の前後で足し算を比べる",
+        "Adding before and after detection"
+      ],
+      "caption": [
+        "振幅3の光を二度送った計算例。上は一方の出力ポートで完全に打ち消し合う場合。下は二つを独立に検出。共通の係数は省略。",
+        "Illustrative pair of amplitude 3. Top, perfect cancellation at one port. Bottom, separate detectors. Common scale factors omitted."
+      ],
+      "refs": "diode passive"
+    },
+    "nltrial": {
+      "kind": "trial",
+      "title": [
+        "位相をずらすとどの組で誤るか",
+        "Which pairs fail as the phase drifts?"
+      ],
+      "caption": [
+        "逆位相からのずれを変える。境界を0.5に固定した独自の試算。3と3の値が最初に境界を超える。正解率は全九通りを等しく数える。",
+        "Phase offset from perfect cancellation. The threshold is fixed at 0.5. The pair (3, 3) crosses it first. Each of the nine illustrative cases counts equally."
+      ],
+      "refs": "passive link",
+      "args": [
+        "ずれ（度）|Offset (degrees)",
+        0,
+        45,
+        1,
+        20
+      ]
+    },
+    "nltable": {
+      "kind": "table",
+      "title": [
+        "何ビット分の信号を組み合わせるか",
+        "How many time steps can the device combine?"
+      ],
+      "caption": [
+        "Aadhiらの図2。1の個数の偶奇を判定した検証結果。光増幅器や減衰器の設定は課題で異なる。九通りの計算例とは別の実験。",
+        "Validation results for parity in Fig. 2 of Aadhi and colleagues. Amplifier and attenuator settings vary by task. This experiment is separate from the nine-pair example."
+      ],
+      "refs": "loop",
+      "args": [
+        [
+          "ビット数|Bits in window",
+          "識別精度|Accuracy",
+          "誤りの割合|Error fraction"
+        ],
+        [
+          [
+            "2",
+            "100%",
+            "0%"
+          ],
+          [
+            "3",
+            "97%",
+            "3%"
+          ],
+          [
+            "4",
+            "80%",
+            "20%"
+          ]
+        ]
+      ]
+    }
+  }
+}

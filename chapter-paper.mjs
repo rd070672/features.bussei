@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ nllinear:i('s')+eq+sub('w',1)+i('a')+plus+sub('w',2)+i('b')+plus+i('c'),
+ nldelay:i('Δ')+i('t')+eq+frac(sub('n','g')+i('Δ')+i('L'),i('c')),
+ nlsquare:i('y')+eq+sq(br(i('a')+minus+i('b')))+eq+sq(i('a'))+plus+sq(i('b'))+minus+two+i('a')+i('b'),
+ nlphase:i('y')+eq+sq(i('a'))+plus+sq(i('b'))+minus+two+i('a')+i('b')+i('cos')+i('φ'),
  fmdecay:frac(i('d')+i('x'),i('d')+i('t'))+eq+minus+frac(i('x'),i('τ')),
  fmexp:i('x')+br(i('t'))+eq+sub('x',0)+exp(minus+frac(i('t'),i('τ'))),
  fmstep:sub('x','n')+eq+i('a')+'<msub>'+i('x')+row(i('n')+minus+one)+'</msub>'+plus+sub('u','n')+o(',')+i('a')+eq+exp(minus+frac(i('Δ'),i('τ'))),
@@ -279,6 +283,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ nltrial:[['3 → 3','0','6'],['正解率|Accuracy','0','100%']],
  fmtrial:[['1回前|One back','0','0.25'],['3回前|Three back','0','0.25']],
  fvscale:[['独立|Independent','0','50 pp'],['ρ = 0.04','0','50 pp']],
  stwindow:[['+1.2 V','0','1 ms'],['−1.2 V','0','1 ms']],

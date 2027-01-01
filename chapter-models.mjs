@@ -9,6 +9,12 @@ function improvement(mean,sd,best){
 export function reading(id,v){
  const pct=x=>x.toFixed(1)+'%'
  switch(id){
+  case 'nltrial':{
+   const c=Math.cos(v*Math.PI/180),y=18*(1-c)
+   let hits=0
+   for(let a=1;a<=3;a++)for(let b=1;b<=3;b++)if((a*a+b*b-2*a*b*c>.5)===(a!==b))hits++
+   return [[v+'°',y.toFixed(2),hits+' / 9  ('+(100*hits/9).toFixed(1)+'%)'],[100*y/6,100*hits/9]]
+  }
   case 'fmtrial':{
    const r=Math.exp(-2*v),a=[r*(1-r),r**3*(1-r)]
    return [[v.toFixed(2),...a.map(x=>x.toFixed(4))],a.map(x=>x*400)]

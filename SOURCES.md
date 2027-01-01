@@ -2142,3 +2142,18 @@ Tumaら図2のパルス条件、Pedrettiらの実測手順、Zhouら著者稿図
 - [S. K. Shim et al., Monolithic three-dimensionally integrated memristor-thin-film transistor for electrically programmable multimode reservoir computing, Nature Communications 17, 11306 (2026).](https://www.nature.com/articles/s41467-026-78364-5)
 
 DuらのFig. 1の条件を参照し、指数緩和を仮定。現入力を含めた単一状態からの二乗相関を独立入力の等比級数より導出。TiOxは刺激間隔、Shimらは20 pF時の放電時定数を記載。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第10章 第2節　非線形な応答があると、なぜ信号を区別できるのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/nonlinear-response/) ／ [English](https://features.bussei.jp/en/memory/nonlinear-response/)
+
+- [K. Vandoorne et al., Experimental demonstration of reservoir computing on a silicon photonics chip, Nature Communications 5, 3541 (2014), Figs. 1, 2 and 5.](https://www.nature.com/articles/ncomms4541)
+- [Hamamatsu Photonics, Photodiodes explained, operating principle and linearity of Si photodiodes (2024), Fig. 5.](https://www.hamamatsu.com/eu/en/news/featured-products_and_technologies/2024/photodiodes-exposed-unlocking-the-characteristics-of-these-crucial-sensors.html)
+- [J. Dambre et al., Information Processing Capacity of Dynamical Systems, Scientific Reports 2, 514 (2012).](https://doi.org/10.1038/srep00514)
+- [A. Aadhi et al., Scalable photonic reservoir computing for parallel machine learning tasks, Nature Communications 17, 1225 (2026, online 31 December 2025), Fig. 2.](https://www.nature.com/articles/s41467-025-67983-z)
+- [R. Van Assche et al., Real-time optical signal equalization with a silicon photonic spatially distributed reservoir computer, Nature Photonics 20, 1062–1069 (2026).](https://www.nature.com/articles/s41566-026-01968-2)
+- [R. Daniels et al., On the Role of Preprocessing and Memristor Dynamics in Reservoir Computing for Image Classification, Advanced Electronic Materials (2026).](https://doi.org/10.1002/aelm.202500866)
+- [Tokyo University of Science, A high-performance transistor using lithium-ion redox reactions, dual reservoir demonstration (2023, in Japanese).](https://www.tus.ac.jp/today/archive/20230602_1436.html)
+- [A cascaded interferometer-microresonator structure for photonic reservoir computing, Scientific Reports (2026), numerical analysis.](https://www.nature.com/articles/s41598-026-39410-w)
+
+同一偏光・同一波形を仮定し、振幅1、2、3の全9組を等重みで比較。逆位相からのずれで余弦項を再計算。Aadhiらの検証時の報告値から誤りの割合を算出。 原著の図表は転載せず、模式図と試算を独自に作成した。

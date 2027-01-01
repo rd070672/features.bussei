@@ -1645,7 +1645,30 @@ function fmMix(c){
  })+label(215,201,c('直前の状態の半分が残る','Half of the previous state remains'),navy,16)
 }
 
+function nlGrid(c){
+ return arrow(50,200,50,13)+arrow(50,200,257,200)+label(29,25,'b',navy,18)+label(259,222,'a',navy,18)+line(62,190,238,14,navy,1.6,guide)+
+ series(3,j=>label(92+j*56,223,j+1)+label(30,165-j*56,j+1))+
+ series(9,k=>{
+  const j=k%3,l=Math.floor(k/3),x=92+j*56,y=160-l*56
+  return j===l?dot(x,y,12,navy)+dot(x,y,8,'#fff'):dot(x,y,11,j<l?sea:warm)
+ })+series(3,j=>dot(279,60+j*46,9,[sea,navy,warm][j])+(j===1?dot(279,106,6,'#fff'):'')+label(297,66+j*46,[c('強くなる','Rise'),c('同じ','Same'),c('弱くなる','Fall')][j],navy,16,'start'))
+}
+function nlPath(c){
+ return label(214,23,c('一拍分の遅れ','One interval of delay'),navy,17)+arrow(12,92,81,92,navy,3)+path('M84 92H344M84 92V45H344V92',navy,4)+dot(84,92,7,sea)+dot(344,92,7,navy)+arrow(345,92,415,92)+
+ box(190,34,26,22,sea,3)+label(203,51,'1','#fff',16)+box(190,81,26,22,purple,3)+label(203,98,'2','#fff',16)+
+ box(238,125,62,89,'#e0e8f6',4)+series(2,k=>label(110,155+43*k,k?c('長い道','Long path'):c('短い道','Short path'),navy,16,'end')+line(128,150+43*k,397,150+43*k,'#90a4b9',1.5)+
+ series(2,j=>box(157+(j+k)*92,135+43*k,40,29,j?purple:sea,4)+label(177+(j+k)*92,155+43*k,j+1,'#fff',16)))+arrow(129,223,400,223,navy,2)+label(265,244,c('到着時刻','Arrival time'),navy,15)
+}
+function nlMix(c){
+ const det=(x,y)=>box(x,y,62,34,navy)+label(x+31,y+22,c('検出','Read'),'#fff',16)
+ return label(21,25,c('光を先に重ねる','Combine the light first'),navy,17,'start')+arrow(20,60,84,60,sea,4)+label(54,49,'3',sea,15)+arrow(160,60,96,60,purple,4)+label(129,49,'−3',purple,15)+label(186,66,'= 0',navy,18)+arrow(216,60,250,60)+det(256,43)+arrow(323,60,369,60)+label(392,67,'0',warm,20)+
+ line(15,94,414,94,'#cdd8e4',1.5)+label(21,120,c('電流を後で足す','Add the currents after detection'),navy,17,'start')+
+ series(2,j=>label(38,154+40*j,j?'−3':'3',j?purple:sea,16)+arrow(64,149+40*j,105,149+40*j)+det(110,132+40*j)+arrow(177,149+40*j,220,149+40*j)+label(245,155+40*j,'9',navy,17)+line(263,149+40*j,303,169,navy,2.4))+
+ dot(308,169,16,navy)+label(308,175,'+','#fff',18)+arrow(327,169,365,169)+label(392,176,'18',warm,20)
+}
+
 const views={
+ nlgrid:[nlGrid,244],nlpath:[nlPath,250],nlmix:[nlMix,219],
  fmoxide:[fmOxide,232],fmcurve:[fmCurve,274],fmmix:[fmMix,220],
  fvfirst:[fvFirst,270],fvraster:[fvRaster,193],fvaxes:[fvAxes,234],
  stbundle:[stBundle,268],stpulse:[stPulse,270],stpatch:[stPatch,219],

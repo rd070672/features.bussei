@@ -808,5 +808,10 @@
     ["fig-fmoxide","電流がゆっくり元に戻る理由を探ります。","Trace the slow return of the read current."],
     ["fig-fmmix","違う入力列が同じ電流を生む例を追います。","Follow two input sequences that give the same final current."],
     ["fig-fmtrial","刺激の間隔を変えて復元精度を比べます。","Compare recall at different pulse intervals."]
+  ],
+  "memory/nonlinear-response": [
+    ["fig-nlgrid","一本の直線で九通りを分けられるか考えます。","Try to separate nine pulse pairs with a single line."],
+    ["fig-nlpath","光路の長さで二つの光の時刻をそろえます。","Use a path delay to bring two pulses together."],
+    ["fig-nltrial","位相のずれが生む誤報を数えます。","Count false alarms caused by phase errors."]
   ]
 }
