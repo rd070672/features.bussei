@@ -805,9 +805,9 @@
     ["fig-fvaxes","共通の揺れを二群の差で消せる条件を調べます。","See when subtraction removes shared noise."]
   ],
   "memory/fading-memory": [
-    ["fig-fmoxide","電流がゆっくり元に戻る理由を探ります。","Trace the slow return of the read current."],
-    ["fig-fmmix","違う入力列が同じ電流を生む例を追います。","Follow two input sequences that give the same final current."],
-    ["fig-fmtrial","刺激の間隔を変えて復元精度を比べます。","Compare recall at different pulse intervals."]
+    ["fig-fmoxide","酸素空孔の拡散とともに、電流が元の値に戻る過程を追います。","Trace the slow return of the read current."],
+    ["fig-fmmix","異なる二つの入力列で、最後の電流が同じになる例を示します。","Follow two input sequences that give the same final current."],
+    ["fig-fmtrial","刺激の間隔を変えて、1回前と3回前の復元精度を比べます。","Compare recall at different pulse intervals."]
   ],
   "memory/nonlinear-response": [
     ["fig-nlgrid","一本の直線で九通りを分けられるか考えます。","Try to separate nine pulse pairs with a single line."],
