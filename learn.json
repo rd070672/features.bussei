@@ -683,5 +683,10 @@
     ["fig-hfox","酸素のずれが打ち消し合う並びを見分けます。","Which arrangements of oxygen cancel the polarization?"],
     ["fig-hfshare","結晶粒の割合から膜の分極を見積もります。","Estimate the polarization of a film from the fraction of polar grains."],
     ["fig-hfthin","薄くすると有利な組成も変わるのでしょうか。","Does the best composition change as the film gets thinner?"]
+  ],
+  "memory/feram": [
+    ["fig-frcell","分極を反転させた後、誰が元に戻すのでしょうか。","What restores the original polarization after a read?"],
+    ["fig-frpulse","電流の波形から反転した電荷を見積もります。","Estimate the switching charge from two current traces."],
+    ["fig-frcap","配線の容量で判定の余裕はどう変わるでしょうか。","How does line capacitance affect the margin for deciding a bit?"]
   ]
 }

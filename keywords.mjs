@@ -130,6 +130,7 @@ memory/3d-nand chips semiconductors interfaces data
 memory/nand-flash semiconductors data chips interfaces
 memory/flash-retention chips semiconductors interfaces data
 memory/ferroelectric-hafnia chips semiconductors interfaces data
+memory/feram chips semiconductors interfaces data
 memory/introduction semiconductors interfaces data imaging
 industry/introduction interfaces failure data
 industry/formability steel mechanics structure

@@ -1,0 +1,256 @@
+{
+  "summary": [
+    "一度読むと、1を記録した膜は0と同じ向きになります。それでも同じデータを二度読める理由を、電流の波形と回路の動きから追います。",
+    "Reading a one can leave a film pointing the same way as a zero. Follow the current and the circuit to see how the same record can be read twice."
+  ],
+  "sources": {
+    "logger": [
+      "https://www.ramxeed.com/jp/faq/",
+      "RAMXEED「FAQ」FeRAMの用途、書き換え",
+      "RAMXEED · FeRAM FAQ, data logging and updates (Japanese)"
+    ],
+    "pzt": [
+      "https://www.ramxeed.com/jp/tech-column/features-of-feram/",
+      "RAMXEED「FeRAMの特徴と原理、基本動作について」図1–8",
+      "RAMXEED · FeRAM principles and basic operation, Figs. 1–8 (Japanese)"
+    ],
+    "okuno": [
+      "https://doi.org/10.1109/JEDS.2021.3129279",
+      "J. Okuno et al. · 1T1C FeRAM Memory Array Based on Ferroelectric HZO With Capacitor Under Bitline, IEEE Journal of the Electron Devices Society (2021), Figs. 3, 4, 6, 10–12"
+    ],
+    "pund": [
+      "https://doi.org/10.1002/smtd.202100781",
+      "O. Kwon et al. · Quantitative Local Probing of Polarization with Application on HfO₂-Based Thin Films, Small Methods (2021), Fig. 1a"
+    ],
+    "charge": [
+      "https://doi.org/10.1109/IMW59701.2024.10536946",
+      "O. Billoint et al. · Charge-based Sense Demonstration in 1T-1C HZO FeRAM Arrays to Overcome CBL-induced Bank Size Limitations, IEEE IMW (2024), abstract"
+    ],
+    "leti": [
+      "https://archive.vlsisymposium.org/26web/wp-content/uploads/2026/05/VLSI26_Program_Finalv2.pdf#page=57",
+      "CEA-Leti · Engineering 3D HZO ferroelectric capacitors to scale down 22nm embedded FeRAM, IEEE/JSAP VLSI Symposium (2026), T9.4, p. 56"
+    ],
+    "release": [
+      "https://www.cea.fr/cea-tech/leti/english/Documents/Press/CEA-Leti_VLSI%20NR_FINAL_12.06.26.pdf#page=1",
+      "CEA-Leti · CEA-Leti Scales Ferroelectric RAM to 22nm Node, 15 June 2026, 3D capacitor diameter and aspect ratio"
+    ],
+    "wake": [
+      "https://doi.org/10.1016/j.actamat.2024.120590",
+      "I. Margolin et al. · Structural changes during wake-up and polarization switching in a ferroelectric Hf₀.₅Zr₀.₅O₂ film, Acta Materialia 284, 120590 (2025), in situ diffraction and conclusions"
+    ],
+    "fat": [
+      "https://doi.org/10.1002/aelm.202300877",
+      "Z. Zhang et al. · Phase Transformation Driven by Oxygen Vacancy Redistribution as the Mechanism of Ferroelectric Hf₀.₅Zr₀.₅O₂ Fatigue, Advanced Electronic Materials (2024), Figs. 1, 2 and 4"
+    ],
+    "chip": [
+      "https://doi.org/10.23919/VLSITechnologyandCir65189.2025.11074853",
+      "Huawei · 1T1C 3D HZO FeRAM with High Retention (>125 °C) and High Endurance (>1E13) for Embedded Nonvolatile Memory Application, VLSI Symposium (2025), T6-5, abstract"
+    ],
+    "test": [
+      "https://www.vlsisymposium.org/wp-content/uploads/EN09_Technical-Tip-Sheet-VLSI-2025_EN_fin-1.pdf#page=6",
+      "IEEE/JSAP · Technical Highlights from the 2025 Symposium on VLSI Technology and Circuits, T6-5, test conditions"
+    ],
+    "shift": [
+      "https://doi.org/10.1103/PhysRevB.81.174110",
+      "A. Al-Zein et al. · Zr-shift at the origin of the exceptional piezoelectric properties of PbZr₀.₅₂Ti₀.₄₈O₃, Physical Review B 81, 174110 (2010), abstract"
+    ]
+  },
+  "ja": [
+    "## 同じ記録を二度読めるのはなぜか",
+    "停電から復帰した計測器が、最後に保存した測定番号を読む。操作画面を開くと、もう一度同じ番号が表示される。記録が電源を切っても残るなら、何度でも読めるのは当然だと思える。ところが強誘電体メモリ、FeRAMで広く使われてきた読み方では、一度読むと、あるビットは判定の途中で元の値を失ってしまう。計測器のデータログにも使われるメモリで、こんな読み方をしてよいのだろうか。{logger pzt okuno}",
+    "記録が電源を切っても残ることと、電圧をかけて読んだときに残ることは、別の性質だ。強誘電体には、電圧を切った後も正と負の電荷の中心がずれたままになる性質がある。このずれによる分極の向きを、上向きか下向きかで覚えておく。十分に強い電界をかけると、その電界に沿うように分極が反転する。{pzt okuno}",
+    "ラムシードが製品の動作説明に使っている強誘電体は、チタン酸ジルコン酸鉛、略してPZTだ。酸素に囲まれたチタンやジルコニウムの位置が周りに対してずれる。シリコンの回路に小さなセルを高密度に並べる研究では、酸化ハフニウムにジルコニウムを加えたHZOも使われる。原子の並びは違っても、同じ向きの電圧をかけたとき、初めの分極の向きによって電極に出入りする電荷が違う点は共通している。{pzt shift okuno}",
+    "## 読むために、いったん同じ向きにする",
+    "強誘電体の薄膜を二枚の電極で挟むと、一個のコンデンサになる。これに一個の選択用トランジスタをつないだのが1T1C型のセルだ。トランジスタのスイッチを入れる線をワード線、信号を受ける線をビット線と呼ぶ。コンデンサのもう一方の電極につながり、読み出し用の電圧を加えるのがプレート線だ。図では、プレート線を下側に描いた。{pzt okuno}",
+    "@frcell",
+    "ここからは奥野らの試作回路に合わせて、上向きを0、下向きを1とする。どちらに0を割り当てるかは回路の決め事だ。最初にビット線の電圧をゼロにしておき、電源から切り離す。選んだセルをビット線につないで下のプレート線の電圧を上げると、薄膜には上向きの電界がかかる。{okuno}",
+    "0を書いたセルでは、分極はすでに上を向いている。電圧の変化に応じて電極に電荷が移るが、大きく向きを変える必要はない。1のセルでは、下を向いていた分極が上を向く。すると上面には、それまでと逆の符号の電荷が現れる。これを打ち消す電極の電荷も符号を変えるため、外の回路を通る電荷が余分に必要になる。{okuno pund}",
+    "反転が終われば、どちらのセルも上向きだ。違いが現れるのは、そこに至るまでにどれだけの電荷が移ったかである。ここで読み出しを止めて同じ電圧をもう一度かけるとどうなるか。初めに1だったセルからも、今度は0と同じだけしか電荷が出てこない。{okuno}",
+    "## 電流の山は、高さよりも面積を読む",
+    "反転に伴う電荷だけを取り出すために、まず単独のコンデンサで実験しよう。下向きにそろえた後、上向きの電界を作る電圧パルスを二度続けて加える。一度目に分極が反転しきれば、二度目には同じ電圧の変化に対する応答だけが残る。下の図では、一度目にだけ重なる電流の山を探してほしい。{pund}",
+    "@frpulse",
+    "時刻tでの一度目の電流をI₁、二度目をI₂とし、二つの波形の立ち上がりをそろえる。時刻0からTまで、同じ区間で電流の差を積分すると、反転に伴う電荷の見積もりΔQが得られる。電流の正の向きは、反転による山が上に出るように選んだ。{pund}",
+    "=frint",
+    "1 µAが1 ns流れると、移る電荷は10⁻¹⁵クーロン、つまり1 fCだ。図のように差が底辺10 ns、高さ6 µAの三角形なら、面積は30 fCになる。高さが半分でも幅が二倍なら、最後まで待って得られる電荷は同じだ。反対に、読み出し回路が途中で判定を始めれば、遅れて流れた分はその判定には間に合わない。",
+    "電圧に応じた通常の充放電や絶縁膜を通る漏れ電流が、二度とも同じなら差し引ける。欠陥に電子が捕まって二度目の電流が変わったり、最初のパルスで一部しか反転しなかったりすると、差にはその影響も残る。正と負の両方でこの比較をするPUND法は、材料の応答を調べるためのものだ。実際のメモリが一ビットを読むたびに四回のパルスを送るわけではない。{pund okuno}",
+    "## 電荷を受け取る線にも容量がある",
+    "電圧をゼロに戻しても残る分極の大きさをPᵣとする。電極に垂直な成分がマイナスPᵣからプラスPᵣまで変わるなら、変化は片側の二倍だ。分極は単位面積あたりの電荷に相当する。強誘電体と電極が向き合う面積をAとすると、全体が反転したときに電極を通る余分な電荷の大きさは、理想的には次の量になる。{okuno}",
+    "=frdq",
+    "奥野らは窒化チタンの間にHZOを挟み、500 ℃で熱処理した大きな試験用コンデンサで、2Pᵣとして約40 µC/cm²を得た。これを面積0.40 µm²の小さなセルにもそのまま使えると仮定してみよう。1 cm²は1億 µm²だから、40 µC/cm²は1 µm²あたり400 fC。面積を掛けると160 fCだ。{okuno}",
+    "これを受け取る一本のビット線には、いくつものセルの選択用トランジスタがつながっている。隣の配線や基板との間にも電荷がたまる。同じ電荷を受け取っても、容量が大きな線ほど電圧は上がりにくい。線の容量をC、二つの状態を読んだときに生じる線の電圧の差をΔVとする。セル自身の容量を無視し、反転で移る電荷の全量が線に渡ると仮定した見積もりが次の式だ。{okuno charge}",
+    "=frline",
+    "下の操作図では電荷を160 fCに固定した。線の容量を変えながら、二つの値の真ん中に判定の基準を置いたとき、片方の値から基準までの余裕がどれだけあるかを見てほしい。",
+    "@frcap",
+    "奥野らが試作した世代の回路の計算に使った250 fFなら、電圧差は0.64 V。真ん中の基準までは0.32 Vだ。容量を倍にすれば、どちらも半分になる。では、この見積もりを試作チップでどう確かめるのか。小さな電圧を直接測ろうと探針をつなげば、その探針の容量まで加わってしまう。{okuno}",
+    "## 基準の電圧を少しずつずらす",
+    "そこで、セルの信号を基準電圧と比較する回路、センスアンプを測定器として使う。あらかじめ1を書いて、低い基準電圧で読めば、ほとんどのセルで信号の方が大きい。読むごとに元の値を復元しながら基準を少しずつ上げると、信号の小さいセルから順に判定がひっくり返る。半数がひっくり返る電圧が、1の信号の中央値だ。0でも同じように測れば、二つの中央値の差が分かる。{okuno}",
+    "奥野らはこの方法で、64キロビットの配列を2.5 V、動作時間100 nsの条件で調べた。コンデンサの面積を1.0 µm²から0.40 µm²まで四通りに変えると、最も小さいものでも二つの中央値の差は0.41 Vを超えた。どちらの分布も標準偏差は20 mV未満だった。中央値が離れていることと、一つの値を書いたときのばらつきが小さいことは、別々に確かめられる。{okuno}",
+    "先ほどの0.64 Vは、実測と同じく数百mVの信号になることまでは説明する。論文にある「0.41 Vを超える」という記述を、ちょうど0.41 Vと読んで差を計算することはできない。そもそもビット線の電圧が上がると、その分だけコンデンサの両端に残る電圧は下がる。反転が進むほど、次の部分を反転させる電界が弱くなる。{okuno}",
+    "この点で、単独の膜に決めた電圧を加え続ける測定と、電荷を受け取って電圧が動く配線をつないだ測定は違う。セルの容量も考慮した著者らの回路計算では、面積0.10 µm²でも差は100 mVを超えると予想された。ここは同じ配列で実際に測った最小の面積の四分の一であり、測定と予測の境目に注意したい。{okuno}",
+    "電圧の変化を小さく保ったまま、流れた電荷を別のコンデンサに受ける読み方もある。2024年にビロワンらは、増幅器の出力から入力へつないだ容量に電荷を積分する方式を、16〜256キロビットのHZOの配列で試した。二つの信号の中央値の差は最大約1 Vで、配列の規模を変えてもほとんど変わらなかった。電荷をどこで電圧に変えるかを選び直せば、長い配線の影響を小さくできる。{charge}",
+    "## 上から見た面積で割ると、なぜ千を超えるか",
+    "配線を工夫する一方で、セルを小さくしても、反転に使える面積を大きく取る方法がある。2026年6月にフランスのCEA-Letiが発表した立体コンデンサでは、2Pᵣに1,100 µC/cm²という値が記されている。先ほどの平らな膜の約40に比べると桁が違う。HZOの中で動く原子の距離が、そんなに大きくなったのだろうか。{leti release okuno}",
+    "@frcyl",
+    "研究チームが電荷を割ったのは、コンデンサを真上から見たときの占有面積だ。円筒の直径をd、高さをhとする。側面を切って広げると、横の長さは円周、縦は高さの長方形になる。側面の面積を上から見た円の面積で割った倍率Rは、次のように直径と高さだけで決まる。",
+    "=frratio",
+    "直径60 nm、高さが直径の17倍なら、側面だけで円の68倍になる。1,100を68で割ると、側面の単位面積あたりでは約16 µC/cm²だ。内外の電極で直径が異なることや、底の面積を無視した概算だが、分母を変えるだけで値の見え方が大きく変わる。{leti release}",
+    "信号に戻してみよう。発表の占有面積0.0028 µm²を1,100 µC/cm²に掛けると、両状態の電荷の差は約31 fC。初めの三角形の面積とほぼ同じになる。先ほどの250 fFの配線にすべて渡せるとすれば約0.12 Vだ。ただしこの配線は別の研究の仮定で、CEA-Letiが測った読み出し電圧ではない。{leti okuno}",
+    "同じ発表の中にも二種類の面積が出てくる。実際にトランジスタと組み合わせて並べたセルと、さらに深くしたコンデンサを分けて読もう。{leti release}",
+    "@frarray",
+    "1.3 Vで動作を確かめた配列は、高さと直径の比がおよそ4のコンデンサを使ったものだ。トランジスタを含む一ビットの面積は0.047 µm²。比が17の試作で測ったのは、厚さ7 nmのHZOを使ったコンデンサの特性だ。0.0028 µm²で一ビットの回路全体が収まったと考えると、同じチップに入るビット数を過大に見積もってしまう。{leti release}",
+    "## 反転を繰り返すと、信号がいったん大きくなる",
+    "ここまで、初めから同じ量の分極が毎回反転すると考えてきた。実際のHZOには、電圧の正負を交互に切り替えているうちに、初めより反転する分極が増える膜がある。初期活性化、あるいはウェイクアップと呼ばれる。これに対して、さらに繰り返した後で反転できる分が減るのが疲労だ。{wake fat}",
+    "分極が大きくなれば、強誘電性の結晶が新しく増えたと考えたくなる。マルゴリンらは、厚さ10 nmのHZOに電界をかけながら、放射光の細いX線で回折を測った。すでにある直方晶の中で、022という面からの回折に対応する領域が減り、分極の軸が膜に垂直を向く002の領域が増えた。{wake}",
+    "この試料では、結晶の軸の向きが切り替わって電極に効く分が増えるという解釈が、正方晶から直方晶への変化よりもよく測定を説明した。逆にCEA-Letiの深いコンデンサでは、初期活性化を経ずに使えると報告された。同じHZOの名前から、初めに何回の反転が必要かは決められない。{wake leti}",
+    "疲労にも、電圧のかけ方で戻る部分と戻らない部分がある。チャンらは正負を切り替える周波数を1 Hzから1 MHzへ上げ、分極が減ったところで低い周波数からやり直す試験を繰り返した。分極は一部戻るものの、同じ手順を七回たどるうちに、初めを下回るところで落ち着いた。{fat}",
+    "酸素原子が抜けた場所を酸素空孔という。電荷を帯びた空孔が電界で移動し、向きの違う領域の境目が動きにくくなれば、短い時間に反転できる量が減る。空孔の配置が変われば回復もあり得る。一方、個々のコンデンサをX線で調べると、直方晶に対する非極性の単斜晶の回折強度比が増えていた。著者らは、戻りにくい成分には結晶構造の変化も関わると考えた。{fat}",
+    "## 読んだ1を、誰が書き戻すのか",
+    "初めの計測器に戻ろう。奥野らの回路では、1の分極を反転させた電流がビット線を充電し、その電圧が基準を上回る。センスアンプは差を増幅し、1という判定を保持する。この時点で薄膜は0と同じ向きだが、読み出した値はすでに回路に移っている。{okuno}",
+    "ビット線を高い電圧に保ったまま、下のプレート線をゼロに下げると、今度は下向きの電界がかかる。これで1が書き戻される。最初が0なら、判定後のビット線もゼロに下がり、分極は上向きのまま残る。外から一回の読み出しに見える間に、元の向きを復元するところまでが済む。だから同じ測定番号を二度読める。{okuno}",
+    "読み出しで分極が動くなら、耐久試験では読み出しも数えたい。2025年のファーウェイの32メガビット試作では、書き込み1,000億回、読み出し10兆回と125 ℃の加熱試験を経ても、二つの信号の間に200 mVを超える差が残ったと報告された。読み出す値によって反転の回数は変わる。二つの操作回数を足しても、ある場所の分極が向きを変えた回数にはならない。{chip test okuno}",
+    "次に確かめたいのは、同じ回数だけ0を読む組と、1を読んでは戻す組で、電流の山の面積と二つの電圧分布がどう変わるかだ。面積は変わらず電圧差だけが縮めば、配線や判定時刻も点検したい。では、電界を弱めて向きを変えずに、隣のトランジスタの電流から分極を読めばどうだろう。その電流の変化は、本当に分極だけが生んだものだろうか。"
+  ],
+  "en": [
+    "## How can you read the same record twice?",
+    "A measuring instrument restarts after a power cut and reads the number of the last measurement it saved. When you open the control panel, the same number appears again. If the record survived a power cut, surely you can read it as often as you like. Yet a widely used way of reading ferroelectric RAM, or FeRAM, causes some bits to lose their original value during the read itself. How can a memory used for logging instrument data work this way?{logger pzt okuno}",
+    "Surviving a power cut and surviving a read voltage are two different properties. In a ferroelectric, the centres of positive and negative charge can remain offset after the voltage is removed. We store a bit in the direction of the resulting polarization, up or down. A sufficiently strong opposing electric field reverses that direction.{pzt okuno}",
+    "RAMXEED explains the operation of its products using lead zirconate titanate, or PZT. Titanium and zirconium atoms surrounded by oxygen shift relative to their neighbours. Researchers packing small cells into silicon circuits also use zirconium-doped hafnium oxide, or HZO. The atomic arrangements differ. In both materials the charge exchanged with an electrode under a given voltage depends on the initial polarization direction.{pzt shift okuno}",
+    "## Read by bringing both states into alignment",
+    "Sandwich a ferroelectric film between two electrodes and you have a capacitor. Add a transistor to select it and you have a one-transistor, one-capacitor cell, abbreviated 1T1C. The word line turns the transistor on. The bit line receives the signal. The plate line connects to the other electrode and supplies the read pulse. It is at the bottom in the drawing.{pzt okuno}",
+    "@frcell",
+    "Following the prototype built by Okuno and colleagues, we will call up zero and down one. Which direction gets the label zero is a circuit convention. First set the bit line to zero volts and disconnect the source that held it there. Connect the selected cell to the bit line and raise the voltage on the plate line below. That creates an upward field in the film.{okuno}",
+    "In a cell storing zero the polarization already points up. Charge still moves as the voltage changes, but there is no need for a large reorientation. In a cell storing one the polarization flips from down to up. The bound charge on the upper surface changes sign. The electrode charge screening it must change sign too, so extra charge flows through the external circuit.{okuno pund}",
+    "Once switching is complete both cells point up. The difference lies in how much charge moved along the way. Stop the read here and apply the same voltage again. This time even the cell that originally held one delivers only as much charge as a zero.{okuno}",
+    "## The area under a current peak counts",
+    "To isolate the charge associated with reversal, start with a single capacitor. Set its polarization down, then apply two successive voltage pulses that produce an upward field. If the first pulse completes the reversal, the second gives just the background response to the same voltage change. Look for the extra current peak on the first pulse in the drawing.{pund}",
+    "@frpulse",
+    "Let I₁ and I₂ be the currents at time t on the first and second pulses. Align the rising edges of the pulses. Integrating the current difference over the same interval from zero to T gives an estimate ΔQ of the switching charge. We have chosen the positive current direction to make the switching peak point up.{pund}",
+    "=frint",
+    "A current of 1 µA lasting 1 ns transfers 10⁻¹⁵ coulomb, or 1 fC. The triangular difference in the diagram has a base of 10 ns and a height of 6 µA, giving 30 fC. A peak half as high and twice as wide would transfer the same charge if we waited to the end. If the circuit makes its decision partway through, the charge that arrives later cannot help with that decision.",
+    "Ordinary charging currents and leakage through the insulator cancel if they repeat exactly. Electrons trapped by defects can change the second current, and the first pulse may switch only part of the film. Both effects enter the difference. Making this comparison in both polarities gives the positive-up-negative-down test, or PUND, for characterizing materials. A working memory can read a bit without sending all four pulses.{pund okuno}",
+    "## The wire that receives the charge has capacitance too",
+    "Let Pᵣ be the magnitude of the polarization that remains at zero voltage. A change in its normal component from minus Pᵣ to plus Pᵣ spans twice that magnitude. Polarization has units of charge per area. For an area A where the ferroelectric faces the electrode, the ideal extra charge exchanged on complete reversal is as follows.{okuno}",
+    "=frdq",
+    "Okuno and colleagues measured about 40 µC/cm² for 2Pᵣ in a large test capacitor made of HZO between titanium nitride electrodes and annealed at 500 °C. Suppose it carries over to a small cell of 0.40 µm². Since one square centimetre contains a hundred million square micrometres, 40 µC/cm² works out to 400 fC per square micrometre. Multiplying by the area gives 160 fC.{okuno}",
+    "Many access transistors share a bit line. The line also stores charge relative to neighbouring wires and the substrate. A given charge raises the voltage less on a line of larger capacitance. Let C be the line capacitance and ΔV the difference between the line voltages produced by the two states. For a first estimate, neglect the cell's own capacitance and let all the switching charge reach the line.{okuno charge}",
+    "=frline",
+    "The slider holds the charge at 160 fC. Vary the line capacitance and watch the margin from either signal to a reference set halfway between them.",
+    "@frcap",
+    "At 250 fF, the value used in modelling the prototype technology, the voltage difference is 0.64 V. That leaves 0.32 V to the midpoint. Doubling the capacitance halves both numbers. How could we check the estimate on a chip? Touching a probe to the line to measure the small voltage would add the capacitance of the probe itself.{okuno}",
+    "## Sweep the reference voltage",
+    "Use the sense amplifier itself as a measuring instrument. This circuit compares the cell signal with a reference voltage. Write ones and read with a low reference. In almost every cell the signal will be higher. Raise the reference in steps, restoring the data after each read. Cells with the smallest signals change their verdict first. The voltage where half the verdicts have changed is the median signal for a one. Repeat with zeros to get the separation of the two medians.{okuno}",
+    "Okuno and colleagues tested a 64-kilobit array this way at 2.5 V with an operation time of 100 ns. They tried four capacitor areas from 1.0 down to 0.40 µm². Even the smallest gave more than 0.41 V between the medians. The standard deviation of each distribution was below 20 mV. We can check both the separation of the centres and the scatter among cells storing the same value.{okuno}",
+    "Our estimate of 0.64 V puts the signal on the right scale of hundreds of millivolts. The paper gives a lower bound of 0.41 V, so we cannot use exactly 0.41 V to calculate a prediction error. There is feedback too. As the bit-line voltage rises, less voltage remains across the capacitor. The further switching proceeds, the weaker the field driving the next region to switch.{okuno}",
+    "That is a crucial difference between holding a fixed voltage across an isolated film and connecting it to a line whose voltage changes as charge arrives. The authors included the cell capacitance in their circuit calculations and predicted more than 100 mV even at 0.10 µm². This prediction extends to a quarter of the smallest area they tested in the array.{okuno}",
+    "Another approach keeps the line voltage nearly constant and collects charge on a separate capacitor. In 2024 Billoint and colleagues tested HZO arrays from 16 to 256 kilobits with a capacitor connected from amplifier output to input to integrate the charge. The separation between the median signals reached about 1 V and was nearly independent of array size. Choosing where to convert charge to voltage can reduce the effect of a long wire.{charge}",
+    "## Why does the figure exceed a thousand when viewed from above?",
+    "There is also a way to keep a large switching area as cells shrink. In June 2026 CEA-Leti in France reported 1,100 µC/cm² for 2Pᵣ in a three-dimensional capacitor. That dwarfs the value of about 40 for the planar film. Did atoms in the HZO really move so much further?{leti release okuno}",
+    "@frcyl",
+    "The researchers divided the charge by the footprint, the area seen from above. Let d be the cylinder diameter and h its height. Cut the side open and unroll it. The result is a rectangle as wide as the circumference and as tall as the cylinder. The ratio R of its area to the circular footprint depends only on diameter and height.",
+    "=frratio",
+    "For a diameter of 60 nm and a height 17 times that diameter, the side alone has 68 times the area of the circle. Dividing 1,100 by 68 gives about 16 µC/cm² per unit sidewall area. This rough calculation neglects the bottom and the different diameters of the inner and outer electrodes. It shows just how much the choice of denominator matters.{leti release}",
+    "Now recover the signal. Multiplying 1,100 µC/cm² by the reported footprint of 0.0028 µm² gives about 31 fC between states, close to the area of our triangular peak. If all of that reached the 250 fF line used earlier, the difference would be about 0.12 V. The line is borrowed from a separate study. CEA-Leti did not report that voltage for this capacitor.{leti okuno}",
+    "Two kinds of area appear in the same announcement. Keep the array of cells with transistors separate from the experiment with a much deeper capacitor.{leti release}",
+    "@frarray",
+    "The array demonstrated at 1.3 V used capacitors with a height-to-diameter ratio of about four. One bit including the transistor occupied 0.047 µm². For the ratio of 17, the team characterized capacitors with 7 nm HZO. Treating 0.0028 µm² as the area of the entire bit circuit would overestimate the number of bits that fit on a chip.{leti release}",
+    "## When repeated reversals make the signal grow at first",
+    "We have assumed that the same amount of polarization switches every time from the first cycle onwards. In some HZO films more polarization switches after a series of alternating voltage pulses. This initial activation is called wake-up. The decline in switchable polarization that can follow further cycling is called fatigue.{wake fat}",
+    "An increase in polarization might suggest that new ferroelectric crystals have formed. Margolin and colleagues followed diffraction from a 10 nm HZO film under an electric field using a fine synchrotron X-ray beam. Within the existing orthorhombic phase, the fraction of domains associated with the 022 reflection fell while that of 002 domains with their polar axis pointing out of the plane rose.{wake}",
+    "A reorientation of the crystal axes that makes more polarization visible at the electrodes explained these observations better than a transformation from tetragonal to orthorhombic. CEA-Leti, meanwhile, reported that its deep capacitors worked without wake-up. The material name HZO alone cannot tell us how many conditioning cycles a device needs.{wake leti}",
+    "Some of the signal lost to fatigue can be recovered by changing the voltage sequence. Zhang and colleagues increased the frequency of bipolar cycling from 1 Hz to 1 MHz and restarted at low frequency when the polarization fell. The signal partially recovered, but over seven repetitions of this sequence it settled well below the original level.{fat}",
+    "A missing oxygen atom leaves an oxygen vacancy. If charged vacancies migrate under the field and hinder the motion of boundaries between regions of different polarization, less material can switch in a short time. A change in vacancy distribution could allow recovery. X-ray measurements on individual capacitors also showed a rising ratio of nonpolar monoclinic to orthorhombic diffraction intensity. The authors associated the less recoverable component with a change of crystal structure as well.{fat}",
+    "## Who writes the one back?",
+    "Return to the instrument. In the circuit used by Okuno and colleagues, the switching current from a one charges the bit line above the reference. The sense amplifier amplifies the difference and holds the verdict, one. Although the film now points the same way as a zero, the information has already moved into the circuit.{okuno}",
+    "Hold the bit line high and lower the plate line beneath the film to zero. The field now points down and the one is restored. For an original zero, the bit line falls to zero after sensing and the polarization stays up. What looks from outside like a single read includes restoring the original direction. That is why the instrument can read the same number twice.{okuno}",
+    "If a read can move the polarization, endurance tests should count reads too. In 2025 Huawei reported a signal separation above 200 mV in a 32-megabit prototype after tests involving 100 billion writes, ten trillion reads and a bake at 125 °C. The number of reversals depends on which value is read. Adding the read and write counts cannot tell us how many times polarization reversed at a particular site.{chip test okuno}",
+    "For the next experiment, compare a group repeatedly reading zeros with one reading and restoring ones the same number of times. Track the current peak area and both voltage distributions. If the voltage gap alone shrinks, check the wiring and decision time too. Could we lower the field and read the polarization through a neighbouring transistor without reversing it? And could we be sure that polarization alone changed that current?"
+  ],
+  "figures": {
+    "frcell": {
+      "kind": "diagram",
+      "title": [
+        "1を読んで、同じ1を書き戻す",
+        "Read a one and put it back"
+      ],
+      "caption": [
+        "BLはビット線、PLはプレート線、WLは選択用のワード線。Hは高い電圧。中央ではBLの電圧が上がる。膜の矢印は分極を表す。",
+        "BL is the bit line, PL the plate line and WL the word line controlling selection. H denotes a high voltage. BL rises in the middle panel. Arrows in the film show polarization."
+      ],
+      "refs": "pzt okuno"
+    },
+    "frpulse": {
+      "kind": "diagram",
+      "title": [
+        "二つの電流の間にある電荷",
+        "Charge between the two current traces"
+      ],
+      "caption": [
+        "同じ電圧を二度かけ、立ち上がりを重ねた模式図。一定の背景電流の上に三角形の反転電流を仮定した。薄橙の面積は30 fC。実測波形ではない。",
+        "Two identical pulses aligned at their leading edges. A triangular switching current is assumed on a constant background. The shaded area is 30 fC. These are illustrative traces."
+      ],
+      "refs": "pund"
+    },
+    "frcap": {
+      "kind": "trial",
+      "title": [
+        "同じ電荷を違う容量で受ける",
+        "Same charge, different line capacitance"
+      ],
+      "args": [
+        "ビット線の容量|Bit-line capacitance",
+        100,
+        500,
+        10,
+        250
+      ],
+      "caption": [
+        "反転電荷160 fC、基準は両信号の中点。セル容量、信号のばらつき、増幅器のずれを無視した計算で、実測の読み出し余裕とは異なる。",
+        "Assume 160 fC and a midpoint reference. This estimate neglects cell capacitance, spread and amplifier offset. It gives an ideal margin."
+      ],
+      "refs": "okuno"
+    },
+    "frcyl": {
+      "kind": "diagram",
+      "title": [
+        "円筒の側面を切って開く",
+        "Unroll the side of the cylinder"
+      ],
+      "caption": [
+        "上から見た直径dの円と、広げたときの横幅πdを比較。高さhは短く描いた。側面だけに一様に強誘電体がある円筒で概算する。",
+        "Compare the circle of diameter d with the unrolled width πd. Height h is compressed. The model assumes a uniform ferroelectric on the sidewall only."
+      ],
+      "refs": "leti release"
+    },
+    "frarray": {
+      "kind": "table",
+      "title": [
+        "一ビットとコンデンサの占有面積",
+        "Bit-cell and capacitor footprints"
+      ],
+      "args": [
+        [
+          "対象|Structure",
+          "1ビット|Bit cell",
+          "コンデンサ|Capacitor"
+        ],
+        [
+          [
+            "配列 4∶1|Array 4∶1",
+            "0.047",
+            "0.0078"
+          ],
+          [
+            "素子 17∶1|Device 17∶1",
+            "未記載|Not given",
+            "0.0028"
+          ]
+        ]
+      ],
+      "caption": [
+        "CEA-Leti、2026年。面積の単位はµm²。比は高さと直径の比。4対1は配列を1.3 Vで動作、17対1はコンデンサを1.5 Vで評価。後者のセル面積は要旨に記載がない。",
+        "CEA-Leti, 2026. Areas in µm². Ratios give height over diameter. The 4:1 array operated at 1.3 V. The 17:1 capacitor was tested at 1.5 V. The abstract gives no bit-cell area for the latter."
+      ],
+      "refs": "leti release"
+    }
+  }
+}

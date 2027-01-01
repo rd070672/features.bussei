@@ -1727,3 +1727,22 @@ WCを支える結合相の広がりと塑性変形を、焼結、き裂の両面
 - [O. Kwon et al. · Quantitative Local Probing of Polarization with Application on HfO₂-Based Thin Films, Small Methods (2021), Fig. 1a](https://doi.org/10.1002/smtd.202100781)
 
 図1はGaoらの極性層だけを抜粋した概念図。式1は同論文Methodsの変位とボルン有効電荷による近似（式番号なし）。図2は34 cos 60°＝17。図3は34fmを計算。f＝0/0.5/0.59/1でm＝1なら0/17/20.06/34、m＝0.8なら0/13.6/16.048/27.2 µC/cm²。17±2では自発分極の幅のみ反映。9視野の面積率を体積率と同一視しない。図4はKimらの結果の要約。Δγ＝0.030 J/m²は仮定で、5/3 nmで6/10 MJ/m³。図5はOnayaらの図2と本文の値。面間隔2.96×0.43＋3.01×0.57＝2.9885 Å。成膜、熱処理、測定を区別。 原著の図表は転載せず、模式図と試算を独自に作成した。
+
+## 第7回　第3章 第2節　FeRAMは、分極の向きをどう電荷に変えて読むのか（2027-01-01確認）
+
+[日本語](https://features.bussei.jp/memory/feram/) ／ [English](https://features.bussei.jp/en/memory/feram/)
+
+- [RAMXEED「FAQ」FeRAMの用途、書き換え](https://www.ramxeed.com/jp/faq/)
+- [RAMXEED「FeRAMの特徴と原理、基本動作について」図1–8](https://www.ramxeed.com/jp/tech-column/features-of-feram/)
+- [J. Okuno et al. · 1T1C FeRAM Memory Array Based on Ferroelectric HZO With Capacitor Under Bitline, IEEE Journal of the Electron Devices Society (2021), Figs. 3, 4, 6, 10–12](https://doi.org/10.1109/JEDS.2021.3129279)
+- [O. Kwon et al. · Quantitative Local Probing of Polarization with Application on HfO₂-Based Thin Films, Small Methods (2021), Fig. 1a](https://doi.org/10.1002/smtd.202100781)
+- [O. Billoint et al. · Charge-based Sense Demonstration in 1T-1C HZO FeRAM Arrays to Overcome CBL-induced Bank Size Limitations, IEEE IMW (2024), abstract](https://doi.org/10.1109/IMW59701.2024.10536946)
+- [CEA-Leti · Engineering 3D HZO ferroelectric capacitors to scale down 22nm embedded FeRAM, IEEE/JSAP VLSI Symposium (2026), T9.4, p. 56](https://archive.vlsisymposium.org/26web/wp-content/uploads/2026/05/VLSI26_Program_Finalv2.pdf#page=57)
+- [CEA-Leti · CEA-Leti Scales Ferroelectric RAM to 22nm Node, 15 June 2026, 3D capacitor diameter and aspect ratio](https://www.cea.fr/cea-tech/leti/english/Documents/Press/CEA-Leti_VLSI%20NR_FINAL_12.06.26.pdf#page=1)
+- [I. Margolin et al. · Structural changes during wake-up and polarization switching in a ferroelectric Hf₀.₅Zr₀.₅O₂ film, Acta Materialia 284, 120590 (2025), in situ diffraction and conclusions](https://doi.org/10.1016/j.actamat.2024.120590)
+- [Z. Zhang et al. · Phase Transformation Driven by Oxygen Vacancy Redistribution as the Mechanism of Ferroelectric Hf₀.₅Zr₀.₅O₂ Fatigue, Advanced Electronic Materials (2024), Figs. 1, 2 and 4](https://doi.org/10.1002/aelm.202300877)
+- [Huawei · 1T1C 3D HZO FeRAM with High Retention (>125 °C) and High Endurance (>1E13) for Embedded Nonvolatile Memory Application, VLSI Symposium (2025), T6-5, abstract](https://doi.org/10.23919/VLSITechnologyandCir65189.2025.11074853)
+- [IEEE/JSAP · Technical Highlights from the 2025 Symposium on VLSI Technology and Circuits, T6-5, test conditions](https://www.vlsisymposium.org/wp-content/uploads/EN09_Technical-Tip-Sheet-VLSI-2025_EN_fin-1.pdf#page=6)
+- [A. Al-Zein et al. · Zr-shift at the origin of the exceptional piezoelectric properties of PbZr₀.₅₂Ti₀.₄₈O₃, Physical Review B 81, 174110 (2010), abstract](https://doi.org/10.1103/PhysRevB.81.174110)
+
+図1はOkunoらの図3〜4の回路動作を簡略化。図2は10 ns×6 µA÷2＝30 fCの仮想例。式1はPUNDの電流差の積分。図3は大面積素子の2Pr≈40 µC/cm²を0.4 µm²へ仮定して160 fC。100/250/300/500 fFで差1.6/0.64/0.533/0.32 V、余裕は半分。0.41 V超は同論文図10、11の下限表現。図4・5はT9.4。d＝60 nm、h/d＝17、側面比68。占有面積規格化の1,100 µC/cm²×0.0028 µm²＝30.8 fC。別の回路の容量なら30.8÷250＝0.1232 V。初期活性化と疲労は別試料、T6-5はアレイの試験回数。 原著の図表は転載せず、模式図と試算を独自に作成した。

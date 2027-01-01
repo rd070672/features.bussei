@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ frint:i('Δ')+i('Q')+o('≈')+'<msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup>'+br(sub('I',1)+minus+sub('I',2))+'<mi mathvariant="normal">d</mi>'+i('t'),
+ frdq:i('Δ')+i('Q')+eq+two+sub('P','r')+i('A'),
+ frline:i('Δ')+i('V')+o('≈')+frac(i('Δ')+i('Q'),i('C')),
+ frratio:i('R')+eq+frac(i('π')+i('d')+i('h'),i('π')+sq(br(frac(i('d'),two))))+eq+frac(n(4)+i('h'),i('d')),
  hfborn:sub('P','s')+o('≈')+frac(i('e'),i('Ω'))+'<munder><mo>∑</mo><mi>i</mi></munder>'+sub('Z','i')+sub('δ','i'),
  hfproj:sub('P','⊥')+eq+sub('P','s')+'<mi mathvariant="normal">cos</mi>'+i('θ'),
  hfmean:sub('P','r')+eq+i('f')+i('m')+sub('P','s'),
@@ -171,6 +175,7 @@ export function chapterMath(id){
 }
 
 const labels={
+ frcap:[['電圧差|Voltage separation','0','1.6 V'],['基準までの余裕|Margin to midpoint','0','1.6 V']],
  hfshare:[['全て上向き|All aligned','0','34 µC/cm²'],['平均成分が80％|80% alignment','0','34 µC/cm²']],
  wearcycles:[['界面の増加分|Interface increase','0','30×'],['膜中の増加分|Bulk increase','0','30×']],
  qlcref:[['低い状態を高く|Low read as high','0','7%'],['高い状態を低く|High read as low','0','7%'],['平均|Mean','0','7%']],

@@ -875,7 +875,46 @@ function hfThin(c){
   }).join('')
 }
 
+function frCell(c){
+ const state=(j,x,down)=>{
+  const col=down?purple:sea
+  return label(x,25,[c('読む前','Before'),c('判定','Sense'),c('書き戻し','Restore')][j],navy,16)+
+   box(x-57,43,114,30,j===2?warm:pale,4)+label(x,64,j===0?'BL  0 V':j===1?'BL  ↑':'BL  H',j===2?'white':navy,15)+
+   line(x,73,x,144,navy,2.4)+line(x,93,x,122,navy,6)+line(x-11,93,x-11,122,sea,3)+
+   line(x-41,107,x-11,107,sea,2)+label(x-44,112,'WL',sea,14,'end')+
+   box(x-47,142,94,8,navy,1)+box(x-47,150,94,53,'#e8e6f6',0)+box(x-47,203,94,8,navy,1)+
+   series(3,k=>arrow(x-27+k*27,down?159:193,x-27+k*27,down?193:159,col,3))+
+   line(x,211,x,228,navy,2.4)+box(x-57,228,114,30,j===1?warm:pale,4)+
+   label(x,249,j===1?'PL  H':'PL  0 V',j===1?'white':navy,15)+
+   label(x,287,j===1?c('上向きに','Flipped'):c('下向き','Down'),col,16)
+ }
+ return state(0,71,true)+state(1,215,false)+state(2,359,true)+
+  arrow(126,176,158,176,navy,2.4)+arrow(270,176,302,176,navy,2.4)
+}
+function frPulse(c){
+ return line(54,200,406,200,navy,2)+arrow(54,202,54,24,navy,2)+label(33,25,'I',navy,17)+
+  '<path d="M92 161L222 58L352 161Z" fill="#ffdfbe"/>'+
+  path('M55 161H92L222 58L352 161H405',warm,3)+line(55,161,405,161,sea,3,guide)+
+  label(222,40,c('1回目','First pulse'),warm,17)+label(282,187,c('2回目','Second pulse'),sea,16)+
+  line(77,58,210,58,navy,1.3,guide)+arrow(83,107,83,58,navy,1.7)+arrow(83,107,83,161,navy,1.7)+
+  label(121,94,'6 µA',navy,16)+label(222,138,'30 fC',warm,18)+
+  line(92,200,92,222,navy,1.7)+line(352,200,352,222,navy,1.7)+
+  arrow(187,218,92,218,navy,1.6)+arrow(257,218,352,218,navy,1.6)+label(222,223,'10 ns',navy,16)+label(401,218,'t',navy,17)
+}
+function frCylinder(c){
+ const ellipse=(x,y,fill,col)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="32" ry="13" fill="'+fill+'" stroke="'+col+'" stroke-width="2"/>'
+ return label(86,24,c('円筒','Cylinder'),navy,17)+label(294,24,c('側面を展開','Side unrolled'),navy,17)+
+  ellipse(86,189,'#ceeae7',sea)+box(54,74,64,115,'#ceeae7',0)+line(54,74,54,189,sea,2)+line(118,74,118,189,sea,2)+
+  ellipse(86,74,'#fce1ca',warm)+line(86,87,86,201,warm,2.4,guide)+
+  line(54,49,118,49,navy,1.7)+line(54,45,54,55,navy,1.6)+line(118,45,118,55,navy,1.6)+label(132,54,'d',navy,16)+
+  arrow(128,133,176,133,navy,2.5)+box(192,74,201,115,'#ceeae7',0)+
+  path('M192 74H393V189H192Z',sea,2)+line(192,74,192,189,warm,2.4,guide)+line(393,74,393,189,warm,2.4,guide)+
+  label(293,58,'πd',navy,17)+label(409,136,'h',navy,17)+label(293,139,'πdh',sea,20)+
+  label(86,231,'π(d/2)²',warm,18)+label(293,231,c('電極と向き合う面','Facing the electrode'),sea,16)
+}
+
 const views={
+ frcell:[frCell,306],frpulse:[frPulse,252],frcyl:[frCylinder,244],
  hfox:[hfOxygen,246],hfaxis:[hfAxis,252],hfthin:[hfThin,249],
  wearwall:[wearWall,264],wearspan:[wearSpan,242],weartail:[wearTail,280],
  qlcpeaks:[qlcPeaks,250],qlcpath:[qlcPath,234],qlctail:[qlcTail,243],
