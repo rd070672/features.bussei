@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ scCoulomb:i('V')+br(i('r'))+eq+frac(sq(i('e')),n(4)+i('π')+sub('ε',0)+i('r')),scGamow:i('P')+br(i('E'))+eq+exp(minus+sqrt(frac(sub('E','G'),i('E')))),scYield:i('Y')+o('≈')+o('∫')+i('n')+br(i('z'))+sigma+br(i('E')+br(i('z')))+i('d')+i('z'),
+
  defRate:i("D")+eq+sub("D",0)+exp(minus+frac(i("Q"),i("k")+T)),
 
  qdMsd:o('⟨')+sq(i('r'))+o('⟩')+eq+n(6)+i('D')+i('t'),qdArr:i('D')+eq+sub('D',0)+exp(minus+frac(i('Q'),i('k')+T)),qdZero:sub('E',0)+eq+frac(i('ℏ'),two)+sqrt(frac(i('κ'),i('m'))),

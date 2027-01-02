@@ -1,0 +1,234 @@
+{
+  "summary": [
+    "重水素の核融合で飛び出す陽子を数え、電子の働きを探る。遮蔽エネルギーの推定値が同じ金属でも異なる理由とは。",
+    "How do proton counts reveal the effect of electrons on deuterium fusion? Even for the same metal, estimates of the screening energy differ."
+  ],
+  "ja": [
+    "## 酸素を入れると増え、炭素を入れると減ったもの",
+    "金属の板に重水素を吸わせ、加速した重水素の原子核を当てる。二つの原子核が融合して陽子が飛び出す回数を、ビームのエネルギーを切り替えて比べる。金属に酸素を少しずつ加えると、低いエネルギーでの反応が、高いエネルギーでの反応に比べて目立つようになった。炭素を加えた実験では、逆の傾向が現れた。{oxygen}",
+    "2025年にポーランドのシュチェチン大学のアガタ・コワルスカらが報告した実験だ。金属はジルコニウム。加速器から送り込む重水素の原子核のエネルギーは、8 keVと20 keVの二通りだった。研究者が知りたかったのは、原子核の周囲にいる電子が、二つの原子核の間に働く反発をどれほど和らげるかだった。{oxygen}",
+    "金属板の中で生じた核反応の数から、電子の働きが分かるというのは不思議に思える。検出器に届くのは電子ではなく、反応で生まれた陽子だ。しかも、ビームが当たる場所に重水素が増えただけでも、陽子の数は増える。どこまでが直接測った量で、どこからが電子の働きについての推定なのだろう。",
+    "## 電子が変えるのは力か、仕事か",
+    "重水素の原子核は、陽子一つと中性子一つからできている。全体で正の電気を一つ分持つので、二つの重水素の原子核を近づけるには、電気的な反発に逆らって仕事をしなければならない。周囲に電子がなければ、二つの中心の間隔を半分にするたびに、無限遠を基準とした電気的な位置エネルギーは2倍になる。",
+    "中心間距離をr、電気素量をe、真空の誘電率をε₀とすると、二つの点電荷の間のクーロンエネルギーは次の式で表せる。原子核の大きさより十分離れ、核力の影響を無視できるところを考えている。{constants}",
+    "=scCoulomb",
+    "クーロンエネルギーと距離の積は約1.44 eV·nmになる。距離が0.1 nmなら約14.4 eV、0.001 nmなら約1440 eVだ。原子の大きさほどのところから、さらに内側へ近づくにつれて、必要なエネルギーが急に大きくなる。",
+    "@scCloud",
+    "金属の中では、近くに正の電荷があると、周囲の電子の分布が変わる。負の電荷を持つ電子が集まれば、離れた場所からは正の電荷の一部が打ち消されて見える。これが電子による遮蔽だ。水素原子を一つずつ孤立させたときの電子に加え、金属の中を動き回る電子も応答できる。{alr huke}",
+    "だからといって、どの距離でも反発が同じ割合だけ弱くなるわけではない。二つの正電荷が電子の分布の広がりに比べてずっと近いところまで来ると、原子核どうしの距離をわずかに変えても、周囲の電子がつくる位置エネルギーはあまり変わらない。一方、原子核どうしの反発は距離に反比例して増し続ける。",
+    "こうした近距離での違いを、電子がない場合に比べて障壁がエネルギーでどれだけ低くなるかで表す。これを遮蔽エネルギーといい、ここでは障壁を下げる方を正としてUₑと書く。もし差がほぼ一定なら、山を低くする代わりに、入射する原子核のエネルギーをその分だけ増やしたとして、障壁の通りやすさを近似できる。{alr beam}",
+    "重要なのは、一定の高さを引くだけでは、山の斜面の傾きは変わらないことだ。力は位置エネルギーの傾きで決まる。遮蔽エネルギーが100 eVと書かれていても、近距離での反発力が何割小さくなったかを示す数字ではない。遠くからそこまで来るのに必要な仕事が、電子の応答によって変わったと考える方がよい。",
+    "## 100 eVの差がどれほど効くか",
+    "実験室で8 keVに加速した重水素の原子核を、静止した同じ質量の原子核に当てたとしよう。衝突後も二つをまとめた重心は動き続ける。互いの距離を縮めるために使えるのは、その運動を除いた残りの4 keVだ。同じ理由で、20 keVのビームでは重心系のエネルギーが10 keVになる。{beam}",
+    "ここではビームが金属に入った直後を考えている。4 keVで正面から近づくと、電子がない場合、電気的な位置エネルギーが4 keVになるところで、二つの原子核の相対運動はいったん止まる。先ほどの式で求めると、間隔は約360 fmだ。1 fmは1 nmの100万分の1にあたる。",
+    "@scTurn",
+    "仮に遮蔽エネルギーが100 eV、すなわち0.1 keVなら、電子がない状態で4.1 keVのエネルギーを持つ場合と同じ計算になり、折り返す距離は約351 fmになる。約9 fm内側へ進むが、原子核の大きさに比べれば、まだはるかに遠い。そこから先では、古典力学で越えられない障壁を量子力学のトンネル効果で通り抜ける必要がある。",
+    "障壁を通る確率がエネルギーによって大きく変わる部分だけを取り出したものを、ガモフ因子という。重心系のエネルギーをE、ガモフ因子をPと書く。式の分子にあるのは、原子核の電荷と質量で決まるガモフエネルギーだ。重水素どうしではガモフエネルギーが約986 keVになる。{constants beam}",
+    "=scGamow",
+    "この式のEを、Eに遮蔽エネルギーを足した値に置き換え、置き換える前との比をとってみる。金属の種類による差を調べるのではなく、同じ100 eVの差が、入射エネルギーによってどのように効き方を変えるかを比べるための計算だ。",
+    "@scValues",
+    "10 keVではガモフ因子が約5％増え、4 keVでは約21％増える。さらに1 keVまで下げると、倍率は約4.3倍にまで大きくなる。低いエネルギーほど電子の効果を見分けやすいと期待するのは、このためだ。",
+    "ただし、表の中央の二列を縦に読むと、もう一つのことが分かる。遮蔽を仮定した1 keVの値でも、遮蔽がない4 keVの値より100万倍以上小さい。低いエネルギーで倍率が大きくなるのは、比較するもとの値が急速に小さくなるためでもある。大きな倍率だけでは、多くの核反応が起きたとはいえない。",
+    "しかも、この表はガモフ因子の比であって、検出器に届く陽子数の比ではない。核反応の起きやすさを面積で表した反応断面積には、ガモフ因子のほかに、エネルギーによって変わる係数が掛かる。さらに、実際に原子核が通過する金属の中で何が起きるかを考えなければならない。{alr beam}",
+    "## 深さの違うところを見ている",
+    "金属板に入った重水素の原子核は、周囲の電子や原子核にエネルギーを渡しながら進む。入るときに8 keVあっても、板の中で同じエネルギーを保つわけではない。20 keVで入った原子核は平均してさらに深くまで進み、その途中で8 keVにもなる。",
+    "コワルスカらは、ジルコニウムの中でどれほどの距離を進むかを、二つの計算手法で見積もった。SRIMと呼ばれる計算では8 keVで約86 nm、20 keVで約180 nm。別の計算手法であるGeant4では、それぞれ約125 nmと約250 nmになった。実際の反応位置を直接測った値ではなく、止まるまでの平均飛程の計算値だ。{oxygen}",
+    "@scDepth",
+    "同じエネルギーで入った原子核でも、止まる場所にはばらつきがある。しかも、反応は止まったところでだけ起きるのではない。原子核が速く動いている入口付近では、一般に反応断面積が大きい。深いところに重水素がたくさんあっても、そこへ届く頃には反応しにくくなっているかもしれない。",
+    "この関係を簡単な式で表そう。表面から測った深さをz、その場所の重水素の数密度をn、そこでの重心系エネルギーに対応する断面積をσと書く。ビームは直進すると近似し、核反応がまれにしか起きないとき、入射した原子核一つあたりの反応数Yは、止まるまでの寄与を足して次のようになる。{huke beam}",
+    "=scYield",
+    "数密度の単位は1 m³あたりの個数、断面積はm²、厚さはmだ。掛け合わせれば長さの単位は消える。この式で数密度だけをどの深さでも2倍にし、エネルギーの減り方も断面積も変えなければ、反応数も2倍になる。そこには、反発を弱める効果を新たに持ち込む必要がない。",
+    "それなら、二つのエネルギーで測った反応数の比をとれば、数密度の違いは消せるだろうか。試料のどこでも同じ割合で濃くなっただけなら、その倍率は確かに消える。ところが表面近くだけが濃くなると、浅い領域の寄与が大きい測定と、深い領域まで含む測定とでは、増え方が違う。遮蔽エネルギーを変えなくても、比は変わりうる。{huke}",
+    "## 二つのエネルギーから一つの値を求める",
+    "冒頭の実験で、研究者はまず入射した原子核の数で陽子の計数を割った。ビームが強くなっただけで陽子が増えた分を除くためだ。次に、8 keVでの値を20 keVでの値で割った。高い方のエネルギーで遮蔽の影響が小さいことを利用し、低い方でどれだけ反応が増えたかを調べた。{oxygen}",
+    "@scResult",
+    "研究グループがこの比から見積もった遮蔽エネルギーは、酸素を加えた系列では約300 eVから約600 eVへ上がった。炭素の系列では約600 eVから約400 eVへ下がった。酸素と炭素を入れる前の値が既に違っている。二つの系列の出発点をそろえて、酸素と炭素にそれぞれ固有の効果が決まったかのように読むことはできない。{oxygen}",
+    "実際に、著者らは計数に伴う統計的な揺らぎだけでは説明できないばらつきがあったと記している。ビームのエネルギーを切り替えると、当たる位置が変わり、そこに含まれる重水素の密度も違っていた。さらに、時間の制約から、反応数を比べたのは二つの入射エネルギーに限られた。{oxygen}",
+    "二点から一つの値を求めることと、その値でエネルギー依存性を説明できたと確かめることは違う。例えば、二点から求めた遮蔽エネルギーを動かさずに、別のエネルギーで陽子がどれほど出るかを予測する。予測が外れたら、まず深さごとの重水素の分布や、ビームが失うエネルギーの見積もりを確かめられる。",
+    "酸素を入れたときの変化には、結晶の欠陥に電子や重水素が集まった可能性もある。実際、同じグループは先行研究で、電子の反粒子である陽電子をジルコニウムに入れている。陽電子は金属原子が抜けた空孔などに捕まりやすい。入射エネルギーを変えて異なる深さの情報を取り出し、重水素を入れた試料の表面付近で欠陥が増えたことを示唆する結果を得た。{defect}",
+    "ただし、欠陥があることと、そこで反応した重水素が600 eVに相当する遮蔽を受けていたことの間には、まだ隔たりがある。欠陥に重水素が集まるなら、先ほどの式では数密度が変わる。電子の分布が変わって障壁が低くなるなら、断面積が変わる。同じ欠陥が、式の別々の場所に効くのである。{oxygen defect}",
+    "## 遮蔽エネルギーは材料の定数か",
+    "ジルコニウムについては、もっと小さな値を報告した研究もある。2016年、コンラート・チェルスキらは、超高真空中で試料表面の汚れを管理し、25 keVを下回るビームで反応を調べた。エネルギーを下げたときの反応の増え方は、それまでの測定に比べて緩やかだった。{res}",
+    "このグループは、遮蔽とは別に、二つの重水素の原子核がつくるヘリウム4の状態が反応に寄与する可能性を検討した。衝突のエネルギーが特定の核の状態に合うと反応が起きやすくなる共鳴が、二つの重水素の原子核が相対運動のエネルギーをほとんど持たないところにあるという仮説だ。この寄与を含めた解析で見積もった遮蔽エネルギーは105 ± 15 eVだった。{res review}",
+    "この値と先ほどの約600 eVを平均しても、ジルコニウムに固有の遮蔽エネルギーが求まるわけではない。表面の状態も測定したエネルギーの数も違い、何を遮蔽以外の寄与とみなすかも異なる。105 eVの後ろに付いた不確かさが、別の反応モデルを選んだときの差まですべて含んでいるとは限らない。",
+    "2026年には、パラジウムやチタンを使い、さらに低いエネルギーまで測った研究が報告された。重心系で2.5〜6.5 keVのデータから決めた一つの遮蔽エネルギーを使って予測すると、約2 keVを下回る領域で実測とのずれが目立った。著者らは、金属の中に反応の起きやすさの違う場所が混在する可能性を提案している。{beam}",
+    "電子がどこまで反発を弱めるかという問いには、距離とエネルギーの範囲を添えて答える必要がある。数keVの衝突で陽子の数を説明できた補正を、そのまま室温で動く原子核にまで当てはめる根拠はない。ここまでの実験は、外から原子核を加速して入れたときの測定だからだ。",
+    "次に知りたいのは、ビームが当たったまさにその場所で、表面からどの深さまで、どれだけ重水素が入っていたかだ。その分布を反応数とは独立に測り、別のエネルギーでの反応数まで同じ補正で予測できれば、電子の働きについて、二点の比から一歩踏み込んだことがいえる。{huke beam}"
+  ],
+  "en": [
+    "## What rose with oxygen and fell with carbon?",
+    "Load a metal plate with deuterium and bombard it with accelerated deuterium nuclei. Switch the beam between two energies and count the protons emitted when nuclei fuse. As oxygen was added to the metal, reactions at the lower beam energy became more prominent relative to those at the higher energy. Adding carbon produced the opposite trend.{oxygen}",
+    "In this experiment reported in 2025 by Agata Kowalska and colleagues at the University of Szczecin, Poland, the metal was zirconium. The incoming deuterons had energies of 8 or 20 keV. The team wanted to know how much the electrons around two nuclei soften their electrical repulsion.{oxygen}",
+    "How can a nuclear reaction count tell us what electrons do? The detector sees protons, not electrons. Simply packing more deuterium into the beam spot would also raise the proton count. Which quantities did the researchers measure, and which did they infer?",
+    "## Do electrons change the force or the work?",
+    "A deuteron contains one proton and one neutron and carries one positive elementary charge. It takes work to bring two deuterons closer against their electrical repulsion. Without electrons, each halving of the centre-to-centre distance doubles their electrostatic potential energy relative to infinite separation.",
+    "Let r be the separation, e the elementary charge and ε₀ the vacuum permittivity. The Coulomb energy of two point charges is given below. We consider distances large compared with nuclear dimensions, where the nuclear force can be neglected.{constants}",
+    "=scCoulomb",
+    "The product of Coulomb energy and distance is about 1.44 eV·nm. At 0.1 nm the energy is about 14.4 eV. At 0.001 nm it is about 1,440 eV. The work required rises steeply as we move in from atomic dimensions.",
+    "@scCloud",
+    "In a metal, positive charge redistributes nearby electrons. As negative charge gathers, some of the positive charge is cancelled as seen from far away. This is electron screening. In addition to electrons associated with individual atoms, mobile electrons in the metal can respond.{alr huke}",
+    "Repulsion need not fall by the same fraction at every separation. When the nuclei are much closer than the extent of the electron distribution, a small change in nuclear separation makes little difference to the electronic contribution to the potential energy. The repulsive energy between the nuclei continues to grow inversely with distance.",
+    "We can describe this short-range difference by the energy by which electrons lower the barrier. Write the screening energy as Uₑ, positive for a reduction. If this difference is nearly constant, we can approximate barrier penetration by raising the incident energy by the same amount instead of lowering the barrier.{alr beam}",
+    "Subtracting a constant height does not change a slope. Force depends on the slope of the potential energy. A screening energy of 100 eV does not tell us the percentage decrease in the repulsive force at close range. It describes a change in the work needed to reach that distance from far away.",
+    "## How much difference does 100 eV make?",
+    "Let an 8 keV deuteron strike a stationary nucleus of the same mass. The centre of mass keeps moving through the collision. Subtract that motion and 4 keV remains for the approach of the nuclei. A 20 keV beam similarly gives 10 keV in the centre-of-mass frame.{beam}",
+    "Consider the instant the beam enters the metal. For a head-on approach at 4 keV without electrons, relative motion stops momentarily where the electrical potential energy reaches 4 keV. The equation above gives a separation of about 360 fm. One femtometre is a millionth of a nanometre.",
+    "@scTurn",
+    "Suppose the screening energy is 100 eV, or 0.1 keV. The calculation is then the same as for 4.1 keV without electrons. The turning point moves in to about 351 fm. The nuclei have gained about 9 fm but remain far apart on a nuclear scale. Getting through the remaining barrier requires quantum tunnelling.",
+    "The Gamow factor captures the steep energy dependence of barrier penetration. Write E for centre-of-mass energy and P for this factor. The numerator inside the square root is the Gamow energy, set by nuclear charges and masses. For two deuterons it is about 986 keV.{constants beam}",
+    "=scGamow",
+    "Replace E by the sum of E and the screening energy, then divide by the original value. Rather than comparing metals, this calculation asks how the same 100 eV shift matters at different incident energies.",
+    "@scValues",
+    "The Gamow factor rises by about 5% at 10 keV and 21% at 4 keV. At 1 keV the ratio reaches about 4.3. This is why researchers expect screening to stand out at low energies.",
+    "Now read down the two middle columns. Even with screening, the value at 1 keV is over a million times smaller than the unscreened value at 4 keV. One reason the ratio grows at low energy is that its denominator falls so rapidly. A large ratio need not imply many reactions.",
+    "These are ratios of Gamow factors, not detected proton counts. The cross section, an area that measures the likelihood of reaction, includes other energy-dependent factors. We must also follow the incoming deuteron through the metal.{alr beam}",
+    "## Two beams sample different depths",
+    "An incoming deuteron gives up energy to electrons and nuclei as it moves through the plate. It does not keep its initial 8 keV. One that starts with 20 keV generally travels farther and also passes through 8 keV on the way.",
+    "Kowalska and colleagues estimated the ranges in zirconium with two methods. SRIM gave about 86 nm at 8 keV and 180 nm at 20 keV. Geant4 gave about 125 and 250 nm, respectively. These are calculated mean ranges, not measured depths of fusion events.{oxygen}",
+    "@scDepth",
+    "Even at a fixed incident energy, stopping positions vary. Nor do reactions occur only at the stopping point. The cross section is generally larger near the entrance while the projectile is fast. Deuterium may be abundant at depth, yet reactions may be less likely by the time the beam gets there.",
+    "Let z be depth, n the local number density of deuterium and σ the cross section at the local centre-of-mass energy. For straight paths and rare reactions, summing contributions along the path to the stopping point gives the number of reactions Y per incident deuteron.{huke beam}",
+    "=scYield",
+    "Number density is in m⁻³, cross section in m² and thickness in metres. The units of length cancel. Double the density everywhere without changing the energy loss or the cross section and the yield doubles. No additional screening is required.",
+    "Would a ratio of yields at two beam energies eliminate the density effect? A common multiplier at all depths would cancel. But enrichment confined to the surface affects a measurement weighted towards shallow depths differently from one that also samples deeper layers. The ratio can change even at constant screening energy.{huke}",
+    "## Inferring one number from two energies",
+    "In the zirconium experiment, the researchers first divided proton counts by the number of incident deuterons to remove changes in beam intensity. They then divided the result at 8 keV by that at 20 keV. Screening has less impact at the higher energy, making it a useful reference for the lower one.{oxygen}",
+    "@scResult",
+    "The screening energy inferred from this ratio rose from about 300 to 600 eV in the oxygen series. In the carbon series it fell from about 600 to 400 eV. The two series already differed at the start. We cannot give them a common baseline and assign a fixed effect to each element.{oxygen}",
+    "The authors reported scatter too large to explain by counting statistics alone. Changing beam energy shifted the spot on the target, sampling a different deuterium density. Time constraints also restricted the comparison to two beam energies.{oxygen}",
+    "Inferring a number from two points is different from testing whether it explains an energy dependence. One test would hold that number fixed and predict proton counts at another energy. A discrepancy would be a reason to check the deuterium depth profile and the estimated energy loss.",
+    "The oxygen effect might involve electrons or deuterium concentrating at defects. In earlier work the same group sent positrons, the antiparticles of electrons, into zirconium. Positrons are readily trapped in open spaces such as atomic vacancies. By varying their incident energy to probe different depths, the researchers found evidence for more defects near the surface of deuterated samples.{defect}",
+    "Showing that defects exist does not establish that deuterons reacting there experienced 600 eV of screening. If defects collect deuterium, the density changes in the yield equation. If electrons redistribute and lower the barrier, the cross section changes. The same defect can affect two different terms.{oxygen defect}",
+    "## Is screening energy a material constant?",
+    "Other research has reported a much smaller value for zirconium. In 2016 Konrad Czerski and colleagues measured reactions below 25 keV under ultrahigh vacuum with controlled surface contamination. The enhancement grew more slowly towards low energies than in earlier experiments.{res}",
+    "The team considered a contribution beyond screening from a state of helium-4 formed by the two deuterons. Their hypothesis was a resonance, an enhancement when the collision energy matches a nuclear state, near the threshold where the relative kinetic energy of two deuterons approaches zero. Including this contribution gave a screening energy of 105 ± 15 eV.{res review}",
+    "Averaging this value with 600 eV would not yield an intrinsic constant of zirconium. The surface conditions and numbers of beam energies differed, as did the contributions assigned to processes other than screening. The uncertainty on 105 eV need not cover the impact of choosing a different reaction model.",
+    "A 2026 study extended measurements on palladium and titanium to still lower energies. Predictions using a single screening energy fitted at centre-of-mass energies of 2.5–6.5 keV departed systematically from the observations below about 2 keV. The authors proposed that regions with different reaction probabilities could coexist in the metal.{beam}",
+    "An answer to how far electrons reduce repulsion must specify a range of distances and energies. A correction that accounts for proton counts at several keV cannot simply be applied to thermal motion at room temperature. The experiments here used externally accelerated nuclei.",
+    "The next quantity to measure is the deuterium depth profile at the actual beam spot. Determine it independently of the reaction counts, then ask whether the same screening correction predicts yields at other energies. That would tell us more about the electrons than a two-point ratio alone.{huke beam}"
+  ],
+  "sources": {
+    "oxygen": [
+      "https://doi.org/10.3390/ma18061331",
+      "A. Kowalska et al. (2025) · Electron Screening in Deuteron–Deuteron Reactions on a Zr Target with Oxygen and Carbon Contamination, Table 1, Fig. 7 and §5"
+    ],
+    "constants": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, deuteron mass energy equivalent, fine-structure constant and ℏc"
+    ],
+    "alr": [
+      "https://doi.org/10.1007/BF01289572",
+      "H. J. Assenbaum, K. Langanke & C. Rolfs (1987) · Effects of electron screening on low-energy fusion cross sections"
+    ],
+    "huke": [
+      "https://doi.org/10.1103/PhysRevC.78.015803",
+      "A. Huke et al. (2008) · Enhancement of deuteron-fusion reactions in metals and experimental implications, Phys. Rev. C 78, 015803"
+    ],
+    "beam": [
+      "https://doi.org/10.1038/s41467-026-74421-1",
+      "M. E. Karahadian et al. (2026) · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845, Fig. 3 and Methods"
+    ],
+    "defect": [
+      "https://www.mdpi.com/1996-1944/16/18/6255",
+      "A. Kowalska et al. (2023) · Crystal Lattice Defects in Deuterated Zr in Presence of O and C Impurities Studied by PAS and XRD for Electron Screening Effect, Table 1"
+    ],
+    "res": [
+      "https://doi.org/10.1209/0295-5075/113/22001",
+      "K. Czerski et al. (2016) · Screening and resonance enhancements of the ²H(d, p)³H reaction yield in metallic environments, EPL 113, 22001"
+    ],
+    "review": [
+      "https://www.mdpi.com/2571-712x/7/3/50",
+      "Electron Screening in Laboratory Nuclear Reactions (2024) · Review of deuterated zirconium experiments, refs. 20–21"
+    ]
+  },
+  "figures": {
+    "scCloud": {
+      "kind": "diagram",
+      "title": [
+        "正電荷の周囲に集まる電子",
+        "Electrons around a positive charge"
+      ],
+      "caption": [
+        "青緑は電子の分布。矢印は右の正電荷に働く反発力の向きと強さを示す。",
+        "Teal shows the electron distribution. Arrows indicate repulsion on a distant positive charge. Not to scale."
+      ],
+      "refs": "alr huke"
+    },
+    "scTurn": {
+      "kind": "diagram",
+      "title": [
+        "二つの折り返し点",
+        "Two turning points"
+      ],
+      "caption": [
+        "重心系で4 keVの正面衝突。補正を100 eVと仮定したときの折り返し点を比べる。",
+        "A head-on collision at 4 keV in the centre-of-mass frame. Detail near the classical turning points for an assumed 0.1 keV shift."
+      ],
+      "refs": "constants alr"
+    },
+    "scValues": {
+      "kind": "table",
+      "args": [
+        [
+          "E (keV)",
+          "P(E)",
+          "P(E + Uₑ)",
+          "比|Ratio"
+        ],
+        [
+          [
+            "10",
+            "4.87 × 10⁻⁵",
+            "5.12 × 10⁻⁵",
+            "1.05"
+          ],
+          [
+            "4",
+            "1.52 × 10⁻⁷",
+            "1.84 × 10⁻⁷",
+            "1.21"
+          ],
+          [
+            "1",
+            "2.31 × 10⁻¹⁴",
+            "9.94 × 10⁻¹⁴",
+            "4.31"
+          ]
+        ]
+      ],
+      "title": [
+        "同じ100 eVで変わる倍率",
+        "The same 100 eV shift at three energies"
+      ],
+      "caption": [
+        "ガモフ因子の計算例。比は丸める前の値から求めた。",
+        "Calculated Gamow factors. Ratios use unrounded values."
+      ],
+      "refs": "constants beam"
+    },
+    "scDepth": {
+      "kind": "diagram",
+      "title": [
+        "浅い層を通る二つのビーム",
+        "How the beams sample a surface layer"
+      ],
+      "caption": [
+        "ジルコニウム中の平均飛程を二つの計算で比較。帯は表面付近に重水素が多い場合の模式図。",
+        "Two estimates of the mean range in zirconium. The shaded layer illustrates possible surface enrichment."
+      ],
+      "refs": "oxygen"
+    },
+    "scResult": {
+      "kind": "diagram",
+      "title": [
+        "酸素と炭素で逆向きの変化",
+        "Opposite trends for oxygen and carbon"
+      ],
+      "caption": [
+        "陽子数の比から推定した概数。酸素と炭素は別々の測定系列。",
+        "Approximate energies inferred by the authors from normalised proton yields. Arrows connect endpoints within separate series only."
+      ],
+      "refs": "oxygen"
+    }
+  }
+}

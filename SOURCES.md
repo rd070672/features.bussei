@@ -2435,3 +2435,16 @@ Völklらの原式はcm²/sをm²/sに換算。300 Kの比は0.68 exp(0.020/kT)=
 - [Y.-S. Chen et al. (2020) · Observation of hydrogen trapping at dislocations, grain boundaries, and precipitates, Science 367, 171–175](<https://doi.org/10.1126/science.aaz0122>)
 
 Vekilovaらの表II・IIIは空孔の形成エネルギーと捕獲エネルギーを区別。−0.23、−0.24、−0.16、−0.16、−0.19、−0.18 eV。6個までの計算と別モデルでの8個を区別。Heuserらの通常D₀=0.005、転位のD₀≈10⁻⁵ cm²/sをSI換算、200、250 Kで比較。粒径依存は相似体、Huangらの近接距離は検出原子の統計であり核間距離の下限ではない。
+
+## 第8回 第5章　電子は原子核どうしの反発をどこまで弱めるか（2027-01-02確認）
+
+- [A. Kowalska et al. (2025) · Electron Screening in Deuteron–Deuteron Reactions on a Zr Target with Oxygen and Carbon Contamination, Table 1, Fig. 7 and §5](<https://doi.org/10.3390/ma18061331>)
+- [NIST · CODATA 2022, deuteron mass energy equivalent, fine-structure constant and ℏc](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+- [H. J. Assenbaum, K. Langanke & C. Rolfs (1987) · Effects of electron screening on low-energy fusion cross sections](<https://doi.org/10.1007/BF01289572>)
+- [A. Huke et al. (2008) · Enhancement of deuteron-fusion reactions in metals and experimental implications, Phys. Rev. C 78, 015803](<https://doi.org/10.1103/PhysRevC.78.015803>)
+- [M. E. Karahadian et al. (2026) · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845, Fig. 3 and Methods](<https://doi.org/10.1038/s41467-026-74421-1>)
+- [A. Kowalska et al. (2023) · Crystal Lattice Defects in Deuterated Zr in Presence of O and C Impurities Studied by PAS and XRD for Electron Screening Effect, Table 1](<https://www.mdpi.com/1996-1944/16/18/6255>)
+- [K. Czerski et al. (2016) · Screening and resonance enhancements of the ²H(d, p)³H reaction yield in metallic environments, EPL 113, 22001](<https://doi.org/10.1209/0295-5075/113/22001>)
+- [Electron Screening in Laboratory Nuclear Reactions (2024) · Review of deuterated zirconium experiments, refs. 20–21](<https://www.mdpi.com/2571-712x/7/3/50>)
+
+Uₑ=100 eVの例は障壁透過の指数因子のみ。P(E)=exp[−√(986/E)]、Eは重心系keV。4 keVの正面衝突は1440/4、1440/4.1 fm。Kowalskaら表1のÅからnmに換算、図7の本文に示した概数は比較系列の初期値を保持。2016年の共鳴仮説を含む値と混同しない。2026年の実験は第9章で詳述。

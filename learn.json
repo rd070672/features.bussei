@@ -908,5 +908,10 @@
     ["section-3","一つの空孔に水素は何個入るか。","How many hydrogen atoms can a vacancy trap?"],
     ["fig-defLine","転位が速い通り道になる理由。","Why can a dislocation act as a fast pathway?"],
     ["section-6","水素の偏りをどう確かめるか。","How can we test for hydrogen clustering?"]
+  ],
+  "cold-fusion/electron-screening": [
+    ["section-2","電子は反発をどう弱めるのか。","How do electrons weaken repulsion?"],
+    ["fig-scValues","倍率と反応数はなぜ違うのか。","Why is an enhancement not a reaction count?"],
+    ["fig-scDepth","反応数が深さで変わる理由。","Why does depth affect reaction counts?"]
   ]
 }

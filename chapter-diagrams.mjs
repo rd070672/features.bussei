@@ -2282,7 +2282,36 @@ function defGrain(c){
  label(157,217,c('粒界の総面積','Total boundary area'))+label(157,248,c('三重線の総延長','Total triple-line length'),warm)+
  label(326,217,'× 2',navy,20)+label(326,248,'× 4',warm,20)
 }
+function scCloud(c){
+ const positive=x=>dot(x,118,16,warm)+label(x,125,'+','white',21)
+ return label(105,28,c('電子なし','Bare charge'))+label(320,28,c('電子あり','Screened charge'))+
+ dot(281,118,68,'#d5eeec')+dot(281,118,50,'#a6dcd7')+dot(281,118,35,'#73c7be')+
+ series(7,j=>{const a=j*2*Math.PI/7;return label(281+48*Math.cos(a),124+48*Math.sin(a),'−',sea,19)})+
+ positive(56)+positive(140)+positive(281)+positive(365)+arrow(158,118,207,118,warm,4)+arrow(383,118,405,118,warm,4)+
+ label(106,216,c('強い反発','Stronger repulsion'))+label(318,216,c('弱い反発','Weaker repulsion'))
+}
+function scTurn(c){
+ const X=r=>62+5.5*(r-330),Y=e=>145-230*(e-4)
+ const curve=(u,col)=>path('M'+series(61,j=>(j?'L':'')+X(330+j)+' '+Y(1440/(330+j)-u)),col,3)
+ return label(74,24,c('位置エネルギー','Potential'),navy,15)+label(213,24,c('裸の核','Bare'),navy,16)+label(336,24,c('遮蔽あり','Screened'),sea,16)+
+ arrow(62,252,62,40)+arrow(62,252,407,252)+line(62,145,400,145,warm,2,guide)+label(30,150,'4 keV',warm,14)+
+ curve(0,navy)+curve(.1,sea)+series(2,j=>{const x=X(1440/(4+j*.1)),col=j?sea:navy;return line(x,145,x,252,col,1.5,guide)+dot(x,145,6,col)+label(x,274,j?'351':'360',col)})+
+ label(370,275,'r (fm)')+arrow(370,145,256,145,warm)
+}
+function scDepth(c){
+ return box(98,34,296,211,pale,0)+box(98,34,53,211,'#b6e3df',0)+series(18,j=>dot(105+17*(j%3),47+36*Math.floor(j/3),3,sea))+
+ label(120,22,c('表面','Surface'))+label(310,22,'Zr')+
+ [86,125,180,250].map((r,j)=>{const y=65+j*50,col=j%2?purple:navy,x=98+1.1*r;return label(45,y+6,j<2?'8 keV':'20 keV')+arrow(82,y,x,y,col,3)+label(x-13,y-10,r+' nm',col,15)}).join('')+
+ line(49,270,84,270,navy,3)+label(126,276,'SRIM')+line(220,270,255,270,purple,3)+label(314,276,'Geant4')
+}
+function scResult(c){
+ const bar=(y,a,b,col,t)=>label(30,y+6,t,col,22)+arrow(a,y,b,y,col,4)+dot(a,y,7,col)
+ return label(212,24,c('遮蔽エネルギー','Screening energy'))+series(4,j=>line(91+j*97,54,91+j*97,191,navy,1,guide)+label(91+j*97,217,300+j*100))+
+ bar(87,91,382,sea,'O')+bar(160,382,188,purple,'C')+label(222,247,'Uₑ (eV)')
+}
 const views={
+ scCloud:[scCloud,233],scTurn:[scTurn,289],scDepth:[scDepth,296],scResult:[scResult,263],
+
  defVac:[defVac,257],defE:[defE,306],defLine:[defLine,273],defGrain:[defGrain,267],
 
  qdSite:[qdSite,249],qdProbe:[qdProbe,258],qdWalk:[qdWalk,202],qdBend:[qdBend,225],
