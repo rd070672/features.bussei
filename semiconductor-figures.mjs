@@ -73,5 +73,59 @@ export function chipFigure(id,c,fig){
       label(170,210,c('N3Eを100としたN2の値','N2 relative to N3E = 100')),
       c('橙色はTSMCの公表範囲。上段と下段で固定した条件が違う。二つの値から一つの動作点は求められない。','Orange marks TSMC’s reported ranges. The rows hold different variables fixed and do not define a single operating point.'),'ppa')
   }
+  if(id==='chip-hot'){
+    const tube=(x,closed)=>`<g transform="translate(${x} 0)">`+
+      label(79,18,closed?c('強く負にする','More negative'):c('少し負にする','Slightly negative'),13)+
+      box(8,32,142,163,'none',ink,27)+box(27,50,104,9,'#8295a9')+
+      [29,54,79,104,129].map(a=>box(a-4,111,8,7,sea)).join('')+
+      line('M34 209V168H43M115 168H124V209',copper,3)+
+      line('M43 168l12-13 12 13 12-13 12 13 12-13 12 13',copper,3)+
+      [41,66,91,116].map((a,j)=>closed&&j!==2?
+        line('M'+a+' 146q-12-35 9-4m-8-3 8 3 1-8',sea,1.8):
+        line('M'+a+' 146V71m-5 8 5-8 5 8',sea,1.8)).join('')+
+      label(79,45,'+',14)+label(closed?53:79,103,closed?'− −':'−',15)+
+      label(79,228,c('加熱は続く','Heater on'),14,copper)+'</g>'
+    return diagram(c('網の目を変えずに電子を止める','A grid controls the electron flow'),240,
+      tube(4,false)+tube(178,true),
+      c('三極管の模式図。下の陰極から上の陽極へ向かう電子を矢印で表した。中央の格子をより負にすると、押し戻される電子が増える。矢印の数は定量値ではない。','Triode schematic. Arrows represent electrons leaving the hot cathode for the anode above. A more negative grid turns more electrons back. Arrow counts are illustrative.'),'tube')
+  }
+  if(id==='chip-points'){
+    const gold='#dba553'
+    return diagram(c('近接する二つの接点と共通のベース','Two point contacts and a common base'),240,
+      label(82,17,c('エミッター（＋）','Emitter (+)'))+label(255,17,c('コレクター（−）','Collector (−)'))+
+      line('M82 29V53H129V75M255 29V53H211V75',ink,2)+
+      box(20,98,300,89,'#284d68')+box(20,187,300,12,'#899eb3')+
+      '<path d="M115 70h28l-14 28zM197 70h28l-14 28z" fill="'+gold+'"/>'+
+      dim(129,70,211,'')+
+      line('M129 102Q166 166 211 104m-12 5 12-5-1 13','#ffce84',2.3)+
+      [[137,114],[165,133],[192,124]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="8" fill="#ffce84"/>'+label(x,y+5,'+',14,'#193952')).join('')+
+      label(170,172,c('n型ゲルマニウム','n-type germanium'),14,'white')+line('M170 199v12')+label(170,229,c('ベース（基準電位）','Base (reference potential)')),
+      c('正孔の移動を橙の矢印で示す。1948年の論文で接点間隔は50〜250 µm。正孔が進む深さや個々の軌道を測ったものではない。','Orange shows hole transport. Contact spacing in the 1948 paper was 50–250 µm. The arc does not specify depth or trace an individual hole.'),'pr lecture pat')
+  }
+  if(id==='chip-probe'){
+    return diagram(c('電流を流す針と電位を測る針','Inject current here, measure potential there'),262,
+      label(66,18,c('電流 I','Current I'))+label(229,18,c('電位の測定位置','Probe positions'))+
+      box(15,91,310,115,'#224d69')+
+      [66,156,246].map((x,j)=>line('M'+x+' 30V86m-6-13 6 13 6-13',j?sea:copper,2.6)).join('')+
+      [30,62,94].map(r=>'<path d="M'+(66-r*.5)+' '+(91+.866*r)+'A'+r+' '+r+' 0 0 0 '+(66+r)+' 91" fill="none" stroke="#aacdde" stroke-dasharray="4 4" />').join('')+
+      [0,24,48,73].map(a=>'<g transform="rotate(-'+a+' 66 91)">'+line('M66 91V192m-5-8 5 8 5-8','#ffd08a',1.8)+'</g>').join('')+
+      line('M156 100V210M246 100V210','#9bd6e6',1)+
+      dim(66,224,156,'r')+dim(66,251,246,'2r')+
+      label(286,161,c('結晶','Crystal'),14,'white'),
+      c('原論文の探針測定をもとにした断面図。橙は電流の広がり。探針をrから2rへ動かすと、一様な半無限体の点電流源なら電位は半分になる。','Cross section of a probe experiment. Orange shows current spreading. For a point source in a uniform half-space, moving the probe from r to 2r halves the potential.'),'contact')
+  }
+  if(id==='chip-junction'){
+    const cell=(x,w,txt,fill)=>box(x,58,w,100,fill)+label(x+w/2,80,txt,16,'#102038')
+    return diagram(c('電子が薄いベースを横切る','Electrons cross a thin base'),223,
+      label(64,23,c('エミッター','Emitter'))+label(170,23,c('ベース','Base'))+label(276,23,c('コレクター','Collector'))+
+      line('M64 32v26M170 32v26M276 32v26',ink,2)+
+      cell(9,128,'n','#81c6da')+cell(137,66,'p','#f4c782')+cell(203,128,'n','#81c6da')+
+      line('M65 108H286m-9-5 9 5-9 5M65 140H170','#193a55',2)+
+      [76,117,153,193,244].map(x=>'<circle cx="'+x+'" cy="108" r="8" fill="#193a55"/>'+label(x,112,'−',13,'white')).join('')+
+      line('M164 134l12 12m0-12-12 12','#833314',2.6)+
+      label(170,184,c('×　ベース内での再結合','×  Recombination in the base'))+
+      label(170,211,c('中央の層が薄いほど移動距離が短い','A thinner base shortens the path'),13),
+      c('n-p-n接合型の断面。矢印は電子の移動。上はコレクターまで届く例、下は途中で正孔と再結合する例。ベースの厚さは誇張した。','An n-p-n device with an enlarged base. The upper arrow shows electrons reaching the collector; the lower one ends at a recombination event.'),'growth lecture')
+  }
   throw Error('Unknown semiconductor figure: '+id)
 }

@@ -1028,5 +1028,10 @@
     ["fig-chip-cuts","2 nmはゲート長ではなく、半導体の製造技術の世代を表す。","The 2 nm label identifies a manufacturing generation, not a gate length."],
     ["fig-chip-pitch","配線のピッチが同じでも、線幅と隙間の組み合わせは変わる。","Wires with the same pitch can have different widths and gaps."],
     ["fig-chip-trade","速度を比べるときは電力を、電力を比べるときは速度をそろえる。","Compare speeds at equal power and power at equal speed."]
+  ],
+  "semiconductors/tubes": [
+    ["fig-chip-hot","熱電子を使う真空管では、無音の間も陰極の加熱に電力を使う。","A thermionic tube draws heater power even in silence."],
+    ["fig-chip-points","ゲルマニウムの二つの接点の間を正孔が移動し、出力が変わる。","Holes travelling between two contacts on germanium change the output."],
+    ["fig-chip-junction","接合型では、結晶を成長させる途中で薄いベース層を作れた。","Crystal growers could form a thin base layer inside the crystal."]
   ]
 }

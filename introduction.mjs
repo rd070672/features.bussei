@@ -110,7 +110,7 @@ export function introduction(page,{t,c,en,href,shareOnX},entry){
   return '<'+tag+' class="refs">'+anchors.join(' · ')+'</'+tag+'>'
  }
  // Keep quantities and units together on narrow columns.
- const units=text=>id==='semiconductors'?text.replace(/(\d) (nm|mm²|mm|m|℃|V|W|J|μm|GHz|MHz|kHz|Hz)(?![a-zA-Z])/g,'$1\u00a0$2'):id==='cold-fusion'?text.replace(/(\d) (kJ|MJ|J|K|W|g|mol|kV|keV|MeV|℃|mA|A|V|cm|mm|mL)(?![a-zA-Z])/g,'$1\u00a0$2'):text
+ const units=text=>id==='semiconductors'?text.replace(/(\d) (nm|mm²|mm|m|℃|V|W|J|μm|µm|GHz|MHz|kHz|Hz|cm|mA|A|mW|Wh|dB|Ω)(?![a-zA-Z])/g,'$1\u00a0$2'):id==='cold-fusion'?text.replace(/(\d) (kJ|MJ|J|K|W|g|mol|kV|keV|MeV|℃|mA|A|V|cm|mm|mL)(?![a-zA-Z])/g,'$1\u00a0$2'):text
  const sections=data[lang].map(s=>{
    if(s.startsWith('## ')){
      const close=links.length?'</section>':''
@@ -119,7 +119,7 @@ export function introduction(page,{t,c,en,href,shareOnX},entry){
      return close+'<section id="'+section+'"><h2>'+heading+'</h2>'
    }
    if(s.startsWith('='))return entry?chapterMath(s.slice(1)):equation(s.slice(1))
-   if(s.startsWith('@'))return entry?chapterChart(s.slice(1),data,c,refs):chart(s.slice(1),c,refs)
+   if(s.startsWith('@'))return entry&&!s.startsWith('@chip-')?chapterChart(s.slice(1),data,c,refs):chart(s.slice(1),c,refs)
    const [,prose,keys]=s.match(/^(.+?)(?:\{([\w ]+)\})?$/)
    return '<p>'+(entry?introProse(units(prose)):esc(units(prose)))+'</p>'+refs(keys)
  }).join('\n')+'</section>'

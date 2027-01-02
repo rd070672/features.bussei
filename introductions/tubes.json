@@ -1,0 +1,169 @@
+{
+  "checked": "2027-01-02",
+  "summary": [
+    "1952年の補聴器には真空管が二本、トランジスタが一個。声を大きくする回路を、電池からイヤホンまでたどります。",
+    "A 1952 hearing aid used two tubes and one transistor. Follow the energy from the battery to the earpiece."
+  ],
+  "sources": {
+    "aid": [
+      "https://computerhistory.org/blog/amplifying-history/",
+      "Computer History Museum · Amplifying History (2024), Sonotone 1010 and photographs of its interior"
+    ],
+    "unit": [
+      "https://semiconductormuseum.com/PreservationCollection/Transistor_Museum_Hybrid_Hearing_Aids_Preservation_Collection_Fact_Sheet.pdf#page=1",
+      "Transistor Museum · 1952 Hybrid Hearing Aids, preservation collection fact sheet, Sonotone 1010, serial 305766"
+    ],
+    "tube": [
+      "https://courses.physics.illinois.edu/phys406/sp2017/Lab_Handouts/TRIOPAR_Lab_Experiment.pdf#page=2",
+      "University of Illinois · TRIOPAR laboratory experiment, thermionic emission, control grid and triode characteristics"
+    ],
+    "ray": [
+      "https://frank.pocnet.net/other/Raytheon/Raytheon_RTSaSC_1945.pdf",
+      "Raytheon · Radio Tube Data and Substitution Chart (1945), CK503AX, filament ratings and power output"
+    ],
+    "lab": [
+      "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/",
+      "Computer History Museum · The Silicon Engine, 1947: Invention of the point-contact transistor, December experiments"
+    ],
+    "lecture": [
+      "https://www.nobelprize.org/uploads/2018/06/bardeen-lecture.pdf",
+      "J. Bardeen · Semiconductor research leading to the point contact transistor, Nobel lecture (1956), surface states and pp. 339–341"
+    ],
+    "pr": [
+      "https://journals.aps.org/pr/pdf/10.1103/PhysRev.74.230",
+      "J. Bardeen and W. H. Brattain · The transistor, a semi-conductor triode, Phys. Rev. 74, 230–231 (1948), Figs. 1–2 and power gain"
+    ],
+    "contact": [
+      "https://doi.org/10.1103/PhysRev.74.231",
+      "W. H. Brattain and J. Bardeen · Nature of the forward current in germanium point contacts, Phys. Rev. 74, 231–232 (1948), spreading resistance and Fig. 1"
+    ],
+    "pat": [
+      "https://patents.google.com/patent/US2524035A/en",
+      "J. Bardeen and W. H. Brattain · Three-electrode circuit element utilizing semiconductive materials, US 2,524,035 A (1950), bias and load connections"
+    ],
+    "growth": [
+      "https://www.computerhistory.org/siliconengine/first-grown-junction-transistors-fabricated/",
+      "Computer History Museum · The Silicon Engine, 1951: First grown-junction transistors fabricated, melt doping and base formation"
+    ],
+    "market": [
+      "https://www.computerhistory.org/siliconengine/transistorized-consumer-products-appear/",
+      "Computer History Museum · The Silicon Engine, 1952: Transistorized consumer products appear, Sonotone and Maico"
+    ],
+    "graphene": [
+      "https://pubmed.ncbi.nlm.nih.gov/41470018/",
+      "C. H. Yoon et al. · Field emission control via work function modulation in semimetallic graphene edge cathodes, Small 22, e11742 (2026), abstract, DOI 10.1002/smll.202511742"
+    ]
+  },
+  "ja": [
+    "## 補聴器の中に残った二本の真空管",
+    "1952年12月、米国でソノトーン社の補聴器「1010」が売り出された。トランジスタを使ったごく初期の市販品である。ところが、米国のコンピュータ歴史博物館が公開している内部の写真を見ると、細長い真空管がまだ二本も入っている。トランジスタは一個だけだ。{aid}",
+    "マイクロホンが声を拾うと、小さな電気信号が生まれる。これを最初に大きくするのは真空管で、最後にイヤホンを鳴らす出力段がトランジスタだった。同じ機種を所蔵するトランジスタ博物館には、製造番号まで記した調査票がある。記録された一台の出力段には、ゲルマニウムの結晶を成長させながら作った接合型のトランジスタが入っていた。{unit}",
+    "新しい部品が手に入ったのなら、なぜ初めから全部を取り替えなかったのか。そもそも、声の大小をなぞって電流を変える部品が、計算機のスイッチとしても使えるのはなぜか。二本と一個を、まず電池の側から見てみよう。",
+    "## 誰も話していないときの電力",
+    "ガラスの管の中から空気を抜き、二つの電極を向かい合わせる。一方の電極を熱すると、陰極材料の中の電子のうち、表面から外へ出るのに必要なエネルギーを得たものが真空中に飛び出す。これを熱電子放出という。電子を出す側が陰極、受け取る側が陽極である。陽極を陰極より高い電位にすると、負の電荷をもつ電子は陽極に引かれる。{tube}",
+    "二つの電極の間に、電子が通り抜けられるように細い線で作った格子を置く。三つ目の電極、制御グリッドである。陰極に近いこの格子を少し負にすると、出てきた電子のうち、格子の向こう側まで進めるものが減る。網の目の大きさは変わらない。電子が越えなければならない電位エネルギーの山が高くなる。",
+    "@chip-hot",
+    "グリッドに声の波形に沿って変わる電圧を加えると、陽極に届く電子の数も変わる。陽極と電源の間に抵抗を入れておけば、電流の変化は抵抗の両端の電圧の変化になる。電流が増えた瞬間には、抵抗での電圧降下が大きくなるため、陽極の電位は下がる。山と谷は逆転するが、入力より大きな振幅で声の波形を取り出せる。これが三極管を使う増幅回路の一例だ。{tube}",
+    "話し相手が黙ったとしよう。次の一言の頭から聞き取るには、陰極を熱いままにしておく必要がある。陽極に向かう電流をグリッドで絞っても、陰極の温度を保つための電流は別に流れる。大きな音を出したときの電力だけを比べていては、持ち歩く道具の電池がどれだけもつかは分からない。",
+    "どの程度の負担だったのか。当時の小型管の例として、米国レイセオン社の1945年の規格表を開く。出力用のCK503AXは、フィラメント自体から電子を出す直熱型の五極管である。制御グリッドのほかにも二つの格子をもつが、加熱が必要な点は同じだ。これは計算に使うために選んだ管で、ソノトーンの補聴器に入っていた二本の型式を示すものではない。{ray}",
+    "フィラメントの両端にかかる直流電圧をV、流れる電流をI、使用時間をtとする。電圧と電流が一定なら、加熱に使う電力量Eは次の式で求められる。",
+    "=chipHeater",
+    "規格表の電圧は1.25 V、電流は0.030 A。積は0.0375 W、すなわち37.5 mWになる。朝から晩まで12時間使うと、一本の加熱だけで0.45 Wh。時間を秒に直して計算すれば1,620 Jである。同じ行にある信号の出力は0.010 Wだ。定格での加熱電力は、この出力の3.75倍に当たる。{ray}",
+    "この比の逆数が増幅器の効率というわけではない。信号を送り出すには、陽極やほかの格子に電圧をかける電源からも電力を受け取る。実際の音声の平均出力は規格表の値とは異なる。それでも、ヒーターをなくせば、音の強弱にかかわらず支払っていた分を一つ減らせる。",
+    "## 結晶の表面に捕まる電子",
+    "金属の表面から電子を取り出さずに、固体の中を流れる電流を加減できないだろうか。米国ベル電話研究所でウィリアム・ショックレーらが試みたのは、真空管の格子と同じように、半導体の外から電場をかけて電気の通りやすさを変える方法だった。ところが、シリコンやゲルマニウムの薄膜に電場をかけても、期待したほど電流が変化しなかった。{lecture lab}",
+    "結晶の内部では、ある原子の隣には規則通りに別の原子が並んでいる。表面ではその並びが途切れ、酸素や水などの吸着物もある。内部にはない、電子が居場所にできるエネルギー準位が表面に生じる。ジョン・バーディーンは、表面に電子を捕らえたり放したりする準位が多いと、外部電場の作用が表面の電荷の変化で打ち消されると考えた。{lecture}",
+    "金属板に電圧をかけて結晶に近づけたとき、表面のすぐ下で動ける電子が増える場合と、表面に捕まったままの電子が増える場合を考えよう。どちらも板に向かい合う電荷は増える。だが、結晶の両端に電極を付けて横方向に電流を流せば、違いが出る。長い距離を動けない電子は、そのままでは電流の運び手にならない。",
+    "電場をかける試みがうまくいかなかったことで、研究の焦点は表面に移った。バーディーンと実験物理学者ウォルター・ブラッテンは、表面の処理や電極の置き方を変えながら、外から電荷を引き寄せる代わりに、接点から電荷を送り込む方法にたどり着いた。{lecture}",
+    "## ゲルマニウムに二つの金の接点を置く",
+    "1947年12月16日、二人はくさび形のプラスチックを使い、先端で二つに分けた金の電極をゲルマニウムの表面に押し当てた。一方に小さな信号を入れると、もう一方から増幅された信号が得られた。研究所の幹部に実演したのは一週間後の12月23日である。{lab}",
+    "翌年に二人が発表した論文には、点接触型トランジスタの回路図がある。表面にある二つの接点の間隔は0.005〜0.025 cm。単位を変えると50〜250 µmになる。論文にはタングステンやリン青銅の針を使った例もあり、この寸法を最初の金の電極の間隔と決めつけることはできない。結晶にはもう一つ、広い面積で接する電極がある。こちらが電圧の基準となるベースだ。{pr pat}",
+    "@chip-points",
+    "使ったゲルマニウムは、動き回れる負の電子が、正の電荷を運ぶ正孔より多いn型だった。正孔とは、本来は電子が詰まっている帯に生じた空きである。隣の電子がこの空きを埋めると、もといた場所が新たに空く。電子が次々と場所を移る様子を、逆方向に正電荷が一つ動いたとみると、電流と電場の関係を扱いやすい。",
+    "片方の接点、エミッターにはベースに対してわずかに正の電圧をかけ、正孔を結晶に注入する。もう一方のコレクターには負の電圧をかける。正孔が電子と出会って消える前にコレクター付近に来れば、電場に引かれて取り込まれる。二つの接点は、単に配線を短くするために近づけたのではない。片方から送り出した正孔が、もう片方に届く必要があった。{pr lecture}",
+    "## 一本の針だけでも、計算が合わない",
+    "二つの接点の間を正孔が移動するという説明は、何を測れば確かめられるのか。ここで、トランジスタの発表論文が載った物理学誌の次のページを見てみよう。著者の順番が入れ替わり、ブラッテンとバーディーンが、接点を一つだけにしても不思議なことが起きると報告している。{contact}",
+    "厚い結晶の平らな面に、ごく小さな円形の電極を置く。針先を出た電流は、初めは狭いところに集中し、やがて結晶の中に扇状に広がる。遠くまで進むほど、電流が通れる面積は広くなる。抵抗の大部分は、電流が集中する針先のすぐ近くに生じる。",
+    "この広がりに伴う抵抗を拡がり抵抗という。結晶の抵抗率ρがどこでも同じで、接触面の直径dに比べて結晶が十分に大きく、円形の接触面が等電位なら、拡がり抵抗Rは次のように表せる。金属と半導体の境界そのものに生じる抵抗は別に考える。{contact}",
+    "=chipSpread",
+    "原論文の代表値はρが10 Ω·cm、dが0.0025 cmだった。代入すると2,000 Ωになり、1 Vの電圧がすべてこの部分にかかったとしても、流れる電流は0.5 mAである。ところが、著者らは順方向に1 Vかけたとき、5〜10 mAにもなる場合があると記した。単純な予想の10〜20倍だ。{contact}",
+    "@chip-probe",
+    "針先がつぶれ、思ったより接触面が広かった可能性はないか。式の上では、直径が10倍なら抵抗は10分の1になる。電流と電圧を一組測っただけでは、接触面積を見誤ったのか、針先で材料の電気の通りやすさが変わったのかを区別できない。",
+    "そこで二人は、電流を流す針とは別に電位を測る探針を置き、距離を変えた。接点を点とみなせる距離で、電流Iが半球状に一様に広がるなら、半径rの半球を横切る電流密度は、Iを半球の面積で割った値になる。電流密度に抵抗率をかけると電場になる。この電場を遠方から半径rの位置まで積分して求めた電位差をVとすれば、次の関係が成り立つ。{contact}",
+    "=chipProbe",
+    "距離を2倍にすると電位は半分になる。従って左辺は、どこで測っても同じ抵抗率を示すはずだ。原論文の図1では、針に近いところほどこの値が小さく、遠ざかると結晶内部の抵抗率に近づいた。しかも、電流の向きや大きさによって曲線が分かれた。針先の幾何学的な寸法を一度だけ修正しても、電流を変えたときの違いまでは説明しにくい。{contact}",
+    "この測定だけで、正孔の通り道を撮影できたわけではない。表面に初めから電気の通りやすい層がある効果と、順方向に電流を流して初めて現れる効果を分ける必要があった。後年、バーディーンはノーベル賞の講演で、注入された正孔が表面付近だけを進むのか、結晶の内部にも入り込むのかが、当時はまだ分かっていなかったと振り返っている。{contact lecture}",
+    "## 電流の変化と電力の利得はなぜ違うのか",
+    "二つの針に話を戻そう。1948年の論文の図2には、エミッター電流を少し変えたときに、コレクター電流がどれだけ変わるかを読み取れる特性曲線がある。コレクター電圧を一定にして、電流の変化分同士の比を取る。著者らによると、図の試料でコレクター電圧が−2 Vより負の領域では、この比は1と2の間にあった。{pr}",
+    "同じ論文は、図1の回路で20 dBを超える電力利得を得たとも報告している。入力と出力の信号電力をそれぞれP₁、P₂とすると、デシベルで示す電力利得Gは次の値だ。ここで比べるのは直流電源の消費電力ではなく、信号として渡された平均電力である。{pr}",
+    "=chipGain",
+    "20 dBなら電力比は100になる。なぜ、電流の変化が二倍にもならないのに、電力は百倍を超えられるのか。水道の蛇口を回す力と、水が水車を回す力の出どころが違うように、出力側にエネルギーを供給するのは、入力信号とは別につないだ電源である。",
+    "仮に、抵抗だけの入力と負荷に、同じ実効値の交流電流が流れたとする。抵抗で消費される平均電力は、電流の実効値の二乗と抵抗の積だ。入力側が100 Ω、負荷が10,000 Ωなら、電流の比が1でも電力の比は100になる。逆方向に電圧をかけたコレクターには、大きな負荷抵抗をつなげるという利点があった。もちろん、電圧を固定して測った電流の比を、負荷を接続して電圧も動く回路にそのまま使うことはできない。{pr}",
+    "## 針の間隔を、結晶の中の層の厚さに変える",
+    "正孔や電子が結晶内部を移動できるなら、壊れやすい二本の針を、毎回同じ間隔で押し当てる必要はない。ショックレーは、電気を運ぶ粒子の種類が異なる薄い層を結晶の中に挟み、片側から入れた粒子を反対側で受け取る構造を考えた。{lecture growth}",
+    "@chip-junction",
+    "ベル研究所のゴードン・ティールとモーガン・スパークスらは、溶融したゲルマニウムから単結晶を引き上げる途中で、加える不純物を切り替えた。電子が多数を占めるn型、正孔が多数を占めるp型、再びn型という順に結晶を育てる。1951年に発表された成長接合型のトランジスタである。中央の薄いp型の層がベースになる。{growth}",
+    "今度は、エミッターから入るのは電子だ。p型のベースでは少数派である。電子の密度は送り込まれる側で高く、反対側で低くなるため、電子は拡散してベースを横切る。途中で正孔と再結合するものが少ないほど、多くの電子をコレクターで受け取れる。層を薄くすることと、結晶中で電子が消えずにいられる時間を長くすることが、同じ目的につながった。{lecture}",
+    "## 最後の一本を取り替える条件",
+    "ソノトーンの補聴器で、イヤホンに電力を送る最後の段と、マイクロホンの微弱な信号を受ける最初の段では、同じ部品に求める性能が違う。最初の段で加わった雑音は、後ろの段で声と一緒に増幅される。出力が足りることと、小さな声を雑音に埋もれさせずに拾えることは別の条件だ。",
+    "初期のトランジスタは高価で、個体差も大きかった。二本の真空管が残った理由を雑音だけに絞り込める資料はない。だが、1953年にはマイコ社が三個のトランジスタで増幅する補聴器を発売した。使う人にとって大切なのは、部品一個の大きさだけでなく、電池を含めて持ち歩ける大きさに収まり、必要な音量と聞き取りやすさをどれだけ長く保てるかだった。{unit market}",
+    "真空中を電子が飛ぶこと自体が不利だったわけではない。2026年に学術誌Smallに掲載されたユンらの研究では、グラフェンの端から電子を放出し、500 nmの真空の隙間を渡らせた。加熱する代わりに、強い電場で表面の障壁を薄くして電子を通す。研究者はゲート電圧で仕事関数を変え、放出電流を制御した。実測したのは電流と電圧の関係で、増幅回路としての動作は、その結果を使った数値解析である。{graphene}",
+    "声を増幅するには、入力のわずかな違いを出力に残したい。数字の0と1を伝えるときは逆に、小さな違いは消して、次の段に低い電圧か高い電圧のどちらかを確実に渡したい。電流がほぼ止まるところと、電源や負荷で電流が頭打ちになるところを使えば、入力が少々揺れても出力は変わりにくい。その間の急な変化を境に、二つの状態を切り替えるのがスイッチの仕事だ。次は、ベル研究所で最初に試みられた、電場で半導体を制御するという発想に戻る。"
+  ],
+  "en": [
+    "## The two tubes left inside a hearing aid",
+    "In December 1952, Sonotone introduced the Model 1010 hearing aid in the United States. It was among the earliest consumer products to use a transistor. Yet a photograph of its interior at the Computer History Museum shows two slim vacuum tubes still in place. There is just one transistor.{aid}",
+    "The microphone converted speech to a faint electrical signal. Vacuum tubes amplified it first. A transistor drove the earpiece in the output stage. The Transistor Museum records the serial number of a specimen and identifies its output device as a grown-junction germanium transistor.{unit}",
+    "If a smaller component was available, why not replace every tube at once? And how did a device that varied current to follow the rise and fall of a voice become a switch for digital computers? Start with what the battery had to supply.",
+    "## Power in a quiet room",
+    "Place two electrodes opposite each other in an evacuated glass envelope. Heating one of them gives some electrons enough energy to escape the surface into the vacuum. This is thermionic emission. The emitting electrode is the cathode and the receiving electrode is the anode. A positive anode potential attracts the negatively charged electrons.{tube}",
+    "A grid of fine wire lets electrons through its openings. This third electrode, the control grid, sits close to the cathode. Make it a little more negative and fewer electrons can get past it. The openings have not changed size. The potential energy barrier facing the electrons has risen.",
+    "@chip-hot",
+    "Apply a voltage that follows speech to the grid and the number of electrons reaching the anode varies. Place a resistor between the anode and the supply. As current rises, the voltage drop across the resistor grows and the anode potential falls. The waveform is inverted, but its amplitude can exceed that of the input. This is one way to build a triode amplifier.{tube}",
+    "Now imagine a pause in conversation. To catch the first syllable when speech resumes, the cathode must stay hot. Restricting the anode current with the grid does not switch off the current that keeps the cathode warm. Power at maximum volume alone is a poor guide to battery life.",
+    "To estimate the burden, consider a small valve in Raytheon’s 1945 data chart. The CK503AX is a directly heated output pentode: its filament emits electrons. It has two grids in addition to the control grid, but still requires heat. It is an example for calculation, not an identification of either tube in the Sonotone.{ray}",
+    "Let V be the DC voltage across the filament, I the current through it and t the time in use. At constant voltage and current, the energy E consumed by the filament is",
+    "=chipHeater",
+    "The chart specifies 1.25 V and 0.030 A. Their product is 0.0375 W, or 37.5 mW. Keeping one filament hot for 12 hours costs 0.45 Wh, or 1,620 J if we express time in seconds. The same row lists a signal output of 0.010 W. Heating alone requires 3.75 times that listed output.{ray}",
+    "The reciprocal of this ratio is not the amplifier efficiency. The anode and other electrodes also draw power from their supplies, and average speech output differs from the tabulated value. Eliminating the heater does remove one cost that persisted regardless of sound level.",
+    "## A problem at the crystal surface",
+    "Could one regulate current inside a solid without first extracting electrons into a vacuum? At Bell Telephone Laboratories, William Shockley and colleagues tried applying an external electric field to a semiconductor, much as a grid controls a tube. Early tests on silicon and germanium films produced far less change in current than expected.{lecture lab}",
+    "Inside a crystal, each atom has its regular neighbours. At the surface that pattern ends, and molecules such as oxygen and water may adsorb. The surface can host electronic states absent from the bulk. John Bardeen proposed that if enough such states could accept or release electrons, the resulting surface charge would screen an externally applied field.{lecture}",
+    "Bring a biased metal plate near the crystal. Extra electrons might be mobile just beneath the surface, or they might occupy localised surface states. Either way, charge accumulates opposite the plate. Now measure current between contacts at opposite ends of the crystal. Electrons trapped in local states cannot carry current over that distance while they remain trapped.",
+    "The disappointing field-effect experiments turned the group’s attention to surfaces. Varying the surface treatment and electrode arrangement led Bardeen and experimental physicist Walter Brattain to a different approach: injecting charge through a contact rather than attracting it from a distance.{lecture}",
+    "## Two gold contacts on germanium",
+    "On 16 December 1947, the researchers pressed two gold contacts, separated at the tip of a plastic wedge, onto germanium. A small signal at one contact produced an amplified signal at the other. They demonstrated the device to laboratory officials a week later, on 23 December.{lab}",
+    "Their 1948 paper shows the point-contact transistor circuit. It gives a contact spacing of 0.005–0.025 cm, or 50–250 µm. The authors also used tungsten and phosphor bronze points, so the range should not be assigned specifically to the original gold contacts. A third, broad contact on the crystal serves as the base and the voltage reference.{pr pat}",
+    "@chip-points",
+    "In the n-type germanium used here, mobile electrons outnumber positively charged holes. A hole is a vacancy in an otherwise occupied band of electronic states. When a neighbouring electron fills it, another vacancy appears where that electron was. Describing this succession of moves as a positive charge travelling in the opposite direction simplifies the description of current in an electric field.",
+    "The emitter is biased slightly positive relative to the base to inject holes. The collector is negative. Holes that reach its vicinity before recombining with electrons are drawn in by the electric field. The contacts had to be close for a reason quite apart from short wiring: carriers from one had to survive the trip to the other.{pr lecture}",
+    "## Even a single point gave a surprising current",
+    "How could anyone tell that holes travelled between the two points? Turn the page of the journal that carried the transistor announcement. With their names now in reverse order, Brattain and Bardeen reported something unexpected even with just one injecting contact.{contact}",
+    "Imagine a small circular electrode on the flat face of a thick crystal. Current is concentrated near the tip before spreading into the crystal. The farther it travels, the larger the area available to carry it. Much of the resistance is concentrated close to the tip.",
+    "This contribution is called spreading resistance. Suppose the resistivity ρ is uniform, the crystal is large compared with the contact diameter d and the circular contact is at a uniform potential. The spreading resistance R then takes the following form, excluding any separate resistance of the metal–semiconductor interface.{contact}",
+    "=chipSpread",
+    "The authors used representative values of 10 Ω·cm for ρ and 0.0025 cm for d. That gives 2,000 Ω, or 0.5 mA even if the full applied volt drops across the spreading region. They reported forward currents as high as 5–10 mA at 1 V, ten to twenty times this simple estimate.{contact}",
+    "@chip-probe",
+    "Could a flattened tip have made a larger contact than expected? A tenfold increase in diameter would cut the calculated resistance by a factor of ten. One current–voltage pair cannot tell us whether the contact size was misjudged or whether the material near the tip became more conductive.",
+    "They therefore moved a separate voltage probe away from the current contact. At distances where the contact can be treated as a point, uniform radial spreading gives a current density equal to I divided by the area of a hemisphere of radius r. Multiply by resistivity to obtain the electric field. Integrating that field gives the potential V relative to a distant reference, with the following result.{contact}",
+    "=chipProbe",
+    "Double the distance and the potential should halve. The left-hand side should therefore read the same resistivity everywhere. In Fig. 1 of the paper it was smaller close to the point and approached the bulk value farther away. The curves also separated with the magnitude and direction of current. A single correction to the contact geometry would struggle to explain this dependence on bias.{contact}",
+    "This measurement was not an image of a hole’s trajectory. A conducting layer already present on the surface had to be distinguished from the extra conduction that appeared under forward bias. As Bardeen recalled in his Nobel lecture, the team did not initially know whether useful injected holes were confined to a surface layer or could travel through the bulk.{contact lecture}",
+    "## How a small change in current can yield a large power gain",
+    "Return to the two points. Figure 2 of the 1948 transistor paper shows how the collector current responded to a small change in emitter current. Hold the collector voltage fixed and take the ratio of the two current increments. For the specimen in the figure, the authors put that ratio between one and two at collector voltages more negative than −2 V.{pr}",
+    "The paper also reports a power gain exceeding 20 dB in the circuit of Fig. 1. Let P₁ and P₂ be the average signal powers delivered at the input and output. The gain G in decibels compares those powers, not the DC power consumed by the circuit.{pr}",
+    "=chipGain",
+    "A gain of 20 dB corresponds to a power ratio of 100. How can the power gain exceed a hundred if the change in current is less than twofold? Turning a tap takes little effort compared with the work that flowing water can do. Likewise, a separate supply provides the energy delivered to the output.",
+    "As an illustration, let equal root-mean-square AC currents flow in a resistive input and a resistive load. The average power is the squared RMS current times the resistance. With 100 Ω at the input and 10,000 Ω at the load, a current ratio of one gives a power ratio of 100. The reverse-biased collector could drive a high-impedance load. The current ratio measured at fixed voltage cannot simply be carried over to a loaded circuit where voltage also varies.{pr}",
+    "## Replacing the gap between points with a layer in a crystal",
+    "If carriers can travel through the bulk, a manufacturer need not position two fragile points at just the right spacing. Shockley proposed sandwiching a thin layer with a different majority carrier between two regions of a crystal. Carriers injected on one side could be collected on the other.{lecture growth}",
+    "@chip-junction",
+    "Gordon Teal, Morgan Sparks and their colleagues at Bell Labs changed the impurities added to molten germanium while pulling a single crystal. They grew an n-type region with electrons as the majority carriers, a p-type region dominated by holes and another n-type region. The thin central p-type layer became the base of the grown-junction transistor announced in 1951.{growth}",
+    "Now the injected carriers are electrons, a minority in the p-type base. Their concentration is high at the injecting side and low at the other, so they diffuse across the base. The fewer that recombine with holes along the way, the more reach the collector. A thinner base and a longer minority-carrier lifetime serve the same purpose.{lecture}",
+    "## What it took to replace the last tube",
+    "The last stage driving the Sonotone earpiece and the first stage receiving the microphone signal imposed different demands. Noise introduced at the input would be amplified along with speech by every subsequent stage. Delivering enough power and preserving a quiet voice above the noise are distinct requirements.",
+    "Early transistors were expensive and varied widely from device to device. The records do not establish noise as the sole reason for retaining two tubes. By 1953, however, Maico had introduced a hearing aid using three transistors. For a portable device the relevant question was how long it could deliver intelligible sound at the required volume in a package small enough to carry, batteries included.{unit market}",
+    "The vacuum itself was not the fundamental drawback. In a study published in Small in 2026, Yoon and colleagues emitted electrons from a graphene edge across a 500 nm vacuum gap. A strong electric field narrows the surface barrier so electrons can tunnel through without a heated filament. The gate controlled emission by changing the work function. The team measured current–voltage characteristics and used numerical analysis to evaluate amplifier circuits.{graphene}",
+    "An audio amplifier should preserve small differences in the input. Digital logic should suppress them, passing a reliable low or high voltage to the next stage. When current is nearly cut off, or when the load and supply limit it, small input fluctuations have little effect. A switch uses the steep transition between these two regimes. To answer that, we return to the field-effect idea that Bell Labs tried first."
+  ]
+}

@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ chipHeater:i('E')+eq+i('V')+i('I')+i('t'),
+ chipSpread:i('R')+eq+frac(i('ρ'),two+i('d')),
+ chipProbe:frac(two+i('π')+i('r')+i('V'),i('I'))+eq+i('ρ'),
+ chipGain:i('G')+eq+n(10)+sub('log','10')+br(frac(sub('P',2),sub('P',1))),
  plantLatent:i('P')+eq+'<mover>'+i('m')+o('˙')+'</mover>'+i('x')+i('L'),
 
  lifeDensity:i('C')+eq+n('0.2')+exp(minus+frac(i('t'),n(90)))+plus+exp(minus+frac(i('t'),n(2500))),lifePower:i('P')+eq+br(n('0.93')+minus+n('0.46')+exp(minus+frac(i('t'),n(5))))+sq(i('C')),

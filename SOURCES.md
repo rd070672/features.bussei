@@ -2796,3 +2796,20 @@ Kasagiらの式(4)を印刷値で計算。時間刻み0.01 hの中点則と指�
 - [Ayar Labs · UCIe optical chiplet for AI scale-up architectures (2025), TeraPHY and SuperNova](https://ayarlabs.com/news/ayar-labs-unveils-worlds-first-ucie-optical-chiplet-for-ai-scale-up-architectures)
 - [ASML, TSMC and imec · 2D-material transistors on 300 mm wafers (15 June 2026), Fig. 2, MoS₂ and WSe₂ devices](https://www.imec-int.com/en/press/asml-tsmc-and-imec-bring-industry-ready-2d-material-transistors-closer-breakthrough-300mm)
 - [T. A. Fjeldly and M. Shur · Threshold voltage modeling and the subthreshold regime of operation of short-channel MOSFET’s, IEEE Trans. Electron Devices 40 (1993), Fig. 1](https://hasler.ece.gatech.edu/Courses/ECE3400/Proj1/Paper_DIBL_detailed.pdf#page=2)
+
+### 第1章　真空管はなぜトランジスタに置き換わったのか
+
+2027年1月2日確認。図は独自作図。CK503AXは出力管の計算例で、Sonotone 1010の部品ではない。1.25 × 0.030 × 12 = 0.45 Wh、10/(2 × 0.0025) = 2,000 Ω、1/2,000 = 0.50 mA、20 dBは電力比100。試料ごとの測定条件と回路例を分け、1952年の現物は所蔵個体に限定。
+
+- [Computer History Museum · Amplifying History (2024), Sonotone 1010 and photographs of its interior](https://computerhistory.org/blog/amplifying-history/)
+- [Transistor Museum · 1952 Hybrid Hearing Aids, preservation collection fact sheet, Sonotone 1010, serial 305766](https://semiconductormuseum.com/PreservationCollection/Transistor_Museum_Hybrid_Hearing_Aids_Preservation_Collection_Fact_Sheet.pdf#page=1)
+- [University of Illinois · TRIOPAR laboratory experiment, thermionic emission, control grid and triode characteristics](https://courses.physics.illinois.edu/phys406/sp2017/Lab_Handouts/TRIOPAR_Lab_Experiment.pdf#page=2)
+- [Raytheon · Radio Tube Data and Substitution Chart (1945), CK503AX, filament ratings and power output](https://frank.pocnet.net/other/Raytheon/Raytheon_RTSaSC_1945.pdf)
+- [Computer History Museum · The Silicon Engine, 1947: Invention of the point-contact transistor, December experiments](https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/)
+- [J. Bardeen · Semiconductor research leading to the point contact transistor, Nobel lecture (1956), surface states and pp. 339–341](https://www.nobelprize.org/uploads/2018/06/bardeen-lecture.pdf)
+- [J. Bardeen and W. H. Brattain · The transistor, a semi-conductor triode, Phys. Rev. 74, 230–231 (1948), Figs. 1–2 and power gain](https://journals.aps.org/pr/pdf/10.1103/PhysRev.74.230)
+- [W. H. Brattain and J. Bardeen · Nature of the forward current in germanium point contacts, Phys. Rev. 74, 231–232 (1948), spreading resistance and Fig. 1](https://doi.org/10.1103/PhysRev.74.231)
+- [J. Bardeen and W. H. Brattain · Three-electrode circuit element utilizing semiconductive materials, US 2,524,035 A (1950), bias and load connections](https://patents.google.com/patent/US2524035A/en)
+- [Computer History Museum · The Silicon Engine, 1951: First grown-junction transistors fabricated, melt doping and base formation](https://www.computerhistory.org/siliconengine/first-grown-junction-transistors-fabricated/)
+- [Computer History Museum · The Silicon Engine, 1952: Transistorized consumer products appear, Sonotone and Maico](https://www.computerhistory.org/siliconengine/transistorized-consumer-products-appear/)
+- [C. H. Yoon et al. · Field emission control via work function modulation in semimetallic graphene edge cathodes, Small 22, e11742 (2026), abstract, DOI 10.1002/smll.202511742](https://pubmed.ncbi.nlm.nih.gov/41470018/)

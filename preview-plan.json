@@ -884,6 +884,12 @@
         "topics": [
           "真空管はなぜトランジスタに置き換わったのか",
           "MOSFETは電圧でどう電流を制御するのか"
+        ],
+        "articles": [
+          "semiconductors-tubes"
+        ],
+        "dates": [
+          "2027-01-08"
         ]
       },
       {
