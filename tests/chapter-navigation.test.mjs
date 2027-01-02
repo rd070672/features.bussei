@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {chapterLabels} from '../chapter-labels.mjs'
 
-const paths=['metals','nobel','future','products','ai-discovery','industry','memory','cold-fusion','materials']
+const paths=['metals','nobel','future','products','ai-discovery','industry','memory','cold-fusion','semiconductors','materials']
 for(const [lang,prefix] of ['','en/'].entries()){
   test('Chapter links and issue navigation /'+prefix,()=>{
     for(const [i,[issue,labels]] of Object.entries(chapterLabels).entries()){

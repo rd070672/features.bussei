@@ -141,12 +141,13 @@ export function collectionPages({plan,minerals,chapters,live,href,home,t,choose,
       `<a class="prize-intro" id="introduction" href="${href(section.introArticle)}"><small>${choose('序章','Introduction')}</small><strong>${t(section.intro)}${arrow}</strong><span>${section.introSummary?choose(...section.introSummary):choose('牛乳パックを開く二つの動作から、全5章の見どころを紹介します。','Two movements open a milk carton and introduce the questions behind all five chapters.')}</span></a>`:
       `<div class="prize-intro"><small>${choose('序章','Introduction')}</small><strong>${t(section.intro)}</strong>
       <span>${choose('序章と各章の記事は準備中です。','The introduction and articles are in preparation.')}</span></div>`
+    const end=section.epilogue?`<div class="prize-intro" id="epilogue"><small>${choose('終章','Epilogue')}</small><strong>${t(section.epilogue)}</strong><span>${t('準備中')}</span></div>`:''
     return intro+'<div class="chapters planned">'+section.chapters.map((group,i)=>
       `<section class="chapter" id="${group.id}">
         <h2><span>${chapter(i)}</span>${group.article?`<a href="${href(group.article)}">${t(group.name)}${arrow}</a>`:chapterName(t(group.name))}</h2>
         <p>${t(group.focus)}</p>
         <ol>${group.topics.map((title,j)=>`<li><h3>${group.articles?.[j]?`<a href="${href(group.articles[j])}">${t(title)}${topicArrow}</a>`:group.article?`<a href="${href(group.article)}#${group.anchors[j]}">${t(title)}${topicArrow}</a>`:t(title)}</h3>${group.article||group.articles?.[j]?'':`<small>${t('準備中')}</small>`}</li>`).join('')}</ol>
-      </section>`).join('')+'</div>'+credit
+      </section>`).join('')+'</div>'+end+credit
   }
   function library(group,i){
     const rows=group.topics.map(([topic,graphic,slug])=>`<li id="article-${slug}"><a class="story-link" href="${href(slug)}">

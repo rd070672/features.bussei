@@ -397,37 +397,46 @@ a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline
 
 .features .memory,.features.memory{--spot:var(--teal);--tint:var(--teal-light)}
 .features .upcoming.memory img{object-position:50% 50%}
-:is(.memory,.cold-fusion) .planned .chapter h2:lang(ja):has(wbr){word-break:keep-all;overflow-wrap:anywhere}
-:is(.memory,.cold-fusion) .planned .chapter{padding:clamp(14px,2vw,22px);background:var(--vp-c-bg-soft)}
-:is(.memory,.cold-fusion) .planned .chapter li{align-items:baseline}
-:is(.memory,.cold-fusion) .planned .chapter li small{white-space:nowrap;margin-inline-start:auto}
+:is(.memory,.cold-fusion,.semiconductors) .planned .chapter h2:lang(ja):has(wbr){word-break:keep-all;overflow-wrap:anywhere}
+:is(.memory,.cold-fusion,.semiconductors) .planned .chapter{padding:clamp(14px,2vw,22px);background:var(--vp-c-bg-soft)}
+:is(.memory,.cold-fusion,.semiconductors) .planned .chapter li{align-items:baseline}
+:is(.memory,.cold-fusion,.semiconductors) .planned .chapter li small{white-space:nowrap;margin-inline-start:auto}
 
 @media(max-width:620px){
- :is(.memory,.cold-fusion) .planned .chapter li:has(small){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px}
- :is(.memory,.cold-fusion) .planned .chapter li small{font-size:12px}
+ :is(.memory,.cold-fusion,.semiconductors) .planned .chapter li:has(small){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px}
+ :is(.memory,.cold-fusion,.semiconductors) .planned .chapter li small{font-size:12px}
 }
 @media(max-width:480px){
- :is(.memory,.cold-fusion) .planned .chapter li:has(small):lang(en){grid-template-columns:1fr}
- :is(.memory,.cold-fusion) .planned .chapter li small:lang(en){margin-inline-start:0}
+ :is(.memory,.cold-fusion,.semiconductors) .planned .chapter li:has(small):lang(en){grid-template-columns:1fr}
+ :is(.memory,.cold-fusion,.semiconductors) .planned .chapter li small:lang(en){margin-inline-start:0}
 }
 
 .features .cold-fusion,.features.cold-fusion{--spot:var(--gold);--tint:#ffd18c}
-.features .upcoming.cold-fusion img{object-position:50% 48%;mask-image:linear-gradient(90deg,transparent,#0002 38%,#000b 76%,#000e)}
-.features .upcoming.cold-fusion .series-title :is(h1,h2,p):lang(ja){word-break:auto-phrase;line-break:strict;text-wrap:balance}
+.features .upcoming:is(.cold-fusion,.semiconductors) img{object-position:50% 48%;mask-image:linear-gradient(90deg,transparent,#0002 38%,#000b 76%,#000e)}
+.features .upcoming:is(.cold-fusion,.semiconductors) .series-title :is(h1,h2,p):lang(ja){word-break:auto-phrase;line-break:strict;text-wrap:balance}
 @media(max-width:700px){
- .features .upcoming.cold-fusion .series-title :is(h1,h2):lang(ja){width:100%;font-size:clamp(18px,5.2vw,24px)}
+ .features .upcoming:is(.cold-fusion,.semiconductors) .series-title :is(h1,h2):lang(ja){width:100%;font-size:clamp(18px,5.2vw,24px)}
 }
-.cold-fusion .chapter-guide{grid-template-columns:1fr;gap:16px}
-.cold-fusion .chapter-part{grid-column:auto}
-.cold-fusion .chapter-part>div{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cold-fusion .chapter-part a:last-child:nth-child(odd){grid-column:1/-1}
+:is(.cold-fusion,.semiconductors) .chapter-guide{grid-template-columns:1fr;gap:16px}
+:is(.cold-fusion,.semiconductors) .chapter-part{grid-column:auto}
+:is(.cold-fusion,.semiconductors) .chapter-part>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+:is(.cold-fusion,.semiconductors) .chapter-part a:last-child:nth-child(odd){grid-column:1/-1}
 @media(min-width:900px){
- .cold-fusion .chapter-guide{grid-template-columns:repeat(2,minmax(0,1fr))}
- .cold-fusion .chapter-part>div:has(>a:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
- .cold-fusion .chapter-part a:last-child:nth-child(odd){grid-column:auto}
+ :is(.cold-fusion,.semiconductors) .chapter-guide{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(.cold-fusion,.semiconductors) .chapter-part>div:has(>a:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+ :is(.cold-fusion,.semiconductors) .chapter-part a:last-child:nth-child(odd){grid-column:auto}
 }
 .hub .archive-more{display:block;width:fit-content;margin:14px 0 0 auto;font-weight:600;color:var(--vp-c-brand-1)}
 .archive-more:is(:hover,:focus-visible){text-decoration:underline}
 #past-features .series-grid{margin-bottom:24px}
 
-.cold-fusion .collection-nav a:lang(ja),.features.cold-fusion .planned .chapter :is(h2,h3,p):lang(ja){word-break:auto-phrase;line-break:strict;text-wrap:balance}
+:is(.cold-fusion,.semiconductors) .collection-nav a:lang(ja),.features:is(.cold-fusion,.semiconductors) .planned .chapter :is(h2,h3,p):lang(ja){word-break:auto-phrase;line-break:strict;text-wrap:balance}
+
+.features .semiconductors,.features.semiconductors{--spot:#006481;--tint:#8fe6ff}
+.dark .features .semiconductors,.dark .features.semiconductors{--spot:#8fe6ff}
+.features .upcoming.semiconductors .series-title :is(h1,h2){width:92%;text-shadow:0 1px 5px #071e35}
+.features .upcoming.semiconductors img{object-position:62% 50%}
+@media(min-width:900px){
+ .semiconductors .chapter-part:last-child{grid-column:1/-1}
+ .semiconductors .chapter-part:last-child>div:has(>a:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
+}

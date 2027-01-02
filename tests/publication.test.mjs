@@ -67,7 +67,7 @@ test('検索用の本文・新着・タグ目次は日英の全記事に対応�
     assert.equal(hub.match(/<li data-tags=/g).length,paths.size)
     assert.doesNotMatch(hub,/class="new-stories"|catalog-archive|copper-archive/)
     assert.ok(hub.indexOf('id="catalog"')<hub.indexOf('id="past-features"'))
-    assert.equal((hub.match(/<details class="catalog-group [^"]+" open>/g)||[]).length,8+Number(catalog.some(([p])=>p.startsWith('/cold-fusion/'))))
+    assert.equal((hub.match(/<details class="catalog-group [^"]+" open>/g)||[]).length,9+Number(catalog.some(([p])=>p.startsWith('/semiconductors/'))))
     assert.ok(hub.includes(prefix?'Feature 2 Discoveries That Changed How We See Matter':'特集 第2回 物質の常識を変えた発見'))
     assert.doesNotMatch(hub,/type="search"/)
     const lang=prefix?'en':'ja'
@@ -88,12 +88,12 @@ test('表紙に回名と掲載日を示し、記事一覧は件数を付けず�
     const hub=read(prefix+'index.html')
     const jump=hub.split('<nav class="catalog-jump"')[1].split('</nav>')[0]
     assert.deepEqual([...jump.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),[
-      ...(catalog.some(([p])=>p.startsWith('/cold-fusion/'))?['#articles-8']:['/'+prefix+'cold-fusion/']),'#articles-7','#articles-6','#articles-5','#past-features'
+      ...(catalog.some(([p])=>p.startsWith('/semiconductors/'))?['#articles-9']:['/'+prefix+'semiconductors/']),'#articles-8','#articles-7','#articles-6','#past-features'
     ])
     const directory=hub.split('<section id="catalog">')[1].split('</main>')[0]
     assert.doesNotMatch(directory,/<small|\d+本/)
     const marks=[...hub.matchAll(/<div class="series-mark">(.*?)<\/div>/g)].map(m=>m[1])
-    const paths=['metals','nobel','future','products','ai-discovery','industry','memory','cold-fusion']
+    const paths=['metals','nobel','future','products','ai-discovery','industry','memory','cold-fusion','semiconductors']
     assert.equal(marks.length,paths.length)
     for(const [i,path] of paths.entries()){
       const mark=marks[paths.length-1-i],label=prefix?'Feature '+(i+1):'第'+(i+1)+'回'
@@ -102,6 +102,10 @@ test('表紙に回名と掲載日を示し、記事一覧は件数を付けず�
       const contentsMark=read(prefix+path+'/index.html').match(/<div class="series-mark">(.*?)<\/div>/)[1]
       assert.ok(contentsMark.startsWith('<strong>'+label+'</strong>'))
       const articles=catalog.filter(([url])=>url.startsWith('/'+path+'/'))
+      if(!articles.length&&path==='semiconductors'){
+        for(const m of [mark,contentsMark])assert.match(m,/datetime="2027-01-08">2027\.01\.08/)
+        continue
+      }
       if(!articles.length){
         assert.doesNotMatch(mark,/<time/)
         assert.doesNotMatch(contentsMark,/<time/)

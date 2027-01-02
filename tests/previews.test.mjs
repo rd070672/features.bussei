@@ -7,7 +7,7 @@ const read=file=>readFileSync('dist/'+file,'utf8')
 for(const prefix of ['','en/'])test('第4〜6回は序章と全章を公開 /'+prefix,()=>{
   const hub=read(prefix+'index.html')
   const paths=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname)
-  assert.deepEqual(previews.map(p=>p.id),['products','ai-discovery','industry','memory','cold-fusion'])
+  assert.deepEqual(previews.map(p=>p.id),['products','ai-discovery','industry','memory','cold-fusion','semiconductors'])
   for(const [i,{id,art,photo,chapters}] of previews.slice(0,3).entries()){
     const url='/'+prefix+id+'/'
     const live=chapters.flatMap(c=>c.article?[c]:c.articles?.map(article=>({id:article.slice(id.length+1)}))??[])
@@ -83,8 +83,8 @@ for(const prefix of ['','en/'])test('Four latest covers in reverse issue order, 
   const [recent,past]=read(prefix+'index.html').split('<section id="past-features"')
   const covers=html=>[...html.matchAll(/<a class="series-cover [^"]+" href="([^"]+)"/g)].map(m=>m[1])
   const paths=keys=>keys.map(key=>'/'+prefix+key+'/')
-  assert.deepEqual(covers(recent),paths(['cold-fusion','memory','industry','ai-discovery']))
-  assert.deepEqual(covers(past),paths(['products','future','nobel','metals']))
+  assert.deepEqual(covers(recent),paths(['semiconductors','cold-fusion','memory','industry']))
+  assert.deepEqual(covers(past),paths(['ai-discovery','products','future','nobel','metals']))
   assert.ok(recent.includes('href="#past-features"'))
   const issue=read(prefix+'cold-fusion/index.html').split('<main ')[1].split('</main>')[0]
   assert.equal(issue.match(/<h3>/g).length,39)

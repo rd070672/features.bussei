@@ -93,6 +93,33 @@ export const chapterLabels={
       "Practical requirements"
     ]
   },
+  semiconductors:{
+    "switch":["スイッチの誕生","The first switches"],
+    "silicon":["シリコン","Silicon"],
+    "scaling":["微細化の法則","Scaling laws"],
+    "nodes":["世代と寸法","Process nodes"],
+    "gates":["ゲートの形","Gate geometry"],
+    "light":["露光","Lithography"],
+    "films":["成膜と加工","Films and etching"],
+    "elements":["元素の役割","Elements"],
+    "yield":["欠陥と歩留まり","Defects and yield"],
+    "wires":["配線抵抗","Wire resistance"],
+    "power":["裏面給電","Backside power"],
+    "chiplets":["チップレット","Chiplets"],
+    "assembly":["積層と放熱","Stacking and heat"],
+    "computing":["AIと電力","AI and power"],
+    "supply":["国際分業","Supply chains"],
+    "foundry":["TSMC","TSMC"],
+    "competition":["企業の戦略","Chipmakers"],
+    "dram-era":["日本のDRAM","Japan and DRAM"],
+    "japan":["千歳と熊本","Chitose and Kumamoto"],
+    "policy":["国家戦略","Industrial policy"],
+    "cfet":["上下積層","Stacked transistors"],
+    "channels":["次の材料","New channels"],
+    "voltage":["パワー半導体","Power devices"],
+    "photonics":["光電融合","Photonics"],
+    "automation":["設計と工場","Design and fabs"]
+  },
   numbers:{
     resources:['鉱物資源と供給','Mineral supply'],
     performance:['物性測定','Property measurements'],

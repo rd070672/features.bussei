@@ -2770,3 +2770,7 @@ Kasagiらの式(4)を印刷値で計算。時間刻み0.01 hの中点則と指�
 - [J. Kasagi et al. · Measurement of Radiant Spectrum for Excess Heat Generation in NiCu and Ni Thin Film During Hydrogen Gas Desorption, JCMNS 41 (2026), §§2–4, Figs. 1–6 and Eqs. 1–4](<https://jcmns.org/article/163335.pdf>)
 
 最終回。0.60 MPa絶対、80℃給水、300/500 kWの架空の需要から必要台数と乾き度、蓄熱を再計算。公称目標、試作、実証を区別。外部加速と熱源の差、核反応の証拠に立ち返る。
+
+## 第9回　半導体はどこまで進化するのか ― 2 nmの先へ
+
+表紙：[ウエハー上のMIPS R4000プロセッサー](https://commons.wikimedia.org/wiki/File:MIPS_R4000_die.JPG)、Pauli Rautakorpi、2013年、Wikimedia Commons、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。2027年1月2日確認。配信版1280 × 979 pxを用い、表示時に一部を切り出して紺色を重ねる。2 nm製品の写真ではない。
