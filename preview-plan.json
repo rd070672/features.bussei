@@ -724,14 +724,16 @@
         "topics": [
           "三菱重工が報告した元素変換の検証",
           "大阪大学と神戸大学のナノ複合金属研究",
-          "東北大学の金属多層膜と異常発熱の報告",
+          "金属多層膜の発熱を光で測る",
           "クリーンプラネットの量子水素エネルギーとは"
         ],
         "articles": [
           "cold-fusion-deuterium-permeation",
-          "cold-fusion-nanocomposite-heat"
+          "cold-fusion-nanocomposite-heat",
+          "cold-fusion-multilayer-heat"
         ],
         "dates": [
+          "2027-01-02",
           "2027-01-02",
           "2027-01-02"
         ]

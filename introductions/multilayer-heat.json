@@ -1,0 +1,220 @@
+{
+  "summary": [
+    "東北大学はニッケルと銅の多層膜が出す熱を赤外線で測った。長波長の光を調べると、熱出力の推定値と純ニッケルとの比較がどう変わったか。",
+    "Longer infrared wavelengths changed the inferred heat output of nickel–copper films and the comparison with bare nickel."
+  ],
+  "ja": [
+    "## 赤外線の測り方を変えると、熱の見積もりが変わった",
+    "ニッケルの薄い板に銅とニッケルを交互に重ね、水素を吸わせる。真空中で加熱して水素を追い出すと、金属の表面から出る光が強くなった。もし新たに熱が生まれたのなら、ヒーターに供給した電力を何ワット上回っていたのだろうか。{first recent}",
+    "東北大学の伊藤岳彦、笠木治郎太らは、2025年の解説で、多層膜からの過剰な熱出力を約4〜5 Wと報告した。ところが、赤外線をより長い波長まで測った同じグループの2026年の論文では、見積もりは約1.1 Wになった。もっと意外なのは、最初の報告ではほとんど差のなかった、膜をつける前のニッケル板にも1 W弱の過剰出力が現れたことだ。{jp recent}",
+    "この変化は、発熱量の大小だけの問題ではない。膜をつけたときに限って現れるはずの効果が、下地の金属にも現れれば、なぜ銅とニッケルを重ねるのかという研究の出発点に戻ることになる。鍵を握るのは、目には見えない長波長の赤外線の強度だった。{recent}",
+    "## 金属の表面とヒーターの間",
+    "実験で使うのは一辺25 mm、厚さ0.1 mmのニッケル箔だ。その上に銅を3.8 nm、続けてニッケルを20 nm積む。この二層を一組として計六組をつくる。積層した部分を全部足しても142.8 nmしかない。下地の厚さを同じ単位で書くと10万 nmだから、下地は膜の約700倍も厚い。{recent}",
+    "この寸法の違いは、測る量によって意味が変わる。試料全体を温めるのに必要な熱を考えるなら、質量の大きな下地を無視できない。一方、外から光を当てて金属を見たときの色や光沢には、薄い表面層が効く。熱を帯びた金属が外に向けてどんな波長の光を出すかにも、表面の光学的な性質が反映される。{nist recent}",
+    "@mlFoil",
+    "研究者らは、同じ仕様の試料をヒーターの表と裏に一枚ずつ取り付けた。ヒーターと金属の間には厚さ0.3 mmの絶縁板を挟む。金属の外側からは、中央を一辺20 mmの正方形にくり抜いた板で縁を押さえる。分光器が窓越しに見ているのは、この開口からのぞく金属の面である。{recent}",
+    "ここでヒーターに付けた熱電対を読むと、何の温度が分かるだろう。熱電対が触れているのはヒーターだ。熱が絶縁板を横切って流れるには、板の両面に温度差が必要になる。さらに金属の縁は押さえ板に熱を渡している。ヒーターと向かい合う金属の中央、その周辺、押さえ板で温度がすべて同じとは限らない。{recent earlier}",
+    "表面にもう一本の温度計を取り付ければ、その接点からも熱が逃げる。光なら、温度計を接触させずに金属表面の様子を調べられる。しかも真空中では、空気の流れが運び去る熱が小さくなる。金属と周囲の部品が放つ光のエネルギーを余さず数えられれば、装置から外へ出る熱の大部分が分かる。これが放射を使う熱量測定の狙いだ。{first recent}",
+    "## 水素を入れる前の光を記録する",
+    "2026年の報告で、研究者らが初めに測ったのは、水素を入れずに加熱したときの光だ。ヒーターの電圧を36 Vから42 Vまで五通りに設定し、それぞれ設定の約1時間後と4時間以上たってから測る。電圧を変えてすぐには、入れた電力の一部が試料や支持具の温度を上げるために使われるからだ。{recent}",
+    "次に水素ガスを200〜300 Paまで導入し、ヒーターの温度を約570 Kにして12〜15時間置く。翌朝、ポンプでガスを引きながら電圧を測定用の値に切り替える。水素を入れた場合と入れない場合の比較といっても、前者で観察しているのは、ガスの中に浸した金属ではなく、排気後に水素を放出している金属なのである。{recent}",
+    "@mlLight",
+    "測定中に金属から飛んでくる光を、プリズムで色を分けるように、光子一個のエネルギーごとに分ける。光子のエネルギーと波長は反比例し、0.5 eVなら波長約2.5 µm、0.2 eVなら約6.2 µmになる。後者を見たければ、検出器だけでなく、真空容器の窓もその波長を通す材質でなければならない。{recent constants}",
+    "長い波長を受け持つのは、ダイヤモンドの窓の外に置いたフーリエ変換赤外分光器だ。光がたどる二つの経路の長さに差をつけ、重ね合わせたときの明暗を測る。経路差を変えると短い波長の光ほど細かく明暗を繰り返す。その周期ごとに信号を分解すると、どの波長の光がどれだけ混じっていたかが分かる。{recent nist}",
+    "分光器の中に窒素を流すのは、試料から出た光の一部を空気中の水蒸気や二酸化炭素が途中で吸収してしまうのを防ぐためだ。反対側には近赤外光と可視光を測る分光器がある。試料を半回転させて同じ測定を繰り返すことで、表と裏の両面について、長い波長と短い波長の記録がそろう。{recent}",
+    "## 赤く光る部分は熱の何割を担うか",
+    "熱した金属の色から温度を推定できるのは、温度によって光の強度の分布が変わるからだ。入射した光をすべて吸収する理想的な物体を黒体という。実際の金属が同じ温度の黒体に比べてどれだけ光を出すかを表す比が放射率である。この比が波長によらず一定だと仮定した物体を灰色体という。{nist first}",
+    "灰色体なら、光の強度をすべての波長と外向きの半球について足し上げた放射出力は、次のように書ける。{first}",
+    "=mlRad",
+    "面積をA、絶対温度をT、放射率をεとし、σはステファン・ボルツマン定数である。式が与えるのは温度が一様な面から出ていく光のパワーで、周囲から入射して吸収される光を差し引く前の値だ。温度の四乗が効くため、同じ面積、同じ放射率なら、温度がわずかに上がっても放射出力は目に見えて増す。{first constants}",
+    "2025年の英文論文の表に、一つの計算例がある。ニッケル層が厚い試料では、水素を入れる前の放射温度が926 K、水素の放出中が971 Kだった。光の分布に灰色体の式を当てはめて得た温度である。二つの温度の比を四乗すると約1.21になる。温度だけから判断すれば、表面の放射出力は約21％も増えたことになる。{first}",
+    "@mlRatio",
+    "ところが、同じ表にある放射率は0.155から0.143へ下がった。この比も掛けると放射出力の比は約1.12まで下がる。さらにヒーターの電力も35.0 Wから34.2 Wへ変わっている。温度の上昇率、光の増加率、電力に対する過剰出力の割合は、同じ数字にはならない。{first}",
+    "ここまでは、色によらず一つの放射率を使えると仮定した計算だ。実際にこの近似がよく合う波長帯があったとして、その帯域に放射のエネルギーのどれだけが集まっているのだろうか。{recent}",
+    "@mlPeak",
+    "図の横軸は光子のエネルギーで、縦軸はその単位幅に含まれる放射出力を最大値で割ったものだ。1000 Kの黒体で計算すると山の頂上は約0.24 eVにくる。可視光に近い高エネルギー側で曲線が急に下がるため、この裾だけをいくら精密に測っても、山の大きな部分がまだ見えていない。{constants recent}",
+    "## 山の頂上で予想が外れた",
+    "実際の多層膜で観察された山は、灰色体から予想される位置よりも低い、0.2 eV付近にあった。とりわけ重要なのは、水素を入れた後の強度を入れる前の強度で割った値だ。0.2 eVより低い領域では比はほぼ1のままなのに、0.2〜0.4 eVで急に大きくなった。光の増え方に波長による違いがあったのだ。{recent}",
+    "著者らによると、灰色体の計算が強度比をよく再現する高エネルギー側のうち、0.5 eVを超える光が実測の放射出力に占める割合は1割に満たなかった。強度の増えた裾に合わせて、出力の大部分を担う山まで同じように増えたとみなせば、熱を多く見積もってしまう。{recent}",
+    "そこで新しい測定では、0.05〜0.85 eVの実測強度を積分し、観測方向の強度を各方向から出る放射に換算した。こうして求めた多層膜の放射出力は、水素を入れる前の約1.04倍だった。先ほどの約1.12倍は別の報告の試料と条件で計算した例だ。両者の差をそのまま測定法の補正量にすることはできない。{recent first}",
+    "純ニッケルでは様子が違った。長波長側からすでに強度比が1を上回り、光子のエネルギーとともに緩やかに増えていた。高エネルギー側だけを比べると多層膜の変化のほうが目立つが、山全体を足すと純ニッケルの放射出力の増加率のほうが大きかった。波長ごとに分けて見たことで、対照試料の意味も変わった。{recent}",
+    "## 光を足した後にも残る校正",
+    "分光器で測れるのは試料の面から出た光だ。金属の縁から押さえ板へ伝わり、そこから光として出ていく熱も合わせなければ、ヒーターに入れた電力とは比較できない。温度が落ち着き、支持棒を伝わる熱などが十分に小さければ、熱収支は次の式になる。{recent}",
+    "=mlNet",
+    "右辺の最初の項は試料面からの放射出力、次の項は支持具が外へ放つ放射出力だ。両者の和からヒーターの電力を引く。いずれも単位はワットである。左辺に正の値が残れば、測定に含めた電力だけでは説明できない出力がある。その値に過剰熱出力という名前をつけても、発生場所や原因までが決まるわけではない。{recent}",
+    "@mlFrame",
+    "研究者らは、水素を入れる前には過剰出力がないと置き、電力から試料面の放射を引いて支持具の放射を求めた。電力を変えて得た測定点に直線を当てはめれば、試料の放射が分かると支持具の放射も推定できる。水素を入れた後にも、この関係が使えるという仮定がある。{recent}",
+    "論文には支持具の材質だけを調べ、水素の有無による放射スペクトルの違いが0.2％未満だったとある。材料自体の変化には重要な制限がつく。一方、同じ材質でも、熱した箔が反って縁の接触面積が変われば、支持具へ流れる熱も変わりうる。この影響は、組み上げた状態で支持具からの放射を別に測れば確かめられる。{recent}",
+    "この校正を経て、ヒーター入力が21 Wを超える多層膜では約1.1 W、23 Wを超える純ニッケルでは1 W弱が残った。論文が示した過剰出力の典型的な不確かさは標準偏差で約0.08 Wだ。二つの値はそれぞれゼロから離れているが、多層膜と純ニッケルの差を論じるときに比べるべき量は、約1 Wではなく両者の小さな差のほうだ。同じ入力で試料を交換し、装着し直すたびに出るばらつきが、その差に比べて十分小さいかを確かめる必要がある。{recent}",
+    "## 215時間の記録からどこまで言えるか",
+    "多層膜を40 Vで加熱し続けた測定では、水素を補給せずに215時間、5分ごとに光を記録した。長時間測定では試料を回転させず、赤外分光器は片面を見続けた。過剰出力の推定値は約10時間で1.2 Wほどになり、その後は緩やかに低下した。{recent}",
+    "仮に平均1 Wなら、215時間の積算は77.4万 Jになる。論文には4.26 MJという値も出てくるが、これを215時間で割ると平均約5.5 Wとなり、図の測定値とは合わない。この数値は著者が減衰曲線を約4000時間まで延ばした記述に続いている。215時間に実測した分の積算値として引用すべきではない。{recent}",
+    "減衰曲線を延ばす際、著者らは水素原子二個が反応に関わると仮定し、反応の速さを水素密度の二乗に比例させた。その密度が速く減る成分と遅く減る成分に分かれるとしたとき、遅い成分の時定数が2500時間になった。観測期間の十倍を超える時間を決めるには、長い尾の傾きが重要になる。水素の放出速度を同時に測れば、光が弱まる時間と水素が失われる時間を別々に求められる。{recent}",
+    "次の追試で確かめたいのは、同じ下地から切り出した箔に多層膜をつけると、つけない場合より正味の熱が増えるかだ。両方を同じ入力で加熱し、試料と支持具をすっぽり包む熱量計で熱を回収する。光を測る窓から外へ逃げた分は別に足す。既知の電力を試料側に加え、どちらの箔でもその大きさを復元できるかを先に調べておく。",
+    "そのうえで、長波長の光がほとんど増えない多層膜のほうが、装置全体では確かに多くの熱を出すのなら、その差がどこを通って外へ出たのかを探せる。逆に、光の分布だけが変わって回収熱に差がなければ、調べるべき対象は表面の放射率だ。長い波長まで見た今回の測定は、この二つを区別する手掛かりを与えた。著者らも、熱量だけでは核反応に由来するとは判断できず、反応で残る原子核や放射線などを調べる必要があると結んでいる。{recent}"
+  ],
+  "en": [
+    "## A wider infrared spectrum changes the heat estimate",
+    "Coat nickel foil with alternating layers of copper and nickel, load it with hydrogen and heat it under vacuum. As hydrogen leaves, the metal emits more light. If the film generates heat, how many watts does it deliver above the electrical input?{first recent}",
+    "In a 2025 review, Takehiko Itoh and Jirohta Kasagi of Tohoku University reported about 4–5 W of excess power from a multilayer. In a 2026 paper, after extending their measurements to longer infrared wavelengths, the group put the figure at about 1.1 W. The bigger surprise was the uncoated nickel foil. It had shown little effect in the earlier work. Now it too appeared to produce just under a watt of excess power.{jp recent}",
+    "That changes more than the size of the estimate. If the substrate exhibits an effect once associated with the coating, why alternate copper and nickel in the first place? A clue lay in a part of the spectrum invisible to the eye.{recent}",
+    "## Between the heater and the surface",
+    "The starting material is a square of nickel foil 25 mm on a side and 0.1 mm thick. The researchers deposited 3.8 nm of copper followed by 20 nm of nickel, repeating the sequence six times. The entire stack is just 142.8 nm thick. The substrate measures 100,000 nm in the same units, about 700 times as much.{recent}",
+    "The significance of that ratio depends on what we measure. The massive substrate matters when we calculate the energy required to warm the assembly. Yet a thin surface layer can determine the colour and lustre of a metal in reflected light. The optical properties of the surface also shape the spectrum it emits when hot.{nist recent}",
+    "@mlFoil",
+    "The team mounted a matching sample on each face of a heater. A 0.3 mm insulating plate separated each foil from the heater. Outside each foil, plates with a square opening 20 mm across held the edges in place. The spectrometer looked through a window at the metal exposed in the opening.{recent}",
+    "What temperature does a thermocouple on the heater read? Its junction touches the heater. Heat flowing through the insulator requires a temperature difference across it, while the foil also transfers heat to the plates at its edges. The centre of the foil, its rim and the plates need not be at the same temperature.{recent earlier}",
+    "Another thermometer on the surface would itself provide a path for heat to escape. Light offers a contactless probe. In a vacuum, little heat escapes by convection. Measuring all the energy carried by light from the metal and its surroundings could therefore account for most of the heat leaving the assembly. That is the idea behind radiation calorimetry.{first recent}",
+    "## A spectrum before hydrogen loading",
+    "In the 2026 study the team first heated the samples without hydrogen at five voltages between 36 and 42 V. They measured the light about an hour after each change and again after at least four hours. Immediately after a voltage change some of the electrical input goes into raising the temperature of the foil and its mount.{recent}",
+    "Next they introduced hydrogen at 200–300 Pa and held the heater near 570 K for 12–15 hours. The following morning they pumped out the gas while switching to the measurement voltage. The comparison labelled “with hydrogen” thus refers to metal releasing hydrogen after evacuation, rather than metal immersed in gas.{recent}",
+    "@mlLight",
+    "Much as a prism separates colours, the instruments sort the light by photon energy. Energy varies inversely with wavelength: 0.5 eV corresponds to about 2.5 µm and 0.2 eV to about 6.2 µm. Detecting the latter requires a vacuum window that transmits that wavelength as well as a sensitive detector.{recent constants}",
+    "A Fourier-transform infrared spectrometer outside a diamond window covers the longer wavelengths. It combines light that has travelled along two paths and records the intensity as the path difference changes. Shorter wavelengths produce more rapid oscillations. Resolving the signal by oscillation period reveals the contribution of each wavelength.{recent nist}",
+    "Nitrogen inside the spectrometer keeps atmospheric water vapour and carbon dioxide from absorbing some of the light along the way. Near-infrared and visible spectrometers face the opposite surface. Rotating the assembly by half a turn and repeating the measurement gives short- and long-wavelength spectra for both faces.{recent}",
+    "## How much power is in the glow?",
+    "The colour of hot metal tells us something about its temperature because temperature shapes the distribution of light. A black body absorbs all incident light. Emissivity compares the emission of an actual surface with that of a black body at the same temperature. A grey body has the same emissivity at all wavelengths.{nist first}",
+    "For a grey body, integrating over all wavelengths and the outward hemisphere gives the radiant power:{first}",
+    "=mlRad",
+    "Here A is the area, T the absolute temperature, ε the emissivity and σ the Stefan–Boltzmann constant. This is power emitted by an isothermal surface before subtracting radiation absorbed from its surroundings. At fixed area and emissivity the fourth power makes the output sensitive even to a small rise in temperature.{first constants}",
+    "Consider the sample with thick nickel layers in the 2025 English paper. Its radiation temperature rose from 926 K before loading to 971 K during desorption. Both temperatures came from grey-body fits. Raising their ratio to the fourth power gives about 1.21. Temperature alone would suggest a 21% increase in surface emission.{first}",
+    "@mlRatio",
+    "But the fitted emissivity in the same table fell from 0.155 to 0.143. Including that ratio reduces the power ratio to about 1.12. Heater input also changed, from 35.0 to 34.2 W. The percentage rise in temperature, the increase in radiation and excess power as a fraction of input are three different quantities.{first}",
+    "So far we have assumed that a single emissivity works for all colours. Even if that approximation fits one part of the spectrum well, what fraction of the energy falls there?{recent}",
+    "@mlPeak",
+    "The horizontal axis is photon energy. The vertical axis shows power per unit photon energy relative to its peak. For a black body at 1,000 K the peak lies near 0.24 eV. The curve falls steeply on the high-energy side towards visible light. Even a precise measurement of that tail leaves much of the peak unobserved.{constants recent}",
+    "## Where the spectrum departed from the prediction",
+    "The measured multilayer spectrum peaked near 0.2 eV, below the grey-body prediction. The crucial quantity was the intensity after loading divided by the intensity before loading. It stayed near unity below 0.2 eV but rose sharply between 0.2 and 0.4 eV. The increase depended on wavelength.{recent}",
+    "The grey-body model worked well for the intensity ratio at high energies. Yet the authors found that photons above 0.5 eV carried less than a tenth of the measured radiant power. Extending the enhancement in the tail to the region carrying most of the power would overestimate the heat.{recent}",
+    "In the new analysis the team integrated measured intensities from 0.05 to 0.85 eV and converted directional measurements to radiation over a range of angles. The multilayer emitted about 1.04 times as much power as before loading. The earlier example giving 1.12 used a different report with its own sample and conditions. The difference is not a correction factor for the method.{recent first}",
+    "Pure nickel behaved differently. Its intensity ratio already exceeded unity at long wavelengths and rose gradually with photon energy. The multilayer showed a more striking change in the high-energy tail, but pure nickel showed a larger fractional increase in integrated radiation. Resolving the spectrum changed the interpretation of the control.{recent}",
+    "## What still needs calibration",
+    "The spectrometer sees the exposed metal. Heat also flows from the edges into the retaining plates and radiates from them. Both contributions count when comparing output with heater power. At steady state, neglecting small losses such as conduction through the support rod, the balance reads:{recent}",
+    "=mlNet",
+    "The first two terms on the right are radiation from the sample and holder. The last is electrical input to the heater. All are in watts. A positive residual represents output unaccounted for by the measured input. Calling it excess power tells us neither its origin nor its location.{recent}",
+    "@mlFrame",
+    "Before loading, the team assumed zero excess and subtracted sample radiation from input to infer holder radiation. A straight line fitted across power settings then predicted holder emission from sample emission. The calculation assumes this relationship survives hydrogen loading.{recent}",
+    "The authors tested the holder material separately and found less than 0.2% change in its spectrum with hydrogen. That constrains changes in the material itself. But if the hot foil bows and changes the area of contact at its edges, heat flow into the holder could change too. A separate measurement of holder radiation in the assembled device could test this possibility.{recent}",
+    "After calibration, the reported residual was about 1.1 W for multilayers above 21 W of input and just under 1 W for pure nickel above 23 W. The paper gives a typical one-standard-deviation uncertainty of about 0.08 W. Both estimates are well away from zero. The relevant signal for an effect specific to the multilayer, however, is the small difference between them, not the full watt. Remounting the foils repeatedly at matched input would show whether variations between mountings are small compared with that difference.{recent}",
+    "## What 215 hours can tell us",
+    "In a long run at 40 V the team recorded light every five minutes for 215 hours without adding hydrogen. They kept the assembly fixed, so the infrared spectrometer watched only one face. Estimated excess power reached about 1.2 W after ten hours and then declined gradually.{recent}",
+    "At a hypothetical mean of 1 W, 215 hours would yield 774,000 J. The paper also mentions 4.26 MJ. Dividing that by 215 hours gives about 5.5 W, inconsistent with the plotted data. The figure follows a discussion of extrapolating the decay curve to about 4,000 hours. It should not be quoted as an integral measured over 215 hours.{recent}",
+    "For the extrapolation, the authors assumed a process involving two hydrogen atoms and a rate proportional to the square of hydrogen density. Splitting that density into fast and slow components yielded a time constant of 2,500 hours for the latter. Estimating a time more than ten times the observation period depends heavily on the slope of the tail. Monitoring gas release alongside the light would give independent timescales for hydrogen loss and declining radiation.{recent}",
+    "A replication could ask whether coating foils cut from the same stock increases net heat. Run both at matched input inside a calorimeter that encloses the sample and holder. Add back light escaping through the optical window. First inject known electrical power at the sample and verify that the measurement recovers it for either foil.",
+    "If the multilayer produces more heat overall despite little increase at long wavelengths, one can trace the path by which the difference escapes. If the spectrum changes but the recovered heat does not, surface emissivity becomes the immediate question. Extending the infrared measurements has given us a way to tell these outcomes apart. As the authors conclude, heat alone cannot identify a nuclear origin. That would require evidence such as residual nuclei or radiation from the reaction.{recent}"
+  ],
+  "sources": {
+    "first": [
+      "https://jcmns.org/article/134004-photon-radiation-calorimetry-for-anomalous-heat-generation-in-nicu-multilayer-thin-film-during-hydrogen-gas-desorption/attachment/275442.pdf",
+      "J. Kasagi, T. Itoh & Y. Iwamura · Photon Radiation Calorimetry for Anomalous Heat Generation in NiCu Multilayer Thin Film During Hydrogen Gas Desorption, JCMNS 39 (2025), Table 1 and Fig. 2"
+    ],
+    "recent": [
+      "https://jcmns.org/article/163335.pdf",
+      "J. Kasagi et al. · Measurement of Radiant Spectrum for Excess Heat Generation in NiCu and Ni Thin Film During Hydrogen Gas Desorption, JCMNS 41 (2026), §§2–4, Figs. 1–6 and Eqs. 1–4"
+    ],
+    "jp": [
+      "https://www.jspf.or.jp/Journal/PDF_JSPF/jspf2025_09/jspf2025_09-344.pdf",
+      "伊藤岳彦・笠木治郎太「輻射熱量観測による異常発熱エネルギー生成」プラズマ・核融合学会誌101巻（2025年）、図6–7",
+      "T. Itoh & J. Kasagi · Observation of Anomalous Heat Generation Using Radiation Calorimetry, J. Plasma Fusion Res. 101 (2025), Figs. 6–7"
+    ],
+    "earlier": [
+      "https://www.jspf.or.jp/Journal/PDF_JSPF/jspf2025_09/jspf2025_09-339.pdf",
+      "岩村康弘「ナノ構造複合金属薄膜からの異常発熱と試料分析」プラズマ・核融合学会誌101巻（2025年）、図2",
+      "Y. Iwamura · Anomalous Heat Generation from Nanostructured Composite Metal Thin Films and Sample Analysis (2025), Fig. 2"
+    ],
+    "nist": [
+      "https://www.nist.gov/laboratories/tools-instruments/system-infrared-spectral-emittance-materials",
+      "NIST · System for infrared spectral emittance of materials, measurement principle"
+    ],
+    "constants": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, Planck and Boltzmann constants, speed of light, electron volt and Stefan–Boltzmann constant"
+    ]
+  },
+  "figures": {
+    "mlFoil": {
+      "kind": "diagram",
+      "title": [
+        "箔の厚さと積層の周期",
+        "Foil thickness and layer spacing"
+      ],
+      "caption": [
+        "下地の表面を拡大し、銅とニッケル六組を示した。下地と膜の縮尺は異なる。",
+        "Six copper–nickel pairs on a foil. The coating is magnified relative to the substrate."
+      ],
+      "refs": "recent"
+    },
+    "mlLight": {
+      "kind": "diagram",
+      "title": [
+        "二つの面から出た光の行き先",
+        "Following the light from both faces"
+      ],
+      "caption": [
+        "試料を半回転させると、同じ面を異なる波長域で観察できる。",
+        "Half a turn brings the same surface into view of the other spectrometer."
+      ],
+      "refs": "recent"
+    },
+    "mlRatio": {
+      "kind": "table",
+      "args": [
+        [
+          "測定量|Quantity",
+          "導入前|Before",
+          "放出中|During release"
+        ],
+        [
+          [
+            "放射温度|Radiation temperature",
+            "926 K",
+            "971 K"
+          ],
+          [
+            "放射率|Emissivity",
+            "0.155",
+            "0.143"
+          ],
+          [
+            "電力|Heater input",
+            "35.0 W",
+            "34.2 W"
+          ]
+        ]
+      ],
+      "title": [
+        "温度と放射率は逆向きに変化した",
+        "Temperature rose as emissivity fell"
+      ],
+      "caption": [
+        "2025年のNi5Cu1試料。温度と放射率は灰色体を仮定した推定値。",
+        "Ni5Cu1 in the 2025 paper. Temperature and emissivity come from grey-body fits."
+      ],
+      "refs": "first"
+    },
+    "mlPeak": {
+      "kind": "diagram",
+      "title": [
+        "1000 Kの黒体が放つ光",
+        "Emission from a black body at 1,000 K"
+      ],
+      "caption": [
+        "プランクの法則による計算例。色のついた範囲は2026年の積分区間で、曲線は金属の実測値ではない。",
+        "Planck spectrum, not measured metal emission. Shading marks the integration interval used in 2026."
+      ],
+      "refs": "recent constants"
+    },
+    "mlFrame": {
+      "kind": "diagram",
+      "title": [
+        "試料の中央と縁から逃げる熱",
+        "Two paths for heat to escape"
+      ],
+      "caption": [
+        "試料面からの放射と、支持具に伝わってから外へ出る放射を足す。矢印の太さは熱量を表さない。",
+        "Radiation leaves the exposed metal and the holder heated by contact. Arrow widths are schematic."
+      ],
+      "refs": "recent"
+    }
+  }
+}

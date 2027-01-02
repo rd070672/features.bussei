@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ mlRad:i('P')+eq+eps+sigma+i('A')+pow(T,n(4)),mlNet:sub('Q','ex')+eq+sub('Q','obs')+plus+sub('Q','H')+minus+sub('P','in'),
+
  koBalance:sub('n','H')+eq+two+br(sub('n','in')+minus+frac(p+i('V'),i('R')+T)),koHeat:sub('P','ex')+eq+frac(i('F')+i('ρ')+i('c')+br(sub('T','out')+minus+sub('T','in')),i('η'))+minus+sub('P','in'),
 
  iwBind:sub('E','B')+eq+i('h')+i('ν')+minus+sub('E','k')+minus+i('φ'),iwAtten:i('I')+br(z)+eq+sub('I',0)+exp(minus+frac(z,i('λ'))),iwQ:i('Q')+eq+br(sub('m','Cs')+plus+n(4)+sub('m','D')+minus+sub('m','Pr'))+sq(i('c')),

@@ -2485,7 +2485,38 @@ function koOil(c){
  arrow(213,90,213,43,warm,4)+label(213,28,c('油以外への放熱','Other heat losses'),warm)+
  label(214,257,c('電気ヒーター','Electric heater'))+line(214,237,214,174,warm,2)
 }
+function mlFoil(c){
+ return box(16,123,158,100,navy,2)+box(16,118,158,5,warm,0)+label(95,155,c('ニッケル箔','Ni foil'),'white')+label(95,185,'0.1 mm','white')+
+ line(174,118,237,40,sea,1.5,guide)+line(174,123,237,208,sea,1.5,guide)+
+ series(6,j=>box(237,40+j*28,93,23,navy,0)+box(237,63+j*28,93,5,warm,0))+
+ label(284,26,c('積層膜','Coating'))+label(283,235,'142.8 nm')+label(376,56,'Ni 20 nm',navy,15)+label(377,81,'Cu 3.8 nm',warm,15)+label(94,98,c('表面','Surface'),warm)
+}
+function mlLight(c){
+ return series(2,j=>{const y=64+j*142
+ return box(12,y-25,94,50,pale)+box(321,y-25,97,50,pale)+label(59,y+6,'NIR / VIS')+label(369,y+6,'FT-IR')+
+ box(183,y-38,64,76,navy,2)+box(169,y-38,12,76,j?sea:warm,2)+box(249,y-38,12,76,j?warm:sea,2)+
+ label(146,y-17,j?'B':'A',j?sea:warm,18)+label(284,y-17,j?'A':'B',j?warm:sea,18)+arrow(167,y,110,y,j?sea:warm)+arrow(264,y,318,y,j?warm:sea)+label(215,y+6,c('加熱','Heat'),'white')})+
+ label(214,141,c('180°回転','Rotate 180°'))+label(58,269,c('短波長','Short waves'))+label(363,269,c('長波長','Long waves'))
+}
+function mlPeak(c){
+ const curve=e=>e===0?0:e**3/Math.expm1(e/.08617333),peak=curve(.2431)
+ return box(62,46,288,161,'#d1efea',0)+path('M44 45V207H407',navy)+
+ path(series(201,j=>(j?'L':'M')+(44+1.8*j)+' '+(207-155*curve(j/200)/peak)),warm,3)+
+ label(215,25,c('相対強度','Relative spectral power'))+label(24,57,'1')+label(24,212,'0')+
+ series(6,j=>label(44+72*j,231,(j/5).toFixed(1)))+label(215,266,c('光子エネルギー（eV）','Photon energy (eV)'))+
+ line(224,47,224,207,sea,2,guide)+label(291,76,'0.5 eV',sea)
+}
+function mlFrame(c){
+ return box(61,185,303,43,warm,4)+label(212,212,c('ヒーター','Heater'),'white')+
+ box(61,147,303,37,pale,2)+label(210,171,c('絶縁板','Insulator'))+box(61,124,303,22,navy,0)+
+ box(29,76,86,48,sea,2)+box(310,76,86,48,sea,2)+series(2,j=>label(72+281*j,105,c('支持具','Holder'),'white'))+
+ arrow(126,185,126,147,warm)+arrow(301,185,301,147,warm)+arrow(213,123,213,53,warm)+
+ series(2,j=>arrow(213,135,72+281*j,135,'white',2)+arrow(72+281*j,75,72+281*j,38,sea))+
+ label(213,32,c('試料の放射','Sample radiation'),warm)+label(213,260,c('電力を供給','Electrical input'))
+}
 const views={
+ mlFoil:[mlFoil,255],mlLight:[mlLight,290],mlPeak:[mlPeak,284],mlFrame:[mlFrame,280],
+
  koRange:[koRange,308],koRoute:[koRoute,280],koPressure:[koPressure,266],koFlake:[koFlake,265],koOil:[koOil,278],
 
  iwFork:[iwFork,267],iwStack:[iwStack,299],iwDepth:[iwDepth,280],iwMeasure:[iwMeasure,273],

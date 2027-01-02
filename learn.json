@@ -938,5 +938,10 @@
     ["fig-koRange","何度で測った熱を比べる？","At which temperatures can the results be compared?"],
     ["fig-koFlake","粉の中の何がナノサイズ？","What is nanoscale inside each grain?"],
     ["section-5","回収率の違いが何ワットに？","How many watts can a recovery shift mimic?"]
+  ],
+  "cold-fusion/multilayer-heat": [
+    ["fig-mlFoil","薄い膜は何層からなるか。","How many layers coat the foil?"],
+    ["fig-mlPeak","どの波長が熱を運ぶか。","Which wavelengths carry most of the energy?"],
+    ["section-7","何時間の発熱を測ったか。","How long did the team monitor the heat?"]
   ]
 }

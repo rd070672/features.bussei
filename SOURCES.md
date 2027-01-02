@@ -2514,3 +2514,14 @@ Uₑ=100 eVの例は障壁透過の指数因子のみ。P(E)=exp[−√(986/E)]�
 - [Project Callisto · Gas-phase calorimetry, pressure and temperature ranges, 8 September 2026](<https://callisto.report/>)
 
 全図独自。2017年Table 2の範囲を別の軸で比較、PNZ室温値も同表に限定。2026年Fig.10の数値と混合しない。回収率0.75→0.79は仮定。1.86 MJ/(0.29 mol×96485 J/mol)=66.47 eV/H、原報67.8との差を明示。
+
+## 第8回 第6章　東北大学の金属多層膜と異常発熱の報告（2027-01-02確認）
+
+- [J. Kasagi, T. Itoh & Y. Iwamura · Photon Radiation Calorimetry for Anomalous Heat Generation in NiCu Multilayer Thin Film During Hydrogen Gas Desorption, JCMNS 39 (2025), Table 1 and Fig. 2](<https://jcmns.org/article/134004-photon-radiation-calorimetry-for-anomalous-heat-generation-in-nicu-multilayer-thin-film-during-hydrogen-gas-desorption/attachment/275442.pdf>)
+- [J. Kasagi et al. · Measurement of Radiant Spectrum for Excess Heat Generation in NiCu and Ni Thin Film During Hydrogen Gas Desorption, JCMNS 41 (2026), §§2–4, Figs. 1–6 and Eqs. 1–4](<https://jcmns.org/article/163335.pdf>)
+- [伊藤岳彦・笠木治郎太「輻射熱量観測による異常発熱エネルギー生成」プラズマ・核融合学会誌101巻（2025年）、図6–7](<https://www.jspf.or.jp/Journal/PDF_JSPF/jspf2025_09/jspf2025_09-344.pdf>)
+- [岩村康弘「ナノ構造複合金属薄膜からの異常発熱と試料分析」プラズマ・核融合学会誌101巻（2025年）、図2](<https://www.jspf.or.jp/Journal/PDF_JSPF/jspf2025_09/jspf2025_09-339.pdf>)
+- [NIST · System for infrared spectral emittance of materials, measurement principle](<https://www.nist.gov/laboratories/tools-instruments/system-infrared-spectral-emittance-materials>)
+- [NIST · CODATA 2022, Planck and Boltzmann constants, speed of light, electron volt and Stefan–Boltzmann constant](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+
+原図の転載なし。膜厚の和、2025年表1の灰色体放射比、1000 Kのエネルギー分布 E³/[exp(E/kT)−1]、215時間で平均1 Wの積算を独自に計算。2026年の図6の観測区間と外挿を区別。
