@@ -746,14 +746,16 @@
         "focus": "研究費の使い道をたどり、熱を測る実験と核反応を調べる実験を区別します。",
         "topics": [
           "Googleの常温核融合研究",
-          "NASAの格子閉じ込め核融合",
+          "格子閉じ込め核融合",
           "米国ARPA-Eは何の検証に資金を投じたか",
           "欧州のCleanHMEとHERMESが調べたこと"
         ],
         "articles": [
-          "cold-fusion-google-reassessment"
+          "cold-fusion-google-reassessment",
+          "cold-fusion-lattice-confinement"
         ],
         "dates": [
+          "2027-01-02",
           "2027-01-02"
         ]
       },

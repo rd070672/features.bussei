@@ -953,5 +953,10 @@
     ["fig-ggLoad","パラジウム薄膜の水素濃度は、最高値と維持できた値で異なる。","Peak loading in palladium differed from what could be sustained."],
     ["section-5","粉末420試料から過剰な発熱の証拠は得られなかった。","None of the 420 powder samples provided evidence of excess heat."],
     ["fig-ggPulse","放電で重水素イオンを加速すると、核融合の中性子を検出できた。","Fusion neutrons were detected when a discharge accelerated deuterium ions."]
+  ],
+  "cold-fusion/lattice-confinement": [
+    ["fig-lcChain","光で重陽子を分けて生じた中性子が、別の重陽子を加速する。","A neutron from photodissociation accelerates another deuteron."],
+    ["fig-lcPhoton","光分解の中性子と核融合の中性子はエネルギーが異なる。","Breakup and fusion neutrons carry different energies."],
+    ["section-6","チタンとエルビウムの比較では重陽子の密度と総数を区別する。","Comparing metals requires distinguishing deuteron density from total inventory."]
   ]
 }

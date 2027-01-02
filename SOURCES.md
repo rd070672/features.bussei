@@ -2560,3 +2560,17 @@ Uₑ=100 eVの例は障壁透過の指数因子のみ。P(E)=exp[−√(986/E)]�
 - [Project Callisto · Experimental programme and reports released on 8 September 2026](<https://callisto.report/>)
 
 2019年の共同報告にある三実験を区別。薄膜と箔の厚さ比、電力パルスの積算、COPの幅を再計算。放熱曲線は単一時定数5分を仮定し独自計算。原図転載なし。
+
+## 第8回 第7章　NASAの格子閉じ込め核融合（2027-01-02確認）
+
+- [B. M. Steinetz et al. · Novel nuclear reactions observed in bremsstrahlung-irradiated deuterated metals, Phys. Rev. C 101 (2020), 044610](<https://journals.aps.org/prc/abstract/10.1103/PhysRevC.101.044610>)
+- [B. M. Steinetz et al. · NASA/TP-20205001616 (2020), Tables I–III, §§2.5.2 and 3.1–3.6, Figs. 4–7](<https://ntrs.nasa.gov/api/citations/20205001616/downloads/TP-20205001616.pdf>)
+- [NASA Glenn Research Center · Lattice Confinement Fusion, deuteron recoil and reaction pathways](<https://www.nasa.gov/glenn/glenn-expertise-space-exploration/lattice-confinement-fusion/>)
+- [NIST · CODATA 2022, neutron, proton and deuteron masses, nuclear radii and Boltzmann constant](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+- [IAEA · Fusion Physics, Table 1.1, D–D branches and product energies](<https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1562_web.pdf#page=45>)
+- [J. Fein, E. Brubaker & P. Marleau · Light Output for EJ309 Liquid Scintillator in the Neutron Scatter Camera, Figs. 1–3](<https://www.osti.gov/servlets/purl/1120212>)
+- [L. P. Forsley et al. · Lattice Confinement Fusion & Fast Fission for Space, NASA technical presentation, January 2025](<https://ntrs.nasa.gov/citations/20250000180>)
+- [Astral Systems · Fusion’s next bottleneck isn’t building reactors. It’s access, 27 August 2026, DT operation](<https://www.astralsystems.com/news/fusions-next-bottleneck-isnt-building-reactors-its-access>)
+- [University of Bristol · Bristol-linked company raises £23 million to advance cancer treatment technology, 25 June 2026](<https://www.bristol.ac.uk/news/2026/june/bristol-linked-company-raises-23million-to-advance-cancer-treatment-technology.html>)
+
+実験論文とNASA報告は同じ研究で、独立追試とは数えない。報告表Iの数値、質量欠損、弾性散乱上限、密度と総量の換算を照合。図は独自作図。

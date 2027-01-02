@@ -2562,7 +2562,31 @@ function ggPulse(c){
  arrow(151,115,344,73,warm)+label(251,79,'n',warm,19)+box(348,43,52,65,sea)+label(351,137,c('検出器','Detector'))+
  arrow(142,181,142,228,navy)+box(134,232,16,42,navy,2)+label(281,257,c('照射後に分析','Assay after exposure'))
 }
+function lcChain(c){
+ const D=(x,y)=>dot(x,y,16,navy)+label(x,y+6,'d','white'),N=(x,y)=>dot(x,y,13,sea)+label(x,y+5,'n','white')
+ return label(82,27,c('光分解','Breakup'))+label(30,70,'γ',warm,22)+arrow(47,64,97,64,warm)+D(116,64)+arrow(135,64,223,64)+N(244,64)+label(282,70,'+ p')+
+ arrow(244,81,244,120,sea)+D(244,140)+label(118,147,c('重陽子が加速','Deuteron recoil'))+arrow(244,160,244,206,warm)+
+ D(244,226)+D(195,226)+label(111,232,c('核融合','Fusion'))+arrow(264,226,313,226)+N(331,226)+label(380,232,'+ ³He')+label(333,272,'2.45 MeV',sea)
+}
+function lcDensity(c){
+ return series(2,j=>{const x=25+211*j,w=j?123:133,y=78
+ return label(x+80,27,j?'TiD₂':'ErD₃')+box(x,y,w,w,pale,0)+path('M'+x+' '+y+'h'+w+'v'+w+'h-'+w+'Z m0 0 l25 -27 h'+w+'v'+w+'l-25 27 M'+(x+w)+' '+y+'l25 -27',navy)+dot(x+w/2+12,y+w/2-13,13,sea)+label(x+80,249,j?'0.22 nm':'0.23 nm')})
+}
+function lcImpact(c){
+ const n=(x,y)=>dot(x,y,14,sea)+label(x,y+6,'n','white'),d=(x,y)=>dot(x,y,21,navy)+label(x,y+6,'d','white')
+ return label(215,24,c('衝突前','Before impact'))+n(64,71)+arrow(82,71,262,71,sea)+label(172,57,'v',sea,19)+d(290,71)+label(355,77,c('静止','At rest'))+line(20,117,408,117,navy,1,guide)+label(215,148,c('衝突後','After impact'))+
+ n(157,205)+arrow(140,205,80,205,sea)+label(110,186,'−v/3',sea)+d(216,205)+arrow(240,205,360,205,warm)+label(300,186,'2v/3',warm)
+}
+function lcRead(c){
+ return series(2,j=>{const y=86+134*j,r=j?15:34
+ return label(116,y-51,j?c('浅い角度で散乱','Glancing blow'):c('正面に近い衝突','Near head-on'))+
+ box(122,y-37,290,96,pale)+dot(28,y,10,sea)+label(27,y+31,'n',sea)+arrow(42,y,167,y,sea)+dot(181,y,11,navy)+
+ arrow(j?183:191,y+(j?10:1),j?185:303,j?y+22:y+13,warm)+dot(j?188:340,j?y+38:y+17,r,'#f4b56b')+label(j?188:340,j?y+44:y+23,'p',navy,18)+
+ arrow(j?192:182,y-(j?2:11),j?365:184,y-31,sea)+label(j?381:205,y-22,'n',sea)})
+}
 const views={
+ lcChain:[lcChain,290],lcDensity:[lcDensity,270],lcImpact:[lcImpact,250],lcRead:[lcRead,292],
+
  ggThree:[ggThree,246],ggXrd:[ggXrd,272],ggLag:[ggLag,285],ggPulse:[ggPulse,290],
 
  qhPath:[qhPath,260],qhMix:[qhMix,320],qhWell:[qhWell,298],qhLinkage:[qhLinkage,282],

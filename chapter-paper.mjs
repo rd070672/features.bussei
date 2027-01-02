@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ lcSpacing:ell+eq+pow(i('n'),minus+frac(one,n(3))),lcBind:i('B')+eq+br(sub('m','p')+plus+sub('m','n')+minus+sub('m','d'))+sq(i('c')),lcTransfer:frac(sub('E','max'),sub('E','n'))+eq+frac(n(4)+sub('m','n')+sub('m','d'),sq(br(sub('m','n')+plus+sub('m','d')))),
+
  ggAfter:i('P')+br(i('t'))+eq+i('P')+br(n(0))+exp(minus+frac(i('t'),i('τ'))),ggCop:'<mi mathvariant="normal">COP</mi>'+eq+frac(sub('E','out'),sub('E','in')),
 
  qhAtom:sub('E','H')+eq+frac(i('q')+i('M'),two+sub('N','A')),qhLink:i('P')+eq+i('G')+i('Δ')+T,

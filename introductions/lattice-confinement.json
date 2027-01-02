@@ -1,0 +1,236 @@
+{
+  "summary": [
+    "金属を高温のプラズマにせず、少数の重陽子に大きな運動エネルギーを渡す。NASAの実験を二種類の中性子から読み解く。",
+    "Two neutron populations reveal how a few deuterons can acquire high energies while the metal remains solid."
+  ],
+  "ja": [
+    "## 冷たい金属の中で何が熱いのか",
+    "米国航空宇宙局（NASA）のグレン研究センターで、研究者たちは重水素を吸わせた金属を小瓶に詰め、加速器の前に並べた。試料のそばに置いた検出器で中性子のエネルギーを調べると、重水素同士が核融合したときに予想される約2.45 MeVの成分が現れた。{paper report}",
+    "この実験をNASAは格子閉じ込め核融合と呼んでいる。格子とは、金属原子が規則的に並んだ結晶格子のことだ。金属が固体のまま核融合が起きたとすれば、常温核融合の実現を意味するのだろうか。{nasa}",
+    "この問いに答えるには、小瓶を並べた場所が重要になる。金属には加速器でつくったエネルギーの高い光が当たっていた。その光が最初にした仕事は、二つの原子核をくっつけることとは逆だった。重水素の原子核を、陽子と中性子に引き離したのである。{paper nasa}",
+    "@lcChain",
+    "分かれた中性子は、次に別の重水素の原子核に衝突する。衝突で勢いを得た原子核は、結晶中でまだゆっくり動いている別の原子核と出会う。そこで核融合が起きると、先ほどとは別の中性子が飛び出す場合がある。まず、光分解で出た中性子と、核融合で出た中性子を見分ける必要がある。{paper nasa}",
+    "## 小瓶の中に閉じ込めたもの",
+    "金属に水素を吸わせると、水素は金属原子の間の隙間に入る。重水素も同じように金属の中に入る。普通の水素の原子核が陽子一個であるのに対し、重水素の原子核は陽子一個と中性子一個からできている。以下ではこの原子核を重陽子と呼ぶ。{nasa mass}",
+    "NASAのB・M・スタイネッツらは、重水素を入れたエルビウムとチタンを使った。化学式で表せばそれぞれErD₃とTiD₂で、Dが重水素を示す。金属原子一個当たりで比べれば、エルビウムのほうがチタンよりも多くの重水素を抱えている。ところが、同じ体積の中にいる重陽子の数を比べると順序が逆になる。{report}",
+    "報告書にある重陽子の数密度は、エルビウムの試料で一立方センチメートル当たり約8×10²²個、チタンの試料では約1×10²³個である。大きな数をそのまま眺めるより、一個の重陽子にどれだけの空間が割り当てられるかに直してみよう。{report}",
+    "=lcSpacing",
+    "数密度をnとすれば、その逆数が粒子一個当たりの体積になる。その体積を持つ立方体の一辺をℓとした。チタンの試料では約0.22 nm、エルビウムの試料では約0.23 nmである。これは平均の体積からつくった長さであり、特定の結晶面に沿う隣の重陽子までの距離を測った値ではない。{report}",
+    "@lcDensity",
+    "一方、原子核同士が強い力を及ぼし合うのは、フェムトメートルという、ナノメートルの百万分の一の長さが問題になる距離だ。0.22 nmは約22万フェムトメートルに当たる。金属に水素をぎっしり詰め込んでも、原子核の大きさから見れば、隣の核はまだはるか遠くにある。{mass paper}",
+    "格子が閉じ込めるのは、主として衝突の相手となる多数の重陽子だ。高速の粒子を磁場で長く巡回させる装置とは違い、一度勢いを得た重陽子は金属中で周りの電子や原子にエネルギーを渡して減速する。止まるまでの短い道のりの中で、核反応の相手に出会う確率が問題になる。{nasa paper}",
+    "## 核を分けるのに必要な光のエネルギー",
+    "加速器で電子を走らせ、物質に当てて急に減速させると、電子が失ったエネルギーの一部が光として出る。これを制動放射という。電子が一度に失うエネルギーは一定でないため、光子一個のエネルギーにも幅がある。論文に出てくる2.9 MeVという条件は、すべての光子がそのエネルギーを持つという意味ではない。{report}",
+    "光子が重陽子に当たったとき、二つの粒子をばらばらにするには、どれだけのエネルギーが必要だろうか。陽子と中性子の質量を別々に測って足すと、結合した重陽子の質量よりもわずかに大きい。この質量差をエネルギーに換算したものが結合エネルギーである。{mass}",
+    "=lcBind",
+    "添字のp、n、dは順に陽子、中性子、重陽子を表し、cは真空中の光の速さだ。質量に光速の二乗を掛けた値をMeVでそろえると、約938.272と939.565の和から1875.613を引くことになる。丸める前の値で計算すると、重陽子の結合エネルギーは約2.225 MeVになる。{mass}",
+    "重陽子を分けた後には光子が運んできた運動量も保存しなければならない。したがって、静止した重陽子を分解できる光の最低エネルギーは結合エネルギーよりわずかに高い。ここでは、どの程度の速さの中性子が出るかを見積もるため、まずはこの小さな反跳の効果を無視する。{report mass}",
+    "2.9 MeVの光子であれば、結合を解いた残りは約0.675 MeVだ。陽子と中性子は質量がほとんど同じなので、二粒子の重心から見ると反対方向にほぼ半分ずつの運動エネルギーを持って飛び出す。中性子の取り分は0.34 MeVほどになる。{report mass}",
+    "@lcPhoton",
+    "NASAの報告書には、光の進む向きに中性子が飛び出した場合と逆向きの場合を分けた計算値が載っている。2.9 MeVの条件では順方向で0.348 MeV、逆方向で0.321 MeVだ。光子の運動量を考慮すると方向による差は生じるが、どちらも2.45 MeVには遠く及ばない。逆に、光の上限を2.5 MeVまで下げれば、順方向の中性子でも0.144 MeVになる。光の上限を変えたときにどの信号が移動するかも、二種類の中性子を見分ける手掛かりになる。{report}",
+    "## 中性子が重陽子に勢いを渡す",
+    "中性子には電荷がない。正の電荷を持つ粒子のように、相手の原子核から電気的に反発されずに近づける。光で分かれた中性子が別の重陽子とぶつかると、重陽子を格子の中からはじき出すことがある。硬い球が正面からぶつかる場合を考えると、ここで渡せる運動エネルギーの上限が分かる。{paper nasa}",
+    "=lcTransfer",
+    "左辺は、初めに中性子が持っていた運動エネルギーに対する、重陽子に渡るエネルギーの最大の割合だ。相手は静止し、衝突の前後で運動エネルギーの和が変わらないとした。右辺の二つの質量の比を1対2と置くと、分子は8、分母は9になる。{mass}",
+    "@lcImpact",
+    "つまり約0.34 MeVの中性子は、一度の衝突で最大約0.30 MeVを重陽子に渡せる。これは30万 eVである。比較のために、300 Kでの熱運動を特徴づけるボルツマン定数と温度の積を求めると約0.026 eVだ。二つのエネルギーの間には一千万倍を超える開きがある。{mass report}",
+    "すべての中性子が正面から衝突するわけではないし、制動放射にはエネルギーの低い光子も含まれる。したがって、30万 eVは重陽子全体の平均エネルギーではない。大部分の重陽子がゆっくり動いている中に、少数の非常に速い重陽子が加わる。金属の温度を測るだけでは、こうした偏りは見えない。{paper}",
+    "その速い重陽子が別の重陽子に当たって核融合すると、ヘリウム3の原子核と中性子が生じる経路では約3.27 MeVが放出される。入射粒子の運動を無視できる極限で、中性子がその約四分の三の2.45 MeVを持ち去る。最初の光分解で生まれた中性子より大きなエネルギーを持てるのは、ここで新たな結合エネルギーが解放されるからだ。{iaea paper}",
+    "入射する重陽子が速ければ、飛び出す中性子のエネルギーには、衝突時の運動と放出方向による幅ができる。検出器の上でちょうど2.45 MeVの一点だけを探せばよいわけではない。さらに、検出器で記録される光の強さも、入ってきた中性子のエネルギーに一対一には対応しない。{report detector}",
+    "## 検出器で光ったのは何か",
+    "実験に使われた液体シンチレーターには多くの水素が含まれている。中性子が液体中の水素の原子核にぶつかり、はじき出された陽子が液体を通り抜けると、その道筋で分子が励起されて光を出す。検出器が直接受け取る信号は、この光がつくった電気パルスだ。{detector report}",
+    "@lcRead",
+    "同じエネルギーの中性子が入っても、正面からぶつかって陽子に多くのエネルギーを渡す場合もあれば、かすめて一部しか渡さずに出ていく場合もある。逆に、エネルギーの異なる中性子が同じ明るさの信号をつくることもある。一発の明るさを読むだけでは、もとの中性子の速さを決められない。{detector}",
+    "この実験ではさらに、試料に強い光を照射している。検出器まで届いた高エネルギーの光子が電子をはじき出しても液体は光る。そこで、一発ごとに光がどのように減っていくかを記録し、パルス全体に対して後半の遅い光がどれだけ含まれるかを比べた。電子と陽子で発光の時間変化が違うことを利用する。{report detector}",
+    "研究者らは、重水素を入れた金属と入れていない金属を別々に照射した。金属の種類や置く位置、ビームの条件、検出器の位置などを合わせて比較する。重水素を入れていない場合にも中性子らしい信号があったため、照射をやめたときの自然な背景だけを差し引くのでは足りなかった。{report}",
+    "報告書では、加速器の冷却水に天然に含まれるわずかな重水素も、照射中に中性子が生まれる原因の候補に挙げている。小瓶に重水素を吸わせていない金属を入れても、照射設備のあらゆる場所から重水素を除いたことにはならない。試料を替えても残る信号を測る対照実験が効いてくる場面である。{report}",
+    "こうして得た信号の分布を、既知のエネルギーの中性子を入れたときに予想される検出器の応答と比べる。いくつかのエネルギーの中性子をどの割合で混ぜれば観測分布を再現できるかを逆に推定する。論文が示す中性子のエネルギー分布には、この復元の手続きに伴う不確かさも含まれる。{report}",
+    "## チタンとエルビウムをどう比べるか",
+    "実験では、重陽子の総数を約5×10²⁴個にそろえるため、重水素化エルビウムを480 g、重水素化チタンを216 g用意し、それぞれ16本の小瓶に分けた。核融合に対応するエネルギー帯の中性子の積算計数を比べると、チタンの試料ではエルビウムの試料の1.31倍だった。{report}",
+    "報告書は、二個の粒子が出会う反応の頻度が数密度の二乗に比例するという見方から、二つの数密度の比1.25を二乗した約1.56と比較している。ここで一度、何をそろえて比べているかに戻りたい。二乗の関係がそのまま使えるのは、速い粒子の割合と速さの分布が同じ場合の、単位体積当たりの反応数だ。{report}",
+    "もし試料全体に一様に光が当たり、試料中の重陽子のうち一定の割合が速くなり、検出効率も同じだと仮定しよう。全体の反応数には密度の二乗だけでなく体積も掛かる。総数をそろえた試料の体積は密度に反比例するから、この仮定で全体を比べると密度の比が一乗だけ残り、予想は1.25倍になる。{report}",
+    "1.25のほうが1.31に近いからといって、この単純な計算が実験を説明したことにはならない。金属が異なれば光の減衰も、中性子の散乱も、速い重陽子の止まり方も異なる。実際にどの体積が反応に寄与したのかを知るには、小瓶の中で粒子がどこまで進んだかを追う計算が必要になる。{paper report}",
+    "## 宇宙で使う電源と地上で使う中性子源",
+    "報告には約4〜5 MeVという、さらに高いエネルギーの中性子も登場する。著者らは高速の重陽子が関わる反応のほか、重陽子の一部を金属の原子核が受け取る反応も候補に挙げた。2.45 MeV付近の信号があるからといって、高い側の成分まで同じ経路で生まれたと決まったわけではない。{paper report}",
+    "NASAが宇宙探査への応用として検討しているものには、核融合で生まれる中性子を核分裂に利用する複合型の電源がある。この場合、電源が出す熱に核分裂の寄与も含まれる。金属中の核融合だけで加速器や周辺機器を動かすのに十分な電力が得られたという報告とは異なる。{space}",
+    "一方、中性子そのものが欲しい用途なら、装置に電力を供給し続けても利用価値がある。英国のアストラル・システムズは2026年8月、重水素と三重水素を用いた二台の装置を同時に60時間を超えて連続運転したと発表した。材料や検出器に中性子を照射する試験への利用を想定している。NASAの重水素同士の実験とは燃料も条件も違う。{astral bristol}",
+    "電源として問うなら、加速器に供給する電力と外へ取り出せる電力を測る。照射装置として問うなら、試料の位置へ、どのエネルギーの中性子が毎秒何個届くかを測る。小瓶の中で核融合が起きたかという問いの先には、用途によって異なる二つの性能試験が待っている。"
+  ],
+  "en": [
+    "## What gets hot inside cold metal?",
+    "At NASA’s Glenn Research Center, scientists packed deuterated metals into small vials and arranged them in front of an accelerator. Detectors near the samples revealed a neutron component around 2.45 MeV, the energy expected from fusion between two deuterium nuclei.{paper report}",
+    "NASA calls this lattice confinement fusion. The lattice is the regular array of metal atoms in a crystal. If fusion occurred while the metal remained solid, did the group achieve cold fusion?{nasa}",
+    "Consider where the vials stood. High-energy photons from an accelerator struck the metal. The first job of those photons was the opposite of joining nuclei. They split deuterium nuclei into protons and neutrons.{paper nasa}",
+    "@lcChain",
+    "A freed neutron can hit another deuterium nucleus. That nucleus picks up speed and encounters a slower one in the lattice. If they fuse, they may emit a second neutron. The experimental challenge is to distinguish the first neutron from one produced later.{paper nasa}",
+    "## What the lattice confines",
+    "Hydrogen enters spaces between atoms in a metal, and so does deuterium. An ordinary hydrogen nucleus consists of a single proton. A deuterium nucleus, called a deuteron, contains one proton and one neutron.{nasa mass}",
+    "B. M. Steinetz and colleagues used deuterated erbium and titanium, ErD₃ and TiD₂, where D stands for deuterium. Erbium holds more deuterium per metal atom. Count deuterons per unit volume instead and the order reverses.{report}",
+    "The report gives about 8 × 10²² deuterons per cubic centimetre in the erbium compound and 1 × 10²³ in the titanium compound. Rather than contemplate these large numbers, consider the space available to each deuteron.{report}",
+    "=lcSpacing",
+    "The reciprocal of number density n gives the volume per particle. Let ℓ be the side of a cube of that volume. It measures about 0.22 nm for the titanium compound and 0.23 nm for the erbium compound. This length comes from an average volume, not a measured nearest-neighbour distance along any particular crystal plane.{report}",
+    "@lcDensity",
+    "Strong interactions between nuclei matter at distances measured in femtometres, a millionth of a nanometre. Even 0.22 nm is about 220,000 femtometres. A metal packed with hydrogen still leaves neighbouring nuclei far apart on a nuclear scale.{mass paper}",
+    "The lattice primarily confines the numerous deuterons that serve as targets. Unlike a fast particle circulating in a magnetic trap, an energetic deuteron in metal slows as it transfers energy to electrons and atoms. What matters is its chance of reacting along the short path before it stops.{nasa paper}",
+    "## How energetic must a photon be to split a nucleus?",
+    "When fast electrons from an accelerator decelerate in matter, they emit some of the lost energy as light. This is bremsstrahlung, or braking radiation. An electron can lose different amounts of energy in one encounter, so the photons span a spectrum. A beam setting of 2.9 MeV does not give every photon that energy.{report}",
+    "How much energy does a photon need to separate the two particles in a deuteron? The mass of a free proton and neutron together slightly exceeds that of their bound state. The energy equivalent of the difference is the binding energy.{mass}",
+    "=lcBind",
+    "The subscripts p, n and d denote the proton, neutron and deuteron. The speed of light in vacuum is c. In MeV, subtract about 1,875.613 from the sum of 938.272 and 939.565. Using unrounded masses gives a binding energy of about 2.225 MeV.{mass}",
+    "The two particles must also carry the momentum of the incident photon. The threshold for breaking up a stationary deuteron therefore lies slightly above its binding energy. For a first estimate of neutron energy we can neglect this small recoil correction.{report mass}",
+    "A 2.9 MeV photon leaves about 0.675 MeV after breaking the bond. In the centre-of-mass frame, the nearly equal masses of the proton and neutron mean that they fly apart with about half the kinetic energy each. The neutron gets roughly 0.34 MeV.{report mass}",
+    "@lcPhoton",
+    "NASA tabulates energies for neutrons emitted along and against the photon direction. At 2.9 MeV these are 0.348 MeV forward and 0.321 MeV backward. Photon momentum makes a difference, but neither value comes close to 2.45 MeV. Lowering the photon endpoint to 2.5 MeV would bring even the forward value down to 0.144 MeV. Which signals shift with the endpoint offers another way to distinguish neutron populations.{report}",
+    "## Passing energy from a neutron to a deuteron",
+    "Neutrons carry no charge and can approach a nucleus without electrostatic repulsion. A photodissociation neutron can knock another deuteron out of its lattice site. A head-on collision between hard spheres illustrates the upper limit on the energy transfer.{paper nasa}",
+    "=lcTransfer",
+    "The left side is the largest fraction of the neutron’s original kinetic energy that can pass to the deuteron. The target starts at rest and total kinetic energy is conserved. For a mass ratio of one to two, the numerator on the right becomes eight and the denominator nine.{mass}",
+    "@lcImpact",
+    "A neutron with 0.34 MeV can therefore give a deuteron up to about 0.30 MeV in one collision. That is 300,000 eV. For comparison, the product of the Boltzmann constant and temperature, a characteristic thermal energy, is about 0.026 eV at 300 K. The two differ by a factor of more than ten million.{mass report}",
+    "Not every collision is head-on, and the radiation also contains lower-energy photons. The 300,000 eV is not an average over all deuterons. A few very fast particles join a much larger population of slow ones. A thermometer on the metal cannot reveal that distribution.{paper}",
+    "When a fast deuteron fuses with another, the branch producing helium-3 and a neutron releases about 3.27 MeV. In the limit of negligible incident kinetic energy, the neutron takes about three quarters of that, or 2.45 MeV. It can carry more energy than the original photodissociation neutron because the reaction releases additional binding energy.{iaea paper}",
+    "A moving projectile broadens the neutron energy distribution through collision kinematics and emission direction. Looking for a single exact energy would miss this effect. Nor does the brightness recorded by a detector correspond uniquely to the incident neutron energy.{report detector}",
+    "## What produces the flash in the detector?",
+    "The liquid scintillator used in the experiment contains abundant hydrogen. When a neutron hits a hydrogen nucleus, the recoiling proton excites molecules along its path through the liquid. The electronics record a pulse generated by the resulting light.{detector report}",
+    "@lcRead",
+    "Even at a single neutron energy, a head-on collision can transfer much of the energy to a proton while a glancing collision leaves the neutron free to escape with most of it. Conversely, neutrons of different energies can give flashes of equal brightness. One flash cannot specify the incoming speed.{detector}",
+    "The samples also sit in an intense photon beam. A photon reaching the detector can eject an electron that produces its own flash. The team recorded how each pulse decayed and compared the fraction of light in the tail with the pulse total. Electrons and protons produce different time profiles.{report detector}",
+    "The team irradiated metals with and without deuterium in separate runs, matching the metal, positions, beam conditions and detector geometry. Neutron-like signals remained even with unloaded metal. Subtracting natural background recorded with the beam off would not have been enough.{report}",
+    "The report identifies naturally occurring deuterium in accelerator cooling water as one possible source of neutrons during exposure. Removing deuterium from the metal does not remove it from the whole facility. The control measures what survives a change of sample.{report}",
+    "The researchers compared the distribution of recorded pulses with the detector response expected for neutrons of known energies. They inferred which mixture of incident energies could reproduce the data. Uncertainty in this reconstruction contributes to the uncertainty of the published neutron spectrum.{report}",
+    "## Comparing titanium and erbium",
+    "To match the total inventory at approximately 5 × 10²⁴ deuterons, the team used 480 g of erbium deuteride or 216 g of titanium deuteride in sixteen vials per set. Integrated neutron counts in the fusion energy range were 1.31 times as high for the titanium sample.{report}",
+    "The report compares that with the square of the density ratio, 1.25 squared or roughly 1.56, because pairs must meet to react. But what is being held constant? At a fixed fast-particle fraction and velocity distribution, the square law applies to the reaction rate per unit volume.{report}",
+    "Suppose illumination is uniform, the same fraction of deuterons becomes fast and detector efficiency is unchanged. The total rate then depends on volume as well as density squared. At fixed total particle count the volume varies inversely with density. One factor of density remains, giving a predicted ratio of 1.25 under those assumptions.{report}",
+    "The fact that 1.25 lies closer to 1.31 does not validate this simple calculation. Photon attenuation, neutron scattering and deuteron stopping all depend on the metal. Estimating the effective reacting volume requires following particle transport through the vials.{paper report}",
+    "## A power source in space or a neutron source on Earth?",
+    "The report also describes higher-energy neutrons around 4–5 MeV. Alongside reactions involving fast deuterons, the authors considered a process in which a metal nucleus captures part of a deuteron. The signal near 2.45 MeV does not settle the origin of the higher-energy component.{paper report}",
+    "One concept NASA has considered for space exploration uses fusion neutrons to drive fission. Fission contributes to the heat in such a hybrid power source. This is different from demonstrating that fusion in metal alone supplies enough electricity to run an accelerator and its auxiliary equipment.{space}",
+    "A neutron source can be valuable even if it requires continuous electrical input. In August 2026 the British company Astral Systems reported simultaneous continuous operation of two deuterium–tritium modules for more than sixty hours. Applications include neutron exposure tests of materials and detectors. Both the fuel and the conditions differ from NASA’s deuterium–deuterium work.{astral bristol}",
+    "For a power source, compare electrical input to usable electrical output. For an irradiation facility, ask how many neutrons per second reach the sample and at what energies. Establishing fusion in a vial leaves two different performance tests, depending on the intended use."
+  ],
+  "sources": {
+    "paper": [
+      "https://journals.aps.org/prc/abstract/10.1103/PhysRevC.101.044610",
+      "B. M. Steinetz et al. · Novel nuclear reactions observed in bremsstrahlung-irradiated deuterated metals, Phys. Rev. C 101 (2020), 044610"
+    ],
+    "report": [
+      "https://ntrs.nasa.gov/api/citations/20205001616/downloads/TP-20205001616.pdf",
+      "B. M. Steinetz et al. · NASA/TP-20205001616 (2020), Tables I–III, §§2.5.2 and 3.1–3.6, Figs. 4–7"
+    ],
+    "nasa": [
+      "https://www.nasa.gov/glenn/glenn-expertise-space-exploration/lattice-confinement-fusion/",
+      "NASA Glenn Research Center · Lattice Confinement Fusion, deuteron recoil and reaction pathways"
+    ],
+    "mass": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, neutron, proton and deuteron masses, nuclear radii and Boltzmann constant"
+    ],
+    "iaea": [
+      "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1562_web.pdf#page=45",
+      "IAEA · Fusion Physics, Table 1.1, D–D branches and product energies"
+    ],
+    "detector": [
+      "https://www.osti.gov/servlets/purl/1120212",
+      "J. Fein, E. Brubaker & P. Marleau · Light Output for EJ309 Liquid Scintillator in the Neutron Scatter Camera, Figs. 1–3"
+    ],
+    "space": [
+      "https://ntrs.nasa.gov/citations/20250000180",
+      "L. P. Forsley et al. · Lattice Confinement Fusion & Fast Fission for Space, NASA technical presentation, January 2025"
+    ],
+    "astral": [
+      "https://www.astralsystems.com/news/fusions-next-bottleneck-isnt-building-reactors-its-access",
+      "Astral Systems · Fusion’s next bottleneck isn’t building reactors. It’s access, 27 August 2026, DT operation"
+    ],
+    "bristol": [
+      "https://www.bristol.ac.uk/news/2026/june/bristol-linked-company-raises-23million-to-advance-cancer-treatment-technology.html",
+      "University of Bristol · Bristol-linked company raises £23 million to advance cancer treatment technology, 25 June 2026"
+    ]
+  },
+  "figures": {
+    "lcChain": {
+      "kind": "diagram",
+      "title": [
+        "一つ目の中性子から二つ目へ",
+        "From the first neutron to the second"
+      ],
+      "caption": [
+        "重陽子を分解して生じた中性子が別の重陽子を加速する。下段は核融合のうち中性子を出す経路。",
+        "A neutron from breakup accelerates a second deuteron. The bottom row shows the neutron branch of fusion."
+      ],
+      "refs": "paper nasa"
+    },
+    "lcDensity": {
+      "kind": "diagram",
+      "title": [
+        "重陽子一個に割り当てた体積",
+        "Volume per deuteron"
+      ],
+      "caption": [
+        "同じ縮尺で平均体積を立方体に換算。結晶の単位胞を示すものではない。",
+        "Cubes of average volume on a common scale. These are not crystallographic unit cells."
+      ],
+      "refs": "report"
+    },
+    "lcPhoton": {
+      "kind": "table",
+      "args": [
+        [
+          "光子|Photon",
+          "順方向|Forward",
+          "逆方向|Backward"
+        ],
+        [
+          [
+            "2.5",
+            "0.144",
+            "0.127"
+          ],
+          [
+            "2.7",
+            "0.246",
+            "0.224"
+          ],
+          [
+            "2.9",
+            "0.348",
+            "0.321"
+          ]
+        ]
+      ],
+      "title": [
+        "光分解で生まれる中性子のエネルギー",
+        "Neutron energy from photodissociation"
+      ],
+      "caption": [
+        "単位はすべてMeV。NASA報告書の表Iから三つの条件を選んだ計算値。",
+        "Calculated energies in MeV at three settings from Table I of the NASA report."
+      ],
+      "refs": "report"
+    },
+    "lcImpact": {
+      "kind": "diagram",
+      "title": [
+        "正面衝突で中性子が跳ね返る",
+        "A head-on elastic collision"
+      ],
+      "caption": [
+        "質量比を1対2とした場合。衝突後に中性子は反転する。矢印は速度で、運動エネルギーの比ではない。",
+        "For a mass ratio of 1:2 the neutron reverses direction. Arrows show velocities, not energy fractions."
+      ],
+      "refs": "mass nasa"
+    },
+    "lcRead": {
+      "kind": "diagram",
+      "title": [
+        "同じ速さの中性子でも光量が変わる",
+        "Different flashes at one neutron energy"
+      ],
+      "caption": [
+        "液体中の陽子へのエネルギー移行を模式化した。光の広がりは測定値ではない。",
+        "The recoil proton receives different amounts of energy in the liquid. Flash sizes are illustrative."
+      ],
+      "refs": "detector report"
+    }
+  }
+}
