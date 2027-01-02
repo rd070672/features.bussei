@@ -2720,7 +2720,23 @@ function tbCycle(c){
  arrow(260,68,260,94)+box(113,98,292,51,pale)+label(259,129,c('真空加熱 400℃・1時間','Vacuum: 400 °C for 1 h'))+arrow(260,151,260,177)+
  label(55,213,c('二度目','Run 2'))+box(114,181,291,48,navy)+label(260,212,c('イオン照射を継続','Ion beam stays on'),'white')+box(250,234,155,42,sea)+label(328,261,c('電解を追加','Electrolysis'),'white')
 }
+function yieldFrame(c){
+ return series(2,j=>{const y=77+122*j;return box(12,y-60,406,107,j?'#dcf4f1':pale)+label(215,y-34,j?c('重心と一緒に動く','Moving with the centre of mass'):c('実験室で見る','Laboratory frame'))+
+ dot(75,y,13,warm)+dot(354,y,13,sea)+arrow(93,y,j?168:243,y,warm)+label(j?131:170,y+30,j?'v/2':'v',warm)+(j?arrow(336,y,261,y,sea)+label(298,y+30,'v/2',sea):label(354,y+34,c('静止','At rest'),sea))})
+}
+function yieldBranch(c){
+ return box(21,173,387,82,pale,0)+series(8,j=>dot(43+49*j,228,11,'#afc5da'))+label(335,202,c('金属箔','Foil'))+
+ arrow(201,36,201,177)+label(201,25,'D⁺')+dot(201,192,10,navy)+arrow(195,186,80,86,warm)+arrow(210,185,346,85,sea)+
+ box(19,47,122,35,warm)+label(80,70,c('シリコン','Silicon'),'white')+box(266,47,155,35,sea)+label(343,70,c('シンチレータ','Scintillator'),'white')+label(58,118,c('陽子','Proton'),warm)+label(68,148,'3.02 MeV',warm)+label(363,118,c('中性子','Neutron'),sea)+label(363,148,'2.45 MeV',sea)
+}
+function yieldFloor(c){
+ return box(150,39,237,188,pale,0)+arrow(39,227,405,227)+arrow(39,227,39,22)+label(95,23,c('相対収率','Relative yield'))+
+ label(244,70,c('当てはめ','Fit interval'))+path('M42 214 Q90 195 150 166',navy,3,guide)+path('M42 169 L123 169 Q230 166 387 45',warm,4)+
+ label(94,131,c('ほぼ一定','Nearly flat'),warm)+label(94,153,c('約2 keV以下','≤ ~2 keV'),warm)+label(47,249,'0.25')+label(150,249,'2.5')+label(388,249,'6.5')+label(224,280,c('重心系のエネルギー（keV）','Centre-of-mass energy (keV)'))
+}
 const views={
+ yieldFrame:[yieldFrame,260],yieldBranch:[yieldBranch,272],yieldFloor:[yieldFloor,295],
+
  tbSides:[tbSides,284],tbDepth:[tbDepth,333],tbPulse:[tbPulse,258],tbCycle:[tbCycle,292],
 
  fuRound:[fuRound,202],fuShares:[fuShares,288],fuFilm:[fuFilm,266],

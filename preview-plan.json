@@ -792,14 +792,16 @@
         "focus": "核融合反応率の増加と、異常発熱を確認できなかった実験は矛盾するのでしょうか。",
         "topics": [
           "2025年の実験で15％増えたのは何か",
-          "サブkeV領域で測った核融合反応の収率",
+          "低エネルギー核融合の収率",
           "Project Callistoは異常発熱をどう検証したか",
           "過剰熱と核反応生成物の量はつり合うか"
         ],
         "articles": [
-          "cold-fusion-electrochemical-loading"
+          "cold-fusion-electrochemical-loading",
+          "cold-fusion-sub-kev-yield"
         ],
         "dates": [
+          "2027-01-02",
           "2027-01-02"
         ]
       },

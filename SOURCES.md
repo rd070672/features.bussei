@@ -2683,3 +2683,17 @@ SRI最終報告の表E.1と2019年の定常測定の表1を区別。論文式3�
 - [M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Fig. 1, Methods and Acknowledgements](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/>)
 
 本文の飽和値とFig. 3記載値を区別。照射と電解、別測定の格子定数と照射中の局所濃度、相対増加とエネルギー利得を混同しない。
+
+## 第8回 第9章　低エネルギー核融合の収率（2027-01-02確認）
+
+- [M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Figs. 2–3](<https://www.nature.com/articles/s41467-026-74421-1>)
+- [M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Fig. 1, Methods and Acknowledgements](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/>)
+- [Berkeley Lab · When It Comes to Fusion, Materials Matter, 23 July 2026](<https://newscenter.lbl.gov/2026/07/23/when-it-comes-to-fusion-materials-matter/>)
+- [K.-Y. Chen et al. · Electrochemical loading enhances deuterium fusion rates in a metal target, Nature 644 (2025), 640–645, Figs. 1–3](<https://www.nature.com/articles/s41586-025-09042-7>)
+- [IAEA · Fusion Physics, Table 1.1, D–D branches and product energies](<https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1562_web.pdf#page=45>)
+- [H. J. Assenbaum, K. Langanke & C. Rolfs (1987) · Effects of electron screening on low-energy fusion cross sections](<https://doi.org/10.1007/BF01289572>)
+- [A. Huke et al. (2008) · Enhancement of deuteron-fusion reactions in metals and experimental implications, Phys. Rev. C 78, 015803](<https://doi.org/10.1103/PhysRevC.78.015803>)
+- [A. Kowalska et al. (2025) · Electron Screening in Deuteron–Deuteron Reactions on a Zr Target with Oxygen and Carbon Contamination, Table 1 and Fig. 7](<https://doi.org/10.3390/ma18061331>)
+- [NIST · CODATA 2022, Boltzmann constant in eV/K](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+
+重心系・実験室系、電気量当たりの収率の基準化と裸の原子核に対する増強率を区別。Fig. 2 の傾向のみ独自に模式化。0.007件/hから一日換算、熱エネルギー比、走査順序を変える提案は編集部による。

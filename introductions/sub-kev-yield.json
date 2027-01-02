@@ -1,0 +1,209 @@
+{
+  "summary": [
+    "金属に打ち込む重水素のエネルギーを下げても、核融合の収率がほぼ変わらなくなった。陽子を一日かけて数えた実験を追う。",
+    "As deuterium ions slowed, the measured fusion yield levelled off. Why did the researchers spend a day counting protons at a single energy?"
+  ],
+  "ja": [
+    "## 加速を弱めると何が見えるか",
+    "重水素のイオンを金属に打ち込む。加速する電圧を下げると、金属の中の重水素と核融合する確率は急に小さくなる。ところが、さらに電圧を下げても、打ち込んだイオンの数に対して核融合で生じる陽子の数が、ほとんど変わらなくなるという報告が出た。{fig lab}",
+    "2026年7月に米国のローレンス・バークレー国立研究所などのグループが発表した実験である。研究チームは、核融合の起こりやすさを表す収率を、衝突のエネルギーを変えながら測った。エネルギーの高い方から順にたどると、急な下り坂の先に平らな部分が現れる。{fig}",
+    "下り坂がどこまで続くかを確かめるには、反応がまれになっても、核融合を見分けられなくてはならない。研究チームは途中で、数える粒子を中性子から陽子に替えた。陽子を選ぶと何が有利なのだろうか。そもそも粒子を替えても、同じ坂の続きを測ったと言えるのだろうか。{methods}",
+    "## 二つの原子核の間で使えるエネルギー",
+    "論文の題名にはサブkeVという言葉がある。keVはキロ電子ボルト、サブはそれを下回るという意味で、ここでは衝突のエネルギーが千電子ボルトに満たない領域を指す。実験で最も低い点は0.25 keV、つまり250電子ボルトだった。ただし、加速に使う電圧を250ボルトにしたわけではない。{fig methods}",
+    "まず、金属の中で静止している重水素の原子核に、同じ質量の原子核が左から速さvで近づく場合を考える。二つの原子核のちょうど中間に印をつけると、その印は右へ速さvの半分で動く。これが二つの質量の中心、すなわち重心の運動だ。",
+    "今度は印と一緒に動きながら同じ衝突を見てみよう。左の原子核は半分の速さで右へ進み、止まっていたはずの右の原子核も、同じ速さで左へ進む。二つの間の距離が縮まる速さは、実験室で見ていたときと変わらない。変わったのは、二つが一緒に右へ移動する運動が見えなくなったことだ。",
+    "@yieldFrame",
+    "運動エネルギーは速さの二乗に比例する。重心と一緒に動く人から見れば、それぞれの原子核が持つ運動エネルギーは、最初に飛んできた原子核の四分の一ずつだ。合わせて二分の一になる。実験室での入射エネルギーを半分にしたこの値を、今回の論文では横軸にとっている。{methods}",
+    "電荷がプラス一つの重水素イオンを500ボルトで加速すれば、得るエネルギーは500電子ボルト。そのうち二つの原子核が互いに近づく運動に使えるのが250電子ボルトである。残りの半分はどこかで熱になったのではない。反応の前後を通じて重心が進み続けるために必要な分だ。",
+    "この区別は、二つの実験を比べるときに効いてくる。加速器の電圧を記した実験と、重心から見たエネルギーを記した実験で、数字だけをそろえると、別の速さで衝突している原子核を比べてしまう。しかも今回の下り坂では、横軸のわずかな違いで反応の数が大きく変わる。{fig alr}",
+    "## 入射するイオンの数をそろえる",
+    "標的は厚さ250 µmのパラジウム箔とチタン箔の二種類。どちらも片面は真空に向き、反対の面は重水に重硫酸を溶かした電解液に触れる。チタンでは、重水素を取り込みやすくするために、液に触れる面をパラジウムの薄い膜で覆った。イオンが飛び込むのはその反対側である。{methods}",
+    "電解を止めれば、金属には重水素が入らなくなるだろうか。真空側から打ち込むイオン自体が重水素だから、答えは否である。比較したのは、照射だけで重水素を入れた場合と、さらに裏側から電解で補給した場合だ。前年に発表されたプラズマを使う実験と同じく、二つの入口がある。{prior methods}",
+    "加速を弱めると、反応の確率だけでなく、毎秒標的に届くイオンの数まで変わりうる。そこで、飛んできた電荷を受けて電流を測るファラデーカップを使う。電流を時間にわたって足し合わせれば、イオンが運んできた電気量がわかる。同じ電荷を持つイオンなら、電気量は個数に比例する。{methods}",
+    "例えば、ある電圧で一時間に陽子を百個、電圧を下げたら同じ一時間に十個数えたとする。二度目に打ち込んだイオンの数も十分の一になっていたなら、一個のイオンに対する収率は変わっていない。実験時間が同じというだけでは、反応の起こりやすさを比べる条件として足りない。",
+    "論文の図では、背景を差し引き、検出器の効率などを補正して、単位電気量当たりの収率を求める。これを各系列で重心系のエネルギーが6.5 keVのときの収率で割った。あるエネルギーでの収率をY、その基準値を用いて求めた相対収率をRとすれば、次の関係になる。{fig methods}",
+    "=relativeBeam",
+    "基準点ではどの系列も一になる。つまり、同じ高さから出発した曲線が、電圧を下げたときにどう分かれるかを見る図だ。パラジウムとチタンで基準点の反応数まで等しかったわけではない。発生する粒子の数を毎秒何個と知りたい場合には、基準点の絶対収率と実際のビーム電流が別に要る。",
+    "## 陽子を待つ一日",
+    "重水素の原子核が二つ融合すると、主に二通りの組み合わせで粒子が出てくる。一つは中性子とヘリウム3、もう一つは陽子と三重水素の原子核だ。中性子は約2.45 MeV、陽子は約3.02 MeVの運動エネルギーを持つ。ごく弱い加速でも、反応後に飛び出す粒子のエネルギーは大きい。{dd}",
+    "入射時と比べてこれほど大きなエネルギーを持てるのは、反応後の二つの粒子の質量を足すと、反応前の二つの原子核の質量の和より小さくなるからである。その差に相当するエネルギーが、粒子の運動に移る。加速を弱めて反応数が減っても、探すべき陽子のエネルギーにははっきりした目安が残る。{dd}",
+    "@yieldBranch",
+    "中性子は電荷を持たず、金属の中からでも外へ出やすい。検出には、粒子が通ると光を出す液体を使う。一方、電荷を持つ陽子は物質の中で急速にエネルギーを失う。分厚い金属の奥で発生したら、表面まで出てこられない。今回、陽子を使えるのは反応の場所がごく浅いからだ。{methods}",
+    "打ち込んだイオンが金属に入る深さの見積もりは、エネルギーが低い側で約4 nm、高い側でも約70 nmにすぎない。真空側に向かって出た陽子は、短い距離を進めば金属から抜け出せる。そこで、真空中に置いたシリコンの検出器で、陽子が落とすエネルギーを測る。{methods}",
+    "ビームも電解も止めて、合計352時間にわたって背景を調べた。陽子を数える2.7〜3.3 MeVの範囲で、背景は一時間当たり約0.007個。丸一日待っても平均0.17個である。これに対して、中性子の測定では背景が一時間当たり約110個あった。宇宙線に由来する中性子なども拾うためだ。{methods}",
+    "背景の平均値がわかれば、その分を引けばよいように思える。だが、平均して一時間に110個来る粒子が、どの一時間にもぴったり110個来るわけではない。互いに独立に一定の割合で到着するなら、個数の標準偏差は平均の平方根、ここでは約10個になる。平均をいくら精密に決めても、実際に測る一時間のばらつきは残る。",
+    "一時間で数個の増加を見つけたいとき、この揺らぎは大きい。論文では3 keV未満の収率を陽子だけで求め、2 keV以下では一つのエネルギーにつき12〜24時間をかけた。信号と背景の比が最も小さかった測定でも、信号は背景の約15倍と報告されている。{methods}",
+    "ただし、背景の少なさと、発生した粒子をどれだけ拾えるかは別の問題だ。検出器に向かって飛ぶ割合や途中で失うエネルギーが異なるため、陽子の一個と中性子の一個をそのまま足すことはできない。二通りの反応がほぼ同じ割合で起きることを利用し、それぞれの検出効率を補正して、両者を共通の収率に換算した。{methods dd}",
+    "## 下り坂から外れる五つの点",
+    "原子核同士は正の電荷を持つため、近づくと反発する。周囲の電子がその反発を一部打ち消す効果を電子遮蔽という。研究チームは、入射エネルギーに一定のエネルギーを上乗せしたのと同じだけ、原子核が反発の障壁を通り抜けやすくなると考えて、まず坂の形を計算した。{alr fig}",
+    "ここで計算するのは、一度の衝突で反応する確率だけではない。金属に入ったイオンは電子や周囲の原子にエネルギーを渡しながら減速する。表面付近で速いうちに反応することも、少し奥へ進んでから反応することもある。止まるまでの道のりに沿って、各地点で反応する確率を足し合わせた量が測定に対応する。{methods huke}",
+    "@yieldFit",
+    "2.5〜6.5 keVの測定値に計算を合わせると、電解を加えたときに、パラジウムでもチタンでも遮蔽エネルギーの推定値が大きくなった。パラジウムでは0.8から1.7 keVへと二倍ほどになる。電子の状態を直接測って得た値ではなく、曲線の傾きを再現するために選んだ有効値である。{fig}",
+    "この値を変えずに、さらに低いエネルギーでの収率を予測してみる。計算では坂を下り続ける。ところが2、1.5、1、0.5、0.25 keVとたどると、実験では隣り合う点の差が統計的な不確かさの範囲に収まり、下がり続けているとは言えなくなる。これが論文でいうプラトー、すなわち平らに見える領域だ。{fig}",
+    "@yieldFloor",
+    "低い側の五点はすべて陽子で測っている。したがって、平らな部分の途中で検出器を替えたために段差が生じた、という説明は合わない。一方、高い側のデータとどの程度ずれるかを論じるには、二種類の粒子から求めた収率のつながりが重要になる。平らかどうかと、予測からどれほど離れたかには、別々の確かめ方がある。{methods fig}",
+    "この平らな部分を、別の分母で割ってみよう。今度の分母は6.5 keVで測った基準値ではなく、衝突のエネルギーごとに計算した、周りに電子がない裸の原子核の収率である。これに対する実験値の比を、論文では増強率と呼ぶ。最低エネルギー付近では、この比が10¹⁸に迫るか、それを上回るという。{fig}",
+    "同じ測定から、一方ではほぼ一定、他方では桁違いに増えるという結果が出る。矛盾ではない。測った収率がほとんど変わらないところで、裸の原子核に対する計算値だけが急速にゼロに近づくからだ。電解を加えたら、加える前の10¹⁸倍もの陽子が出た、と解釈すると、比べる相手を取り違えてしまう。{fig}",
+    "研究チームは、エネルギーに対する変化の速さが異なる二つの指数関数を足して、この増強率を表した。表面の欠陥に捕まった重水素と、内部の格子に溶け込んだ重水素とでは、周囲の電子の状態が異なるのかもしれない。ただし、二つの項で測定値を再現できても、その一つずつを特定の原子の配置に対応づけられたわけではない。{fig}",
+    "## 最後の測定点から室温まで",
+    "同じ箔を使っても、電圧を下げればイオンが届く深さが変わる。仮に重水素が表面の数nmに集中していたら、浅いところで止まるイオンほど、道のりのうち重水素の多い層を通る割合が大きい。電子による遮蔽が変わらなくても、深さ方向に一様な分布を仮定した計算とは違う曲線が得られる可能性がある。{huke oxygen}",
+    "この可能性を調べるなら、同じ試料で、電圧を上げながら測る場合と下げながら測る場合とを比べ、あらかじめ決めた電圧に何度も戻る。照射で表面が変わっていくなら、同じ電圧に戻しても収率は元に戻らないかもしれない。照射前後の表面組成や重水素の深さ分布の測定と組み合わせれば、電圧と試料の履歴を分けて調べられる。",
+    "では、この平らな部分は、イオンを加速しなくても核融合が起こることを示しているのだろうか。室温を約300 Kとすれば、熱運動のエネルギーの目安は約0.026電子ボルト。最低の測定点である250電子ボルトからでも、まだ約一万倍の開きがある。{k fig}",
+    "研究チームは実際にビームを止め、電解だけを続ける測定も行った。陽子も中性子も背景を超えては検出されなかった。今回見つかったのは、加速した原子核が金属に入ってから止まるまでの間に、一定の遮蔽を仮定した予測と収率が合わなくなる領域である。坂の先が平らに見えても、室温まで平らなまま続くとは言えない。{methods fig}"
+  ],
+  "en": [
+    "## Turning down the accelerating voltage",
+    "Fire deuterium ions into a metal and turn down the voltage. The probability of fusion with deuterium in the metal falls sharply. Yet a team reports that if the voltage is reduced still further, the number of fusion protons per incident ion barely changes.{fig lab}",
+    "In July 2026 researchers at Lawrence Berkeley National Laboratory and collaborating institutions reported measurements of fusion yield as a function of collision energy. Follow their curve from high energy to low and a steep descent gives way to a nearly level stretch.{fig}",
+    "To see how far the slope extends, the team had to identify reactions even as they became rare. Partway down, they switched from counting neutrons to counting protons. What makes protons advantageous? And how do we know we are still measuring the same curve?{methods}",
+    "## Energy available for relative motion",
+    "The term sub-keV in the title means below one kiloelectronvolt, or a thousand electronvolts. The lowest collision energy was 0.25 keV, or 250 electronvolts. That does not mean the accelerating voltage was 250 volts.{fig methods}",
+    "Picture a stationary deuterium nucleus in a metal. Another nucleus of the same mass approaches from the left at speed v. A mark halfway between them moves to the right at half that speed. The mark follows their centre of mass.",
+    "Now move with the mark. The nucleus on the left travels to the right at half its original speed. Its formerly stationary partner moves left just as fast. The gap closes at the same rate as in the laboratory. What disappears is their shared motion to the right.",
+    "@yieldFrame",
+    "Kinetic energy scales with the square of speed. In the moving frame each nucleus has a quarter of the original projectile energy. Together they have half. This energy, half the incident energy in the laboratory, is what the paper plots on the horizontal axis.{methods}",
+    "A singly charged deuterium ion accelerated through 500 volts gains 500 electronvolts. Of that, 250 electronvolts are available for relative motion. The other half has not escaped as heat. It accounts for the continuing motion of the centre of mass before and after the reaction.",
+    "This matters when comparing a report that gives accelerator voltage with one quoting centre-of-mass energy. Matching the numbers would compare different collision speeds. On the steep slope even a small horizontal displacement can mean a large difference in yield.{fig alr}",
+    "## Accounting for the number of incoming ions",
+    "The targets were palladium and titanium foils, each 250 µm thick. One side faced a vacuum and the other an electrolyte of deuterated sulfuric acid in heavy water. A thin palladium coating aided uptake on the electrolyte side of the titanium. The beam struck the opposite face.{methods}",
+    "Does turning off electrolysis stop deuterium entering the metal? The beam itself supplies deuterium. The comparison was between beam loading alone and a beam supplemented by electrochemical loading from behind. As in the previous year's plasma experiment, there were two ways in.{prior methods}",
+    "Lowering the voltage can change the number of ions arriving per second as well as their reaction probability. A Faraday cup collects charge to measure current. Integrating the current over time gives the charge delivered, proportional to the number of ions for a fixed charge state.{methods}",
+    "Suppose we count a hundred protons in an hour and ten in another hour at a lower voltage. If the number of incident ions also fell tenfold, the yield per ion did not change. Equal running times alone do not make a fair comparison.",
+    "For the published curves the authors subtracted background, corrected for detector efficiency and other effects, and scaled counts per unit charge. They divided each series by its yield at a centre-of-mass energy of 6.5 keV. With Y denoting yield at a given energy, the relative yield R is{fig methods}",
+    "=relativeBeam",
+    "Every curve starts at one at the reference point. The plot shows how they diverge as voltage decreases. It does not establish equal absolute counts for palladium and titanium at the reference energy. To predict particles per second we would also need the absolute reference yield and the actual beam current.",
+    "## A day spent waiting for protons",
+    "Two deuterium nuclei fuse mainly along two branches. One gives a neutron and helium-3, the other a proton and a tritium nucleus. The neutron carries about 2.45 MeV and the proton about 3.02 MeV. Even at low accelerating voltages the outgoing particles have considerable energy.{dd}",
+    "The two products together have less rest mass than the two original nuclei. The difference supplies kinetic energy. Even as the reaction rate falls, we have a good idea of the energy at which to look for protons.{dd}",
+    "@yieldBranch",
+    "Uncharged neutrons readily escape the metal. The detector uses a liquid that emits flashes of light. Charged protons rapidly lose energy in matter and cannot escape from deep inside a thick target. They are useful here because the reactions occur very close to the surface.{methods}",
+    "Estimated implantation depths range from about 4 nm at the lowest energies to only 70 nm at the highest. A proton headed towards the vacuum can escape after a short journey. A silicon detector in the vacuum measures the energy it deposits.{methods}",
+    "With beam and electrolysis both off, the team accumulated 352 hours of background measurements. In the 2.7–3.3 MeV proton window the background was about 0.007 counts per hour, or 0.17 in an entire day. Neutron background was about 110 counts per hour, partly from cosmic-ray interactions.{methods}",
+    "Why not just subtract the average? A source delivering 110 counts per hour on average does not deliver exactly 110 every hour. For independent arrivals at a constant rate the standard deviation is the square root of the mean, about ten here. Measuring the mean more precisely cannot remove the fluctuation in a particular hour.",
+    "That matters when looking for a few extra counts per hour. Below 3 keV the authors used only protons for the yield. At and below 2 keV they spent 12 to 24 hours on each energy. Even the lowest reported signal-to-background ratio was about 15 to one.{methods}",
+    "Low background is different from high collection efficiency. The proportion reaching a detector and the energy lost along the way differ between particles. One cannot simply add a proton count to a neutron count. The team corrected for each detector's efficiency and used the nearly equal branching fractions to put both measurements on a common scale.{methods dd}",
+    "## Five points that depart from the slope",
+    "Positively charged nuclei repel each other. Surrounding electrons partly offset that repulsion, an effect known as electron screening. The team first calculated the slope by treating screening as a constant energy shift that makes tunnelling through the barrier easier.{alr fig}",
+    "The calculation goes beyond a single collision. An entering ion slows by transferring energy to electrons and atoms. It might react near the surface while still fast, or deeper inside. The measured yield reflects the reaction probabilities accumulated along its path until it stops.{methods huke}",
+    "@yieldFit",
+    "Fitting the data from 2.5 to 6.5 keV gave a higher screening energy with electrolysis in both metals. In palladium it roughly doubled from 0.8 to 1.7 keV. This is an effective parameter chosen to match a curve, not a direct measurement of the electronic state.{fig}",
+    "Keep these parameters fixed and predict the yield at lower energies. The calculation continues downhill. But at 2, 1.5, 1, 0.5 and 0.25 keV, differences between adjacent measurements fall within statistical uncertainty. A continuing decline is no longer resolved. This is what the authors call a plateau.{fig}",
+    "@yieldFloor",
+    "All five low-energy points were measured with protons. A detector change partway along the plateau therefore cannot explain its shape. By contrast, how far it lies from the high-energy prediction does depend on putting the two detectors on a common scale. Flatness and departure from the prediction are distinct tests.{methods fig}",
+    "Now change the denominator. Instead of the measured yield at 6.5 keV, use the calculated yield of bare nuclei without electrons at each collision energy. The authors call this ratio the enhancement factor. At the lowest energies it approaches or exceeds ten to the eighteenth power.{fig}",
+    "The same measurements can give a nearly constant yield and an enormous increase in enhancement. The calculated bare yield in the denominator is falling rapidly towards zero while the measured yield barely changes. It would be a mistake to conclude that electrolysis multiplied the proton count by a billion billion.{fig}",
+    "The researchers described the enhancement by adding two exponential functions with different energy scales. Deuterium trapped at surface defects might encounter a different electronic environment from deuterium dissolved in the interior. A fit with two terms does not uniquely identify an atomic arrangement for each term.{fig}",
+    "## From the final data point to room temperature",
+    "Even in the same foil the beam samples different depths at different voltages. If deuterium is concentrated in the first few nanometres, slower ions spend a larger fraction of their paths in that rich layer. Even unchanged screening could then give a curve unlike one calculated for a uniform distribution.{huke oxygen}",
+    "One test would scan the same voltages in both directions and repeatedly revisit a reference voltage. If irradiation changes the surface, yield might not return to its original value. Combining this test with measurements of surface composition and deuterium depth profiles before and after irradiation could separate voltage dependence from sample history.",
+    "Does a plateau mean that fusion continues without acceleration? At a room temperature of about 300 K the thermal energy scale is about 0.026 electronvolts. Even the lowest point at 250 electronvolts is roughly ten thousand times higher.{k fig}",
+    "The team also turned off the beam while continuing electrolysis. Neither protons nor neutrons rose above background. What departed from the constant-screening prediction was the yield as accelerated nuclei slowed to a stop inside the metal. The measurements do not extend the plateau to room temperature.{methods fig}"
+  ],
+  "sources": {
+    "fig": [
+      "https://www.nature.com/articles/s41467-026-74421-1",
+      "M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Figs. 2–3"
+    ],
+    "methods": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/",
+      "M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Fig. 1, Methods and Acknowledgements"
+    ],
+    "lab": [
+      "https://newscenter.lbl.gov/2026/07/23/when-it-comes-to-fusion-materials-matter/",
+      "Berkeley Lab · When It Comes to Fusion, Materials Matter, 23 July 2026"
+    ],
+    "prior": [
+      "https://www.nature.com/articles/s41586-025-09042-7",
+      "K.-Y. Chen et al. · Electrochemical loading enhances deuterium fusion rates in a metal target, Nature 644 (2025), 640–645, Figs. 1–3"
+    ],
+    "dd": [
+      "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1562_web.pdf#page=45",
+      "IAEA · Fusion Physics, Table 1.1, D–D branches and product energies"
+    ],
+    "alr": [
+      "https://doi.org/10.1007/BF01289572",
+      "H. J. Assenbaum, K. Langanke & C. Rolfs (1987) · Effects of electron screening on low-energy fusion cross sections"
+    ],
+    "huke": [
+      "https://doi.org/10.1103/PhysRevC.78.015803",
+      "A. Huke et al. (2008) · Enhancement of deuteron-fusion reactions in metals and experimental implications, Phys. Rev. C 78, 015803"
+    ],
+    "oxygen": [
+      "https://doi.org/10.3390/ma18061331",
+      "A. Kowalska et al. (2025) · Electron Screening in Deuteron–Deuteron Reactions on a Zr Target with Oxygen and Carbon Contamination, Table 1 and Fig. 7"
+    ],
+    "k": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, Boltzmann constant in eV/K"
+    ]
+  },
+  "figures": {
+    "yieldFrame": {
+      "kind": "diagram",
+      "title": [
+        "動く座標から見る二つの重水素核",
+        "Two views of the same collision"
+      ],
+      "caption": [
+        "円は同じ質量の重水素核、矢印は速度を表す。下は右向きに速さv/2で動く重心から見た図。",
+        "Circles denote equal masses and arrows show velocities. The lower observer moves to the right at v/2."
+      ],
+      "refs": "methods"
+    },
+    "yieldBranch": {
+      "kind": "diagram",
+      "title": [
+        "金属から出た粒子の行き先",
+        "Two paths to the detectors"
+      ],
+      "caption": [
+        "別々の反応で生じる陽子と中性子を重ねて描いた。矢印は粒子の飛ぶ向きの例で、検出器の配置は模式的。",
+        "The proton and neutron come from separate reactions. Directions and detector positions are schematic."
+      ],
+      "refs": "dd methods"
+    },
+    "yieldFit": {
+      "kind": "table",
+      "args": [
+        [
+          "標的|Target",
+          "照射のみ|Beam",
+          "電解を併用|With electrolysis"
+        ],
+        [
+          [
+            "Pd",
+            "0.8 ± 0.2",
+            "1.7 ± 0.2"
+          ],
+          [
+            "Ti",
+            "0.3 ± 0.2",
+            "0.9 ± 0.2"
+          ]
+        ]
+      ],
+      "title": [
+        "収率の曲線から推定した遮蔽エネルギー",
+        "Screening energies inferred from the yield curves"
+      ],
+      "caption": [
+        "単位はkeV。2.5〜6.5 keVの範囲で求めた有効値と論文の不確かさを示す。",
+        "Effective values in keV fitted over 2.5–6.5 keV, with the uncertainties reported by the authors."
+      ],
+      "refs": "fig"
+    },
+    "yieldFloor": {
+      "kind": "diagram",
+      "title": [
+        "低エネルギーで分かれる二つの傾向",
+        "Where the two trends diverge"
+      ],
+      "caption": [
+        "橙は観測された傾向、破線は高い側で決めたモデルを延長したもの。目盛りや実測点を省いた概念図で、左端はゼロではない。",
+        "Orange shows the reported trend; the dashed line extrapolates the fit. Schematic, not data points or a numerical scale. The left edge is not zero."
+      ],
+      "refs": "fig"
+    }
+  }
+}

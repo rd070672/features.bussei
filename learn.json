@@ -993,5 +993,10 @@
     ["fig-tbSides","電解を始める前から、加速した重水素イオンで核融合を起こす。","Accelerated deuterons drive fusion even before electrolysis."],
     ["fig-tbDepth","イオンが入り込む深さは、金属板の厚さの約1700分の一だ。","Ions penetrate about one part in 1,700 of the sheet thickness."],
     ["fig-tbRuns","約15％増えたのは、電解前を基準とした中性子の発生率だ。","Neutron production rose about 15% relative to ion implantation alone."]
+  ],
+  "cold-fusion/sub-kev-yield": [
+    ["fig-yieldFrame","重心系ではエネルギーが半分になる。","The centre-of-mass energy is half the beam energy."],
+    ["section-4","陽子を数えると背景が少ない。","Protons offer a lower background."],
+    ["fig-yieldFloor","最低の測定点でも、室温の熱運動のエネルギーの約一万倍ある。","Even the lowest energy is about ten thousand times the thermal scale."]
   ]
 }
