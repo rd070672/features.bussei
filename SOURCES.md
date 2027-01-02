@@ -2697,3 +2697,16 @@ SRI最終報告の表E.1と2019年の定常測定の表1を区別。論文式3�
 - [NIST · CODATA 2022, Boltzmann constant in eV/K](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
 
 重心系・実験室系、電気量当たりの収率の基準化と裸の原子核に対する増強率を区別。Fig. 2 の傾向のみ独自に模式化。0.007件/hから一日換算、熱エネルギー比、走査順序を変える提案は編集部による。
+
+## 第8回 第9章　カリスト計画の熱量測定（2027-01-02確認）
+
+- [Project Callisto · Findings, gas and electrochemical loading, experiments BE3141 and BE585, Electrochemistry Fig. 7.12. Technical reports released 8 September 2026](<https://callisto.report/>)
+- [Summary of the Callisto Electrochemical Research Effort · pp. 2–4, electrical resistance and loading; pp. 5–8, HTCal and calibration](<https://callisto.report/reports/callisto-electrochemical-loading-summary.pdf>)
+- [Project Callisto · Electrochemical summary, pp. 9–10, open cells, foam and four-cell comparison, Fig. 2](<https://callisto.report/reports/callisto-electrochemical-loading-summary.pdf#page=9>)
+- [J.-P. Biberian et al. · Peer Review of the Project Callisto Reports on Cold Fusion, October 2026, §§5–7.3, authors’ commentary](<https://callisto.review/review.html>)
+- [M. R. Staker · J. Condensed Matter Nuclear Science 29 (2019), 129–168, p. 146, Fig. 20, liquid level and calibration](<https://www.lenr-canr.org/acrobat/StakerMRpreprintco.pdf#page=18>)
+- [M. Fleischmann & S. Pons · Electrochemically induced nuclear fusion of deuterium, J. Electroanal. Chem. 261 (1989), pp. 301–308, experiments 1–3, Tables 1–2](<https://doi.org/10.1016/0022-0728(89)80006-3>)
+- [M. Fleischmann, S. Pons & M. Hawkins · Errata, J. Electroanal. Chem. 263 (1989), pp. 187–188, items 1–3, 7–8 and 10–11](<https://doi.org/10.1016/0022-0728(89)80141-X>)
+- [M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Figs. 2–3](<https://www.nature.com/articles/s41467-026-74421-1>)
+
+計画公式の測定例と電気化学要約、原著、外部の論評を分けた。温度差と出力の段差は説明用の仮定であり実測の転載ではない。最高圧と熱量測定圧を区別した。

@@ -998,5 +998,10 @@
     ["fig-yieldFrame","重心系ではエネルギーが半分になる。","The centre-of-mass energy is half the beam energy."],
     ["section-4","陽子を数えると背景が少ない。","Protons offer a lower background."],
     ["fig-yieldFloor","最低の測定点でも、室温の熱運動のエネルギーの約一万倍ある。","Even the lowest energy is about ten thousand times the thermal scale."]
+  ],
+  "cold-fusion/project-callisto": [
+    ["fig-calFoam","泡が覆うと熱の逃げ方も変わる。","Foam can change heat loss."],
+    ["fig-calLag","電力を下げた直後は、装置にたまった熱が外へ流れ続ける。","Stored heat keeps flowing after the input drops."],
+    ["fig-calPeak","同じ抵抗値でも重水素の濃度は二通りあり、測定の履歴が要る。","One resistance reading can correspond to two different loadings."]
   ]
 }

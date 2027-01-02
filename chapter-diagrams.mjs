@@ -2734,7 +2734,31 @@ function yieldFloor(c){
  label(244,70,c('当てはめ','Fit interval'))+path('M42 214 Q90 195 150 166',navy,3,guide)+path('M42 169 L123 169 Q230 166 387 45',warm,4)+
  label(94,131,c('ほぼ一定','Nearly flat'),warm)+label(94,153,c('約2 keV以下','≤ ~2 keV'),warm)+label(47,249,'0.25')+label(150,249,'2.5')+label(388,249,'6.5')+label(224,280,c('重心系のエネルギー（keV）','Centre-of-mass energy (keV)'))
 }
+function calFoam(c){
+ return series(2,j=>{const x=30+213*j;return label(x+77,26,j?c('泡の層あり','Foam layer'):c('泡の層なし','Clear surface'))+
+ box(x,111,154,104,'#ccebe9',0)+path('M'+x+' 61v155h154V61',navy,4)+box(x+45,177,64,14,warm)+label(x+77,157,'2 W')+
+ (j?series(19,k=>dot(x+10+15*(k%10)+(k>9?6:0),104-(k>9?13:0),7,sea)+dot(x+10+15*(k%10)+(k>9?6:0),104-(k>9?13:0),5,'white')):'')+
+ series(3,k=>arrow(x+30+47*k,j?79:103,x+30+47*k,j?55:45,warm,j?1.8:3.6))+label(x+77,246,j?'ΔT = 11 K':'ΔT = 10 K')})
+}
+function calBar(c){
+ return box(37,12,355,228,pale)+box(110,28,210,85,navy)+label(215,79,c('密閉した電解槽','Closed cell'),'white')+
+ box(184,113,62,130,'#a2c3d5',0)+series(5,k=>dot(215,127+24*k,6,purple))+arrow(170,122,170,235,warm,4)+label(110,187,'≈ 87%',warm,19)+
+ arrow(318,69,402,69,sea)+label(333,147,c('断熱材','Insulation'))+box(36,243,357,38,sea)+label(215,268,c('温度を一定に保つ板','Temperature-controlled plate'),'white')
+}
+function calLag(c){
+ return arrow(48,219,402,219)+arrow(48,219,48,30)+label(24,34,'W')+
+ path('M141 70 C180 134 232 157 381 157H141Z','none',0,'style="fill:#ffdfbd"')+
+ path('M48 70 H141 V157 H382',navy,3)+path('M48 70 H141 C180 134 232 157 381 157',warm,4)+label(28,76,'4')+label(28,162,'2')+
+ label(232,50,c('熱出力','Heat output'),warm)+arrow(237,60,203,118,warm)+label(203,185,c('電気入力','Power input'))+label(356,244,c('時間','Time'))
+}
+function calPeak(c){
+ return arrow(44,215,407,215)+arrow(44,215,44,24)+label(90,25,c('電気抵抗','Resistance'))+
+ path('M47 192 Q198 39 297 39 Q352 39 391 170',sea,4)+line(44,96,397,96,navy,1.6,guide)+
+ series(2,j=>{const x=j?363:156;return line(x,96,x,215,warm,1.7,guide)+dot(x,96,6,warm)})+line(297,40,297,215,purple,1.7,guide)+label(294,239,'≈ 0.75',purple)+label(219,266,c('重水素と金属の原子数比','Atomic ratio D/Pd'))
+}
 const views={
+ calFoam:[calFoam,263],calBar:[calBar,295],calLag:[calLag,260],calPeak:[calPeak,279],
+
  yieldFrame:[yieldFrame,260],yieldBranch:[yieldBranch,272],yieldFloor:[yieldFloor,295],
 
  tbSides:[tbSides,284],tbDepth:[tbDepth,333],tbPulse:[tbPulse,258],tbCycle:[tbCycle,292],

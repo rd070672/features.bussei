@@ -1,0 +1,226 @@
+{
+  "summary": [
+    "発熱量が突然増えたとき、電解槽の水面では何が起きていたのか。カリスト計画の映像と熱量測定の記録をたどる。",
+    "What was happening at the liquid surface when heat output seemed to jump? Project Callisto paired video with calorimetry."
+  ],
+  "ja": [
+    "## ある電解槽で突然、熱が増えた",
+    "何週間も電流を流し続けた電解槽で、ある日を境に発熱量が急に増える。投入した電力はほとんど変えていない。測定の記録にくっきりと段差がついていたら、金属の内部で新しい反応が始まったと考えたくなる。その瞬間、電解槽の水面には何が見えていただろうか。{rep}",
+    "米国で2015年に始まったカリスト計画は、過去に報告された異常発熱を再現しようと、電解槽をカメラで連続撮影した。発熱量が増えたように見えるとき、液面に泡の層ができていることがあった。実験を始める前に容器や試料を念入りに洗っても、泡ができる時刻までは予想できなかった。{project rep}",
+    "2024年の計画終了までに、研究者や技術者、装置を製作する職人ら百人以上が参加した。成果をまとめた二つの技術報告書が一般に公開されたのは2026年9月8日である。電気分解と高圧ガスという異なる方法で金属に重水素を入れたが、どちらでも核反応に由来する異常な熱を裏付ける証拠は得られなかったという。{project}",
+    "一方、この報告書には異常な値を示すグラフがいくつも載っている。その値を研究チームがどう調べ、どこまで原因を突き止めたか。水面の泡を手掛かりに、公開された記録を読んでみよう。",
+    "## 温度から熱を逆算する難しさ",
+    "1989年にフライシュマンとポンズが発表した実験では、重水の入った容器にパラジウムの電極を浸し、電流を流した。電極の近くでは重水が分解して気体が発生する。気体が外に逃げていく方式を開放型と呼ぶ。電流を何日も流せば水が減るため、途中で重水を補給しなければならない。{fp err project}",
+    "カリスト計画では、当初の報告に沿った試験と条件を変えた試験を合わせ、四十回を超える追試をした。電解を長く続けるだけでなく、電極を切削したときの加工液が残っていた可能性を考えて、加工液も加えてみた。ただし、論文に記録されていない操作まで当時と同じにできたわけではない。{project}",
+    "泡の影響が具体的にわかったのは、マイケル・ステイカーが報告した別の実験の追試である。パラジウムの細い線を電極にして、重水を電気分解するための電流に加え、線の長さ方向にも電流を流す。重水素が線の中を偏って移動すれば、局所的に濃度を高められるかもしれない、という発想だ。{staker summary}",
+    "ステイカーは電解液の温度と周囲の温度との差から、発熱量を推定した。あらかじめ既知の電力で加熱し、電力を変えるたびに温度が落ち着くのを待つ。このとき記録した電力と温度差の対応を使えば、逆に温度差から未知の発熱量を読み取れる。これが温度差を使う熱量計の校正である。{staker rep}",
+    "ここで、液面が下がると何が変わるか考えてみよう。容器の壁のうち、温かい液体に直接触れる部分が小さくなる。同じ温度差でも、周囲へ熱を渡す面積が減る。液面を覆う泡は、水が蒸発したり気体が動いたりして熱が逃げる過程にも影響を与える。発熱量が変わらなくても、液温が変わる余地がある。{rep}",
+    "@calFoam",
+    "簡単な例として、電解槽と周囲の温度差が1度増えるごとに、外へ逃げる熱が毎秒0.2 Jずつ増えるとする。発熱が2 Wなら、温度差が10度になったところで、入る熱と出る熱がつり合う。実験中に熱が逃げにくくなり、同じ2 Wで温度差が11度に落ち着いたらどうだろう。",
+    "最初の校正を使うと、11に0.2を掛けて2.2 Wと読む。実際にはどこにも余分な熱源がないのに、入力の一割に当たる0.2 Wが現れる。温度計は正しい値を示している。変わったのは、温度と発熱量を結ぶ関係の方だ。",
+    "カリストの追試では、泡が出たときに発熱量を一割ほど大きく見積もる場合があり、極端な例では六割にも達したという。だが、映像に残っているのは追試の電解槽だ。ステイカーは自分の実験で泡が生じたことを否定している。似た段差をつくる原因を一つ見つけることと、過去の段差の原因を特定することには距離がある。{rep critique}",
+    "## 熱が通る道を一本の棒に集める",
+    "液面が動いても、熱が外へ流れる経路で測ればよいのではないか。カリストのチームは、容器を閉じ、電気分解で生じた重水素と酸素を容器上部の白金触媒で反応させた。重水に戻るときに出る熱も含めて、容器全体から外に出る熱を測るためである。{summary}",
+    "まず市販の熱量計に試料と対照を一対ずつ入れて比較した。安定した測定ができる一方、新たな実験に移るたびに温度が落ち着くまで一日ほどかかる。たまにしか起こらないとされる発熱を探すには、同時に測れる試料が少なすぎる。そこで多数を並べて使える熱量計を自作した。{summary}",
+    "装置の名前はHTCal。電解槽の底と、一定の温度に保った金属板との間を、熱をよく通す棒でつないである。棒の途中の五か所に熱電対を取り付け、位置によって温度がどれだけ違うかを測る。棒の太さと材質が同じなら、長さ当たりの温度差が大きいほど、多くの熱が棒を流れている。{summary}",
+    "@calBar",
+    "定常状態で棒を通る熱は全体の約87％だった。残りの大半は、電解槽を囲む断熱材を通って外側の箱へ逃げる。断熱材があっても、熱が逃げる道は一本にならない。外箱の温度を0.1度より細かく制御したのは、棒を通らずに逃げる熱の割合が測定中に変わらないようにするためだ。{summary}",
+    "それぞれの容器に電気抵抗を利用したヒーターを入れ、実験の前と後で校正した。実験前と同じ電力でヒーターを温めて、棒に沿った温度の変化が同じになるかを確認する。五つの熱電対のうち一つだけがほかの四つと合わない場合には、温度計の故障を疑うこともできる。{summary}",
+    "研究チームが報告したこの装置の定常状態での精度と安定性は、通常プラスマイナス2％程度である。入力が5 Wなら、2％は0.1 Wに当たる。チームは入力の5％以上の余分な熱が見えたら、原因を詳しく調べる候補とした。この5％は調査の目安であり、金属が発熱を始める物理的な境目ではない。{summary}",
+    "## 入力を下げると出力が上回る",
+    "新しい熱量計を四台並べ、そのうち二台ではパラジウム線の長さ方向にも電流を流す。三台目は同じパラジウム線で、長さ方向の電流だけを止める。四台目では長さ方向に電流を流すが、線を白金に替える。こうすると、電流を流す効果と、金属を選ぶ効果を別々に調べられる。{rep}",
+    "@calGroup",
+    "この測定で研究チームが示したのが、外へ出る熱の流れを供給した電力で割った比である。熱の流れを出力、供給電力を入力と呼ぶことにしよう。出力と入力をそれぞれ添字outとinで区別し、比をRとする。単位はどちらもワットだ。装置の中にエネルギーがたまることも、外へ仕事をすることもなく、電力がすべて熱として出ていれば比は一になる。",
+    "=heatRatio",
+    "ところが、電力を変えた直後には、一を大きく超える鋭い山が現れる。例えば、入力を4 Wから2 Wに下げた瞬間、電解液も金属の容器もまだ温かい。棒に沿ってできていた温度差もすぐには消えない。熱が毎秒4 Jの割合で流れ続けている間に入力だけが半分になれば、比は一瞬で二になる。{rep}",
+    "@calLag",
+    "入力を下げたあと、電解槽の温度が下がるにつれて出力も2 Wに近づく。余分に出てきた熱は、それまでに電解槽にたまっていた熱だ。逆に、入力を増やした直後には、供給した電力の一部が電解槽を温めるので、比は一を下回る。山だけ切り出せば、同じ装置がエネルギーを生み出したように見える。",
+    "この遅れを測るには、既知の熱を短時間だけ与え、その後、棒を流れる熱が時間とともにどう変わるかを記録する。長い運転を短い加熱の繰り返しと考え、それぞれに対する応答を時刻をずらして重ねれば、入力の記録から出力の変化を予測できる。カリストでは、熱量計ごとにこの応答を測った。{summary}",
+    "公式サイトに掲載された60日間の例では、入力の変更に続いて山が現れても、定常時には比がほぼ一に戻った。電気化学の報告書の要約は、四台を同時に使った試験で比が1.00±0.02だったと記し、一年にわたって連続運転した一組でも過剰な熱は見られなかったとしている。{project rep}",
+    "## パラジウムにどれだけ入ったか",
+    "熱の測り方を変えたことで、発熱に必要な条件まで変わってしまった可能性はないだろうか。2026年10月にジャンポール・ビブリアンらが公開した報告書への論評では、追試で重水素の濃度をどこまで高く保てたかが争点の一つになった。{critique}",
+    "パラジウム原子百個に対して重水素原子が九十個入っていれば、重水素とパラジウムの原子数の比は0.90になる。これまでの異常発熱の報告には、この比を0.90前後より高くする必要があるとするものがあった。問題は、長期間の運転中に細い線の中の原子をどう数えるかだ。{summary}",
+    "重水素が入るとパラジウム線の電気抵抗が変わる。電極を取り出さなくても測れる点が便利だが、抵抗は原子数の比が約0.75のところで極大になる。それまでは重水素が入るほど抵抗が大きくなり、そこを過ぎると逆に小さくなる。同じ抵抗値に、濃度の低い状態と高い状態の二通りがある。{summary}",
+    "@calPeak",
+    "重水素を入れ始めたときから抵抗を記録しておけば、山を越えたかどうかがわかる。ただし、線の表面付近だけに多く入り、中心まで届いていない場合には、一様に入ったときの校正曲線がそのまま使えるとは限らない。抵抗の記録だけで、特定の欠陥の周りに何個集まったかまではわからない。{summary}",
+    "カリストの60日間の例では、ほぼすべての対象で原子数の比が0.80を超えていた。これは0.90以上を何週間も保ったという意味ではない。論評の著者らは、別の条件でカリストが高い濃度を実現したことは認めながらも、問題の追試で同じ濃度と電流の条件がそろっていたとは言えないと指摘した。{project critique}",
+    "## ガスで入れればどうか",
+    "そこで意味を持つのが、もう一つの報告書である。電気分解の代わりに、高い圧力の重水素ガスにパラジウムをさらす。カリストでは、室温で原子数の比をほぼ一にするには、1平方インチ当たり約45万ポンド重を超える圧力が必要だった。約3.1 GPa、地上の大気圧のおよそ三万倍に当たる。{project}",
+    "温度を下げると、より低い圧力で重水素を取り込ませられる。マイナス100℃では約1 GPaで比が一に達したという。研究チームは重水素を入れた試料と、通常の水素を入れた試料を比べ、熱の流れの差を測った。圧力を上げる装置の最高到達圧力と、熱量計の中で実際にかけた圧力は異なる。{project}",
+    "熱量測定に使った重水素の圧力は最大で約1 GPaだった。実験番号BE585では、ガスを吸収するときに熱の出入りが見える。ガスの供給を切り離したあとは約150時間にわたり、二つの試料の熱の流れの差は安定していた。重水素がたくさん入っているだけで熱が出続けるという予想には合わなかった。{project}",
+    "電気分解をやめれば、液面の泡の問題は消える。一方で、電極表面にかかる電場や、電解液から重水素が次々に入る過程も消える。高圧ガスの試験が調べたのは、高い濃度だけで発熱するのかという問いであり、電解槽の中で起こり得るすべてを再現したわけではない。",
+    "一つの試料でめったに起きない現象なら、百個並べて待ってみよう。チームは、この考えで電解槽を百個並べた装置も作った。最初の長期試験では八十個を五十日間動かした。延べ四千日、約十一年分になる。ただし、一つの試料を十一年間観察したわけではない。仮に発熱に半年間の連続した処理が必要なら、五十日間の試験を何個並べても、その条件は満たせない。{project}",
+    "カリストが電気化学の試験に費やした測定時間は、試料ごとに足し合わせると二十万時間を超える。高圧試験では一度しか起きず、原因を特定できなかった事例も報告した。長い測定を経ても、繰り返し取り出せる未知の熱源は見つからなかった。この結論は、加速した重水素を金属に打ち込んで核融合生成物を検出した結果と両立する。{project beam}",
+    "次に発熱の段差が現れたら、その前後で液面、電流、金属中の重水素、外へ出る熱がどう動いたかを、同じ時刻で照らし合わせたい。さらに、熱の起源が核反応なら、放出されたエネルギーに見合う数の原子核が別の種類に変わっているはずだ。熱量計とは独立に、その数を調べる方法が残っている。"
+  ],
+  "en": [
+    "## A sudden jump in heat",
+    "After weeks of electrolysis, the estimated heat output of a cell suddenly jumps. The electrical input has barely changed. A sharp step in the record might suggest that a new reaction has started inside the metal. What would we have seen at the surface of the liquid at that instant?{rep}",
+    "Project Callisto began in the United States in 2015. In trying to reproduce reports of anomalous heat, researchers continuously filmed their cells. Sometimes an apparent increase in heat coincided with a layer of foam. Even meticulous cleaning of vessels and samples did not make its onset predictable.{project rep}",
+    "More than a hundred people, including scientists, technicians and machinists, contributed before the project ended in 2024. Two technical reports were released on 8 September 2026. Neither electrolysis nor high-pressure gas loading provided convincing evidence of anomalous heat from nuclear reactions, the team concluded.{project}",
+    "Yet the reports contain plenty of unusual traces. How did the team investigate them, and how far could it identify their causes? Start with the foam.",
+    "## Inferring heat from temperature",
+    "In 1989 Fleischmann and Pons described passing current through a palladium electrode immersed in heavy water. Electrolysis produces gases at the electrodes. In an open cell these escape. Running for days depletes the water, which must be replenished.{fp err project}",
+    "Callisto conducted more than forty replications and variations of the original experiments. Besides prolonged electrolysis, the team even tried adding cutting fluid that might have remained from machining the electrode. Details missing from the publications ruled out an exact reconstruction.{project}",
+    "Foam emerged as a problem in a replication of a different experiment reported by Michael Staker. A fine palladium wire served as the electrode. In addition to the electrolysis current, a current ran along the wire. If that drove deuterium preferentially in one direction, it might raise the local concentration.{staker summary}",
+    "Staker estimated heat output from the difference between electrolyte and ambient temperatures. Apply known heater powers and wait for the temperature to settle after each change. The resulting relation between power and temperature difference can be read in reverse to infer an unknown power. This is the calibration.{staker rep}",
+    "Imagine the liquid level falling. Less of the vessel wall touches the warm liquid. At the same temperature difference there is less area for heat transfer. Foam can also alter evaporation and gas motion at the surface. The liquid temperature can change even at constant heat production.{rep}",
+    "@calFoam",
+    "Suppose the cell loses an additional 0.2 joules per second for each degree of temperature difference. At 2 W the heat flows balance at a difference of ten degrees. Now suppose heat escapes less readily and the same 2 W maintains a difference of eleven degrees.",
+    "The original calibration gives eleven times 0.2, or 2.2 W. An apparent 0.2 W, a tenth of the input, has emerged without an extra heat source. The thermometer is right. What changed is the relation between temperature and heat output.",
+    "Callisto reports overestimates sometimes around ten per cent and up to sixty per cent in extreme cases of foaming. But the camera recorded the replication. Staker denied that his own cells had foamed. Finding one way to produce a similar step does not identify the cause of the historical one.{rep critique}",
+    "## Guiding heat through a bar",
+    "Why not measure heat after it leaves the vessel, regardless of liquid level? The team closed the cell and recombined deuterium and oxygen over a platinum catalyst in the headspace. Heat released when heavy water re-formed was then included in the heat leaving the vessel.{summary}",
+    "They first paired samples and controls in a commercial calorimeter. It gave stable measurements but took about a day to equilibrate for a new experiment. Too few samples could be monitored at once in a search for rare events. The team built its own calorimeters to run in parallel.{summary}",
+    "The new instrument was called HTCal. A conducting bar connected the cell bottom to a plate held at constant temperature. Five thermocouples measured temperatures along the bar. For a given material and cross section, a steeper temperature gradient means a greater heat flow.{summary}",
+    "@calBar",
+    "At steady state about 87% of the heat passed through the bar. Most of the rest escaped through insulation into the enclosure. Even insulation could not force all the heat down one path. The enclosure temperature was controlled to better than 0.1 degrees to keep the bypass fraction stable.{summary}",
+    "An internal resistance heater calibrated each vessel before and after the experiment. Did the same heater power still give the same temperature profile along the bar? If just one thermocouple disagreed with the other four, the team could also suspect a faulty sensor.{summary}",
+    "The team quotes typical steady-state accuracy and stability of about plus or minus 2%. At 5 W input, 2% is 0.1 W. They flagged apparent excesses of 5% or more for further investigation. This was a screening criterion, not a physical threshold for heat production.{summary}",
+    "## When lowering the input makes output look larger",
+    "In two of four calorimeters the team ran current along palladium wires. The third used palladium without the axial current. The fourth retained the axial current but replaced palladium with platinum. Separate comparisons tested the roles of current and metal.{rep}",
+    "@calGroup",
+    "The team plotted heat flow out divided by electrical power supplied. Call these output and input, denoted by P with subscripts out and in, both in watts. Denote their ratio by R. If no energy accumulates inside, no external work is done and all electrical energy emerges as heat, the ratio is one.",
+    "=heatRatio",
+    "Yet sharp peaks well above one appeared after power changes. Imagine cutting input from 4 W to 2 W. The electrolyte and vessel are still warm. The gradient along the bar cannot vanish instantly. While heat continues to flow at four joules per second, halving the input doubles the ratio.{rep}",
+    "@calLag",
+    "As the cell cools, output approaches 2 W. The extra heat came from energy stored in the cell. Conversely, after an increase some power warms the cell and the ratio falls below one. Isolating the peaks would make the same apparatus appear to generate energy.",
+    "To measure the lag, supply a short pulse of known heat and record the subsequent heat flow along the bar. Think of a long run as a series of short pulses. Adding their responses with the appropriate time shifts predicts the output from the input history. Callisto measured this response for each calorimeter.{summary}",
+    "In a 60-day example on the project website, peaks followed power changes but the steady ratio returned close to unity. The electrochemistry summary reports 1.00 ± 0.02 in a four-cell trial and no excess heat in another cluster operated continuously for a year.{project rep}",
+    "## How much deuterium entered the palladium?",
+    "Might the change of calorimeter also have changed conditions needed for heat production? In October 2026 Jean-Paul Biberian and colleagues published a commentary on the reports. A point of contention was how high a deuterium concentration the replications sustained.{critique}",
+    "Ninety deuterium atoms for every hundred palladium atoms give an atomic ratio of 0.90. Some reports suggested that anomalous heat required a ratio above about 0.90. But how do we count atoms inside a thin wire throughout a long run?{summary}",
+    "Electrical resistance changes as deuterium enters palladium. It can be measured without removing the wire. The catch is a maximum around a ratio of 0.75. Resistance first rises and then falls. One reading can correspond to either a low or a high concentration.{summary}",
+    "@calPeak",
+    "Recording resistance from the start helps establish whether the maximum has been crossed. If deuterium is concentrated near the surface and has yet to reach the centre, a calibration for uniform loading may not apply. Resistance alone cannot count atoms around a particular defect.{summary}",
+    "In the 60-day example almost all relevant cells maintained ratios above 0.80. That does not establish weeks above 0.90. The commentators acknowledged high loadings in other Callisto experiments but questioned whether the required loading and current coincided in this replication.{project critique}",
+    "## Changing to gas loading",
+    "Here the companion report becomes important. Instead of electrolysis the researchers exposed palladium to high-pressure deuterium. Near room temperature they needed more than about 450,000 pounds per square inch to bring the atomic ratio close to one. That is about 3.1 GPa, roughly thirty thousand atmospheres.{project}",
+    "Cooling allows more uptake at lower pressure. At −100 °C the ratio reportedly reached one at about 1 GPa. Researchers compared heat flow from samples loaded with deuterium and ordinary hydrogen. The maximum pressure of the loading apparatus differed from the pressure actually used inside the calorimeter.{project}",
+    "Deuterium pressures in the calorimetry campaign reached about 1 GPa. In run BE585 the initial trace shows heat exchange upon gas absorption. After isolation the differential heat flow remained stable for about 150 hours. High loading alone did not produce sustained anomalous heat.{project}",
+    "Eliminating electrolysis eliminates surface foam. It also removes the electrode field and the continuing influx of deuterium from solution. The pressure experiments asked whether high concentration sufficed. They did not reproduce every possible condition inside an electrolytic cell.",
+    "What if the effect is rare? The team built an array of a hundred cells. Its first long run operated eighty cells for fifty days, or four thousand cell-days, nearly eleven cell-years. No individual sample waited eleven years. If an effect required six months of continuous treatment, no number of parallel fifty-day runs could meet that condition.{project}",
+    "Electrochemical calorimetry exceeded two hundred thousand sample-hours. The pressure programme also reported some isolated observations that remained unexplained. Despite the long search the team found no repeatable source of unexplained heat. That conclusion is compatible with detecting fusion products when accelerated deuterium strikes a metal.{project beam}",
+    "The next time a step appears, compare liquid level, current, deuterium content and outward heat flow on the same clock. If the heat is nuclear, a corresponding number of nuclei must also have changed identity. That leaves a test independent of the calorimeter: count the products."
+  ],
+  "sources": {
+    "project": [
+      "https://callisto.report/",
+      "Project Callisto · Findings, gas and electrochemical loading, experiments BE3141 and BE585, Electrochemistry Fig. 7.12. Technical reports released 8 September 2026"
+    ],
+    "summary": [
+      "https://callisto.report/reports/callisto-electrochemical-loading-summary.pdf",
+      "Summary of the Callisto Electrochemical Research Effort · pp. 2–4, electrical resistance and loading; pp. 5–8, HTCal and calibration"
+    ],
+    "rep": [
+      "https://callisto.report/reports/callisto-electrochemical-loading-summary.pdf#page=9",
+      "Project Callisto · Electrochemical summary, pp. 9–10, open cells, foam and four-cell comparison, Fig. 2"
+    ],
+    "critique": [
+      "https://callisto.review/review.html",
+      "J.-P. Biberian et al. · Peer Review of the Project Callisto Reports on Cold Fusion, October 2026, §§5–7.3, authors’ commentary"
+    ],
+    "staker": [
+      "https://www.lenr-canr.org/acrobat/StakerMRpreprintco.pdf#page=18",
+      "M. R. Staker · J. Condensed Matter Nuclear Science 29 (2019), 129–168, p. 146, Fig. 20, liquid level and calibration"
+    ],
+    "fp": [
+      "https://doi.org/10.1016/0022-0728(89)80006-3",
+      "M. Fleischmann & S. Pons · Electrochemically induced nuclear fusion of deuterium, J. Electroanal. Chem. 261 (1989), pp. 301–308, experiments 1–3, Tables 1–2"
+    ],
+    "err": [
+      "https://doi.org/10.1016/0022-0728(89)80141-X",
+      "M. Fleischmann, S. Pons & M. Hawkins · Errata, J. Electroanal. Chem. 263 (1989), pp. 187–188, items 1–3, 7–8 and 10–11"
+    ],
+    "beam": [
+      "https://www.nature.com/articles/s41467-026-74421-1",
+      "M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Figs. 2–3"
+    ]
+  },
+  "figures": {
+    "calFoam": {
+      "kind": "diagram",
+      "title": [
+        "熱の逃げ方を変える泡の層",
+        "Foam changes heat transfer"
+      ],
+      "caption": [
+        "同じ電力で加熱しても、液面を覆う泡で熱の逃げ方が変われば、液温は変わる。矢印は熱の流れ。",
+        "At fixed power the liquid temperature can change if foam alters heat loss. Arrows indicate heat flow."
+      ],
+      "refs": "rep"
+    },
+    "calBar": {
+      "kind": "diagram",
+      "title": [
+        "熱量計の中を熱が流れる二つの道",
+        "Two heat paths through HTCal"
+      ],
+      "caption": [
+        "中央の棒に並ぶ五つの点は熱電対。矢印は棒を通る熱と断熱材を通る熱を示す。",
+        "Five dots mark thermocouples. Heat escapes along the central bar and through insulation."
+      ],
+      "refs": "summary"
+    },
+    "calGroup": {
+      "kind": "table",
+      "args": [
+        [
+          "槽|Cell",
+          "電極|Electrode",
+          "線に沿う電流|Axial current"
+        ],
+        [
+          [
+            "0, 1",
+            "Pd",
+            "あり|On"
+          ],
+          [
+            "2",
+            "Pd",
+            "なし|Off"
+          ],
+          [
+            "3",
+            "Pt",
+            "あり|On"
+          ]
+        ]
+      ],
+      "title": [
+        "四台の電解槽で変えた条件",
+        "Variables in the four cells"
+      ],
+      "caption": [
+        "線に沿う電流と電気分解に使う電流を区別する。全台で電気分解を行った。",
+        "All four cells ran electrolysis. The last column refers only to current along the wire."
+      ],
+      "refs": "rep"
+    },
+    "calLag": {
+      "kind": "diagram",
+      "title": [
+        "電力を下げた直後に放出される熱",
+        "Stored heat after a power cut"
+      ],
+      "caption": [
+        "段差は入力、曲線は出力。色のついた部分の面積が、冷える間に放出された蓄熱量に相当する。本文の仮想例。",
+        "The step is input, the curve is output. The shaded area represents released stored energy. Illustrative example."
+      ],
+      "refs": "summary rep"
+    },
+    "calPeak": {
+      "kind": "diagram",
+      "title": [
+        "同じ電気抵抗を示す二つの濃度",
+        "Two loadings at the same resistance"
+      ],
+      "caption": [
+        "破線の高さでは、抵抗が上がる途中と下がる途中に候補が一つずつある。山の形は模式的に示した。",
+        "At the dashed line either side of the peak is possible. Schematic shape only."
+      ],
+      "refs": "summary"
+    }
+  }
+}
