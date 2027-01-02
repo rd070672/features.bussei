@@ -13,7 +13,7 @@ const resources=[
   ['industry/cell-formation','review','/topic/2605/2026-05-09_battery-formation-bayesian','多目的ベイズ最適化による電池フォーメーション設計','Designing Battery Formation with Multi-Objective Bayesian Optimization'],
   ['cold-fusion/muon-catalysis cold-fusion/fusion-products cold-fusion/iccf cold-fusion/fusion-terms cold-fusion/nickel-hydrogen cold-fusion/nhe-project cold-fusion/doe-reviews cold-fusion/fusion-replication cold-fusion/jones-neutrons cold-fusion/fleischmann-pons cold-fusion/introduction memory/readout-learning memory/fading-memory memory/firing-variability memory/device-variation memory/and-xor memory/sram ai-discovery/phase-origin','notes','/exp/low-noise','低雑音電圧計測と前置増幅器','Low-noise Voltage Measurements and Preamplifiers'],
   ['ai-discovery/replication industry/calendering','review','/topic/2605/2026-05_EIS-RL-AutoREC','強化学習が解く電気化学インピーダンス分光の逆問題','Reinforcement Learning for Electrochemical Impedance Spectroscopy'],
-  ['industry/carbonisation industry/electrode-drying','notes','/exp/xps','X線光電子分光法（XPS）の基礎','X-ray Photoelectron Spectroscopy'],
+  ['cold-fusion/palladium-hydrogen industry/carbonisation industry/electrode-drying','notes','/exp/xps','X線光電子分光法（XPS）の基礎','X-ray Photoelectron Spectroscopy'],
   ['industry/fibre-interface industry/delamination industry/cobalt-binder','notes','/data/fracture-mechanics','破壊力学　亀裂の力学から構造健全性評価まで','Fracture Mechanics and Structural Integrity'],
   ['cold-fusion/tunnelling','features','/memory/3d-nand/','積み重ねたNANDの深い穴に、どう電子を蓄えるのか',"How do the deep holes in 3D NAND hold electrons?"],
   ['cold-fusion/coulomb-barrier ai-discovery/phase-mixtures','notes','/exp/xrd-rietveld','粉末回折データのリートベルト解析','Rietveld Refinement of Powder Diffraction Data'],

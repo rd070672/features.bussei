@@ -888,5 +888,10 @@
     ["fig-muAtom","重いミューオンが原子を小さくする理由。","Why does a muon shrink the atom?"],
     ["fig-muCycle","触媒として働く回数を何が制限するか。","What limits the number of fusion cycles?"],
     ["fig-muPaths","分子が壊れたことをX線から見分ける方法。","How do X-rays reveal molecular breakup?"]
+  ],
+  "cold-fusion/palladium-hydrogen": [
+    ["section-2","水素の質量は全体の何％か。","What fraction of the wire’s mass was hydrogen?"],
+    ["fig-pdCage","結晶に水素の居場所は幾つあるか。","How many sites does the crystal offer?"],
+    ["fig-pdFilm","冷やすと吸蔵量はどう変わるか。","How does cooling affect uptake?"]
   ]
 }

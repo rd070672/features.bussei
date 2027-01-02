@@ -1,0 +1,172 @@
+{
+  "summary": [
+    "パラジウムの針金から、針金の体積の936倍もの水素が出た。1869年の測定値から原子を数え、結晶の中に居場所を探す。",
+    "A wire released 936 times its volume in hydrogen gas. Counting atoms from an 1869 experiment leads us to their sites in a palladium crystal."
+  ],
+  "ja": [
+    "## 針金から出てきた128立方センチの気体",
+    "長さ約61 cmのパラジウムの針金に水素を吸わせる。針金は1 cmほど伸びた。ところが、今度はその針金を加熱して出てくる気体を集めると、もとの針金の体積の936倍もあった。いったい、これだけの水素が金属のどこに収まっていたのだろう。{graham}",
+    "1869年1月、英国の化学者トマス・グレアムが王立協会で報告した実験の一つだ。針金の両端近くに細い印を付け、片方を固定する。もう一方には滑車を介して1.5 kgのおもりをつるした。曲がった針金が伸びただけでは、金属そのものが伸びたのかどうかが分からない。そこで、水素を吸わせる前と後に同じ力で張り、二つの印の間隔を測った。{graham}",
+    "水素を供給するのに使ったのは電池だった。希硫酸の中でパラジウムの針金を陰極にし、相手の陽極には太い白金線を使う。1時間半にわたって電流を流したあと、二つの印の間隔は609.144 mmから618.923 mmに変わった。水素を吸った区間を切り取り、空気を抜いたガラス管に入れて加熱したのは、この測定を終えてからだ。{graham}",
+    "@pdWire",
+    "回収した水素の体積を、温度0 ℃、圧力760 mmHgの気体に換算すると128 cm³。936倍というのは、この体積をもとの針金の体積で割った値だ。報告された倍率から逆算すると、針金の体積は約0.137 cm³だ。金属の中に128 cm³もの気泡ができたわけではない。室温で量れば、同じ圧力、同じ分子数の気体の体積はさらに大きくなる。{graham}",
+    "では、気体を集めるときに、別のところから入り込んだ水素まで数えてはいないか。グレアムの報告には、もう一つ、独立に確かめる手掛かりがある。回収した気体の体積から求めた水素の質量は11.47 mg。一方、気体を追い出した前後に針金を量ると、軽くなった分は11.64 mgだった。両者の差は0.17 mg、約1.5％だ。{graham}",
+    "## 原子を数えるとどれほど多いか",
+    "針金自体の質量は1.6832 gだった。水素の質量を11.47 mgとして、吸蔵後の全質量に占める割合を求めると約0.68％にすぎない。体積で見ると途方もなく多く、重さで見るとずいぶん少ない。金属の中で何が起きたかを考えるには、どちらの数字を使えばよいのだろう。{graham}",
+    "結晶の構造を知りたいなら、パラジウム原子何個に対して、水素原子が何個入ったかを知る方がよい。水素化物の化学式をPdHₓと書くとき、右下の小さな文字がこの比を表す。各元素の質量をm（g）、原子としてのモル質量をM（g/mol）とすれば、次のように求められる。",
+    "=pdLoading",
+    "水素ガスを量ったのだから、モル質量には約2 g/molを使いたくなる。ところが、分子1個から水素原子は2個取れる。最初から原子を数えるなら、水素には1.0080 g/mol、パラジウムには106.42 g/molを使えばよい。グレアムの数値を代入すると、水素は約11.4 mmol、パラジウムは約15.8 mmolで、その比は約0.72になる。{mass graham}",
+    "パラジウム原子100個に水素原子がおよそ72個。わずかな不純物が混じったと想像していたら、ここで見方が変わるだろう。金属の原子とほぼ同じ桁の数の水素原子が加わったのに、針金は形を保ち、長さの変化は約1.6％で済んでいる。構造のどこかに、金属原子の数に匹敵する数の居場所があるはずだ。",
+    "ただし、約0.72は針金全体についての平均である。表面から中心まで同じ濃度だったか、部分的に水素の多い領域ができていたかは、針金を丸ごと加熱して出たガスを集めても分からない。長さを測っただけで、どの方向にも一様に膨張したと決めることもできない。",
+    "## 表面にとどまるか、中へ入るか",
+    "いったん電池を外して、水素分子が気体の側から清浄なパラジウムの表面にやって来る場合を考えよう。電解液から電極に水素を渡す場合とは、最初の過程が異なる。気体から入るときには、まず二つの水素原子を結ぶ結合が切れ、それぞれが金属の表面に結び付く。これを解離吸着という。{surface}",
+    "表面に吸着した二つの原子が再び結び付いて気体に戻れば、金属の中には何も残らない。一方、表面の原子の間を抜けて内部に入れば、表面には次の水素を受け入れる余地ができる。表面にとどまる吸着と、内部に取り込まれる吸収をどうやって見分けるのか。",
+    "@pdEntry",
+    "ミヒャエル・シュヴァルツァーらは、軽い水素と重い水素を混ぜた分子のビームを短い時間だけ表面に当て、そこから分子が飛び去る様子を追った。軽水素の原子をH、重水素の原子をDと書く。やって来た分子がそれぞれH₂とD₂で、去っていく分子がHDなら、もとの二組の結合は切れ、相手を取り替えたことになる。{surface}",
+    "すぐ表面にいる原子どうしなら、出会って分子をつくる機会がある。片方がいったん金属に潜ったら、表面に戻るまで待たなければならない。研究グループは、原子が平らに並ぶ面と段差の並ぶ面を用い、523 Kから1023 Kの範囲で、HDの出方が時間とともにどう変わるかを調べた。{surface}",
+    "この時間変化を、分子ができて飛び去る過程と、原子が内部を拡散する過程を組み込んだモデルで解析した。軽水素分子1個が分かれて表面に結び付くときに下がるエネルギーは0.98 eV。一方、吸着した軽水素原子1個を表面から内部に移すと、エネルギーは0.41 eV高くなると見積もられた。{surface}",
+    "すると、わざわざ居心地のよい表面を離れる理由は何だろう。ここで、物質の量をそろえてみる。出発点を気体の分子1個に取ると、表面で0.98 eV下がり、原子2個を内部に移しても上がるのは合計0.82 eVだ。このモデルでは、差し引きで内部の方が気体より0.16 eV低い。表面が最も低いことと、内部に入る利点があることは両立する。{surface}",
+    "これは三つの状態のエネルギーを比べたもので、原子が隣の位置へ移る途中で越える障壁の高さではない。また、水素が既に多数入った針金に次の1個を入れても、いつも同じだけエネルギーが下がるという意味でもない。表面が埋まるにつれ、水素が入れる場所の数も、その周囲の原子の並びも変わる。",
+    "## 六つのパラジウムに囲まれて",
+    "金属の内部の様子を、結晶の繰り返しを立方体に区切って調べてみよう。パラジウムの結晶は面心立方構造をとる。立方体の八つの頂点と、六つの面の中心にパラジウムを置き、この立方体をすき間なく積み重ねた構造だ。立方体の中央は空いている。そこから最も近いパラジウムは、六つの面の中心にある。{neutron film}",
+    "@pdCage",
+    "上下、左右、前後の六つの原子の中心を結ぶと、二つの四角すいを底面で貼り合わせた八面体ができる。水素が入るその中心を八面体位置という。立方体の中央だけなら、金属原子に比べて少なすぎるように見える。もう一つ、立方体の辺の真ん中に目を移してみよう。",
+    "辺の両端にはパラジウムが一つずつある。その辺を共有する隣の立方体まで含めると、辺に沿って集まる四つの面の中心にもパラジウムが一つずつある。合わせて六つだ。結晶の中から見れば、立方体の辺の真ん中も、先ほどの中央と同じ環境にある。",
+    "一つの立方体の持ち分を数えると、金属原子は頂点の8個をそれぞれ8分の1、面の6個をそれぞれ2分の1として合計4個。一方、八面体位置は中央の1個と、12本の辺のそれぞれ4分の1を合わせて、こちらも4個だ。金属原子1個につき、八面体位置も一つずつ用意されている。",
+    "水素がこの位置だけに一つずつ入るなら、先ほどの0.72という原子数比は、八面体位置の約72％が埋まったことに対応する。これなら針金から回収した水素の数を無理なく説明できる。ただし、数が合うというだけでは、どの位置にいるかの証明にはならない。結晶には四つの金属原子に囲まれた別のすき間もある。",
+    "位置を確かめる手段の一つが、中性子の波を結晶に当てる回折実験だ。パラジウムの原子核で散乱された波と、すき間にある原子核で散乱された波が、方向によって強め合ったり弱め合ったりする。水素の位置を変えると、強くなる反射と弱くなる反射の組み合わせが変わる。2022年に報告された重水素ガス中の測定では、実験した温度と圧力の範囲で、八面体位置に重水素を置いた構造で説明できた。{neutron}",
+    "## すき間の数だけでは決まらない",
+    "結晶の幾何学だけで答えが決まるなら、同じ面心立方構造の白金にも、同じように水素が入るはずだ。ところが、白金と水素を室温で圧縮し、放射光のX線で調べた実験で、白金水素化物が現れた圧力は約27 GPa、約27万気圧だった。パラジウムのように、常圧近くで容易に水素を多量に取り込むわけではない。{pt film}",
+    "水素が入るには、金属原子を押し広げるのに必要なエネルギーを、水素と金属の結合で得られるエネルギーがどこまで補えるかが効く。気体中を自由に動けた水素が結晶に入ると、運動の自由も失う。エネルギーが下がることだけでなく、このエントロピーの変化まで含めて、気体と結晶のどちらに水素を一つ加える方が有利かを比べる必要がある。{film}",
+    "この比較に使う量が化学ポテンシャルだ。温度と圧力を一定に保ち、ある成分の物質量をわずかに増やしたときのギブズ自由エネルギーの増加分を、加えた物質量で割った値である。金属中の水素原子と気体の水素分子について、それぞれ1 molあたりの値をμで表す。両者の間で水素の出入りがつり合う条件は次のようになる。",
+    "=pdBalance",
+    "気体側を半分にするのは、分子と原子の数え方をそろえるためだ。水素ガスの圧力を上げれば気体側の化学ポテンシャルが上がり、水素は金属に入りやすくなる。逆に圧力を一定にしたまま温度を変えても、気体でいることの有利さが変わる。実際に金属に入る量はどれほど動くのだろう。",
+    "@pdFilm",
+    "2026年にラース・バネンベルクらが報告したのは、厚さ50 nmのパラジウム薄膜を水素ガスにさらし、圧力を200 mbar、すなわち大気圧の約5分の1に保った実験だ。温度を段階的に下げながら、中性子が膜の表と裏で反射してつくる干渉模様を測り、膜厚と水素の量を求めた。60 ℃で約0.1だった原子数比は、さらに冷やして水素の多い相に変わると約0.8に達した。{film}",
+    "このとき、パラジウムの層は厚さが約10％増した。一方、X線の回折で求めた膜に平行な原子面の間隔は、30 ℃で約4.3％広がった。膜は基板に固定され、横に広がりにくい。面間隔の変化を縦、横、高さの三方向すべてにあてはめると、体積の増加を約13.5％と見積もってしまう。針金の長さだけから体積を求めるときにも、こうした変形の向きに注意が要る。{film}",
+    "同じ研究では、エネルギーの高い硬X線を使い、金属から飛び出す電子のエネルギーも調べた。水素を含まないパラジウムにはなかった信号が、水素を吸うと現れた。電子状態の計算と比べると、水素の1s軌道とパラジウムの主に4d軌道が混じり合ってできた結合に由来すると分かった。水素が占めるのは空いていた位置でも、周囲の電子の状態は以前と同じではない。{film}",
+    "グレアムが針金から取り出した水素は、気体になると針金の936倍もの空間に広がった。針金の中では、水素は原子の形で周囲のパラジウムと結合している。その居場所が金属原子と同じ数だけあるため、細い針金でも大量に吸蔵できる。とはいえ、平均の原子数比が0.72だと知っても、二つの水素原子核が核反応を起こすほど近づいたとはいえない。数を調べる測定と、距離を調べる測定は別である。",
+    "同じ針金にもう一度水素を吸わせるなら、全体の伸びを測りながら、途中で何度もX線を当ててみたい。結晶の面間隔はどこでも少しずつ広がるのか。それとも、先に大きく膨らんだ部分ができ、その領域が広がって針金が伸びていくのか。二通りの変化は、回折したX線の強さがどの角度で大きくなるかを追えば見分けられる。{film}"
+  ],
+  "en": [
+    "## A wire that gave up 128 cubic centimetres of gas",
+    "A palladium wire about 61 cm long stretched by barely a centimetre when charged with hydrogen. Yet when the wire was heated, the gas it gave off took up 936 times the original volume of the metal. Where had all that hydrogen been hiding?{graham}",
+    "In January 1869, the British chemist Thomas Graham reported this experiment to the Royal Society. He marked a fine line near each end of the wire, fixed one end and suspended a 1.5 kg weight from the other over a pulley. A bent wire can get longer simply by straightening out. To measure how far the metal itself stretched, Graham read the distance between the marks under the same tension before and after charging.{graham}",
+    "A battery supplied the current. Graham made the palladium wire the cathode in dilute sulphuric acid and used a thick platinum wire as the anode. An hour and a half of electrolysis increased the distance between the marks from 609.144 to 618.923 mm. Only then did he cut out the charged section and heat it in an evacuated glass tube.{graham}",
+    "@pdWire",
+    "At 0 °C and 760 mmHg, the recovered gas would occupy 128 cm³. Dividing that volume by the initial volume of the wire gave Graham his factor of 936. Working backwards puts the wire at about 0.137 cm³. There had been no need to fit 128 cm³ of bubbles inside it. At room temperature the same number of gas molecules at the same pressure would take up even more space.{graham}",
+    "Could the apparatus have collected hydrogen from somewhere else? Graham reported a useful independent check. The volume of gas corresponded to 11.47 mg of hydrogen. On the balance, the wire lost 11.64 mg as the gas came out. The two measurements differed by 0.17 mg, about 1.5%.{graham}",
+    "## Counting atoms rather than weighing the gas",
+    "The wire alone weighed 1.6832 g. Taking 11.47 mg as the mass of hydrogen gives a mass fraction of just 0.68% in the charged wire. A huge volume, a tiny mass: which figure tells us what happened inside the metal?{graham}",
+    "To picture the crystal, it helps to ask how many hydrogen atoms entered per palladium atom. That ratio is the subscript in PdHₓ. For each element let m denote its mass in grams and M the molar mass of its atoms in grams per mole. Then the ratio is",
+    "=pdLoading",
+    "It is tempting to use about 2 g/mol for the hydrogen gas. But each molecule yields two atoms. Counting atoms directly means using 1.0080 g/mol for hydrogen and 106.42 g/mol for palladium. Graham’s figures give about 11.4 mmol of hydrogen atoms and 15.8 mmol of palladium atoms, a ratio of about 0.72.{mass graham}",
+    "That makes about 72 hydrogen atoms for every 100 palladium atoms. So much for a trace impurity. The number of atoms added was comparable with the number already there, yet the wire held its shape and grew by only about 1.6% in length. There must be roughly as many places for hydrogen as there are metal atoms.",
+    "The ratio of 0.72 is an average over the wire. Driving off all its hydrogen at once cannot tell us whether the concentration was uniform from the surface to the core or whether hydrogen-rich patches formed. Nor does a single length measurement show that the metal expanded equally in every direction.",
+    "## Staying on the surface or moving inside",
+    "Set the battery aside and imagine hydrogen molecules arriving from a gas at a clean palladium surface. The first step differs from the transfer of hydrogen from an electrolyte to an electrode. In the gas route, the bond between the two hydrogen atoms breaks and each atom binds to the metal surface. This is dissociative adsorption.{surface}",
+    "If the atoms pair up again and leave, nothing remains in the metal. If they slip between the surface atoms, they free up places on the surface for more hydrogen. How can we distinguish adsorption at the surface from absorption into the bulk?",
+    "@pdEntry",
+    "Michael Schwarzer and colleagues fired short pulses of a molecular beam containing a mixture of light and heavy hydrogen at the surface and watched molecules leave. Write H for ordinary hydrogen and D for deuterium. If H₂ and D₂ arrive and HD leaves, the original bonds must have broken and the atoms exchanged partners.{surface}",
+    "Two atoms on the surface can meet and form a molecule. If one slips inside, it must return before the pair can recombine. Using a flat and a stepped crystal face at temperatures between 523 and 1023 K, the team measured how the flux of departing HD changed with time.{surface}",
+    "They fitted the time profiles with a model that allowed both for molecules forming and leaving and for atoms diffusing into the metal. They inferred an energy drop of 0.98 eV when one H₂ molecule splits and binds to the surface. Moving one H atom from the surface to the interior costs 0.41 eV.{surface}",
+    "Why leave the more favourable surface? Compare equal amounts of hydrogen. Starting with one gas molecule, adsorption lowers the energy by 0.98 eV. Moving both atoms into the metal costs a total of 0.82 eV. In this model the pair inside is still 0.16 eV below the gas. The surface can be the lowest state while the interior is still favourable relative to the gas.{surface}",
+    "These are differences between states, not the heights of the barriers that atoms cross on the way. Nor does adding another atom to a heavily loaded wire necessarily release the same energy. As sites fill, both the number of available places and the arrangement of neighbouring atoms change.",
+    "## Surrounded by six palladium atoms",
+    "Divide the repeating structure of palladium into cubes. In this face-centred cubic crystal, palladium atoms sit at all eight corners and at the centres of all six faces. The centre of the cube is vacant. Its nearest palladium neighbours are the six face centres.{neutron film}",
+    "@pdCage",
+    "Connect the centres of those six atoms, above and below, left and right, front and back. They form an octahedron, two square pyramids joined at their bases. The space at its centre is an octahedral site. One site per cube seems too few. Look now at the midpoint of an edge.",
+    "There is a palladium atom at either end. Include the neighbouring cubes that share the edge and four more palladium atoms appear, at the centres of the four faces that meet along it. Six in all. From inside the crystal the edge midpoint looks just like the cube centre.",
+    "Each cube owns an eighth of each of eight corner atoms and half of each of six face atoms, making four metal atoms. It also owns one octahedral site at its centre and a quarter of a site on each of twelve edges. That makes four sites, one per metal atom.",
+    "If hydrogen occupies only these sites, one atom at a time, Graham’s ratio of 0.72 means about 72% of them are occupied. That accounts for the quantity of gas, but counting does not establish a location. The crystal also has voids surrounded by four metal atoms.",
+    "Neutron diffraction can test the assignment. Waves scattered by palladium nuclei and those scattered by nuclei in the voids reinforce or cancel one another in different directions. Moving hydrogen to another site changes which reflections gain or lose intensity. In a 2022 experiment under deuterium gas, octahedral occupancy accounted for the diffraction data over the temperatures and pressures studied.{neutron}",
+    "## Why geometry is not enough",
+    "If geometry alone settled the question, platinum, another face-centred cubic metal, should behave like palladium. Yet in a synchrotron X-ray experiment on platinum compressed with hydrogen at room temperature, platinum hydride appeared at about 27 GPa, roughly 270,000 atmospheres. Platinum does not readily take up large amounts of hydrogen near atmospheric pressure as palladium does.{pt film}",
+    "The energy gained by forming metal–hydrogen bonds must be weighed against the cost of pushing the metal atoms apart. Hydrogen also loses freedom of motion when it leaves the gas. To decide where one more hydrogen atom is favoured, we must include this change in entropy as well as the energy difference.{film}",
+    "The relevant quantity is the chemical potential. At fixed temperature and pressure it is the change in Gibbs free energy per infinitesimal amount of a component added. Write μ for the molar chemical potential of hydrogen atoms in the metal or molecules in the gas. At equilibrium,",
+    "=pdBalance",
+    "The factor of one half puts atoms and molecules on the same footing. Raising the gas pressure increases the chemical potential on the gas side and favours uptake. Even at constant pressure, changing the temperature alters the advantage of remaining in the gas. How much can the loading change?",
+    "@pdFilm",
+    "In a study published in 2026, Lars Bannenberg and colleagues exposed a 50 nm palladium film to hydrogen at 200 mbar, about one fifth of atmospheric pressure. They cooled it in steps, using interference between neutrons reflected at the film boundaries to infer thickness and hydrogen content. The atomic ratio was about 0.1 at 60 °C and reached about 0.8 on further cooling into the hydrogen-rich phase.{film}",
+    "The palladium layer thickened by about 10%. X-ray diffraction showed that the spacing of atomic planes parallel to the film increased by about 4.3% at 30 °C. The substrate restrained lateral expansion. Applying the same 4.3% change to all three dimensions would give a volume increase of about 13.5%. The direction of strain matters just as much when estimating a wire’s volume from its length.{film}",
+    "The team also measured the energies of electrons ejected by hard X-rays. A signal absent from pure palladium appeared on hydrogen uptake. Comparison with electronic structure calculations traced it to bonding states formed by hydrogen 1s orbitals mixing predominantly with palladium 4d orbitals. Hydrogen may occupy a vacant site, but it changes the electronic states around it.{film}",
+    "Released as a gas, Graham’s hydrogen spread to fill 936 times the volume of his wire. Inside, individual hydrogen atoms bond to the surrounding palladium. With as many such sites as metal atoms, even a thin wire has room for a great deal of hydrogen. Yet an average ratio of 0.72 does not show that two hydrogen nuclei came close enough to react. Measuring a population and measuring a separation are different experiments.",
+    "If we could charge the wire again, we could take X-ray diffraction patterns at intervals as we measured its length. Would every plane spacing grow gradually? Or would some parts expand first and the wire lengthen as those regions spread? Tracking the angles of the diffraction peaks would distinguish the two.{film}"
+  ],
+  "sources": {
+    "graham": [
+      "https://upload.wikimedia.org/wikipedia/commons/b/b5/On_the_Relation_of_Hydrogen_to_Palladium_%28IA_jstor-112377%29.pdf#page=1",
+      "T. Graham (1869) · On the Relation of Hydrogen to Palladium, Proc. R. Soc. Lond. 17, 212–220, Expt. 1"
+    ],
+    "mass": [
+      "https://ciaaw.org/abridged-atomic-weights.htm",
+      "CIAAW · Abridged Standard Atomic Weights, H and Pd"
+    ],
+    "surface": [
+      "https://doi.org/10.1021/acs.jpcc.2c04567",
+      "M. Schwarzer et al. (2022) · Adsorption and Absorption Energies of Hydrogen with Palladium, J. Phys. Chem. C, isotope-specific energies"
+    ],
+    "neutron": [
+      "https://journals.iucr.org/j/issues/2022/01/00/tu5015/",
+      "R. Finger, T. C. Hansen & H. Kohlmann (2022) · In situ neutron diffraction, J. Appl. Cryst. 55, 67–73, Table 2"
+    ],
+    "film": [
+      "https://doi.org/10.1002/advs.202522098",
+      "L. J. Bannenberg et al. (2026) · Influence of Hydrogen-Incorporation on the Bulk Electronic Structure and Chemical Bonding in Palladium, Advanced Science 13, e22098, Figs. 2 and 5"
+    ],
+    "pt": [
+      "https://doi.org/10.1103/PhysRevB.83.214106",
+      "T. Scheler et al. (2011) · Synthesis and properties of platinum hydride, Phys. Rev. B 83, 214106"
+    ]
+  },
+  "figures": {
+    "pdWire": {
+      "kind": "diagram",
+      "title": [
+        "長さと気体を別々に測る",
+        "Two measurements on the same wire"
+      ],
+      "caption": [
+        "印の間隔を測ってから、切り取った区間を真空中で加熱する。気体の体積は0 ℃、760 mmHgでの換算値。",
+        "After measuring the separation of the marks, Graham heated that section in vacuum. The gas volume is corrected to 0 °C and 760 mmHg."
+      ],
+      "refs": "graham"
+    },
+    "pdEntry": {
+      "kind": "diagram",
+      "title": [
+        "水素分子が分かれたあとの二つの道",
+        "Two ways out for adsorbed hydrogen"
+      ],
+      "caption": [
+        "組み替わって気体に戻るには、HとDがともに表面にいる必要がある。下の数値は軽水素原子2個分の状態間の差。",
+        "Both H and D must be at the surface to leave as HD. The lower panel compares states for two light hydrogen atoms."
+      ],
+      "refs": "surface"
+    },
+    "pdCage": {
+      "kind": "diagram",
+      "title": [
+        "立方体の中央と辺の中点",
+        "A cube centre and an edge midpoint"
+      ],
+      "caption": [
+        "青はパラジウム、橙は八面体位置。右は一つの辺を共有する四つの立方体を辺の方向から見たもの。辺の両端の原子は省いた。",
+        "Blue marks Pd, orange an octahedral site. At right, look along a shared edge of four cubes. The atoms at either end of the edge are omitted."
+      ],
+      "refs": "neutron film"
+    },
+    "pdFilm": {
+      "kind": "diagram",
+      "title": [
+        "薄膜の水素を中性子で測る",
+        "Measuring uptake by neutron reflectometry"
+      ],
+      "caption": [
+        "反射波の干渉を解析し、膜厚と組成を求める。下段は一定圧力で冷却したときの原子数比。点は水素の多寡を表す。",
+        "Interference between reflected waves probes thickness and composition. Dots illustrate the change in loading on cooling at constant pressure."
+      ],
+      "refs": "film"
+    }
+  }
+}

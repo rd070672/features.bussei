@@ -2383,3 +2383,14 @@ ICCF27の第2セッションと各会議の名簿に基づく独自図表。参�
 - [NIST · Microcalorimeter Detector, transition-edge sensor principle](<https://www.nist.gov/laboratories/tools-instruments/microcalorimeter-detector>)
 
 図解は全て独自。原子半径はa₀mₑ/mᵣ、mᵣ/mₑ=195.742、270.34 fm、遷移エネルギーの非相対論的概算1.9974 keV。Jonesらの150回とToyamaらのX線強度比0.64は異なる標的。損失例0.995の100乗と200乗、崩壊を除いた計算。
+
+## 第8回 第4章　パラジウムはなぜ水素を大量に吸蔵できるのか（2027-01-02確認）
+
+- [T. Graham (1869) · On the Relation of Hydrogen to Palladium, Proc. R. Soc. Lond. 17, 212–220, Expt. 1](<https://upload.wikimedia.org/wikipedia/commons/b/b5/On_the_Relation_of_Hydrogen_to_Palladium_%28IA_jstor-112377%29.pdf#page=1>)
+- [CIAAW · Abridged Standard Atomic Weights, H and Pd](<https://ciaaw.org/abridged-atomic-weights.htm>)
+- [M. Schwarzer et al. (2022) · Adsorption and Absorption Energies of Hydrogen with Palladium, J. Phys. Chem. C, isotope-specific energies](<https://doi.org/10.1021/acs.jpcc.2c04567>)
+- [R. Finger, T. C. Hansen & H. Kohlmann (2022) · In situ neutron diffraction, J. Appl. Cryst. 55, 67–73, Table 2](<https://journals.iucr.org/j/issues/2022/01/00/tu5015/>)
+- [L. J. Bannenberg et al. (2026) · Influence of Hydrogen-Incorporation on the Bulk Electronic Structure and Chemical Bonding in Palladium, Advanced Science 13, e22098, Figs. 2 and 5](<https://doi.org/10.1002/advs.202522098>)
+- [T. Scheler et al. (2011) · Synthesis and properties of platinum hydride, Phys. Rev. B 83, 214106](<https://doi.org/10.1103/PhysRevB.83.214106>)
+
+GrahamのExpt. 1（pp. 212–213）のガス質量と針金質量から原子数比0.719、質量分率0.677％を再計算。936倍は0 ℃・760 mmHg換算。Fig. 2はH₂ 1分子に統一した始終状態の差（−0.98＋2×0.41 eV）で、遷移障壁ではない。Fig. 3は通常の面心立方単位胞と辺の投影、Fig. 4は原著Fig. 2の反射率解析に基づく模式図。面間隔と膜厚を区別。

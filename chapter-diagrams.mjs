@@ -2152,7 +2152,48 @@ function muonSensor(c){
  line(315,96,315,232,warm,2,guide)+line(234,187,302,187,sea,2,guide)+line(234,96,315,96,warm,2,guide)+
  dot(302,187,5,sea)+dot(315,96,5,warm)+arrow(354,187,354,96,warm)+label(380,148,'ΔR',warm)+label(308,255,'ΔT',sea)
 }
+function pdWire(c){
+ const wire=(y,x,t)=>line(36,y,x,y,navy,5)+series(2,j=>line(j?x-10:46,y-12,j?x-10:46,y+12,warm,3))+label(210,y-14,t)
+ return wire(44,370,'609.144 mm')+wire(97,376,'618.923 mm')+
+ arrow(194,111,194,152,warm)+label(251,139,c('切り取る','Cut out'),warm)+
+ box(20,165,244,49,pale,24)+line(43,191,237,191,navy,5)+series(7,j=>dot(71+j*22,176+j%2*5,3,sea))+
+ series(4,j=>arrow(73+j*44,250,73+j*44,220,warm))+label(140,274,c('真空中で加熱','Heat in vacuum'),warm)+
+ path('M255 183H326V154H394V241H326V197H255',navy)+box(329,157,62,81,'#d4efea',0)+
+ series(6,j=>line(380,164+j*13,394,164+j*13,navy,1.5))+series(5,j=>dot(342+j%2*18,168+14*j,4,sea)+dot(350+j%2*18,168+14*j,4,sea))+
+ arrow(261,190,315,190,sea)+label(360,142,'H₂',sea,19)+label(357,268,'128 cm³',sea,19)
+}
+function pdEntry(c){
+ const H=(x,y,d=false)=>dot(x,y,12,d?purple:sea)+label(x,y+5,d?'D':'H','white',14)
+ return box(9,86,412,93,pale)+series(2,k=>series(7,j=>dot(35+j*59+k*8,101+53*k,17,navy)))+
+ H(82,21)+H(107,21)+arrow(81,35,65,62)+arrow(108,35,122,62)+H(64,76)+H(123,76)+H(182,76,true)+
+ arrow(143,61,220,24,purple)+H(236,22)+H(261,22,true)+label(344,27,c('再結合','Recombination'),purple)+
+ arrow(64,89,64,115,sea)+H(64,128)+label(259,134,c('内部へ','Into Pd'),sea)+label(397,159,'Pd','white')+
+ label(66,207,c('気体','Gas'))+label(211,207,c('表面','Surface'))+label(360,207,c('内部','Bulk'))+
+ line(16,225,112,225,navy,4)+line(160,301,260,301,sea,4)+line(310,237,409,237,warm,4)+
+ arrow(113,225,159,300,sea)+arrow(262,299,309,237,warm)+label(68,273,'−0.98 eV',sea)+label(362,278,'+0.82 eV',warm)+label(210,325,'2 H')
+}
+function pdCage(c){
+ const a=[[40,90],[160,90],[160,210],[40,210]],b=a.map(([x,y])=>[x+40,y-43])
+ const pts=[[60,128.5],[180,128.5],[120,68.5],[120,188.5],[100,150],[140,107]]
+ return label(115,26,c('六つの面の中心','Six face centres'))+label(326,26,c('四つの立方体','Four cubes'))+
+ series(4,j=>line(...a[j],...a[(j+1)%4],navy,1.4)+line(...b[j],...b[(j+1)%4],navy,1.4)+line(...a[j],...b[j],navy,1.4))+
+ pts.map(p=>line(...p,120,128.5,sea,2.5)).join('')+pts.map(p=>dot(...p,10,navy)).join('')+dot(120,128.5,8,warm)+
+ series(3,j=>line(245+j*80,48,245+j*80,208,navy,1.5)+line(245,48+j*80,405,48+j*80,navy,1.5))+
+ series(4,j=>{const x=325+40*Math.cos(j*Math.PI/2),y=128+40*Math.sin(j*Math.PI/2);return line(x,y,325,128,sea,3)+dot(x,y,11,navy)})+dot(325,128,9,warm)+
+ label(120,243,'1',warm,20)+label(326,243,'12 × ¼ = 3',warm,20)
+}
+function pdFilm(c){
+ return box(19,91,392,46,pale,0)+box(19,137,392,10,purple,0)+box(19,147,392,34,navy,0)+
+ label(52,120,'Pd')+label(52,170,'Si','white')+label(365,123,'50 nm')+
+ line(81,15,191,91,sea,3)+arrow(191,91,301,15,sea)+line(147,15,254,91,warm,3)+line(254,91,283,137,warm,3)+line(283,137,312,91,warm,3)+arrow(312,91,415,18,warm)+
+ label(71,69,c('中性子','Neutrons'),sea)+label(214,211,'H₂   200 mbar')+
+ series(2,k=>box(22+243*k,226,143,70,pale)+series(10,j=>dot(37+243*k+j%5*28,245+Math.floor(j/5)*32,10,navy))+series(k?8:1,j=>dot(50+243*k+j%4*28,236+Math.floor(j/4)*31,5,warm))+
+ label(93+243*k,322,k?'H/Pd ≈ 0.8':'H/Pd ≈ 0.1',warm,18))+
+ arrow(177,268,253,268,sea)+label(215,250,c('冷却','Cool'),sea)
+}
 const views={
+ pdWire:[pdWire,291],pdEntry:[pdEntry,335],pdCage:[pdCage,260],pdFilm:[pdFilm,339],
+
  muAtom:[muonAtom,254],muCycle:[muonLoop,329],muPaths:[muonDissociation,327],muThermal:[muonSensor,285],
 
  prSplit:[fusionPartitions,300],prKick:[fusionRecoil,278],prSignal:[fusionSignals,361],
