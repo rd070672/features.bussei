@@ -293,5 +293,51 @@ export function chipFigure(id,c,fig){
       label(170,146,'10 TB/s',13)+label(170,208,c('一枚当たり平均　1,040億個','Average per die: 104 billion')),
       c('NVIDIAの2024年発表値。二つのダイと接続の模式図で、回路の配置や各ダイの実数を示したものではない。','Based on NVIDIA’s 2024 announcement. The diagram shows the link, not the floorplan or the actual transistor count on either die.'),'nvidia')
   }
+  if(id==='chip-critical'){
+    const stage=(x,y,w,time)=>box(x,y,w,33,'#25516e',ink,3)+label(x+w/2,y+22,time,14,'white')
+    const register=(x,y)=>box(x,y-6,14,45,'#eaab53')
+    const row=(y,split)=>register(17,y)+register(309,y)+line('M31 '+(y+16)+'H309',ink,2)+
+      (split?stage(43,y,102,'90 ps')+register(163,y)+stage(195,y,102,'90 ps'):stage(60,y,220,'180 ps'))
+    return diagram(c('一段を二段に分けたら','Splitting one stage into two'),228,
+      label(170,17,c('一段　周期 250 ps','One stage: 250 ps period'))+row(35,false)+
+      label(170,95,c('二段　周期 160 ps','Two stages: 160 ps period'))+row(112,true)+
+      label(170,176,c('橙：レジスター　青：論理回路','Orange: registers. Blue: logic.'))+
+      label(170,207,c('一回の計算　250 ps → 320 ps','Latency: 250 ps → 320 ps'),15,sea),
+      c('各段の論理回路以外に30 psと40 psを要する例。中央のレジスターを追加すると周期は短くなるが、答えが出るまでに二周期かかる。','Assumes 30 ps of launch delay and 40 ps for setup per stage. Adding the middle register cuts the period but the result takes two cycles.'),'timing')
+  }
+  if(id==='chip-switching'){
+    const loop=(x,up)=>`<g transform="translate(${x} 0)">`+
+      label(76,16,up?c('充電','Charging'):c('放電','Discharging'))+
+      line('M53 35H99M76 35V57M76 84V114H136V128M116 128H156M116 141H156M136 141V209H76V177M76 150V114M56 209H96M64 215H88M70 221H82',ink,1.8)+
+      line(up?'M76 57V84M76 150l-21 19':'M76 57l-21 19M76 150V177',sea,3.6)+
+      [57,84,150,177].map(y=>'<circle cx="76" cy="'+y+'" r="3" fill="currentColor"/>').join('')+
+      line(up?'M91 45V99H136m-7-5 7 5-7 5':'M136 99H60V196m-5-7 5 7 5-7',copper,2.4)+
+      label(28,40,'V')+label(105,140,'C')+
+      label(76,246,up?c('電源から供給','From supply'):c('接地側へ','To ground'))+'</g>'
+    return diagram(c('配線とゲートに電荷を出し入れする','Charging and discharging a load'),261,
+      loop(0,true)+loop(174,false),
+      c('橙の矢印は通常の電流の向き。二枚の横線で表した容量Cの電圧が0からVへ、次に0へ戻る。スイッチを通る経路の抵抗で熱が生じる。','Orange arrows indicate conventional current. The voltage across C rises from zero to V and returns to zero. Resistance along the conducting path dissipates energy.'),'dennard')
+  }
+  if(id==='chip-scale'){
+    const cell=(x,q,name,power,tone)=>label(x+50,18,name,13)+box(x,39,100,100,'none',ink)+
+      Array.from({length:q*q},(_,j)=>box(x+3+(j%q)*100/q,42+Math.floor(j/q)*100/q,100/q-6,100/q-6,tone,'none',3)).join('')+
+      label(x+50,163,power,16)
+    return diagram(c('同じ面積で電力を比較する','Power in a fixed area'),219,
+      cell(5,1,c('元の素子','Original'),'1 × 1','#4499b4')+cell(120,2,c('電圧半分','Half voltage'),'4 × ¼','#4499b4')+
+      cell(235,2,c('電圧維持','Same voltage'),'4 × 1','#e49950')+
+      label(170,195,c('素子数 × 一個の電力（相対値）','Count × relative power per device'),13),
+      c('中央と右は各辺と容量を半分、動作周波数を二倍と仮定。両者の違いは電圧だけで、電圧を維持すると充放電電力は全体で四倍になる。','Middle and right: half the lengths and capacitance, twice the frequency. Holding voltage fixed instead of halving it quadruples total switching power.'),'dennard')
+  }
+  if(id==='chip-distribution'){
+    const bar=(y,v,t)=>box(26,y,124*v,21,'#52a7c5')+label(34+124*v,y+16,t,13,ink,'start')
+    return diagram(c('1,144ソケットのばらつき','Spread across 1,144 sockets'),207,
+      label(25,21,c('CPU電力　平均119.6 W','Package power: mean 119.6 W'),14,ink,'start')+
+      bar(31,100*.398/119.6,'0.33%')+
+      label(25,90,c('計算速度　平均380 GFLOP/s','Throughput: mean 380 GFLOP/s'),14,ink,'start')+
+      bar(100,100*8/380,'2.1%')+line('M26 139H312')+
+      [0,1,2].map(j=>line('M'+(26+124*j)+' 139v6')+label(26+124*j,162,j+'%')).join('')+
+      label(170,192,c('標準偏差を平均値で割った割合','Standard deviation divided by mean'),13),
+      c('Xeon E5-2680 v3でのLINPACK。原論文の平均と標準偏差から算出した変動係数。個々のCPUの測定誤差を表すものではない。','LINPACK on Xeon E5-2680 v3. Coefficients of variation calculated from published means and standard deviations, not uncertainties on individual readings.'),'hpc')
+  }
   throw Error('Unknown semiconductor figure: '+id)
 }

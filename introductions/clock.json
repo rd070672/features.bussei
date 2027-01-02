@@ -1,0 +1,157 @@
+{
+  "checked": "2027-01-02",
+  "summary": [
+    "6.2 GHzのCPUで一時間計算したら、どのくらいの速さで動くのでしょうか。電圧と熱の関係から考えます。",
+    "How fast will a 6.2 GHz processor run after an hour of computation? Follow the links between voltage, switching and heat."
+  ],
+  "sources": {
+    "chip": [
+      "https://www.intel.com/content/www/us/en/products/sku/237504/intel-core-i9-processor-14900ks-36m-cache-up-to-6-20-ghz/specifications.html",
+      "Intel · Core i9-14900KS, CPU specifications, Performance-core base frequency and Thermal Velocity Boost frequency"
+    ],
+    "pentium": [
+      "https://www.intel.com/content/dam/support/us/en/documents/processors/pentium4/sb/30235104.pdf",
+      "Intel · Pentium 4 processors 570/571 through 520/521, datasheet 302351-004, revision history and clock frequencies"
+    ],
+    "boost": [
+      "https://www.intel.com/content/www/us/en/gaming/resources/turbo-boost.html",
+      "Intel · What is Intel Turbo Boost Technology?, base and maximum turbo frequencies and operating limits"
+    ],
+    "timing": [
+      "https://courses.cs.washington.edu/courses/cse369/26sp/lectures/06/CSE369-Sp26-06-TimingConstraints.pdf#page=15",
+      "University of Washington · CSE 369, Spring 2026, Lecture 6, The critical path and timing constraints"
+    ],
+    "dennard": [
+      "https://www.cs.sfu.ca/~ashriram/Courses/CS7ARCH/papers/dennard-1967.pdf",
+      "R. H. Dennard et al. · Design of ion-implanted MOSFET’s with very small physical dimensions, IEEE J. Solid-State Circuits 9, 256–268 (1974), Fig. 1 and Table I, DOI 10.1109/JSSC.1974.1050511"
+    ],
+    "swing": [
+      "https://dunham.ece.uw.edu/ee531/Long_Channel_MOSFET.pdf#page=21",
+      "Long Channel MOSFET, EE 531, University of Washington course materials, subthreshold currents and inverse subthreshold slope"
+    ],
+    "amd": [
+      "https://docs.amd.com/api/khub/documents/dNOpQjtHSfbynrypmJ2idg/content#page=14",
+      "AMD · EPYC 9006 Series Server CPUs BIOS and Workload Tuning Guide, 73203 (November 2026), §3.1.3 Core Performance Boost"
+    ],
+    "pat": [
+      "https://patents.google.com/patent/WO2017146870A1/en",
+      "WO 2017/146870 A1 · Processors, methods, and systems to adjust maximum clock frequencies based on instruction type (2017), description"
+    ],
+    "hpc": [
+      "https://arxiv.org/pdf/1808.08106",
+      "J. Schuchart et al. · The shift from processor power consumption to performance variations: Fundamental implications at scale, Table 1, Figs. 1–3; author manuscript, DOI 10.1007/s00450-016-0327-2"
+    ],
+    "rapl": [
+      "https://docs.kernel.org/power/powercap/powercap.html",
+      "Linux kernel documentation · Power capping framework, package and subdomain energy counters, energy_uj and max_energy_range_uj"
+    ],
+    "dark": [
+      "https://www.cs.cmu.edu/afs/cs/academic/class/15740-f18/www/papers/isca11-esmaeilzadeh-darksilicon.pdf",
+      "H. Esmaeilzadeh et al. · Dark silicon and the end of multicore scaling, ISCA 2011, technology and power assumptions"
+    ]
+  },
+  "ja": [
+    "## 6.2 GHzはいつ出るのか",
+    "米国インテルのCPU、Core i9-14900KSの仕様表には、6.2 GHzと3.2 GHzという数字が並んでいる。前者は最大ターボ周波数、後者は高性能コアの基本周波数だ。同じ製品なのに二倍近く違う。大きな行列の掛け算を一時間続けたら、どちらの周波数で動くのだろうか。{chip}",
+    "少し時計を戻してみる。インテルが2004年11月に仕様書に追加したPentium 4のモデル570は、すでに3.8 GHzに達していた。そこから約二十年たった製品でも、動作周波数は数GHzにとどまる。集積できるトランジスタの数は何度も倍増したのに、なぜクロック周波数は同じように増えなかったのか。{pentium chip}",
+    "二十年前の3.8 GHzと最大の6.2 GHzを割り算しても、その間に計算が何倍速くなったかは分からない。基本周波数と一時的に到達できる周波数では条件が違う。さらに、一回のクロックで進められる仕事の量も変わった。まず、クロックが何を区切っているのかを見てみよう。{boost}",
+    "## 次の合図までに信号を届ける",
+    "二つの整数を足す回路を考える。入力側には、二つの数を二進数で一時的に保持するレジスターがある。クロックの電圧が低い状態から高い状態に切り替わる瞬間を合図に、入力の値が回路に送り出される。足し算の結果を受け取る側にも、別のレジスターがある。",
+    "一の位の足し算で繰り上がりがあれば、それを次の桁に伝えなければならない。一桁ずつ繰り上がりを渡す方式なら、二進数の0111に0001を足すとき、最下位の桁で生じた繰り上がりが最上位の桁にまで届いて、初めて1000という答えがそろう。計算の途中で出力を見ると、すでに正しい値に落ち着いた桁と、まだ変化している桁が混じっている。",
+    "@chip-critical",
+    "受け取り側が次の合図で値を取り込むには、その少し前に答えが安定している必要がある。送り出す側も、合図と同時に新しい値を出せるわけではない。送り出しの遅れをt₁、論理回路と配線の中で最も時間のかかる経路の遅れをt₂、取り込み前に必要な時間をt₃としよう。クロックが二つのレジスターに届く時刻のずれや揺らぎを無視すれば、周期Tには次の条件が付く。{timing}",
+    "=chipTiming",
+    "例えば三つの時間がそれぞれ30 ps、180 ps、40 psなら、合計は250 ps。1 psは一秒の一兆分の一だから、周期の逆数である周波数の上限は4 GHzになる。この回路の中で、もともと100 psしかかからない別の経路を半分の時間に短縮しても、上限は変わらない。最も厳しい時間の制約を与える経路をクリティカルパスという。",
+    "長い経路の途中にもう一つレジスターを入れて、180 psの処理を90 psずつに分けるとどうだろうか。各段で送り出しと取り込みに同じ時間がかかるなら、一段の周期は160 psまで短くなる。上限は6.25 GHzに上がるが、一つの答えが出るまでには二周期で320 psかかる。",
+    "独立な足し算を次々に送り込めるなら、最初の答えが出た後は、160 psごとに新しい答えを受け取れる。前の答えを使わないと次の計算に進めない場合には、この利点を生かしにくい。回路を段に分けるパイプライン化は、仕事を送り出す間隔を短くできても、一つの仕事が終わるまでの時間まで短くするとは限らない。",
+    "## 電圧を上げると、なぜ速くなるのか",
+    "回路の中で信号を伝えるのに、なぜ時間がかかるのだろう。一本の配線の先に、次のトランジスタのゲートがつながっている。ゲート電極と半導体の間には絶縁膜があり、配線と周囲の金属との間にも絶縁物がある。電圧を変えるには、これらの場所に電荷を運び込んだり、逆に取り去ったりしなければならない。",
+    "まとめた静電容量をC、必要な電圧の変化をΔVとすると、運ぶ電荷はCΔVである。電流は単位時間に運ぶ電荷だから、切り替えの間に流れる電流の平均をIとすれば、充電時間tの目安は次のようになる。",
+    "=chipDelay",
+    "静電容量が2 fF、必要な電圧変化が0.5 Vなら、必要な電荷は1 fCである。fはフェムト、すなわち千兆分の一を表す。平均電流が50 µAなら20 psで充電できるが、25 µAに減れば40 psかかる。信号が次の回路へ伝わるたびに、こうした遅れが積み重なる。",
+    "電源電圧を上げると、ゲートが電子を引き寄せる力が強まり、オンのときに流せる電流が増える。一方で、次の段の電圧をより高いところまで持ち上げる必要もある。電流の増え方が必要な電荷の増え方を上回る範囲では、切り替えは速くなる。しかし、電圧を上げるほど難しくなる問題が、同じ充電の過程に潜んでいる。",
+    "## 速くするために余分な熱が出る",
+    "電源電圧をVとし、一度空にした容量を電源から充電する。電源が送り出す電荷はCVで、送り出した電荷一クーロン当たりの仕事がVジュールだ。充電のたびに電源が供給するエネルギーはCV²になる。通常の回路で再び放電するところまで追えば、このエネルギーは熱になる。",
+    "@chip-switching",
+    "一周期の間に、すべての配線が充電されるわけではない。回路全体の負荷容量をC、一周期ごとに低い電圧から高い電圧へ移る容量の割合を平均してαとする。周波数をfとすると、充放電による平均電力Pは次の式で見積もれる。ここでは一つの電源で動き、各部の電圧がほぼ0からVまで振れるとした。{dennard}",
+    "=chipPower",
+    "容量と切り替えの割合を固定し、周波数だけを4 GHzから5 GHzへ上げれば、電力は1.25倍だ。ところが、信号を間に合わせるために電圧も0.8 Vから1.0 Vへ上げたとすると、電力の比は1.25の三乗で約1.95倍になる。最初に充放電に40 W使っていた回路なら約78 Wだ。周波数を25％増やすために、ほとんど二倍の熱を逃がさなくてはならない。",
+    "同じ計算を同じクロック数で終えられるとしても、所要時間が元の80％になるだけだから、一回の計算に使う充放電のエネルギーは約1.56倍に増える。電力と電力量を区別すると、周波数が高い方が早く終わるから必ず省エネルギーだとも、周波数を下げれば必ず得だとも言えない理由が見えてくる。",
+    "例えば、演算をしていない時間も一定の電力を使うメモリや冷却装置を、計算が終わるまで動かす必要があれば、早く終えることで節約できる分がある。反対に、メモリからデータが届くのを待っている時間が長ければ、演算回路だけを速くしても所要時間はあまり変わらない。何を電力計の内側に含めるかで答えが変わる。",
+    "## 微細化と高速化が両立した条件",
+    "長い間、微細化には、この電力の問題を解く仕組みが組み込まれていた。1974年、IBMのデナードらが示したのは、トランジスタの縦、横、絶縁膜の厚さを同じ割合で縮めるのと一緒に、電圧も同じ割合で下げる設計だった。距離が半分になっても電圧を半分にすれば、両者の比で決まる電場の大きさは変わらない。不純物濃度も変えて、空乏層の幅などを寸法に合わせる。これが定電界スケーリングである。{dennard}",
+    "すべての長さを半分にした場合を、原論文の表に沿って追ってみよう。ゲートの面積は四分の一になる。平行板の静電容量は、向かい合う面積に比例し、絶縁膜の厚さに反比例する。面積が四分の一、厚さが半分なら、容量は半分だ。電圧も半分になるため、充放電一回のエネルギーは、半分に半分の二乗をかけて八分の一に減る。{dennard}",
+    "同じ近似では、流せる電流は半分になり、運ぶ電荷は四分の一になる。従って、充電に要する時間は半分で済む。仮に周波数を二倍にしても、素子一個の充放電に使う電力は元の四分の一だ。同じ面積に四倍の素子を置いて、同じ割合で動かしても、面積当たりの電力は増えない。{dennard}",
+    "@chip-scale",
+    "このかけ算から、電圧を半分にする条件だけを外してみる。容量半分、個数四倍、周波数二倍のままなら、面積当たりの充放電電力は元の四倍になる。動作周波数を二倍にしなくても二倍だ。これは実際にその電圧で素子が壊れずに動くと主張するものではない。電圧の低下がどれほど大きな役目を担っていたかを切り分けた計算だ。",
+    "## 電圧が寸法に追いつかなくなった理由",
+    "電源電圧を下げても、オンのときに十分な電流を流すためには、電流が立ち上がる目安であるしきい値電圧も下げたい。ところが、トランジスタのスイッチは、ある電圧を境に電流が突然ゼロになるわけではない。電子には熱運動によるエネルギーの分布があり、障壁を越えて流れ出すものが残る。",
+    "室温付近で、ゲート電圧を60 mV変えると電流が十倍変化する理想的な領域を考える。ほかの条件をそろえ、電流の曲線全体を低電圧側へ120 mVずらしたとしよう。ゲートを0 Vに戻したときの電流は、同じ傾きの範囲なら二桁、つまり百倍に増える。スイッチを切っている時間の長い回路では、この漏れ電流を無視できなくなる。{swing}",
+    "微細化によって同時に使える回路がどれほど制限されるかを、2011年にエスマイルザデらが予測した。面積が一定のチップに、将来の製造技術でどれだけのコアを載せ、決められた電力の範囲で何個まで動かせるかを比較した。回路はあっても、同時には電力を供給できない領域を指して、ダークシリコンという言葉が使われた。これは、特定の製品を写真に撮ったときに暗く見える部分のことではない。{dark}",
+    "## 同じ型番を1,144個測った結果",
+    "周波数の上限を決めるのが回路の遅れだけなら、同じ型番のCPUに同じ周波数を設定し、同じ計算をさせれば、ほぼ同じ時間で終わるはずだ。ところが、電力の上限を守るためにCPU自身が周波数を調整すると、思いがけない形で製造時のばらつきが現れる。",
+    "J. Schuchartらは、スーパーコンピューターに搭載されたインテルの二世代のCPUで、連立一次方程式を解くLINPACKを実行した。比較したのは、旧世代のSandy Bridgeが412ソケット、新しいHaswellが1,144ソケットである。ソケットはCPUを取り付ける場所で、一個のCPUの中にはそれぞれ8個、12個のコアがある。{hpc}",
+    "研究グループは周波数をそれぞれの公称値、2.9 GHzと2.5 GHzに設定した。計算の主要部分でCPUの内部から読み出せる電力量の値を使い、時間当たりに直して電力を求めた。旧世代では処理速度がほぼそろった一方、消費電力には差があった。新しい世代では、逆に電力がそろい、処理速度に大きな差が出た。{hpc}",
+    "@chip-distribution",
+    "HaswellのCPU一個当たりの平均電力は119.6 W、標準偏差は約0.40 Wである。一方、処理速度は毎秒3,550億回から4,000億回の浮動小数点演算に相当する範囲に分布した。平均は毎秒3,800億回、標準偏差は毎秒80億回だった。同じ型番の中で、電力と処理速度のどちらがよくそろっているのか。単位の違う二つの量を比べるため、標準偏差をそれぞれの平均で割ってみる。{hpc}",
+    "相対的なばらつきは電力で約0.33％、処理速度で約2.1％だ。速い方と遅い方の端を比べれば、同じ量の演算にかかる時間の比は約1.13になる。多数のCPUに同じ量の計算を割り当て、最後の一個が終わるまで全体が次に進めない仕事なら、速いCPUには待ち時間が生まれる。{hpc}",
+    "周波数の設定を下げるとどうなるか。Haswellでは2.1 GHz以下に設定すると処理速度の分布が狭くなった。電力の制約にかかりにくいところまで要求を下げれば、各CPUが同じ速さで動けるという説明と整合する。ただし、電力制御と電力の読み出しに同じ仕組みを使っている。表示値がそろっていても、外部の電力計で測った値まで同じ精度でそろうとは限らない。{hpc}",
+    "## 一時間後の周波数を測るには",
+    "冒頭のCPUに戻ろう。どのコアを何個使い、どんな演算を実行するかで、同じ周波数でも同時に電荷を動かす場所の数は変わる。命令の種類に応じて最大周波数を変える仕組みは、公開特許にも記載されている。特許だけから個々の製品の制御手順を決めつけることはできないが、周波数の上限を決める入力が温度だけではないことは分かる。{pat boost}",
+    "米国AMDが2026年11月に出したサーバー向けEPYC 9006シリーズの調整指針でも、基本周波数を超えて動かせるかどうかは、稼働コア数と、電力、温度にどれだけ余裕があるかで決まる。冷却器を大きくすれば必ず速くなるわけではない。先に電力の制限に達していれば、温度だけを下げても周波数が上がらないことがある。{amd}",
+    "実際に試すなら、行列の大きさ、数値の精度、使う計算ライブラリーを固定する。高性能コアを一個だけ使う場合と、複数使う場合とに分け、開始直後と十分に温まった後の各コアの実効周波数、温度、計算一回の所要時間を記録する。電力量を読み出せる環境では、積算値の差を取り、同じ時間内に終えた計算の回数で割る。積算値が上限で一巡することや、計測範囲がCPUだけか、メモリまで含むかにも注意する。{rapl}",
+    "6.2 GHzも3.2 GHzも、一時間後の計算速度を答えてくれる数字ではない。クロック周波数の伸びが鈍ったのは、信号を早く届けるために必要な電圧と、熱を抑えるために下げたい電圧の折り合いが難しくなったからだ。次に新しいCPUの仕様表を開くときは、最大周波数の隣に、自分の計算を終えるのに何秒、何ジュールかかったかを書き込んでみたい。"
+  ],
+  "en": [
+    "## When does a processor reach 6.2 GHz?",
+    "Intel’s specifications for the Core i9-14900KS list both 6.2 GHz and 3.2 GHz. One is the maximum turbo frequency, the other the base frequency of the performance cores. The two figures for the same processor differ by almost a factor of two. Which frequency will we get during an hour of matrix multiplication?{chip}",
+    "In November 2004, Intel added the Pentium 4 model 570 to a data sheet that already reached into the gigahertz range. That processor ran at 3.8 GHz. Roughly two decades later we still use single-digit gigahertz to describe desktop processors. Why did clock rates not double again and again along with transistor counts?{pentium chip}",
+    "Dividing 6.2 by 3.8 does not tell us how much faster calculations became. A rated frequency and a conditional peak are not comparable operating points. The amount of work done in a cycle has changed too. What, exactly, does a clock delimit?{boost}",
+    "## A deadline for a signal",
+    "Consider a circuit that adds two integers. Registers hold the two numbers in binary at the input. On a rising clock edge, values are launched into the logic. A second register will capture the sum.",
+    "A carry generated in the lowest bit may have to reach the next one. In a ripple-carry adder, adding 0001 to 0111 sends a carry all the way to the highest bit before the result settles at 1000. At an intermediate instant some outputs may already be correct while others are still changing.",
+    "@chip-critical",
+    "The answer must be stable a little before the capture edge. The first register also needs time to present its new output. Call the launch delay t₁, the longest relevant delay through the logic and wires t₂, and the required setup time t₃. Neglecting clock skew and jitter, the period T must satisfy{timing}",
+    "=chipTiming",
+    "Suppose the three delays are 30, 180 and 40 ps. They add up to 250 ps. A picosecond is a trillionth of a second, so the highest clock frequency, the reciprocal of the minimum period, is 4 GHz. Halving a different path that took only 100 ps would not raise the limit. The path setting the timing constraint is called the critical path.",
+    "What if we insert another register and split the 180 ps of logic evenly? With the same register delays at each stage the minimum period becomes 160 ps. The limit rises to 6.25 GHz, but one answer now needs two periods, or 320 ps.",
+    "For a stream of independent additions, a new result can emerge every 160 ps once the pipeline fills. A chain in which each addition needs the previous result cannot exploit that advantage without other changes. Pipelining can improve throughput while making a single operation take longer.",
+    "## Why raising the voltage can help",
+    "Why does a signal take time to propagate? A wire feeds the gate of the next transistor. Insulation separates that gate from the semiconductor and the wire from nearby conductors. Changing the voltage means moving charge onto or off these structures.",
+    "Let C represent the combined capacitance and ΔV the required change in voltage. The charge to move is CΔV. Current is charge per unit time, so with average charging current I the time t is approximately",
+    "=chipDelay",
+    "A capacitance of 2 fF and a voltage swing of 0.5 V require 1 fC of charge. The prefix femto means a factor of 10⁻¹⁵. An average current of 50 µA charges the load in 20 ps. At 25 µA it takes 40 ps. Such delays accumulate as a signal travels through successive gates.",
+    "Raising the supply voltage can attract more carriers to the channel and increase the on-current. But it can also increase the voltage swing needed at the next stage. Switching gets faster where current grows faster than the charge requirement. The very same charging process creates a penalty for higher voltage.",
+    "## The energy cost of a faster clock",
+    "Charge a discharged capacitance from a supply at voltage V. The supply delivers charge CV and does V joules of work per coulomb. Each charge event draws energy CV². In an ordinary circuit this energy is dissipated as heat by the end of the discharge.",
+    "@chip-switching",
+    "Not every wire charges on every cycle. Let C now denote the total load capacitance and α the mean fraction charged from low to high per cycle. For a clock frequency f, the average switching power P is estimated as follows. We assume one supply and approximately full voltage swings.{dennard}",
+    "=chipPower",
+    "At fixed capacitance and activity, increasing frequency from 4 to 5 GHz raises switching power by a factor of 1.25. If meeting timing also requires a voltage rise from 0.8 to 1.0 V, the factor becomes 1.25 cubed, about 1.95. A circuit drawing 40 W for switching would now draw about 78 W. A 25% frequency increase has nearly doubled the heat from this source.",
+    "Even if the job takes the same number of cycles, its duration falls only to 80% of the original. Switching energy per job therefore rises by about 56%. Distinguishing power from energy helps explain why neither finishing sooner nor running more slowly is guaranteed to save energy.",
+    "Memory and cooling equipment may draw power throughout the job, even when arithmetic units are idle. An earlier finish can reduce that overhead. Conversely, if most time is spent waiting for data, speeding up arithmetic may barely affect elapsed time. The boundary of the power measurement matters.",
+    "## When shrinking and speeding up went together",
+    "For many years, scaling provided a way around this power problem. In 1974, Dennard and colleagues at IBM proposed reducing voltage in proportion to the length, width and insulating film thickness of a transistor. Halve both distance and voltage and their ratio, the electric field, remains unchanged. Doping is adjusted as well so that depletion widths scale with the dimensions. This is constant-field scaling.{dennard}",
+    "Follow the original scaling table for a twofold reduction of every length. Gate area falls to one quarter. Parallel-plate capacitance scales with area divided by dielectric thickness. One quarter of the area with half the thickness gives half the capacitance. At half the voltage the energy per switching event falls to one eighth.{dennard}",
+    "Under the same assumptions, current halves while the charge to be moved falls to a quarter. The charging time therefore halves. Even at twice the frequency, switching power per device falls to one quarter. Four times as many devices in the same area, switching with the same activity, leave power density unchanged.{dennard}",
+    "@chip-scale",
+    "Now remove only the assumption that voltage halves. With half the capacitance, four times the device count and twice the frequency, switching power density would quadruple. Even keeping the old frequency would double it. This is a sensitivity calculation, not a claim that such a device would operate reliably at the higher field.",
+    "## Why voltage stopped keeping pace",
+    "To maintain a useful on-current as supply voltage falls, designers would like to lower the threshold voltage too. But current does not drop abruptly to zero at threshold. Electrons have a distribution of thermal energies, and some still cross the barrier.",
+    "Consider an ideal near-room-temperature region in which 60 mV of gate bias changes current tenfold. Shift the whole curve towards lower voltage by 120 mV, leaving its slope unchanged. At zero gate bias, leakage would rise by two decades, a factor of a hundred, provided both points lie in that region. For circuits that spend much of their time off, leakage then matters.{swing}",
+    "In 2011, Esmaeilzadeh and colleagues modelled how scaling might limit the amount of circuitry that could operate at once. They compared how many cores could fit on a fixed-area die with how many could run within a power budget under projected technologies. The term dark silicon refers to circuitry that cannot all be powered simultaneously, not to a dark patch in a photograph of a particular product.{dark}",
+    "## What 1,144 processors of one model revealed",
+    "If circuit delay were the only limit, identical processors set to the same frequency should finish identical work in nearly the same time. Once the processor adjusts its own frequency to meet a power limit, device variation can show up in an unexpected way.",
+    "Joseph Schuchart and colleagues ran LINPACK, a benchmark that solves a system of linear equations, on two generations of Intel processors in supercomputers. They compared 412 Sandy Bridge sockets and 1,144 Haswell sockets. Each socket held a processor with eight or twelve cores, respectively.{hpc}",
+    "The group requested the nominal settings of 2.9 and 2.5 GHz respectively. They used energy readings from the processors to calculate average power during the main computation. The earlier processors delivered similar throughput but differed in power. The newer ones were much more closely matched in power, yet differed considerably in speed.{hpc}",
+    "@chip-distribution",
+    "Mean Haswell package power was 119.6 W with a standard deviation of about 0.40 W. Performance ranged from 355 to 400 billion floating-point operations per second, averaging 380 billion with a standard deviation of 8 billion. To compare spreads in unlike units, divide each standard deviation by its mean.{hpc}",
+    "The relative spread is about 0.33% for power and 2.1% for performance. At the extremes, equal amounts of work would take times in a ratio of roughly 1.13. When processors receive equal shares of a job and all must wait for the last to finish, the faster ones spend time idle.{hpc}",
+    "At requested Haswell frequencies of 2.1 GHz and below, the performance distribution narrowed. That is consistent with more processors sustaining the requested frequency once the power constraint eased. But the reported power came from the same mechanism used for power control. Equal readings do not establish equally close agreement on an external meter.{hpc}",
+    "## Measuring the frequency an hour later",
+    "Return to the opening CPU. The number and type of active cores and the instructions they execute affect how many nodes charge at once at a given frequency. A published patent describes changing maximum frequencies by instruction type. It does not disclose the exact control policy of any particular product, but it illustrates why temperature need not be the only input.{pat boost}",
+    "AMD’s November 2026 tuning guide for its EPYC 9006 server processors also describes boosting above base frequency in terms of active cores, power and thermal headroom. A larger cooler need not make a processor faster. If a power limit binds first, reducing temperature alone may not raise frequency.{amd}",
+    "For a test, fix matrix size, numerical precision and the software library. Run first on one performance core and then on several. Record effective per-core frequencies, temperatures and time per multiplication both at startup and after warm-up. Where energy counters are available, divide the change in cumulative energy by the number of completed multiplications over the same interval. Account for counter wraparound and check whether the measured domain includes memory.{rapl}",
+    "Neither 6.2 nor 3.2 GHz predicts throughput after an hour. Frequency growth slowed as the voltage needed to meet timing became harder to reconcile with the voltage reductions needed to limit heat. Beside the peak frequency in a specification sheet, two useful numbers to write down are the seconds and joules needed to finish your own calculation."
+  ]
+}

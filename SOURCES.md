@@ -2861,3 +2861,19 @@ Kasagiらの式(4)を印刷値で計算。時間刻み0.01 hの中点則と指�
 - [imec · Advancing the CFET-based device roadmap, part 2, Figs. 2–3, layout efficiency and standard cells, VLSI 2026](https://www.imec-int.com/en/articles/advancing-cfet-based-device-roadmap-novel-integration-modules-and-standard-cell-2)
 - [NVIDIA · Blackwell platform announcement (18 March 2024), two-die GPU and transistor count](https://investor.nvidia.com/news/press-release-details/2024/NVIDIA-Blackwell-Platform-Arrives-to-Power-a-New-Era-of-Computing/)
 - [TSMC · A13 technology at the 2026 North America Technology Symposium, area relative to A14 and production schedule](https://pr.tsmc.com/english/news/3302)
+
+### 第3章　クロック周波数はなぜ伸び悩むのか
+
+2027年1月2日確認。4→5 GHz、0.8→1.0 Vの試算は同じαC・仕事量で電力比1.953125、電力量比1.5625。IBM 1974年表I、Schuchartほかの表1・図1–3を参照。0.398/119.6と8/380の変動係数を再計算。実効周波数と要求周波数、RAPLの範囲と壁コンセントを区別。
+
+- [Intel · Core i9-14900KS, CPU specifications, Performance-core base frequency and Thermal Velocity Boost frequency](https://www.intel.com/content/www/us/en/products/sku/237504/intel-core-i9-processor-14900ks-36m-cache-up-to-6-20-ghz/specifications.html)
+- [Intel · Pentium 4 processors 570/571 through 520/521, datasheet 302351-004, revision history and clock frequencies](https://www.intel.com/content/dam/support/us/en/documents/processors/pentium4/sb/30235104.pdf)
+- [Intel · What is Intel Turbo Boost Technology?, base and maximum turbo frequencies and operating limits](https://www.intel.com/content/www/us/en/gaming/resources/turbo-boost.html)
+- [University of Washington · CSE 369, Spring 2026, Lecture 6, The critical path and timing constraints](https://courses.cs.washington.edu/courses/cse369/26sp/lectures/06/CSE369-Sp26-06-TimingConstraints.pdf#page=15)
+- [R. H. Dennard et al. · Design of ion-implanted MOSFET’s with very small physical dimensions, IEEE J. Solid-State Circuits 9, 256–268 (1974), Fig. 1 and Table I, DOI 10.1109/JSSC.1974.1050511](https://www.cs.sfu.ca/~ashriram/Courses/CS7ARCH/papers/dennard-1967.pdf)
+- [Long Channel MOSFET, EE 531, University of Washington course materials, subthreshold currents and inverse subthreshold slope](https://dunham.ece.uw.edu/ee531/Long_Channel_MOSFET.pdf#page=21)
+- [AMD · EPYC 9006 Series Server CPUs BIOS and Workload Tuning Guide, 73203 (November 2026), §3.1.3 Core Performance Boost](https://docs.amd.com/api/khub/documents/dNOpQjtHSfbynrypmJ2idg/content#page=14)
+- [WO 2017/146870 A1 · Processors, methods, and systems to adjust maximum clock frequencies based on instruction type (2017), description](https://patents.google.com/patent/WO2017146870A1/en)
+- [J. Schuchart et al. · The shift from processor power consumption to performance variations: Fundamental implications at scale, Table 1, Figs. 1–3; author manuscript, DOI 10.1007/s00450-016-0327-2](https://arxiv.org/pdf/1808.08106)
+- [Linux kernel documentation · Power capping framework, package and subdomain energy counters, energy_uj and max_energy_range_uj](https://docs.kernel.org/power/powercap/powercap.html)
+- [H. Esmaeilzadeh et al. · Dark silicon and the end of multicore scaling, ISCA 2011, technology and power assumptions](https://www.cs.cmu.edu/afs/cs/academic/class/15740-f18/www/papers/isca11-esmaeilzadeh-darksilicon.pdf)

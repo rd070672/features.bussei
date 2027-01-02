@@ -9,6 +9,7 @@ const text=s=>clean(s).replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll
 // Selected bilingual reading and calculators from the portal catalogue.
 const resources=[
   ['semiconductors/mosfet','features','/memory/fefet/','FeFETのしきい値が動いたら、分極も変わったのか','Does a shift in a FeFET’s threshold mean its polarization changed?'],
+  ['semiconductors/clock','features','/future/cooling/','チップに水路を刻むと、どれだけ冷えるか','How well can tiny channels cool a chip?'],
   ['semiconductors/moore','features','/industry/introduction/','試作で得た性能を、量産でどうそろえるのか','How can a factory match a prototype across a production run?'],
   ['semiconductors/silicon-oxide','features','/industry/crystal-pulling/','シリコン単結晶の引き上げ速度で何が変わるか','What changes with the pulling speed of a silicon crystal?'],
   ['semiconductors/introduction','features','/industry/photoresist/','フォトレジストの線幅はなぜばらつくのか','Why does line width vary in a photoresist?'],
@@ -180,14 +181,16 @@ function article(a,list,opts){
     .sort((b,c)=>score(c)-score(b)||Number(c.group!==a.group)-Number(b.group!==a.group))
   if(!html.includes('id="related"'))html=html.replace('<aside>','<aside><h2 id="related">'+choose('関連ページ','Related reading')+'</h2><div class="related-links"></div>')
   const outside=resources.find(([ids])=>ids.split(' ').includes(a.key))
-  let more=''
+  let more='',curatedPath
   if(outside){
     const [,host,path,ja,english]=outside
     const url='https://'+host+'.bussei.jp'+(en?'/en':'')+path
     const name={features:'Features',ai:'Data &amp; AI',tools:'Tools',notes:'Notes',review:'Review'}[host]
+    if(host==='features')curatedPath=(en?'/en':'')+path
     if(!html.includes(url))more='<a href="'+url+'">'+name+' · '+choose(ja,english)+'</a>'
   }
-  const related=matches.slice(0,a.group===4?2:1).map(b=>`<a href="${b.url}">${b.title}</a>`).join('')
+  // A curated Features URL can also be the first keyword match.
+  const related=matches.filter(b=>b.url!==curatedPath).slice(0,a.group===4?2:1).map(b=>`<a href="${b.url}">${b.title}</a>`).join('')
   html=html.replace('<div class="related-links">',m=>m+related+more)
   return numberDisplays(html,en)
 }

@@ -917,9 +917,11 @@
           "クロック周波数はなぜ伸び悩むのか"
         ],
         "articles": [
-          "semiconductors-moore"
+          "semiconductors-moore",
+          "semiconductors-clock"
         ],
         "dates": [
+          "2027-01-08",
           "2027-01-08"
         ]
       },

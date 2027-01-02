@@ -22,6 +22,9 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ chipTiming:T+o('≥')+sub('t',1)+plus+sub('t',2)+plus+sub('t',3),
+ chipDelay:i('t')+o('≈')+frac(i('C')+o('Δ')+i('V'),i('I')),
+ chipPower:i('P')+eq+i('α')+i('C')+sq(i('V'))+i('f'),
  chipCost:i('c')+eq+frac(i('F'),i('N'))+plus+frac(i('b'),i('Y')),
  chipYield:i('Y')+eq+exp(minus+i('λ')+i('N')),
  chipDouble:i('N')+br(i('t'))+eq+sub('N',0)+o('×')+pow(two,frac(i('t'),i('τ'))),

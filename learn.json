@@ -1048,5 +1048,10 @@
     ["fig-chip-bottom","ムーアは、部品一個当たりの費用が最も低くなる集積度に注目した。","Moore tracked the component count that minimised cost per component."],
     ["fig-chip-route","寸法が変わらなくても、接続に使う面積を減らせば部品を増やせる。","Reducing the area needed for connections can increase the count without shrinking devices."],
     ["fig-chip-pair","一つの製品に複数のダイを使うと、製品とダイで数え方が変わる。","A transistor count per product need not be a count per die."]
+  ],
+  "semiconductors/clock": [
+    ["fig-chip-critical","次のクロックまでに信号が届くかは、最も遅い経路で決まる。","The slowest active timing path limits how short a clock period can be."],
+    ["fig-chip-switching","電圧を下げずに周波数を上げると、充放電に使う電力が増える。","At fixed voltage and load, switching faster demands more power."],
+    ["fig-chip-distribution","同じ型番のCPUでも、電力をそろえると計算速度に差が出る。","Even identical processor models can run at different speeds under the same power limit."]
   ]
 }
