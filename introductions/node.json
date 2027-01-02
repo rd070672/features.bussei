@@ -1,0 +1,147 @@
+{
+  "checked": "2027-01-02",
+  "summary": [
+    "高さを二割減らしたのに、面積が増えた回路があります。二つの設計資料から161組の部品を比べます。",
+    "Why do some shorter cells take up more silicon? Compare 161 pairs of layouts in two public research libraries."
+  ],
+  "sources": {
+    "ibm": [
+      "https://research.ibm.com/blog/2-nm-chip",
+      "IBM Research · Introducing the world’s first 2 nm node chip (6 May 2021), gate length, sheet width and node designation"
+    ],
+    "kit": [
+      "https://asap.asu.edu/",
+      "Arizona State University · Predictive PDK (ASAP), scope and release notes"
+    ],
+    "grid": [
+      "https://asap.asu.edu/wp-content/uploads/sites/47/2021/11/iccad17_asu_asap7_171115c.pdf#page=12",
+      "ASU · ICCAD 2017 embedded tutorial ASAP7, Gate scaling assumptions and Gear ratio and cell height, slides 12–16"
+    ],
+    "flows": [
+      "https://pages.hmc.edu/harris/research/asap7.pdf",
+      "L. T. Clark et al. · Design flows and collateral for the ASAP7 7nm FinFET predictive process design kit, §III and Fig. 1, M2 tracks and pin access"
+    ],
+    "tracks": [
+      "https://www.imec-int.com/en/articles/entering-nanosheet-transistor-era-0",
+      "imec · Entering the nanosheet transistor era, logic standard cell layout and track height"
+    ],
+    "tall": [
+      "https://raw.githubusercontent.com/The-OpenROAD-Project/asap7sc7p5t_28/97f13d43256d3c43e76688d90e6d4f708669351c/LEF/asap7sc7p5t_28_R_1x_220121a.lef",
+      "ASU / OpenROAD · ASAP7 7.5T library 28, R 1×, 220121a, commit 97f13d4, MACRO and SIZE entries"
+    ],
+    "short": [
+      "https://raw.githubusercontent.com/The-OpenROAD-Project/asap7sc6t_26/390b49923f5e9acb4f0a945c2590c5627c89bcdb/LEF/asap7sc6t_26_R_1x_210923b.lef",
+      "ASU / OpenROAD · ASAP7 6T library 26, R 1×, 210923b, commit 390b499, MACRO and SIZE entries"
+    ],
+    "bohr": [
+      "https://download.intel.com/newsroom/2021/archive/2017-03-28-editorials-lets-clear-up-node-naming-mess.pdf",
+      "M. Bohr · Let’s clear up the node naming mess, Intel (2017), NAND2 and scan flip-flop density metric"
+    ],
+    "pat": [
+      "https://patents.google.com/patent/US20230361205A1/en",
+      "Circuit cell for a standard cell semiconductor device, US 2023/0361205 A1, cell 300 and tracks T1–T3"
+    ],
+    "ru": [
+      "https://www.imec-int.com/en/press/samsung-imec-and-asml-demonstrate-high-na-euv-single-patterning-curvilinear-metal-layouts",
+      "Samsung, imec and ASML · High NA EUV single patterning of curvilinear metal layouts at 18 nm pitch (14 December 2026), Figs. 1–2; S. Dastidar et al., IEDM 2026, paper 21-1"
+    ]
+  },
+  "ja": [
+    "## 低くしたはずの回路が大きくなった",
+    "同じ「7 nm」の二つの設計資料から、同じ機能の論理回路を一つずつ取り出した。一方の高さは270 nm、もう一方は216 nm。高さが二割も減れば、必要な面積も減りそうだ。ところが、縦と横を掛け合わせると、どちらも面積は0.11664 µm²だった。{tall short}",
+    "もっと意外な組み合わせもある。二つの設計資料の中で名前を対応させられた161組のうち、7組は低い方がかえって大きな面積を占めた。違いを生んだのは幅である。では、なぜ回路を低くすると幅が広がることがあるのか。その幅と高さを決める寸法の中に、世代名の7 nmはどのように登場するのだろうか。",
+    "今回使うのは、米国アリゾナ州立大学などが開発した研究用の設計キット、ASAP7の公開データである。将来の製造技術を想定して設計方法を検討するために作られたもので、実在の工場に持ち込んで、そのまま製造できる仕様ではない。企業が公開しない製品寸法を推測する代わりに、誰もが同じ回路を取り出して確かめられる設計例を使う。{kit flows}",
+    "## 7 nmの回路に54 nmの物差しを当てる",
+    "プロセスノードという言葉には、半導体の工場で使う加工技術と、その技術に合わせた回路設計の世代という意味がある。現在、名前に含まれる長さが、どの企業のどの回路でも同じ一か所を測れば得られるわけではない。例えばIBMが2 nm世代として試作した素子では、電流を制御するゲートの長さは12 nmだった。{ibm bohr}",
+    "作りたい回路がどれだけの面積に収まるかを調べるには、ゲートの両端だけでなく、その隣まで視野を広げる必要がある。ゲートを上から見ると細長い帯に見える。帯と帯の間には、電流を出し入れする領域がある。さらに、その領域を金属配線につなぐ接点、すなわちコンタクトを置き、ゲートとは絶縁しなければならない。",
+    "コンタクトを間に入れたときの、隣り合うゲートの中心から中心までの距離を、コンタクテッド・ゲート・ピッチという。資料では、かつてゲートに多結晶シリコンを使っていたことに由来するCPPという略記も使われる。ASAP7の設計を説明した資料には、設計図に描くゲート長が20 nm、隣のゲートまでのピッチが54 nmの図がある。{grid tracks}",
+    "同じ長さの帯を平行に並べたとすると、端から隣の端までの空きは34 nmだ。このすべてを金属で埋められるわけではない。ゲートの側面を覆う絶縁膜や、加工位置が少しずれても短絡しないための余裕が必要だ。ゲート長を2 nm短くしても、空いた分を絶縁や位置合わせの余裕に使えば、中心間の距離は変わらない。",
+    "## 論理回路を並べる方眼紙",
+    "一つのトランジスタから少し離れて、足し算の回路を設計する人の立場に移ろう。計算に必要なトランジスタを毎回一個ずつ置いて、その間に配線を引くのは大変な作業だ。そこで、信号の高低を反転する回路や、二つの入力の組み合わせに応じて出力を決める回路を、あらかじめ部品として用意しておく。これを標準セルと呼ぶ。",
+    "部品を横一列に並べるとき、セルの高さをそろえておけば、上と下の縁に沿って電源と接地の配線を共用できる。ここでいう高さは、紙に描いた長方形の縦の寸法である。ウエハーの表面から何nm盛り上がっているかを測った高さではない。{tracks flows}",
+    "@chip-grid",
+    "セルの上を横に走る金属線にも、中心から中心までの間隔がある。ASAP7では、第2金属配線層を表すM2のピッチが36 nmである。配線の中心を載せる候補の線をトラックという。このピッチの何倍をセルの高さに割り当てるかを決めると、セルを並べる一列の高さが決まる。{flows grid}",
+    "7.5トラックと呼ばれる系列なら、36 nmを7.5倍して270 nmとなる。半端な0.5があるのは、配線の本数そのものではなく、間隔を単位にして長さを表しているからだ。電源線の位置や太さもあるので、7.5という値から、信号線を何本引けるかが直ちに分かるわけではない。{grid flows}",
+    "同じ領域には、電子が流れるシリコンの細いひれ、フィンも平行に並ぶ。設計例のフィンのピッチは27 nmである。270 nmは、フィンのピッチで数えればちょうど10個分だ。配線側の物差しで7.5、シリコン側の物差しで10。二種類の間隔が同じ長さに収まるように、セルの境界を決めている。{grid}",
+    "## 部品の外形を設計データから読む",
+    "標準セルを配置するソフトウエアには、トランジスタの断面を一つずつ教えなくてもよい。部品の外形、信号を受け渡せる端子の場所、配線を通してはいけない場所が分かれば、隣にどの部品を置けるかを検討できる。こうした情報をやりとりする形式の一つが、LEFと呼ばれるテキスト形式の設計データだ。{tall short}",
+    "ASAP7の7.5トラック版で、入力が一つの反転回路INVx1を探してみる。部品の定義の中に、幅と高さを指定するSIZEという項目がある。そこにある二つの数字は0.162と0.27で、単位はµmだ。nmに直すと幅162 nm、高さ270 nmである。幅は先ほどの54 nmのちょうど三倍になっている。{tall}",
+    "次に、二入力のNANDという論理回路を見よう。二つの入力がともに高いときにだけ出力を低くする部品だ。NAND2x1というセルの幅は324 nmで、54 nmの六倍。高さは先ほどと同じ270 nmになる。ここで六倍というのはセルの外形が占めるピッチ数であって、中にトランジスタが六個あるという意味ではない。{tall bohr}",
+    "幅の単位となるゲートピッチをP、金属配線のピッチをpとしよう。幅がPのm倍、高さがpのh倍なら、セルの面積Aは次のように書ける。",
+    "=chipCell",
+    "NAND2x1なら、横は6×54 nm、縦は7.5×36 nmで、面積は87,480 nm²になる。1 µmは1,000 nmだから、面積の単位を直すときには100万で割って、0.08748 µm²となる。式の中に世代名の7 nmを入れる場所はない。代わりに、ゲートと金属線の間隔、さらにその何個分を必要とするかという、四つの量がある。{tall grid}",
+    "## 高さを二割減らしても面積が変わらない理由",
+    "次に、6トラックの系列を開いてみる。高さは6×36 nmで216 nm。フィンのピッチで数えると8個分である。二つのピッチを変えずに、割り当てる間隔の数を減らしたわけだ。NAND2x1を探すと、幅は先ほどと同じ324 nmだった。したがって、面積は0.069984 µm²で、高さと同じ二割の減少になる。{short grid}",
+    "ところが、冒頭に挙げたセルでは事情が違った。名前はAOI21x1。二つの入力の論理積を取り、その結果と三つ目の入力の論理和を求めてから、高低を反転する。いくつかの演算を一つの部品にまとめた例だ。7.5トラック版は幅432 nmで、横に8ピッチを使う。6トラック版は幅540 nmで、横に10ピッチを使う。{tall short}",
+    "@chip-same",
+    "低いセルの面積を高いセルの面積で割る。ゲートピッチも配線ピッチも共通なので、比を取ればこの二つは消える。残るのは、セルの縦横に何ピッチずつ割り当てたかだ。添字の1を7.5トラック版、2を6トラック版とすると、面積比は次のようになる。",
+    "=chipHeight",
+    "この回路では、幅の比が10を8で割った1.25、高さの比は0.8だから、積はちょうど1である。逆に言えば、幅の増加を25％未満に抑えられなければ、セルを二割低くしても面積を節約できない。どこから先が逆効果になるかを、回路の種類によらずに判定できる。",
+    "例えばAO332x1を調べると、横幅は594 nmから756 nmに増えている。横のピッチ数が11から14へ増えたので、面積比は約1.018。わずかだが、大きくなる。幅を連続的に変えられるなら、13.75ピッチまで使えるところだ。実際の二つの設計では幅が54 nm刻みなので、13ピッチに収まるか14ピッチにまたがるかで、面積の大小が逆転する。{tall short}",
+    "## 161組を一つずつ比べる",
+    "二つのセルは例外かもしれない。そこで、公開されている二つの標準セル集から、外形の情報をすべて読み出した。どちらも通常のしきい値を表すRの系列で、寸法を倍率変更していない1倍のファイルを使った。7.5トラック版には277件、6トラック版には241件の部品定義があった。{tall short}",
+    "部品名の末尾には、どの設計キットのどの系列かを示す文字が付いている。その部分だけを取り除き、残りの名前が完全に一致するものを一組とした。NAND2x1とNAND2x2のように、論理の働きは同じでも、出力をどれだけ強く駆動するかを区別する記号が違えば、別の部品として扱う。この照合で残ったのが161組である。7.5トラック版にしかない116件と、6トラック版にしかない80件は、面積の変化を判定する対象から外した。",
+    "長さの単位をnmにそろえると、いずれの系列でも、すべてのセルの幅が54 nmの整数倍になった。高さは系列ごとに一種類しかない。従って、この二つのファイルの外形に限れば、先ほどの四つの量で表す式が、一部の例だけでなく全件で成り立つ。",
+    "@chip-set",
+    "同名のセルを比べると、幅が変わらなかったのは124組、幅まで狭くなったのは9組、幅が広がったのは28組だった。この28組のうち、幅の増加が25％未満に収まったものは18組ある。残りの10組のうち、面積が同じものが3組で、大きくなったものが7組だ。初めの124組と9組を足し戻すと、面積が小さくなったのは151組になる。{tall short}",
+    "ただし、設計者がこの部品をそれぞれ一個ずつ使うわけではない。小さくなったセルが一万個並ぶ回路と、大きくなったセルを繰り返し使う回路では結果が変わる。照合できなかった部品もある。151を161で割った約94％という数は、面積が小さくなった組の割合であって、工場で作るチップの94％が小さくなるという予測ではない。",
+    "## 低くしたセルに配線を通す",
+    "回路の高さを減らすと、何が窮屈になるのか。公開データの中で、先ほどのNAND2x1の外形に続く端子の項目を見る。入力Aと入力Bは、回路図ならそれぞれ一本の線で表せる。ところが、7.5トラック版で入力Aに割り当てられた第1金属配線層の領域は、横長の長方形と縦長の長方形を組み合わせた形になっている。入力Bの領域は、セルの反対側にある縦長の長方形だ。{tall}",
+    "@chip-pin",
+    "隣のセルから信号を届けるには、その端子まで金属線を引き、層が違えばビアと呼ばれる導通用の穴を置く必要がある。ビアの中心が端子の上に乗るだけでは足りない。加工する穴の縁まで金属が十分に覆い、隣の電極からも決められた距離だけ離れていなければならない。配線の候補が一本減ると、電極の真上に到達できる経路がなくなることがある。{flows pat}",
+    "このとき、部品の幅を一列分増やして端子を横にずらすか、別の層へ配線を逃がすかで対処できるかもしれない。一方、フィンの本数を減らすと、一個のトランジスタが流せる電流が小さくなる場合もある。必要な電流を保つために、横に並列の経路を増やすという選択肢もある。{tracks grid}",
+    "ここで注意したいのは、二つのファイルの版が違うことだ。部品名と外形の比較だけから、面積が増えた7組の設計者がどの理由でそうしたかは分からない。確かめるには、同じ製造規則と電源電圧のもとで、同じ負荷を同じ時間内に駆動するよう設計し、端子への接続が成立する配置を比べる必要がある。幅を一列狭くしたときに、遅延の条件が先に破れるか、配線の規則が先に破れるかが手掛かりになる。",
+    "## 次の世代は、どの寸法で比べるのか",
+    "2026年12月、ベルギーのimecは、最下層に近い金属配線に曲線を使うと、標準セル同士をつなぐために一つ上の層で使える配線資源が11％増えるという設計研究を報告した。配線のピッチは18 nmとした。Samsung、ASMLとの共同研究で、そのような曲線を含むパターンを一回の露光で転写する実験も行った。設計上の余裕が増えたことと、ウエハーにパターンができたことは、それぞれ別の検証である。{ru}",
+    "これから「2 nmの次」という発表を読んだときは、数字の小ささに続いて、どの間隔を縮めたのか、セルを何トラックにしたのか、同じ機能の幅は何ピッチになったのかを確かめたい。高さを二割減らしても面積が変わらなかった冒頭の例が教えるのは、半導体の進歩を測るには、少なくとも縦と横の二本の物差しが要るということだ。"
+  ],
+  "en": [
+    "## A shorter circuit that takes up more space",
+    "Take two small logic circuits bearing the same name from design files for the same 7 nm technology. One is 270 nm high, the other 216 nm high. Surely the 20% reduction in height makes the second one smaller? Multiply height by width and the two areas are identical: 0.11664 µm².{tall short}",
+    "Some pairs were more surprising. Among 161 names we could match across the two libraries, seven shorter cells occupied more area. The difference lay in the width. Why might a circuit need extra width when it loses height? And where does the 7 nm of the node name enter the calculation?",
+    "We use public data from ASAP7, a research design kit developed at Arizona State University and with collaborators. It lets engineers explore design methods for a projected technology. It is not a recipe that a foundry can manufacture. Rather than guess at confidential product dimensions, we can inspect a layout example that anyone can retrieve.{kit flows}",
+    "## A 54 nm ruler for a 7 nm design",
+    "A process node identifies a generation of fabrication technology and associated circuit design rules. Today there is no single dimension that yields the node name across manufacturers and circuits. For example, a prototype that IBM described as a 2 nm device had a gate length of 12 nm.{ibm bohr}",
+    "To find how much area a circuit requires, look beyond the edges of a single gate. In plan view, gates appear as narrow strips. Spaces between strips contain regions that supply or collect current. Contacts must connect those regions to metal wiring without shorting them to the gates.",
+    "The centre-to-centre spacing of adjacent gates with a contact between them is the contacted gate pitch. The abbreviation CPP, for contacted poly pitch, survives from the use of polysilicon gates. An ASAP7 tutorial shows a drawn gate length of 20 nm and a gate pitch of 54 nm.{grid tracks}",
+    "For identical parallel strips, the edge-to-edge gap is 34 nm. Not all of it can be filled with metal. Gate sidewalls need insulation, and alignment errors must not create shorts. Even a 2 nm reduction in gate length need not alter the pitch if the space goes towards insulation or alignment tolerance.",
+    "## The grid under a logic circuit",
+    "Now take the perspective of an engineer designing an adder. Placing individual transistors and drawing every connection afresh would be painstaking. Instead, designers prepare reusable building blocks such as an inverter or a gate that responds to a combination of two inputs. These building blocks are standard cells.",
+    "With a common cell height, neighbours in a row can share power and ground rails along their edges. Height here means the vertical dimension of a rectangle drawn on paper. It is not the distance a transistor protrudes above the wafer.{tracks flows}",
+    "@chip-grid",
+    "Horizontal metal lines also have a centre-to-centre spacing. In ASAP7 the second metal layer, M2, has a pitch of 36 nm. A track is a candidate centreline for a route. Choosing how many such pitches to allocate to cell height sets the height of a row.{flows grid}",
+    "A 7.5-track library has a height of 7.5 times 36 nm, or 270 nm. The half is possible because the unit is a pitch, not a count of finished wires. Power rail widths and positions also matter, so 7.5 does not tell us how many independent signals we can route.{grid flows}",
+    "Parallel ridges of silicon, called fins, carry current in the same region. The example uses a 27 nm fin pitch. A height of 270 nm is exactly ten fin pitches. The cell boundary must accommodate both grids: 7.5 pitches in one and ten in the other.{grid}",
+    "## Reading a cell outline from design data",
+    "Placement software need not know every transistor cross section. It needs the cell boundary, locations where wires may reach pins and regions that must be kept clear. One way to exchange this information is a text format called LEF.{tall short}",
+    "Find the inverter INVx1 in the 7.5-track library. The SIZE entry gives 0.162 and 0.27 in micrometres. The cell is 162 nm wide and 270 nm high. Its width is exactly three times the 54 nm pitch.{tall}",
+    "Next consider a two-input NAND gate, whose output goes low only when both inputs are high. NAND2x1 is 324 nm wide, six times 54 nm, and again 270 nm high. The six counts pitch intervals occupied by the cell outline. It does not count transistors.{tall bohr}",
+    "Let P be the gate pitch used as the width unit and p the metal pitch. If the width is m times P and the height is h times p, the cell area A is",
+    "=chipCell",
+    "For NAND2x1 the width is 6 × 54 nm and the height is 7.5 × 36 nm. The area is 87,480 nm². Since a micrometre contains a thousand nanometres, divide by a million for an area of 0.08748 µm². There is nowhere to substitute the node name, 7 nm. Instead we have four quantities: two pitches and the number of each required by the layout.{tall grid}",
+    "## Why cutting height by a fifth can leave area unchanged",
+    "Open the six-track library. The cell height is 6 × 36 nm, or 216 nm, equivalent to eight fin pitches. Neither pitch has changed. The layout uses fewer pitch intervals. NAND2x1 remains 324 nm wide, giving an area of 0.069984 µm², down by the same 20% as the height.{short grid}",
+    "The opening example is different. AOI21x1 takes the AND of two inputs, ORs the result with a third input and inverts the output. It combines several operations in one cell. Its 7.5-track version spans 432 nm, or eight pitches. Its six-track version spans 540 nm, or ten pitches.{tall short}",
+    "@chip-same",
+    "Divide the area of the shorter cell by that of the taller cell. The two pitches are common to both and cancel. Only the allocated pitch counts remain. Use subscript 1 for the 7.5-track version and 2 for the six-track version.",
+    "=chipHeight",
+    "Here the width ratio is 10 divided by 8, or 1.25. The height ratio is 0.8. Their product is exactly one. For any cell subject to this change in height, the width must grow by less than 25% for the layout to save area.",
+    "For AO332x1 the width grows from 594 to 756 nm, or from eleven to fourteen pitches. The area ratio is about 1.018, a small increase. The break-even point would be 13.75 pitches if width were continuous. On the 54 nm grid, the difference between thirteen and fourteen pitches reverses which layout is smaller.{tall short}",
+    "## Comparing 161 matched pairs",
+    "Perhaps the examples are unusual. We extracted every cell outline from two public libraries. Both were the R versions for regular threshold voltage, with the original dimensions at 1× scale. There were 277 definitions in the 7.5-track file and 241 in the six-track file.{tall short}",
+    "The end of each name identifies the kit and library. We removed only that suffix and required an exact match of the rest. NAND2x1 and NAND2x2 perform the same logical operation, for example, but specify different drive variants and were kept separate. This left 161 pairs. The comparison excludes 116 definitions unique to the 7.5-track library and 80 unique to the six-track library.",
+    "In nanometres, every cell width in both files was an integer multiple of 54. There was only one height in each library. Within these two files the four-factor expression describes all the outlines, not just our selected examples.",
+    "@chip-set",
+    "Widths were unchanged in 124 pairs, smaller in nine and greater in 28. Of those 28 increases, eighteen fell short of 25%. Three of the remaining ten left area unchanged and seven increased it. Adding the 124 unchanged widths and nine narrower ones to the eighteen gives 151 area reductions.{tall short}",
+    "A chip designer does not use each cell once. A circuit with ten thousand instances of one shrinking cell will behave differently from a circuit built mostly from cells that grew. Many definitions had no match. The roughly 94% obtained by dividing 151 by 161 is a fraction of matched pairs, not a prediction about chips in production.",
+    "## Routing in a shallower cell",
+    "What gets crowded when cell height falls? Look below the outline of NAND2x1 in the file at its pin definitions. A schematic needs one line each for inputs A and B. In the 7.5-track layout, however, the first metal layer assigned to input A combines a horizontal rectangle with a vertical one. Input B is a vertical rectangle towards the opposite side.{tall}",
+    "@chip-pin",
+    "To reach a pin from another cell, the designer must bring in a wire and, between layers, make a conducting connection called a via. Its centre falling on the pin is not enough. Metal must enclose the edge of the hole by a specified margin, and the via must clear neighbouring features. Losing one potential wire track can leave a pin without a legal approach.{flows pat}",
+    "One remedy might be an extra column of width to move the pin sideways. Another is to route on a different layer. Fewer fins can also reduce transistor drive current. A designer may choose to add parallel paths side by side to recover the required current.{tracks grid}",
+    "The files are different releases. Names and outlines alone cannot tell us why the designers widened any particular cell. A controlled comparison would impose the same process rules, supply voltage, load and timing target, then examine layouts in which every pin is accessible. On removing one column, which fails first: timing or a routing rule?",
+    "## Which dimensions should we compare next?",
+    "In December 2026, imec reported a design study in which curved routing on a low metal layer at an 18 nm pitch freed 11% more routing resources on the next layer for connections between cells. Together with Samsung and ASML, it also demonstrated single-exposure printing of patterns containing such curves. Gaining routing headroom in a design and printing a pattern on a wafer are separate tests.{ru}",
+    "The next time a process beyond 2 nm is announced, ask which pitches shrank, how many tracks the cells occupy and how many gate pitches the same function now needs. The cell that lost a fifth of its height without saving any area tells us why measuring progress takes at least two rulers, one for each direction."
+  ]
+}

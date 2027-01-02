@@ -339,5 +339,49 @@ export function chipFigure(id,c,fig){
       label(170,192,c('標準偏差を平均値で割った割合','Standard deviation divided by mean'),13),
       c('Xeon E5-2680 v3でのLINPACK。原論文の平均と標準偏差から算出した変動係数。個々のCPUの測定誤差を表すものではない。','LINPACK on Xeon E5-2680 v3. Coefficients of variation calculated from published means and standard deviations, not uncertainties on individual readings.'),'hpc')
   }
+  if(id==='chip-grid'){
+    return diagram(c('ゲートと配線の二つの間隔','Two perpendicular pitches'),256,
+      label(164,17,c('ゲートピッチ 54 nm','Gate pitch 54 nm'))+
+      dim(129,32,183,'')+box(21,46,270,180,'var(--frost)',ink)+
+      [21,75,129,183,237,291].map(x=>box(x-3,45,6,182,'#d7964d')).join('')+
+      [46,82,118,154,190,226].map(y=>line('M17 '+y+'H295',sea,3)).join('')+
+      line('M299 82H313M299 118H313M309 82V118')+
+      label(310,142,'36',14)+label(310,159,'nm',13)+
+      label(170,249,c('配線トラックの間隔 36 nm','Routing pitch 36 nm')),
+      c('平面図の一部。縦はゲートの中心、横は別の層の配線候補。交差しても接続はしない。線の太さは実際の幅を表さない。','Partial plan view. Vertical lines mark gate centres. Horizontal lines are potential routes on another layer. Crossings are not contacts. Line widths are schematic.'),'grid flows')
+  }
+  if(id==='chip-same'){
+    const sample=(x,y,m,h,name)=>label(x+m*8,24,name)+box(x,y,m*16,h*16,'#2b708b')+
+      Array.from({length:m-1},(_,j)=>line('M'+(x+16*(j+1))+' '+y+'v'+h*16,'#8cd6e5',1)).join('')+
+      label(x+8*m,148,m+' × 54 nm',13)+label(x+m*8,171,h*54+' nm',14,sea)
+    return diagram(c('同じ面積を占める二つの外形','Two outlines with equal area'),218,
+      sample(10,40,8,5,'7.5T')+sample(169,56,10,4,'6T')+
+      label(170,205,'AOI21x1   ·   0.11664 µm²'),
+      c('ASAP7の外形寸法を同じ縮尺で描いた。上の数値は系列名。下には幅と高さを順に記した。縦線は54 nm刻みの目盛りで、実際の電極ではない。','ASAP7 cell boundaries at the same scale. Below each outline are width and height. The vertical marks are a 54 nm ruler, not electrodes.'),'tall short')
+  }
+  if(id==='chip-set'){
+    const rows=[
+      [c('狭くなる','Narrower'),9,0,0],
+      [c('同じ','Unchanged'),124,0,0],
+      [c('広くなる','Wider'),18,3,7],
+      [c('計','Total'),151,3,7]]
+    return diagram(c('高さを減らしたときの幅と面積','Width and area after reducing height'),223,
+      label(215,18,c('面積の変化（組）','Change in area (pairs)'))+
+      [c('幅','Width'),c('縮小','Smaller'),c('不変','Equal'),c('増加','Larger')].map((v,i)=>label([52,140,219,298][i],51,v,14)).join('')+
+      rows.map((row,j)=>line('M4 '+(63+38*j)+'H336',sea,j===3?2:1)+
+        row.map((v,i)=>label([52,140,219,298][i],89+38*j,v,14,j===2&&i===3?copper:ink)).join('')).join(''),
+      c('設計データを独自集計。7.5Tから6Tへの比較で、各行は幅の変化、各列は面積の変化。同名で対応したものだけを一組一票とした。','Original count from the two LEFs. Rows classify width and columns area, from 7.5T to 6T. Each matched name counts once.'),'tall short')
+  }
+  if(id==='chip-pin'){
+    const rect=(x1,y1,x2,y2,color)=>box(55+x1*.7,210-y2*.7,(x2-x1)*.7,(y2-y1)*.7,color)
+    return diagram(c('配線が接続できる場所を見る','Where can a wire reach an input?'),264,
+      box(55,21,226.8,189,'var(--frost)',ink)+
+      rect(18,126,84,144,'#49afc8')+rect(18,65,36,236,'#49afc8')+rect(234,106,252,200,'#d89546')+
+      label(126,89,c('入力 A','Input A'),14)+label(201,61,c('入力 B','Input B'),14)+
+      line('M126 94l-21 18M203 65l20 15')+
+      dim(55,244,281.8,'324 nm')+
+      '<g transform="translate(32 115) rotate(-90)">'+label(0,0,'270 nm')+'</g>',
+      c('7.5T版NAND2x1の第1金属配線層から、入力A、Bの端子領域だけを座標に従って描いた。出力、電源、内部配線は省略。','M1 input pin regions for the 7.5T NAND2x1 cell, drawn from the published coordinates. Output, power and internal connections are omitted.'),'tall')
+  }
   throw Error('Unknown semiconductor figure: '+id)
 }

@@ -2877,3 +2877,20 @@ Kasagiらの式(4)を印刷値で計算。時間刻み0.01 hの中点則と指�
 - [J. Schuchart et al. · The shift from processor power consumption to performance variations: Fundamental implications at scale, Table 1, Figs. 1–3; author manuscript, DOI 10.1007/s00450-016-0327-2](https://arxiv.org/pdf/1808.08106)
 - [Linux kernel documentation · Power capping framework, package and subdomain energy counters, energy_uj and max_energy_range_uj](https://docs.kernel.org/power/powercap/powercap.html)
 - [H. Esmaeilzadeh et al. · Dark silicon and the end of multicore scaling, ISCA 2011, technology and power assumptions](https://www.cs.cmu.edu/afs/cs/academic/class/15740-f18/www/papers/isca11-esmaeilzadeh-darksilicon.pdf)
+
+### 第4章　プロセスノードは何を表しているのか
+
+2027年1月2日取得。ASAP7研究用1×R版、ASU/OpenROADのLEF（7.5T 97f13d4 / 6T 390b499）。各MACROのSIZEをµmから整数nmへ。_ASAP7_75t_Rと_ASAP7_6t_Rの末尾だけを取り、完全一致した161組を各1票として算出。幅は縮小9、不変124、増加28。面積は縮小151、不変3、増加7。版間の差を高さの因果効果としない。原ファイル転載なし。
+
+- [IBM Research · Introducing the world’s first 2 nm node chip (6 May 2021), gate length, sheet width and node designation](https://research.ibm.com/blog/2-nm-chip)
+- [Arizona State University · Predictive PDK (ASAP), scope and release notes](https://asap.asu.edu/)
+- [ASU · ICCAD 2017 embedded tutorial ASAP7, Gate scaling assumptions and Gear ratio and cell height, slides 12–16](https://asap.asu.edu/wp-content/uploads/sites/47/2021/11/iccad17_asu_asap7_171115c.pdf#page=12)
+- [L. T. Clark et al. · Design flows and collateral for the ASAP7 7nm FinFET predictive process design kit, §III and Fig. 1, M2 tracks and pin access](https://pages.hmc.edu/harris/research/asap7.pdf)
+- [imec · Entering the nanosheet transistor era, logic standard cell layout and track height](https://www.imec-int.com/en/articles/entering-nanosheet-transistor-era-0)
+- [ASU / OpenROAD · ASAP7 7.5T library 28, R 1×, 220121a, commit 97f13d4, MACRO and SIZE entries](https://raw.githubusercontent.com/The-OpenROAD-Project/asap7sc7p5t_28/97f13d43256d3c43e76688d90e6d4f708669351c/LEF/asap7sc7p5t_28_R_1x_220121a.lef)
+- [ASU / OpenROAD · ASAP7 6T library 26, R 1×, 210923b, commit 390b499, MACRO and SIZE entries](https://raw.githubusercontent.com/The-OpenROAD-Project/asap7sc6t_26/390b49923f5e9acb4f0a945c2590c5627c89bcdb/LEF/asap7sc6t_26_R_1x_210923b.lef)
+- [M. Bohr · Let’s clear up the node naming mess, Intel (2017), NAND2 and scan flip-flop density metric](https://download.intel.com/newsroom/2021/archive/2017-03-28-editorials-lets-clear-up-node-naming-mess.pdf)
+- [Circuit cell for a standard cell semiconductor device, US 2023/0361205 A1, cell 300 and tracks T1–T3](https://patents.google.com/patent/US20230361205A1/en)
+- [Samsung, imec and ASML · High NA EUV single patterning of curvilinear metal layouts at 18 nm pitch (14 December 2026), Figs. 1–2; S. Dastidar et al., IEDM 2026, paper 21-1](https://www.imec-int.com/en/press/samsung-imec-and-asml-demonstrate-high-na-euv-single-patterning-curvilinear-metal-layouts)
+
+[再計算スクリプト](scripts/check-asap7.mjs)で公開版二資料から集計を再現できる。座標比較はNAND2x1の入力2端子のみ。図はデータから再構成。

@@ -163,6 +163,7 @@ semiconductors/mosfet semiconductors chips interfaces transport
 semiconductors/silicon-oxide semiconductors interfaces history transport
 semiconductors/moore history chips semiconductors data
 semiconductors/clock power heat chips transport
+semiconductors/node chips semiconductors data imaging
 semiconductors/introduction chips semiconductors interfaces transport
 cold-fusion/introduction hydrogen heat history data
 cold-fusion/fleischmann-pons hydrogen heat history data
