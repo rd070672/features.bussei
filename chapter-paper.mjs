@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ mbGeo:sq(i('a'))+eq+two+sq(row(br(frac(i('a'),two))))+plus+sq(i('z')),mbRate:i('R')+eq+i('F')+i('Y'),mbChance:i('P')+eq+one+minus+exp(minus+i('λ')+i('τ')),mbQ:i('Q')+eq+br(n(4)+sub('m','d')+minus+two+sub('m','α'))+sq(i('c')),mbRel:sub('E','rel')+eq+frac(sub('E',1)+plus+sub('E',2),two)+minus+sqrt(sub('E',1)+sub('E',2))+i('cos')+i('θ'),
+
  phRecoil:sub('E','R')+eq+frac(sq(i('E')),two+i('M')+sq(i('c'))),phBand:sub('E','n')+eq+sub('E',0)+plus+i('n')+i('h')+i('f'),phMod:i('β')+eq+frac(two+i('π')+i('A'),i('λ')),phWeight:sub('w','n')+eq+sq(sub('J','n')+br(i('β'))),
 
  niCore:i('f')+eq+cube(row(br(one+minus+frac(two+i('t'),i('D'))))),

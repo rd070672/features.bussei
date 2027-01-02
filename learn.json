@@ -923,5 +923,10 @@
     ["fig-phRecoilView","結晶は反動をどう受ける？","How does a crystal absorb momentum?"],
     ["fig-phComb","吸収線が増えても総量は同じ。","New lines share the original absorption strength."],
     ["section-5","振動は何を仲立ちするのか？","What transfer could vibrations mediate?"]
+  ],
+  "cold-fusion/many-body-fusion": [
+    ["fig-mbTetra","四個の核はどうそろう？","How could four deuterons line up?"],
+    ["section-3","反応の速さと頻度はどう違う？","How does reaction duration differ from frequency?"],
+    ["fig-mbPair","飛び出す角度から何が分かる？","What does the opening angle reveal?"]
   ]
 }

@@ -1,0 +1,196 @@
+{
+  "summary": [
+    "ヘリウム一個当たりの熱量では、二個ずつの反応と四個一緒の反応を区別できない。四個の核がそろう頻度と、二個の粒子の飛び方を考える。",
+    "Heat per helium atom cannot distinguish two reactions involving two deuterons each from a single four-body event. How often do four nuclei assemble, and how do the products fly apart?"
+  ],
+  "ja": [
+    "## 二個ずつでも四個一緒でも、熱の量は同じ",
+    "実験を終え、金属から気体を取り出して分析すると、ヘリウム4が増えていたとしよう。実験中に発生した熱を、増えたヘリウムの原子数で割ると、一個当たり約24 MeVになった。この数字が精度よく測れたとして、反応に参加した重水素の原子核は、一度に二個だったのか、四個だったのか。{mass tsc}",
+    "実は熱とヘリウムの量だけでは区別できない。二個の重水素核から一個のヘリウム4ができる反応を二回起こしても、四個が一緒に反応して二個のヘリウム4になっても、出発点と終点で粒子の種類と数が同じだからだ。違いが現れるのは、途中でどんな原子核ができ、何がどの方向に、どれだけのエネルギーを持って飛び出したかである。{mass products}",
+    "@mbPaths",
+    "常温核融合を説明するために提案された多体核反応モデルの一つに、高橋亮人の正四面体対称凝縮体モデルがある。英語名の頭文字を取ってTSCと呼ばれる。重水素核四個と電子四個が特定の配置をとると、核どうしが急速に近づくという仮説だ。四個という数を選ぶと何が説明しやすくなり、代わりに何を説明しなければならなくなるのか。{tsc motion}",
+    "## 二分子が正四面体を作る条件",
+    "水素分子をつくっている二個の原子核を一本の線で結ぶ。もう一つの分子の軸を、この線に垂直な向きにする。二本の線を重ねて十字を作るのではなく、一方を手前、他方を奥に置いて、四つの端点の距離をどの組でも同じにする。できる立体は正四面体で、初めに引いた二本は、頂点を共有しない一対の辺になる。{tsc}",
+    "@mbTetra",
+    "一辺の長さを a とする。二本の辺の中点を結ぶ線は、両方の辺に垂直である。その長さを z とすれば、手前の端点から奥の端点に行くには、横に辺の半分、奥に z、縦に辺の半分だけ進めばよい。この距離も a になる条件を三平方の定理で書ける。",
+    "=mbGeo",
+    "したがって z は a を二の平方根で割った値になる。二本の分子軸が直角という条件だけでは足りない。二つの中点の位置と高さの差までそろって初めて、六本の辺の長さが等しくなる。これは核の配置に必要な幾何学の話であり、その位置に原子核をとどめる力があるかどうかは別の問題だ。",
+    "高橋が2014年の論文に描いた出発点の一つは、金属微粒子の表面にある、幅が1 nmにも満たないくぼみである。そこに重水素分子が吸着し、まだ二個の原子に分かれないうちに、もう一分子が向きを違えて吸着する。表面が二つの分子の向きを制約する場になる。電子が四個あるため、全体として電荷はゼロになる。{tsc}",
+    "しかし、外から見て電荷がゼロの集まりでも、内部の正電荷どうしの反発は消えない。四個の核には六組の反発が働く。電子が間に分布すれば核と電子の引力も働くが、電子の分布を狭い場所に押し込めると運動エネルギーが増える。どちらがどの距離で効くかを、電子の状態を変えながら計算する必要がある。{motion}",
+    "提案された計算では、対称性を保ったまま核が近づく運動を、一つの距離の変化にまとめて扱う。その道筋に沿って中心に向かう解があっても、実際の表面でそこを通れるかは自明ではない。一個の核だけを少しずらしたとき、ずれが小さくなるのか、逆に大きくなって分子が離れるのか。初めの配置から対称性を外した計算が、模型を試す一つの方法になる。{motion tsc}",
+    "## 1.4フェムト秒は、次の反応までの時間ではない",
+    "高橋は、所定の配置から凝縮するまでの時間を約1.4フェムト秒、すなわち1.4×10⁻¹⁵秒と見積もった。さらに、一度その配置ができれば、計算上はほぼ確実に核融合に至るとした。いずれも模型の中の値である。金属表面で四個の核が近づく様子を時間分解して測った値でも、ガスを入れれば必ず発熱するという意味でもない。{tsc}",
+    "では、一秒を1.4フェムト秒で割れば、一カ所で毎秒約700兆回反応するのだろうか。そう考えると、最初の一分子がやって来るまでの時間、二つ目が間に合う確率、必要な向きと位置がそろう確率が、すべて計算から抜け落ちる。たとえば二つ目の分子が来るたびに最初の分子がすでに解離していれば、この道筋を通る反応は一回も起こらない。反応そのものがどれほど速くても、出発点にたどり着ける回数が少なければ、発熱は小さい。{tsc}",
+    "=mbRate",
+    "ここで R は試料全体で一秒間に起こる反応の平均回数、F は必要な配置が一秒間に作られる平均回数、Y はその配置一個から期待される反応の回数である。高橋自身が両者を掛け合わせる形で反応率を書き、当時の論文で、材料中での形成率についてはまだ推測に基づくモデルの段階だと述べている。{tsc}",
+    "@mbArrival",
+    "形成率を左右する一つの条件を取り出そう。くぼみに最初の分子がとどまる時間を τ とし、そこに次の分子が毎秒平均 λ 回の割合で独立に来ると仮定する。到着が時間によらず一定の確率で起こるポアソン過程なら、一度も来ない確率を一から引けば、少なくとも一分子が間に合う確率 P が得られる。",
+    "=mbChance",
+    "一例として、最初の分子がいる間の平均到着数 λτ が0.01なら、間に合う確率は約1％。平均到着数が1になっても約63％である。この先に、向きが合うか、解離せずに近づけるかという条件が残る。これは到着の効果だけを見るための計算例で、実際の表面で測った形成確率ではない。",
+    "気体の圧力を上げれば、表面に飛んでくる分子の数は増える。ところが、先に入った水素でくぼみが埋まると、二分子を迎えられる場所は減る。圧力を変えたときに発熱が増減したとしても、表面に残った分子の寿命や、空いた吸着場所の数を知らずに、そこから核反応の確率だけを取り出すことは難しい。",
+    "## ベリリウム8に残るエネルギー",
+    "重水素の原子核は陽子一個と中性子一個からなる。四個集まれば陽子四個、中性子四個になり、核子を失わずに一つにまとまればベリリウム8になる。陽子二個と中性子二個からなるアルファ粒子、すなわちヘリウム4の核二個にも分かれられる。ここまでは、核子の数と電荷を数えた結果だ。{products be}",
+    "=mbQ",
+    "質量 m の添字 d は重水素核を、α はアルファ粒子を表す。質量の差に光速 c の二乗を掛けると、最初と最後の静止エネルギーの差 Q が得られる。一個ずつの静止エネルギーは、重水素核が約1875.613 MeV、アルファ粒子が約3727.379 MeV。四個分から二個分を引くと約47.69 MeVとなる。アルファ粒子一個当たりでは約23.85 MeVだ。{mass}",
+    "ベリリウム8には厄介な性質がある。一番エネルギーの低い基底状態でさえ、離れたアルファ粒子二個より静止エネルギーが91.84 keV高い。したがって基底状態までエネルギーを落としても、二つに分かれられる。重水素核四個が入射時の運動エネルギーをほとんど持たず、何も放出せずに合体するなら、できるベリリウム8は基底状態より約47.60 MeV高く励起された状態になる。{be beta mass}",
+    "@mbLevel",
+    "もしこの状態が、ほかに何も出さず、直ちにアルファ粒子二個に分かれたらどうか。全体の重心から見ると二個は反対向きに同じ大きさの運動量を持つ。質量も同じだから、運動エネルギーを等分し、それぞれが約23.85 MeVを持ち去る。二個を同時に見るという明確な実験目標ができる。",
+    "一方、高橋が2015年に検討したのは、分裂の前に低エネルギーの光子を多数放出し、ベリリウム8の励起を下げる経路である。基底状態まで下がった後に分かれれば、アルファ粒子は重心系で一個当たり約46 keVしか持たない。速いアルファ粒子が見えなくてもよい代わりに、約47.60 MeVを別の形で運び出す必要がある。{products be}",
+    "仮に光子一個が1 keVずつを運ぶなら、必要な数は一反応で約4万7600個になる。これは光子のエネルギーを仮定した割り算であって、そのような放出が実際に起こる確率を計算したものではない。中間の状態からどの経路へ、どの割合で進むかが分からなければ、どの検出器にどれだけの信号が出るかは決まらない。{products}",
+    "## 二個の粒子から親の状態を調べる",
+    "アルファ粒子を一個ずつ数えるのと、同じ反応で生まれた一対として測るのとでは、得られる情報が違う。動いているベリリウム8から二個が飛び出すと、実験室から見て前へ飛んだ方は速く、後ろへ飛んだ方は遅くなる。片方のエネルギーだけでは、親が速く動いていたのか、親の内部に多くのエネルギーがあったのかを区別できない。{fu beta}",
+    "@mbPair",
+    "二個の運動エネルギーを E₁ と E₂、飛び出した方向のなす角を θ とする。速さが光速より十分に小さい場合、二個が一緒に進む運動を差し引くと、二個の重心から見た運動エネルギーの和、すなわち相対エネルギーが次の式になる。{fu}",
+    "=mbRel",
+    "式の前半は、実験室で測った二個のエネルギーの和の半分である。後半には、二つの速度ベクトルの内積から出てくる角度の項がある。たとえば二個とも1 MeVで検出した場合、開き角が60度なら相対エネルギーは0.5 MeV、120度なら1.5 MeVとなる。同じ二つの数値から三倍違う結果が出る。",
+    "二個が同じ向きに同じ速さで飛んでいれば、二個の間隔は変わらず、相対エネルギーはゼロになる。反対に同じ速さで正反対に飛べば、全体の重心は静止し、エネルギーの和がそのまま残る。どちらも検出器に記録される二個のエネルギーは同じで、角度だけが違う。",
+    "北京の加速器を使ったFuらの2025年の研究では、炭素12とビスマス209の反応で生じたアルファ粒子二個を、シリコン検出器で同時に測った。相対エネルギーや二本の軌跡の開き具合から、基底状態のベリリウム8が分かれた事象を調べた。初めにぶつけた原子核は重水素ではない。二個の飛び方から、直前の親の状態をたどれる実例である。{fu}",
+    "2026年には、ホウ素8がベータ崩壊してできるベリリウム8を調べた研究でも、二個のアルファ粒子のエネルギーが使われた。和から励起状態を、差からベータ崩壊に伴う反跳の情報を引き出した。異なる過程から同じ親にたどり着けるという事実は、親を同定できても、それだけでは四個の重水素核からできたとはいえないことも示している。{beta}",
+    "## どの結果なら仮説を絞り込めるか",
+    "金属中の反応でこの測定を試みるとき、最初に検討すべきなのは、二個とも試料の外へ出られるかどうかだ。表面近くで反対向きに飛べば、片方は金属の奥に向かう。特に一個が46 keV程度しか持たない場合、表面の薄い汚れや検出器の入口で失うエネルギーも無視できない。検出できなかったという結果の意味は、どの深さの反応まで見えたかで変わる。",
+    "そこで、まず既知のエネルギーの粒子で、膜の厚さと入射角を変えたときの損失を測る。その上で、十分に薄い膜の両側に検出器を置き、同時に来た一対と、片方の時刻をわざとずらして作った偶然の一対を比べる。二個のエネルギーと角度から再構成した分布に、同時に来た組だけのピークがあるかを調べる。真の対なら二つの検出時刻の差は、飛行時間の差を補正するとゼロ付近に集中する。互いに無関係な粒子を組にしたときの時間差には、同じ鋭い集中は期待しにくい。これは金属薄膜での検証案である。",
+    "最後に、仮に1 Wの熱がすべて四個の重水素核の反応から来て、放出エネルギーが全量熱になるなら、毎秒約1300億回の反応が必要だ。この数に、予測した経路を通る割合と、二個を一対として記録できる確率を掛ければ、熱から期待される同時計数率になる。仮に一万回に一回だけこの経路を通り、そのうち百万回に一回だけ一対が記録されるとしても、毎秒約13組になる。どちらの割合も、結果を見てから都合よく選んでは検証にならない。{mass}",
+    "四個の核を考えると、ヘリウムを二個作る経路を描ける。その代わりに、反応の前には四個がそろう頻度を、反応の後には二個の粒子と光へのエネルギーの分配を説明しなければならない。一個当たり約24 MeVという数字が同じでも、入口と出口を別々に測れば、模型による違いを探せる。"
+  ],
+  "en": [
+    "## The same heat whether deuterons react in pairs or in fours",
+    "Suppose gas extracted from a metal after an experiment contains additional helium-4. Dividing the heat released by the number of additional helium atoms gives about 24 MeV per atom. Even with a precise measurement, could we tell whether two deuterons reacted at a time or four?{mass tsc}",
+    "Heat and helium alone cannot distinguish the two. Two reactions converting two deuterons into one helium-4 nucleus each have the same initial and final inventories as one reaction converting four deuterons into two helium-4 nuclei. The distinction lies in intermediate nuclei and the energies and directions of the outgoing particles.{mass products}",
+    "@mbPaths",
+    "One proposed many-body model of cold fusion is Akito Takahashi’s tetrahedral symmetric condensate, or TSC. The hypothesis is that four deuterons and four electrons in a particular arrangement allow the nuclei to approach rapidly. What becomes easier to explain with four nuclei, and what new questions does this choice raise?{tsc motion}",
+    "## When do two molecules form a tetrahedron?",
+    "Draw a line between the nuclei of one hydrogen molecule. Orient a second molecular axis at right angles to the first. Instead of letting the lines cross, put one in front and one behind at a separation that makes all distances between endpoints equal. The resulting solid is a regular tetrahedron. The original lines are opposite edges with no shared vertex.{tsc}",
+    "@mbTetra",
+    "Let a be the edge length. The line joining the midpoints of the two opposite edges is perpendicular to both. Call its length z. To reach a rear endpoint from a front one, move half an edge sideways, z into the page and half an edge vertically. The Pythagorean theorem gives the condition for that distance to equal a.",
+    "=mbGeo",
+    "Thus z is a divided by the square root of two. Perpendicular molecular axes are insufficient. The midpoints must align and have the right separation for all six edges to be equal. Geometry specifies the positions; whether forces can hold nuclei there is a separate question.",
+    "One starting point in Takahashi’s 2014 paper is a recess less than a nanometer wide on a metal particle. One deuterium molecule adsorbs there. Before it dissociates, another molecule adsorbs at right angles. The surface would constrain their orientations. Four electrons make the entire assembly electrically neutral.{tsc}",
+    "Neutrality at a distance does not eliminate repulsion among the positive charges within. Four nuclei form six repelling pairs. Electrons between them also attract the nuclei, but confining electrons to a smaller region increases their kinetic energy. Comparing the contributions at each separation requires following the changing electronic state.{motion}",
+    "In the proposed calculation a single distance describes the approach of nuclei that retain the symmetry. An inward solution along this path need not be accessible on a real surface. If we displace just one nucleus, does the deviation shrink, or does it grow until the molecules separate? Relaxing the initial symmetry is one way to test the model.{motion tsc}",
+    "## The 1.4 femtoseconds are not the wait for another reaction",
+    "Takahashi estimated about 1.4 femtoseconds, or 1.4 × 10⁻¹⁵ s, from the prescribed configuration to condensation. He also calculated near-unit fusion yield once that configuration forms. Neither number represents a time-resolved observation of four nuclei converging on a metal surface or a guarantee that admitting gas generates heat.{tsc}",
+    "Does dividing one second by 1.4 femtoseconds give some 700 trillion reactions per site per second? That omits the wait for the first molecule, the chance that the second arrives in time and the probability of the required alignment. If the first molecule always dissociates before the next arrives, this path never opens. Even a very fast reaction can yield little heat if its initial state rarely forms.{tsc}",
+    "=mbRate",
+    "R is the mean number of reactions per second in the sample, F the mean number of initial configurations formed per second and Y the expected number of reactions per configuration. Takahashi himself separated the rate into these factors and noted that the models for the formation rate in materials were still speculative at the time.{tsc}",
+    "@mbArrival",
+    "Consider just one constraint on formation. Let the first molecule remain in a recess for a fixed time τ and let others arrive independently at an average rate λ per second. For a Poisson process with constant rate, subtracting the probability of no arrivals from one gives the probability P of at least one arrival in time.",
+    "=mbChance",
+    "If the expected number of arrivals λτ during the first molecule’s stay is 0.01, the chance is about 1%. Even at a mean of one it is only about 63%. The orientation and survival of the molecules remain to be tested. These are examples of arrival statistics, not measured formation probabilities.",
+    "Raising the gas pressure increases the incident flux. Yet if hydrogen fills the recesses, fewer remain available to host two molecules. A pressure dependence of heat output alone cannot isolate a nuclear probability without information on molecular lifetimes and vacant adsorption sites.",
+    "## The energy left in beryllium-8",
+    "Each deuteron consists of one proton and one neutron. Four give four protons and four neutrons, making beryllium-8 if they combine without losing nucleons. They could also form two alpha particles, each a helium-4 nucleus containing two protons and two neutrons. So far we have counted charge and nucleons.{products be}",
+    "=mbQ",
+    "The subscripts d and α denote the deuteron and alpha particle masses. Multiplying the mass difference by the square of the speed of light c gives the rest energy difference Q. The respective rest energies are about 1,875.613 and 3,727.379 MeV. Four of the former minus two of the latter gives about 47.69 MeV, or 23.85 MeV per alpha particle.{mass}",
+    "Even its lowest state leaves beryllium-8 above two separate alpha particles by 91.84 keV. It can therefore split even after reaching the ground state. If four deuterons combine with negligible initial kinetic energy and emit nothing, the resulting beryllium-8 would have an excitation energy of about 47.60 MeV above its ground state.{be beta mass}",
+    "@mbLevel",
+    "What if this state immediately split into two alpha particles without emitting anything else? In the center-of-mass frame they would have equal and opposite momenta. Equal masses imply equal kinetic energies of about 23.85 MeV each. This gives a concrete experimental target: detecting both together.",
+    "In 2015 Takahashi considered paths in which the excited nucleus first loses energy through many low-energy photons. If it reaches the ground state before breakup, each alpha particle carries only about 46 keV in the center-of-mass frame. The absence of fast alpha particles would then come at a price: some other carrier must remove about 47.60 MeV.{products be}",
+    "If each photon carried 1 keV this would require about 47,600 photons per reaction. This division assumes a photon energy. It says nothing about the probability of such an emission process. Predicting detector signals requires branching fractions for the paths out of the intermediate state.{products}",
+    "## Reconstructing a parent state from two particles",
+    "Counting single alpha particles and measuring pairs from one event yield different information. If a moving beryllium-8 nucleus breaks up, the forward particle is faster in the laboratory than the backward one. A single energy cannot tell us whether the parent moved quickly or contained substantial internal energy.{fu beta}",
+    "@mbPair",
+    "Let E₁ and E₂ be the two kinetic energies and θ the angle between their directions. At speeds well below that of light, subtracting their common motion gives the sum of kinetic energies in their center-of-mass frame, the relative energy.{fu}",
+    "=mbRel",
+    "The first term is half the sum of the laboratory energies. The angular term comes from the dot product of the two velocities. If both particles register at 1 MeV, a 60-degree opening gives 0.5 MeV of relative energy and a 120-degree opening gives 1.5 MeV. The same two readings give answers differing by a factor of three.",
+    "At equal velocities in the same direction, the particles maintain a constant separation and the relative energy vanishes. For equal speeds in opposite directions the center of mass is at rest and the entire sum remains. Only the angle differs between these two examples.",
+    "In 2025 Fu and colleagues used silicon detectors at an accelerator in Beijing to measure pairs of alpha particles from a carbon-12 reaction with bismuth-209. Relative energies and opening angles helped identify breakup of ground-state beryllium-8. The initial nuclei were not deuterons. The experiment illustrates how two trajectories can reveal the immediate parent.{fu}",
+    "A 2026 study of beryllium-8 produced by boron-8 beta decay also used both alpha energies. The sum revealed excitation information and the difference carried information on recoil from beta decay. Different processes can lead to the same parent. Identifying that parent alone could not show that it came from four deuterons.{beta}",
+    "## Which observations could narrow the possibilities?",
+    "For reactions inside a metal the first question is whether both particles can escape. If they emerge back to back near the surface, one heads inward. At just 46 keV per particle, losses in surface contamination or a detector entrance layer can matter. A null result depends on how deep into the sample the experiment could see.",
+    "First calibrate losses with particles of known energy at different film thicknesses and angles. Place detectors on opposite sides of a sufficiently thin film. Compare prompt pairs with accidental pairs constructed by shifting the time stamps on one side. Look for a peak in the reconstructed distribution exclusive to prompt pairs. True pairs should cluster near zero time difference after correcting for flight times. Unrelated particles should not exhibit the same sharp concentration. This is a proposed test for metal films.",
+    "If all of 1 W comes from four-deuteron reactions and all the energy becomes heat, about 130 billion reactions per second are required. Multiply by the branching fraction and the probability of recording both particles to predict a coincidence rate. Even if just one reaction in ten thousand takes that path and just one such pair in a million is recorded, about 13 pairs per second would remain. Neither fraction should be chosen to fit the outcome after the fact.{mass}",
+    "Four nuclei allow a path to two helium nuclei. The model must then explain how often the four nuclei assemble and how the energy is divided between particles and light. Even at the same 24 MeV per helium nucleus, measurements on both sides of the reaction can distinguish the proposed mechanisms."
+  ],
+  "sources": {
+    "mass": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, Planck constant in eV/Hz, speed of light, deuteron and alpha particle mass energy equivalents"
+    ],
+    "tsc": [
+      "https://jcmns.org/article/72286.pdf",
+      "A. Takahashi · Physics of Cold Fusion by TSC Theory, JCMNS 13 (2014), pp. 565–578, §§1–2, Figs. 1–4"
+    ],
+    "products": [
+      "https://jcmns.org/article/72320-nuclear-products-of-cold-fusion-by-tsc-theory.pdf",
+      "A. Takahashi · Nuclear Products of Cold Fusion by TSC Theory, JCMNS 15 (2015), pp. 11–22, Fig. 5 and Table 2"
+    ],
+    "motion": [
+      "https://jcmns.org/article/72113-dynamic-mechanism-of-tsc-condensation-motion.pdf",
+      "A. Takahashi · Dynamic Mechanism of TSC Condensation Motion, JCMNS 2 (2009), pp. 33–44, one-dimensional model"
+    ],
+    "be": [
+      "https://nucldata.tunl.duke.edu/nucldata/ourpubs/08_2004.pdf",
+      "D. R. Tilley et al. · Energy levels of light nuclei A = 8, 9, 10, Nuclear Physics A 745 (2004), ⁸Be, α + α threshold"
+    ],
+    "beta": [
+      "https://doi.org/10.1016/j.physletb.2026.140791",
+      "D. Fernández Ruiz et al. · First determination of the isospin mixing in the ⁸Be 2⁺ doublet via ⁸B beta decay, Physics Letters B 880 (2026), 140791, Fig. 1 and coincidence analysis"
+    ],
+    "fu": [
+      "https://doi.org/10.7538/yzk.2025.youxian.0049",
+      "L. Fu et al. · Identification for Ground-state ⁸Be in ¹²C + ²⁰⁹Bi Reaction Based on Kinematic Reconstruction, Atomic Energy Science and Technology 59 (2025), pp. 2393–2399, abstract"
+    ]
+  },
+  "figures": {
+    "mbPaths": {
+      "kind": "diagram",
+      "title": [
+        "同じ始点と終点、違う経路",
+        "Two routes with the same endpoints"
+      ],
+      "caption": [
+        "青緑は重水素核、紫はヘリウム4の核。光などは省略。",
+        "Teal denotes deuterons and purple denotes helium-4 nuclei. Other energy carriers are omitted."
+      ],
+      "refs": "mass products"
+    },
+    "mbTetra": {
+      "kind": "diagram",
+      "title": [
+        "二本の分子軸と六本の辺",
+        "Two molecular axes and six edges"
+      ],
+      "caption": [
+        "太線は分子軸、z は中点間距離。",
+        "Projection of a regular tetrahedron. The two bold edges are molecular axes, with midpoints separated by z."
+      ],
+      "refs": "tsc motion"
+    },
+    "mbArrival": {
+      "kind": "diagram",
+      "title": [
+        "二分子がそろうまでの時間",
+        "Will a second molecule arrive in time?"
+      ],
+      "caption": [
+        "色の帯は最初の分子が表面に残る時間。向きの条件は省いた。",
+        "The colored interval is the first molecule’s residence time. Orientation constraints are omitted."
+      ],
+      "refs": "tsc"
+    },
+    "mbLevel": {
+      "kind": "diagram",
+      "title": [
+        "二つに分かれる前に何を放出するか",
+        "What leaves before breakup?"
+      ],
+      "caption": [
+        "二個のアルファ粒子を基準にしたエネルギー。準位の間隔は模式的。",
+        "Energies relative to two separated alpha particles. Level spacings are schematic."
+      ],
+      "refs": "mass products be beta"
+    },
+    "mbPair": {
+      "kind": "diagram",
+      "title": [
+        "角度で変わる相対エネルギー",
+        "The opening angle matters"
+      ],
+      "caption": [
+        "ともに一個1 MeVの場合。二本の矢印は粒子の進行方向を表す。",
+        "Each particle has 1 MeV. Arrows indicate directions of motion."
+      ],
+      "refs": "fu beta"
+    }
+  }
+}

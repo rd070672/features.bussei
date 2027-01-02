@@ -2371,7 +2371,47 @@ function phSteps(c){
  label(160,55,'hν',warm,17)+label(374,94,'hν',warm,17)+
  label(109,246,'Eγ = E₀ + hν',purple,18)+label(321,246,'Eγ = E₀ − hν',purple,18)
 }
+function mbPaths(c){
+ const d=(x,y)=>dot(x,y,12,sea)+label(x,y+5,'d','white',14)
+ const helium=(x,y)=>dot(x,y,19,purple)+label(x,y+6,'α','white',19)
+ return label(105,27,c('二個ずつ','Two at a time'))+label(322,27,c('四個一緒','All four at once'))+
+ series(2,j=>{const x=58+94*j;return d(x-15,65)+d(x+15,65)+arrow(x,90,x,170)+helium(x,202)})+
+ series(4,j=>d(271+34*j,65))+arrow(322,87,322,112)+box(278,117,88,37,pale)+label(322,143,'⁸Be*',navy,21)+
+ arrow(301,156,281,181)+arrow(343,156,363,181)+helium(275,202)+helium(369,202)+
+ label(105,253,'47.69 MeV')+label(322,253,'47.69 MeV')
+}
+function mbTetra(c){
+ const P=[[73,57],[219,95],[227,209],[65,243]]
+ return series(2,j=>series(2,k=>line(...P[j],...P[k+2],navy,2,!j&&!k?guide:'')))+
+ line(...P[0],...P[1],sea,7)+line(...P[2],...P[3],purple,7)+
+ line(146,76,146,226,warm,3,guide)+series(4,j=>dot(...P[j],12,j<2?sea:purple))+
+ dot(146,76,5,warm)+dot(146,226,5,warm)+label(145,49,'a',sea,20)+label(162,120,'z',warm,20)+
+ label(337,43,c('正面から','End view'))+line(277,153,397,153,sea,6)+line(337,93,337,213,purple,6)+
+ series(2,j=>dot(277+120*j,153,10,sea)+dot(337,93+120*j,10,purple))+
+ label(336,250,c('投影角 90°','90° in projection'),navy,15)
+}
+function mbArrival(c){
+ return series(2,j=>{const y=86+118*j,x=j?343:201
+ return label(209,y-53,j?c('先に解離','Dissociation first'):c('解離する前に到着','Arrival before breakup'))+
+ box(60,y-22,202,44,'#c2e5df',4)+label(120,y+6,'τ',sea,22)+arrow(30,y+23,400,y+23)+
+ line(262,y-34,262,y+28,navy,1.5,guide)+arrow(x,y-37,x,y+12,warm,3)+label(x+26,y-18,'D₂',warm)})+
+ label(374,258,c('時間','Time'))
+}
+function mbLevel(c){
+ const level=(y,v,t)=>line(134,y,406,y,navy,2)+label(67,y+5,v,navy,16)+label(265,y-10,t,navy,16)
+ return level(46,'47.69 MeV','⁸Be*')+level(202,'91.84 keV',c('⁸Be 基底状態','⁸Be ground state'))+level(276,'0','α + α')+
+ arrow(157,51,157,271,sea,4)+arrow(368,51,368,196,warm,4)+arrow(368,208,368,271,sea,4)+
+ label(243,94,c('直接分裂','Direct breakup'),sea)+label(280,142,c('光子を放出','Photon emission'),warm)+label(304,234,c('分裂','Breakup'),sea)
+}
+function mbPair(c){
+ return series(2,j=>{const x=107+j*216,a=(j+1)*Math.PI/6,dx=Math.sin(a),dy=Math.cos(a)
+ return label(x,28,j?'120°':'60°')+arrow(x,161,x-103*dx,161-103*dy,sea,4)+arrow(x,161,x+103*dx,161-103*dy,sea,4)+
+ path('M'+(x-39*dx)+' '+(161-39*dy)+' A39 39 0 0 1 '+(x+39*dx)+' '+(161-39*dy),warm,2)+dot(x,161,8,navy)+
+ label(x,208,j?'1.5 MeV':'0.5 MeV',sea,19)})+label(216,251,c('相対エネルギー','Relative energy'))
+}
 const views={
+ mbPaths:[mbPaths,273],mbTetra:[mbTetra,282],mbArrival:[mbArrival,274],mbLevel:[mbLevel,299],mbPair:[mbPair,268],
+
  phChip:[phChip,299],phRecoilView:[phRecoilView,268],phComb:[phComb,302],phSteps:[phSteps,265],
 
  niScale:[niScale,263],niSplit:[niSplit,270],niMix:[niMix,249],niPockets:[niPockets,277],

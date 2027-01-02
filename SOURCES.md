@@ -2472,3 +2472,15 @@ Uₑ=100 eVの例は障壁透過の指数因子のみ。P(E)=exp[−√(986/E)]�
 - [F. Metzler, P. L. Hagelstein & S. Lu · Developing Phonon–Nuclear Coupling Experiments with Vibrating Plates and Radiation Detectors, JCMNS 24 (2017), pp. 98–113, abstract and vibration measurements](<https://jcmns.org/article/72439-developing-phonon-nuclear-coupling-experiments-with-vibrating-plates-and-radiation-detectors.pdf>)
 
 論文の図は転載せず模式図を作成。h×97.9 MHz = 404.88 neV、ドップラー速度8.43 mm/s。Fig. 3は一様な変位でJₙ(β)²、n=0,±1,±2を百分率小数一位に丸めた。反応エネルギーは2×1875.612945−3727.3794118 MeV、37 meVで割る。増強率の適用例は説明用の仮定。
+
+## 第8回 第5章　多体核反応モデルは何を説明できるか（2027-01-02確認）
+
+- [NIST · CODATA 2022, Planck constant in eV/Hz, speed of light, deuteron and alpha particle mass energy equivalents](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+- [A. Takahashi · Physics of Cold Fusion by TSC Theory, JCMNS 13 (2014), pp. 565–578, §§1–2, Figs. 1–4](<https://jcmns.org/article/72286.pdf>)
+- [A. Takahashi · Nuclear Products of Cold Fusion by TSC Theory, JCMNS 15 (2015), pp. 11–22, Fig. 5 and Table 2](<https://jcmns.org/article/72320-nuclear-products-of-cold-fusion-by-tsc-theory.pdf>)
+- [A. Takahashi · Dynamic Mechanism of TSC Condensation Motion, JCMNS 2 (2009), pp. 33–44, one-dimensional model](<https://jcmns.org/article/72113-dynamic-mechanism-of-tsc-condensation-motion.pdf>)
+- [D. R. Tilley et al. · Energy levels of light nuclei A = 8, 9, 10, Nuclear Physics A 745 (2004), ⁸Be, α + α threshold](<https://nucldata.tunl.duke.edu/nucldata/ourpubs/08_2004.pdf>)
+- [D. Fernández Ruiz et al. · First determination of the isospin mixing in the ⁸Be 2⁺ doublet via ⁸B beta decay, Physics Letters B 880 (2026), 140791, Fig. 1 and coincidence analysis](<https://doi.org/10.1016/j.physletb.2026.140791>)
+- [L. Fu et al. · Identification for Ground-state ⁸Be in ¹²C + ²⁰⁹Bi Reaction Based on Kinematic Reconstruction, Atomic Energy Science and Technology 59 (2025), pp. 2393–2399, abstract](<https://doi.org/10.7538/yzk.2025.youxian.0049>)
+
+図は独自作図。TSCは仮説、1.4 fsは初期条件付きの計算。Q=4×1875.612945−2×3727.3794118 MeV、励起はさらに0.09184 MeVを引く。47.693 MeV×1.602176634×10⁻¹³ J/MeVで1 Wを割り、分岐と検出確率の仮定を掛けた。Fig.5は等質量・非相対論、1 MeV×(1−cosθ)。
