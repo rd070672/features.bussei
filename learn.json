@@ -868,5 +868,10 @@
     ["fig-icNames","四つの講演で著者はどう重なるか。","Which of the four talks shared authors?"],
     ["fig-icOptics","赤外線で変わった発熱量の見積もり。","How did infrared measurements change the estimate?"],
     ["fig-icFlow","支持具からの放射を検算する方法。","How can we check the holder’s contribution?"]
+  ],
+  "cold-fusion/coulomb-barrier": [
+    ["fig-cbSites","金属中で重水素の席はどれほど離れているか。","How far apart are sites for deuterium in a metal?"],
+    ["fig-cbTurn","正電荷の反発で原子核が引き返す理由。","Why do two approaching nuclei turn back?"],
+    ["fig-cbFrames","入射エネルギーの半分が残るのはなぜか。","Why is only half the beam energy available for a head-on collision?"]
   ]
 }

@@ -2335,3 +2335,13 @@ ICCF-6印刷頁47–50の式1・表2・図5、54–58の2.4節・図3〜6を原�
 - [T. Itoh et al. (2022) · Optical observation of spontaneous heat bursts, JCMNS 36, 274–284, abstract and Fig. 3](<https://jcmns.org/article/72601.pdf>)
 
 ICCF27の第2セッションと各会議の名簿に基づく独自図表。参加人数132+37=169、発表44+35=79。2026年論文pp.68–69の式(2)と図5(a)を直接照合。10 Wは検算点で、合計22.914 W、支持具12.914 W。直前の係数を記載順で使うと36.773 W。原データの再解析ではない。資料の転載なし。
+
+## 第8回 第3章　原子核を隔てるクーロン障壁（2027-01-02確認）
+
+- [R. Finger, T. C. Hansen & H. Kohlmann (2022) · In situ neutron diffraction, J. Appl. Cryst. 55, 67–73, Table 2](<https://journals.iucr.org/j/issues/2022/01/00/tu5015/>)
+- [J. E. Worsham Jr., M. K. Wilkinson & C. G. Shull (1957) · Neutron diffraction of palladium–hydrogen and palladium–deuterium, abstract](<https://www.sciencedirect.com/science/article/pii/0022369757900331>)
+- [NIST · 2022 CODATA, deuteron rms charge radius, elementary charge, Boltzmann and fine-structure constants, ℏc](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+- [D. Boal, Simon Fraser University · PHYS 390, Lecture 18, pp. 1–2: Coulomb repulsion and turning points](<https://www.sfu.ca/~boal/390lecs/390lec18.pdf>)
+- [M. E. Karahadian et al. (2026) · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845, Fig. 2 and Methods: Beam-only runs](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/>)
+
+図は独自作成。Fingerらの表2の360 K、β相、格子定数4.03749 Åと4.04788 Å、重水素組成0.560と0.626を比較。格子間隔はa/√2。2022 CODATAのαℏc=1.43996455 MeV fm、kT=0.0310224 eV。古典的な正面衝突、遮蔽なし、250、1000、6500 eVでの距離を計算。5 fmは比較用、実測の閾値ではない。

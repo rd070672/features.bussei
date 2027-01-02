@@ -1,0 +1,214 @@
+{
+  "summary": [
+    "金属の隣り合う隙間に入った重水素は、核融合を起こせるほど近いのか。中性子回折で測った結晶を手掛かりに、原子核の間隔を測り直す。",
+    "Can deuterons on neighbouring sites in a metal fuse? A neutron diffraction experiment lets us compare their spacing with the scale of a nucleus."
+  ],
+  "ja": [
+    "## 隣り合う二つの席",
+    "パラジウムに重水素をたくさん詰め込む。初めは空席が目立っていたのに、やがて隣り合う二つの席がともに埋まるようになる。ここでいう席とは、金属原子の並びの隙間にあって、重水素がとどまりやすい場所のことだ。隣り合った二つの重水素は、もう核融合を起こせるほど近くにいるのだろうか。",
+    "この問いには、二通りの物差しが要る。結晶の中で隣を探すなら、原子が並ぶ間隔を測ればよい。核融合を考えるなら、原子の中心にある小さな原子核が、互いにどこまで近づけるかを知りたい。どちらも同じ重水素の話なのに、物差しを持ち替えると、隣の席はずいぶん遠くなる。",
+    "出発点にするのは、フランスのラウエ・ランジュバン研究所で行われた中性子回折の実験だ。ラファエル・フィンガーらは、サファイアの容器の中にパラジウムの粉末を入れ、重水素ガスの圧力を変えながら中性子を当てた。目的は、気体と反応している最中の結晶構造を調べるための容器の性能を確かめることだった。核融合を探す実験ではない。{cell}",
+    "粉末を構成する小さな結晶の中では、パラジウム原子が規則正しく並ぶ。その繰り返しを、立方体の模型で見てみよう。八つの頂点と六つの面の中心にパラジウムを置く。立方体の真ん中に目を移すと、その点は六つの面の中心から等距離にある。ここが重水素の席の一つだ。{cell old}",
+    "@cbSites",
+    "六つの面の中心を線で結べば正八面体ができるので、その真ん中を八面体位置と呼ぶ。立方体の辺の中点も、隣の立方体まで含めて見れば、同じように六つのパラジウムに囲まれている。中心の席に最も近いのは、十二本の辺の中点にある席だ。{old cell}",
+    "立方体の一辺の長さを格子定数といい、ここではaと書く。中心から一つの辺の中点へ行くには、直交する二つの方向へそれぞれ一辺の半分だけ進めばよい。直線距離dは、この二つの長さを直角三角形の二辺とする斜辺の長さになる。",
+    "=cbSpacing",
+    "温度が360 K、重水素ガスの圧力が2.0 MPaのとき、重水素を多く含むβ相の格子定数は4.04788 Åで、報告された標準不確かさは0.00009 Åだった。1 Åは百億分の一メートルである。これを使うと、隣り合う席の間隔は約2.86 Å、ナノメートルでいえば0.286 nmになる。{cell}",
+    "## 回折の数字が教えてくれないこと",
+    "金属の中の重水素のように軽い元素の位置を、なぜ中性子で調べるのだろう。通常のX線回折では主に電子がX線を散乱するので、電子の多いパラジウムに比べて水素は見えにくい。中性子は原子核によっても散乱され、その強さは電子の数に比例しない。しかも重水素を使うと、軽水素に比べて、規則的な並びを調べる際の背景となる散乱が少ない。{cell old}",
+    "研究者は、どの方向にどれだけの中性子が散乱されたかを測り、原子の位置や席の埋まり具合を変えて計算した回折パターンと比べる。実測されたパターン全体に合うように結晶構造のパラメーターを調整する方法をリートベルト解析という。先ほどの格子定数も、この解析で得られた値だ。{cell}",
+    "同じ条件でパラジウム一原子当たりの重水素の数は0.626と求められた。八面体位置はパラジウムの原子数と同じだけあるから、そこだけを使う模型なら、席の約63％が埋まっていることになる。ところが、隣り合う特定の二席に同時に重水素がいる確率まで、これで決まったわけではない。{cell}",
+    "例えば、どの席も隣とは無関係に埋まると仮定すれば、指定した二席がともに埋まる確率は0.626の二乗で約39％になる。隣が埋まると入りにくくなるなら、それより小さい。重水素が集まって入りやすい場所があれば、逆に大きくなることもある。平均の濃度が同じでも、近くにいる相手の数は違い得る。",
+    "では圧力を上げて、もっと席を埋めたらどうなるか。同じ実験で圧力が0.25 MPaのとき、β相の重水素の数はパラジウム一原子当たり0.560、格子定数は4.03749 Åだった。圧力を2.0 MPaに上げると、β相の重水素の数は約12％増えたのに、席の間隔は縮まるどころか約0.26％広がった。重水素を取り込むにつれて金属の格子も膨らんだのだ。{cell}",
+    "低い方の圧力では、重水素の少ないα相も同時に観測されている。ここで比べたのは、結晶全体で平均した重水素の量ではなく、回折で区別できたβ相の中の値どうしである。どちらの相がどれだけあるかという問題と、一つの相の席がどれほど埋まるかという問題は分けておきたい。{cell}",
+    "そして、たまたま二席が埋まったとしても、2.86 Åは結晶の平均構造から計算した席の間隔だ。二つの原子核が振動する間に最も近づいた距離を測った値ではない。ごく短い間だけ起こる接近を論じるには、平均位置から離れたときにどんな力が働くのかを考えなければならない。",
+    "## 原子核の大きさで測り直す",
+    "重水素の原子核は、陽子一個と中性子一個からなる。陽子が正の電荷をもち、中性子の電荷の総和はゼロなので、全体で電気素量一個分の正電荷をもつ。この電荷が核の中でどれほど広がっているかを表す長さの一つに、電荷半径がある。重水素の原子核では約2.13 fmだ。{constants}",
+    "フェムトメートルと読むこの単位は、メートルの千兆分の一である。先ほどの席の間隔を同じ単位に直すと約28万6000 fmになる。隣に座った二つの原子核の中心間に、電荷半径の約13万倍もの長さがある。原子核一個の電荷半径を1 cmに拡大した模型なら、隣の原子核の中心は約1.35 km先だ。{cell constants}",
+    "@cbScale",
+    "ここでいう半径は、電荷が中心からどれだけ離れて分布するかを、距離の二乗の平均から求めたものだ。硬い球の表面までの距離ではない。二つの電荷半径を足したところで、急に電気の反発が消え、核融合が始まるわけでもない。原子核をつくる陽子や中性子の間に働く核力は、電気の力と違って、ごく短い距離にしか届かない。{constants barrier}",
+    "そこで、原子核の中心どうしが数フェムトメートルまで近づくとはどれほどのことか、目安として5 fmを選んでみよう。結晶中の隣の席からは、距離をおよそ5万7000分の一に縮める必要がある。5 fmは大小を比べるために選んだ距離で、反応の起こる境界を測定した値ではない。",
+    "## 近づくにつれて高くなる坂",
+    "二つの重水素の原子核を、金属から取り出して真空の遠く離れた場所に置く。電子も周囲の原子も取り去ってある。ここから二つの正電荷を近づけるには、反発する力に逆らって仕事をしなければならない。した仕事は、二つの電荷の配置に応じた位置エネルギーとして蓄えられる。",
+    "核どうしの距離をrとし、無限に離れたところをエネルギーのゼロにとる。二つの電荷を点とみなし、核力を無視できる範囲では、電気的な位置エネルギーVは次の式で表せる。eは電気素量、ε₀は真空の誘電率である。{barrier constants}",
+    "=cbPotential",
+    "クーロンの法則で習う力は距離の二乗に反比例するが、位置エネルギーは距離の一乗に反比例する。近づけるときに必要な仕事は、場所によって変わる力を、移動する距離にわたって足し合わせたものだからだ。距離を半分にすると、反発力は四倍になり、位置エネルギーは二倍になる。",
+    "@cbTurn",
+    "原子核の距離をfmで、エネルギーを百万電子ボルト、すなわちMeVで表すと、式の分子と分母の定数をまとめた係数は約1.44 MeV fmになる。例えば100 fmでは1.44を100で割って0.0144 MeV、つまり14.4 keV。10 fmまで近づくと144 keVに上がる。最後のわずかな距離を詰めるのに多くの仕事が要る。{constants barrier}",
+    "5 fmまで電気の項だけを延ばせば288 keVになる。ここまで来ると原子核の内部構造や核力を無視した計算で反応の全体は描けない。それでも、遠くから入ってくる粒子の前にどれほど高い坂が立ちはだかるかは見当がつく。正電荷どうしの反発がつくるこの坂を、クーロン障壁という。{barrier}",
+    "結晶構造を測った360 Kでは、ボルツマン定数に温度を掛けた熱運動のエネルギーの目安は約0.031 eVだ。288 keVを電子ボルトに直して比べると、約930万倍の開きがある。熱運動には分布があり、金属に束縛された重水素には量子力学的な揺らぎもある。0.031 eVがすべての原子核の運動エネルギーだという意味ではない。{constants cell}",
+    "## 加速したエネルギーの半分はどこへ行くか",
+    "今度は、静止している重水素の原子核を狙って、同じ質量の原子核を真正面から飛ばす。十分遠くでの入射速度をvとしよう。標的も自由に動けるなら、二つが近づいて反発し、入射した方が減速するにつれて、止まっていた方も前へ動き始める。二つが最も近づいた瞬間、実験室から見ると両方とも止まっているのだろうか。",
+    "@cbFrames",
+    "外から力が働かないので、二粒子を合わせた運動量は変わらない。最接近の瞬間には二つの速度が等しくなり、どちらも初めの速度の半分で前へ進んでいる。速さが半分になった粒子の運動エネルギーは元の四分の一。それが二個あるから、初めの運動エネルギーの半分は、二粒子が一緒に前へ進むための分として残る。",
+    "この共通の動きを差し引くには、二つの原子核の重心と一緒に動きながら見ればよい。そこでは、遠くで二つが左右から同じ速さで向かってきて、最接近の瞬間にそろって静止する。電気の坂を上るのに使えるのは、この重心系で数えた運動エネルギーEである。実験室での入射エネルギーをKと書くと、次の関係になる。{beam}",
+    "=cbHalf",
+    "これは、標的が初めに静止し、二つの質量が等しく、速さが光速に比べて十分小さい場合の関係だ。パラジウムの板に重水素を当てる実験でも、核融合の相手が板の中の重水素なら、相手の質量にパラジウム原子の質量を入れるわけではない。板全体を相手にする衝突とは区別が必要だ。{beam}",
+    "## 折り返すはずの場所",
+    "電子のない二つの原子核が正面から近づく古典力学の問題に戻ろう。初めに持っていた重心系の運動エネルギーがすべて電気の位置エネルギーに変わったところで、距離はそれ以上縮まらない。そこが折り返し点だ。距離をfmで求めるなら、1.44 MeV fmを重心系のエネルギーで割ればよい。ただしエネルギーの単位もMeVにそろえておく。入射の向きが中心からずれていれば、横向きの運動も残るので、同じエネルギーでも、さらに遠くで折り返す。{barrier}",
+    "@cbEnergies",
+    "例えば、重心系で250 eVなら、折り返し点は約5760 fmになる。結晶中の隣の席の間隔に比べれば約50分の一まで接近できる計算だが、5 fmを基準にすればまだ千倍以上も遠い。重心系で6.5 keVに上げても、約222 fmで引き返す。{barrier beam}",
+    "この二つのエネルギーは、2026年にカリフォルニア大学デービス校とローレンス・バークレー国立研究所の研究者らが発表した実験に登場する。金属に重水素イオンを打ち込み、核反応で出る陽子の測定を重心系で0.25 keVまで行った。6.5 keVは、各材料で反応の収率を比較するときに基準としたエネルギーだ。{beam}",
+    "計算した折り返し点を、金属の表面からイオンが潜り込んだ深さと取り違えてはいけない。深さは入射した粒子が電子や原子にエネルギーを渡しながら金属の中を進んだ距離である。ここで計算した折り返し点は、一度の出会いで二つの原子核の中心がどこまで近づくかという、別の距離を表す。{beam}",
+    "しかも金属中には電子がいる。結晶の席の間隔にまで真空の式を当てはめると約5 eVになるが、これを重水素が隣の席に移るために必要なエネルギーとして使うことはできない。電子の分布も周囲の金属原子の位置も変わるからだ。裸の原子核についての計算は、周囲の物質の効果を考えるための比較の基準なのである。{cell beam}",
+    "隣に相手が増えることと、出会った相手と核融合を起こすことは違う。前者は結晶の席が埋まる様子から考えられる。後者には、古典力学なら遠くで引き返すはずの粒子が、なぜ障壁の内側に届くことがあるのかという問いが残る。その答えを探すには、粒子の軌道を一本の線で追う代わりに、波としての広がりを調べる必要がある。"
+  ],
+  "en": [
+    "## Neighbouring sites in a crystal",
+    "Load palladium with deuterium. At first many sites are empty. As the metal takes up more deuterium, more neighbours sit side by side. A site here is a favourable position for deuterium in the space between metal atoms. Are two deuterium nuclei on adjacent sites now close enough to fuse?",
+    "We need two rulers to answer that question. To find a neighbour in a crystal, we measure the spacing of the atomic arrangement. For fusion, we want to know how closely the tiny nuclei at the centres of the atoms can approach one another. On the second ruler, the site next door turns out to be a long way off.",
+    "Our starting point is a neutron diffraction experiment at the Institut Laue–Langevin in France. Raphael Finger and colleagues placed palladium powder inside a sapphire vessel and directed neutrons at it as they varied the pressure of deuterium gas. They were testing the performance of a cell for studying crystal structures during reactions with a gas. They were not looking for fusion.{cell}",
+    "Within the small crystals that make up the powder, palladium atoms form a regular array. Picture one repeating unit as a cube. Place palladium atoms at its eight corners and at the centres of its six faces. The centre of the cube is equally far from all six face centres. It is one possible site for deuterium.{cell old}",
+    "@cbSites",
+    "Joining the six face centres gives a regular octahedron, hence the name octahedral site for the point inside it. Include the surrounding cubes and the midpoint of each edge also has six palladium neighbours arranged in the same way. The nearest sites to the centre of the cube are at the midpoints of its twelve edges.{old cell}",
+    "Call the edge length of the cube the lattice parameter a. To get from the centre to the midpoint of an edge, go half an edge length in each of two perpendicular directions. The straight-line distance d is the hypotenuse of a right triangle with these two legs.",
+    "=cbSpacing",
+    "At 360 K and a deuterium pressure of 2.0 MPa, the lattice parameter of the deuterium-rich β phase was 4.04788 Å, with a reported standard uncertainty of 0.00009 Å. An ångström is one ten-billionth of a metre. The nearest sites are therefore about 2.86 Å, or 0.286 nm, apart.{cell}",
+    "## What diffraction leaves open",
+    "Why use neutrons to locate a light element in a metal? Ordinary X-ray diffraction relies mainly on scattering by electrons. Hydrogen is hard to see against the many electrons of palladium. Neutrons scatter from nuclei, and the strength of that scattering is not proportional to the number of electrons. Deuterium also produces less incoherent background than ordinary hydrogen, making the regular array easier to study.{cell old}",
+    "The researchers measured how strongly the neutrons scattered in different directions. They compared the result with patterns calculated for different atomic positions and site occupancies. Adjusting the structural parameters to fit the whole measured pattern is called Rietveld refinement. This is how they obtained the lattice parameter above.{cell}",
+    "Under the same conditions the researchers found 0.626 deuterium atoms per palladium atom. There are as many octahedral sites as palladium atoms, so in a model with only these sites about 63% are occupied. That number alone does not tell us the probability that two specific neighbours are occupied at the same instant.{cell}",
+    "If each site fills independently of its neighbours, the probability that a given pair is occupied is 0.626 squared, or about 39%. If an occupied site makes it harder to fill the one next door, the probability is lower. It can be higher if deuterium favours clusters. The same mean concentration can give different numbers of close neighbours.",
+    "What happens if we raise the pressure to fill more sites? At 0.25 MPa the same experiment gave 0.560 deuterium atoms per palladium atom in the β phase and a lattice parameter of 4.03749 Å. Raising the pressure to 2.0 MPa increased the deuterium content of that phase by about 12%. Yet instead of shrinking, the distance between sites grew by about 0.26%. The lattice expanded as it absorbed deuterium.{cell}",
+    "At the lower pressure the researchers also observed a deuterium-poor α phase. We have compared values within the β phase resolved by diffraction, not averages over all the crystals. How much of each phase is present is a separate question from how full the sites are within either phase.{cell}",
+    "Even when both sites are occupied, 2.86 Å is a spacing calculated from the average structure. It is not a measurement of the closest approach of two vibrating nuclei. To understand brief excursions towards one another, we have to ask what forces act as the nuclei move away from their mean positions.",
+    "## Measuring in nuclear units",
+    "A deuterium nucleus, or deuteron, contains a proton and a neutron. The proton carries positive charge and the neutron has zero net charge, giving the deuteron one positive elementary charge. One measure of the spread of this charge inside the nucleus is the charge radius. For the deuteron it is about 2.13 fm.{constants}",
+    "A femtometre is one quadrillionth of a metre. The nearest sites are about 286,000 fm apart in these units. That puts the two centres roughly 130,000 charge radii apart. On a scale where the charge radius is 1 cm, the centre of the next deuteron would be about 1.35 km away.{cell constants}",
+    "@cbScale",
+    "This radius is the square root of the mean squared distance of charge from the centre. It is not the outer edge of a hard sphere. At a separation of twice the charge radius, electrical repulsion does not suddenly disappear and fusion begin. Unlike the electric force, the nuclear force between the protons and neutrons that make up nuclei has a very short range.{constants barrier}",
+    "To see what it would take to bring the centres within a few femtometres, choose 5 fm as a reference. The distance would have to shrink by a factor of about 57,000 from that between neighbouring sites. We picked 5 fm to compare scales. It is not a measured threshold for a reaction.",
+    "## A steeper climb at short range",
+    "Imagine removing two deuterons from the metal and placing them far apart in a vacuum. There are no electrons or surrounding atoms. Bringing the two positive charges closer takes work against their repulsion. That work is stored as potential energy in the arrangement of the charges.",
+    "Let r be the distance between the nuclei and take the energy at infinite separation to be zero. Where we can treat the charges as points and neglect the nuclear force, the electrical potential energy V takes the following form. Here e is the elementary charge and ε₀ the vacuum permittivity.{barrier constants}",
+    "=cbPotential",
+    "The force in Coulomb’s law varies as the inverse square of distance, but the potential energy varies as the inverse first power. Work is the integral of the changing force over the distance moved. Halving the separation quadruples the repulsive force and doubles the potential energy.",
+    "@cbTurn",
+    "With distances in fm and energies in millions of electronvolts, or MeV, the constants in the equation combine to give about 1.44 MeV fm. At 100 fm, dividing 1.44 by 100 gives 0.0144 MeV, or 14.4 keV. At 10 fm the energy rises to 144 keV. Covering the last small stretch takes a great deal of work.{constants barrier}",
+    "Extending just the electric term to 5 fm gives 288 keV. At these distances a calculation ignoring nuclear structure and the nuclear force cannot describe the whole reaction. It does tell us the scale of the climb facing a particle coming from far away. This rise in energy due to repulsion between positive charges is called the Coulomb barrier.{barrier}",
+    "At the diffraction temperature of 360 K, Boltzmann’s constant times temperature gives a thermal energy scale of about 0.031 eV. Converting 288 keV to electronvolts reveals a factor of about 9.3 million between the two energies. Thermal motion has a distribution, and deuterium bound in a metal also undergoes quantum fluctuations. Not every nucleus has a kinetic energy of 0.031 eV.{constants cell}",
+    "## Where does half the beam energy go?",
+    "Now aim a deuteron straight at a stationary deuteron of the same mass. Let the incoming speed far from the target be v. If the target is free to move, the repulsion slows the projectile and sets the target in motion. Are both at rest in the laboratory at their closest approach?",
+    "@cbFrames",
+    "In the absence of external forces the total momentum is constant. At closest approach the particles have equal velocities, both moving forward at half the original speed. A particle at half the speed has a quarter of the original kinetic energy. With two such particles, half the original kinetic energy remains as kinetic energy of the pair’s common motion.",
+    "To subtract this common motion, travel with the centre of mass of the pair. In that frame the two nuclei approach from opposite directions at equal speeds and stop together at closest approach. The energy available to climb the electric barrier is the kinetic energy E in this frame at large separation. In terms of the incident energy K measured in the laboratory, it is{beam}",
+    "=cbHalf",
+    "This relation assumes an initially stationary target, equal masses and speeds well below the speed of light. In an experiment directing deuterons at a palladium foil, if the fusion partner is a deuteron inside the foil, the target mass in this calculation is not that of a palladium atom. Nor is the collision with the foil as a whole.{beam}",
+    "## Where the particles would turn back",
+    "Return to the classical head-on collision of two bare nuclei. Once all the initial kinetic energy in the centre-of-mass frame has become electrical potential energy, the separation stops shrinking. This is the turning point. To get the distance in fm, divide 1.44 MeV fm by the centre-of-mass energy expressed in MeV. In an off-centre encounter some transverse motion remains, so the particles turn back further apart at the same energy.{barrier}",
+    "@cbEnergies",
+    "At a centre-of-mass energy of 250 eV the turning point is about 5,760 fm. The particles can approach to about one fiftieth of the distance between neighbouring sites and yet still be over a thousand times further apart than our 5 fm reference. Even at 6.5 keV in the centre-of-mass frame they would turn back at about 222 fm.{barrier beam}",
+    "Both energies appear in a 2026 paper by researchers at the University of California, Davis, and Lawrence Berkeley National Laboratory. They directed deuterium ions into metals and measured protons from nuclear reactions down to a centre-of-mass energy of 0.25 keV. They used 6.5 keV as the reference energy for comparing reaction yields within each material.{beam}",
+    "The calculated turning point is not the depth an ion penetrates below the metal surface. Depth concerns the ion’s progress into the metal as it loses energy to electrons and atoms. The turning point describes the separation of two nuclear centres in a single encounter.{beam}",
+    "Metals also contain electrons. Extending the vacuum formula out to the separation of the crystal sites gives about 5 eV. This is not the energy required for deuterium to hop to the next site. Both the electron distribution and the positions of nearby metal atoms can change. The bare-nucleus calculation gives a baseline for studying the effects of the surrounding material.{cell beam}",
+    "Having more neighbours and fusing with a neighbour are different matters. The first depends on the occupancy of the crystal sites. The second leaves us with a puzzle: how can a particle that should turn back far away in classical mechanics ever reach the inside of the barrier? To answer that, we have to look beyond a single trajectory and examine how the particle spreads out as a wave."
+  ],
+  "sources": {
+    "cell": [
+      "https://journals.iucr.org/j/issues/2022/01/00/tu5015/",
+      "R. Finger, T. C. Hansen & H. Kohlmann (2022) · In situ neutron diffraction, J. Appl. Cryst. 55, 67–73, Table 2"
+    ],
+    "old": [
+      "https://www.sciencedirect.com/science/article/pii/0022369757900331",
+      "J. E. Worsham Jr., M. K. Wilkinson & C. G. Shull (1957) · Neutron diffraction of palladium–hydrogen and palladium–deuterium, abstract"
+    ],
+    "constants": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · 2022 CODATA, deuteron rms charge radius, elementary charge, Boltzmann and fine-structure constants, ℏc"
+    ],
+    "barrier": [
+      "https://www.sfu.ca/~boal/390lecs/390lec18.pdf",
+      "D. Boal, Simon Fraser University · PHYS 390, Lecture 18, pp. 1–2: Coulomb repulsion and turning points"
+    ],
+    "beam": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/",
+      "M. E. Karahadian et al. (2026) · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845, Fig. 2 and Methods: Beam-only runs"
+    ]
+  },
+  "figures": {
+    "cbSites": {
+      "kind": "diagram",
+      "title": [
+        "立方体の中心と辺の中点",
+        "From the centre to an edge"
+      ],
+      "caption": [
+        "左は六つのパラジウム原子に囲まれた席。右は立方体の高さの半分で切った断面。緑は重水素の入る位置で、占有を仮定しない。",
+        "Left: a site surrounded by six palladium atoms. Right: a cut halfway up the cube. Green marks possible sites, not actual occupancies."
+      ],
+      "refs": "cell old"
+    },
+    "cbScale": {
+      "kind": "diagram",
+      "title": [
+        "隣の席と核の大きさを比べる",
+        "Site spacing and nuclear size"
+      ],
+      "caption": [
+        "長さの目盛りは一段ごとに10倍。電荷半径は重水素の原子核の値。席の間隔は360 K、2.0 MPaでのβ相。",
+        "Each interval represents a factor of ten. The charge radius is for a deuteron; the spacing is for the β phase at 360 K and 2.0 MPa."
+      ],
+      "refs": "cell constants"
+    },
+    "cbTurn": {
+      "kind": "diagram",
+      "title": [
+        "反発で運動が反転するまで",
+        "How repulsion reverses the motion"
+      ],
+      "caption": [
+        "重心とともに動く視点で見た正面衝突。緑の矢印は速度、橙の矢印は反発力。最接近時にも力は働く。",
+        "Head-on encounter in the centre-of-mass frame. Green arrows show velocity; orange arrows show repulsion. The force remains at closest approach."
+      ],
+      "refs": "barrier"
+    },
+    "cbFrames": {
+      "kind": "diagram",
+      "title": [
+        "同じ衝突を二つの視点で見る",
+        "One collision in two frames"
+      ],
+      "caption": [
+        "青は入射側、緑は標的。上は実験室、下は重心とともに動く視点。矢印は速度を表す。",
+        "Blue: projectile. Green: target. Velocity arrows in the laboratory above and in the centre-of-mass frame below."
+      ],
+      "refs": "beam barrier"
+    },
+    "cbEnergies": {
+      "kind": "table",
+      "title": [
+        "重心系のエネルギーと最接近距離",
+        "Energy and closest approach"
+      ],
+      "args": [
+        [
+          "入射 K|Beam K",
+          "重心系 E|Relative E",
+          "距離|Separation"
+        ],
+        [
+          [
+            "0.50 keV",
+            "0.25 keV",
+            "5,760 fm"
+          ],
+          [
+            "2.0 keV",
+            "1.0 keV",
+            "1,440 fm"
+          ],
+          [
+            "13 keV",
+            "6.5 keV",
+            "222 fm"
+          ]
+        ]
+      ],
+      "caption": [
+        "静止した重水素の原子核に同種の粒子を当てると仮定した古典計算。金属中での飛程の測定値ではない。",
+        "Classical calculation for deuterons striking stationary deuterons head-on, not measured ranges in a metal."
+      ],
+      "refs": "constants barrier beam"
+    }
+  }
+}

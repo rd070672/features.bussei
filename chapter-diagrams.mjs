@@ -2005,7 +2005,48 @@ function iccfHeatPaths(c){
  arrow(203,262,203,214)+label(203,285,c('電力 P','Input P'),navy,18)+
  path('M24 231V136H42',warm,3,guide)+arrow(31,136,43,136,warm)+label(64,255,'ΔP ?',warm,19)
 }
+function coulombSites(c){
+ const pd=(x,y)=>dot(x,y,15,'#9bb6cc')+label(x,y+5,'Pd',navy,14)
+ const seat=(x,y)=>dot(x,y,11,sea)+dot(x,y,4,'white')
+ const rim=[[37,101],[151,87],[177,155],[63,169]]
+ return label(103,25,c('八面体位置','Octahedral site'))+label(324,25,c('中央の断面','Midplane'))+
+ path('M37 101L151 87L177 155L63 169Z',navy,2)+rim.map(([x,y])=>line(x,y,107,47,navy,1.6)+line(x,y,107,209,navy,1.6)).join('')+
+ line(107,47,107,209,sea,2,guide)+rim.map(([x,y])=>pd(x,y)).join('')+pd(107,47)+pd(107,209)+seat(107,127)+
+ path('M249 56h148v148H249Z',navy,2.5)+line(249,130,323,130,navy,2,guide)+line(249,56,249,130,navy,2)+
+ line(249,56,323,130,warm,4)+label(296,86,'d',warm,20)+label(288,153,'a/2')+
+ [[323,56],[249,130],[397,130],[323,204]].map(([x,y])=>pd(x,y)).join('')+
+ [[249,56],[397,56],[249,204],[397,204],[323,130]].map(([x,y])=>seat(x,y)).join('')+
+ line(249,233,397,233)+line(249,227,249,239)+line(397,227,397,239)+label(323,253,'a')+label(109,253,c('六つの隣接原子','Six neighbours'))
+}
+function coulombScale(c){
+ const x=v=>32+60*Math.log10(v),r=x(2.12778),t=x(5),d=x(286228)
+ return line(32,123,392,123,navy,3)+series(7,j=>line(32+j*60,113,32+j*60,133)+label(32+j*60,153,['1','10','10²','10³','10⁴','10⁵','10⁶'][j]))+
+ label(385,177,'fm')+path('M'+r+' 123V42H88',purple,2.5)+dot(r,123,6,purple)+label(96,47,c('電荷半径  2.13 fm','Charge radius  2.13 fm'),purple,16,'start')+
+ path('M'+t+' 123V193H97',warm,2.5)+dot(t,123,6,warm)+label(105,199,c('比較の目安  5 fm','Reference  5 fm'),warm,16,'start')+
+ path('M'+d+' 123V77H330',sea,2.5)+dot(d,123,6,sea)+label(321,82,c('席の間隔  286,000 fm','Site spacing  286,000 fm'),sea,16,'end')
+}
+function coulombTurn(c){
+ const pair=(y,space,j)=>series(2,k=>{
+  const dir=k?1:-1,x=256+dir*space
+  return dot(x,y,17,navy)+label(x,y+6,'+', 'white',21)+arrow(x+dir*20,y,x+dir*(j===1?94:42),y,warm,3)+
+  (j===1?'':arrow(x,y-25,x+dir*(j===0?-53:53),y-25,sea,3.5))
+ })
+ return [c('接近','Inward'),c('最接近','Closest'),c('離れる','Outward')].map((s,j)=>label(53,59+j*87,s,navy,16)+pair(53+j*87,j===1?32:103,j)).join('')+
+ line(15,88,415,88,navy,1,guide)+line(15,175,415,175,navy,1,guide)+label(256,115,'v = 0',sea)
+}
+function coulombFrames(c){
+ const nucleus=(x,y,col)=>dot(x,y,15,col)+label(x,y+5,'D','white')
+ const speed=(x,y,k,col)=>arrow(x,y-24,x+k*32,y-24,col,3)+label(x+k*16,y-35,k===2?'v':'v/2',col)
+ return label(107,24,c('入射前','Incoming'))+label(316,24,c('最接近','Closest approach'))+line(210,33,210,310,navy,1,guide)+
+ box(9,36,189,28)+label(103,56,c('実験室','Laboratory'))+nucleus(40,119,navy)+nucleus(158,119,sea)+speed(40,119,2,navy)+
+ nucleus(299,119,navy)+nucleus(357,119,sea)+speed(299,119,1,navy)+speed(357,119,1,sea)+
+ line(10,159,420,159,navy,1,guide)+box(9,173,189,28)+label(103,193,c('重心系','Centre of mass'))+
+ nucleus(40,262,navy)+nucleus(158,262,sea)+speed(40,262,1,navy)+speed(158,262,-1,sea)+nucleus(299,262,navy)+nucleus(357,262,sea)+label(328,228,'v₁ = v₂ = 0',purple)+
+ label(103,302,'E = K/2')+label(326,302,'V = K/2',warm)
+}
 const views={
+ cbSites:[coulombSites,272],cbScale:[coulombScale,218],cbTurn:[coulombTurn,265],cbFrames:[coulombFrames,320],
+
  icNames:[iccfBylines,303],icOptics:[iccfSpectrometer,287],icFlow:[iccfHeatPaths,303],
 
  termNucleus:[nihoniumFormation,303],termBeam:[thermalAndBeam,280],termLight:[neutronStages,384],

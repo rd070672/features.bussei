@@ -15,7 +15,7 @@ const resources=[
   ['ai-discovery/replication industry/calendering','review','/topic/2605/2026-05_EIS-RL-AutoREC','強化学習が解く電気化学インピーダンス分光の逆問題','Reinforcement Learning for Electrochemical Impedance Spectroscopy'],
   ['industry/carbonisation industry/electrode-drying','notes','/exp/xps','X線光電子分光法（XPS）の基礎','X-ray Photoelectron Spectroscopy'],
   ['industry/fibre-interface industry/delamination industry/cobalt-binder','notes','/data/fracture-mechanics','破壊力学　亀裂の力学から構造健全性評価まで','Fracture Mechanics and Structural Integrity'],
-  ['ai-discovery/phase-mixtures','notes','/exp/xrd-rietveld','粉末回折データのリートベルト解析','Rietveld Refinement of Powder Diffraction Data'],
+  ['cold-fusion/coulomb-barrier ai-discovery/phase-mixtures','notes','/exp/xrd-rietveld','粉末回折データのリートベルト解析','Rietveld Refinement of Powder Diffraction Data'],
   ['ai-discovery/atomic-order','tools','/tools/mae','結晶磁気異方性の計算','Calculating Magnetocrystalline Anisotropy'],
   ['memory/spike-timing memory/feram memory/ferroelectric-hafnia memory/dram industry/dielectric-layers','tools','/tools/crystal','結晶構造Viewer','Crystal Structure Viewer'],
   ['industry/cofiring','notes','/exp/tem','透過型電子顕微鏡（TEM）の基礎','Transmission Electron Microscopy'],
