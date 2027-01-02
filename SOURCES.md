@@ -2406,3 +2406,18 @@ GrahamのExpt. 1（pp. 212–213）のガス質量と針金質量から原子数
 - [C. Andersson (2025) · Data for hydrogenation of compressed nanoparticles, Zenodo v1](<https://zenodo.org/records/15553768>)
 
 Fingerらの表2を採用。図8説明の0.518と図9・表2の0.560の差は理由を推定せず感度を併記。格子体積比1.10374、1.540 Åと仮定した111の2θは39.921、38.577度。平均0.30は仮定。Narayanらの図1の時間列と動画解析による推移を模式化。D=2×10⁻¹² m²/s、L=43 nmでL²/(2D)=0.462 ms。光学測定のデータセットは発表と同じ一組。
+
+## 第8回 第4章　金属中の水素はどう量子拡散するのか（2027-01-02確認）
+
+- [T. Ozawa et al. (2025) · Observation of proton tunneling correlated with phonons and electrons in Pd, Science Advances 11, ady8495, Figs. 1–5](<https://doi.org/10.1126/sciadv.ady8495>)
+- [東京大学生産技術研究所（2025）見えない水素の動きを捉えた](<https://www.iis.u-tokyo.ac.jp/ja/news/4928/>)
+- [J. Völkl et al. (1971) · Reversed Isotope Dependence for Hydrogen Diffusion in Palladium, Z. Naturforsch. A 26, 922–923](<https://doi.org/10.1515/zna-1971-0522>)
+- [Y. de Ribaupierre & F. D. Manchester (1973) · Isotope dependence for hydrogen diffusion in palladium at low temperatures](<https://doi.org/10.1088/0022-3719/6/21/002>)
+- [H. Kimizuka et al. (2018) · Mechanism of fast lattice diffusion of hydrogen in palladium, Phys. Rev. B 97, 014102, Figs. 2 and 8](<https://doi.org/10.1103/PhysRevB.97.014102>)
+- [M. Kofu et al. (2016) · Hydrogen diffusion in bulk and nanocrystalline palladium: A quasielastic neutron scattering study](<https://doi.org/10.1103/PhysRevB.94.064303>)
+- [J. Völkl · The Gorsky Effect, Jülich conference proceedings, relaxation time and specimen size](<https://juser.fz-juelich.de/record/884712/files/J%C3%BCl_Conf_006%2C2.pdf?subformat=pdfa#page=73>)
+- [H. Kimizuka et al. (2025) · Ab initio path-integral simulations of hydrogen-isotope diffusion in face-centred cubic metals, Figs. 1–4](<https://doi.org/10.1088/1361-648X/adc060>)
+- [T. Zhang et al. (2026) · Inverse isotope effect in Pd: First-principles insights into hydrogen isotope diffusion, dissolution, and permeation](<https://doi.org/10.1016/j.comptc.2026.115710>)
+- [H. Kimizuka et al. (2019) · Unraveling anomalous isotope effect on hydrogen diffusivities in fcc metals from first principles including nuclear quantum effects](<https://doi.org/10.1103/PhysRevB.100.024104>)
+
+Völklらの原式はcm²/sをm²/sに換算。300 Kの比は0.68 exp(0.020/kT)=1.474。H/Dの測定とH/Tの経路積分計算を区別。小澤らの単結晶による位置同定、多結晶膜での速度評価は別試料。T→Oの緩和を長距離拡散と同一視しない。独自作図。

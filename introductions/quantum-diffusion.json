@@ -1,0 +1,232 @@
+{
+  "summary": [
+    "室温では重水素の方が速く広がるのに、極低温では軽水素が先に動く。ばねの変形と薄膜の電気抵抗から、原子の一歩を探る。",
+    "Deuterium spreads faster near room temperature, yet ordinary hydrogen moves first in the cold. A spring and a thin film reveal how the atoms travel."
+  ],
+  "ja": [
+    "## 冷やすほど水素が動きやすくなる",
+    "金属の薄膜を7 K、摂氏でいえば零下266度ほどに冷やして、水素を打ち込む。電気抵抗を測りながら待っていると、抵抗は少しずつ下がっていく。ところが、同じ元素でも質量が約2倍の重水素を打ち込むと、同じ温度では抵抗にそのような変化が見えない。{ozawa tokyo}",
+    "この違いを手掛かりに、東京大学の小澤孝拓らはパラジウムの中で水素が一つの位置から隣へ移る頻度を調べた。温度を下げると、初めのうちは水素の動きが鈍くなる。ところが20 K付近を境に、さらに冷やすとかえって動きがわずかに速くなった。2025年に報告された実験だ。{ozawa}",
+    "軽い原子ほど動きやすいのは当然と思うかもしれない。ところが、パラジウムの中を水素がどれほど速く広がるかを室温付近で調べると、重水素の方が速いという結果も半世紀以上前から知られている。冷やせば動きが鈍くなる、軽ければ速く動く。どちらの予想も、通用しない条件がある。{spring low}",
+    "この二つの実験を比べるには、まず一歩を踏み出すまでの時間と、何歩もかけて遠くへ移る時間とを分ける必要がある。水素原子が一つ動くと、周りの金属原子も、金属の中を流れる電子も、それまでとは違う力を受ける。その応答が、次の一歩を助けることも、妨げることもある。",
+    "## 抵抗の変化を原子の移動と結び付ける",
+    "パラジウムの結晶の中には、六つの金属原子に囲まれた八面体位置と、四つに囲まれた四面体位置がある。ここではそれぞれ、英語の頭文字をとってO位置、T位置と呼ぼう。外から引き伸ばしていない普通のパラジウムに少量の水素を入れると、水素はO位置にいる方が安定だ。{strain ozawa}",
+    "水素が初めから安定な位置に落ち着いていたら、移るところを捉えにくい。小澤らは、パラジウムを十分に冷やしてから、水素イオンを打ち込んだ。すると、一部の水素は、より安定な場所へ移る前に、準安定なT位置にとどまる。あえて落ち着き先の違う水素を用意し、その後どうなるかを待つという工夫だ。{ozawa tokyo}",
+    "@qdSite",
+    "しかし、薄膜の電気抵抗が変わる理由は一つではない。打ち込んだイオンが金属原子の並びを乱しても、水素が膜の外へ逃げても、電子の流れ方は変わりうる。そこで、結晶のどこに水素がいるかを識別できる、別の測定が重要になる。",
+    "単結晶の表面に窒素の同位体である窒素15のイオンを入射する。原子の列に沿って入るときと、少し傾いて入るときでは、イオンが金属原子の列の間をどう通るかが変わる。結晶の向きをわずかずつ変えながら、窒素15が軽水素の原子核と反応して放つガンマ線を数える。水素のいる位置によって、どの角度で反応が増えるかが違う。{ozawa}",
+    "@qdProbe",
+    "この方法で位置を調べる実験には、原子の列の向きがそろったパラジウム単結晶を使った。一方、水素が移る時間を電気抵抗で追う実験には、厚さ10 nmの多結晶薄膜を使った。一つの水素原子に目印を付け、その軌跡を撮影したのではない。別々の試料で得た位置の情報と時間の情報から、T位置にいた水素がO位置へ移る過程を捉えた。{ozawa}",
+    "研究者は毎回7 Kで薄膜に水素を入れ、測定したい温度に設定し直してから抵抗の変化を記録した。測定後はいったん380 Kまで加熱し、次の測定の初期条件をそろえている。測定中に一枚の膜を冷やし続けた場合と違い、水素を入れてからの経過時間と温度の効果を分けて比べられる。{ozawa}",
+    "ここでガンマ線を出す核反応は、外から送り込んだ窒素イオンと、試料中の水素との間で起きる。水素が隣に移るときに、自分でガンマ線を放ったのではない。核反応を使って水素の位置を調べることと、水素どうしが核融合した証拠を探すことは、まったく別の実験だ。",
+    "## 同じ一歩でも元の場所に戻ることがある",
+    "T位置からO位置への移動が一度起きれば、その原子については、最初に用意した状態が一つ減る。多くの原子をまとめて見れば、最初の状態が減っていく時間から移りやすさが分かる。一方、膜の片側に供給した水素が、いつ反対側に現れるかを知りたいなら、その先が問題になる。",
+    "次に移った水素は、来た道を戻るかもしれない。一歩ずつの向きに偏りがなければ、右へ行く原子と左へ行く原子の移動は、平均すると相殺してしまう。それでも水素の集団は広がる。そこで、最初の位置からの変位を二乗し、正と負が打ち消し合わない量にしてから平均をとる。",
+    "@qdWalk",
+    "三次元のどの方向にも等しく広がる拡散では、十分長い時間がたつと、変位の大きさを二乗した平均は時間に比例する。変位をr、時間をt、拡散係数をDとすると、関係は次のようになる。ここでのDは重水素の元素記号ではなく、広がりやすさを表す量で、単位はm²/sだ。",
+    "=qdMsd",
+    "一歩の長さを一定とし、次に進む向きが前の一歩と無関係だとする。このとき変位の二乗の平均は、一歩の長さの二乗に歩数を掛けたものになる。歩数が4倍になっても、出発点からの距離の目安は2倍にしかならない。もし元に戻ることが特に多ければ、同じ回数だけ移っても、広がりはさらに小さくなる。",
+    "実際の金属で一歩の長さを調べる方法もある。古府麻衣子らは、水素を含むパラジウムに中性子を当て、散乱の前後で中性子のエネルギーがごくわずかに変わる様子を測った。動く水素によって広がったスペクトルの幅が、どれだけの運動量をやりとりしたときにどう変わるかを、原子の移動モデルと比べた。{qens}",
+    "パラジウム原子100個に水素原子が73個入ったバルク試料で見つかった二つの緩和過程は、いずれも隣り合うO位置の間を水素が跳ぶとしたモデルでよく説明できた。ここでいう一歩は、出発点と、次にしばらくとどまる場所を結んだものだ。途中でT位置の近くを通ることと、測定でO位置からO位置への移動が見えることは矛盾しない。{qens strain}",
+    "## ばねの変形から比べた軽水素と重水素",
+    "1971年、ドイツのユーリヒの研究者たちは、直径0.5 mmのパラジウム線をばねにし、水素が逃げにくいように銅をめっきした。含ませた水素は原子の数にして0.2〜0.6％。パラジウム原子の数に近いほど水素を入れた状態ではなく、金属の中に水素がまばらに溶けている状態だ。{spring}",
+    "金属の変形と水素の移動がどう結び付くのかは、まっすぐな金属板を曲げる場合を考えると分かりやすい。曲げた板の外側は引き伸ばされ、内側は縮む。入ると周囲を押し広げる水素にとっては、既に広がっている外側の方が入りやすい。そのため、板を曲げた直後にはほぼ一様だった水素の分布が、時間とともに偏っていく。{gorsky}",
+    "@qdBend",
+    "逆に、力を取り去った直後には、まだ水素が片側に多く残っている。水素の多い側が伸びようとするので、板はすぐには元の形に戻りきらない。水素の分布が一様になるにつれて、遅れてひずみが消える。このゴルスキー効果を利用すれば、原子を一つずつ見なくても、既知の太さの試料で変形が緩む時間から拡散係数を求められる。{gorsky spring}",
+    "測定した温度の範囲では、絶対温度をT、ボルツマン定数をkとすると、拡散係数の温度変化は次のアレニウス式でよく表せた。分母のkTは熱運動のエネルギーの目安だ。分子のQは拡散のしにくさを表す活性化エネルギーで、指数関数の前にある係数は、原子が移ろうとする頻度や一歩の長さなどを反映する。{spring}",
+    "=qdArr",
+    "軽水素の活性化エネルギーは0.226 eV、重水素は0.206 eVだった。わずか0.020 eVの差だが、室温での熱運動のエネルギーも約0.026 eVしかない。どちらも同じ程度の大きさなので、式の指数の中で効いてくる。{spring}",
+    "@qdRates",
+    "300 Kで重水素と軽水素の拡散係数の比をとってみよう。前の係数だけなら、重水素は軽水素の0.68倍と遅い。ところが、活性化エネルギーの差によって指数関数の部分は約2.17倍になる。両方を掛けると約1.47倍。重い方が速いという逆同位体効果が現れる。{spring}",
+    "この二つの近似式をどこまでも低温に延ばすと、温度が下がるほど重水素が有利になり続けるはずだ。ところが1973年に報告された低温の実験では、およそ100 Kから500 Kの範囲では重水素が速いものの、さらに低温側では軽水素の方が速くなる傾向が見つかった。一組の活性化エネルギーだけでは、全温度域を説明できない。{low}",
+    "## 量子効果がかえって移動を妨げるとき",
+    "原子を小さな球と見なし、結晶の中の谷底に置くとしよう。温度を限りなく下げたとき、古典力学なら、球は底で静止できる。一方、量子力学では、原子核を狭い場所に閉じ込めれば、それだけ運動量の不確かさが大きくなる。最も低い状態でも運動のエネルギーが残る。これが零点振動に伴うエネルギーだ。",
+    "谷底付近の力が、中心から離れた距離に比例して元へ引き戻すばねの力で近似できる場合を考える。ばね定数をκ、原子核の質量をm、プランク定数を円周率の2倍で割った量をℏとすると、一方向の零点エネルギーは次の値になる。{review}",
+    "=qdZero",
+    "軽い原子核ほど、また狭く急な谷に入った原子核ほど、エネルギーが高くなる。それなら軽い水素は谷から抜け出しやすいのではないか。ここで忘れやすいのが、通り道の狭さだ。二つの谷をつなぐ峠でも、進行方向とは直角の方向に動こうとすれば、周囲の金属原子から押し戻される。",
+    "出発点より峠の方が左右から強く閉じ込められていれば、峠での零点エネルギーの上乗せの方が大きくなりうる。移動に効くのは出発点から峠までの差だ。出発点だけを量子力学で補正しては、移りやすさの変化を逆に見積もりかねない。{strain review}",
+    "君塚肇らは、原子核の位置が一点に定まらない効果を経路積分法で取り入れ、パラジウム中の水素がO位置から峠へ移るときの自由エネルギーの差を求めた。同じ電子状態の計算法で比べて、原子核を古典的に扱うと約0.16 eVだった障壁が、300 Kの量子計算では約0.22 eVに上がった。量子効果を入れれば必ず障壁を抜けやすくなる、というわけではない。{strain}",
+    "2026年に発表されたティン・チャンらの第一原理計算でも、零点エネルギーの補正により、重い同位体の方が拡散しやすい領域が現れた。一方、金属膜を通り抜ける量については、軽い方が有利だと予測した。外からどれだけの水素が膜に溶け込めるかと、溶け込んだあとどれだけ速く動けるかが、ともに透過量を左右するからだ。{zhang}",
+    "## 冷やすと再び軽い方が有利になる",
+    "温度がさらに下がり、熱運動で峠を越えることがほとんどできなくなると、別の移り方が目立ち始める。原子核の波は古典力学では入れない障壁の中にもしみ出す。隣の場所にある状態と波が重なれば、峠を越えるだけのエネルギーがなくても移ることができる。トンネル効果だ。同じ高さ、同じ幅の障壁なら、軽い原子核ほど波は遠くまで届く。",
+    "君塚らが軽水素と、質量が約3倍の三重水素について計算すると、約400 Kから約80 Kまでの間では三重水素が速く、それより低温では再び軽水素が速くなった。比較相手はばねの実験の重水素ではない。この温度をそのまま軽水素と重水素の逆転温度に読み替えることはできない。{cross review}",
+    "冒頭の薄膜に戻ろう。小澤らが調べたのは、準安定な位置から安定な位置に移る一歩だった。出発側と行き先の振動のエネルギー準位が少しずれているとき、周囲の格子の揺らぎがそのずれを補えば、トンネルで移りやすくなる。20〜70 Kの測定から求めた活性化エネルギーは3.1 ± 0.5 meV。室温付近で拡散から求めた約200 meVとは桁が違う。{ozawa spring}",
+    "20 Kを下回ると、格子の振動の助けは減っていく。そこで効いてくるのが、移動する水素の周囲で伝導電子の分布が変わる過程だ。電子が原子核の動きに遅れなく追随するという近似を外した理論では、温度を下げると、トンネルで移る頻度がわずかに上がる場合がある。小澤らの観測はこの予測に合っていた。{ozawa tokyo}",
+    "冷やすほど速くなったのは、特定の位置から隣へ移る過程であって、膜を通り抜ける水素の総量ではない。次に比べたいのは、同じひずみを与えた試料で、隣へ移る頻度と、遠くへ広がる拡散係数が同じ温度で変化するかどうかだ。隣へは盛んに移るのに遠くへ届かないなら、戻りやすい経路や、水素を引き止める場所を結晶の中に探す理由ができる。"
+  ],
+  "en": [
+    "## Hydrogen that moves faster as the metal cools",
+    "Cool a metal film to 7 K, about −266 °C, and implant hydrogen. Watch the electrical resistance and it slowly falls. Implant deuterium instead, an isotope of the same element with about twice the mass, and no such change is apparent at that temperature.{ozawa tokyo}",
+    "Takahiro Ozawa and colleagues at the University of Tokyo used this contrast to study how often hydrogen moves to a neighbouring site in palladium. At first, cooling slowed the motion. Below about 20 K, further cooling made it slightly faster. The team reported the result in 2025.{ozawa}",
+    "We might expect the lighter atom to move faster. Yet for more than half a century, experiments near room temperature have shown that deuterium can spread through palladium faster than ordinary hydrogen. Cooling need not slow motion, and the lighter isotope need not be faster.{spring low}",
+    "To compare the experiments, we must distinguish the time for one hop from the time to travel a long distance in many hops. Moving one hydrogen atom changes the forces on nearby metal atoms and on the electrons that carry current. Their response can help or hinder the next step.",
+    "## Connecting a resistance change to a change of site",
+    "Palladium has octahedral sites surrounded by six metal atoms and tetrahedral sites surrounded by four. Call them O and T sites. For a small amount of hydrogen in ordinary, unstrained palladium, the O site is more stable.{strain ozawa}",
+    "If all the hydrogen settled into stable sites immediately, the transition would be hard to catch. Ozawa and colleagues implanted hydrogen ions after cooling the metal. Some of the hydrogen remained at metastable T sites before reaching more stable ones. The team deliberately started with hydrogen in the less favourable location and waited.{ozawa tokyo}",
+    "@qdSite",
+    "A film’s resistance can change for several reasons. Incoming ions might disturb the metal lattice, or hydrogen might escape. Either would affect conduction. An independent measurement that can locate hydrogen in the crystal is essential.",
+    "Direct a beam of nitrogen-15 ions at a single crystal. Ions travelling along rows of atoms take different paths through the crystal from ions entering at a slight angle. As the crystal orientation changes, count gamma rays emitted when nitrogen-15 reacts with ordinary hydrogen nuclei. The angles at which the yield increases depend on the sites occupied by hydrogen.{ozawa}",
+    "@qdProbe",
+    "The location measurement required a palladium single crystal with aligned rows of atoms. The timing measurement used the resistance of a 10 nm polycrystalline film. No one tracked a labelled hydrogen atom. Position and timing information from different samples together identified the transfer from T to O sites.{ozawa}",
+    "In each run, the team implanted hydrogen into the film at 7 K, set the measurement temperature and recorded the resistance. Heating to 380 K after each run restored comparable starting conditions. Unlike continuous cooling of one loaded film, this protocol helps separate temperature effects from time since implantation.{ozawa}",
+    "The nuclear reaction producing gamma rays involves an incoming nitrogen ion and hydrogen in the sample. Hydrogen does not emit those gamma rays when it changes sites. Using a nuclear reaction to locate hydrogen is quite different from seeking evidence of fusion between hydrogen nuclei.",
+    "## A hop can take an atom back where it started",
+    "One T-to-O hop removes one atom from the population initially prepared. The rate at which that population falls reveals how readily the move occurs. But to predict when hydrogen supplied to one side of a membrane will appear on the other, we need to know what happens next.",
+    "An atom may retrace its steps. In the absence of a preferred direction, displacements to the right and left cancel on average. Yet the population spreads. Squaring the displacement from the starting point before averaging prevents positive and negative changes from cancelling.",
+    "@qdWalk",
+    "In isotropic three-dimensional diffusion, the mean squared displacement grows linearly with time at sufficiently long times. Let r denote displacement, t time and D the diffusion coefficient. Here D measures spreading in m²/s, not the isotope deuterium.",
+    "=qdMsd",
+    "Suppose all steps have the same length and each direction is independent of the previous one. The mean squared displacement equals the squared step length times the number of steps. Four times as many steps only doubles the root mean square distance. A preference for reversing direction would reduce the spread further.",
+    "Neutrons can probe step lengths in a real metal. Maiko Kofu and colleagues measured small energy changes as neutrons scattered from hydrogen in palladium. They compared the width of the spectrum broadened by moving hydrogen with predictions for how that width should vary with momentum transfer.{qens}",
+    "In a bulk sample with 73 hydrogen atoms per 100 palladium atoms, a model of jumps between neighbouring O sites accounted well for both relaxation processes detected. A step here connects places where the atom spends appreciable time. Passing near a T site on the way is consistent with an observed O-to-O jump.{qens strain}",
+    "## Comparing isotopes with a spring",
+    "In 1971 researchers in Jülich, Germany, made springs from palladium wire 0.5 mm in diameter. Copper plating slowed the loss of hydrogen. At 0.2 to 0.6 atomic percent, hydrogen was sparse, far from the concentration at which the numbers of hydrogen and palladium atoms are comparable.{spring}",
+    "To see how spring deformation reveals hydrogen motion, consider bending a straight strip of metal. The outside stretches and the inside contracts. Hydrogen tends to expand its surroundings, so it favours the already stretched side. The initially uniform distribution gradually becomes asymmetric.{gorsky}",
+    "@qdBend",
+    "Immediately after unloading, more hydrogen remains on one side. That side still tends to expand, preventing an immediate full recovery. The residual strain decays as the distribution evens out. This is the Gorsky effect. For a specimen of known dimensions, the relaxation time gives a diffusion coefficient without tracking individual atoms.{gorsky spring}",
+    "Over the measured temperature interval the diffusion coefficients followed the Arrhenius relation below. T is absolute temperature and k the Boltzmann constant. The denominator kT sets the thermal energy scale. Q is the activation energy for diffusion. The prefactor reflects quantities including the frequency of attempted hops and the step length.{spring}",
+    "=qdArr",
+    "The activation energy was 0.226 eV for ordinary hydrogen and 0.206 eV for deuterium. The difference of 0.020 eV looks small, but the thermal energy at room temperature is only about 0.026 eV. Their ratio is large enough to matter in the exponent.{spring}",
+    "@qdRates",
+    "Take the ratio of the deuterium and hydrogen diffusivities at 300 K. The prefactor alone favours ordinary hydrogen: the deuterium value is only 0.68 times as large. But the activation energy difference gives deuterium a factor of about 2.17 in the exponential. Multiplying gives a ratio of about 1.47. This is the inverse isotope effect: the heavier isotope diffuses faster.{spring}",
+    "Extrapolating those two equations indefinitely would give deuterium an ever larger advantage on cooling. Yet a 1973 study found that although deuterium was faster from roughly 100 to 500 K, ordinary hydrogen appeared to regain the lead at lower temperatures. One pair of activation energies cannot describe the entire range.{low}",
+    "## When quantum motion hinders diffusion",
+    "Picture an atom as a small ball in a valley in the crystal. As the temperature approaches zero, a classical ball could come to rest at the bottom. In quantum mechanics, confining a nucleus to a narrow space increases the uncertainty in its momentum. Even the lowest state retains kinetic energy as part of its zero-point motion.",
+    "Near the minimum, approximate the restoring force by a spring pulling the atom back in proportion to its displacement. With spring constant κ, nuclear mass m and reduced Planck constant ℏ, the zero-point energy in one direction is{review}",
+    "=qdZero",
+    "A lighter nucleus or a narrower, steeper valley raises this energy. Does that not make it easier for hydrogen to escape? Consider how narrow the path becomes. Even at the saddle connecting two valleys, the surrounding metal atoms resist motion transverse to the path.",
+    "If confinement is stronger at the saddle, the zero-point contribution can rise more there than at the starting site. The difference between the two matters. Correcting only the starting energy can even give the wrong sign for the change in mobility.{strain review}",
+    "Hajime Kimizuka and colleagues used a path integral method to account for the spatial spread of the nucleus and calculated the free energy difference between the O site and the saddle in palladium. With the same electronic structure method, the barrier rose from about 0.16 eV for classical nuclei to about 0.22 eV in the quantum calculation at 300 K. Quantum effects do not always ease passage.{strain}",
+    "A 2026 first-principles study by Ting Zhang and colleagues also predicted a regime in which zero-point corrections favour diffusion of heavier isotopes. Yet the lighter isotope was favoured for permeation through a membrane. Permeation depends both on how much hydrogen dissolves and on how fast it moves once inside.{zhang}",
+    "## Why the lighter isotope can win again",
+    "As cooling makes thermal passage over the saddle increasingly unlikely, another route becomes important. A nuclear wavefunction penetrates the classically forbidden barrier. Overlap with a state on the other side allows transfer without enough energy to go over the top. This is tunnelling. At a given barrier height and width, the lighter nucleus penetrates farther.",
+    "Kimizuka and colleagues compared ordinary hydrogen with tritium, about three times as heavy. In their calculation tritium was faster between about 400 and 80 K. Below that interval ordinary hydrogen became faster again. The comparison isotope was not the deuterium used in the spring experiment, so these temperatures cannot simply be assigned to the hydrogen–deuterium crossover.{cross review}",
+    "Return to the thin film. Ozawa’s group studied a single step from a metastable site to a stable one. If vibrational levels at the two sites differ slightly in energy, lattice fluctuations can bridge the mismatch and assist tunnelling. The activation energy inferred between 20 and 70 K was 3.1 ± 0.5 meV, far smaller than the roughly 200 meV inferred from diffusion near room temperature.{ozawa spring}",
+    "Below 20 K, lattice vibrations provide less help. The response of conduction electrons around moving hydrogen becomes important. A theory that allows the electrons to lag behind the nucleus predicts that the tunnelling rate can rise slightly on cooling. The measurements were consistent with that prediction.{ozawa tokyo}",
+    "What sped up on cooling was a particular hop, not the net flow through the membrane. A useful next comparison would measure the local hopping rate and the long-range diffusion coefficient under the same strain. Do they change at the same temperature? Frequent hops with little spreading would be a reason to look for paths that favour backtracking or sites that trap hydrogen."
+  ],
+  "sources": {
+    "ozawa": [
+      "https://doi.org/10.1126/sciadv.ady8495",
+      "T. Ozawa et al. (2025) · Observation of proton tunneling correlated with phonons and electrons in Pd, Science Advances 11, ady8495, Figs. 1–5"
+    ],
+    "tokyo": [
+      "https://www.iis.u-tokyo.ac.jp/ja/news/4928/",
+      "東京大学生産技術研究所（2025）見えない水素の動きを捉えた",
+      "Institute of Industrial Science, University of Tokyo (2025) · Measuring hydrogen tunnelling"
+    ],
+    "spring": [
+      "https://doi.org/10.1515/zna-1971-0522",
+      "J. Völkl et al. (1971) · Reversed Isotope Dependence for Hydrogen Diffusion in Palladium, Z. Naturforsch. A 26, 922–923"
+    ],
+    "low": [
+      "https://doi.org/10.1088/0022-3719/6/21/002",
+      "Y. de Ribaupierre & F. D. Manchester (1973) · Isotope dependence for hydrogen diffusion in palladium at low temperatures"
+    ],
+    "strain": [
+      "https://doi.org/10.1103/PhysRevB.97.014102",
+      "H. Kimizuka et al. (2018) · Mechanism of fast lattice diffusion of hydrogen in palladium, Phys. Rev. B 97, 014102, Figs. 2 and 8"
+    ],
+    "qens": [
+      "https://doi.org/10.1103/PhysRevB.94.064303",
+      "M. Kofu et al. (2016) · Hydrogen diffusion in bulk and nanocrystalline palladium: A quasielastic neutron scattering study"
+    ],
+    "gorsky": [
+      "https://juser.fz-juelich.de/record/884712/files/J%C3%BCl_Conf_006%2C2.pdf?subformat=pdfa#page=73",
+      "J. Völkl · The Gorsky Effect, Jülich conference proceedings, relaxation time and specimen size"
+    ],
+    "review": [
+      "https://doi.org/10.1088/1361-648X/adc060",
+      "H. Kimizuka et al. (2025) · Ab initio path-integral simulations of hydrogen-isotope diffusion in face-centred cubic metals, Figs. 1–4"
+    ],
+    "zhang": [
+      "https://doi.org/10.1016/j.comptc.2026.115710",
+      "T. Zhang et al. (2026) · Inverse isotope effect in Pd: First-principles insights into hydrogen isotope diffusion, dissolution, and permeation"
+    ],
+    "cross": [
+      "https://doi.org/10.1103/PhysRevB.100.024104",
+      "H. Kimizuka et al. (2019) · Unraveling anomalous isotope effect on hydrogen diffusivities in fcc metals from first principles including nuclear quantum effects"
+    ]
+  },
+  "figures": {
+    "qdSite": {
+      "kind": "diagram",
+      "title": [
+        "水素の出発点と行き先",
+        "Where hydrogen starts and ends"
+      ],
+      "caption": [
+        "青はパラジウム、橙は水素。移動前後の配位を別々に描いた。",
+        "A hop from a tetrahedral to an octahedral site. The two coordination environments are shown separately. Blue marks Pd, orange H."
+      ],
+      "refs": "ozawa"
+    },
+    "qdProbe": {
+      "kind": "diagram",
+      "title": [
+        "水素の位置と移動の速さを測り分ける",
+        "Locating hydrogen and timing its motion"
+      ],
+      "caption": [
+        "単結晶で入射角を変え、薄膜で抵抗の時間変化を測る。曲線は模式図。",
+        "The beam angle is varied on a single crystal. Resistance is tracked over time in a film. Curves are schematic."
+      ],
+      "refs": "ozawa tokyo"
+    },
+    "qdWalk": {
+      "kind": "diagram",
+      "title": [
+        "四歩進んでどこまで届くか",
+        "How far can four steps take an atom?"
+      ],
+      "caption": [
+        "同じ長さの移動を4回繰り返す。右は出発点に戻る例。平面上の経路で示した。",
+        "Four steps of equal length in a plane. The path on the right returns to the starting point."
+      ],
+      "refs": "qens"
+    },
+    "qdBend": {
+      "kind": "diagram",
+      "title": [
+        "引き伸ばされた側に水素が移る",
+        "Hydrogen favours the stretched side"
+      ],
+      "caption": [
+        "原理を示すため、ばねの代わりに板を曲げた。点の数は一定で、偏りだけが変わる。",
+        "A bent strip illustrates the principle of the spring experiment. The distribution changes but the number of atoms is conserved."
+      ],
+      "refs": "spring gorsky"
+    },
+    "qdRates": {
+      "kind": "table",
+      "args": [
+        [
+          "同位体|Isotope",
+          "D₀ (m²/s)",
+          "Q (eV)"
+        ],
+        [
+          [
+            "H",
+            "(2.5 ± 0.5) × 10⁻⁷",
+            "0.226 ± 0.006"
+          ],
+          [
+            "D",
+            "(1.7 ± 0.6) × 10⁻⁷",
+            "0.206 ± 0.007"
+          ]
+        ]
+      ],
+      "title": [
+        "ばねの実験から求めた二つの係数",
+        "Two parameters from the spring experiment"
+      ],
+      "caption": [
+        "約−60〜200 ℃で求めた近似式の係数。面積の単位をcm²からm²に換算した。",
+        "Fits from approximately −60 to 200 °C. Areas have been converted from cm² to m²."
+      ],
+      "refs": "spring"
+    }
+  }
+}

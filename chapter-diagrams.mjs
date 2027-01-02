@@ -2218,7 +2218,40 @@ function hydFront(c){
  label(216,176,'43 nm')+frame(22,193,'M0 102V72L30 102ZM102 102V79L79 102Z')+frame(164,193,'M0 102V55L47 102ZM102 102V63L63 102Z')+frame(306,193,'M0 102V49H102V102Z')+
  series(2,j=>series(2,k=>arrow(130+142*j,91+154*k,157+142*j,91+154*k)))
 }
+function qdSite(c){
+ const cage=(x,ps,edges)=>edges.map(([a,b])=>line(...ps[a],...ps[b],sea,2)).join('')+ps.map(p=>dot(...p,13,navy)).join('')+dot(x,119,13,warm)+label(x,124,'H','white',14)
+ return label(94,24,c('四面体位置','Tetrahedral site'))+label(331,24,c('八面体位置','Octahedral site'))+
+ cage(95,[[97,53],[28,152],[156,139],[108,188]],[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]])+
+ arrow(176,118,237,118,warm)+
+ cage(331,[[331,51],[263,102],[312,143],[395,131],[354,90],[331,188]],[[0,1],[0,2],[0,3],[0,4],[1,2],[2,3],[3,4],[4,1],[1,5],[2,5],[3,5],[4,5]])+
+ label(94,231,'T  ·  4 Pd')+label(331,231,'O  ·  6 Pd')
+}
+function qdProbe(c){
+ return label(103,24,c('単結晶','Single crystal'))+label(324,24,c('薄膜','Thin film'))+
+ box(10,106,182,105,pale)+series(4,j=>series(3,k=>dot(27+49*j,122+35*k,10,navy)))+
+ arrow(78,46,99,144,warm)+arrow(100,46,100,144,warm)+label(51,59,'¹⁵N',warm)+dot(100,155,8,sea)+
+ path('M107 148l7 -7 -9 -10 9 -10 -9 -10 9 -10 -9 -10 9 -10 -9 -10 9 -10',purple,3)+label(128,56,'γ',purple,22)+
+ box(236,177,175,17,navy,1)+box(236,194,175,18,pale,1)+line(250,187,250,56)+line(250,56,395,56)+line(395,56,395,187)+dot(324,56,22,sea)+label(324,63,'Ω','white',19)+
+ arrow(280,145,280,85)+arrow(280,145,390,145)+label(266,94,'R')+label(400,151,'t')+path('M285 93Q298 133 381 134',warm,3)+
+ label(100,241,c('入射角を変える','Vary angle'))+label(324,241,c('抵抗を追う','Track resistance'))
+}
+function qdWalk(c){
+ const trace=ps=>ps.slice(1).map(([a,b],j)=>{const [x,y]=ps[j];return arrow(x+(a-x)*.11,y+(b-y)*.11,a-(a-x)*.12,b-(b-y)*.12,sea,3)}).join('')+ps.map(([x,y])=>dot(x,y,5,navy)).join('')+dot(...ps.at(-1),8,warm)
+ return series(3,k=>series(5,j=>dot(28+46*j,50+k*46,5,pale)+dot(232+46*j,50+k*46,5,pale)))+
+ trace([[28,142],[74,142],[74,96],[120,96],[120,50]])+line(28,142,120,50,purple,2,guide)+
+ trace([[278,142],[324,142],[324,96],[278,96],[278,142]])+
+ label(100,24,c('広がる','Moving away'))+label(320,24,c('戻る','Returning'))+label(95,183,'r > 0',purple,18)+label(308,183,'r = 0',purple,18)
+}
+function qdBend(c){
+ const strip=(x,shift)=>'<g transform="translate('+x+' 59)">'+'<path d="M0 45Q81 -45 162 45V129Q81 39 0 129Z" fill="'+pale+'"/>'+
+ series(3,k=>series(4,j=>{const a=15+j*43+k*3;return dot(a,45-180*a/162*(1-a/162)+11+k*(shift?17:30),6,warm)}))+'</g>'
+ return label(99,25,c('曲げた直後','Just bent'))+label(327,25,c('時間がたつと','After diffusion'))+
+ strip(16,false)+strip(249,true)+arrow(190,127,235,127,sea)+
+ arrow(360,211,360,167,sea)+label(329,52,c('引張','Tension'),sea)+label(278,201,c('圧縮','Compression'),navy)
+}
 const views={
+ qdSite:[qdSite,249],qdProbe:[qdProbe,258],qdWalk:[qdWalk,202],qdBend:[qdBend,225],
+
  hydFit:[hydFit,275],hydPeak:[hydPeak,293],hydSplit:[hydSplit,222],hydFront:[hydFront,311],
 
  pdWire:[pdWire,291],pdEntry:[pdEntry,335],pdCage:[pdCage,260],pdFilm:[pdFilm,339],

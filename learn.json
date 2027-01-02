@@ -898,5 +898,10 @@
     ["fig-hydFit","格子が膨らむと境目はどうなるか。","How do the lattices meet as one expands?"],
     ["section-3","回折の山から二相を見分ける。","How can two phases be identified by diffraction?"],
     ["fig-hydFront","粒のどこから水素化が進むのか。","Where does the hydride first appear?"]
+  ],
+  "cold-fusion/quantum-diffusion": [
+    ["fig-qdProbe","水素の位置をどう測るのか。","How do experiments locate hydrogen?"],
+    ["fig-qdRates","重水素の方が速いのはなぜか。","Why can deuterium diffuse faster?"],
+    ["section-6","極低温で軽水素が動く理由。","Why can ordinary hydrogen move in the cold?"]
   ]
 }
