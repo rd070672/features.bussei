@@ -2739,3 +2739,17 @@ SRI最終報告の表E.1と2019年の定常測定の表1を区別。論文式3�
 - [NISTIR 5078 · Saturation properties by temperature, Table 1, 20 °C](<https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf#page=1>)
 
 MacLeodらの表3から入力電力のRMSと積算の推定値を採用。NISTの不確かさの合成と包含係数を適用。研究室間の試験は提案で、実施済みの実験ではない。
+
+## 第8回 第10章　発熱材料の寿命と出力（2027-01-02確認）
+
+- [J. Kasagi et al. · Measurement of Radiant Spectrum for Excess Heat Generation in NiCu and Ni Thin Film During Hydrogen Gas Desorption, JCMNS 41 (2026), §§2–4, Figs. 1–6 and Eqs. 1–4](<https://jcmns.org/article/163335.pdf>)
+- [岩村康弘「ナノ構造複合金属薄膜からの異常発熱と試料分析」プラズマ・核融合学会誌101巻（2025年）、図2](<https://www.jspf.or.jp/Journal/PDF_JSPF/jspf2025_09/jspf2025_09-339.pdf>)
+- [クリーンプラネット「QHeの発熱現象とは？」エネルギー密度と長期発熱実験例](<https://www.cleanplanet.co.jp/technology/>)
+- [クリーンプラネット「長期発熱実験例」測温部温度とヒーター温度、横軸0〜500日](<https://www.cleanplanet.co.jp/cms/wp-content/themes/cleanplanet/images/technology/ja/fig_04-light.png>)
+- [特許第7810453号「発熱装置」（2026年）、導線部の熱伝導と図1–6](<https://patents.google.com/patent/JP7810453B2/ja>)
+- [US DOE · Metal Hydride Storage Materials, sorption enthalpy and equilibrium, updated June 2026](<https://www.energy.gov/cmei/fuels/metal-hydride-storage-materials>)
+- [B. P. MacLeod et al. · System identification calorimetry, Figs. 3–5, 9–10 and Table 3, arXiv:1808.04518](<https://arxiv.org/pdf/1808.04518>)
+- [NIST Chemistry WebBook · Water, condensed phase thermochemistry, CODATA review value](<https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2>)
+- [NIST · CODATA 2022, electron volt, elementary charge, Avogadro constant and molar gas constant](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+
+Kasagiらの式(4)を印刷値で計算。時間刻み0.01 hの中点則と指数関数の解析積分で215 hは0.762163 MJ、4000 hは4.125100 MJ。論文の4.26 MJと区別。2000、3000 hは感度解析で信頼区間ではない。

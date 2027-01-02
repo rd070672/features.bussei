@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ lifeDensity:i('C')+eq+n('0.2')+exp(minus+frac(i('t'),n(90)))+plus+exp(minus+frac(i('t'),n(2500))),lifePower:i('P')+eq+br(n('0.93')+minus+n('0.46')+exp(minus+frac(i('t'),n(5))))+sq(i('C')),
+
  metPower:i('P')+eq+i('H')+plus+frac(i('d')+i('U'),i('d')+i('t')),metUnc:sq(i('u')+br(i('D')))+eq+sq(sub('u','in'))+plus+sq(sub('u','out')),
 
  heCount:i('N')+eq+frac(i('P')+i('t'),i('Q')),

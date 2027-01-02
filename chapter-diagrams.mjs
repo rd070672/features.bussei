@@ -2794,7 +2794,28 @@ function metBlind(c){
  label(77,32,c('第三者','Third party'),warm)+line(70,43,70,163,warm,3)+arrow(70,163,140,163,warm)+label(347,32,c('測定者','Analyst'))+
  dot(283,88,6,sea)+line(283,88,361,88,sea,3)+arrow(361,88,361,44,sea)+arrow(215,244,215,180)+label(215,266,c('通常の加熱','Main heater'))+label(69,190,c('追加電力','Extra power'),warm)
 }
+function lifeFoil(c){
+ return box(178,45,75,181,warm)+series(2,j=>{const x=j?253:136;return box(x,45,42,181,pale,0)+box(j?295:111,45,25,181,navy,0)+series(4,k=>box((j?320:91)+k*5,45,5,181,k%2?sea:'#eaa24d',0))})+
+ label(216,29,c('ヒーター','Heater'))+label(215,146,'40 V','white')+series(3,k=>arrow(346,81+54*k,404,81+54*k,warm))+
+ label(375,54,c('放射','IR'))+label(109,253,'Ni / Cu')+label(313,253,'Ni / Cu')
+}
+function lifePair(c){
+ return series(2,j=>{const x=32+229*j;return label(x+68,31,j?c('濃度が半分','Half density'):c('初めの濃度','Full density'))+series(16,k=>box(x+k%4*35,58+Math.floor(k/4)*35,30,30,j&&(k%4>1||k>7)?pale:sea,4))+label(x+68,228,j?'2 × 2 = 4':'4 × 4 = 16')})+arrow(181,124,244,124)
+}
+function lifeTail(c){
+ const x=t=>62+t*0.083,y=t=>247-167*(.93-.46*Math.exp(-t/5))*(.2*Math.exp(-t/90)+Math.exp(-t/2500))**2
+ const curve=(a,b,n,col)=>path(series(n+1,j=>{const t=a+(b-a)*j/n;return (j?'L':'M')+x(t).toFixed(2)+' '+y(t).toFixed(2)}),col,3.5)
+ return box(62,31,x(215)-62,216,pale,0)+arrow(55,247,412,247)+arrow(55,247,55,18)+line(x(215),35,x(215),247,purple,1.6,guide)+
+ label(25,32,'W')+label(29,84,'1.0')+label(29,168,'0.5')+label(29,251,'0')+curve(0,215,140,navy)+curve(215,4000,300,warm)+
+ label(145,46,'215 h',purple)+arrow(133,57,84,82,purple)+label(253,123,c('測定期間外','Beyond the run'),warm)+series(3,j=>label(x(j*2000)-j*6,274,['0','2,000','4,000 h'][j]))
+}
+function lifeCycle(c){
+ return series(2,j=>{const y=48+132*j;return label(212,y-18,j?c('出力が戻らない場合','Incomplete recovery'):c('出力が戻る場合','Full recovery'))+box(192,y-4,44,84,pale,0)+
+ arrow(22,y+80,404,y+80)+path('M26 '+(y+7)+'q65 5 158 50',warm,4)+path('M242 '+(y+(j?43:7))+'q65 5 138 '+(j?24:50),warm,4)+label(214,y+44,'H₂',sea)})+label(358,286,c('時間','Time'))
+}
 const views={
+ lifeFoil:[lifeFoil,272],lifePair:[lifePair,249],lifeTail:[lifeTail,294],lifeCycle:[lifeCycle,300],
+
  metBottle:[metBottle,280],metClock:[metClock,235],metSpan:[metSpan,263],metBlind:[metBlind,282],
 
  heRecoil:[heRecoil,287],heDilute:[heDilute,293],heMass:[heMass,270],heLedger:[heLedger,245],

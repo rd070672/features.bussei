@@ -1,0 +1,238 @@
+{
+  "summary": [
+    "215時間の測定から、4000時間後の出力をどう予測したのか。論文の式から積算熱量を求め、実測した期間とその先を分けて考える。",
+    "How did a 215-hour run lead to a forecast for hour 4,000? We integrate the published curve inside and beyond the measurement period."
+  ],
+  "ja": [
+    "## 215時間の実験に出てくる三つの時間",
+    "水素を入れた金属の薄膜を温めると、加熱に使った電力から予想するよりも多くの熱が出た。水素を補給せずに運転を続けると、余分な熱はゆっくり減っていく。最初の一枚の金属で、あと何時間使えるだろうか。{paper}",
+    "2026年に発表された笠木らの論文で、ニッケルと銅の多層膜を長く加熱した測定を読むと、215時間、2500時間、約4000時間という三つの時間が出てくる。日数に直すと、それぞれ約9日、104日、167日になる。同じ試料の寿命を表す数字として読むには、大きな開きがある。{paper}",
+    "実際に測定を続けたのは215時間である。2500時間は、出力の減り方を説明するために研究者らが選んだ式の中に現れる。約4000時間は、その式を測定の終わった先まで延ばし、発熱が続くと見込んだ時間だ。三つの数値からわかることは、それぞれ違う。{paper}",
+    "熱源を選ぶ人が知りたいのは、例えば毎秒1 Jの熱が必要な場所で、何時間それを供給できるかだろう。わずかでも熱が残っている時間より短いはずだ。まず、論文の式を使って、発熱が続く時間と、取り出せる熱の総量の関係を調べてみよう。",
+    "## 薄膜の片面を五分ごとに見る",
+    "試料の下地は、一辺が25 mm、厚さが0.1 mmのニッケル箔である。その上に厚さ3.8 nmの銅と20 nmのニッケルを交互に六組積んである。二種類の金属を重ねたところでは、原子の並び方や水素の周囲の環境が、厚い一枚の金属の内部とは異なる可能性がある。{paper film}",
+    "研究者らは、セラミックス製のヒーターの両側に試料を取り付けた。電圧をかけるとヒーターから試料に熱が伝わり、熱くなった表面から赤外線が出る。表面からの放射を測り、試料を支える部品からの放射を加え、ヒーターに入れた電力を引いた残りが、論文でいう過剰出力だ。{paper}",
+    "@lifeFoil",
+    "支持具からの放射を、試料からの放射と同じように直接測ったわけではない。水素を入れる前の測定で、試料からの放射と支持具からの放射の関係を求め、その関係が水素を入れた後も使えると仮定している。小さな差を長時間積算するので、この仮定が途中で変わらないかが重要になる。{paper}",
+    "長時間の試験では加熱電圧を40 Vに保ち、水素を補給せずに測定した。論文の図6は、試料の片側で五分ごとに得た記録に基づく。測定の初めに過剰出力は増え、十時間ほどで約1.2 Wになった。その後は減少に転じ、百五十時間ほどを過ぎると減り方が緩やかになったという。{paper}",
+    "電圧が一定なら、ヒーターに与えた電力も一定だろうか。電力は電圧と電流の積なので、ヒーターの温度が変わって抵抗が変化すれば、同じ電圧でも電力は変わる。研究者らは電圧だけでなく電流も一秒ごとに記録している。薄膜から出た光を測る時刻と、投入電力を記録する間隔は同じではない。{paper}",
+    "## 出力の減り方を二つに分ける",
+    "測定の初めは出力が増え、途中から減っていく。この形をどう表せばよいだろう。研究者らは、装置の温度が落ち着くにつれて放射が増える効果と、試料にある水素の濃度が下がるにつれて発熱が弱くなる効果を掛け合わせた。前者には5時間という時間の目安を置いた。{paper}",
+    "後者では、水素の減り方をさらに二つに分けた。早く減る成分には90時間、ゆっくり減る成分には2500時間という値を使う。この時間を時定数という。一定時間ごとに同じ割合で量が減るとき、初めの量の約37％になるまでにかかる時間のことだ。半分になる時間とは少し違う。{paper}",
+    "式の中の水素濃度に相当する量を、ここではCと書く。時間tを時間単位で表し、論文にある係数をそのまま入れると、次の形になる。最初の項は初期値が0.2で早く減り、二つ目の項は初期値が1でゆっくり減る。Cは実際の水素原子の個数ではなく、濃度の変化を表すための相対量である。{paper}",
+    "=lifeDensity",
+    "水素の減り方を二つに分けると、金属中に二種類の水素があることを確認したように聞こえる。例えば、表面に近い場所からすぐに出ていく水素と、欠陥に捕まってなかなか出てこない水素を思い浮かべることができる。だが、放射の曲線だけから、それぞれの成分がどこにいたかを特定することはできない。",
+    "研究者らはさらに、発熱をもたらす一回の反応に水素原子が二個関わると仮定した。互いに独立に分布する二個の原子が出会う機会は、濃度が半分になると、一個目がいる確率もその相手がいる確率も半分になるので、四分の一になる。この考えでCを二乗し、温度が落ち着く効果を掛ける。過剰出力Pの単位はワットだ。{paper}",
+    "=lifePower",
+    "@lifePair",
+    "十分に時間がたって、早く減る成分がほとんどなくなったとしよう。濃度が初めの約37％になるまでに2500時間かかるなら、その間に出力は約37％の二乗、つまり約14％にまで下がる。濃度について決めた2500時間を、そのまま出力の寿命と呼べない理由である。",
+    "実際、遅い成分だけが残ったときの出力の時定数は、濃度の時定数の半分の1250時間だ。出力がそこから半分になるまでなら約866時間になる。これも実験開始から866時間後の出力が最初の半分になるという意味ではない。初めのうちは速い成分も効き、装置の温度も変わっている。{paper}",
+    "## 測った区間の面積と、その先の面積",
+    "横軸を時間、縦軸を出力にして、論文に印刷された式と係数から曲線を描き直してみよう。測定の終わる215時間の位置に線を引く。それより左側も、ここでは生の測定点ではなく、測定点に合わせた式を描いている。右側には、この試験で答え合わせをする測定点がない。{paper}",
+    "@lifeTail",
+    "215時間の時点で式が与える出力は約0.81 Wだ。1000時間まで延ばすと約0.42 W、4000時間では約0.038 Wになる。4000時間という数字が出てきても、最初の約1.2 Wがその間ずっと続くという予想ではない。指数関数はどこまで延ばしても厳密にはゼロにならない。仮に1 W以上を必要とするなら、測定が終わる前に、すでにその条件を満たさなくなっている。",
+    "曲線の下の面積を求めてみよう。例えば、1 Wの出力が一時間続けば1 Whであり、一時間は3600秒だから3600 Jになる。今度は出力が少しずつ変わるので、一時間をさらに細かい区間に分け、そのたびに出力と時間の積を足す。",
+    "本稿では時間を0.01時間、すなわち36秒ずつに区切り、区間の真ん中の出力を使った。測定期間に当たる最初の215時間で約0.76 MJ。時間平均に直すと約0.98 Wになる。これは論文の式から復元した面積であり、測定点を直接足し合わせた結果ではない。{paper}",
+    "同じ計算を4000時間まで続けると約4.13 MJになる。そのうち最初の215時間分は約18％にすぎない。残りの八割余りは、一度も測っていない期間に、出力がこの式どおりに減り続けると予想して初めて加わる分である。",
+    "論文には積算出力として4.26 MJと記されている。掲載された係数で4000時間まで積算した本稿の値とは少し違う。計算上、時間を無限に延ばせば約4.30 MJに近づく。どこまで積算したか、丸める前の係数を使ったかによっても値は変わる。公表値だけでは差の理由を一つに決められない。{paper}",
+    "## 九日間では見分けにくい違い",
+    "2500時間という長い時定数を、215時間の記録からどこまで確かに決められるのだろうか。試しに、遅い成分の時定数だけを二割短い2000時間と、二割長い3000時間に替えてみる。ほかの係数はすべて動かさない。",
+    "@lifeVar",
+    "215時間分の積算値は、最も小さくて約0.75 MJ、最も大きくて約0.77 MJである。差は約0.02 MJしかない。ところが4000時間分では、約3.40 MJから約4.78 MJまで広がる。運転の初期には似ていた三つの曲線の違いが、時間とともに積み重なる。",
+    "この幅は論文の結果の誤差範囲ではない。二割という変え幅を本稿で選んだからである。実際にどこまで時定数が絞れるかを調べるには、測定点ごとのばらつきや、同じ方向にずれ続ける校正の不確かさを考慮して、ほかの係数も一緒に求め直す必要がある。{power}",
+    "次の測定で予想を確かめるなら、まず215時間までの記録だけで係数を決め、固定する。水素を補給せず、その先の500時間、1000時間の時点で出力が予想した範囲にあるかを調べる。同じ試料で放出された水素の量も追跡すれば、出力の変化を水素の減少だけで説明できるかどうかも検討できる。",
+    "## もう一度水素を入れたら戻るか",
+    "発熱が弱くなった試料を冷やし、初めと同じ条件で水素を入れ直してみる。二度目に元の出力が得られたら、水素を補給するまでの時間と、薄膜を交換するまでの時間は違うことになる。逆に、水素が初めと同じだけ入ったのに出力が戻らないなら、水素の量以外に変わったものがある。",
+    "@lifeCycle",
+    "例えば、薄い層を繰り返し高温にすると、ニッケルと銅の原子が互いに拡散して界面がぼやける可能性がある。水素の吸収と放出に伴って試料が伸び縮みすれば、膜と下地の密着の仕方も変わりうる。これらは確認したい候補であって、今回の出力低下の原因と決まったわけではない。{film}",
+    "一方、試料を冷やして取り付け直しただけでも、支持具や配線との接触が変わる。電流を流す導線は、熱くなった場所から外へ熱を運ぶ経路でもある。クリーンプラネットの発熱装置の特許には、導線を通して逃げる熱を抑える設計が記載されている。部品を交換したときには、試料の変化と装置の変化の両方を疑う理由がある。{loss}",
+    "一回ごとに、同じ製造条件の試料を一枚ずつ取り出して断面を調べる。銅の層の厚さ、界面の幅、膜がはがれた部分の割合がどう変わるかを、水素の吸蔵量や出力の回復と並べる。一方で、同じ温度まで加熱して水素だけを入れない試料も用意しておけば、加熱だけで進む変化と比較できる。",
+    "長時間の記録としては、クリーンプラネットも最初の一度の水素吸蔵で589日間にわたって過剰熱を観測したと説明している。掲載されている図の縦軸は測温部とヒーターの温度で、横軸は500日までだ。温度差をそのままワットに読み替えることはできないため、論文の出力曲線と面積を比べるには追加の記録が要る。{tech trace}",
+    "## 次の運転までに必要なエネルギー",
+    "最後に、仮に一回の運転で0.76 MJの余分な熱が確かに得られたとして、次の運転までに必要なエネルギーを考えよう。ヒーターの投入電力をすでに引いた値なら、同じ電力を二度引いてはいけない。一方で、その計算に含めていない真空ポンプやガス供給設備の消費電力は別に数える。{paper loss}",
+    "例えば、別に数える装置が合計10 Wで二十時間動くと、それだけで200 Wh、すなわち0.72 MJになる。追加で得た0.76 MJの大半に相当する。これは論文のポンプが使った電力の推定ではなく、小さな補助動力でも長く使えば、余分な熱に匹敵するエネルギーを消費することを示す例だ。",
+    "例えば一度の運転のあと、再び水素を入れるのに十時間かかったとする。次の運転までを合わせた二百二十五時間で平均すれば、0.76 MJは約0.94 Wに相当する。さらに先ほどの補助動力を差し引けば、残りは0.04 MJ、平均で約0.05 Wだ。出力が元どおりに回復しても、休止時間とその間の電力で、装置としての評価は変わる。",
+    "水素自身の化学エネルギーにも基準が要る。仮に水素分子が0.1ミリモルあり、すべて酸素と反応して室温の液体の水になった場合、放出される熱は約29 Jである。この値が小さいことだけでは核反応の証明にはならない。金属の状態変化や、装置に出入りする熱の見積もりも同時に確かめる必要がある。{water constants hydride}",
+    "材料の寿命を試すなら、何ワットを下回ったら水素を補給し、何回補給しても戻らなければ交換するのかを先に決める。薄膜一枚を取り付けてから交換するまでに、必要な温度で何ジュールの熱が届いたか。運転を止めていた時間と、再び使える状態に戻すエネルギーも含めると、薄膜の測定と工場が必要とする熱源の性能がつながる。"
+  ],
+  "en": [
+    "## Three times in a 215-hour experiment",
+    "Heat a hydrogen-loaded metal film and it appears to emit more heat than expected from the heater power. Without additional hydrogen the extra power slowly declines. How long will that first piece of metal be useful?{paper}",
+    "A 2026 paper by Kasagi and colleagues gives three times for a nickel–copper multilayer: 215 hours, 2,500 hours and about 4,000 hours. Those are roughly 9, 104 and 167 days. They would be very different lifetimes for the same sample.{paper}",
+    "The experiment ran for 215 hours. The 2,500 hours appear in an equation chosen to describe the decline. About 4,000 hours is how long the authors suggest heat production might continue by extending that equation beyond the observations.{paper}",
+    "Someone choosing a heat source might need one joule every second. How long can the source meet that demand? Less time than it can supply any heat at all. The published equation lets us examine the relationship between duration and total energy.",
+    "## Watching one face every five minutes",
+    "The substrate was nickel foil 25 mm square and 0.1 mm thick. Six pairs of copper and nickel layers, 3.8 and 20 nm thick respectively, were deposited on it. At interfaces the atomic arrangement and environment of hydrogen may differ from those deep inside bulk metal.{paper film}",
+    "Samples flanked a ceramic heater. Applying a voltage heated the samples, whose surfaces emitted infrared radiation. The authors estimated excess power by adding radiation from the sample and its holder and subtracting the electrical power supplied to the heater.{paper}",
+    "@lifeFoil",
+    "Holder radiation was not measured directly in the same way as sample radiation. The team inferred a relationship between the two before introducing hydrogen and assumed it remained applicable afterwards. Stability of that relation matters when integrating a small difference over a long time.{paper}",
+    "In the long run the heater voltage stayed at 40 V without hydrogen replenishment. Figure 6 uses readings from one side at five-minute intervals. The estimated excess power rose to about 1.2 W after roughly ten hours and then declined, more slowly after about 150 hours.{paper}",
+    "Does fixed voltage mean fixed heater power? Power is voltage times current. Temperature-dependent resistance changes the power even at constant voltage. The team logged voltage and current every second. Optical measurements and electrical logging did not have the same cadence.{paper}",
+    "## Two components of a decline",
+    "Output first rose and then fell. The authors multiplied a term describing the rise in radiation as the apparatus approached thermal equilibrium by a term describing weaker heating as hydrogen concentration fell. The first term has a characteristic time of five hours.{paper}",
+    "They divided the concentration decline into a fast component with a time constant of 90 hours and a slow one with 2,500 hours. For exponential decay a time constant is the time to reach about 37% of the initial value. It is not a half-life.{paper}",
+    "Call the concentration term C. With time t in hours and the printed coefficients, the first term starts at 0.2 and decays quickly. The second starts at one and decays slowly. C is a relative quantity, not an atom count.{paper}",
+    "=lifeDensity",
+    "Two terms might suggest two identified populations of hydrogen. We could imagine hydrogen readily leaving the surface and hydrogen retained at defects. Radiation alone cannot locate the atoms associated with each term.",
+    "The authors further assumed that two hydrogen atoms participate in each heat-producing reaction. For independently distributed atoms, halving the concentration halves both the probability of finding an atom and that of finding a partner, leaving a quarter as many encounters. Square C and multiply by the thermal response term to get excess power P in watts.{paper}",
+    "=lifePower",
+    "@lifePair",
+    "Suppose the fast component has nearly disappeared. In the 2,500 hours it takes the remaining concentration to fall to about 37%, power falls to the square of that fraction, about 14%. A concentration time constant is not an output lifetime.",
+    "With only the slow term left the power time constant is half the concentration time constant, or 1,250 hours. The corresponding half-life is about 866 hours. That does not predict half the initial power 866 hours after starting. Early on the fast term and changing temperature matter too.{paper}",
+    "## The area under the curve before and after the last measurement",
+    "Reconstruct power against time from the printed equation and coefficients. Mark the end of the run at 215 hours. Even on the left we plot a fitted equation, not raw data. On the right this run provides no measurements against which to check it.{paper}",
+    "@lifeTail",
+    "The equation gives about 0.81 W at 215 hours. Extend it to 1,000 hours for about 0.42 W and to 4,000 hours for about 0.038 W. The forecast is not 4,000 hours at the early 1.2 W. An exponential never reaches exactly zero. If the user needs at least 1 W, the fitted output has already fallen short before the run ends.",
+    "The area under the curve gives energy. A watt for an hour gives a watt-hour, or 3,600 J. For changing power divide the hour into short intervals and sum power times duration.",
+    "Here we used intervals of 0.01 hours, or 36 seconds, evaluating power at each midpoint. The first 215 hours give about 0.76 MJ, an average of about 0.98 W. This reconstructs the area under the fitted curve, not the integral of raw observations.{paper}",
+    "Extending the same calculation to 4,000 hours gives about 4.13 MJ. Only about 18% comes from the first 215 hours. More than four fifths depends on assuming the same decline throughout an unobserved period.",
+    "The paper reports 4.26 MJ. That differs slightly from our integral to 4,000 hours with the published coefficients. Extending the calculation indefinitely gives about 4.30 MJ. Both the endpoint and unrounded coefficients could affect the number. The published values alone do not identify the reason for the difference.{paper}",
+    "## Differences hard to resolve in nine days",
+    "How tightly can a 215-hour record constrain a 2,500-hour time constant? Try shortening or lengthening only the slow time constant by twenty per cent to 2,000 or 3,000 hours. Keep every other coefficient fixed.",
+    "@lifeVar",
+    "Over 215 hours the integrals range from about 0.75 to 0.77 MJ, a difference of about 0.02 MJ. Over 4,000 hours the range expands to about 3.40 to 4.78 MJ. Small early differences accumulate.",
+    "This range is not an uncertainty interval for the paper. We chose the twenty per cent variation. Estimating the actual uncertainty would require refitting the other coefficients together, accounting for scatter and persistent calibration offsets.{power}",
+    "A prospective test would fix coefficients using only the first 215 hours. Without replenishment, compare power at 500 and 1,000 hours against the prediction. Tracking hydrogen released by the same sample could test whether depletion alone explains the change.",
+    "## Does power return after reloading?",
+    "Cool the depleted sample and reload it under the original conditions. If power recovers, the replenishment interval and film replacement interval differ. If the original hydrogen uptake returns but power does not, something besides the amount of hydrogen has changed.",
+    "@lifeCycle",
+    "Repeated heating could allow nickel and copper to interdiffuse and blur interfaces. Expansion and contraction during hydrogen absorption and release could alter adhesion to the substrate. These are candidates to investigate, not established explanations of this decline.{film}",
+    "Cooling and remounting can also change contact with holders and wiring. Current leads conduct heat out of the hot region. A Clean Planet patent describes a design to reduce heat loss along leads. A component change raises questions about the apparatus as well as the sample.{loss}",
+    "Remove a matched specimen for cross-sectional analysis after each cycle. Compare copper layer thickness, interface width and delaminated area with hydrogen uptake and the recovery of power. Samples heated to the same temperature without hydrogen would reveal changes caused by heating alone.",
+    "Clean Planet also describes 589 days of excess heat after a single initial hydrogen charge. Its published plot gives sensor and heater temperatures and extends to day 500. Temperature differences alone cannot be read as watts, so further records are needed to compare areas with the paper's power curve.{tech trace}",
+    "## Energy required before the next run",
+    "Suppose a run really did yield an extra 0.76 MJ. What energy is needed before the next run? If heater input was already subtracted, do not subtract it twice. Count pumps and gas supply equipment separately if they were outside the original calculation.{paper loss}",
+    "An additional 10 W for twenty hours consumes 200 Wh, or 0.72 MJ. That is most of the extra 0.76 MJ. This is not an estimate of the authors' pump power. It illustrates how modest auxiliary loads could change the conclusion.",
+    "Suppose reloading adds ten hours between runs. Over the full 225 hours, 0.76 MJ represents about 0.94 W on average. Subtract the illustrative auxiliary consumption and 0.04 MJ remains, averaging about 0.05 W. Even complete power recovery does not eliminate the effects of downtime and auxiliary demand.",
+    "Hydrogen also has a chemical energy scale. If 0.1 millimoles of hydrogen molecules reacted with oxygen to form liquid water at room temperature, about 29 J would be released. A small value does not by itself establish nuclear reactions. Changes in the metal and the apparatus heat balance need independent checks.{water constants hydride}",
+    "Define beforehand the power threshold for reloading and how many unsuccessful reloads trigger replacement. How many joules at the required temperature reached the user between installation and replacement of one film? Counting outages and restoration energy connects a film measurement to the performance a factory needs."
+  ],
+  "sources": {
+    "paper": [
+      "https://jcmns.org/article/163335.pdf",
+      "J. Kasagi et al. · Measurement of Radiant Spectrum for Excess Heat Generation in NiCu and Ni Thin Film During Hydrogen Gas Desorption, JCMNS 41 (2026), §§2–4, Figs. 1–6 and Eqs. 1–4"
+    ],
+    "film": [
+      "https://www.jspf.or.jp/Journal/PDF_JSPF/jspf2025_09/jspf2025_09-339.pdf",
+      "岩村康弘「ナノ構造複合金属薄膜からの異常発熱と試料分析」プラズマ・核融合学会誌101巻（2025年）、図2",
+      "Y. Iwamura · Anomalous Heat Generation from Nanostructured Composite Metal Thin Films and Sample Analysis (2025), Fig. 2"
+    ],
+    "tech": [
+      "https://www.cleanplanet.co.jp/technology/",
+      "クリーンプラネット「QHeの発熱現象とは？」エネルギー密度と長期発熱実験例",
+      "Clean Planet · QHe technology, specific energy and long-duration test"
+    ],
+    "trace": [
+      "https://www.cleanplanet.co.jp/cms/wp-content/themes/cleanplanet/images/technology/ja/fig_04-light.png",
+      "クリーンプラネット「長期発熱実験例」測温部温度とヒーター温度、横軸0〜500日",
+      "Clean Planet · Long-duration test, temperature graph covering days 0–500"
+    ],
+    "loss": [
+      "https://patents.google.com/patent/JP7810453B2/ja",
+      "特許第7810453号「発熱装置」（2026年）、導線部の熱伝導と図1–6",
+      "JP7810453B2 · Heat generation device (2026), conduction through the leads, Figs. 1–6"
+    ],
+    "hydride": [
+      "https://www.energy.gov/cmei/fuels/metal-hydride-storage-materials",
+      "US DOE · Metal Hydride Storage Materials, sorption enthalpy and equilibrium, updated June 2026"
+    ],
+    "power": [
+      "https://arxiv.org/pdf/1808.04518",
+      "B. P. MacLeod et al. · System identification calorimetry, Figs. 3–5, 9–10 and Table 3, arXiv:1808.04518"
+    ],
+    "water": [
+      "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2",
+      "NIST Chemistry WebBook · Water, condensed phase thermochemistry, CODATA review value"
+    ],
+    "constants": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, electron volt, elementary charge, Avogadro constant and molar gas constant"
+    ]
+  },
+  "figures": {
+    "lifeFoil": {
+      "kind": "diagram",
+      "title": [
+        "ヒーターを挟む二枚の試料",
+        "Samples on both sides of the heater"
+      ],
+      "caption": [
+        "多層膜と支持部を簡略化した断面。図6の長時間記録に使った片面からの放射に注目する。",
+        "Simplified section. The long record in Fig. 6 uses radiation from one side."
+      ],
+      "refs": "paper"
+    },
+    "lifePair": {
+      "kind": "diagram",
+      "title": [
+        "二個が出会う確率と濃度",
+        "Pair probability and concentration"
+      ],
+      "caption": [
+        "縦横はそれぞれ一個目と二個目の候補。各方向の候補が半分になると組み合わせは四分の一になる。原子配列を表す図ではない。",
+        "Rows and columns represent candidates for two independent partners. Halving each leaves a quarter of the pairs. Not a lattice."
+      ],
+      "refs": "paper"
+    },
+    "lifeTail": {
+      "kind": "diagram",
+      "title": [
+        "215時間を境に予測へ移る出力曲線",
+        "Where the power curve becomes a forecast"
+      ],
+      "caption": [
+        "掲載式から再計算。青は測定期間内の当てはめ、橙はその先の予測。点線は215時間を示す。",
+        "Recalculation from the printed equation. Blue: fitted interval. Orange: extrapolation. The dashed line marks 215 hours."
+      ],
+      "refs": "paper"
+    },
+    "lifeVar": {
+      "kind": "table",
+      "args": [
+        [
+          "時定数|Time constant",
+          "215 h",
+          "4,000 h"
+        ],
+        [
+          [
+            "2,000 h",
+            "0.748",
+            "3.396"
+          ],
+          [
+            "2,500 h",
+            "0.762",
+            "4.125"
+          ],
+          [
+            "3,000 h",
+            "0.772",
+            "4.784"
+          ]
+        ]
+      ],
+      "title": [
+        "時定数を変えたときの積算熱量",
+        "Integrated heat for three time constants"
+      ],
+      "caption": [
+        "中央の行が論文の係数。ほかの二行は遅い成分の時定数だけを変えた試算。積算値はMJ。",
+        "The middle row uses the published coefficients. Only the slow time constant changes in the other rows. Integrals in MJ."
+      ],
+      "refs": "paper"
+    },
+    "lifeCycle": {
+      "kind": "diagram",
+      "title": [
+        "水素の補給と膜の交換を分ける",
+        "Reloading versus replacing the film"
+      ],
+      "caption": [
+        "同じ膜に水素を再び入れた後の二つの可能性。橙は出力、縦の帯は停止期間を表す。検証方法の例で実測値ではない。",
+        "Two possible outcomes after reloading the same film. Orange denotes power; bands mark downtime. Proposed test, not data."
+      ],
+      "refs": "hydride film"
+    }
+  }
+}
