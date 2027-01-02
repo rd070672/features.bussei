@@ -2525,3 +2525,23 @@ Uₑ=100 eVの例は障壁透過の指数因子のみ。P(E)=exp[−√(986/E)]�
 - [NIST · CODATA 2022, Planck and Boltzmann constants, speed of light, electron volt and Stefan–Boltzmann constant](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
 
 原図の転載なし。膜厚の和、2025年表1の灰色体放射比、1000 Kのエネルギー分布 E³/[exp(E/kT)−1]、215時間で平均1 Wの積算を独自に計算。2026年の図6の観測区間と外挿を区別。
+
+## 第8回 第6章　クリーンプラネットの量子水素エネルギーとは（2027-01-02確認）
+
+- [NIST Chemistry WebBook · Hydrogen, molecular weight](<https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1>)
+- [NIST Chemistry WebBook · Water, gas-phase thermochemistry, CODATA review value](<https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=1>)
+- [クリーンプラネット「QHeの発熱現象とは？」エネルギー密度と長期発熱実験例](<https://www.cleanplanet.co.jp/technology/>)
+- [国際公開 WO2018230447A1「発熱装置および発熱方法」（2018年）、発熱体と多層膜](<https://patents.google.com/patent/WO2018230447A1/ja>)
+- [東北大学・クリーンプラネット「凝縮系核反応に関する共同研究部門設立」（2015年3月30日）](<https://www.tohoku.ac.jp/japanese/2015/03/press20150330-01.html>)
+- [岩村康弘「ナノ構造複合金属薄膜からの異常発熱と試料分析」プラズマ・核融合学会誌101巻（2025年）、要旨・図1–2と試料分析](<https://www.jspf.or.jp/Journal/PDF_JSPF/jspf2025_09/jspf2025_09-339.pdf>)
+- [東京大学生産技術研究所ほか「見えない水素の動きを捉えた」（2025年）、図2–3、Science Advances 11, ady8495](<https://www.iis.u-tokyo.ac.jp/ja/news/4928/>)
+- [クリーンプラネット「エネルギー量」比較図、注記の単位はkJ/g](<https://www.cleanplanet.co.jp/cms/wp-content/themes/cleanplanet/images/technology/ja/fig_02-light.png>)
+- [NIST Chemistry WebBook · Methane, molecular weight and standard enthalpy of combustion](<https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=1>)
+- [NIST · CODATA 2022, Avogadro constant, atomic mass constant energy equivalent and electron volt](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+- [クリーンプラネット「長期発熱実験例」測温部温度とヒーター温度、横軸0〜500日](<https://www.cleanplanet.co.jp/cms/wp-content/themes/cleanplanet/images/technology/ja/fig_04-light.png>)
+- [特許第7810453号「発熱装置」（2026年）、導線部の熱伝導と図1–6](<https://patents.google.com/patent/JP7810453B2/ja>)
+- [J. Kasagi et al. · Measurement of Radiant Spectrum for Excess Heat Generation in NiCu and Ni Thin Film During Hydrogen Gas Desorption, JCMNS 41 (2026), §§2–4, Figs. 1–6 and Eqs. 1–4](<https://jcmns.org/article/163335.pdf>)
+- [クリーンプラネット「量子水素エネルギー（QHe）の開発拠点を新横浜に拡張移転」（2026年12月16日）](<https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/12/20261216_Press-Release_Clean-Planet-expands-RD-lab-to-Shin-Yokohama_jp.pdf>)
+- [三浦工業「量子水素エネルギー」共同開発の状況](<https://www.miuraz.co.jp/csr/environment/towards2050/06.html>)
+
+公開特許の記載をもとに独自作図。企業図の数値は試算の出発点であり第三者実証ではない。水蒸気の生成熱と水素の分子量を用い原子当たりと30日平均へ独自に換算。図版転載なし。

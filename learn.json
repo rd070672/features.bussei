@@ -943,5 +943,10 @@
     ["fig-mlFoil","薄い膜は何層からなるか。","How many layers coat the foil?"],
     ["fig-mlPeak","どの波長が熱を運ぶか。","Which wavelengths carry most of the energy?"],
     ["section-7","何時間の発熱を測ったか。","How long did the team monitor the heat?"]
+  ],
+  "cold-fusion/quantum-hydrogen": [
+    ["fig-qhPath","金属の中を水素はどう動くか。","How does hydrogen travel through the metal?"],
+    ["fig-qhScale","水素一原子で何電子ボルトか。","How much energy does each hydrogen atom represent?"],
+    ["section-5","589日間に何を測ったか。","What was measured in the 589-day test?"]
   ]
 }

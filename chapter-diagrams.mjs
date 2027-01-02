@@ -2514,7 +2514,32 @@ function mlFrame(c){
  series(2,j=>arrow(213,135,72+281*j,135,'white',2)+arrow(72+281*j,75,72+281*j,38,sea))+
  label(213,32,c('試料の放射','Sample radiation'),warm)+label(213,260,c('電力を供給','Electrical input'))
 }
+function qhPath(c){
+ return series(2,j=>{const x=15+j*212
+ return label(x+93,25,j?c('加熱と排気','Heat and pump'):c('水素を供給','Supply hydrogen'))+
+ box(x,159,185,84,pale,0)+label(x+92,232,c('台座','Substrate'))+series(6,k=>box(x,87+12*k,185,12,k%2?navy:'#cb794d',0))+
+ series(j?2:5,k=>dot(x+17+k*36,197,6,sea))+series(3,k=>dot(x+30+k*62,59,6,sea)+dot(x+42+k*62,59,6,sea))+
+ series(2,k=>{const X=x+52+80*k;return line(X,73,X,183,'white',7)+arrow(X,j?183:73,X,j?73:183,sea,3)})})
+}
+function qhMix(c){
+ const layers=(x,y,h,n,broad)=>series(n,j=>box(x,y+j*h,152,h,j%2?'#d68959':navy,0))+series(n-1,j=>broad?box(x,y+(j+1)*h-8,152,16,'#93899c',0):'')
+ return label(91,26,c('成膜直後','As deposited'))+label(337,26,c('加熱後の例','After heating'))+
+ series(2,j=>{const y=43+125*j;return layers(15,y,j?12:48,j?8:2,false)+layers(261,y,j?12:48,j?8:2,true)+arrow(182,y+48,247,y+48,warm)})+
+ box(103,287,32,15,'#93899c',0)+label(236,300,c('原子が混じる領域','Mixed region'))
+}
+function qhWell(c){
+ return arrow(28,240,28,20)+path('M41 42Q65 145 94 145C140 145 144 29 197 29C254 29 252 193 313 193Q350 193 385 51',navy,3)+
+ dot(94,145,8,sea)+dot(313,193,8,sea)+line(95,145,388,145,sea,2,guide)+line(313,193,388,193,sea,2,guide)+
+ arrow(373,146,373,192,warm)+label(362,222,'ΔE',warm,20)+label(107,180,c('出発','Start'))+label(288,229,c('到着','End'))+label(99,30,c('エネルギー','Energy'))+label(286,56,c('障壁','Barrier'))+
+ arrow(38,253,404,253)+label(214,280,c('水素の位置','Hydrogen position'))
+}
+function qhLinkage(c){
+ return label(66,26,c('高温側','Hot side'),warm)+label(353,26,c('低温側','Cold side'),sea)+label(211,26,'ΔT = 20 K')+
+ series(2,j=>{const y=95+119*j;return box(22,y-41,79,82,warm,5)+box(324,y-41,79,82,sea,5)+box(101,y-(j?25:2.5),223,j?50:5,pale,0)+arrow(116,y,309,y,navy,j?5:2.5)+label(213,y-33,j?'0.5 W/K':'0.05 W/K')+label(212,y+46,j?'10 W':'1 W',warm,18)})
+}
 const views={
+ qhPath:[qhPath,260],qhMix:[qhMix,320],qhWell:[qhWell,298],qhLinkage:[qhLinkage,282],
+
  mlFoil:[mlFoil,255],mlLight:[mlLight,290],mlPeak:[mlPeak,284],mlFrame:[mlFrame,280],
 
  koRange:[koRange,308],koRoute:[koRoute,280],koPressure:[koPressure,266],koFlake:[koFlake,265],koOil:[koOil,278],

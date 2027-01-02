@@ -1,0 +1,255 @@
+{
+  "summary": [
+    "クリーンプラネットが掲げる「水素10 gで家庭の一カ月分」とはどれほどの熱か。長期試験で測った温度と比べて考える。",
+    "What does the household energy estimate imply per hydrogen atom, and what did Clean Planet measure in its long-duration test?"
+  ],
+  "ja": [
+    "## 水素10グラムで家庭の一カ月分を賄えるか",
+    "水素を10 g用意して酸素と反応させる。できた水が水蒸気のままなら、得られる熱はおよそ1200 kJ。電力量の単位に直すと約0.33 kWhである。出力1 kWの電気ストーブが20分で出す熱に相当する。それに対して、クリーンプラネットは水素10 g以下で一家庭の一カ月分の電気と熱を賄えると説明している。どこからこれほどの差が生まれるのだろうか。{h2 water tech}",
+    "同社が量子水素エネルギーと呼び、英語の頭文字をとってQHeと表記する技術では、水素を酸素と反応させて燃やす代わりに、金属の中に取り込む。ニッケルを主成分とする材料を加熱し、水素が内部を移動する際に、燃焼をはるかに上回る熱が生じるというのが同社の説明だ。{tech}",
+    "この説明には、実験で測る方法の異なる二つの現象が含まれている。一つは固体の中で水素が移動すること、もう一つは、その際に外から加えた分を上回る熱が発生することだ。水素の動きをどこまで観察できれば、発熱の原因も分かったと言えるだろうか。まずは発熱材料の断面から見てみよう。{tech patent}",
+    "## 水素の通り道を金属の中につくる",
+    "クリーンプラネットと東北大学は、2015年4月に同大学の電子光理学研究センターに凝縮系核反応研究部門を設けた。当時の発表には、異常発熱や元素変換とされる現象に核反応が関わるかを調べる基礎研究と、エネルギー技術への応用研究を並行して進める方針が記されている。共同研究の発足時から、機構の解明と装置の開発は別の課題だった。{tohoku}",
+    "2018年に国際公開された発熱装置の特許出願を読むと、水素を蓄える台座の表面に、異なる材質の薄い層を交互に積む構造が登場する。ガスを入れて台座に水素を吸わせ、容器を排気しながらヒーターで温める。台座の中にいた水素が外へ出る途中で、何度も異種材料の境界を横切るようにした構造だ。{patent}",
+    "@qhPath",
+    "境界を増やすだけなら、薄い層を数多く重ねればよい。だが、積層した材料を高温で使うときには、つくったばかりの層がそのまま残るかも調べなければならない。二種類の金属原子が互いの層へ拡散すると、境界で組成が急に切り替わっていた場所が、組成の緩やかに変わる領域になる。{film}",
+    "たとえば、二つの金属の総量と膜全体の厚さをそろえたまま、一組の層の厚さを半分にすると、積める組数は二倍になる。仮に各境界で幅2 nmにわたって原子が混ざるとすれば、層の厚さが20 nmなら中央には元の組成に近い部分が残る。層全体が2 nmしかなければ、両側の境界の影響が中央にまで及ぶ。これは寸法の効果をみるための仮定で、製品の膜厚ではない。",
+    "@qhMix",
+    "加熱した後も境界が残るかは、試料を断面から見て銅とニッケルなどの濃度を位置ごとに測れば調べられる。同じ熱処理を受けた試料を途中で一枚ずつ取り出し、組成の変わる幅と発熱の時間変化を照らし合わせる。積層した回数よりも、加熱中に残っている境界の面積のほうが発熱とよく対応するかもしれない。{film}",
+    "## 量子拡散で説明できること",
+    "金属の中で水素は金属原子と同じ場所を占めるのではなく、原子が並んだ格子の隙間に入る。ある隙間から隣の隙間に移るには、途中で周囲の金属原子に近づいてエネルギーの高い配置を通らなければならない。熱運動でこの障壁を越える移動なら、温度を下げると移動の頻度は急に小さくなる。{tunnel}",
+    "水素のように軽い粒子には、もう一つの移り方がある。障壁の向こう側にも粒子の波動関数が広がるため、障壁の頂上まで登るだけのエネルギーがなくても、隣の隙間に移る確率がある。これがトンネル効果だ。このような量子力学的な過程が多数の移動に関わると、物質中の拡散の温度依存性にも特徴が現れる。{tunnel}",
+    "実際に東京大学などの研究グループは2025年、パラジウムの中の水素を、安定な位置から少しずれた、長くはとどまれない場所に置いた。その後、安定な場所へ移っていく様子を電気抵抗の変化で追った。低温で重水素の移動は抑えられたが、軽水素の移動の速さは温度を変えてもあまり変わらなかった。質量の違いが移動の確率を大きく変えたのである。{tunnel}",
+    "@qhWell",
+    "この実験は、金属中で水素が量子力学的に移動する具体例だ。ただし、低温のパラジウム中で隣の位置に移る速さを測ったのであって、高温のニッケル系多層膜で熱の起源を特定したわけではない。二つの実験を結ぶには、実際に熱を出すとされる試料で、水素の移動の速さと熱の出方を同時に測る必要がある。{tunnel tech}",
+    "もう一つ、エネルギーについて注意したい点がある。初めの場所よりも終わりの場所のほうがエネルギーが低ければ、その差を周囲の金属原子の振動に渡して熱にできる。ただし、同じ高さの障壁を越えて移っても、下をトンネルで抜けても、出発点と到着点が同じなら両者のエネルギー差は変わらない。障壁の高さがそのまま一回の移動で得られる熱になるわけではない。",
+    "行き先が次々に低くなる場合でも、最後には低い場所が埋まる。元の分布に戻して同じ過程を繰り返すなら、戻すために必要な仕事や熱も計算に入る。どれだけ速く水素が動けるかと、移動を繰り返してどれだけエネルギーを取り出せるかは、異なる物理量で決まる。",
+    "## 一グラム当たりの数字を原子一個に戻す",
+    "同社が示すエネルギー密度の比較図には、都市ガスの主成分であるメタンが約56 kJ/g、QHeが約100万 kJ/gとある。グラムで割っているので、ここで比べているのは、同じ容積にどれだけ入るかではなく、同じ質量からどれだけのエネルギーが得られるかだ。{chart}",
+    "メタンの数値を検算してみよう。米国標準技術研究所のデータ集で、気体のメタン1 molの標準燃焼エンタルピーの大きさは約890 kJ、モル質量は約16.04 g/molである。一グラム当たりにすると約55.5 kJで、比較図の値に近い。こちらは生成した水を液体まで冷やした場合で、冒頭の水素の例とは水の状態が異なる。{methane water}",
+    "では、QHeについて、比較図の一グラムを装置に供給する水素の質量と読んだらどうなるか。一グラムに含まれる水素原子の数を求め、図のエネルギーをその数で割る。水素は二原子分子で供給されるから、分子の数から原子の数に直すときに二倍が必要だ。{chart h2 constants}",
+    "=qhAtom",
+    "ここでqは質量当たりのエネルギー、Mは水素分子のモル質量、分母の定数はアボガドロ定数である。qをジュール毎グラム、Mをグラム毎モルでそろえると、左辺は水素原子一個当たりのエネルギーをジュールで表す。ここではジュールを電子ボルトに換算し、化学反応でやりとりするエネルギーと比べる。{constants h2}",
+    "@qhScale",
+    "100万 kJ/gは一グラム当たり10億 Jだ。水素分子のモル質量を約2.016 g/molとすると、水素原子一個につき約1万400 eV、すなわち約10.4 keVとなる。冒頭の水素の燃焼は同じ換算で一原子当たり約1.25 eVだ。燃焼の約8300倍に当たるエネルギーは、何がどのような状態に変化するときに放出されるのか。これが比較図から生じる物理の問いだ。{chart h2 water constants}",
+    "この約10.4 keVは、一回の反応で放出される粒子のエネルギーを測った値ではない。供給した水素のうち百分の一だけが発熱過程に関わったと仮定すれば、関わった原子一個に必要なエネルギーはその百倍、約1 MeVになる。反対に、金属の側も反応して変化するのなら、水素の質量だけで割った数値から反応一回のエネルギーは決められない。",
+    "一家庭の一カ月分という目安に戻ってみよう。水素10 gに比較図の値を掛けると、熱にして約2780 kWhである。30日間に均等に取り出せば約3.86 kWになる。これは熱を全部回収できると置いた場合だ。一部を電気に変えて使うなら、発電の効率と、発電後にどれだけの温度の熱が残っているかで家庭に届けられる量は変わる。{tech chart}",
+    "水素の量についても、容器に送り込んだ量、金属に入った量、運転を終えたときに戻ってこなかった量を区別したい。たとえば、同じ熱を回収しても、供給した水素のうち十分の一しか金属に入らなければ、吸蔵量で割った値は供給量で割った値の十倍になる。供給と排気の流量を別々に記録し、配管の中に残る気体を数えるのは、この二つの分母をつなぐためだ。",
+    "実際、岩村康弘は2025年の解説に、吸蔵された水素一原子当たりの放出エネルギーを10 keV以上と記した。先ほどの計算と同じ桁に見えるが、こちらは分母が吸蔵量だ。数字が似ていることだけを根拠に、同じ性能が独立に確かめられたとは言えない。{film chart}",
+    "## 589日間のグラフで測っている量",
+    "長時間運転の根拠として同社が紹介するのは、最初に一度だけ水素を吸わせ、2021年5月から2022年12月まで589日間、過剰熱を観測したという例である。企業の説明を読むとき、まず確かめたいのはグラフの縦軸だ。単位はワットでもジュールでもなく、摂氏温度になっている。{tech trace}",
+    "公開図にはヒーター温度として900 ℃の水平な破線があり、測温部の温度を表す曲線はそれより上に描かれている。横軸の右端は500日で、その付近で曲線は約920 ℃を示す。本文が述べる全期間とグラフでたどれる期間は異なる。図の緑色に塗られた面積をそのまま発生エネルギーとみなすこともできない。{trace tech}",
+    "なぜ面積を使えないのか。温度差を時間について足した量の単位は、たとえばケルビンと秒の積だ。エネルギーにするには、温度差が1 Kあるとき何ワットの熱が流れるかを知らなければならない。この換算係数を熱コンダクタンスという。熱の経路を一本で近似できる狭い温度範囲なら、熱流は次の式で表せる。",
+    "=qhLink",
+    "Pはその経路を通る熱の流れをワットで表した値、Gは熱コンダクタンス、温度差は経路の両端で測る。温度差が同じ20 Kでも、Gが0.05 W/Kなら1 W、0.5 W/Kなら10 Wだ。二つの値は計算例であり、公開図から求めた装置の特性ではない。",
+    "@qhLinkage",
+    "しかも約900 ℃に熱した物体からは、光としても熱が出ていく。試料を支える部品や導線からも熱が逃げる。実際の測温部とヒーターを単純に一本の経路の両端とみなしてよいかも、公開図だけでは分からない。2026年に登録された同社の特許には、導線を通して高温部から容器の壁へ逃げる熱を抑える設計が記されている。熱の逃げ道そのものが開発の対象である。{loss recent}",
+    "この実験で、先ほどの一グラム当たりの数字を確認するには、同じ期間について、外へ渡した熱、ヒーターなどに供給した電力、最初に入れた水素の量をそろえる必要がある。水素を途中で補わなかったという情報だけでは、ヒーターを止めても発熱が続いたとは言えない。一定の温度を保つために電力がどう変わったかも重要な測定記録になる。{tech trace}",
+    "## 試作機の一台目と百台目を比べる",
+    "2026年12月16日、同社は川崎の開発拠点を、面積が約3.3倍になる新横浜の拠点へ2027年春に移す計画を発表した。ここで試作を重ねる対象は、発熱モジュールのQHe IKAROSである。発表の目的は、量産に向けた試験ラインで製造工程と品質管理の方法を確立することだ。面積の倍率は、熱出力の倍率でも生産実績でもない。{move}",
+    "研究室の試料から発熱モジュールへと対象が変わると、測りたい量がもう一つ増える。仮に百台を同じ仕様で製造したとき、どれだけの台数で同じ性能が得られるかだ。三浦工業の説明では、反応器と熱交換器を一体化したモジュールを試作している。外部の試験者には、中の膜を一枚ずつ取り出さなくても比較できる測定点がある。熱交換器の入口と出口だ。{miura move}",
+    "製造番号を伏せて複数のロットから試作機を選び、同じ入口温度、同じ流量で運転する。熱交換器を通った流体の温度上昇から取り出した熱を求め、起動時から停止後に冷えるまでの電力と照合する。同じ寸法の電気ヒーターだけを組み込んだ対照機も交ぜておけば、装置のどこで熱を取り逃がすかを調べられる。",
+    "試験を終えてから番号を開示し、熱の差が大きかった機体と小さかった機体で、加熱後に残る金属の層や放出された水素の量を比べる。発熱量が製造時のどの条件と一緒に変わるのかが分かれば、材料の研究者は機構を絞り込める。使う側も、一台だけの長い運転記録からは分からなかった、次に届く一台の性能を見積もれるようになる。"
+  ],
+  "en": [
+    "## Can ten grams of hydrogen supply a home for a month?",
+    "React 10 g of hydrogen with oxygen and leave the product as steam. The heat released is about 1,200 kJ, or 0.33 kWh, as much heat as a 1 kW electric heater delivers in twenty minutes. Clean Planet says that at most 10 g of hydrogen could cover a household’s electricity and heat for a month. What accounts for the gap?{h2 water tech}",
+    "Clean Planet calls its technology Quantum Hydrogen Energy, or QHe. Instead of burning hydrogen in oxygen, the company loads it into a metal. It proposes that heating a nickel-based material causes hydrogen to move inside it and release far more heat than combustion would provide.{tech}",
+    "That account combines two phenomena that require quite different measurements. One is the motion of hydrogen in a solid. The other is the production of more heat than was supplied. How much can observing hydrogen in motion tell us about the source of heat? Start with a cross section of the material.{tech patent}",
+    "## Building a path for hydrogen",
+    "In April 2015, Clean Planet and Tohoku University set up a joint research division at the university’s Research Center for Electron Photon Science. The announcement described parallel efforts to investigate whether nuclear reactions underlie reports of anomalous heat and transmutation, and to develop energy technology. Understanding the mechanism and developing a device were distinct tasks from the beginning.{tohoku}",
+    "A patent application published internationally in 2018 describes alternating thin layers of different materials on a substrate that stores hydrogen. Gas enters the vessel and the substrate absorbs hydrogen. A heater warms the assembly while a pump evacuates the vessel. Hydrogen leaving the substrate encounters a succession of interfaces.{patent}",
+    "@qhPath",
+    "Stacking thinner layers creates more interfaces. But will they survive at operating temperature? As the two metals diffuse into one another, a sharp step in composition can broaden into a gradual transition.{film}",
+    "For a fixed film thickness and fixed amounts of both metals, halving the thickness of each pair doubles the number of pairs. Suppose atoms mix over a width of 2 nm at each boundary. A 20 nm layer can retain much of its original composition at its centre. In a layer only 2 nm thick, mixing from both sides can reach the middle. These dimensions illustrate a geometric effect, not a product specification.",
+    "@qhMix",
+    "A cross-sectional map of copper and nickel concentrations would show how much of the original structure survives. Removing matched samples at intervals during heating would allow a comparison of transition widths and the evolution of heat output. The area of interface left during operation might be more informative than the number of layers originally deposited.{film}",
+    "## What quantum diffusion explains",
+    "Hydrogen in a metal sits in the spaces between metal atoms. To move from one site to the next it must pass through a higher-energy configuration close to neighbouring atoms. If thermal motion carries it over this barrier, the rate of hopping falls rapidly on cooling.{tunnel}",
+    "A light particle such as hydrogen has another route. Its wavefunction extends beyond the barrier, so it has a chance of reaching the next site even without enough energy to climb to the top. This is tunnelling. When quantum effects contribute to many such steps, they can leave a distinctive signature in the temperature dependence of diffusion.{tunnel}",
+    "In 2025, researchers at the University of Tokyo and collaborators placed hydrogen in metastable sites in palladium and tracked its return to stable sites through changes in electrical resistance. At low temperatures deuterium motion slowed markedly while ordinary hydrogen moved at a rate almost independent of temperature. The mass difference had a strong effect on hopping.{tunnel}",
+    "@qhWell",
+    "This is a concrete example of quantum motion in a metal. The team measured hopping in cold palladium, however, not the source of heat in a hot nickel-based multilayer. Connecting the two experiments requires measuring hydrogen transport and heat output together in the material reported to generate heat.{tunnel tech}",
+    "There is a further distinction. A hydrogen atom moving to a lower-energy site can transfer the energy difference to vibrations of the surrounding metal. For the same initial and final states, that difference is the same whether the atom crosses over the barrier or tunnels through it. The barrier height is not the energy released per hop.",
+    "Even if each successive site lies lower, those sites eventually fill. Restoring the initial distribution to run the process again costs work or heat. The rate at which hydrogen moves and the energy available from repeated motion depend on different physical quantities.",
+    "## From energy per gram to energy per atom",
+    "Clean Planet’s comparison chart gives about 56 kJ/g for methane, the main component of natural gas, and about one million kJ/g for QHe. The denominator is mass. The chart compares what equal masses could deliver, not what fits in equal volumes.{chart}",
+    "Check the methane value first. The US National Institute of Standards and Technology lists a standard enthalpy of combustion of about 890 kJ in magnitude per mole of gaseous methane. Dividing by its molar mass of about 16.04 g/mol gives 55.5 kJ/g, close to the chart. Here the water condenses to liquid, unlike the steam in our opening example.{methane water}",
+    "What if the gram in the QHe figure denotes hydrogen supplied to the device? Divide the energy by the number of hydrogen atoms in a gram. Hydrogen arrives as a diatomic gas, so the atom count is twice the molecule count.{chart h2 constants}",
+    "=qhAtom",
+    "Here q is energy per unit mass, M the molar mass of molecular hydrogen and the constant in the denominator is Avogadro’s constant. With q in joules per gram and M in grams per mole the result is joules per hydrogen atom. We convert joules to electronvolts to compare the result with chemical energies.{constants h2}",
+    "@qhScale",
+    "One million kJ/g means a billion joules per gram. With a molar mass of about 2.016 g/mol, that works out to 10,400 eV, or 10.4 keV, per hydrogen atom. The combustion example yields about 1.25 eV per atom. What process could supply roughly 8,300 times the energy of combustion when the motion of hydrogen changes? That is the physical question raised by the chart.{chart h2 water constants}",
+    "The 10.4 keV is not a measured energy of a particle emitted in a single event. If only one in a hundred supplied atoms participated, each participating atom would have to account for a hundred times as much energy, about 1 MeV. If the metal also undergoes a reaction, normalising by hydrogen mass alone cannot tell us the energy per event.",
+    "Now return to the household. Multiplying the chart value by 10 g gives about 2,780 kWh of heat, or 3.86 kW averaged over thirty days, assuming complete recovery. If part of it generates electricity, the conversion efficiency and the temperature of the heat that remains determine what reaches the home.{tech chart}",
+    "It also matters whether we count the gas delivered to the vessel, the amount absorbed by the metal or the amount not recovered after operation. If only a tenth of the supplied gas enters the metal, dividing the same heat by absorbed mass gives ten times the value per gram supplied. Separate inlet and exhaust flow records and an inventory of gas left in the lines help connect these two denominators.",
+    "In a 2025 review, Yasuhiro Iwamura reported at least 10 keV per absorbed hydrogen atom. That looks similar in scale to our calculation, but the denominator here is the absorbed inventory. Numerical similarity alone does not constitute independent confirmation of the same performance.{film chart}",
+    "## The vertical axis in a 589-day experiment",
+    "Clean Planet describes a run from May 2021 to December 2022 in which it reports 589 days of excess heat after a single initial hydrogen charge. Start with the vertical axis of its graph. The units are degrees Celsius, not watts or joules.{tech trace}",
+    "A horizontal dashed line marks a heater temperature of 900 °C. A curve representing the temperature at the measurement point lies above it. The horizontal axis ends at day 500, where the reading is about 920 °C. The text covers a longer period than the displayed trace. Nor does the green area in the chart directly represent energy.{trace tech}",
+    "Why not integrate that area? Temperature difference summed over time has units of kelvin seconds. Converting it to energy requires knowing how many watts flow per kelvin of temperature difference. This factor is thermal conductance. Over a narrow temperature range with one effective path, heat flow can be written as:",
+    "=qhLink",
+    "P is the power in watts flowing along the path, G its thermal conductance and the temperature difference is measured between its ends. The same 20 K difference gives 1 W at 0.05 W/K but 10 W at 0.5 W/K. These are illustrative values, not properties inferred from the company graph.",
+    "@qhLinkage",
+    "At around 900 °C an object also loses heat by radiation. More escapes through supports and wires. The graph alone cannot tell us whether the sensor and the heater even represent the two ends of a single path. A company patent granted in 2026 describes ways to limit heat escaping along conductors from the hot zone to the vessel wall. The escape paths themselves are an engineering problem.{loss recent}",
+    "To test the figure per gram in this run, we would need the exported heat, electricity supplied to the heater and other equipment, and the initial hydrogen inventory for the same period. A run without hydrogen refills is not necessarily a run with the heater switched off. The power required to maintain temperature is a vital part of the record.{tech trace}",
+    "## Comparing the first module with the hundredth",
+    "On 16 December 2026 Clean Planet announced plans to move development in spring 2027 from Kawasaki to a site in Shin-Yokohama with about 3.3 times the floor area. Its pilot line is intended to refine production and quality control through repeated builds of the QHe IKAROS heat module. The factor of 3.3 describes space, not power or manufacturing output.{move}",
+    "Moving from a laboratory sample to a module raises another question. If a hundred units were built to the same specifications, how many would perform alike? Miura describes a prototype combining a reactor and a heat exchanger. An outside tester can compare units without dismantling their films: the inlet and outlet of the heat exchanger are accessible measurement points.{miura move}",
+    "Select units from several batches, conceal their serial numbers and operate them at matched inlet temperature and flow. Calculate recovered heat from the temperature rise of the fluid and compare it with electricity supplied from start-up through cooldown. Include controls of the same dimensions containing only an electric heater to locate unrecovered heat.",
+    "Reveal the serial numbers after the test. Compare the remaining metal layers and hydrogen release in units with large and small heat differences. Knowing which manufacturing conditions track heat output would help narrow down the mechanism. It would also tell a customer something that one long run cannot: how the next unit is likely to perform."
+  ],
+  "sources": {
+    "h2": [
+      "https://webbook.nist.gov/cgi/cbook.cgi?ID=C1333740&Mask=1",
+      "NIST Chemistry WebBook · Hydrogen, molecular weight"
+    ],
+    "water": [
+      "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=1",
+      "NIST Chemistry WebBook · Water, gas-phase thermochemistry, CODATA review value"
+    ],
+    "tech": [
+      "https://www.cleanplanet.co.jp/technology/",
+      "クリーンプラネット「QHeの発熱現象とは？」エネルギー密度と長期発熱実験例",
+      "Clean Planet · QHe technology, specific energy and long-duration test"
+    ],
+    "patent": [
+      "https://patents.google.com/patent/WO2018230447A1/ja",
+      "国際公開 WO2018230447A1「発熱装置および発熱方法」（2018年）、発熱体と多層膜",
+      "WO2018230447A1 · Heat generating device and heat generating method (2018), multilayer and substrate"
+    ],
+    "tohoku": [
+      "https://www.tohoku.ac.jp/japanese/2015/03/press20150330-01.html",
+      "東北大学・クリーンプラネット「凝縮系核反応に関する共同研究部門設立」（2015年3月30日）",
+      "Tohoku University and Clean Planet · Establishment of a joint research division, 30 March 2015"
+    ],
+    "film": [
+      "https://www.jspf.or.jp/Journal/PDF_JSPF/jspf2025_09/jspf2025_09-339.pdf",
+      "岩村康弘「ナノ構造複合金属薄膜からの異常発熱と試料分析」プラズマ・核融合学会誌101巻（2025年）、要旨・図1–2と試料分析",
+      "Y. Iwamura · Anomalous Heat Generation from Nanostructured Composite Metal Thin Films and Sample Analysis (2025), abstract, Figs. 1–2 and sample analysis"
+    ],
+    "tunnel": [
+      "https://www.iis.u-tokyo.ac.jp/ja/news/4928/",
+      "東京大学生産技術研究所ほか「見えない水素の動きを捉えた」（2025年）、図2–3、Science Advances 11, ady8495",
+      "Institute of Industrial Science, University of Tokyo · Proton tunnelling in palladium (2025), Figs. 2–3, Science Advances 11, ady8495"
+    ],
+    "chart": [
+      "https://www.cleanplanet.co.jp/cms/wp-content/themes/cleanplanet/images/technology/ja/fig_02-light.png",
+      "クリーンプラネット「エネルギー量」比較図、注記の単位はkJ/g",
+      "Clean Planet · Specific energy chart, values in kJ/g"
+    ],
+    "methane": [
+      "https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=1",
+      "NIST Chemistry WebBook · Methane, molecular weight and standard enthalpy of combustion"
+    ],
+    "constants": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, Avogadro constant, atomic mass constant energy equivalent and electron volt"
+    ],
+    "trace": [
+      "https://www.cleanplanet.co.jp/cms/wp-content/themes/cleanplanet/images/technology/ja/fig_04-light.png",
+      "クリーンプラネット「長期発熱実験例」測温部温度とヒーター温度、横軸0〜500日",
+      "Clean Planet · Long-duration test, temperature graph covering days 0–500"
+    ],
+    "loss": [
+      "https://patents.google.com/patent/JP7810453B2/ja",
+      "特許第7810453号「発熱装置」（2026年）、導線部の熱伝導と図1–6",
+      "JP7810453B2 · Heat generation device (2026), conduction through the leads, Figs. 1–6"
+    ],
+    "recent": [
+      "https://jcmns.org/article/163335.pdf",
+      "J. Kasagi et al. · Measurement of Radiant Spectrum for Excess Heat Generation in NiCu and Ni Thin Film During Hydrogen Gas Desorption, JCMNS 41 (2026), §§2–4, Figs. 1–6 and Eqs. 1–4"
+    ],
+    "move": [
+      "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/12/20261216_Press-Release_Clean-Planet-expands-RD-lab-to-Shin-Yokohama_jp.pdf",
+      "クリーンプラネット「量子水素エネルギー（QHe）の開発拠点を新横浜に拡張移転」（2026年12月16日）",
+      "Clean Planet · Planned move to Shin-Yokohama and QHe pilot line, 16 December 2026"
+    ],
+    "miura": [
+      "https://www.miuraz.co.jp/csr/environment/towards2050/06.html",
+      "三浦工業「量子水素エネルギー」共同開発の状況",
+      "Miura · Quantum Hydrogen Energy, status of joint development"
+    ]
+  },
+  "figures": {
+    "qhPath": {
+      "kind": "diagram",
+      "title": [
+        "水素の行きと帰り",
+        "Hydrogen loading and release"
+      ],
+      "caption": [
+        "台座に蓄えた水素が加熱後に層を通り抜けるという特許の構想。製品の断面図ではない。",
+        "The patent proposes that stored hydrogen crosses the layers on heating. This is not a product drawing."
+      ],
+      "refs": "patent"
+    },
+    "qhMix": {
+      "kind": "diagram",
+      "title": [
+        "境界が広がると薄い層はどうなるか",
+        "When the interfaces broaden"
+      ],
+      "caption": [
+        "同じ幅だけ原子が混じるとした仮想断面。薄い層では混合域が重なる。",
+        "Hypothetical sections with equal mixing widths. Mixed regions overlap in thin layers."
+      ],
+      "refs": "film"
+    },
+    "qhWell": {
+      "kind": "diagram",
+      "title": [
+        "障壁の高さと移動で放出するエネルギー",
+        "Barrier height and energy release"
+      ],
+      "caption": [
+        "移動前後のエネルギー差は経路によらない。破線はトンネル遷移を示す模式図。",
+        "The energy difference between sites is independent of the route. Dashes indicate tunnelling schematically."
+      ],
+      "refs": "tunnel"
+    },
+    "qhScale": {
+      "kind": "table",
+      "args": [
+        [
+          "比較対象|Case",
+          "1 g当たり|Per gram",
+          "H原子当たり|Per H atom"
+        ],
+        [
+          [
+            "燃焼（水蒸気）|Burning to steam",
+            "120 kJ",
+            "1.25 eV"
+          ],
+          [
+            "QHe",
+            "1 GJ",
+            "10.4 keV"
+          ]
+        ]
+      ],
+      "title": [
+        "水素の質量をそろえた比較",
+        "Comparing equal hydrogen masses"
+      ],
+      "caption": [
+        "燃焼は標準生成エンタルピーから、QHeは企業の表示値を供給水素の質量当たりと仮定して換算。",
+        "Combustion uses standard enthalpy data. QHe assumes that the company value refers to hydrogen supplied."
+      ],
+      "refs": "h2 water constants chart"
+    },
+    "qhLinkage": {
+      "kind": "diagram",
+      "title": [
+        "温度差が同じでも熱の流れは変わる",
+        "Different heat flows at the same temperature difference"
+      ],
+      "caption": [
+        "同じ長さと材質で断面積だけが異なる熱の経路を仮定。端の接触抵抗と放射は無視した。",
+        "Illustrative links of equal length and material with different cross sections. Contact resistance and radiation are neglected."
+      ],
+      "refs": "loss"
+    }
+  }
+}
