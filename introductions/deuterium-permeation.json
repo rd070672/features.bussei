@@ -1,0 +1,227 @@
+{
+  "summary": [
+    "セシウムを載せた金属に重水素を通すと、プラセオジムが検出された。原論文と追試を比べ、表面分析で見える範囲と、元素変換なら生じる熱を調べる。",
+    "Researchers detected praseodymium after deuterium passed through cesium-treated metal. What did the surface measurements and replication studies establish, and what heat would transmutation predict?"
+  ],
+  "ja": [
+    "## 同じ試料を二つに分けたら",
+    "同じ金属の薄板を分けて、二つの研究所で分析する。片方からは、意図して加えていない元素が見つかった。ところが、もう片方からは取り出せない。微量分析でこの食い違いが出たとき、最初に戻って調べるべきなのは、検出器だろうか、金属の表面だろうか。それとも試料を二つに分けた時点だろうか。{nrl}",
+    "2009年、国際会議で米海軍研究所のキッドウェルらが報告したのは、三菱重工業の実験で注目されたプラセオジム（Pr）をめぐる、こうした食い違いだった。三菱重工側で試料から取り出した成分を含む液を米海軍研究所と民間の分析機関で測ると、結果はよく合った。一方で、分けておいた金属片から米海軍研究所が自分たちでPrを取り出そうとすると、検出できなかったという。{nrl}",
+    "@iwFork",
+    "両方の結果は、必ずしも矛盾しない。同じ液を二カ所で測って確かめられるのは、液に入っているPrを定量できるかどうかだ。金属片から出発すれば、どの場所を切り出し、どの深さまで溶かし、どれだけ回収できたかまでが結果に入る。さらに、見つかったPrの原子核が実験中に作られたのかを問うなら、もう一段前、試料の製造と実験の履歴に戻らなければならない。",
+    "## 重水素を通した金属の表面で何が変わったか",
+    "出発点は2002年に三菱重工の岩村康弘らが発表した論文である。横浜の研究所で使ったのは、パラジウム（Pd）の板の上に、酸化カルシウム（CaO）とPdを交互に積み重ねた試料だった。CaOが2 nm、Pdが18 nmの組を五回重ね、さらに40 nmのPdで覆った。下地の板を除けば合計140 nm。最も外側だけを見るとPdだが、その下には酸化物と金属の境界が埋まっている。{mhi}",
+    "表面にセシウム（Cs）を付けた試料を二つの容器の仕切りに使う。試料を約70 ℃に加熱し、薄膜側の容器に重水素ガスを1気圧まで入れる。反対側は真空ポンプで引く。重水素分子は表面で原子に分かれ、Pdに溶けて内部を移動し、裏側で再び分子になって出ていく。単に試料を重水素の中に置くのとは違い、片側からもう一方へ流れ続ける条件を作った。{mhi}",
+    "@iwStack",
+    "重水素を通しながら、変化を連続撮影したわけではない。一定時間通したところでガスを抜き、真空容器から試料を出さずにX線を当てる。表面から飛び出す電子のエネルギーを測った後、再びガスを入れる。この操作を繰り返せば、空気に触れたり、人の手で移したりする機会を増やさずに、表面の変化を追うことができる。{mhi}",
+    "論文の図4に示された一例では、最初にあったCsの信号が小さくなる一方で、初めは検出されなかったPrの信号が現れた。重水素を通した時間が120時間に達すると、表面にあると見積もったPrの原子数は、残ったCsの原子数を上回った。著者らは初期のCsの量がこれより少ない別の試料でも、同じ向きの変化を報告した。{mhi}",
+    "Csが減り、Prが増える。さらに原子番号を並べると、Csは55、Prは59で、差は四つである。天然のCsとPrはそれぞれ、ほぼ一種類の同位体からなる。その質量数は133と141で、差は八つ。陽子一個と中性子一個を持つ重水素の原子核を四個足せば、ちょうど両方の差が埋まる。これが、重水素の透過と元素変換を結び付けた根拠の一つだった。{cs pr mhi}",
+    "## 表面からどの深さまで見ているのか",
+    "この推論を検討するために、原子数をどう求めたのかをたどろう。使われたのはX線光電子分光法、略してXPSである。原子の内側の軌道にいる電子は、元素ごとに異なる強さで束縛されている。同じエネルギーのX線で電子をはじき出すと、強く束縛されていた電子ほど、外へ出てきたときの運動エネルギーは小さくなる。{mhi}",
+    "=iwBind",
+    "試料と分析器が電気的に接続され、試料の帯電を無視できる場合を考える。X線の光子一個のエネルギー hν から、分析器が測った運動エネルギー Eₖ と分析器の仕事関数 φ を引くと、フェルミ準位を基準にした結合エネルギーが得られる。横軸を結合エネルギーにして電子を数えれば、どの元素のどの軌道から来た電子が多いかをピークとして読める。",
+    "元素を見分けるのに使うのはピークの位置や形で、量を見積もるのにはピークの面積を使う。元素によって、同じ数の原子に同じX線を当てても、飛び出す電子の数は違う。そこで原論文では、Pdとの信号の比を取り、電子をはじき出す確率の違いを補正した。分析する範囲は直径5 mmの円、深さは約2 nmと置いた。表面のPd膜の厚さ40 nmのうち、二十分の一に当たる。{mhi}",
+    "@iwDepth",
+    "深さ2 nmの所に、そこから下を一切見ない境目があるわけではない。深い所から出た電子ほど、表面に届く途中で別の電子などにエネルギーを渡し、元のピークから外れやすい。表面に近い原子ほど強く信号に寄与する。この効果だけを取り出し、表面に垂直に出る電子を考えてみよう。{atten}",
+    "=iwAtten",
+    "深さ z に同じ数の原子が薄く分布しているとして、表面に置いた場合の強度を I₀ とする。電子がエネルギーを失わずに進める距離の目安を λ とすれば、散乱の起こりやすさが一定のとき、ピークの強度は深さとともに指数関数的に減る。説明のため λ を2 nmとすると、深さ2 nmで約37％、6 nmでは約5％しか残らない。{atten}",
+    "この計算を逆に読むと、深さ6 nmにいた不純物が表面に集まるだけで、原子の総数は同じでも信号は約二十倍になる。反対に表面のCsが内部に移れば、Csの信号は弱くなる。実際にこの移動が起きたと断定はできないが、表面からの信号の増減を、そのまま板全体で増減した原子数と見なせない理由はここにある。",
+    "深さの違いを調べるには、電子を取り出す角度を変える方法がある。表面のすぐ下から斜めに出る電子は、真上に出る電子より長い道のりを金属中で進む。試料を傾けると表面に近い原子が一層強く見えるので、信号の比が傾きによって違うかを測れば、二つの元素が同じ深さにいるのかを調べる手掛かりになる。{atten}",
+    "## 豊田中央研究所ではどれだけ見つかったか",
+    "そこで、表面を見ているだけでは分からない量を、試料を溶かして調べたのが豊田中央研究所のグループである。試料に載せるCsの量をそろえるため、溶液から付ける代わりにCsのイオンを加速して打ち込んだ。報告された条件は、加速エネルギー65 keV、面積1 cm²当たり1.5×10¹⁵個だった。{toyota2}",
+    "測定には誘導結合プラズマ質量分析法、ICP質量分析法を使った。液を細かい霧にして高温のプラズマに送り込み、原子をイオンにして、質量と電荷の比で分ける。溶かした範囲に含まれ、液に回収されたPrをまとめて数えることができる。深さによる光電子の減衰には左右されない反面、元の金属片のどこにPrがあったかという情報は失われる。{toyota2}",
+    "@iwMeasure",
+    "2013年の論文によると、重水素を通す前のPrは1 cm²当たり多くても2.0×10¹¹個で、重水素を通した後には最大1.6×10¹²個になった。軽水素を通した場合には増加を観測しなかった。著者らは、母材に含まれていたPrの表面への移動や、透過中の外部からの混入では、増加を説明できなかったとしている。{toyota}",
+    "翌年の報告には、対照試料の測定値が載っている。未処理のPd基板三枚に含まれるPrは、1 cm²当たりそれぞれ2.3×10¹⁰個、9.0×10¹⁰個、7.9×10¹⁰個だった。重水素を通さなかった対照でも約10¹¹個は検出されている。検出器の感度を上げるほど、実験に使う材料にも、初めから測れるだけのPrがあることが分かる。{toyota2}",
+    "重水素を通した試料で約10¹²個という報告値を、打ち込んだCsの数で割ると約0.067％になる。仮にすべてがCsからできた場合の規模を示す値で、実際の変換率を測定したものではない。Csの減少量を同じ範囲で求め、背景にあるPrを差し引かなければならない。{toyota2}",
+    "岩村は2026年の総説で、豊田中央研究所の結果を、実験をほぼ再現した例に挙げている。一方、追試した側は、Prの増加量が元の報告より約二桁小さいことを明記した。重水素を通すとPrが増えたという変化の向きと、何個増えたかという量については、再現の程度が違う。Csを置く方法も分析する範囲も違うので、この差を装置の精度だけに帰すこともできない。{review toyota}",
+    "## 原子数を質量と熱に換算する",
+    "10¹²個という数から、肉眼で見えるほどの粉を想像するかもしれない。Prのモル質量を約141 g/molとし、一モルに含まれる原子数で割ってから10¹²を掛けると、約0.23 ngとなる。1 ngの四分の一にも届かない。実験室のどこにPrがどれだけあるかを調べる理由が、この小ささにある。{pr constants}",
+    "米海軍研究所のグループは、三菱重工の実験室の一部でPrを検出したとも報告した。これに対して岩村は、汚染の可能性が指摘された天びんを使う工程と成膜の順番、試料の深さ方向の分析結果、対照試料で毎回Prが出たわけではないことなどを挙げて反論した。実験室にPrがあることと、測定された量が実際に試料へ移ったことの間にも、確かめるべき過程がある。{nrl reply}",
+    "仮に試料の1 cm²に0.23 ngのPrがあるとき、10 mLの液に全量を回収すれば、濃度は1 L当たり23 ngとなる。溶かす液を十倍に増やすと、金属に含まれていた量が同じでも、装置に入る液の濃度は十分の一だ。試料面積、回収率、最終的な液の体積まで記録して初めて、液の濃度から元の板にあった量へ戻れる。",
+    "一方、重水素核四個がCsの原子核に取り込まれ、Prが一個できたという仮説には、熱量計で調べられる帰結がある。反応前後の中性原子の質量を使って、質量の差をエネルギーに換算する。{mhi cs pr deut constants}",
+    "=iwQ",
+    "Csと重水素四個の電子は合わせて59個で、Pr原子一個の電子数と同じだ。質量を原子質量単位で表すと、Csが約132.905452、重水素が約2.014102、Prが約140.907658。差は約0.0542で、光速の二乗を掛けると、一反応につき約50.5 MeVに相当する。数のつじつまが合うだけでは、どんな過程でこのエネルギーを放出できるかは決まらない。{cs deut pr constants}",
+    "@iwHeat",
+    "原論文が見積もったように、面積1 cm²でPrが10¹⁴個新たにできたなら、反応エネルギーは合計約810 Jとなる。120時間で割ると平均約1.9 mWである。原論文の約800 J、1.8 mWという概算に近い。著者らはこれを発熱量として測定できたとは述べていない。Prの量から予想した値と、独立の熱量計で得た値は区別しなければならない。{mhi constants}",
+    "同じ時間にできる数を仮に10¹²個に変えると、予想する出力は約19 µWまで下がる。これは比較のために時間を固定した計算で、豊田中央研究所がその時間で測った出力ではない。小さな熱を拾うには、重水素を吸ったり放したりするときの熱に加え、ガスを入れたときに変わる容器からの熱の逃げ方も調べる必要がある。",
+    "## 金属片と抽出液を交換する実験",
+    "冒頭の食い違いを調べ直すなら、二段階で試料を分けて比較したい。まず、重水素を通す前後に同じ位置の元素分布を記録する。表面を格子状に区切り、Prの信号が強い場所が片側に偏っていないかを調べる。分布を残してから、隣り合う小片が交互に別の分析機関へ渡るように切り分ける。試料番号から処理条件が分からないようにし、両機関が独立に溶かす。",
+    "次に、各機関で作った液を二つに分け、半分を交換して測る。同じ液で一致し、隣り合う金属片で違えば、切り分ける前の分布か、溶かして回収する工程に原因を絞れる。既知量のPrを加えて回収率を測る試料と、金属を入れずに試薬や容器だけを同じ手順で扱う試料も、番号を付けて一緒に測る。",
+    "この比較でPrの増加が確かになっても、まだ生成経路は決まらない。板と容器と回収液を合わせて、減ったCsと増えたPrの原子数が一対一になるか。透過した重水素の量を変えたときにも、同じ割合で反応エネルギーが現れるか。表面のピークから始まった問いを元素変換の検証に進めるには、同じ試料について、原子数とエネルギーの両方を追う必要がある。"
+  ],
+  "en": [
+    "## What happened when two laboratories split a foil?",
+    "Two laboratories analyze pieces of the same metal foil. One finds an element that nobody intentionally added. The other cannot recover it. Where should a trace analyst look first: at the detector, at the metal surface, or at the point when the foil was divided?{nrl}",
+    "In 2009, David Kidwell and colleagues at the US Naval Research Laboratory (NRL) described such a discrepancy involving praseodymium (Pr) in an experiment by Mitsubishi Heavy Industries (MHI). NRL and a commercial laboratory obtained similar results on extracts prepared by MHI. But NRL could not detect Pr when it performed its own extractions on split portions of the foils.{nrl}",
+    "@iwFork",
+    "The results need not contradict each other. Comparing analyses of the same solution tests whether the laboratories can quantify Pr in that liquid. Starting from pieces of metal also tests sampling location, dissolution depth and recovery. Asking whether Pr nuclei formed during the experiment takes us a step further back, to sample fabrication and experimental history.",
+    "## What changed as deuterium passed through the metal?",
+    "In 2002, Yasuhiro Iwamura and colleagues at MHI reported experiments in Yokohama on alternating layers of calcium oxide (CaO) and palladium (Pd) deposited on a Pd plate. They repeated a pair of layers, 2 nm of CaO and 18 nm of Pd, five times and added a 40 nm Pd cap. The coating totaled 140 nm. The outer surface was Pd, with metal–oxide interfaces buried below it.{mhi}",
+    "The sample, with cesium (Cs) on its surface, separated two chambers. The researchers heated it to about 70 °C, admitted deuterium gas at one atmosphere on the film side and pumped the other side down. Deuterium molecules dissociated at the surface, dissolved as atoms in Pd, diffused through and recombined on the back. Rather than simply exposing a sample to deuterium, the arrangement sustained a flow through it.{mhi}",
+    "@iwStack",
+    "The measurement was not a continuous movie taken under gas. After a period of permeation the team removed the gas and illuminated the surface with X-rays without taking the sample out of vacuum. They measured the energies of emitted electrons and readmitted gas. Repeating the sequence limited exposure to air and manual handling between measurements.{mhi}",
+    "In one run in Fig. 4 of the paper, an initially undetectable Pr signal appeared as the Cs signal weakened. By 120 hours of permeation the estimated surface inventory of Pr exceeded that of the remaining Cs. The authors reported similar trends in samples that started with less Cs.{mhi}",
+    "Cs declined and Pr rose. Their atomic numbers, 55 and 59, differ by four. Each occurs naturally as essentially one isotope, with mass numbers 133 and 141, a difference of eight. Adding four deuterons, each containing one proton and one neutron, accounts for both differences. This arithmetic was one reason for suggesting transmutation during permeation.{cs pr mhi}",
+    "## How deep below the surface can we see?",
+    "To examine that inference, consider how the atoms were counted. The method was X-ray photoelectron spectroscopy, or XPS. Different elements bind their inner electrons with different strengths. For a fixed incident photon energy, a more tightly bound electron emerges with less kinetic energy.{mhi}",
+    "=iwBind",
+    "Suppose the sample and analyzer are electrically connected and charging is negligible. Subtract the kinetic energy Eₖ measured by the analyzer and its work function φ from the X-ray photon energy hν. The result is the binding energy relative to the Fermi level. Counting electrons against binding energy reveals peaks associated with particular elements and orbitals.",
+    "Peak positions and shapes help identify elements; areas help estimate amounts. Even equal numbers of atoms illuminated by the same beam need not yield equal electron counts. The authors compared signals with Pd and corrected for ionization cross sections. They assumed a circular region 5 mm in diameter and about 2 nm deep, just one twentieth of the 40 nm Pd cap.{mhi}",
+    "@iwDepth",
+    "There is no sharp cutoff at 2 nm. Electrons from deeper sites are more likely to lose energy to other electrons on the way out and disappear from the original peak. Near-surface atoms therefore contribute more strongly. To isolate this effect, consider electrons emitted normal to the surface.{atten}",
+    "=iwAtten",
+    "Imagine a thin sheet of atoms at depth z. Let I₀ be the intensity for the same sheet at the surface. If the probability of scattering per unit path is constant, the peak intensity falls exponentially with depth on a length scale λ. Taking 2 nm as an illustrative λ gives about 37% at 2 nm and only 5% at 6 nm.{atten}",
+    "Conversely, impurities initially 6 nm deep could give a twentyfold stronger signal simply by accumulating at the surface without any increase in total number. Surface Cs moving inward would give a weaker signal. This does not establish that either process occurred. It shows why surface signals need not track the total inventories of a plate.",
+    "One way to investigate depth is to vary the emission angle. Electrons leaving at an oblique angle travel farther through the metal than those leaving normally from the same depth. Tilting the sample increases the relative contribution of surface atoms. An angle-dependent ratio can help determine whether two elements occupy similar depths.{atten}",
+    "## How much did Toyota Central R&D Labs find?",
+    "A team at Toyota Central R&D Labs dissolved samples to address the limitations of surface analysis. To control the Cs dose, the researchers implanted accelerated Cs ions rather than depositing them from solution. They reported an energy of 65 keV and a dose of 1.5 × 10¹⁵ ions per square centimeter.{toyota2}",
+    "The technique was inductively coupled plasma mass spectrometry (ICP-MS). A fine mist enters a hot plasma where atoms ionize. The instrument separates ions by mass-to-charge ratio. This measures Pr recovered in solution from the dissolved region. Photoelectron attenuation no longer matters, but the original location in the metal is lost.{toyota2}",
+    "@iwMeasure",
+    "The 2013 paper reported at most 2.0 × 10¹¹ Pr atoms per square centimeter before deuterium permeation and up to 1.6 × 10¹² afterward. The researchers observed no increase with ordinary hydrogen. They concluded that segregation of Pr impurities from the substrate and external contamination during permeation could not account for the increase in their tests.{toyota}",
+    "A subsequent report gave values for controls. Three as-purchased Pd substrates contained 2.3 × 10¹⁰, 9.0 × 10¹⁰ and 7.9 × 10¹⁰ Pr atoms per square centimeter. Controls without deuterium permeation also contained about 10¹¹. Sensitive instruments reveal measurable Pr in the materials before the experiment begins.{toyota2}",
+    "Dividing a representative 10¹² Pr atoms per square centimeter after permeation by the implanted Cs dose gives about 0.067%. This indicates the scale if all that Pr came from Cs, not a measured conversion fraction. One would need Cs losses over the same region and a correction for background Pr.{toyota2}",
+    "In a 2026 review Iwamura described the Toyota work as a nearly complete replication. The replicating team, however, reported a Pr increase about two orders of magnitude smaller than the original claim. The direction of change and its magnitude were reproduced to different degrees. Different methods of introducing Cs and sampling the metal make it difficult to assign the discrepancy to instrumental precision alone.{review toyota}",
+    "## Converting atom counts into mass and heat",
+    "A trillion atoms may sound like a visible amount of powder. Divide the molar mass of Pr, about 141 grams per mole, by the number of atoms per mole and multiply by 10¹². The result is about 0.23 ng, less than a quarter of a nanogram. This explains why the distribution of Pr around a laboratory matters.{pr constants}",
+    "The NRL team also reported finding Pr in parts of the MHI laboratory. Iwamura responded by pointing to the sequence of weighing and film deposition, the observed depth profile and the absence of Pr in many controls. Finding Pr in a laboratory still leaves the question of whether the measured quantity actually reached the sample.{nrl reply}",
+    "If a square centimeter of sample contains 0.23 ng of Pr, complete recovery in 10 mL gives 23 ng per liter. Ten times as much liquid would reduce that concentration tenfold for the same inventory. Reconstructing the quantity on the original plate requires the sample area, recovery and final volume.",
+    "The hypothesis that Cs captures four deuterons to produce one Pr nucleus also has a calorimetric consequence. We can convert the mass difference between the neutral atoms before and after into energy.{mhi cs pr deut constants}",
+    "=iwQ",
+    "Cs and four deuterium atoms together contain 59 electrons, matching a Pr atom. Their atomic masses in unified atomic mass units are about 132.905452 for Cs, 2.014102 for deuterium and 140.907658 for Pr. The difference of about 0.0542 units corresponds to about 50.5 MeV per reaction. This balance alone does not specify a mechanism for releasing the energy.{cs deut pr constants}",
+    "@iwHeat",
+    "If 10¹⁴ new Pr atoms formed on one square centimeter as estimated in the original work, the total reaction energy would be about 810 J. Dividing by 120 hours gives about 1.9 mW, close to the authors’ estimates of 800 J and 1.8 mW. The authors did not claim to have measured this heat. A value inferred from Pr is distinct from an independent calorimetric observation.{mhi constants}",
+    "For 10¹² atoms produced over the same interval the prediction falls to about 19 µW. This holds time fixed for comparison. It is not a power measurement from Toyota over that period. Resolving such a small power requires characterizing heat from hydrogen uptake and release as well as changes in thermal losses when gas enters the vessel.",
+    "## Exchanging metal pieces and liquid extracts",
+    "A new test could split samples at two stages. First map the same locations before and after deuterium permeation. Divide the image into a grid and check for Pr concentrated on one side. Then distribute neighboring pieces alternately between two laboratories. Assign codes that conceal treatment and let the laboratories dissolve the pieces independently.",
+    "Next, divide each extract in two and exchange halves. Agreement on solutions but disagreement on neighboring pieces would narrow the search to spatial variation or extraction. Include coded samples spiked with known amounts of Pr to measure recovery and blanks taken through the same reagents and vessels without metal.",
+    "Even a well-established Pr increase would leave its origin open. Across the plate, vessel and recovered liquids, does each missing Cs atom correspond to one additional Pr atom? Does the energy per additional atom persist when the amount of deuterium passing through changes? Testing transmutation requires tracing both atom inventories and energy in the same experiment."
+  ],
+  "sources": {
+    "nrl": [
+      "https://newenergytimes.com/v2/conferences/2009/ICCF15/Pres/b24-S3_06_Kidwell-EvaluationClaimTransmutation.pdf",
+      "D. Kidwell et al. · Evaluation of the Claim of Transmutation of Cesium to Praseodymium with the MHI Structure, Part 2, ICCF-15 (2009), split foils and conclusions"
+    ],
+    "mhi": [
+      "https://doi.org/10.1143/JJAP.41.4642",
+      "Y. Iwamura, M. Sakano & T. Itoh · Elemental Analysis of Pd Complexes: Effects of D₂ Gas Permeation, JJAP 41 (2002), pp. 4642–4650, Figs. 2–4 and Eq. 1"
+    ],
+    "cs": [
+      "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Cs",
+      "NIST · Atomic Weights and Isotopic Compositions for Cesium, ¹³³Cs"
+    ],
+    "pr": [
+      "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Pr",
+      "NIST · Atomic Weights and Isotopic Compositions for Praseodymium, ¹⁴¹Pr"
+    ],
+    "atten": [
+      "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=929257",
+      "C. J. Powell · Practical Guide for Inelastic Mean Free Paths, Effective Attenuation Lengths, Mean Escape Depths, and Information Depths in X-ray Photoelectron Spectroscopy (2020), Eq. 4"
+    ],
+    "toyota2": [
+      "https://jcmns.org/article/72283.pdf",
+      "N. Takahashi et al. · Detection of Pr in Cs Ion-implanted Pd/CaO Multilayer Complexes with and without D₂ Gas Permeation, JCMNS 13 (2014), pp. 579–585, Figs. 3–6 and Table 2"
+    ],
+    "toyota": [
+      "https://doi.org/10.7567/JJAP.52.107301",
+      "T. Hioki et al. · Inductively Coupled Plasma Mass Spectrometry Study on the Increase in the Amount of Pr Atoms for Cs-Ion-Implanted Pd/CaO Multilayer Complex with Deuterium Permeation, JJAP 52 (2013), 107301, abstract"
+    ],
+    "review": [
+      "https://jcmns.org/article/163334.pdf",
+      "Y. Iwamura · Current Status of Research and Development of Condensed Matter Nuclear Science in Japan, JCMNS 41 (2026), Fig. 7 and discussion of Ref. 16"
+    ],
+    "constants": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, Avogadro constant, atomic mass constant energy equivalent and electron volt"
+    ],
+    "reply": [
+      "https://www.newenergytimes.com/v2/news/2010/35/35pdf/Transcript-Iwamura-RebuttalToKidwell-ICCF15..pdf",
+      "Y. Iwamura · Response to Kidwell at ICCF-15, Rome, 6 October 2009, conference transcript, sample preparation and depth profile"
+    ],
+    "deut": [
+      "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=H",
+      "NIST · Atomic Weights and Isotopic Compositions for Hydrogen, ²H"
+    ]
+  },
+  "figures": {
+    "iwFork": {
+      "kind": "diagram",
+      "title": [
+        "どの段階で試料を分けたか",
+        "Where did the sample split?"
+      ],
+      "caption": [
+        "上は同じ液を測り、下は金属片から別に抽出した。",
+        "The upper comparison starts from one extract, the lower from separate pieces of foil."
+      ],
+      "refs": "nrl"
+    },
+    "iwStack": {
+      "kind": "diagram",
+      "title": [
+        "重水素が通り抜ける多層膜",
+        "Deuterium permeating a multilayer"
+      ],
+      "caption": [
+        "薄膜側から供給し、裏側を排気する。各層の厚さは模式的。",
+        "Gas enters on the film side. The back is pumped down. Thicknesses are schematic."
+      ],
+      "refs": "mhi"
+    },
+    "iwDepth": {
+      "kind": "diagram",
+      "title": [
+        "電子が表面に届くまで",
+        "How electrons reach the surface"
+      ],
+      "caption": [
+        "λ を2 nmとした計算例。割合は表面に置いたときの強度に対する比。",
+        "Calculated intensities relative to the surface for an illustrative λ of 2 nm."
+      ],
+      "refs": "atten"
+    },
+    "iwMeasure": {
+      "kind": "diagram",
+      "title": [
+        "同じ元素を別の方法で測る",
+        "Two ways to measure one element"
+      ],
+      "caption": [
+        "左は表面近くの電子を、右は溶液に回収した元素のイオンを測る。",
+        "XPS detects photoelectrons. ICP-MS counts ions from material recovered in solution."
+      ],
+      "refs": "mhi toyota2"
+    },
+    "iwHeat": {
+      "kind": "table",
+      "title": [
+        "Pr原子の数から予想する熱",
+        "Heat predicted from the Pr inventory"
+      ],
+      "caption": [
+        "120時間で全量が熱になると仮定。",
+        "All energy is assumed to thermalize in 120 hours. These are not measured powers."
+      ],
+      "refs": "mhi constants toyota",
+      "args": [
+        [
+          "仮定した生成数|Pr atoms formed",
+          "熱量|Heat",
+          "平均出力|Mean power"
+        ],
+        [
+          [
+            "10¹⁴",
+            "810 J",
+            "1.9 mW"
+          ],
+          [
+            "10¹²",
+            "8.1 J",
+            "19 µW"
+          ]
+        ]
+      ]
+    }
+  }
+}

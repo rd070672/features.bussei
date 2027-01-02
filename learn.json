@@ -928,5 +928,10 @@
     ["fig-mbTetra","四個の核はどうそろう？","How could four deuterons line up?"],
     ["section-3","反応の速さと頻度はどう違う？","How does reaction duration differ from frequency?"],
     ["fig-mbPair","飛び出す角度から何が分かる？","What does the opening angle reveal?"]
+  ],
+  "cold-fusion/deuterium-permeation": [
+    ["fig-iwFork","試料はいつ分けるとよい？","At what stage should a sample be split?"],
+    ["fig-iwDepth","深さで信号はどれだけ変わる？","How does depth affect the signal?"],
+    ["fig-iwHeat","元素変換なら何ワットになる？","What power would transmutation imply?"]
   ]
 }

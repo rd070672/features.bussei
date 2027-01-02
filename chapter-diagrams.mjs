@@ -2409,7 +2409,43 @@ function mbPair(c){
  path('M'+(x-39*dx)+' '+(161-39*dy)+' A39 39 0 0 1 '+(x+39*dx)+' '+(161-39*dy),warm,2)+dot(x,161,8,navy)+
  label(x,208,j?'1.5 MeV':'0.5 MeV',sea,19)})+label(216,251,c('相対エネルギー','Relative energy'))
 }
+function iwTube(x,y){
+ return box(x-16,y,32,60,pale,13)+box(x-11,y+23,22,32,'#68c8c0',8)+line(x-19,y,x+19,y,navy,3)
+}
+function iwFork(c){
+ const sample=(x,y)=>box(x-32,y-13,64,26,'#b7c9d8',1)+series(4,j=>dot(x-24+j*15,y-10,3,purple))
+ return label(73,28,c('金属片','Metal'))+label(208,28,c('抽出液','Extract'))+label(351,28,c('分析機関','Lab'))+
+ sample(73,94)+arrow(116,94,176,94)+iwTube(208,63)+arrow(237,85,320,57)+arrow(237,104,320,136)+
+ label(354,62,'NRL')+label(358,142,c('民間','External'))+line(25,164,405,164,navy,1,guide)+
+ sample(73,216)+arrow(116,216,176,216)+iwTube(208,185)+arrow(237,216,320,216)+label(354,222,'NRL')
+}
+function iwStack(c){
+ return label(88,29,c('供給側','Gas inlet'))+label(343,29,c('排気側','Vacuum'))+
+ box(112,60,48,165,'#6b90ae',0)+series(5,j=>box(160+20*j,60,15,165,'#92afc6',0)+box(175+20*j,60,5,165,purple,0))+
+ box(260,60,48,165,'#6b90ae',0)+series(6,j=>dot(105,73+27*j,6,warm))+
+ label(55,89,'D₂',sea,20)+label(55,111,'1 atm')+label(58,214,'Cs',warm)+line(73,207,98,207,warm)+
+ arrow(23,151,92,151,sea,3)+series(6,j=>dot(126+31*j,151,6,navy))+arrow(314,151,407,151,sea,3)+label(356,132,'D₂',sea,20)+
+ label(136,94,'Pd','white')+label(283,94,'Pd','white')+label(135,249,'40 nm')+label(250,249,'5 × (Pd + CaO)')+
+ label(218,280,'Pd 18 nm    /    CaO 2 nm',purple)
+}
+function iwDepth(c){
+ return box(10,104,410,162,pale,0)+line(43,104,420,104,navy,2)+
+ series(3,j=>{const x=103+j*126,y=[104,147,233][j]
+ return line(43,y,402,y,navy,1,guide)+label(29,y+6,[0,2,6][j])+dot(x,y,9,purple)+
+ arrow(x,y-10,x,57,sea,[4,2.8,1.6][j])+label(x,35,['100%','37%','5%'][j],sea,19)})+
+ label(34,83,'nm')+label(155,256,c('金属中の深さ','Depth in metal'))
+}
+function iwMeasure(c){
+ return label(105,27,'XPS')+label(320,27,'ICP-MS')+line(215,38,215,260,navy,1,guide)+
+ box(22,158,168,67,'#b1c7d9',2)+box(22,151,168,12,'#88dcd5',1)+series(6,j=>dot(35+28*j,156,5,purple))+
+ arrow(42,68,87,141,warm)+label(56,55,c('X線','X-rays'),warm)+arrow(96,142,160,72,sea)+label(166,58,'e⁻',sea,20)+
+ iwTube(267,167)+arrow(267,152,290,104)+path('M295 116Q268 81 311 46Q357 87 322 119Z',warm,3)+
+ label(354,141,c('プラズマ','Plasma'),warm)+arrow(338,89,395,89,sea)+label(375,71,'Pr⁺',sea,19)+
+ label(104,252,c('金属の表面','Metal surface'))+label(318,252,c('試料溶液','Sample solution'))
+}
 const views={
+ iwFork:[iwFork,267],iwStack:[iwStack,299],iwDepth:[iwDepth,280],iwMeasure:[iwMeasure,273],
+
  mbPaths:[mbPaths,273],mbTetra:[mbTetra,282],mbArrival:[mbArrival,274],mbLevel:[mbLevel,299],mbPair:[mbPair,268],
 
  phChip:[phChip,299],phRecoilView:[phRecoilView,268],phComb:[phComb,302],phSteps:[phSteps,265],

@@ -2484,3 +2484,19 @@ Uₑ=100 eVの例は障壁透過の指数因子のみ。P(E)=exp[−√(986/E)]�
 - [L. Fu et al. · Identification for Ground-state ⁸Be in ¹²C + ²⁰⁹Bi Reaction Based on Kinematic Reconstruction, Atomic Energy Science and Technology 59 (2025), pp. 2393–2399, abstract](<https://doi.org/10.7538/yzk.2025.youxian.0049>)
 
 図は独自作図。TSCは仮説、1.4 fsは初期条件付きの計算。Q=4×1875.612945−2×3727.3794118 MeV、励起はさらに0.09184 MeVを引く。47.693 MeV×1.602176634×10⁻¹³ J/MeVで1 Wを割り、分岐と検出確率の仮定を掛けた。Fig.5は等質量・非相対論、1 MeV×(1−cosθ)。
+
+## 第8回 第6章　三菱重工が報告した元素変換の検証（2027-01-02確認）
+
+- [D. Kidwell et al. · Evaluation of the Claim of Transmutation of Cesium to Praseodymium with the MHI Structure, Part 2, ICCF-15 (2009), split foils and conclusions](<https://newenergytimes.com/v2/conferences/2009/ICCF15/Pres/b24-S3_06_Kidwell-EvaluationClaimTransmutation.pdf>)
+- [Y. Iwamura, M. Sakano & T. Itoh · Elemental Analysis of Pd Complexes: Effects of D₂ Gas Permeation, JJAP 41 (2002), pp. 4642–4650, Figs. 2–4 and Eq. 1](<https://doi.org/10.1143/JJAP.41.4642>)
+- [NIST · Atomic Weights and Isotopic Compositions for Cesium, ¹³³Cs](<https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Cs>)
+- [NIST · Atomic Weights and Isotopic Compositions for Praseodymium, ¹⁴¹Pr](<https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Pr>)
+- [C. J. Powell · Practical Guide for Inelastic Mean Free Paths, Effective Attenuation Lengths, Mean Escape Depths, and Information Depths in X-ray Photoelectron Spectroscopy (2020), Eq. 4](<https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=929257>)
+- [N. Takahashi et al. · Detection of Pr in Cs Ion-implanted Pd/CaO Multilayer Complexes with and without D₂ Gas Permeation, JCMNS 13 (2014), pp. 579–585, Figs. 3–6 and Table 2](<https://jcmns.org/article/72283.pdf>)
+- [T. Hioki et al. · Inductively Coupled Plasma Mass Spectrometry Study on the Increase in the Amount of Pr Atoms for Cs-Ion-Implanted Pd/CaO Multilayer Complex with Deuterium Permeation, JJAP 52 (2013), 107301, abstract](<https://doi.org/10.7567/JJAP.52.107301>)
+- [Y. Iwamura · Current Status of Research and Development of Condensed Matter Nuclear Science in Japan, JCMNS 41 (2026), Fig. 7 and discussion of Ref. 16](<https://jcmns.org/article/163334.pdf>)
+- [NIST · CODATA 2022, Avogadro constant, atomic mass constant energy equivalent and electron volt](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+- [Y. Iwamura · Response to Kidwell at ICCF-15, Rome, 6 October 2009, conference transcript, sample preparation and depth profile](<https://www.newenergytimes.com/v2/news/2010/35/35pdf/Transcript-Iwamura-RebuttalToKidwell-ICCF15..pdf>)
+- [NIST · Atomic Weights and Isotopic Compositions for Hydrogen, ²H](<https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=H>)
+
+図は転載なし。原報のÅを0.1 nmに換算し層順を図示。減衰長2 nmは比較モデル。中性原子質量で(132.905451961+4×2.01410177812−140.9076576)×931.494 MeV、1 eV=1.602176634×10⁻¹⁹ J、120 hで割る。2013年最大値と2014年の対照を区別。2009年は会議発表と応答記録、2026年の総説は当事者評価。
