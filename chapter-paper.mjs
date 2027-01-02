@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ hydVol:frac(sub('V','β')+minus+sub('V','α'),sub('V','α'))+eq+pow(br(frac(sub('a','β'),sub('a','α'))),n(3))+minus+one,hydBragg:two+i('d')+i('sin')+i('θ')+eq+i('λ'),hydLever:'<mover><mi>x</mi><mo>¯</mo></mover>'+eq+br(one+minus+i('f'))+sub('x','α')+plus+i('f')+sub('x','β'),
+
  pdLoading:i('x')+eq+frac(frac(sub('m','H'),sub('M','H')),frac(sub('m','Pd'),sub('M','Pd'))),pdBalance:sub('μ','H')+br(i('Pd'))+eq+frac(one,two)+sub('μ','H₂')+br(i('g')),
 
  muRadius:i('a')+eq+sub('a',0)+frac(sub('m','e'),sub('m','r')),muLine:sub('E','X')+o('≈')+i('R')+frac(sub('m','r'),sub('m','e'))+br(one+minus+frac(one,n(4))),

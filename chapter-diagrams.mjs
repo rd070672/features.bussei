@@ -2191,7 +2191,36 @@ function pdFilm(c){
  label(93+243*k,322,k?'H/Pd ≈ 0.8':'H/Pd ≈ 0.1',warm,18))+
  arrow(177,268,253,268,sea)+label(215,250,c('冷却','Cool'),sea)
 }
+function hydFit(c){
+ const half=(x,y,d,col)=>series(3,k=>line(x,y+30*k,x+5*d,y+30*k,col,1)+series(6,j=>dot(x+j*d,y+30*k,8,col)))+series(6,j=>line(x+j*d,y,x+j*d,y+60,col,1.3))
+ return label(103,24,c('自由な格子','Free lattices'))+label(320,24,c('整合界面','Coherent interface'))+
+ half(27,49,25,sea)+half(27,164,32,warm)+line(27,117,27,156,navy,1,guide)+line(152,117,152,156,navy,1,guide)+line(187,117,187,156,navy,1,guide)+
+ label(77,141,'α   /   β')+arrow(153,138,185,138)+half(246,49,29,sea)+half(246,153,29,warm)+
+ series(6,j=>line(246+j*29,117,246+j*29,145,navy,2))+line(221,131,417,131,purple,2,guide)+
+ label(103,259,c('端がずれる','Mismatch'))+label(320,259,c('列がつながる','Rows line up'))
+}
+function hydPeak(c){
+ const peak=(x,y,col,h)=>path('M'+(x-48)+' '+y+'c37 0 33 -'+h+' 48 -'+h+'s11 '+h+' 48 '+h,col,3)
+ return label(213,22,c('一様な膨張','Uniform expansion'))+series(2,j=>arrow(40,113+j*138,397,113+j*138))+
+ series(2,j=>line(111+j*202,43,111+j*202,258,navy,1,guide))+
+ peak(313,112,sea,56)+peak(212,112,purple,56)+peak(111,112,warm,56)+arrow(282,65,243,65,purple)+arrow(182,65,143,65,purple)+
+ label(212,150,c('二相の共存','Two phases'))+peak(111,250,warm,70)+peak(313,250,sea,56)+label(145,199,'β',warm,20)+label(347,206,'α',sea,20)+
+ label(111,277,'38.58°')+label(313,277,'39.92°')+label(395,277,'2θ')
+}
+function hydSplit(c){
+ const band=(y,x)=>box(37,y,356,32,warm,0)+box(37,y,x,32,sea,0)
+ return label(210,28,c('パラジウム原子','Palladium atoms'))+band(45,176)+label(123,67,'α  493','white')+label(303,67,'β  507','white')+
+ label(210,118,c('重水素原子','Deuterium atoms'))+band(137,19)+label(220,159,'β  284','white')+line(47,170,47,187,sea)+label(49,206,'α  16',sea)
+}
+function hydFront(c){
+ const frame=(x,y,d)=>'<g transform="translate('+x+' '+y+')">'+box(0,0,102,102,'#d6efed',0)+'<path d="'+d+'" fill="#df8548"/>'+path('M0 0H102V102H0Z',navy)+series(6,j=>series(6,k=>dot(9+j*17,9+k*17,2.1,navy)))+'</g>'
+ return label(216,24,'36 nm')+frame(22,39,'M0 102V67L35 102Z')+frame(164,39,'M0 102V31L76 102Z')+frame(306,39,'M0 102V53H102V102Z')+
+ label(216,176,'43 nm')+frame(22,193,'M0 102V72L30 102ZM102 102V79L79 102Z')+frame(164,193,'M0 102V55L47 102ZM102 102V63L63 102Z')+frame(306,193,'M0 102V49H102V102Z')+
+ series(2,j=>series(2,k=>arrow(130+142*j,91+154*k,157+142*j,91+154*k)))
+}
 const views={
+ hydFit:[hydFit,275],hydPeak:[hydPeak,293],hydSplit:[hydSplit,222],hydFront:[hydFront,311],
+
  pdWire:[pdWire,291],pdEntry:[pdEntry,335],pdCage:[pdCage,260],pdFilm:[pdFilm,339],
 
  muAtom:[muonAtom,254],muCycle:[muonLoop,329],muPaths:[muonDissociation,327],muThermal:[muonSensor,285],

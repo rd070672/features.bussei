@@ -1,0 +1,230 @@
+{
+  "summary": [
+    "重水素を吸ったパラジウムに、なぜ二通りの格子間隔が現れるのか。粉末の回折と一粒の顕微鏡像を見比べる。",
+    "Why do two lattice spacings appear as palladium takes up deuterium? Compare diffraction from a powder with images of a single particle."
+  ],
+  "ja": [
+    "## 同じ粉末から二つの格子定数",
+    "温度を一定に保ったパラジウムの粉末に、少しずつ重水素ガスを送り込む。結晶に入る重水素の量が増えるにつれて、パラジウム原子の間隔も少しずつ広がるだろう。ところが、途中で圧力を一定にして原子の並びを調べると、小さな格子と大きな格子が同時に見つかった。中間の大きさの格子が一種類あるのとは、何が違うのだろう。{cell}",
+    "フランスのグルノーブルにあるラウエ・ランジュバン研究所で、フィンガーらは結晶の構造を調べるための容器を試していた。中にガスを閉じ込めて加熱でき、しかも中性子を当てたときに容器そのものから余計な信号が出にくいようにしたい。圧力を受け止める外側の筒にサファイアの単結晶を使い、試料を入れる容器と分けた二重構造が工夫の一つだった。{cell}",
+    "装置の性能を確かめるには、どんな変化が起きるかをあらかじめ知っている材料が向いている。そこで選ばれたのが、水素を多量に取り込むパラジウムだ。普段の水素よりも重い同位体の重水素を使うと、原子の規則的な並びを調べるときに背景となる散乱が少ない。金属の骨組みと、そのすき間を埋める重水素の両方を調べることができる。{cell}",
+    "粉末を真空中で熱してから、温度を360 K、約87 ℃に保った。重水素ガスの圧力を0.085 MPaから2.0 MPaまで上げる途中で、同じ圧力の欄に二通りの値が並ぶ。次の表で見比べたいのは、中央の2行だ。{cell}",
+    "@hydData",
+    "ここで格子定数とは、パラジウム原子の並びを繰り返しの単位となる立方体に区切ったときの一辺の長さだ。単位のオングストロームは1 mmの1000万分の1にあたる。組成を表すD/Pdは、パラジウム原子1個に対して結晶中に重水素原子が平均何個いるかを示す。",
+    "圧力が0.25 MPaのとき、一方の格子にはパラジウム原子1000個あたり約33個の重水素が入り、もう一方には約560個も入っていた。どちらでも金属原子は立方体の頂点と面の中央に並んでいる。面心立方構造という結晶の型を変えずに、組成と大きさが違う二つの状態が共存していたのだ。{cell}",
+    "## 結晶の型が同じでも相は変わる",
+    "物質の中で、組成や物理的な性質が一様な部分を相という。水素が少しだけ固体のパラジウムに溶けている状態をα相、水素を多く取り込んだ状態をβ相と呼ぶ。水と氷は分子の並び方が異なるが、相を分けるのに必ずしも結晶の型が変わる必要はない。ある条件を境に組成や体積が不連続に変われば、そこには相転移がある。{cell film}",
+    "二つの格子を隣に並べて、一方の端をそろえてみよう。一辺の長さの違いは0.13 Åほどだ。しかし、同じ数の単位格子を並べていくと、わずかなずれが積み重なる。結晶の中で二つの領域が隣り合うときに何が起きるかを、このずれから予想できる。",
+    "@hydFit",
+    "二つの相の格子定数を比べると、β相はα相より約3.35％大きい。一辺だけなら小さな差に見えるが、立方体の体積に換算するとどうなるか。格子定数をa、立方体の体積をVとして、α相を基準とした体積の増加率を計算してみる。",
+    "=hydVol",
+    "実測値を使うと、立方体の体積は約59.63 Å³から約65.82 Å³へと変わり、増加率は約10.4％になる。パラジウム原子の数はどちらの立方体でも、隣の立方体と共有する分を差し引いて4個だ。したがって、同じ数の金属原子が占める体積を比べている。粉末を容器に注いだときの見かけの体積には、粒と粒の間の空隙があるので、この比をそのまま使えない。{cell}",
+    "もし二つの結晶が互いに離れていれば、それぞれ好きな大きさをとればよい。ところが、一つの結晶の中で原子の列が途切れずにつながっていると、境目に沿って両側の面の間隔を合わせなければならない。小さい側を引き伸ばし、大きい側を押し縮めるのにエネルギーがかかる。このように原子の並びがつながった境目を整合界面という。{cube strain}",
+    "結晶の端や角なら、周囲のすべてを押し広げなくても、外に向かって膨らむ余地がある。そこで水素の多い相が先にできるのではないか。こうした予想を試すには、粉末の平均だけでなく、一粒のどこから相転移が始まるかを見る必要がある。",
+    "## 山が動くのか、もう一つ現れるのか",
+    "そもそも、粉末を通ってきた中性子を数えて、どうして格子定数が二つあると分かるのだろう。等間隔に並んだ原子の面を考える。隣り合う面で散乱された波が同じ向きに進むとき、一つ奥の面まで届いた波は、行きと帰りに少しずつ長い距離を進む。",
+    "その道のりの差が波長の整数倍になると、二つの波は山と山、谷と谷が重なる。さらに奥から来る波も同じように重なるので、特定の向きに強い回折が起きる。面と入射線のなす角をθ、面間隔をd、波長をλとし、道のりの差がちょうど一波長に当たる場合を書くと、ブラッグの条件は次のようになる。{bragg}",
+    "=hydBragg",
+    "面の間隔が広いほど、小さい角度でこの条件を満たす。実験では入射線の延長から測った散乱角、つまりθの2倍の角度を横軸にとることが多い。格子が一様に膨らむ場合と、大きい格子が別に現れる場合で、同じ種類の面からの回折を比べてみよう。",
+    "@hydPeak",
+    "例として、立方体の三つの軸を一辺の長さのところでそれぞれ横切る面を選ぶ。結晶学ではこの面を数字を三つ並べて（111）面と書き、その間隔は格子定数を3の平方根で割った値になる。表の中央の2行から求めると、α相で約2.256 Å、β相で約2.331 Åだ。{cell bragg}",
+    "ここでは実験に使った中性子の代わりに、波長1.540 ÅのX線を当てたと仮定する。回折の山が現れる角度はα相が約39.92度、β相が約38.58度になる。つまり、水素を多く含む相の山は、もとの山より約1.34度だけ低角側に現れると予測できる。",
+    "実際、2026年に報告されたパラジウム薄膜のX線回折では、水素の圧力を200 mbarに固定し、高温から冷やしていくと、最初は山が低角側へ動いた。ところが50 ℃になると二つ目の山が現れた。一つの相のまま膨らむ段階と、別の相が生まれる段階を、同じ試料で順に観察した例だ。ここで使ったのは軽水素で、基板にも固定されている。先ほどの計算と角度まで同じになる必要はない。{film}",
+    "逆に、山が一つしか見えないなら、一様な相だと言い切れるだろうか。粒が小さいときや、同じ粒の中でも場所によってひずみが違うときには、一つ一つの山に幅ができる。装置が見分けられる角度にも限りがある。二つの山が重なる可能性を調べるには、別の面からの回折も含めて、位置と幅を一緒に説明できるかを確かめる。{cell cube}",
+    "## 平均組成から二つの相の割合を求める",
+    "小さな格子と大きな格子が混じっているなら、水素を追加したとき、個々の格子がさらに大きくならなくても、試料全体は膨らむ。大きな格子の取り分が増えればよい。これが、全体の伸びだけでは見分けにくい二通りの変化のうち、もう一方だ。",
+    "どれだけの割合で混じっているのかは、重水素原子の数を合わせれば分かる。二つの相の組成を表の0.25 MPaの値に固定し、試料全体で測った原子数比が仮に0.30だったとしよう。パラジウム原子のうちβ相に属する割合をfとすると、残りの割合は1からfを引いた値だ。各相の組成は、xの右下に相の名前を添えて表し、全体の組成には上に横棒を付ける。それぞれに対応する重水素の数を足して、全体の平均組成を得る。",
+    "=hydLever",
+    "全体の原子数比からα相の値0.033を引き、両相の組成の差0.527で割ると、β相に属する割合は約0.507になる。ほぼ半々だ。ところが、重水素の方から見ると事情は違う。パラジウム原子1000個のうち約507個がβ相にあり、そこには約284個の重水素がいる。全体の300個のうち、実に約95％がβ相に集中する。{cell}",
+    "@hydSplit",
+    "全体の約半分という答えは、厳密には体積の半分でもない。β相の方が同じ数のパラジウム原子で約1割大きいので、その分を補正すると、β相が占める体積は全体の約53％になる。顕微鏡写真で濃い領域がどれほどあるかを測ったときも、まずそれが投影面積なのか、体積なのか、それとも原子数なのかを確かめたい。",
+    "この計算は両相の組成が分かっている場合に使える。先の粉末実験には、注意を要する箇所がある。論文の表2と図9には、β相の重水素の比が0.560とある一方、図8の説明には0.518と記されている。ここでは格子定数と組成を対にして示す表2を使った。仮に0.518を使うと、先ほどの割合は約55％になる。表記の違いが測定時点の差によるのか、誤記なのかは、これだけでは判断できない。{cell}",
+    "## 一粒の角から動き出す境界",
+    "では、本当に一つの粒の中を境界が動くのだろうか。別々の粒が、少しずつ異なる圧力で丸ごと切り替わっても、粉末の回折には二つの山が現れる。米国スタンフォード大学のタルン・ナラヤンらは、水素ガスを導入できる電子顕微鏡の中で、立方体に近い形のパラジウム粒子に電子線を走らせた。{cube}",
+    "電子顕微鏡の像には、明るい部分と暗い部分が現れる。ただし、粒の向きによっては、どちらが明るく見えるかが逆転する。そこで研究者は電子線を粒子の中の何か所かに止め、通り抜けてきた電子がどれだけエネルギーを失ったかを調べた。電子の集団的な振動を励起するのに必要なエネルギーの違いが、どちらの相かを知る印になる。{cube}",
+    "@hydFront",
+    "一辺36 nmの粒では、一つの角に水素の多い相が生まれた。初めの26秒間は斜めに成長し、77秒後の像では、一つの面にほぼ平行な境界ができていた。ところが43 nmの粒では、離れた二つの角から変化が始まった。粒子が小さいから一瞬で全体が切り替わるというわけでも、必ず一か所から始まるというわけでもなかった。{cube}",
+    "43 nmの粒では、初めの76秒間に約20％が変化し、続く200秒間でさらに約30％が変化した。単位時間あたりの変化は半分近くまで落ちた。一方、約250 Kでの水素の拡散係数を使うと、水素原子がこの粒の一辺ほどの距離を移動するのに必要な時間は、1ミリ秒にも満たない。{cube}",
+    "どの程度の違いか、遅い方のβ相の拡散係数を使って見積もろう。報告で引用された値は毎秒2×10⁻¹² m²だ。一方向への拡散で移動距離の二乗の平均は、拡散係数と時間を掛けたものの2倍になる。距離に43 nmを入れると、時間は約0.46ミリ秒だ。これは一つの原子が初めて反対側に着くまでの実測時間ではなく、拡散で広がる距離の目安から求めた値である。{cube}",
+    "一つの原子が移る速さと、原子の列が互いにずれないように形を変えながら新しい相の領域が広がる速さは、これほど違う。研究グループは、この条件で反応に時間がかかる原因を、水素が粒の奥まで届かないためではなく、相の境界がゆっくり動くためだと考えた。角から始まる理由には、膨張のしやすさのほかに、丸みを帯びた角に露出する結晶面から水素が入りやすい可能性も残る。{cube}",
+    "## 加工の履歴も測定条件になる",
+    "形を変えてから水素を入れたらどうなるか。2025年、カール・アンデションらは、サファイアの上に並べたパラジウム粒子を一つずつ、圧縮の度合いを変えて押しつぶし、粒子の光学応答を利用して水素の吸収を追った。あらかじめ大きく塑性変形させた粒子ほど、水素を速く取り込み、より低い圧力で水素化物ができた。{press archive}",
+    "同じ年に報告された別の実験では、電極として水素を取り込むパラジウムの微結晶に、位相のそろったX線を当ててひずみを調べた。アトランらは実測とシミュレーションを組み合わせ、表面直下に水素の多い層ができ、β相が生まれるときには残るα相から水素が減るというモデルを提案した。全体で水素が増えている最中でも、局所的には減る場所がありうる。{strain}",
+    "同じ温度、同じ圧力で格子定数が二つあったのは、水素の少ない相と多い相が、それぞれ別の間隔で原子を並べていたからだ。次に水素を吸わせた金属から熱が出たら、温度と一緒に、二つの回折の山が入れ替わる時刻を記録したい。吸蔵に伴う発熱なら、どれだけの金属が新たに水素化したかと比べられる。相の変化が止まったあとにも同じ強さの発熱が続くなら、温度計や熱量計の応答の遅れを確かめたうえで、発熱が続く理由を別に説明しなければならない。"
+  ],
+  "en": [
+    "## Two lattice constants in one powder",
+    "Feed deuterium gas to palladium powder at constant temperature. As more deuterium enters, we might expect the spacing between palladium atoms to increase gradually. Yet at one pressure, a small lattice and a large lattice appear together. How is that different from a single lattice of intermediate size?{cell}",
+    "At the Institut Laue–Langevin in Grenoble, France, R. Finger and colleagues were testing a sample cell for crystallography. It had to hold hot gas under pressure without contributing too much scattering of its own to the neutron signal. One solution was a double wall: a single crystal of sapphire formed the outer pressure vessel, separate from the inner sample holder.{cell}",
+    "A material with well-known behaviour makes a good test. The team chose palladium for its large hydrogen uptake. Deuterium, the heavier isotope, produces less of the incoherent background that obscures the signal from an ordered array of atoms. The researchers could probe both the metal framework and the deuterium in the spaces between its atoms.{cell}",
+    "They heated the powder in vacuum and held it at 360 K, about 87 °C. As the deuterium pressure rose from 0.085 to 2.0 MPa, one pressure yielded two sets of values. Compare the middle rows.{cell}",
+    "@hydData",
+    "The lattice constant is the edge length of the cube that repeats to form the palladium structure. One ångström is a ten-millionth of a millimetre. D/Pd counts deuterium atoms per palladium atom on average.",
+    "At 0.25 MPa, one lattice held about 33 deuterium atoms per thousand palladium atoms, the other about 560. In both, metal atoms occupied the corners and face centres of the cubes. Two states of different composition and size coexisted without a change in the face-centred cubic structure.{cell}",
+    "## A phase change without a change of crystal type",
+    "A phase is a region of uniform composition and physical properties. The dilute solid solution of hydrogen in palladium is the α phase. The hydrogen-rich state is the β phase. Water molecules rearrange when ice forms, but a change in crystal type is not essential. A discontinuous change in composition or volume can distinguish two phases.{cell film}",
+    "Align one end of the two lattices. Their edges differ by only about 0.13 Å. Yet the mismatch accumulates as we line up equal numbers of unit cells. It gives us a clue to what happens when the regions meet within a crystal.",
+    "@hydFit",
+    "The β lattice constant exceeds the α value by about 3.35%. A small difference along one edge can mean a substantial change in volume. Let a be the lattice constant and V the volume of the cube. Relative to the α phase, the fractional increase in volume is",
+    "=hydVol",
+    "The measured lattice constants give volumes of about 59.63 and 65.82 Å³, an increase of about 10.4%. Each cube contains four palladium atoms after accounting for atoms shared with neighbours. We are comparing volumes occupied by equal numbers of metal atoms. A container of powder includes gaps between grains, so its apparent volume need not change by the same factor.{cell}",
+    "Separated crystals could each adopt their preferred spacing. Within one crystal, if rows of atoms continue across the boundary, spacings parallel to it must match. Stretching the smaller lattice and compressing the larger one costs energy. A boundary across which the atomic planes remain continuous is a coherent interface.{cube strain}",
+    "At an edge or corner, the crystal can expand outwards without pushing against material on all sides. Might the hydrogen-rich phase form there first? We need to see where the transition begins in one particle, not just the average over a powder.",
+    "## Does a peak move or does a second one appear?",
+    "How does counting scattered neutrons reveal two lattice constants? Imagine equally spaced planes of atoms. For waves scattered in the same direction from adjacent planes, the wave that reaches the deeper plane travels a little farther on both the inbound and outbound paths.",
+    "When the extra distance is a whole number of wavelengths, crests meet crests and troughs meet troughs. Waves from deeper planes reinforce them, producing intense diffraction in particular directions. Let θ be the angle between the incident beam and the planes, d their spacing and λ the wavelength. For a path difference of one wavelength, Bragg’s condition reads{bragg}",
+    "=hydBragg",
+    "A larger spacing satisfies the condition at a smaller angle. The horizontal axis of a diffraction pattern often shows the scattering angle measured from the forward direction, twice θ. Compare the same family of planes in a uniformly expanding lattice and in a sample where a second, larger lattice appears.",
+    "@hydPeak",
+    "Consider the plane that cuts each of the three axes one cube edge from the origin. Crystallographers label it (111). Its spacing is the lattice constant divided by the square root of three. The middle rows of the table give about 2.256 Å for α and 2.331 Å for β.{cell bragg}",
+    "Imagine using X-rays of wavelength 1.540 Å in place of the neutrons. The expected peaks are at about 39.92° for α and 38.58° for β. The hydrogen-rich phase should give a peak about 1.34° below the original one.",
+    "In a 2026 X-ray study of a palladium film cooled under 200 mbar of hydrogen, the peak first moved to lower angles. At 50 °C a second peak emerged. The same sample showed expansion within one phase followed by the appearance of another. The film contained ordinary hydrogen and was clamped to a substrate, so there is no reason to expect the exact angles calculated above.{film}",
+    "Conversely, does one peak guarantee a single uniform phase? Small grains and variations in strain within a grain broaden peaks. The instrument also has finite angular resolution. To check for unresolved peaks we can test whether the model accounts for positions and widths across reflections from several families of planes.{cell cube}",
+    "## Inferring phase fractions from composition",
+    "With two lattices present, the sample can expand on taking up more hydrogen even if neither lattice expands further. Only the share of the larger lattice needs to grow. This is the alternative that a measurement of total length alone cannot distinguish from uniform expansion.",
+    "Count deuterium atoms to estimate how much of each phase is present. Fix both compositions at the values measured at 0.25 MPa and suppose the overall ratio is 0.30. If a fraction f of the palladium atoms belongs to β, the rest belong to α. Subscripts on x identify the phases and a bar denotes the overall composition. Adding the deuterium contributions gives",
+    "=hydLever",
+    "Subtract 0.033 from the average and divide by the difference of 0.527 between the two compositions. The fraction in β is about 0.507, almost one half. Deuterium tells a different story. Of every thousand palladium atoms, about 507 belong to β and are accompanied by about 284 deuterium atoms. About 95% of all 300 deuterium atoms are in β.{cell}",
+    "@hydSplit",
+    "Half the palladium atoms need not occupy half the volume. For the same number of palladium atoms, β takes up about a tenth more space. Correcting for this gives a β volume fraction of about 53%. When interpreting a dark area in a micrograph, it matters whether the fraction of interest refers to projected area, volume or atom count.",
+    "This calculation requires the two phase compositions. One detail in the powder study deserves attention. Table 2 and Fig. 9 give 0.560 for the β composition, while the caption of Fig. 8 gives 0.518. We used Table 2, which pairs composition with lattice constant. Substituting 0.518 would give about 55% of the palladium atoms in β. The discrepancy alone does not tell us whether the measurements refer to different times or one number is a misprint.{cell}",
+    "## A boundary sets out from a corner",
+    "Does a boundary actually move through a single particle? Two peaks would also appear if entire grains switched at slightly different pressures. At Stanford University, Tarun Narayan and colleagues scanned an electron beam across nearly cubic palladium particles in a microscope that could admit hydrogen gas.{cube}",
+    "The images had bright and dark regions, but which phase appeared brighter could reverse with particle orientation. The team paused the beam at selected points and measured the energy lost by transmitted electrons. A difference in the energy required to excite collective oscillations of electrons identified the phases.{cube}",
+    "@hydFront",
+    "In a 36 nm cube, a hydrogen-rich region appeared at one corner. It grew diagonally over the first 26 seconds. By 77 seconds a boundary had formed almost parallel to a cube face. In a 43 nm cube the change began at two distant corners. Neither an instantaneous switch nor a single starting point was inevitable at these sizes.{cube}",
+    "About 20% of the 43 nm particle transformed in the first 76 seconds and a further 30% in the next 200 seconds. The average rate fell to just over half its initial value. Yet at about 250 K the diffusion coefficients suggest that hydrogen could cover one edge length in less than a millisecond.{cube}",
+    "Take the slower β diffusivity quoted in the study, 2 × 10⁻¹² m²/s. For diffusion along one axis, the mean squared displacement equals twice the diffusivity times the elapsed time. A root mean square displacement of 43 nm gives about 0.46 milliseconds. This is an estimate of diffusive spreading, not a measured first arrival time for an atom crossing the particle.{cube}",
+    "An atom can travel much faster than a phase boundary that requires coordinated changes in lattice spacing. The team attributed the slow reaction under these conditions to boundary motion rather than a shortage of hydrogen in the interior. Corners might favour expansion, but exposed facets at rounded corners might also admit hydrogen more readily.{cube}",
+    "## The history of the metal matters",
+    "What if the particles are deformed first? In 2025 Carl Andersson and colleagues compressed individual palladium particles on sapphire to different degrees and followed hydrogen uptake optically. Particles with more plastic deformation absorbed hydrogen faster and formed hydride at lower pressures.{press archive}",
+    "Another experiment that year used coherent X-rays to probe strain in palladium nanocrystals taking up hydrogen electrochemically. Combining measurements and simulations, Clément Atlan and colleagues proposed a model in which a hydrogen-rich layer forms just below the surface and the remaining α phase loses hydrogen as β nucleates. The local concentration can fall even as total uptake rises.{strain}",
+    "Two lattice constants appeared at one temperature and pressure because the hydrogen-poor and hydrogen-rich phases had different spacings. When a metal gives off heat during uptake, it would be worth recording the changing intensities of both diffraction peaks alongside temperature. Heat from absorption can be compared with the amount of newly formed hydride. If heat continues at the same rate after conversion has stopped, we need to check for thermal lag in the measurement and then account for any continuing output."
+  ],
+  "sources": {
+    "cell": [
+      "https://journals.iucr.org/j/issues/2022/01/00/tu5015/",
+      "R. Finger et al. (2022) · A double-walled sapphire single-crystal gas-pressure cell (type III) for in situ neutron diffraction, Table 2 and Figs. 8–9"
+    ],
+    "film": [
+      "https://doi.org/10.1002/advs.202522098",
+      "L. J. Bannenberg et al. (2026) · Influence of Hydrogen-Incorporation on the Bulk Electronic Structure and Chemical Bonding in Palladium, Fig. 2"
+    ],
+    "cube": [
+      "https://doi.org/10.1038/ncomms14020",
+      "T. C. Narayan et al. (2017) · Direct visualization of hydrogen absorption dynamics in individual palladium nanoparticles, Figs. 1–4"
+    ],
+    "strain": [
+      "https://doi.org/10.1021/jacs.5c05102",
+      "C. Atlan et al. (2025) · Probing Strain in Individual Palladium Nanocrystals during Electrochemically Induced Phase Transitions, JACS 147, 25417–25428"
+    ],
+    "bragg": [
+      "https://dictionary.iucr.org/Bragg%27s_law",
+      "IUCr · Online Dictionary of Crystallography, Bragg’s law"
+    ],
+    "press": [
+      "https://doi.org/10.1038/s41467-025-64311-3",
+      "C. Andersson et al. (2025) · Hydride formation pressures and kinetics in individual Pd nanoparticles with systematically varied levels of plastic deformation, Figs. 2–4"
+    ],
+    "archive": [
+      "https://zenodo.org/records/15553768",
+      "C. Andersson (2025) · Data for hydrogenation of compressed nanoparticles, Zenodo v1"
+    ]
+  },
+  "figures": {
+    "hydData": {
+      "kind": "table",
+      "title": [
+        "重水素の圧力と格子定数",
+        "Deuterium pressure and lattice constant"
+      ],
+      "args": [
+        [
+          "MPa",
+          "相|Phase",
+          "a (Å)",
+          "D/Pd"
+        ],
+        [
+          [
+            "0.085",
+            "α",
+            "3.90411(3)",
+            "0.024(2)"
+          ],
+          [
+            "0.25",
+            "α",
+            "3.90681(4)",
+            "0.033(4)"
+          ],
+          [
+            "0.25",
+            "β",
+            "4.03749(15)",
+            "0.560(5)"
+          ],
+          [
+            "2.0",
+            "β",
+            "4.04788(9)",
+            "0.626(6)"
+          ]
+        ]
+      ],
+      "caption": [
+        "360 ± 2 Kの中性子粉末回折。括弧内は末尾の桁に対する標準不確かさ。原著表2による。",
+        "Neutron powder diffraction at 360 ± 2 K. Parentheses give standard uncertainties in the final digits. Data from Table 2."
+      ],
+      "refs": "cell"
+    },
+    "hydFit": {
+      "kind": "diagram",
+      "title": [
+        "膨張の差をどこで吸収するか",
+        "Accommodating a lattice mismatch"
+      ],
+      "caption": [
+        "境界で原子の列がつながると、両側の格子がひずむ。差を強調した模式図。",
+        "Free lattices and rows of atoms joined across a coherent interface. The mismatch is exaggerated."
+      ],
+      "refs": "cube strain"
+    },
+    "hydPeak": {
+      "kind": "diagram",
+      "title": [
+        "一つの山の移動と二つの山の共存",
+        "A shifting peak or a pair of peaks"
+      ],
+      "caption": [
+        "仮定したX線での（111）反射。上下で角度軸は共通。両端の位置を表から計算し、幅・高さ・中間位置は模式的に示した。",
+        "Illustrative (111) X-ray patterns on a common angular scale. End positions are calculated from the table. Widths, heights and intermediate position are schematic."
+      ],
+      "refs": "cell bragg"
+    },
+    "hydSplit": {
+      "kind": "diagram",
+      "title": [
+        "どちらの相に何個入ったか",
+        "Where did the deuterium go?"
+      ],
+      "caption": [
+        "D/Pdが0.30の計算例。各元素の原子数をα相とβ相に分けた。",
+        "Example at an overall D/Pd of 0.30. Teal marks α and orange β. Each bar spans the total population of one element."
+      ],
+      "refs": "cell"
+    },
+    "hydFront": {
+      "kind": "diagram",
+      "title": [
+        "一つの角から、二つの角から",
+        "One starting corner or two"
+      ],
+      "caption": [
+        "電子顕微鏡の観察に基づく模式図。橙はβ相。上段は一辺36 nm、下段は43 nm。各段で左から右へ進み、時刻はそろえていない。",
+        "Schematic based on electron microscopy. Orange marks β. Read each row from left to right. The 36 and 43 nm cubes are not synchronised."
+      ],
+      "refs": "cube"
+    }
+  }
+}

@@ -893,5 +893,10 @@
     ["section-2","水素の質量は全体の何％か。","What fraction of the wire’s mass was hydrogen?"],
     ["fig-pdCage","結晶に水素の居場所は幾つあるか。","How many sites does the crystal offer?"],
     ["fig-pdFilm","冷やすと吸蔵量はどう変わるか。","How does cooling affect uptake?"]
+  ],
+  "cold-fusion/hydride-transition": [
+    ["fig-hydFit","格子が膨らむと境目はどうなるか。","How do the lattices meet as one expands?"],
+    ["section-3","回折の山から二相を見分ける。","How can two phases be identified by diffraction?"],
+    ["fig-hydFront","粒のどこから水素化が進むのか。","Where does the hydride first appear?"]
   ]
 }

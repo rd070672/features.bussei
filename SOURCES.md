@@ -2394,3 +2394,15 @@ ICCF27の第2セッションと各会議の名簿に基づく独自図表。参�
 - [T. Scheler et al. (2011) · Synthesis and properties of platinum hydride, Phys. Rev. B 83, 214106](<https://doi.org/10.1103/PhysRevB.83.214106>)
 
 GrahamのExpt. 1（pp. 212–213）のガス質量と針金質量から原子数比0.719、質量分率0.677％を再計算。936倍は0 ℃・760 mmHg換算。Fig. 2はH₂ 1分子に統一した始終状態の差（−0.98＋2×0.41 eV）で、遷移障壁ではない。Fig. 3は通常の面心立方単位胞と辺の投影、Fig. 4は原著Fig. 2の反射率解析に基づく模式図。面間隔と膜厚を区別。
+
+## 第8回 第4章　水素化物の相転移と格子膨張（2027-01-02確認）
+
+- [R. Finger et al. (2022) · A double-walled sapphire single-crystal gas-pressure cell (type III) for in situ neutron diffraction, Table 2 and Figs. 8–9](<https://journals.iucr.org/j/issues/2022/01/00/tu5015/>)
+- [L. J. Bannenberg et al. (2026) · Influence of Hydrogen-Incorporation on the Bulk Electronic Structure and Chemical Bonding in Palladium, Fig. 2](<https://doi.org/10.1002/advs.202522098>)
+- [T. C. Narayan et al. (2017) · Direct visualization of hydrogen absorption dynamics in individual palladium nanoparticles, Figs. 1–4](<https://doi.org/10.1038/ncomms14020>)
+- [C. Atlan et al. (2025) · Probing Strain in Individual Palladium Nanocrystals during Electrochemically Induced Phase Transitions, JACS 147, 25417–25428](<https://doi.org/10.1021/jacs.5c05102>)
+- [IUCr · Online Dictionary of Crystallography, Bragg’s law](<https://dictionary.iucr.org/Bragg%27s_law>)
+- [C. Andersson et al. (2025) · Hydride formation pressures and kinetics in individual Pd nanoparticles with systematically varied levels of plastic deformation, Figs. 2–4](<https://doi.org/10.1038/s41467-025-64311-3>)
+- [C. Andersson (2025) · Data for hydrogenation of compressed nanoparticles, Zenodo v1](<https://zenodo.org/records/15553768>)
+
+Fingerらの表2を採用。図8説明の0.518と図9・表2の0.560の差は理由を推定せず感度を併記。格子体積比1.10374、1.540 Åと仮定した111の2θは39.921、38.577度。平均0.30は仮定。Narayanらの図1の時間列と動画解析による推移を模式化。D=2×10⁻¹² m²/s、L=43 nmでL²/(2D)=0.462 ms。光学測定のデータセットは発表と同じ一組。
