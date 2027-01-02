@@ -2309,7 +2309,37 @@ function scResult(c){
  return label(212,24,c('遮蔽エネルギー','Screening energy'))+series(4,j=>line(91+j*97,54,91+j*97,191,navy,1,guide)+label(91+j*97,217,300+j*100))+
  bar(87,91,382,sea,'O')+bar(160,382,188,purple,'C')+label(222,247,'Uₑ (eV)')
 }
+function niScale(c){
+ return label(105,26,c('粒子の幅','Particle width'))+label(319,26,c('局所の間隔','Local spacing'))+
+ dot(105,127,78,'#b9dedb')+dot(90,132,38,navy)+dot(147,109,17,navy)+
+ line(147,92,297,54,navy,1.5,guide)+line(147,126,297,190,navy,1.5,guide)+
+ dot(318,123,78,pale)+series(2,j=>dot(284+j*68,123,25,navy)+label(284+j*68,129,'Pd','white')+line(284+j*68,152,284+j*68,223,navy,1.5,guide))+
+ series(2,j=>line(27+156*j,134,27+156*j,223,sea,1.5,guide))+
+ arrow(105,220,27,220,sea)+arrow(105,220,183,220,sea)+arrow(318,220,284,220)+arrow(318,220,352,220)+
+ label(105,247,c('粒子全体','Whole particle'),sea)+label(318,247,'Pd–Pd')
+}
+function niSplit(c){
+ const sphere=(x,y,r)=>dot(x,y,r,sea)+dot(x-r*.12,y-r*.13,r*.76,'#379f9a')+dot(x-r*.34,y-r*.34,r*.29,'#93d8d0')
+ return label(90,21,'10 nm × 1')+label(306,21,'5 nm × 8')+sphere(90,121,60)+arrow(160,121,201,121)+
+ series(8,j=>sphere(238+65*(j%3)+(j>=6?32.5:0),59+64*Math.floor(j/3),30))+
+ label(90,252,'100π nm²',sea,18)+label(305,252,'200π nm²',sea,18)
+}
+function niMix(c){
+ const disk=(x,mixed)=>series(49,j=>{const a=j%7-3,b=Math.floor(j/7)-3;if(a*a+b*b>11)return '';return dot(x+21*a,120+21*b,9,(mixed?[2,4,8,12,16,18,20,21,23,25,27,29,30,32,36,40].includes(j):a*a+b*b>5)?purple:sea)})
+ return label(94,27,c('芯と殻','Core and shell'))+label(335,27,c('固溶体','Solid solution'))+disk(94,false)+disk(335,true)+
+ arrow(177,120,251,120)+label(214,102,'H₂',warm,18)+dot(140,226,9,sea)+label(171,232,'Pd')+dot(252,226,9,purple)+label(282,232,'Pt')
+}
+function niPockets(c){
+ return label(105,28,c('加熱後','After annealing'))+label(324,28,c('水素導入後','Under hydrogen'))+
+ dot(105,140,85,'#b9dedb')+dot(105,140,44,'#84acbf')+dot(105,140,33,navy)+
+ arrow(196,140,238,140,warm)+label(216,122,'H₂',warm)+dot(324,140,73,'#b9dedb')+
+ [[-40,-20],[-10,40],[33,28],[23,-34]].map(([x,y])=>dot(324+x,140+y,16,navy)).join('')+
+ '<circle cx="324" cy="140" r="85" stroke="'+sea+'" stroke-width="2" fill="none" '+guide+'/>'+
+ line(66,252,109,252,sea,2,guide)+label(251,258,c('水素導入前の外形','Outline before exposure'),sea)
+}
 const views={
+ niScale:[niScale,263],niSplit:[niSplit,270],niMix:[niMix,249],niPockets:[niPockets,277],
+
  scCloud:[scCloud,233],scTurn:[scTurn,289],scDepth:[scDepth,296],scResult:[scResult,263],
 
  defVac:[defVac,257],defE:[defE,306],defLine:[defLine,273],defGrain:[defGrain,267],

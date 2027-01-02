@@ -1,0 +1,208 @@
+{
+  "summary": [
+    "水素を吸って縮む粒子がある。隣の原子までの距離、粒の外形、水素の貯蔵量を別々に測ると、金属と酸化物の境界で何が起きるかが見えてくる。",
+    "Some particles shrink as they take up hydrogen. Atomic spacing, particle size and gas uptake reveal different aspects of a moving metal–oxide interface."
+  ],
+  "ja": [
+    "## 原子の間が広がるのに、粒は縮む",
+    "水素ガスを流すと、パラジウム原子どうしの間隔が広がった。ところが、粒子の大きさを調べると、逆に小さくなるものがあった。パラジウムとニッケルを含むナノ粒子を調べたマッテらが、2025年に報告した結果である。金属の中で原子が遠ざかるなら、粒子も膨らむはずだ。どこに縮む余地があるのだろう。{matte}",
+    "二つの測定で、物差しを当てた場所が違う。前者が測ったのは、パラジウム（Pd）原子から隣のPd原子までの距離だ。後者は、酸化ニッケル（NiO）も含む粒子全体の広がりを調べている。二種類の物質が接する面が動き、Pdの集まり方が変わるなら、隣り合う原子の間隔だけでは外形を決められない。{matte}",
+    "@niScale",
+    "常温核融合の研究でも、水素を出し入れする金属を微粒子にしたり、異なる金属を積み重ねたりして、発熱量を測る試みがある。境界を増やせば、水素を取り込む量が増すのか。取り込んだ水素は、いつまでそこにとどまるのか。この二つを知らなければ、ガスを入れた直後に出る熱も、何度か使ううちに変わる熱も、由来を絞り込めない。{iwate}",
+    "まず、大きさだけを変えたときに確実に増える量を計算してみよう。次に、二種類の金属を合わせ、その境目を水素がどう変えるかを見る。冒頭の粒子に戻ると、収縮には組成によって向きが逆転する、もう一つの手掛かりがある。",
+    "## 同じ重さの粉を八倍の粒数にする",
+    "直径が10 nmの球を一つ用意する。これと同じ材料を、直径が5 nmの球八つに分ける。半径が半分になると体積は八分の一、表面積は四分の一になる。八つ分を足すと体積は元通りだが、表面積は二倍になる。粒子を細かくしただけで、外から気体が触れられる面が増す。球どうしがくっつかず、表面が覆われていない場合の話である。",
+    "@niSplit",
+    "粒径を小さくすると、水素の入り口だけでなく、その奥の広さも変わる。表面では金属原子の隣にいる原子の数が少ない。内部にある格子の隙間と同じ環境を、表面のすぐ下にまで延長して考えてよいとは限らない。そこで直径を D とし、表面から厚さ t の層を取り除いたときに、元の体積の何割が残るかを計算する。{size}",
+    "=niCore",
+    "内側に残る球の直径は D から両側の厚さを引いたものだ。体積は直径の三乗に比例するので、直径の比を三乗すると残る割合 f が得られる。層の厚さは半径を超えないとする。原子一層ほどを想定して仮に0.25 nmと置くと、直径7.0 nmでは約80％が残る。ところが直径2.6 nmでは、約53％しか残らない。体積のほぼ半分が外側の一層に入る。",
+    "内側にある格子の隙間にだけ水素が入ると仮定してみる。隙間一つ当たりの占有率を変えなくても、小さい粒子が同じ重さで保持する水素の量は、大きい粒子の約三分の二に減る。逆に表面で水素分子を二つの原子に分ける速さが律速なら、入口が増えて吸蔵が速くなる可能性がある。満杯になるまでの時間と、満杯のときの量は別の性質だ。",
+    "ここで使った二つの直径は、山内らが高分子で覆ったPd粒子を調べた実験に合わせた。粒径はそれぞれ7.0±0.9 nmと2.6±0.4 nm。水素の圧力を段階的に変えて、一定温度で粒子に入る水素の量を測った。粒子をつくるPd原子一個当たりに直すと、小さい粒子の方が貯蔵できる水素は少なかった。表面積を増やせば多くの水素を蓄えられるとは限らない。{size}",
+    "著者らは、最表面の原子には水素を割り当てずに、内側のPd原子だけで水素の数を割る計算もした。小さい方の粒子で、内部の水素濃度は塊のPdとほぼ同じになった。外側の一層をどう数えるかで、内部に水素を入れる能力が落ちたという解釈は変わる。もっとも、この計算で表面に水素が一つもないと実証したわけではない。先ほどの球の式も、原子を一個ずつ数えた結果ではなく、分母の影響を見積もる近似である。{size}",
+    "## 水素を出し入れすると、金属の境目が消える",
+    "外側の層が、別の金属ならどうだろう。Pdの芯を白金（Pt）で包む。断面の同心円を外から内へたどると、気体とPtの境界、PtとPdの境界、そしてPdの内部がある。外側の直径を測っても、二つ目の境界に水素がいくついるかは分からない。{shell}",
+    "この問いに使えるのが、重水素の原子核を目印にする固体核磁気共鳴法だ。磁場の中に置いた重水素の核が電波を吸収する条件は、周囲の電子や電荷の分布、原子の運動で変わる。試料全体に同じ数の重水素があっても、その居場所が変われば、吸収の起こる周波数や信号の幅が変わりうる。核を使って調べるのは、原子の周囲の環境である。核が別の元素に変わる過程を見ているのではない。{shell alloy}",
+    "2008年の報告では、圧力と吸蔵量の関係にこの測定を組み合わせたところ、取り込まれた水素の多くがPdとPtの境界付近にあると解釈できた。ならば、Ptの殻を薄くし、同じ量のPtでなるべく多くの芯を包めばよいのだろうか。貯蔵材料として使うなら、水素を放出した後にもう一度ためられなければならない。{shell}",
+    "@niMix",
+    "2010年に小林らが報告したのは、吸蔵と放出をきっかけに、芯と殻が原子の単位で混ざる変化だった。粉末X線回折で結晶構造の変化を追い、元素分析と重水素の核磁気共鳴、吸蔵量の測定を突き合わせた。変化後の粒子は、同じ結晶格子の中でPdとPtが混ざった固溶体である。Ptの割合が原子数で8〜21％の範囲では、得られた固溶体の貯蔵量がPdだけのナノ粒子を上回った。{alloy}",
+    "ここには二つの異なる研究課題がある。最初に用意した境界が水素を引きつけるのか。それとも、その境界を出発点にして、水素を多く取り込む合金ができるのか。処理後にも吸蔵量が大きいという結果は、どちらでも起こりうる。水素の出入りを何度も測るなら、粒子の構造にも「何回目か」という記録が要る。{shell alloy}",
+    "## 酸化物の殻の中で動くパラジウム",
+    "冒頭の実験では、Pdとニッケル（Ni）の原子数の比を変えて粒子を作った。たとえばPdが25％というのは、二つの金属元素を合わせた原子数の四分の一をPdが占めるという意味だ。できた粒子の長さは約30 nm、幅は約20 nm。外側にはNiが多く、内側にはPdが多い。ただし、作製直後には両者とも主に酸化物として存在した。{matte}",
+    "この粒子を超高真空中で250 ℃まで熱すると、酸化パラジウムから酸素が抜け、金属のPdになる。粒子は丸みを帯びる。一方、Niは酸化物のまま残る。したがって水素を入れる段階で重要になるのは、金属Pdと金属Niを張り合わせた面というより、Pdと酸化物が接した面だ。材料名に二つの金属が書かれているだけでは、どちらの境界ができるかは決まらない。{matte}",
+    "@niPockets",
+    "研究チームは、基板すれすれにX線を入射し、粒子から散乱される強度を角度ごとに測った。電子が多く集まる領域ほどX線を強く散らす。角度による強度の変化には、そうした領域がどの程度離れて分布するかが反映される。そこから粒子内の電子密度を再構成すると、水素を入れた後、中心付近にあった高密度の部分がいくつかに分かれ、外側へ広がる様子が浮かんだ。{matte}",
+    "ただし、水素によって初めてPdの小さな塊が生まれた、とまではいえない。作製直後の粒子に細く絞った電子線を当て、電子が失ったエネルギーから元素の分布を描くと、すでに3〜10 nmほどのPdに富む領域がいくつも見つかった。散乱から復元した平均的な構造と、電子顕微鏡で見た個々の粒子とでは、細部の見え方が違う。{matte}",
+    "室温で0.1 mbar、すなわち10 Paの水素にさらすと、Pdの割合が25％と50％の粒子は縮み、75％の粒子は膨らんだ。Pdが少ない方では、粒子の外形が縮んでも、内部の高密度領域をひとまとめに包む球は大きくなった。小さな島が中心から離れることと、その外側の殻が内側に寄ることは同時に起こりうる。{matte}",
+    "@niRead",
+    "一方、Pd原子どうしの距離を調べたのは、Pdの内殻電子をX線ではじき出し、周囲の原子で散乱した電子の波が作る干渉を読む実験だ。こちらは活性炭に粒子を質量比で7％担持し、ヘリウムに水素を4％混ぜて流した。二つの測定から局所の膨張と粒子全体の収縮を両立させる説明が得られるが、同じ粒子の内外を同じ瞬間に測り分けたわけではない。{matte}",
+    "## 活性炭を含む重さで割ると何が分かるか",
+    "では、粒子の寸法を測れば、水素をどれだけ蓄えたか分かるだろうか。Pdが25％と75％の試料は、外形の変化が逆を向いていた。両者のガスの測定結果を比べると、寸法の変化をそのまま水素の量に読み替える危うさがよく分かる。{matte}",
+    "水素の貯蔵量を決める実験には、さらに別の条件が使われた。粒子の担持量は質量比で1％。約20 ℃で水素を1気圧入れ、気相に残る水素の量を1時間ごとに調べる。およそ6時間で変化が落ち着いた。気体から減った水素の質量を、粒子と活性炭を合わせた質量で割ったのが、論文の貯蔵量である。{matte}",
+    "Pdの割合が25％の試料でも、75％の試料と同程度の約0.7質量％になった。中間の50％では約0.4質量％、活性炭だけでは約0.08質量％だった。ここで、0.7質量％をそのままPd内部の水素に割り当てられるか、試料を100 gとして確かめてみよう。{matte}",
+    "粒子が約1 g、気相から減った水素が約0.7 gである。仮にこの粒子がすべて純粋なPdで、Pd原子一個に水素原子一個が入るとしても、両者の原子量の比から、水素の質量は1 gの約106分の1、すなわち約0.0095 gにしかならない。この仮定で説明できる量と、気体の減少から求めた量には、およそ二桁の隔たりがある。{mass matte}",
+    "これは論文の数値を訂正する計算ではない。気相を測る方法は、Pdの中に入った水素も、表面や担体に移った水素も一緒に数える。金属を載せた後も活性炭が単独のときと全く同じ量を吸着する保証はない。どこにどれだけ移ったのかを知るには、放出させて回収した水素の物質量と、試料に残った分も必要になる。大きな差を、差し引きだけで新しい界面の貯蔵量と決めることはできない。",
+    "## 水素を繰り返し入れるときの対照実験",
+    "界面が直接変えるのは、水素の居場所とは限らない。2026年にガオらは、金の電極とPdの感応膜の間に、両端に硫黄を含む分子を一層挟んだ水素センサーを報告した。水素を吸うたびに膨らむ膜から電極に伝わる力を和らげ、膜がはがれるのを防ぐためである。{sensor}",
+    "水素濃度1000 ppmで50回の応答を調べたとき、分子層のある素子の応答の誤差は最大でも5％未満だった。分子層のない素子では数回で信号が半分以下に落ちた。気体の条件をそろえても、水素が少なくなったかのように信号が弱まる。膜が電極に接した状態を保てるかどうかも、繰り返し測定には効いてくる。{sensor}",
+    "発熱を調べる場合にも、試料と容器の接触が変われば、熱の逃げ方が変わる。そこで、芯と殻を持つ粉末と、同じ比率の金属を先に混ぜて固溶体にした粉末を用意する。粒径分布と担体の量をそろえ、担体だけの容器も並べる。水素を入れる前と抜いた後に同じ電力をヒーターに与え、各容器で温度の上がり方と冷め方が変わらないかを測る。これは構造変化と発熱を区別するための実験案である。",
+    "もし初回に限って余分な熱が出て、そのときだけ芯と殻が混ざり、二回目からは先に合金にしておいた試料と同じ熱に落ち着くなら、まず合金化に伴うエネルギーを調べたい。反対に、元素分布が戻り、同じ量の水素が出入りし、熱の伝わり方も元に戻るのに、吸蔵と放出を通じて正味の熱が繰り返し残るなら、初回の合金化だけでは説明できない。",
+    "ナノ粒子を使う意義は、境界を増やせるだけでなく、境界の有無を変えた試料を比較できることにある。境界が動いたときだけ出る熱と、境界が同じ状態に戻るたびに取り出せる熱とでは、熱源としての意味が違う。さらに核反応を問うには、その熱量に見合う反応生成物が同時に増えるかどうかを、温度計とは別の方法で確かめる必要がある。"
+  ],
+  "en": [
+    "## How can atoms move apart while a particle shrinks?",
+    "When hydrogen flowed over nanoparticles containing palladium and nickel, the spacing between neighboring palladium atoms increased. Yet some of the particles grew smaller overall. Lívia Matte and colleagues reported both findings in 2025. If the atoms move apart, where is there room for the particle to shrink?{matte}",
+    "The two measurements put the ends of the ruler in different places. One measures the distance from a palladium (Pd) atom to a neighboring Pd atom. The other probes the extent of an entire particle, including its nickel oxide (NiO). If the boundaries between the two materials move and Pd redistributes, nearest-neighbor distances alone cannot determine the outer dimensions.{matte}",
+    "@niScale",
+    "Some cold fusion experiments measure heat from metal powders or stacks of thin films as hydrogen enters and leaves. Does adding interfaces increase hydrogen uptake? How long does the hydrogen stay there? Both questions matter when we try to explain a burst of heat after admitting gas or a change in heat output after several cycles.{iwate}",
+    "We can start by calculating what must increase when only the size changes. Then we will see what hydrogen does to the boundary between two metals. Back in the opening experiment, a change of composition offers another clue: it reverses the sign of the size change.",
+    "## Eight times as many particles for the same mass",
+    "Divide the material in a sphere 10 nm across into eight spheres 5 nm across. Halving the radius cuts the volume to one eighth and the surface area to one quarter. The eight spheres together have the original volume but twice the surface area. More surface is accessible to gas, provided the spheres stay apart and nothing covers them.",
+    "@niSplit",
+    "Making smaller particles also changes how much room lies beyond the surface. Metal atoms at a surface have fewer neighbors. The spaces between atoms just below that surface need not resemble those deep in a crystal. Consider a particle of diameter D. What fraction of its volume remains if we remove a layer of thickness t?{size}",
+    "=niCore",
+    "The inner diameter is the original diameter less the thickness on both sides. Cubing the ratio of diameters gives the volume fraction f, provided the layer is no thicker than the radius. For an illustrative layer 0.25 nm thick, roughly one atomic layer, about 80% remains in a particle 7.0 nm across. At 2.6 nm, only about 53% remains. Almost half the volume now lies in that outer layer.",
+    "Suppose hydrogen occupies only interstitial sites in the interior. Even at unchanged site occupancy, the smaller particles would hold about two thirds as much hydrogen per unit mass as the larger ones. But if splitting hydrogen molecules at the surface limits uptake, more entry sites could speed it up. Time to saturation and capacity at saturation are different properties.",
+    "The two diameters come from an experiment by Miho Yamauchi and colleagues on polymer-coated Pd particles measuring 7.0 ± 0.9 and 2.6 ± 0.4 nm. They varied hydrogen pressure in steps and measured uptake at constant temperature. Per Pd atom in the entire particle, the smaller particles stored less hydrogen. More surface does not guarantee greater capacity.{size}",
+    "The authors also divided the hydrogen inventory by the number of interior Pd atoms, assigning none to the outermost layer. For the smaller particles, the resulting interior concentration was close to that of bulk Pd. Whether the interior appears less able to accommodate hydrogen depends on how we count the outer layer. The calculation does not establish that the surface holds no hydrogen. Our spherical model, too, illustrates the effect of the denominator rather than counting individual atoms.{size}",
+    "## Cycling hydrogen can erase a metal interface",
+    "What if the outer layer is a different metal? Coat a Pd core with platinum (Pt). Moving inward through a cross section, we encounter the gas–Pt surface, the Pt–Pd interface and finally the Pd interior. The outer diameter tells us little about how much hydrogen sits at the second boundary.{shell}",
+    "Solid-state nuclear magnetic resonance can use deuterium nuclei as local probes. The conditions under which a nucleus in a magnetic field absorbs radio waves depend on nearby electrons, charge distributions and atomic motion. Moving the same number of deuterium atoms to new sites can shift or broaden the absorption line. The nucleus probes its surroundings. This measurement does not track conversion into another element.{shell alloy}",
+    "In a 2008 study, researchers combined these spectra with pressure–composition isotherms and concluded that most of the absorbed hydrogen lay near the Pd–Pt interface. Should one spread a fixed amount of Pt over as many cores as possible in thin shells? A storage material has to work again after it has released its hydrogen.{shell}",
+    "@niMix",
+    "In 2010, Hirokazu Kobayashi and colleagues reported that hydrogen absorption and desorption could trigger atomic mixing of the core and shell. They followed the structure by powder X-ray diffraction and compared the results with elemental analysis, deuterium magnetic resonance and uptake measurements. Pd and Pt now shared the same crystal lattice in a solid solution. Between 8 and 21 atomic percent Pt, the resulting particles stored more hydrogen than Pd nanoparticles.{alloy}",
+    "Does the original interface attract hydrogen, or does it help form an alloy that stores more hydrogen? High capacity after treatment is compatible with either explanation. If we track hydrogen over many cycles, the structural measurements need cycle numbers too.{shell alloy}",
+    "## Palladium moves inside an oxide shell",
+    "In the opening experiment the researchers varied the atomic ratio of Pd to nickel (Ni). At 25% Pd, for example, one in four metal atoms was Pd. The as-prepared particles of this composition were about 30 nm long and 20 nm wide, richer in Ni outside and Pd inside. Both metals were initially present mainly as oxides.{matte}",
+    "Heating to 250 °C under ultrahigh vacuum removed oxygen from palladium oxide, producing metallic Pd. The particles rounded up. Ni remained oxidized. When hydrogen entered, the relevant interface was therefore largely between Pd and an oxide, not between two metallic layers. The names of the two metals alone do not specify the interface.{matte}",
+    "@niPockets",
+    "The team directed X-rays at grazing incidence onto the substrate and measured the scattering intensity at different angles. Electron-rich regions scatter X-rays strongly. The angular pattern carries information about the distances between such regions. Electron density reconstructed from these data suggested that the dense central region broke up into pockets that spread outward under hydrogen.{matte}",
+    "That does not mean hydrogen created the first Pd clusters. Even before treatment, a focused electron beam revealed several Pd-rich regions about 3–10 nm across when the team mapped elements by the energy lost by the electrons. An average structure inferred from scattering and a microscope image of an individual particle resolve different details.{matte}",
+    "At room temperature under 0.1 mbar or 10 Pa of hydrogen, particles with 25% and 50% Pd contracted, while those with 75% Pd expanded. At low Pd content the sphere enclosing the dense pockets grew even as the particle itself shrank. The islands can move away from the center as the outer shell moves inward.{matte}",
+    "@niRead",
+    "To measure Pd–Pd distances, a separate experiment used X-rays to eject core electrons from Pd and measured interference of electron waves scattered by neighboring atoms. Here the particles made up 7% by mass of a sample supported on activated carbon, and the gas was 4% hydrogen in helium. The two experiments suggest how local expansion and overall contraction can coexist. They did not track the inside and outside of one particle at the same instant.{matte}",
+    "## What changes when the denominator includes carbon?",
+    "Can particle dimensions tell us how much hydrogen is stored? The 25% and 75% Pd particles changed size in opposite directions. Comparing their gas measurements shows the risk of treating a size change as a direct measure of hydrogen uptake.{matte}",
+    "The storage experiment used yet another set of conditions. The particle loading was 1% by mass. The team admitted hydrogen at one atmosphere near 20 °C and sampled the gas hourly. The amount remaining stabilized after about six hours. The reported capacity divides the mass of hydrogen lost from the gas by the combined mass of particles and activated carbon.{matte}",
+    "At 25% Pd the sample stored about 0.7% by mass, much like the 75% Pd sample. The intermediate composition gave about 0.4%, and activated carbon alone about 0.08%. For a 100 g sample, could we assign the entire 0.7% to hydrogen inside Pd?{matte}",
+    "There would be about 1 g of particles and a gas deficit of about 0.7 g of hydrogen. Even if the particles were pure Pd and held one hydrogen atom per Pd atom, the ratio of atomic weights gives only about 1/106 of a gram, or 0.0095 g of hydrogen. The gas deficit is nearly two orders of magnitude larger than that estimate.{mass matte}",
+    "This calculation does not correct the published values. A gas balance counts hydrogen on the surface or support along with hydrogen inside Pd. Activated carbon need not adsorb the same amount once decorated with metal. Locating the hydrogen requires further measurements, including how much can be recovered on release and how much remains. Subtraction alone cannot assign the difference to storage at a new interface.",
+    "## Controls for repeated exposure to hydrogen",
+    "An interface can change more than the location of hydrogen. In 2026 Rui Gao and colleagues reported a hydrogen sensor with a single layer of molecules bearing sulfur at both ends between a gold electrode and a Pd sensing film. The layer reduced stress transfer as the film expanded with hydrogen, helping to prevent detachment.{sensor}",
+    "Over 50 cycles at 1,000 ppm hydrogen, the maximum response error with the molecular layer was below 5%. Without it, the signal fell by more than half after several cycles. A weaker signal could mimic a drop in hydrogen even under the same gas conditions. Repeated measurements also depend on whether the film stays attached.{sensor}",
+    "In calorimetry, too, a change in contact between sample and vessel alters heat flow. Consider comparing a core–shell powder with a prealloyed solid solution of the same composition. Match particle size distributions and support masses and include a vessel with the support alone. Before admitting hydrogen and after removing it, apply the same heater power and compare heating and cooling curves in each vessel. This proposed control tests whether structural change alters the thermal response.",
+    "Suppose extra heat appears only on the first cycle, just as core and shell mix. Later cycles match the prealloyed powder. The energy of alloying would be worth checking first. But if the elemental distribution and thermal response return to their initial states, the same amount of hydrogen enters and leaves, and net heat persists over complete cycles, initial alloying alone cannot explain it.",
+    "Nanoparticles let us compare materials with and without a particular boundary. Heat released once as an interface moves has a different value as an energy source from heat available every time that interface returns to its original state. To test a nuclear explanation we would also need an independent measurement of reaction products in quantities commensurate with the heat."
+  ],
+  "sources": {
+    "matte": [
+      "https://doi.org/10.1021/acsnano.4c18013",
+      "L. P. Matte et al. · Direct Observation of Phase Change Accommodating Hydrogen Uptake in Bimetallic Nanoparticles, ACS Nano 19 (2025), Figs. 2–6, Discussion and Methods (XAS, AP-GIXS, hydrogen storage)"
+    ],
+    "iwate": [
+      "https://jcmns.org/article/163336.pdf",
+      "T. Kawarada et al. · Heat Measurement in Hydrogen Absorption into Metal Composite Powder and Thin Films, J. Condensed Matter Nucl. Sci. 41 (2026), Figs. 10–13"
+    ],
+    "size": [
+      "https://doi.org/10.1021/jp710447j",
+      "M. Yamauchi et al. · Nanosize Effects on Hydrogen Storage in Palladium, J. Phys. Chem. C 112 (2008), abstract and particle diameters"
+    ],
+    "shell": [
+      "https://doi.org/10.1021/ja078126k",
+      "Hydrogen Absorption in the Core/Shell Interface of Pd/Pt Nanoparticles · JACS 130 (2008), pp. 1818–1819, abstract"
+    ],
+    "alloy": [
+      "https://doi.org/10.1021/ja1013163",
+      "H. Kobayashi et al. · Atomic-Level Pd-Pt Alloying and Largely Enhanced Hydrogen-Storage Capacity in Bimetallic Nanoparticles Reconstructed from Core/Shell Structure by a Process of Hydrogen Absorption/Desorption, JACS 132 (2010), abstract"
+    ],
+    "mass": [
+      "https://ciaaw.org/abridged-atomic-weights.htm",
+      "CIAAW · Abridged Standard Atomic Weights, H and Pd"
+    ],
+    "sensor": [
+      "https://doi.org/10.1038/s41467-026-69499-6",
+      "R. Gao et al. · Interfacial stress decoupling enables stable palladium-based hydrogen sensing, Nature Communications (2026), Figs. 1 and 4d–e"
+    ]
+  },
+  "figures": {
+    "niScale": {
+      "kind": "diagram",
+      "title": [
+        "どの距離を測るか",
+        "Two different rulers"
+      ],
+      "caption": [
+        "粒子全体の幅と、隣り合うPd原子の間隔。拡大図は模式図。",
+        "Particle width and the spacing of neighboring Pd atoms. Schematic enlargement."
+      ],
+      "refs": "matte"
+    },
+    "niSplit": {
+      "kind": "diagram",
+      "title": [
+        "直径を半分にした八つの球",
+        "Eight spheres of half the diameter"
+      ],
+      "caption": [
+        "総体積は同じでも、表面積は二倍。",
+        "The total volume is unchanged. The total surface area doubles."
+      ],
+      "refs": "size"
+    },
+    "niMix": {
+      "kind": "diagram",
+      "title": [
+        "芯と殻から固溶体へ",
+        "From core and shell to a solid solution"
+      ],
+      "caption": [
+        "吸蔵と放出に伴う再配列。原子数の比は模式的に示した。",
+        "Atomic rearrangement during hydrogen cycling. The atomic ratio is illustrative."
+      ],
+      "refs": "shell alloy"
+    },
+    "niPockets": {
+      "kind": "diagram",
+      "title": [
+        "酸化物中に分散するPd",
+        "Pd-rich pockets in an oxide"
+      ],
+      "caption": [
+        "Pdが25％の粒子。色の濃い部分は電子密度が高い領域を表す。",
+        "For 25% Pd, darker regions represent higher electron density."
+      ],
+      "refs": "matte"
+    },
+    "niRead": {
+      "kind": "table",
+      "args": [
+        [
+          "測定対象|Observable",
+          "試料・気体の条件|Sample and gas"
+        ],
+        [
+          [
+            "粒子の外形|Outer dimensions",
+            "基板上、H₂ 10 Pa|On a substrate, H₂ at 10 Pa"
+          ],
+          [
+            "Pd–Pd間距離|Pd–Pd distance",
+            "活性炭に7質量％、H₂ 4％＋He|7 wt% on carbon, 4% H₂ in He"
+          ],
+          [
+            "水素の吸蔵量|Hydrogen uptake",
+            "活性炭に1質量％、H₂ 1気圧|1 wt% on carbon, H₂ at 1 atm"
+          ]
+        ]
+      ],
+      "title": [
+        "三つの測定で異なる条件",
+        "Three measurements, three sets of conditions"
+      ],
+      "caption": [
+        "質量％は担持した粒子の割合。Pdの原子数の割合とは異なる。",
+        "Weight percent denotes particle loading, not the atomic percentage of Pd."
+      ],
+      "refs": "matte"
+    }
+  }
+}

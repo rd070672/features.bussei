@@ -913,5 +913,10 @@
     ["section-2","電子は反発をどう弱めるのか。","How do electrons weaken repulsion?"],
     ["fig-scValues","倍率と反応数はなぜ違うのか。","Why is an enhancement not a reaction count?"],
     ["fig-scDepth","反応数が深さで変わる理由。","Why does depth affect reaction counts?"]
+  ],
+  "cold-fusion/nano-interfaces": [
+    ["fig-niSplit","粒を小さくすると何が増す？","What grows as particles get smaller?"],
+    ["fig-niMix","水素で金属の境目が消える。","Hydrogen cycling can erase a metal interface."],
+    ["section-5","吸蔵量は何の重さで割る？","Which mass belongs in the denominator?"]
   ]
 }

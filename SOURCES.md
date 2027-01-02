@@ -2448,3 +2448,15 @@ Vekilovaらの表II・IIIは空孔の形成エネルギーと捕獲エネルギ�
 - [Electron Screening in Laboratory Nuclear Reactions (2024) · Review of deuterated zirconium experiments, refs. 20–21](<https://www.mdpi.com/2571-712x/7/3/50>)
 
 Uₑ=100 eVの例は障壁透過の指数因子のみ。P(E)=exp[−√(986/E)]、Eは重心系keV。4 keVの正面衝突は1440/4、1440/4.1 fm。Kowalskaら表1のÅからnmに換算、図7の本文に示した概数は比較系列の初期値を保持。2016年の共鳴仮説を含む値と混同しない。2026年の実験は第9章で詳述。
+
+## 第8回 第5章　ナノ粒子と異種金属界面の役割（2027-01-02確認）
+
+- [L. P. Matte et al. · Direct Observation of Phase Change Accommodating Hydrogen Uptake in Bimetallic Nanoparticles, ACS Nano 19 (2025), Figs. 2–6, Discussion and Methods (XAS, AP-GIXS, hydrogen storage)](<https://doi.org/10.1021/acsnano.4c18013>)
+- [T. Kawarada et al. · Heat Measurement in Hydrogen Absorption into Metal Composite Powder and Thin Films, J. Condensed Matter Nucl. Sci. 41 (2026), Figs. 10–13](<https://jcmns.org/article/163336.pdf>)
+- [M. Yamauchi et al. · Nanosize Effects on Hydrogen Storage in Palladium, J. Phys. Chem. C 112 (2008), abstract and particle diameters](<https://doi.org/10.1021/jp710447j>)
+- [Hydrogen Absorption in the Core/Shell Interface of Pd/Pt Nanoparticles · JACS 130 (2008), pp. 1818–1819, abstract](<https://doi.org/10.1021/ja078126k>)
+- [H. Kobayashi et al. · Atomic-Level Pd-Pt Alloying and Largely Enhanced Hydrogen-Storage Capacity in Bimetallic Nanoparticles Reconstructed from Core/Shell Structure by a Process of Hydrogen Absorption/Desorption, JACS 132 (2010), abstract](<https://doi.org/10.1021/ja1013163>)
+- [CIAAW · Abridged Standard Atomic Weights, H and Pd](<https://ciaaw.org/abridged-atomic-weights.htm>)
+- [R. Gao et al. · Interfacial stress decoupling enables stable palladium-based hydrogen sensing, Nature Communications (2026), Figs. 1 and 4d–e](<https://doi.org/10.1038/s41467-026-69499-6>)
+
+図は転載せず構造・測定原理を独自に模式化。球の面積πD²、内側の体積率(1−2t/D)³。t=0.25 nmは説明用。Pd比は金属の原子分率、担持量は質量分率。MatteらFig.5dとMethodsのガス条件を区別。100 g中1 gの純Pdを仮定し1.008/106.42 gと比較、局所への帰属はしない。
