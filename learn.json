@@ -988,5 +988,10 @@
     ["fig-fuRound","今回の調達額は、シリーズ累計の27億円に含まれている。","The series total includes the latest financing."],
     ["fig-fuGrant","補助対象の経費が増えても、補助額には上限が設けられている。","Eligible costs can rise beyond the point where the subsidy is capped."],
     ["fig-fuFilm","同じ量の銅を使っても、膜の切れ目で水素の通り道は変わる。","Gaps in a film can change hydrogen paths at fixed copper mass."]
+  ],
+  "cold-fusion/electrochemical-loading": [
+    ["fig-tbSides","電解を始める前から、加速した重水素イオンで核融合を起こす。","Accelerated deuterons drive fusion even before electrolysis."],
+    ["fig-tbDepth","イオンが入り込む深さは、金属板の厚さの約1700分の一だ。","Ions penetrate about one part in 1,700 of the sheet thickness."],
+    ["fig-tbRuns","約15％増えたのは、電解前を基準とした中性子の発生率だ。","Neutron production rose about 15% relative to ion implantation alone."]
   ]
 }

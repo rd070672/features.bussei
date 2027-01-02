@@ -2699,7 +2699,30 @@ function fuFilm(c){
  (j?box(x,109,76,50,warm,0)+box(x+114,109,76,50,warm,0):box(x,114,190,40,warm,0))+label(x+32,140,'Cu','white')+
  dot(x+95,191,9,sea)+arrow(x+95,178,x+95,68,sea,4)+label(x+95,246,j?'12.5 nm':'10 nm')})
 }
+function tbSides(c){
+ return box(12,53,174,185,pale)+box(190,44,54,204,navy,0)+box(248,53,170,185,'#d4efee')+label(95,28,c('プラズマ','Plasma'))+label(217,28,'Pd')+label(332,28,c('電解液','Electrolyte'))+
+ series(3,j=>{const y=91+j*52;return label(56,y+6,'D⁺')+arrow(80,y,185,y,warm)+dot(201,y,6,warm)+dot(232,y+13,6,sea)+arrow(314,y+13,247,y+13,sea)+label(352,y+19,'D₂O')})+
+ arrow(199,143,110,57,purple)+label(121,83,'n',purple)+label(99,267,'−30 kV',warm)+label(334,267,'200 mA',sea)
+}
+function tbDepth(c){
+ return label(215,25,c('パラジウム板全体','Entire Pd sheet'))+box(62,51,310,40,pale,0)+box(61,51,4,40,warm,0)+label(215,77,'300 µm')+
+ line(62,92,62,171,navy,1,guide)+line(65,92,371,171,navy,1,guide)+label(270,139,c('表面の拡大','Surface detail'))+
+ box(62,171,310,101,pale,0)+series(3,j=>{const x=[208,264,232][j],y=195+j*26;return arrow(16,y,x-9,y,warm)+dot(x,y,6,warm)})+
+ line(62,287,234,287,navy,2)+line(62,279,62,294,navy,2)+line(234,279,234,294,navy,2)+label(147,314,'≈ 0.18 µm')
+}
+function tbPulse(c){
+ return box(176,46,216,167,pale,0)+arrow(39,214,406,214)+arrow(40,214,40,29)+label(111,25,c('光の強さ','Light signal'))+
+ path('M42 212L65 51C88 179 125 205 392 212',purple,4)+path('M42 212L65 96C100 146 195 177 392 205',sea,4)+
+ label(268,83,c('遅れて届く光','Delayed light'))+label(248,145,c('中性子','Neutron'),sea)+label(97,200,'γ',purple,20)+label(363,243,c('時間','Time'))
+}
+function tbCycle(c){
+ return label(55,46,c('一度目','Run 1'))+box(114,17,291,48,navy)+label(260,47,c('イオン照射 2時間','Ions for 2 h'),'white')+
+ arrow(260,68,260,94)+box(113,98,292,51,pale)+label(259,129,c('真空加熱 400℃・1時間','Vacuum: 400 °C for 1 h'))+arrow(260,151,260,177)+
+ label(55,213,c('二度目','Run 2'))+box(114,181,291,48,navy)+label(260,212,c('イオン照射を継続','Ion beam stays on'),'white')+box(250,234,155,42,sea)+label(328,261,c('電解を追加','Electrolysis'),'white')
+}
 const views={
+ tbSides:[tbSides,284],tbDepth:[tbDepth,333],tbPulse:[tbPulse,258],tbCycle:[tbCycle,292],
+
  fuRound:[fuRound,202],fuShares:[fuShares,288],fuFilm:[fuFilm,266],
 
  ehDuct:[ehDuct,296],ehArea:[ehArea,265],ehControl:[ehControl,294],

@@ -1,0 +1,244 @@
+{
+  "summary": [
+    "電解の前から核融合は起きていた。重水とパラジウムを使った実験の仕組みを追う。",
+    "A 2025 Nature paper reported more neutrons during electrolysis. The two sides of a palladium sheet explain the result."
+  ],
+  "ja": [
+    "## 何を何で割った15％か",
+    "2025年8月、パラジウムに電気化学の方法で重水素を入れると、核融合の反応が平均で約15％増えたという論文がネイチャー誌に掲載された。1989年に常温核融合が発表されたときと同じ、パラジウムと重水が登場する。ところが、今回は電解を始める前から核融合が起きていた。{paper ubc prior}",
+    "カナダのブリティッシュコロンビア大学などのチームが開発したサンダーバードと呼ばれる装置には、重水素を供給する経路が二つある。一方は気体からつくった重水素イオンを電圧で加速し、金属に打ち込む経路だ。もう一方が、重水を電気分解して金属に重水素を送り込む経路である。{paper ubc}",
+    "最初の経路だけを使っても、勢いよく飛んできた重水素の原子核が金属の中の重水素と核融合する。そこで発生する中性子の数を測っておく。次に、イオンを打ち込み続けたまま、もう一方の経路からも重水素を送り込む。このとき中性子の発生率がどれだけ変わるかが、論文の問いだった。{paper}",
+    "@tbSides",
+    "## 電極と標的を兼ねる金属の板",
+    "装置の真ん中に、厚さ300 µmのパラジウムの板がある。ミリメートルに直せば0.3 mmだ。板の片面は真空容器の内側に向き、反対の面には重水を含む電解液が触れている。核物理の実験でイオンを当てる標的と、電気化学の実験で電流を流す電極が、同じ一枚の板になっている。{paper copy}",
+    "真空容器には、重水素ガスにマイクロ波を当ててつくったプラズマを導く。気体の分子の一部が分かれ、電子が離れて正の電荷を持つイオンができる。パラジウムの電位を容器に対してマイナス3万ボルトにすると、負の電荷を持つ電子は板から遠ざけられる。{paper plasma}",
+    "板のすぐそばには、プラズマの中でも正の電荷が多い層ができる。シースと呼ばれるこの層の中で、重水素イオンは負の電位に向かって加速される。イオンを細いビームにまとめて遠くから狙うのではなく、標的を囲むプラズマから直接打ち込む方式だ。{paper}",
+    "一価の正の重水素イオンが、3万ボルトの電位差を通って得る運動エネルギーは3万電子ボルト、すなわち30 keVになる。室温付近の熱運動のエネルギーを約0.025 eVとすれば、その約120万倍だ。板全体を高温にしていなくても、衝突に向かう原子核には大きな運動エネルギーを与えている。{paper constants}",
+    "イオンを打ち込むこと自体が、標的に重水素を供給する方法でもある。先にやってきたイオンのうち、金属の中で減速してとどまったものが、後から来るイオンの衝突相手になる。装置を動かし始めた直後から、中性子の発生率が一定ではない理由の一つだ。{paper}",
+    "## 裏から入れた重水素はどこまで届くか",
+    "反対側の液体は、重水に炭酸カリウムを1リットル当たり2モル溶かした電解液だ。パラジウムを陰極にして電流を流すと、表面では重水の分子が電子を受け取り、重水素が生じる。その一部が金属の内部に入る。もう一方の電極にはイリジウムが使われた。{copy}",
+    "このとき、流した電気の量をそのままパラジウムに入った重水素の個数に換算してよいわけではない。重水素原子同士が表面で結び付いて気体の分子になれば、金属の中に入らずに電解液の側へ離れていく。論文には、電気量から予想した量に対して格子に吸収された割合が51％とある。{paper copy}",
+    "金属に入った重水素は、パラジウム原子の間にある隙間から別の隙間へと移動できる。液体と接する側の濃度が高くなれば、濃度の低い側へ向かう正味の流れが生まれる。電解を始めて約二分後、真空容器に残った気体の成分を調べる分析計で重水素の増加が見え始めた。{paper}",
+    "@tbDepth",
+    "ここで、二つの長さを比べよう。30 keVの重水素イオンがパラジウムの表面からどれくらい奥まで入り込むかを研究者らが計算したところ、深さは約0.18 µmだった。電解液と接する面からイオンが当たる面までの300 µmと比べると、約1700分の一にすぎない。{copy}",
+    "もしこの板の厚さを学校のプールの長さと同じ25 mに引き伸ばすと、イオンが入り込む深さは、片方の端からわずか1.5 cmだ。イオンは金属の中で周囲の電子や原子にエネルギーを渡し、やがて止まる。その間にも速さが変わるので、計算された深さのどこでも同じ確率で核融合が起きるわけではない。{copy}",
+    "この長さの違いは、実験の難しさをよく表している。板全体にたくさんの重水素が入ったとしても、加速したイオンの届くごく浅い部分にどれだけ重水素があるかで、衝突の機会が変わる。真空側で気体が増えたという観察も、イオンが通る道に沿った重水素の濃度を直接測ったものではない。",
+    "## 中性子を数える前に光を見分ける",
+    "重水素の原子核同士が融合する代表的な経路は二つある。一つでは約2.45 MeVの中性子とヘリウム3が、もう一つでは陽子とトリチウムが生じる。このエネルギー領域では、二つの経路がほぼ同じ割合で起きる。研究者らは、そのうち金属や容器の壁を通り抜けやすい中性子に注目した。{paper dd}",
+    "検出器はパラジウムから12 cm離れた真空容器の外に置いた。中性子が検出器の材料にエネルギーを渡すと、わずかな光が出る。その光を光電子増倍管で電気信号に変える。だが、光った回数をそのまま中性子の数にしてしまうと、周囲から飛び込むガンマ線による光も一緒に数えてしまう。{copy}",
+    "そこで、光が出てから弱くなるまでの時間の変化を使う。たとえ光の総量が同じでも、最初に鋭く光ってすぐに消える信号と、後まで弱い光が続く信号を区別できる。中性子とガンマ線では、検出器の中でエネルギーを渡す粒子の種類が違い、この光り方の違いが生まれる。{paper}",
+    "@tbPulse",
+    "論文の図2では、光量の範囲を狭く区切り、ガンマ線による信号の集まりがどこまで広がるかを調べている。その中心から標準偏差の五倍離れた位置に境界を置き、中性子側に残る信号を選んだ。著者らの評価では、ガンマ線による信号を99.9999％以上取り除くことができた。{copy}",
+    "これは中性子を99.9999％以上見つけられるという意味ではない。そもそも標的から出た中性子のうち、検出器の方向へ飛ぶのは一部だ。検出器を通っても、解析に使えるだけの光が出ないこともある。ガンマ線を取り除けた割合と、中性子を数え落とさずに済んだ割合は、異なる性能を表す。",
+    "何も動かしていないときの信号も測る。各試験の前に五分間、背景の中性子を調べたところ、毎秒約0.21個だった。さらに、電解をしないまま、電圧をマイナス3万ボルト、プラズマ電流を0.2 mAにして、異なる板で七回試験した。二時間後の発生率は毎秒約69個にそろった。{copy}",
+    "続く電解との比較では、プラズマ電流は0.5 mAに設定している。七回の予備試験で得た毎秒69個を、後で示す毎秒百数十個と比較して、電解で倍になったと考えてはいけない。標的に向かうイオンの量に関わる条件が違っているからだ。{paper copy}",
+    "## 同じ板を一度取り出した理由",
+    "電解を始める直前まで中性子が増え続けていたのなら、その後の増加をどこまで電解の効果と考えてよいか分からない。そこで研究者らは、電解をしない場合にどんな時間変化をたどるかを、一枚ずつ先に調べた。{paper}",
+    "まずイオンを二時間打ち込む。いったん板を装置から取り出し、真空中で400℃に一時間保って、内部に入った重水素を追い出す。板を戻したら、もう一度イオンを打ち込む。二度目には、中性子の発生率が落ち着いたところで電解槽に200 mAの電流を流した。{copy}",
+    "@tbCycle",
+    "この手順なら、もともと重水素の入りやすさが違う板を二枚用意して比べる場合よりも、板ごとの違いを抑えやすい。実際に論文の図3では、同じ板の一度目と二度目で、電解を始めるまでの中性子の増え方がよく重なっている。{paper copy}",
+    "もちろん、一度加熱した板は最初と全く同じとは限らない。加熱で結晶の欠陥が動いたり、表面の吸着物が外れたりすることもある。だからこそ、加熱して元に戻したという手順の説明に加え、電解前の二本の曲線が重なるかを確かめることに意味がある。",
+    "## 三枚の測定値から増加率を求める",
+    "一枚目では、イオンの打ち込みだけで中性子の発生率が毎秒135.5個に落ち着いた。電解を加えると毎秒156.7個になった。二つの値の差は毎秒21.2個だ。これが、電解前を基準にすればどの程度の増加になるかを求める。{paper}",
+    "=tbGain",
+    "電解前と電解中の発生率をそれぞれR₁、R₂とし、増加率を百分率で表したのが左辺のgだ。分母は、装置を止めたときに測った背景の値でも、電解を始めた後の値でもない。イオンだけを打ち込んでいた段階の発生率である。",
+    "@tbRuns",
+    "表の一枚目の計算結果は約15.6％になる。ここで原著を開くと、図3の説明には一枚目が15.1％、二枚目が11.3％、三枚目が18.5％と記されている。本文に載った飽和値を直接割って得た数字と、最初の二枚でわずかな違いがある。表示値だけでは差の理由を特定できないので、表には本文の数値から再計算した値を載せた。{paper copy}",
+    "三枚について表の元の値から求めた増加率を平均すると約15.2％、図の説明の三つの値を平均すると約15.0％になる。いずれも整数に丸めれば15％だ。論文が示した平均は15(2)％で、括弧の2は末尾の桁に対応する不確かさを表す。{paper}",
+    "では、なぜ板によって増加率が違うのだろう。三枚とも増えた一方、増え方には差がある。著者らは、重水を使った電解液を空気に触れさせる間に、普通の水が混じった可能性を挙げている。それなら、最初から普通の水を使うと何が起きるだろう。{copy}",
+    "## 重水を普通の水に替えると逆に減った",
+    "別の試験では、同じ濃度の炭酸カリウムを普通の水に溶かした。重水素イオンの打ち込みは続けたままである。電流を流すと、中性子の発生率は上がるどころか、電解前に比べて約88％も下がった。{extra}",
+    "普通の水からは主に軽水素が供給される。軽水素は、金属の中で重水素の入る場所を占めることはできても、重水素同士の核融合で中性子を出す相手にはならない。この結果は、電解槽に電気を通すこと自体よりも、何の同位体を送り込んだかが効いているという見方を支える。{paper extra}",
+    "一方、重水を使った試験で電解の電流を切っても、中性子の発生率は直前の最大値から2％以内の変化にとどまった。電解をやめれば、金属に蓄えた重水素が一瞬で消えるわけではないからだ。ここで切ったのは電解の電流で、粒子を加速する電圧ではない。{extra}",
+    "別に行ったエックス線回折の測定では、パラジウムの原子一個当たり約0.7個の重水素が入ったと推定された。ただし、核融合が起きている最中に、イオンが当たる表面のすぐ下でこの比を直接測れたわけではない。重水素の濃度と反応率がどのような関係にあるのかを決めるには、深さごとの濃度が知りたい。{paper extra xrd}",
+    "## 反応が増えたことと、取り出せるエネルギー",
+    "論文の結論には、15％とは別に、15 Wという数字が出てくる。著者らが比較の基準にした入力電力である。これに対して、中性子の収量から換算した出力は10億分の1 W程度と記されている。両者の比は約150億対1で、入力の方がはるかに大きい。{copy}",
+    "この比較は装置の電源や真空ポンプを含めた発電所の効率を測ったものではない。それ以前に、電解を加えることで増えたのは、もともと小さな反応の頻度だ。毎秒約140個だったものを約160個に増やすことと、投入した電力を上回る熱を得ることの間には、大きな隔たりがある。",
+    "それでもこの実験には、材料を研究する立場から面白い点がある。飛んでくる原子核のエネルギーを変える代わりに、衝突を受ける金属の裏側から、その中身を変えたことだ。今度はイオンのエネルギーを少しずつ下げ、同じ金属でも重水素の入れ方によって、反応の減り方にどんな差が出るかを調べられる。2026年には、パラジウムとチタンを使った比較が報告された。{new}"
+  ],
+  "en": [
+    "## Fifteen per cent relative to what?",
+    "In August 2025 a Nature paper reported an average increase of about 15% in fusion rates when palladium was loaded electrochemically with deuterium. Palladium and heavy water were also central to the 1989 cold fusion announcement. But here fusion was already taking place before electrolysis began.{paper ubc prior}",
+    "The Thunderbird Reactor, developed by a team including researchers at the University of British Columbia in Canada, has two routes for supplying deuterium. One accelerates deuterium ions from a gas into metal. The other feeds deuterium into the metal by electrolysing heavy water.{paper ubc}",
+    "With the first route alone, fast deuterons fuse with deuterium in the metal. The team measured the resulting neutron rate. They then opened the second route while keeping ion bombardment on. The question was how much the neutron production rate changed.{paper}",
+    "@tbSides",
+    "## One metal sheet serves as electrode and target",
+    "A sheet of palladium 300 µm or 0.3 mm thick sits at the centre of the apparatus. One face looks into a vacuum chamber and the other touches an electrolyte containing heavy water. An ion target for nuclear physics and an electrode for electrochemistry are the same piece of metal.{paper copy}",
+    "Microwaves applied to deuterium gas produce plasma that enters the vacuum chamber. Some molecules split and the loss of electrons produces positive ions. Setting the palladium 30,000 volts below the chamber potential repels negatively charged electrons from the sheet.{paper plasma}",
+    "A region with excess positive charge forms near the sheet. Inside this plasma sheath deuterium ions accelerate towards the negative potential. Instead of focusing a narrow beam from a distance, the method implants ions directly from plasma surrounding the target.{paper}",
+    "A singly charged deuterium ion crossing 30,000 volts gains 30,000 electronvolts, or 30 keV, of kinetic energy. That is about 1.2 million times a characteristic thermal energy of 0.025 eV near room temperature. Even without heating the entire plate to a high temperature, the experiment gives the incoming nuclei considerable kinetic energy.{paper constants}",
+    "Bombardment itself loads deuterium. Ions that slow down and stay in the metal become targets for later arrivals. That is one reason neutron production does not start at its eventual steady rate.{paper}",
+    "## How far does deuterium travel from the back?",
+    "The electrolyte on the other side contains two moles of potassium carbonate per litre of solution in heavy water. When current flows with palladium as the cathode, heavy water molecules accept electrons at its surface, producing deuterium. Some enters the metal. The other electrode was iridium.{copy}",
+    "Electric charge alone does not give the number of deuterium atoms entering palladium. Surface atoms can combine into gas molecules that leave on the liquid side. The paper reports that the amount absorbed into the lattice was 51% of the amount predicted from the charge.{paper copy}",
+    "Deuterium in metal can move between interstitial sites among palladium atoms. An increased concentration at the liquid face drives a net flow towards the less concentrated side. About two minutes after electrolysis began, a residual gas analyser detected rising deuterium levels in the vacuum chamber.{paper}",
+    "@tbDepth",
+    "Compare two lengths. The researchers modelled a penetration depth of about 0.18 µm for 30 keV deuterium ions entering palladium. That is roughly one part in 1,700 of the 300 µm separating the liquid and plasma faces.{copy}",
+    "Scale the sheet thickness up to a 25-metre swimming pool and the ions penetrate only 1.5 cm from one end. They lose energy to electrons and atoms in the metal as they slow to a stop. Their speed changes along the way, so fusion is not equally probable at every depth.{copy}",
+    "This disparity makes the experiment challenging. Even if considerable deuterium enters the whole sheet, encounters depend on how much is in the shallow region the ions reach. A rise in gas on the vacuum side does not directly measure the concentration along the ion path either.",
+    "## Distinguishing flashes before counting neutrons",
+    "Two major branches of deuterium fusion produce either a neutron of about 2.45 MeV and helium-3 or a proton and tritium. The branches occur with similar probabilities at these energies. Neutrons are particularly useful because they can pass through the metal and chamber walls.{paper dd}",
+    "The detector sat outside the chamber, 12 cm from the palladium. Energy deposited by a neutron produces a faint flash that a photomultiplier converts into an electrical signal. Counting every flash would include signals from ambient gamma rays.{copy}",
+    "The team used the time it takes light to fade. Even for equal total light, an intense prompt flash can be distinguished from one with a longer tail. Neutrons and gamma rays transfer energy through different secondary particles in the detector, leading to different light profiles.{paper}",
+    "@tbPulse",
+    "In Figure 2 the authors select a narrow light-output range and examine the spread of gamma signals. They set a boundary five standard deviations from the centre of that distribution and retained candidates on the neutron side. They estimate that the cut excluded more than 99.9999% of gamma signals.{copy}",
+    "That does not mean the detector found 99.9999% of the neutrons. Only a fraction travel towards it and even some passing through may not produce enough light for analysis. Rejection of gamma signals and efficiency for neutrons describe different properties.",
+    "Before each run the team took five minutes of background data, finding about 0.21 neutrons per second. They also performed seven runs on different targets without electrolysis at −30 kV and 0.2 mA plasma current. After two hours the rates converged near 69 neutrons per second.{copy}",
+    "The subsequent comparison with electrolysis used a plasma current of 0.5 mA. Comparing 69 per second in the preliminary runs with more than a hundred per second later would not establish that electrolysis doubled the rate. A condition affecting the supply of ions had changed.{paper copy}",
+    "## Why remove and reinstall the same sheet?",
+    "If neutron production were still climbing before electrolysis started, how much of a further rise should be credited to it? The team first measured the time course without electrolysis for each sheet.{paper}",
+    "They implanted ions for two hours, removed the target and kept it under vacuum at 400 °C for one hour to remove deuterium. After reinstalling it, they resumed implantation. On this second run they switched on a 200 mA electrochemical current once neutron production had stabilised.{copy}",
+    "@tbCycle",
+    "This helps control differences in uptake between sheets. In Figure 3 of the paper, the first and second runs on the same sheet show closely overlapping increases in neutron rate before electrolysis.{paper copy}",
+    "Heating need not restore the exact initial state. Crystal defects can move and adsorbates can leave. That is why overlap of the two curves before electrolysis matters in addition to the description of the reset procedure.",
+    "## Calculating the increase on three targets",
+    "On the first sheet neutron production settled at 135.5 per second with ion implantation alone. Adding electrolysis brought the rate to 156.7 per second. The difference was 21.2 per second. How large was it relative to the initial rate?{paper}",
+    "=tbGain",
+    "R₁ and R₂ are the rates before and during electrolysis and g is the percentage increase. The denominator is neither the background with the apparatus off nor the rate after electrolysis began. It is the rate with ion implantation alone.",
+    "@tbRuns",
+    "The first calculation gives about 15.6%. The caption to Figure 3 lists increases of 15.1%, 11.3% and 18.5% for the three targets. The first two differ slightly from direct calculation using the saturation values printed in the text. The displayed numbers alone do not establish why, so our table labels the recalculated values.{paper copy}",
+    "Averaging the three increases calculated from the printed rates gives about 15.2%. Averaging the caption values gives about 15.0%. Both round to 15%. The paper reports 15(2)%, with the number in parentheses indicating the uncertainty in the final digit.{paper}",
+    "How much did the result vary between targets? All three showed an increase, but not by the same amount. The authors suggest that ordinary water could have entered the heavy-water electrolyte during exposure to air. What if ordinary water were used from the start?{copy}",
+    "## Ordinary water reversed the change",
+    "A separate test used the same concentration of potassium carbonate in ordinary water. Deuterium ion implantation continued. When current began to flow, neutron production fell by about 88% relative to the rate before electrolysis.{extra}",
+    "Ordinary water supplies predominantly light hydrogen. It can occupy sites that would otherwise hold deuterium but cannot serve as the second deuteron in neutron-producing D–D fusion. The result supports a role for the isotope supplied, rather than simply the passage of electric current.{paper extra}",
+    "With heavy water, switching off electrolysis left neutron production within 2% of the preceding maximum. Stored deuterium does not disappear instantly. It was the electrochemical current, not the accelerating voltage, that was turned off.{extra}",
+    "Separate X-ray diffraction measurements suggested about 0.7 deuterium atoms per palladium atom. The team did not measure that ratio directly just below the bombarded surface while fusion was taking place. Establishing the relation between concentration and reaction rate would benefit from a depth profile.{paper extra xrd}",
+    "## A higher reaction rate and the energy available",
+    "Another number in the conclusion is 15 W, the input power used for comparison by the authors. They give an equivalent output inferred from neutron yield of order one billionth of a watt. The input is about 15 billion times larger.{copy}",
+    "This is not a measure of plant efficiency including vacuum pumps and power supplies. The quantity that increased was a small initial reaction rate. Raising about 140 neutrons per second to about 160 is a long way from recovering more heat than the power supplied.",
+    "The materials question is interesting in its own right. Instead of changing the energy of the incoming nuclei, the team changed the target from the back. One can now lower the ion energy step by step and ask whether the rate falls differently in the same metal depending on how deuterium is supplied. A comparison of palladium and titanium was reported in 2026.{new}"
+  ],
+  "sources": {
+    "paper": [
+      "https://www.nature.com/articles/s41586-025-09042-7",
+      "K.-Y. Chen et al. · Electrochemical loading enhances deuterium fusion rates in a metal target, Nature 644 (2025), 640–645, Figs. 1–3"
+    ],
+    "ubc": [
+      "https://groups.chem.ubc.ca/cberling/thunderbird-reactor/",
+      "Berlinguette Research Group, UBC · Thunderbird Reactor, 20 August 2025, prior programme and rate measurement"
+    ],
+    "copy": [
+      "https://escholarship.org/uc/item/9r65z0pt",
+      "University of California eScholarship · Chen et al., text on pp. 642–644, Fig. 3 and conclusion"
+    ],
+    "extra": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12367529/",
+      "Chen et al. · Extended Data Figs. 2–7, water control, X-ray diffraction and current cycling"
+    ],
+    "prior": [
+      "https://www.nature.com/articles/s41586-019-1256-6",
+      "C. P. Berlinguette et al. · Revisiting the cold case of cold fusion, Nature 570 (2019), pp. 45–51, Figs. 2–5"
+    ],
+    "plasma": [
+      "https://arxiv.org/abs/1905.03400",
+      "T. Schenkel et al. · Investigation of light ion fusion reactions with plasma discharges, J. Appl. Phys. 126 (2019), 203302, abstract"
+    ],
+    "xrd": [
+      "https://arxiv.org/pdf/1808.01555",
+      "J. D. Benck et al. · Producing High Concentrations of Hydrogen in Palladium via Electrochemical Insertion from Aqueous and Solid Electrolytes, arXiv:1808.01555, Figs. 4–8"
+    ],
+    "dd": [
+      "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1562_web.pdf#page=45",
+      "IAEA · Fusion Physics, Table 1.1, D–D branches and product energies"
+    ],
+    "constants": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, Avogadro constant, atomic mass constant energy equivalent and electron volt"
+    ],
+    "new": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/",
+      "M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Fig. 1, Methods and Acknowledgements"
+    ]
+  },
+  "figures": {
+    "tbSides": {
+      "kind": "diagram",
+      "title": [
+        "一枚の板に二つの入口",
+        "Two routes into one sheet"
+      ],
+      "caption": [
+        "左の加速は電解の前から続く。右の電解槽から重水素を追加し、中性子の発生率を比べる。",
+        "Acceleration on the left continues throughout. The cell on the right adds deuterium for the comparison."
+      ],
+      "refs": "paper"
+    },
+    "tbDepth": {
+      "kind": "diagram",
+      "title": [
+        "板の厚さとイオンの届く深さ",
+        "Thickness and implantation depth"
+      ],
+      "caption": [
+        "上は板全体、下は照射面付近の拡大図。0.18 µmは計算値で、すべてのイオンが同じ深さで止まるわけではない。",
+        "Whole sheet above and enlarged surface below. The model depth of 0.18 µm does not imply identical stopping depths."
+      ],
+      "refs": "copy"
+    },
+    "tbPulse": {
+      "kind": "diagram",
+      "title": [
+        "光が消えるまでの違い",
+        "Differences in light decay"
+      ],
+      "caption": [
+        "信号の立ち上がりをそろえた模式図。後半に残る光の割合から粒子を見分ける。",
+        "Schematic signals with aligned starts. The fraction of light in the tail helps distinguish particles."
+      ],
+      "refs": "paper"
+    },
+    "tbCycle": {
+      "kind": "diagram",
+      "title": [
+        "同じ板で繰り返す二回の測定",
+        "Two runs on the same sheet"
+      ],
+      "caption": [
+        "二回目の途中で電解を加える。帯は操作の順序を示し、長さは時間に比例しない。",
+        "Electrolysis starts partway through the second run. Blocks indicate sequence, not duration."
+      ],
+      "refs": "copy"
+    },
+    "tbRuns": {
+      "kind": "table",
+      "args": [
+        [
+          "標的|Target",
+          "前|Before",
+          "後|After",
+          "増加率|Change"
+        ],
+        [
+          [
+            "1",
+            "135.5",
+            "156.7",
+            "15.6%"
+          ],
+          [
+            "2",
+            "142.9",
+            "159.2",
+            "11.4%"
+          ],
+          [
+            "3",
+            "138.6",
+            "164.3",
+            "18.5%"
+          ]
+        ]
+      ],
+      "title": [
+        "三枚の標的で中性子が増えた割合",
+        "Neutron rate changes on three targets"
+      ],
+      "caption": [
+        "電解開始前と開始後の飽和値（個/秒）。右端は原著の本文にある数値から再計算した増加率。",
+        "Rates per second before and after adding electrolysis. The last column is recalculated from the values printed in the paper."
+      ],
+      "refs": "paper copy"
+    }
+  }
+}

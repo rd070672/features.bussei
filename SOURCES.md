@@ -2668,3 +2668,18 @@ SRI最終報告の表E.1と2019年の定常測定の表1を区別。論文式3�
 - [プラズマ・核融合学会誌 101（2025年9月）QHe IKAROS 24の開発計画、図1](<https://www.cleanplanet.co.jp/cms/wp-content/uploads/2025/10/413cb8f715c49781e711d0084bafb67e-1.pdf#page=25>)
 
 累計と当回分、補助上限と入金、研究費と製造資金を区別。膜厚と25本の同時合格率は試算。
+
+## 第8回 第9章　2025年の実験で15％増えたのは何か（2027-01-02確認）
+
+- [K.-Y. Chen et al. · Electrochemical loading enhances deuterium fusion rates in a metal target, Nature 644 (2025), 640–645, Figs. 1–3](<https://www.nature.com/articles/s41586-025-09042-7>)
+- [Berlinguette Research Group, UBC · Thunderbird Reactor, 20 August 2025, prior programme and rate measurement](<https://groups.chem.ubc.ca/cberling/thunderbird-reactor/>)
+- [University of California eScholarship · Chen et al., text on pp. 642–644, Fig. 3 and conclusion](<https://escholarship.org/uc/item/9r65z0pt>)
+- [Chen et al. · Extended Data Figs. 2–7, water control, X-ray diffraction and current cycling](<https://pmc.ncbi.nlm.nih.gov/articles/PMC12367529/>)
+- [C. P. Berlinguette et al. · Revisiting the cold case of cold fusion, Nature 570 (2019), pp. 45–51, Figs. 2–5](<https://www.nature.com/articles/s41586-019-1256-6>)
+- [T. Schenkel et al. · Investigation of light ion fusion reactions with plasma discharges, J. Appl. Phys. 126 (2019), 203302, abstract](<https://arxiv.org/abs/1905.03400>)
+- [J. D. Benck et al. · Producing High Concentrations of Hydrogen in Palladium via Electrochemical Insertion from Aqueous and Solid Electrolytes, arXiv:1808.01555, Figs. 4–8](<https://arxiv.org/pdf/1808.01555>)
+- [IAEA · Fusion Physics, Table 1.1, D–D branches and product energies](<https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1562_web.pdf#page=45>)
+- [NIST · CODATA 2022, Avogadro constant, atomic mass constant energy equivalent and electron volt](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+- [M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Fig. 1, Methods and Acknowledgements](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/>)
+
+本文の飽和値とFig. 3記載値を区別。照射と電解、別測定の格子定数と照射中の局所濃度、相対増加とエネルギー利得を混同しない。

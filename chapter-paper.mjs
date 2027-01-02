@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ tbGain:i('g')+eq+frac(sub('R',2)+minus+sub('R',1),sub('R',1))+o('×')+n(100),
+
  fuCap:i('S')+eq+'<mi mathvariant="normal">min</mi>'+br(frac(two+i('C'),n(3))+o(',')+n(10)),
 
  ehInt:i('Δ')+i('h')+eq+'<msubsup>'+o('∫')+sub('T',1)+sub('T',2)+'</msubsup>'+sub('c','p')+br(T)+i('d')+T,
