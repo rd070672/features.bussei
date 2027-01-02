@@ -2591,3 +2591,16 @@ Uₑ=100 eVの例は障壁透過の指数因子のみ。P(E)=exp[−√(986/E)]�
 - [Berkeley Lab · When It Comes to Fusion, Materials Matter, 23 July 2026](<https://newscenter.lbl.gov/2026/07/23/when-it-comes-to-fusion-materials-matter/>)
 
 採択額は公表時点。模式図は計測原理を示し、装置の再現ではない。背景ゼロのポアソン上限、球の表面積、D–D反応数は独自計算。
+
+## 第8回 第7章　欧州の水素・金属研究（2027-01-02確認）
+
+- [HERMES · Horizon 2020, grant 952184, periodic report 3, objectives and results](<https://cordis.europa.eu/project/id/952184/reporting>)
+- [CleanHME · Horizon 2020, grant 951974, periodic report 4, objectives and results](<https://cordis.europa.eu/project/id/951974/reporting>)
+- [K. Pyyhtiä et al. · Investigation of CR-39 damaging mechanisms in electrochemical environments, Journal of Electroanalytical Chemistry 1013 (2026), 120104, Figs. 3, 5–7 and Table 4](<https://doi.org/10.1016/j.jelechem.2026.120104>)
+- [University of Turku · Pyyhtiä et al., full text, §3 and §4, optical depth limits](<https://www.utupub.fi/server/api/core/bitstreams/1b095b9a-cd05-4169-8d76-5e49d0231b6f/content#page=7>)
+- [J.-P. Biberian et al. · Excess Heat in Nanoparticles of Nickel Alloys in Hydrogen, J. Condensed Matter Nucl. Sci. 38 (2024), 186–195, Figs. 1–8 and §5.3](<https://jcmns.org/api/v1/articles/124956-excess-heat-in-nanoparticles-of-nickel-alloys-in-hydrogen.pdf>)
+- [CIAAW · Atomic Weight of Copper, isotope abundances and natural variability](<https://www.ciaaw.org/copper.htm>)
+- [B. P. MacLeod et al. · High-temperature high-pressure calorimeter for studying gram-scale heterogeneous chemical reactions, Rev. Sci. Instrum. 88 (2017), 084101, calibration pulses](<https://research.google/pubs/high-temperature-high-pressure-calorimeter-for-studying-gram-scale-heterogeneous-chemical-reactions/>)
+- [C. P. Berlinguette et al. · Revisiting the cold case of cold fusion, Nature 570 (2019), pp. 45–51, Figs. 2–5](<https://www.nature.com/articles/s41586-019-1256-6>)
+
+EU掲載の自己報告を原著の図6・7と照合。穴は処理後の残存深さ、銅は元素比と同位体比を区別。溶解速度は説明用の仮定、同位体分率は再計算。

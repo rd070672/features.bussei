@@ -2603,7 +2603,33 @@ function aeNear(c){
  arrow(x+54,86,x+72,130,warm)+(j?series(8,k=>line(x+72+9*Math.cos(k*.785),130+9*Math.sin(k*.785),x+72+17*Math.cos(k*.785),130+17*Math.sin(k*.785),'white',3)):dot(x+72,130,5,warm))+
  label(x+87,251,j?c('発光','Flash'):c('液中で停止','Stopped in liquid'))})+label(215,289,c('緑の層：シンチレーター','Green: scintillator'),sea)
 }
+function euEtch(c){
+ return series(2,j=>{const x=20+210*j
+ return label(x+87,28,j?c('処理後','After etching'):c('処理前','Initial track'))+box(x,j?108:66,176,j?130:172,pale,0)+
+ (j?line(x,66,x+176,66,navy,1,guide)+path('M263 107 L317 201 L371 107','white',2,'style="fill:white"')+line(263,108,317,201,sea,3)+line(317,201,371,108,sea,3)+arrow(386,108,386,201,warm)+label(398,161,'d',warm):line(x+87,66,x+87,221,warm,4)+arrow(x+87,36,x+87,61,warm))+
+ label(x+88,265,j?c('面も後退','Surface recedes'):c('細い傷','Latent damage'))})
+}
+function euPits(c){
+ return box(16,78,398,190,pale,0)+series(3,j=>{const x=84+131*j,h=j===2?161:13,w=j===2?52:37
+ return label(x,30,[c('電極付近','Electrode'),c('超音波','Ultrasound'),'²⁴¹Am'][j])+label(x,62,j===2?'≈ 20 µm':'< 2 µm',sea)+
+ path('M'+(x-w)+' 77 Q'+x+' '+(77+2*h)+' '+(x+w)+' 77',navy,2,'style="fill:white"')})+
+ line(21,239,404,239,navy,1,guide)+label(99,230,c('深さ 20 µm','20 µm below surface'))
+}
+function euJet(c){
+ return series(3,j=>{const x=75+j*140
+ return box(x-63,46,126,155,pale,2)+box(x-63,201,126,13,navy,0)+label(x,28,[c('気泡','Bubble'),c('陥没','Collapse'),c('噴流','Jet')][j])+
+ (j===0?dot(x,134,47,'white')+arrow(x,53,x,84,sea)+arrow(x-56,87,x-37,109,sea)+arrow(x+56,87,x+37,109,sea):j===1?path('M173 153 Q174 91 203 129 Q215 165 227 129 Q256 91 257 153 Q215 207 173 153',sea,2,'style="fill:white"')+arrow(x,56,x,138,sea):dot(x-23,173,16,'white')+dot(x+23,173,16,'white')+arrow(x,96,x,198,sea)+line(x-7,196,x-26,188,warm,3)+line(x+7,196,x+26,188,warm,3))})+label(215,244,c('樹脂の表面','Plastic surface'))
+}
+function euCell(c){
+ return box(95,90,240,180,pale,0)+box(139,90,152,140,'white',0)+box(87,75,256,15,navy,0)+box(172,114,86,95,navy)+label(215,166,c('粉末','Powder'),'white')+
+ arrow(215,110,215,41,warm)+label(215,25,c('上ぶたからの熱損失','Loss through the lid'),warm)+
+ series(2,j=>{const x=115+200*j
+ return arrow(215+(j?48:-48),164,215+(j?150:-150),164,sea)+dot(x-18,135,6,sea)+dot(x+18,135,6,sea)+line(x-18,135,x+18,135,sea,2)+label(x,120,'ΔT',sea)})+
+ label(215,257,c('断熱材','Insulation'))+label(215,299,c('外側は恒温水槽','Constant-temperature bath'),sea)
+}
 const views={
+ euEtch:[euEtch,284],euPits:[euPits,282],euJet:[euJet,263],euCell:[euCell,318],
+
  aeTwin:[aeTwin,260],aeCycle:[aeCycle,298],aeNear:[aeNear,306],
 
  lcChain:[lcChain,290],lcDensity:[lcDensity,270],lcImpact:[lcImpact,250],lcRead:[lcRead,292],

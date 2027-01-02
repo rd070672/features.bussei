@@ -1,0 +1,221 @@
+{
+  "summary": [
+    "電極のそばで樹脂にできた穴と、金属粉末から出た熱。欧州の二つの共同研究を追う。",
+    "What made pits in a plastic detector, and why did a nickel powder appear to release heat? Two European projects take different paths."
+  ],
+  "ja": [
+    "## 二つの研究室で同じ穴が見えた",
+    "電解槽から透明な樹脂の板を取り出し、薬液で表面を少し溶かす。顕微鏡をのぞくと、電極と向かい合っていた部分に小さな丸い穴が集まっている。別の研究室で同じように実験しても、やはり穴が見えた。常温核融合の追試でここまで結果がそろったら、何が再現できたと言えるだろう。{hermes pits}",
+    "この樹脂は、もともと放射線が通った跡を調べるのに使う材料だ。実験では、パラジウムを電極に析出させながら重水素を取り込ませた。もしその近くで核反応が起き、電荷を持った粒子が飛び出したのなら、樹脂に傷が残っても不思議ではない。{pits}",
+    "ところが、欧州の共同研究計画HERMESに参加した研究者たちは、核反応を想定する必要のない方法でもよく似た穴をつくった。使ったのは、水の中に強い超音波を送り込む装置だった。穴があるかないかを調べていた研究は、やがて、穴の底がどこまで深いかを測る研究に変わっていく。{hermes depth}",
+    "## 同じ年に始まった二つの欧州計画",
+    "欧州連合の研究助成制度ホライズン2020では、水素と金属を組み合わせて熱を取り出す研究に、二つの大きな計画が採択された。ポーランドのシュチェチン大学が代表を務めたCleanHMEと、フィンランドのトゥルク大学が取りまとめたHERMESである。どちらも2020年に始まり、四年半続いた。{clean hermes}",
+    "@euGrants",
+    "CleanHMEは、どのような金属にどんな処理を施せば、大きな発熱を長く維持できるかを調べた。粉末にガスを導入する実験に加え、加速器で重水素の原子核を金属に打ち込み、結晶の欠陥や不純物が反応の頻度にどう影響するかも調べている。{clean}",
+    "一方、電気化学の研究者が中心となったHERMESは、同じ状態の電極を何度も作製し、同じ結果を得られる測定法を整えることに力を入れた。2019年に米国やカナダの研究者が発表した常温核融合の再検証を、計画を立てた動機の一つに挙げている。{hermes perspective}",
+    "水素を重水素に替えると、電極から気体が発生する速さが変わることがある。原子核の質量が異なるため、結合の振動の仕方や、原子が移動するときに越えるべきエネルギーの差が変わるからだ。未知の発熱が見つからなかったとしても、同位体を替えたときの違いは、水素をつくる触媒の物理を調べる手掛かりになる。{hermes}",
+    "欧州委員会の研究情報サイトには、両計画の最終期間の報告が載っている。ここで研究成果を述べているのは、研究に取り組んだチーム自身だ。委員会が発熱の原因について独自に判定を下した文書ではない。そこで、二つの報告で取り上げた測定の詳細を、原著論文の図で確かめよう。{clean hermes}",
+    "## 樹脂が覚えているのは何か",
+    "HERMESで使われたCR-39は、透明なプラスチックの一種だ。アルファ粒子のような電荷を持つ粒子が通ると、周囲の分子から電子をはじき出すなどして、通り道に沿って高分子の構造を傷つける。通過の直後には、普通の光学顕微鏡で一個ずつ数えられるほどの大きな穴は開いていない。{pits}",
+    "傷のある部分が周りより速く溶ける薬液を使うと、細い傷に沿って溶解が進む。こうして表面を削る操作をエッチングという。無傷の面も少しずつ下がっていくが、傷に沿って先に掘り進んだ部分は、周囲から見るとすり鉢のようなくぼみになる。{pits depth}",
+    "@euEtch",
+    "ここで、粒子が表面に垂直に入ったとしよう。傷に沿って溶ける速さを毎分0.15 µm、平らな面が溶ける速さを毎分0.05 µmと仮定する。傷が十分長く、どちらの速さも一定なら、10分後に穴の先端は元の面から1.5 µm下にある。ところが顕微鏡で測る穴の深さは1 µmだ。周囲の面も0.5 µm下がっているからである。",
+    "傷に沿う溶解速度をVₜ、平らな面の後退速度をVᵦと書く。処理時間をtとすると、新しい表面から測る深さdは、先端が傷の終点に着くまでは次のようになる。{depth}",
+    "=euD",
+    "もとの傷がごく浅ければ、先端はすぐ終点に達する。その後も薬液はくぼみの底や側面を溶かし続けるので、上から見た穴の直径は大きくなりうる。直径が数マイクロメートルあっても、その深さまで粒子が飛び込んだとは限らない。{depth}",
+    "## 真上から見た円を横から比べる",
+    "2026年に公表されたトゥルク大学などの研究者による論文では、銀の電極の近くにできた穴を、三次元の形まで測れる顕微鏡で調べている。一つの板には、大きさの異なる穴が混じっていた。小さな穴の直径の分布には、多くの場合、5〜6 µm付近と8〜10 µm付近に山があった。{pits depth}",
+    "それとは別に、直径約25 µmの大きな跡もあった。研究者らは、大気中にある放射性物質のラドンが出すアルファ粒子の跡ではないかと考えた。比較のため、アルファ粒子を放出することが分かっているアメリシウム241の線源を使い、樹脂にどんな跡がつくかを調べた。こちらの直径は約26〜27 µmだった。{depth}",
+    "@euPits",
+    "小さな穴とアルファ粒子の跡の差は、底までの深さを測るとさらに際立つ。約5.5 MeVのアルファ粒子による跡では、表面から約20 µmの深さにまで傷をたどれた。アメリシウムの試験では、光学系の限界で最も深い点まで測れていない。一方、銀電極の近くに集まった小さな穴は、180分間のエッチング後に測ると、深さが2 µmに満たなかった。{depth}",
+    "この比較には、粒子のエネルギーという条件がつく。放射線なら何を当てても同じ深さの穴が開くわけではない。粒子の種類や入射角が違ったり、電極から樹脂に届くまでに液中でエネルギーを失ったりすれば、跡の形も変わる。まず説明しにくくなったのは、比較に使ったアルファ粒子と同じものが同じエネルギーで樹脂に届いた、という解釈だ。{pits}",
+    "## 気泡が壁に向かってつぶれるとき",
+    "超音波を水に当てると、圧力が低くなるところで小さな空洞が生まれ、圧力が戻ると急速につぶれることがある。キャビテーションと呼ばれる現象だ。船のスクリューの表面を傷めることでも知られるこの現象を、研究者らは樹脂のすぐそばで起こした。{pits}",
+    "水中に浮かぶ球形の泡に四方から同じように水が流れ込めば、ほぼ球形のまま小さくなる。ところが、片側に固い壁があると、壁との間の狭い隙間からは水が流れ込みにくい。壁から遠い側が先にへこみ、細い水の流れが泡を突き抜けて壁を打つことがある。{pits}",
+    "@euJet",
+    "超音波を使った試験でできた穴も、処理後の深さは2 µm未満だった。直径も電極の近くにできた小さな穴と重なる。ただし、電解のときにしばしば見られた直径の分布の二つの山まで、超音波でそのまま再現できたわけではない。気泡の生まれ方や壁からの距離は二つの試験で異なる。{depth}",
+    "そこで、電極に析出させる金属も替えてみる。銅を析出させた実験では、水素の発生を促す触媒として少量の白金を加えた場合に穴が見つかった。パラジウムに特有の反応を持ち出さなくても、電極から気体が盛んに出る条件で傷がつく可能性がある。{hermes pits}",
+    "では水素と酸素の泡が触れ、反応して急につぶれたのだろうか。酸素が出る電極を別の区画に置き、気体が混じりにくいようにしても、穴はできた。隔膜を酸素がわずかに通る可能性は残る。どのようにして泡がつぶれたかまでを、一つの仕組みで説明できたわけではない。{pits}",
+    "## 水素を抜いたときに大きくなる発熱",
+    "もう一方のCleanHMEは、最終報告に、試料1 g当たり数ワットに達する過剰な発熱があったと記した。同じ報告には、最も強い発熱が続く時間は比較的短いとも書かれている。どの温度で、どの操作をしたときに、どのくらいの時間続いたのか。ここでは同計画の一つの研究グループが公表した測定に絞ろう。{clean ni}",
+    "ジャンポール・ビベリアンらが用いたのは、ハイドロタルサイトと呼ばれる、薄い層が積み重なった構造を持つ物質の仲間だ。ニッケルを含む緑色の粉末を真空中で約600℃に加熱すると褐色になり、水素中で900℃まで加熱すると黒くなって磁石に引き寄せられるようになる。金属ニッケルの微粒子ができたためだ。{ni}",
+    "研究者らは粉末を石英の容器に詰めて加熱し、その周りを囲む断熱材の内側と外側の温度差を測った。温度差を電圧に換える熱電対を50組直列につなぎ、水素中でアルミナの粉を加熱したときの電力と電圧の関係を使って、外へ流れる熱を見積もる。{ni}",
+    "@euCell",
+    "この熱量計には、上ぶたを通る熱を直接測っていないという特徴がある。上ぶたから逃げる熱が校正のときも試料を測るときも同じなら、その影響は差を取ると消える。だが、室温が変われば逃げる熱も変わる。著者らは室温の変動を、測定の細かさを制限する要因に挙げている。{ni}",
+    "論文の図6にある試料は、ニッケルと銅のモル比が7対1で、質量は14.6 gだ。600℃までの測定の多くでは、余分な発熱は0.2 W未満だった。同じ試料を水素中で加熱したとき、330〜500℃の間で逆に熱を吸い込むように見えた回もある。毎回現れるわけではなく、著者らも原因を特定していない。{ni}",
+    "ヒーターの電力は一度に5 Wまたは10 Wずつ変え、出力が落ち着くまで、通常は一段ごとに6〜8時間待ったという。容器や粉末が温まる途中では、電気で与えたエネルギーの一部はそこに蓄えられる。冷えるときには逆に、蓄えた分が外に出てくる。加熱中と冷却中で同じ温度を通っても、外へ逃げる熱と入力電力の差が同じになるとは限らない。{ni}",
+    "さらに図7で七つの実験を比べると、高温で水素を排気した後の方が、大きな発熱が観測されたという。ここで使った気体は普通の水素で、重水素を使った試験はしていない。重水素同士の核融合を想定した実験と同列には扱えない。{ni}",
+    "排気すると、粉末の中に残った水素は外に向かって動き出す。同時に、粒子同士の隙間を満たす気体による熱の伝わり方も変わる。粉末が元の状態に戻るまで熱の出入りを積算すれば、試料や容器に一時的に蓄えられた熱の影響は小さくなる。ただし、排気される気体が運び去った熱は、それだけでは差し引けない。水素の移動による発熱と、熱の通り道の変化を区別するには、水素をほとんど吸わない対照の粉末でも同じように排気し、既知の熱を電気で加えたときにどれだけ正しく読み戻せるかを調べたい。{ni cal}",
+    "## 銅が増えた理由を同位体から探る",
+    "この研究にはもう一つ、発熱とは別の手掛かりがある。銅を意図して加えずに作った試料の一つで、実験の前後に粉末を電子顕微鏡で観察し、電子線を当てたときに出る特性エックス線から元素の割合を調べた。ニッケルに対する銅の比は、実験前の0.07％から実験後の2.05％に増えていた。{ni}",
+    "比を取ると約29倍である。この数字だけ見ると驚くが、粉末のうち分析した場所に銅が多く集まっていたのか、それとも試料全体で増えたのかはまだ分からない。外から銅が混じった可能性もある。そこで研究者らは、質量分析計で銅の原子核の種類を調べた。{ni}",
+    "天然の銅には質量数63と65の二種類の安定同位体がある。前者の個数を後者の個数で割った比は、論文が比較に使った天然の値が2.2414、試料で測った値が2.1915だった。全体のうち銅63が占める割合に直すには、比を、その比に1を足した数で割ればよい。{ni cu}",
+    "結果はそれぞれ約69.15％と約68.67％で、差は約0.48ポイントだ。測定の不確かさが分からなければ、二つが統計的に一致するとは言えない。それでも著者らは、未知の核反応が天然に近い比率の銅をつくったと考えるよりも、どこかから銅が混入した可能性が高いと判断した。混入経路までは突き止めていない。{ni cu}",
+    "樹脂の穴に戻ろう。二つの研究室で再現したのは、電極の近くに小さな穴が集まるという観察だった。穴の深さを測ると、放射線を当てた板よりも、気泡をつぶした板に似ていた。粉末から見つかった銅にも、量だけでは見えず、同位体の割合を測って初めて分かる特徴があった。最初の観察が確かであるほど、次に何を測るかが、現象の解釈を大きく変える。"
+  ],
+  "en": [
+    "## Two laboratories see the same pits",
+    "Take a transparent plastic plate out of an electrochemical cell and dissolve a thin layer from its surface. Under a microscope, small round pits cluster along the former position of an electrode. Another laboratory repeats the experiment and sees pits too. In a search for cold fusion, what exactly has been reproduced?{hermes pits}",
+    "The plastic normally records tracks left by radiation. In this experiment palladium was deposited on an electrode while taking up deuterium. If a nuclear reaction nearby had emitted charged particles, they might well have damaged the plastic.{pits}",
+    "Yet researchers in the European HERMES collaboration made similar pits without invoking nuclear reactions. They used a device that sends intense ultrasound through water. The investigation shifted from asking whether pits appeared to measuring how deep they went.{hermes depth}",
+    "## Two European projects launched in the same year",
+    "Horizon 2020, the European Union’s research programme, funded two large projects on heat from hydrogen interacting with metals. The University of Szczecin in Poland coordinated CleanHME and the University of Turku in Finland coordinated HERMES. Both started in 2020 and ran for four and a half years.{clean hermes}",
+    "@euGrants",
+    "CleanHME asked which metals and treatments might sustain substantial heat production. Alongside experiments introducing gas into powders, the team fired accelerated deuterons into metals to study how crystal defects and impurities affect reaction rates.{clean}",
+    "Electrochemists in HERMES concentrated on making electrodes in reproducible states and developing measurements that could be repeated across laboratories. They cited a 2019 reassessment of cold fusion by researchers in the United States and Canada as one motivation.{hermes perspective}",
+    "Replacing hydrogen with deuterium can change the rate at which gas evolves from an electrode. Nuclear mass affects bond vibrations and the energy differences involved in atomic motion. Even without unexpected heat, isotope effects can illuminate the physics of catalysts for hydrogen production.{hermes}",
+    "The European Commission’s research information service carries reports for the final periods of both projects. The teams themselves describe the results. The reports are not independent Commission judgments on the origin of any heat. Let us follow one measurement from each project back to the figures in the original papers.{clean hermes}",
+    "## What does the plastic record?",
+    "CR-39, the material used in HERMES, is a transparent plastic. A charged particle such as an alpha particle can knock electrons out of nearby molecules, damaging the polymer along its path. Immediately after passage there is no hole large enough to count under an ordinary optical microscope.{pits}",
+    "A chemical solution that dissolves damaged plastic faster than its surroundings works its way down the narrow track. This process is called etching. The undamaged surface recedes too, but faster dissolution along the track creates a funnel-shaped depression.{pits depth}",
+    "@euEtch",
+    "Consider a particle entering at right angles. Suppose etching proceeds along the damaged path at 0.15 µm per minute and into the flat surface at 0.05 µm per minute. For a sufficiently long track and constant speeds, the tip lies 1.5 µm below the original surface after ten minutes. A microscope measures a depth of just 1 µm because the surrounding surface has also receded by 0.5 µm.",
+    "Let Vₜ be the etch rate along the track and Vᵦ the rate of surface recession. After time t the depth d below the new surface is given by the following expression until etching reaches the end of the damage.{depth}",
+    "=euD",
+    "If the initial damage is shallow, etching soon reaches its end. The solution continues to dissolve the bottom and sides of the depression, so the opening can widen. A pit several micrometres across does not establish that a particle travelled that far into the plastic.{depth}",
+    "## Looking at circular openings in cross section",
+    "In a paper published in 2026, Kimmo Pyyhtiä and colleagues used three-dimensional microscopy to examine pits near a silver electrode. A single plate carried marks of different sizes. The distribution of small pit diameters often had two peaks, near 5–6 µm and 8–10 µm.{pits depth}",
+    "Larger tracks about 25 µm across also appeared. The researchers suspected radon, a naturally occurring radioactive gas. For comparison they exposed plastic to a known alpha source, americium-241. Its tracks were about 26–27 µm across.{depth}",
+    "@euPits",
+    "The difference between the small pits and the alpha tracks was more striking in depth. Tracks from alpha particles of about 5.5 MeV could be followed some 20 µm into the plastic. With americium, optical limits prevented the microscope from reaching the deepest points. In contrast, the small pits near the silver electrode were less than 2 µm deep after 180 minutes of etching.{depth}",
+    "Particle energy matters in this comparison. Not all radiation leaves tracks of the same depth. Species, angle of incidence and energy lost in the liquid between electrode and plastic can all change track shape. The comparison first challenges a specific interpretation: that alpha particles like those from the reference source reached the plastic at the same energy.{pits}",
+    "## When a bubble collapses against a wall",
+    "Intense ultrasound in water can create small cavities during a pressure drop. They may collapse rapidly when pressure recovers. This phenomenon, cavitation, can damage ships’ propellers. The researchers induced it next to the plastic.{pits}",
+    "A spherical bubble surrounded by water rushing in equally from every direction can shrink almost symmetrically. A rigid wall impedes flow through the narrow gap on one side. The far side can cave in first, driving a narrow jet of water through the bubble towards the wall.{pits}",
+    "@euJet",
+    "The ultrasound pits were also less than 2 µm deep after etching. Their diameters overlapped those of the small pits near the electrode. Ultrasound did not, however, reproduce the two distinct peaks often seen in electrolysis. The bubbles formed in different ways and at different distances from the wall.{depth}",
+    "What if a different metal is deposited? With copper, pits appeared when a little platinum was added to catalyse hydrogen evolution. Vigorous gas production at an electrode might damage the surface without any reaction peculiar to palladium.{hermes pits}",
+    "Did bubbles of hydrogen and oxygen meet and react, causing a sudden collapse? Pits still appeared when the oxygen-producing electrode was put in a separate compartment to restrict mixing. Small amounts of oxygen might still have crossed the membrane. No single mechanism for bubble collapse was established.{pits}",
+    "## A larger heat signal after pumping out hydrogen",
+    "CleanHME reported excess power reaching several watts per gram of material. The same report noted that the strongest episodes were relatively brief. At what temperature, during which operation and for how long? A paper from one group in the project gives us a closer look.{clean ni}",
+    "Jean-Paul Biberian and colleagues used compounds related to hydrotalcite, a mineral with a layered structure. A green nickel-bearing powder turned brown when heated to about 600 °C in vacuum. At 900 °C in hydrogen it turned black and was attracted to a magnet as small metallic nickel particles formed.{ni}",
+    "The team heated powder in a quartz cell and measured the temperature difference across the surrounding insulation. Fifty thermocouples in series converted that difference into a voltage. Heating alumina powder in hydrogen gave a calibration relating voltage to electrical power, used to estimate the outward heat flow.{ni}",
+    "@euCell",
+    "The calorimeter did not directly measure heat crossing the top flange. Equal losses in calibration and sample runs would cancel in the comparison. But a change in room temperature changes that loss. The authors identify ambient temperature variations as a limit on resolution.{ni}",
+    "The sample in their Figure 6 weighed 14.6 g and had a nickel-to-copper molar ratio of 7:1. Most runs up to 600 °C gave less than 0.2 W of excess power. In one heating run in hydrogen the same sample appeared to absorb heat between 330 and 500 °C. The effect was intermittent and its cause remained unknown.{ni}",
+    "The team changed heater power in steps of 5 or 10 W, typically waiting six to eight hours at each step for the output to settle. A warming vessel and powder store some of the electrical energy. As they cool, that energy comes back out. At the same temperature the difference between outgoing heat flow and input power can therefore depend on whether the cell is warming or cooling.{ni}",
+    "In the seven experiments plotted in Figure 7 the authors report larger excess power after hydrogen was pumped out at high temperature. They used ordinary hydrogen and did not test deuterium. These experiments cannot simply be grouped with tests of deuterium fusion.{ni}",
+    "Pumping draws hydrogen out of the material. It also changes heat transfer through the gas between particles. Integrating over a return to the original state reduces the influence of temporary heat storage in the cell and powder, but does not account for heat carried away by the outgoing gas. To distinguish heat from hydrogen motion from a change in heat paths, one could pump down a control powder with little hydrogen uptake and test recovery of a known electrical heat input.{ni cal}",
+    "## Where did the copper come from?",
+    "A separate clue came from a sample made without deliberately adding copper. Before and after the experiment the team examined powder under an electron microscope, using characteristic X-rays emitted under the electron beam to estimate elemental composition. The copper-to-nickel ratio rose from 0.07% to 2.05%.{ni}",
+    "That is a striking 29-fold change. But had copper accumulated in the regions examined, or had its amount increased throughout the powder? Copper might also have entered from outside. The team used mass spectrometry to examine the nuclei of the copper atoms.{ni}",
+    "Natural copper has two stable isotopes with mass numbers 63 and 65. The paper cites a natural ratio of copper-63 to copper-65 of 2.2414 and reports 2.1915 for the sample. Dividing each ratio by one plus that ratio gives the fraction of all copper atoms that are copper-63.{ni cu}",
+    "The fractions are about 69.15% and 68.67%, a difference of 0.48 percentage points. Without measurement uncertainties we cannot claim statistical agreement. Still, the authors considered contamination more likely than an unknown nuclear reaction producing almost natural isotope proportions. The contamination route was not identified.{ni cu}",
+    "What the two laboratories reproduced on plastic was a cluster of small pits near an electrode. In depth, the pits resembled damage from collapsing bubbles more closely than tracks from the alpha source. The copper in the powder likewise revealed something in its isotope proportions that its abundance alone could not show. Once an observation is secure, the choice of what to measure next can change its interpretation."
+  ],
+  "sources": {
+    "hermes": [
+      "https://cordis.europa.eu/project/id/952184/reporting",
+      "HERMES · Horizon 2020, grant 952184, periodic report 3, objectives and results"
+    ],
+    "clean": [
+      "https://cordis.europa.eu/project/id/951974/reporting",
+      "CleanHME · Horizon 2020, grant 951974, periodic report 4, objectives and results"
+    ],
+    "pits": [
+      "https://doi.org/10.1016/j.jelechem.2026.120104",
+      "K. Pyyhtiä et al. · Investigation of CR-39 damaging mechanisms in electrochemical environments, Journal of Electroanalytical Chemistry 1013 (2026), 120104, Figs. 3, 5–7 and Table 4"
+    ],
+    "depth": [
+      "https://www.utupub.fi/server/api/core/bitstreams/1b095b9a-cd05-4169-8d76-5e49d0231b6f/content#page=7",
+      "University of Turku · Pyyhtiä et al., full text, §3 and §4, optical depth limits"
+    ],
+    "ni": [
+      "https://jcmns.org/api/v1/articles/124956-excess-heat-in-nanoparticles-of-nickel-alloys-in-hydrogen.pdf",
+      "J.-P. Biberian et al. · Excess Heat in Nanoparticles of Nickel Alloys in Hydrogen, J. Condensed Matter Nucl. Sci. 38 (2024), 186–195, Figs. 1–8 and §5.3"
+    ],
+    "cu": [
+      "https://www.ciaaw.org/copper.htm",
+      "CIAAW · Atomic Weight of Copper, isotope abundances and natural variability"
+    ],
+    "cal": [
+      "https://research.google/pubs/high-temperature-high-pressure-calorimeter-for-studying-gram-scale-heterogeneous-chemical-reactions/",
+      "B. P. MacLeod et al. · High-temperature high-pressure calorimeter for studying gram-scale heterogeneous chemical reactions, Rev. Sci. Instrum. 88 (2017), 084101, calibration pulses"
+    ],
+    "perspective": [
+      "https://www.nature.com/articles/s41586-019-1256-6",
+      "C. P. Berlinguette et al. · Revisiting the cold case of cold fusion, Nature 570 (2019), pp. 45–51, Figs. 2–5"
+    ]
+  },
+  "figures": {
+    "euGrants": {
+      "kind": "table",
+      "args": [
+        [
+          "計画|Project",
+          "期間|Dates",
+          "助成額|Euros"
+        ],
+        [
+          [
+            "CleanHME",
+            "2020.8–2025.1",
+            "5,509,447.50"
+          ],
+          [
+            "HERMES",
+            "2020.11–2025.4",
+            "3,999,870.00"
+          ]
+        ]
+      ],
+      "title": [
+        "欧州連合の助成額と実施期間",
+        "EU contributions and project dates"
+      ],
+      "caption": [
+        "金額はユーロ。分担機関を含む計画全体への助成で、個々の実験の費用ではない。",
+        "Euros for the full consortia, not for individual experiments."
+      ],
+      "refs": "clean hermes"
+    },
+    "euEtch": {
+      "kind": "diagram",
+      "title": [
+        "傷に沿って広がるくぼみ",
+        "Etching a track"
+      ],
+      "caption": [
+        "破線は処理前の表面。深さは、溶けて後退した面から測る。",
+        "The dashed line marks the initial surface. Depth is measured from the receding surface."
+      ],
+      "refs": "pits"
+    },
+    "euPits": {
+      "kind": "diagram",
+      "title": [
+        "電極のそばの穴とアルファ粒子の跡",
+        "Electrode pits and alpha tracks"
+      ],
+      "caption": [
+        "同じ縦縮尺で処理後の深さを比較。横幅は模式的に広げた。約20 µmは観察できた深さで、飛程ではない。",
+        "Etched depths share a vertical scale. Widths are exaggerated. About 20 µm is an observed depth, not a particle range."
+      ],
+      "refs": "depth"
+    },
+    "euJet": {
+      "kind": "diagram",
+      "title": [
+        "壁のそばでつぶれる気泡",
+        "A bubble collapsing near a wall"
+      ],
+      "caption": [
+        "壁から遠い側の水が泡に入り込み、壁を打つ流れができる。電解槽での傷の成因として提案されたモデル。",
+        "Water enters from the far side, forming a jet towards the wall. A proposed mechanism for damage in the cell."
+      ],
+      "refs": "pits"
+    },
+    "euCell": {
+      "kind": "diagram",
+      "title": [
+        "断熱材を通る熱と上ぶたから逃げる熱",
+        "Measured and unmeasured heat paths"
+      ],
+      "caption": [
+        "断熱材を横切る熱流を温度差から推定する。上ぶたには熱電対がない。",
+        "A temperature difference measures heat flow across the insulation. The top flange has no thermocouples."
+      ],
+      "refs": "ni"
+    }
+  }
+}

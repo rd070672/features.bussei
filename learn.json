@@ -963,5 +963,10 @@
     ["fig-aeFunds","米国の八件の採択課題には放射線の計測技術も含まれる。","The eight awards included research on radiation detection."],
     ["fig-aeNear","電極と検出器の間で荷電粒子が止まると、信号は届かない。","Charged particles can stop before reaching the detector."],
     ["fig-aeLimit","検出数がゼロでも、測定時間と効率から放出率に上限がつく。","Even zero counts can put an upper limit on an emission rate."]
+  ],
+  "cold-fusion/europe-hydrogen": [
+    ["fig-euEtch","薬液で樹脂を削ると、傷の周囲の表面も少しずつ後退する。","The undamaged surface also recedes during etching."],
+    ["fig-euPits","電極近くの穴は、比較に使ったアルファ粒子の跡より浅い。","Pits near the electrode were shallower than the reference alpha tracks."],
+    ["section-7","粉末中の銅の起源を探るため、二種類の同位体の比を調べた。","Two copper isotopes helped trace the origin of the metal."]
   ]
 }
