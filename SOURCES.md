@@ -2574,3 +2574,20 @@ Uₑ=100 eVの例は障壁透過の指数因子のみ。P(E)=exp[−√(986/E)]�
 - [University of Bristol · Bristol-linked company raises £23 million to advance cancer treatment technology, 25 June 2026](<https://www.bristol.ac.uk/news/2026/june/bristol-linked-company-raises-23million-to-advance-cancer-treatment-technology.html>)
 
 実験論文とNASA報告は同じ研究で、独立追試とは数えない。報告表Iの数値、質量欠損、弾性散乱上限、密度と総量の換算を照合。図は独自作図。
+
+## 第8回 第7章　米国のLENR研究助成（2027-01-02確認）
+
+- [US Department of Energy · ARPA-E LENR selection announcement, 17 February 2023](<https://arpa-e.energy.gov/news-and-events/news-and-insights/us-department-energy-announces-10-million-funding-projects-studying-low-energy-nuclear-reactions>)
+- [ARPA-E · Low Energy Nuclear Reactions, Project Descriptions, pp. 1–2](<https://arpa-e.energy.gov/sites/default/files/2025-01/Project%20Descriptions_LENR.pdf>)
+- [ARPA-E · Low-Energy Nuclear Reactions Workshop, 21 October 2021, agenda](<https://arpa-e.energy.gov/news-and-events/events/low-energy-nuclear-reactions-workshop>)
+- [S. Hsu · LENR Workshop Introduction, ARPA-E (2021)](<https://arpa-e.energy.gov/sites/default/files/migrated/2021LENR_workshop_Hsu.pdf>)
+- [M. Schwarzer et al. · Adsorption and Absorption Energies of Hydrogen with Palladium, J. Phys. Chem. C (2022)](<https://doi.org/10.1021/acs.jpcc.2c04567>)
+- [IAEA · Fusion Physics, Table 1.1, D–D branches and product energies](<https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1562_web.pdf#page=45>)
+- [NIST · CODATA 2022, Avogadro constant, atomic mass constant energy equivalent and electron volt](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+- [V. Fondement et al. · Digital Pulse Processing for Mixed-Field Ionizing Radiation Detection in Rare Event Nuclear Experiments, Fusion Science and Technology (2026), abstract](<https://doi.org/10.1080/15361055.2026.2732349>)
+- [Particle Data Group · Statistics (2025), Poisson confidence limits](<https://pdg.lbl.gov/2025/reviews/rpp2025-rev-statistics.pdf#page=31>)
+- [Berkeley Lab · Ion Beam Technology, Low Energy Nuclear Reaction](<https://www-ibt.lbl.gov/projects/low-energy-nuclear-reaction>)
+- [M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Fig. 1, Methods and Acknowledgements](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/>)
+- [Berkeley Lab · When It Comes to Fusion, Materials Matter, 23 July 2026](<https://newscenter.lbl.gov/2026/07/23/when-it-comes-to-fusion-materials-matter/>)
+
+採択額は公表時点。模式図は計測原理を示し、装置の再現ではない。背景ゼロのポアソン上限、球の表面積、D–D反応数は独自計算。

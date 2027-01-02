@@ -1,0 +1,291 @@
+{
+  "summary": [
+    "米国が助成した八つの研究課題を、熱量計と粒子検出器の役割から読み解く。",
+    "Why did ARPA-E fund both heat measurements and particle detectors? Eight awards illustrate what even a null result can tell us."
+  ],
+  "ja": [
+    "## ミシガン大学の名前が二度出てくる理由",
+    "2023年2月17日、米国エネルギー省は低エネルギー核反応を調べる八つの研究課題に総額約1000万ドルを投じると発表した。採択一覧を上から読むと、ミシガン大学の名前が二度出てくる。一つは約111万ドル、もう一つは約90万ドル。同じ大学で、何を分けて調べるのだろうか。{award list}",
+    "一方は、パラジウムとニッケルを含む微細な材料に重水素を入れ、予想を超える熱が出るかを調べる研究だ。他方は、そのような実験のそばで中性子やガンマ線、イオンをどう検出するかを調べる研究である。発熱材料をつくる側だけでなく、そこから何が出たかを見極める側にも、独立した研究費がついた。{list}",
+    "@aeTwin",
+    "採択したのは米国エネルギー省のエネルギー高等研究計画局、略称ARPA-Eだ。公募の対象を表すLENRは、低エネルギー核反応の英語名の頭文字である。この名前を付けて予算を出すことと、対象とする現象の原因が核反応だと認定することには、どれほどの違いがあるか。八件の研究計画を、測定装置の置かれる場所から読んでみよう。{award workshop}",
+    "## 公募に先立って何を議論したか",
+    "採択から一年余り前の2021年10月、ARPA-Eはオンラインで研究者を集めた。冒頭の資料でスコット・スーは、常温核融合をより広いLENRという言葉に含めて議論するとした。化学反応で扱う程度の小さなエネルギーを与えた系で、核反応に特徴的な大きさのエネルギーが出るとされる、まだ理解されていない過程を念頭に置いた。{intro}",
+    "この言い方には幅がある。金属中に水素を入れたときの熱の測定と、エネルギーを調節したイオンを当てて核反応の頻度を測る実験とでは、外から与える刺激も、得られる信号も違う。ワークショップでは、研究計画の成果をどう数量で表すか、どの程度の証拠を要求するかを別々のグループで話し合う時間が設けられた。{workshop intro}",
+    "この時点で、発熱したという過去の報告に賛否を表明するだけでは、次の研究に必要な装置を決められない。仮に、ある試料が毎秒一個の中性子を放出するという予想があったとしよう。その程度の信号なら今の装置で見えるのか。一日待っても見えなければ、予想を退けられるのか。装置の性能に置き換えると、検証に必要な費用や時間を具体的に考えられる。",
+    "2023年の採択発表でも、当時の局長エブリン・ワンは、有望なら何が有望なのかを明らかにし、そうでないなら見込みがないことを示せないか、という両方の可能性を挙げた。資金を受けた実験で信号が見つからなくても、どの程度の信号なら見逃さずに済んだかが示せれば、問いの一部には答えられる。{award}",
+    "## 八つの研究課題を金額と照らす",
+    "八件を機関別に数え直すと、大学が四校で五件、国立研究所が一件、残り二件がエナジェティクス・テクノロジー・センターとアンフィオニックである。七つの機関で八件になるのは、冒頭のミシガン大学が異なる二つの課題を担うからだ。{list}",
+    "@aeFunds",
+    "発表された八件の金額を一ドル単位で合計すると995万6549ドルになる。見出しの1000万ドルとの差は4万3451ドルで、総額の約0.43％だ。表の金額は採択時の公表額であって、すでに支出した額や、その後の追加契約を含めた最終的な研究費を示すものではない。{award list}",
+    "ミシガン大学の放射線測定の課題に加えて、テキサス工科大学の課題に注目したい。同大学の役割には、材料の作製と分析のほか、ほかのチームも使える核反応生成物の検出技術を提供することが含まれている。この二件だけで205万2213ドル、八件の合計の約21％に当たる。{list}",
+    "これは放射線測定器の購入費が全体の二割という意味ではない。テキサス工科大学の予算には材料をつくる作業も含まれ、逆にほかの六件も測定に予算を使う。金額から分かるのは、測定や試料分析そのものを中心的な役割に掲げた課題の規模だ。研究者がつくった試料を別の場所で調べる仕組みにも資金が配分された。{list}",
+    "## 熱が出た粉末に何が残るか",
+    "ミシガン大学のもう一方の計画では、マイクロワットの変化を見分けることを目指した熱量計に、質量分析計と中性子やガンマ線の検出器を組み合わせる。熱量計の役目は、試料に入ったエネルギーと、そこから出たエネルギーの差を測ることだ。質量分析計では、試料から出る気体の成分などを、イオンの質量と電荷の比によって調べる。{list}",
+    "たとえば、重水素ガスを入れた直後だけ熱が出て、容器の圧力も同時に下がったとする。金属が重水素を取り込むときに熱を出す場合にも、この組み合わせは起こりうる。次に重水素を追い出して元の状態に戻すときの熱はどうか。吸蔵と放出の両方を測れば、一回の温度上昇だけを見ていたときよりも、繰り返し取り出せる熱を判断しやすい。{list hydride}",
+    "@aeCycle",
+    "放出された気体の組成が最初と違うなら、気体とともに失われた物質を調べたい。容器の中に少量の酸素や水分が残っていれば、重水素との反応や同位体の交換で、気体の種類や物質量が変わる可能性がある。気体の圧力だけから、見えなくなった重水素がすべて金属に入ったとみなすと、吸蔵量の見積もりも変わってしまう。",
+    "一方、仮に重水素同士が既知の経路で核融合したなら、粒子の検出器にはどの程度の信号が来るはずか。ここでは、計画が掲げた測定の細かさに合わせて、説明のために1 µWの余分な熱を考える。これは大学が報告した発熱値ではない。{list fusion}",
+    "二つの主な反応経路がほぼ半分ずつ起こるとすれば、放出エネルギーは一反応当たり平均で約3.65 MeV、ジュールに直すと約5.85×10⁻¹³ Jだ。放出されたエネルギーをすべて回収できるとしても、毎秒約170万回の反応がなければ1 µWに届かない。その約半分では中性子が出る。{fusion constants}",
+    "一秒に約85万個もの中性子が生まれるという予想は、熱量計ではごく小さい信号を、核反応の側から見直した結果だ。中性子などが装置の外にエネルギーを持ち去るなら、同じ熱を得るのに必要な反応数はさらに増える。ただし、未知の反応で生成物の種類も割合も異なると仮定するなら、この計算はそのままでは使えない。{fusion}",
+    "## 検出器を電極に近づける",
+    "同じ数の粒子が出ても、どこに検出器を置くかによって記録される数は変わる。電荷を持った陽子などは、金属の内部や電解液を通る間にエネルギーを失う。電極の裏側にたどり着く前に止まれば、外に置いた検出器の感度をいくら上げても、その粒子を直接記録することはできない。{list pulse}",
+    "エナジェティクス・テクノロジー・センターの計画には、電極と検出器の距離を縮める工夫がある。放射線が入ると光を出すプラスチック製のシンチレーターに金属の下地を沿わせ、その上に電気化学的にパラジウムを析出させながら重水素を取り込む。検出器を反応が起きると予想する場所のすぐそばに置く発想だ。{award list}",
+    "@aeNear",
+    "近づけると、今度は電極や配線のすぐ近くでかすかな光を読み取ることになる。電流を切り替えた瞬間に電気的な雑音が入り込めば、見掛けの信号が電解の操作とぴったり同じ時刻に現れかねない。時間が一致したときこそ、粒子が到達できないようにして電気的な操作だけを繰り返す対照試験が役に立つ。",
+    "ミシガン大学の研究者らが2026年に公表した放射線計測の論文では、ガンマ線を効率よく捉えるヨウ化ナトリウムの結晶と、速い中性子に感度を持つ有機液体の検出器を組み合わせた。信号の総数だけでなく、候補となった一発ごとの電気信号の波形に戻れること、複数の検出器で結果が矛盾しないことを重視している。{pulse}",
+    "## 一個も数えなかったときの上限",
+    "検出器が数えるのは、試料から出た粒子の一部にすぎない。粒子が検出器に向かう割合、途中で止まらない割合、検出器で信号をつくり、解析で採用される割合が関係する。これらを合わせ、粒子一個につき記録に残る確率をεとする。{pulse}",
+    "試料から毎秒平均R個の粒子が出て、測定できた時間をt秒とすれば、記録される個数の期待値は三つの量の積だ。粒子が互いに独立に一定の割合で出て、無関係な背景信号がない理想的な場合には、観測数がゼロとなる確率は次のように書ける。{stats}",
+    "=aeZero",
+    "指数の中にある積が1のとき、平均すれば一個が見つかる測定でも、約37％の確率で一個も見つからない。積が約3になると、その確率は約5％まで下がる。そこで実際にゼロ個だったとき、平均放出率の片側95％信頼上限は、約3を検出効率と測定時間の積で割った値になる。{stats}",
+    "@aeLimit",
+    "一日、すなわち8万6400秒を通じて測定でき、放出された粒子の千個に一個を記録するなら、上限は毎秒約0.035個である。百万個に一個しか記録できなければ毎秒約35個だ。同じ一日、同じゼロ個でも、冒頭で仮定した毎秒一個の放出を退けられるのは前者だけになる。{stats}",
+    "実際には宇宙線に由来する中性子や周囲の放射性物質からのガンマ線もある。試料を入れたときと対照を測ったときの個数を引き算し、その差がゼロだったからといって、今の式を使うことはできない。百個と百個の差にも個々の計数のばらつきが残る。検出器の周囲をどう囲い、何時間を背景測定に使うかも設計の一部だ。{pulse stats}",
+    "## 金属のどこを変えて反応を探すか",
+    "残る四件の計画は、材料や刺激のどこに手を加えるかで特徴が分かれる。マサチューセッツ工科大学は、ガスから水素同位体を取り込ませた金属にレーザーで刺激を与え、中性子や、同位体の存在比が天然の比とは異なる反応生成物を探す計画を立てた。照射中に外へ飛んでくる粒子と、後から試料を調べて見つける痕跡の両方が対象になる。{list}",
+    "スタンフォード大学の課題は、重水素ガスに触れさせたナノ粒子に、結晶格子の振動を通じて刺激を与えるものだ。アンフィオニックはパラジウムのナノ粒子と高分子を組み合わせ、向かい合う金属の表面の間隔や形状を変える。粒子の中で何が起きるかに加え、粒子と粒子の間にできる空間を実験条件にした。{list award}",
+    "どちらの場合も、粒子の直径を半分にすると、同じ金属の質量でも表面積が増える。粒子を同じ密度の球と仮定すれば、一粒の体積は八分の一、表面積は四分の一になる。同じ質量には八倍の個数が必要なので、全体の表面積は二倍だ。小さな粒子ほど信号が大きくても、粒径が特別な意味を持つのか、単に反応できる面積が増えたのかを見分ける必要がある。",
+    "最後のローレンス・バークレー国立研究所は、電気化学的に重水素を含ませた金属に外から刺激を与え、核反応の頻度を測る。計画書には500 eV未満というエネルギー領域が記されている。外から入れるエネルギーを一段ずつ落とし、反応がどこまで減るかを測ることで、予想される変化からのずれを探せる。{list lab}",
+    "## 採択から三年後に出た測定結果",
+    "2026年7月、この研究所などのチームは、パラジウムとチタンを使った実験を発表した。論文末尾の研究費の記載には、ARPA-Eの助成番号DE-AR0001737が明記されている。採択一覧にあった研究が、実際にはどんな測定になったかを確かめられる例だ。{paper news}",
+    "研究者らは、重水素イオンを当てたときに出る陽子と中性子を別々に調べた。入射エネルギーと衝突に使えるエネルギーは異なる。同じ質量の静止した相手に500 eVで衝突するなら、重心の運動を除いたエネルギーは半分の250 eVになる。陽子を数えるエネルギー範囲では背景が一時間当たり約0.007個だったのに対し、中性子を測る側では約110個あった。両者で検出器の大きさや効率が違うので、この比が反応の起こりやすさを表すのではない。{paper}",
+    "衝突する二粒子の重心から見たエネルギーが3 keVを下回る領域では、反応の収率を陽子だけから求めた。低いエネルギーまで測れたのは、核反応を起こす側の工夫と、少数の粒子を背景から見分ける側の工夫がそろったためだ。この領域で収率が予想どおりには下がらなかったことの解釈は、さらに別の研究課題になる。{paper news}",
+    "冒頭の二つの採択課題に戻ると、熱が出るかを調べる装置だけでは、核反応による発熱という説明を試すには足りないことが分かる。どの粒子が何個出ると予想し、その何割が記録されるのか。そこまで示したとき初めて、何も数えなかったという一行の記録が、ある反応の説明を退けるデータになる。"
+  ],
+  "en": [
+    "## Why Michigan appears twice",
+    "On 17 February 2023, the US Department of Energy announced about $10 million for eight projects investigating low-energy nuclear reactions. The University of Michigan appears twice on the list, once for about $1.11 million and again for about $900,000. Why two awards?{award list}",
+    "One team would load a fine-grained material containing palladium and nickel with deuterium and look for unexpected heat. The other would develop ways to detect neutrons, gamma rays and ions near experiments like these. Determining what came out of a sample warranted a project of its own.{list}",
+    "@aeTwin",
+    "The agency behind the awards was the Advanced Research Projects Agency–Energy, or ARPA-E. Calling the topic low-energy nuclear reactions, or LENR, is not the same as establishing a nuclear origin for a reported effect. Where the teams planned to put their instruments helps explain the difference.{award workshop}",
+    "## Before the call for proposals",
+    "In October 2021 ARPA-E convened an online workshop. In his opening presentation Scott Hsu treated cold fusion as part of the broader category of LENR. The working definition concerned poorly understood processes said to deliver energy on a nuclear scale after inputs more typical of chemistry.{intro}",
+    "That description covers considerable ground. Measuring heat as hydrogen enters a metal and measuring reaction rates with an ion beam involve different stimuli and signals. The workshop devoted separate discussions to quantitative measures of progress and standards of evidence.{workshop intro}",
+    "Agreement or disagreement with past reports would not by itself specify the next instrument. Suppose a sample were predicted to emit one neutron per second. Could the present equipment see that? Would a full day without a detection rule it out? Framing the problem in terms of detector performance clarifies what a test will cost and how long it must run.",
+    "When announcing the awards in 2023, then director Evelyn Wang described two possible outcomes: identifying what held promise or establishing that a proposed avenue did not. Even without a signal, a team could answer part of the question by showing what size of signal would have been hard to miss.{award}",
+    "## Reading the eight awards",
+    "Four universities held five awards. A national laboratory held one. The Energetics Technology Center and Amphionic held the remaining two. Seven organisations account for eight projects because Michigan took on two different tasks.{list}",
+    "@aeFunds",
+    "Adding the eight published amounts gives $9,956,549. The difference from the headline $10 million is $43,451, about 0.43%. These are announced award amounts, not expenditures to date or final costs including subsequent contracts.{award list}",
+    "Consider Texas Tech University alongside Michigan’s radiation detection project. Texas Tech would prepare and characterise materials and make advanced nuclear product detection available to other teams. Together these two awards totalled $2,052,213, about 21% of the announced sum.{list}",
+    "That does not mean one fifth went to buying radiation detectors. Texas Tech’s award also covered materials work, and the other six teams had measurement costs of their own. The figures show the scale of projects explicitly centred on measurement or sample analysis, including facilities for testing another group’s material.{list}",
+    "## What remains in a powder that releases heat?",
+    "Michigan’s other proposal combined a calorimeter targeting microwatt resolution with mass spectrometry and neutron and gamma detectors. The calorimeter would compare energy entering and leaving the sample. A mass spectrometer could examine gases leaving it by separating ions according to mass divided by charge.{list}",
+    "Suppose heat appears just after admitting deuterium and the pressure drops at the same time. Exothermic uptake by the metal could give both signals. How much heat does it take to drive the deuterium back out? Measuring both uptake and release says more about repeatable energy delivery than a single temperature rise.{list hydride}",
+    "@aeCycle",
+    "If the gas composition changes, the inventory deserves scrutiny. Traces of oxygen or moisture in the vessel may react or exchange isotopes with deuterium. Assigning every missing gas molecule to absorption by the metal could bias the inferred loading.",
+    "Now ask what the particle detectors should see if familiar deuterium fusion channels produced the heat. Consider a hypothetical surplus of 1 µW, chosen to illustrate the resolution sought in the proposal. It is not a reported Michigan result.{list fusion}",
+    "For roughly equal probabilities of the two main branches, the energy release averages about 3.65 MeV per reaction, or 5.85 × 10⁻¹³ J. Even with complete recovery, 1 µW requires about 1.7 million reactions per second. Roughly half would emit a neutron.{fusion constants}",
+    "A tiny calorimetric signal thus corresponds to about 850,000 neutrons per second under this hypothesis. If neutrons or other particles carry energy out of the apparatus, the same heat requires still more reactions. An unknown process with different products or branching fractions would require a different calculation.{fusion}",
+    "## Moving the detector closer",
+    "The same emission rate can give different counts depending on detector placement. Charged particles such as protons lose energy in the metal and electrolyte. If they stop before reaching the back of an electrode, even a highly sensitive external detector cannot register them directly.{list pulse}",
+    "The Energetics Technology Center proposed narrowing the gap between electrode and detector. Its design places a metal substrate against a plastic scintillator, a material that emits light when struck by radiation. Palladium is deposited electrochemically while incorporating deuterium. The detector sits close to the proposed reaction site.{award list}",
+    "@aeNear",
+    "That proximity also means reading faint flashes beside electrodes and wires. Electrical pickup during switching could mimic a signal precisely synchronised with electrolysis. A useful control would repeat the electrical sequence while blocking the particles of interest.",
+    "In a 2026 paper researchers at Michigan and colleagues described sodium iodide crystals for efficient gamma monitoring alongside organic liquid scintillators sensitive to fast neutrons. They emphasised retaining the waveform of each candidate event and checking consistency across detectors rather than relying on total counts alone.{pulse}",
+    "## An upper limit from zero counts",
+    "Only some particles travel towards the detector. Some stop in transit, and only a fraction of those arriving produce a signal retained by the analysis. Let ε be the overall probability that an emitted particle becomes a recorded event.{pulse}",
+    "If the source emits an average of R particles per second and the live time is t seconds, the expected count is the product of these three quantities. For independent emissions at a constant rate and no unrelated background, the probability of observing zero events is:{stats}",
+    "=aeZero",
+    "With an expected count of one, there is still about a 37% chance of observing none. With an expectation of about three, the probability falls to about 5%. After zero counts, the one-sided 95% upper confidence limit on the mean emission rate is therefore about three divided by efficiency times live time.{stats}",
+    "@aeLimit",
+    "For a full day of 86,400 live seconds and one recorded particle in a thousand, the upper limit is about 0.035 per second. At one in a million it is about 35 per second. Only the first day-long null result would rule out our hypothetical rate of one per second.{stats}",
+    "Actual detectors also see cosmic-ray neutrons and gamma rays from their surroundings. A zero difference between sample and control counts does not justify the zero-background formula. A hundred minus a hundred still carries the statistical fluctuations of both measurements. Shielding and time set aside for background measurements are part of the design.{pulse stats}",
+    "## Which part of the material should change?",
+    "The four remaining projects varied the material or its excitation in different ways. MIT planned laser stimulation of gas-loaded metals and a search for neutrons and products with unusual isotope ratios. That pairs particles detected during exposure with traces that might remain afterwards.{list}",
+    "Stanford’s project concerned lattice vibrations in nanoparticles exposed to deuterium gas. Amphionic proposed combining palladium nanoparticles with a polymer to vary the separation and geometry of opposing metal surfaces. The gaps between particles became experimental variables in their own right.{list award}",
+    "In either case, halving particle diameter increases surface area even at fixed metal mass. For spheres of identical density, each particle has one eighth the volume and one quarter the surface area. Eight times as many particles give twice the total area. A stronger signal from smaller particles may reflect more available surface rather than a special diameter.",
+    "Lawrence Berkeley National Laboratory planned to stimulate electrochemically loaded metals and measure nuclear event rates. Its proposal specified a regime below 500 eV. Progressively reducing the incident energy tests how far the rate falls and where it departs from expectations.{list lab}",
+    "## From an award to a measurement three years later",
+    "In July 2026 the laboratory and its collaborators reported experiments with palladium and titanium. The funding statement gives the ARPA-E award number, DE-AR0001737, allowing us to connect a proposal with a published measurement.{paper news}",
+    "The team measured protons and neutrons separately during deuterium ion bombardment. Incident and collision energies differ: for a stationary target of equal mass, a 500 eV projectile supplies 250 eV in the centre-of-mass frame. Background in the proton energy window was about 0.007 counts per hour, compared with about 110 per hour in the neutron channel. The detectors differ in size and efficiency, so that ratio does not measure the relative probabilities of the reactions.{paper}",
+    "Below 3 keV in the centre-of-mass frame the team extracted yields from protons alone. Reaching low energies required both a suitable source and a way to distinguish a few particles from background. Why yields stopped falling as expected in part of that range remains a separate research question.{paper news}",
+    "The two Michigan awards illustrate why a calorimeter alone cannot test a nuclear explanation of heat. Which particles should emerge, how many and what fraction should be recorded? Only with those predictions can a line in the log reporting no counts rule out a proposed reaction."
+  ],
+  "sources": {
+    "award": [
+      "https://arpa-e.energy.gov/news-and-events/news-and-insights/us-department-energy-announces-10-million-funding-projects-studying-low-energy-nuclear-reactions",
+      "US Department of Energy · ARPA-E LENR selection announcement, 17 February 2023"
+    ],
+    "list": [
+      "https://arpa-e.energy.gov/sites/default/files/2025-01/Project%20Descriptions_LENR.pdf",
+      "ARPA-E · Low Energy Nuclear Reactions, Project Descriptions, pp. 1–2"
+    ],
+    "workshop": [
+      "https://arpa-e.energy.gov/news-and-events/events/low-energy-nuclear-reactions-workshop",
+      "ARPA-E · Low-Energy Nuclear Reactions Workshop, 21 October 2021, agenda"
+    ],
+    "intro": [
+      "https://arpa-e.energy.gov/sites/default/files/migrated/2021LENR_workshop_Hsu.pdf",
+      "S. Hsu · LENR Workshop Introduction, ARPA-E (2021)"
+    ],
+    "hydride": [
+      "https://doi.org/10.1021/acs.jpcc.2c04567",
+      "M. Schwarzer et al. · Adsorption and Absorption Energies of Hydrogen with Palladium, J. Phys. Chem. C (2022)"
+    ],
+    "fusion": [
+      "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1562_web.pdf#page=45",
+      "IAEA · Fusion Physics, Table 1.1, D–D branches and product energies"
+    ],
+    "constants": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, Avogadro constant, atomic mass constant energy equivalent and electron volt"
+    ],
+    "pulse": [
+      "https://doi.org/10.1080/15361055.2026.2732349",
+      "V. Fondement et al. · Digital Pulse Processing for Mixed-Field Ionizing Radiation Detection in Rare Event Nuclear Experiments, Fusion Science and Technology (2026), abstract"
+    ],
+    "stats": [
+      "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-statistics.pdf#page=31",
+      "Particle Data Group · Statistics (2025), Poisson confidence limits"
+    ],
+    "lab": [
+      "https://www-ibt.lbl.gov/projects/low-energy-nuclear-reaction",
+      "Berkeley Lab · Ion Beam Technology, Low Energy Nuclear Reaction"
+    ],
+    "paper": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/",
+      "M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Fig. 1, Methods and Acknowledgements"
+    ],
+    "news": [
+      "https://newscenter.lbl.gov/2026/07/23/when-it-comes-to-fusion-materials-matter/",
+      "Berkeley Lab · When It Comes to Fusion, Materials Matter, 23 July 2026"
+    ]
+  },
+  "figures": {
+    "aeTwin": {
+      "kind": "diagram",
+      "title": [
+        "熱と放射線を測る二つの計画",
+        "Two ways to study a sample"
+      ],
+      "caption": [
+        "左は熱の流れ、右は試料から飛び出す粒子を測る。いずれも目的を示す模式図で、信号の観測例ではない。",
+        "Heat flow on the left, emitted particles on the right. The drawings show measurement goals, not observed signals."
+      ],
+      "refs": "list"
+    },
+    "aeFunds": {
+      "kind": "table",
+      "args": [
+        [
+          "機関|Team",
+          "研究対象|Focus",
+          "金額|USD"
+        ],
+        [
+          [
+            "ミシガン大|Michigan",
+            "放射線|Radiation",
+            "902,213"
+          ],
+          [
+            "ミシガン大|Michigan",
+            "発熱|Heat",
+            "1,108,412"
+          ],
+          [
+            "テキサス工科大|Texas Tech",
+            "材料分析|Materials",
+            "1,150,000"
+          ],
+          [
+            "バークレー研|Berkeley Lab",
+            "低エネルギー衝突|Collisions",
+            "1,500,000"
+          ],
+          [
+            "MIT",
+            "レーザー|Lasers",
+            "2,000,000"
+          ],
+          [
+            "スタンフォード大|Stanford",
+            "格子振動|Phonons",
+            "1,500,000"
+          ],
+          [
+            "ETC",
+            "電極|Cathode",
+            "1,500,000"
+          ],
+          [
+            "Amphionic",
+            "表面形状|Surfaces",
+            "295,924"
+          ]
+        ]
+      ],
+      "title": [
+        "採択時に公表された八件の内訳",
+        "The eight initial awards"
+      ],
+      "caption": [
+        "金額は米ドル。課題の内容は公表資料から要約した。",
+        "Amounts in US dollars. Project descriptions are abbreviated."
+      ],
+      "refs": "list"
+    },
+    "aeCycle": {
+      "kind": "diagram",
+      "title": [
+        "吸蔵と放出で逆転する熱の流れ",
+        "Reversing the heat flow"
+      ],
+      "caption": [
+        "青緑は重水素、橙は熱。吸蔵で発熱する場合、元に戻すには熱が要る。",
+        "Teal represents deuterium and orange denotes heat. Reversing exothermic uptake requires heat."
+      ],
+      "refs": "hydride"
+    },
+    "aeNear": {
+      "kind": "diagram",
+      "title": [
+        "電極と発光体の間の距離",
+        "Moving the scintillator closer"
+      ],
+      "caption": [
+        "同じ飛程の荷電粒子を仮定した断面図。金属の下地が厚すぎると、右の配置でも粒子が止まる。",
+        "Cross sections for a fixed particle range. Even on the right a thick metal backing could stop the particle."
+      ],
+      "refs": "award list"
+    },
+    "aeLimit": {
+      "kind": "table",
+      "args": [
+        [
+          "検出効率|Efficiency",
+          "上限|Upper limit"
+        ],
+        [
+          [
+            "10⁻³",
+            "0.035"
+          ],
+          [
+            "10⁻⁴",
+            "0.35"
+          ],
+          [
+            "10⁻⁵",
+            "3.5"
+          ],
+          [
+            "10⁻⁶",
+            "35"
+          ]
+        ]
+      ],
+      "title": [
+        "一日測って検出ゼロの場合",
+        "No events in a day"
+      ],
+      "caption": [
+        "背景がなく、効率が既知の場合の片側95％信頼上限。単位は毎秒の放出数。",
+        "One-sided 95% upper limits in particles per second for known efficiency and no background."
+      ],
+      "refs": "stats"
+    }
+  }
+}

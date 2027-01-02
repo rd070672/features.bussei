@@ -2584,7 +2584,28 @@ function lcRead(c){
  arrow(j?183:191,y+(j?10:1),j?185:303,j?y+22:y+13,warm)+dot(j?188:340,j?y+38:y+17,r,'#f4b56b')+label(j?188:340,j?y+44:y+23,'p',navy,18)+
  arrow(j?192:182,y-(j?2:11),j?365:184,y-31,sea)+label(j?381:205,y-22,'n',sea)})
 }
+function aeTwin(c){
+ return series(2,j=>{const x=110+210*j
+ return label(x,27,j?c('放射線検出器','Radiation detectors'):c('熱量計','Calorimeter'))+box(x-79,52,158,162,j?pale:navy,24)+box(x-69,62,138,142,'white',16)+
+ box(x-28,108,56,50,pale)+series(8,k=>dot(x-18+12*(k%4),124+16*Math.floor(k/4),5,navy))+
+ (j?box(x-57,49,114,18,sea)+box(x+59,90,18,84,sea)+arrow(x,110,x,70,sea)+arrow(x+29,134,x+57,125,sea):arrow(x,105,x,62,warm)+arrow(x,161,x,204,warm)+arrow(x+30,134,x+68,134,warm)+arrow(x-30,134,x-68,134,warm))+
+ label(x,245,j?c('粒子の数','Particle count'):c('熱流','Heat flow'),j?sea:warm)})
+}
+function aeCycle(c){
+ return series(2,j=>{const x=111+207*j
+ return label(x,26,j?c('放出','Release'):c('吸蔵','Uptake'))+dot(x-6,57,7,sea)+dot(x+7,57,7,sea)+arrow(x,j?110:71,x,j?71:110,sea)+
+ box(x-83,115,166,97,pale)+series(15,k=>dot(x-66+33*(k%5),131+32*Math.floor(k/5),11,navy))+series(j?2:8,k=>dot(x-49+33*(k%4),147+32*Math.floor(k/4),6,sea))+
+ series(3,k=>arrow(x-48+48*k,j?252:215,x-48+48*k,j?215:252,warm))+label(x,280,j?c('吸熱','Heat in'):c('発熱','Heat out'),warm)})
+}
+function aeNear(c){
+ return series(2,j=>{const x=22+210*j,s=j?91:163
+ return label(x+87,24,j?c('密着','Close contact'):c('離れた配置','Separated'))+box(x,44,174,177,pale)+box(x,62,174,18,navy,0)+label(x+87,76,'Pd','white',15)+box(x,80,174,10,purple,0)+box(x,s,174,58,sea,0)+
+ arrow(x+54,86,x+72,130,warm)+(j?series(8,k=>line(x+72+9*Math.cos(k*.785),130+9*Math.sin(k*.785),x+72+17*Math.cos(k*.785),130+17*Math.sin(k*.785),'white',3)):dot(x+72,130,5,warm))+
+ label(x+87,251,j?c('発光','Flash'):c('液中で停止','Stopped in liquid'))})+label(215,289,c('緑の層：シンチレーター','Green: scintillator'),sea)
+}
 const views={
+ aeTwin:[aeTwin,260],aeCycle:[aeCycle,298],aeNear:[aeNear,306],
+
  lcChain:[lcChain,290],lcDensity:[lcDensity,270],lcImpact:[lcImpact,250],lcRead:[lcRead,292],
 
  ggThree:[ggThree,246],ggXrd:[ggXrd,272],ggLag:[ggLag,285],ggPulse:[ggPulse,290],

@@ -958,5 +958,10 @@
     ["fig-lcChain","光で重陽子を分けて生じた中性子が、別の重陽子を加速する。","A neutron from photodissociation accelerates another deuteron."],
     ["fig-lcPhoton","光分解の中性子と核融合の中性子はエネルギーが異なる。","Breakup and fusion neutrons carry different energies."],
     ["section-6","チタンとエルビウムの比較では重陽子の密度と総数を区別する。","Comparing metals requires distinguishing deuteron density from total inventory."]
+  ],
+  "cold-fusion/arpa-e-lenr": [
+    ["fig-aeFunds","米国の八件の採択課題には放射線の計測技術も含まれる。","The eight awards included research on radiation detection."],
+    ["fig-aeNear","電極と検出器の間で荷電粒子が止まると、信号は届かない。","Charged particles can stop before reaching the detector."],
+    ["fig-aeLimit","検出数がゼロでも、測定時間と効率から放出率に上限がつく。","Even zero counts can put an upper limit on an emission rate."]
   ]
 }
