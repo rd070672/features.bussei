@@ -1018,5 +1018,10 @@
     ["fig-lifeTail","215時間を超えた部分は予測だ。","The curve beyond 215 hours is a forecast."],
     ["fig-lifeVar","初期の出力が似ていても、長期の積算熱量には大きな差が出る。","Similar early power can yield very different long-term integrals."],
     ["fig-lifeCycle","水素の補給と膜の交換は別だ。","Reloading is not film replacement."]
+  ],
+  "cold-fusion/industrial-heat": [
+    ["fig-plantDrops","蒸気に水滴が混じると、同じ流量でも釜で使える潜熱は減る。","Droplets reduce the latent heat available at the same mass flow."],
+    ["fig-plantRush","蓄熱量と放熱の速さは別だ。","Storage capacity differs from discharge rate."],
+    ["section-7","余分な熱を測るだけでは、その起源が核反応だとは決められない。","Heat alone does not identify a nuclear source."]
   ]
 }

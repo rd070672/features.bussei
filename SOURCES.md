@@ -2753,3 +2753,20 @@ MacLeodらの表3から入力電力のRMSと積算の推定値を採用。NIST�
 - [NIST · CODATA 2022, electron volt, elementary charge, Avogadro constant and molar gas constant](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
 
 Kasagiらの式(4)を印刷値で計算。時間刻み0.01 hの中点則と指数関数の解析積分で215 hは0.762163 MJ、4000 hは4.125100 MJ。論文の4.26 MJと区別。2000、3000 hは感度解析で信頼区間ではない。
+
+## 第8回 第10章　工場の熱源になれるか（2027-01-02確認）
+
+- [プラズマ・核融合学会誌 101（2025年9月）QHe IKAROS 24の開発計画、図1](<https://www.cleanplanet.co.jp/cms/wp-content/uploads/2025/10/413cb8f715c49781e711d0084bafb67e-1.pdf#page=25>)
+- [三浦工業「量子水素エネルギー」共同開発の状況](<https://www.miuraz.co.jp/csr/environment/towards2050/06.html>)
+- [クリーンプラネット「量子水素エネルギー（QHe）の開発拠点を新横浜に拡張移転」（2026年12月16日）](<https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/12/20261216_Press-Release_Clean-Planet-expands-RD-lab-to-Shin-Yokohama_jp.pdf>)
+- [NISTIR 5078 · Saturation properties by pressure, Table 2, 0.60 MPa](<https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab2.pdf#page=2>)
+- [NISTIR 5078 · Table 1, saturation properties by temperature, 20 and 80 °C](<https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf#page=2>)
+- [US DOE · Best Management Practice #8: Steam Boiler Systems, condensate return and blowdown](<https://www.energy.gov/cmei/femp/best-management-practice-8-steam-boiler-systems>)
+- [三浦工業「SQ-3000B」蒸気圧力、負荷率と乾き度、注14（2016年）](<https://www.miuraz.co.jp/news/newsrelease/2016/806.php>)
+- [神戸製鋼所ほか「スチームグロウヒートポンプ」SGH120発表時の性能と温度条件、注1（2011年）](<https://www.kobelco.co.jp/releases/2011/1184033_14781.html>)
+- [IEA · Can low-temperature heat in factories be electrified competitively? Lifetime heat costs and hybrid systems](<https://www.iea.org/commentaries/can-low-temperature-heat-in-factories-be-electrified-competitively>)
+- [M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Figs. 2–3](<https://www.nature.com/articles/s41467-026-74421-1>)
+- [Project Callisto · Findings, gas and electrochemical loading, experiments BE3141 and BE585, Electrochemistry Fig. 7.12. Technical reports released 8 September 2026](<https://callisto.report/>)
+- [J. Kasagi et al. · Measurement of Radiant Spectrum for Excess Heat Generation in NiCu and Ni Thin Film During Hydrogen Gas Desorption, JCMNS 41 (2026), §§2–4, Figs. 1–6 and Eqs. 1–4](<https://jcmns.org/article/163335.pdf>)
+
+最終回。0.60 MPa絶対、80℃給水、300/500 kWの架空の需要から必要台数と乾き度、蓄熱を再計算。公称目標、試作、実証を区別。外部加速と熱源の差、核反応の証拠に立ち返る。

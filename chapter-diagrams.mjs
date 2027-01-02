@@ -2813,7 +2813,33 @@ function lifeCycle(c){
  return series(2,j=>{const y=48+132*j;return label(212,y-18,j?c('出力が戻らない場合','Incomplete recovery'):c('出力が戻る場合','Full recovery'))+box(192,y-4,44,84,pale,0)+
  arrow(22,y+80,404,y+80)+path('M26 '+(y+7)+'q65 5 158 50',warm,4)+path('M242 '+(y+(j?43:7))+'q65 5 138 '+(j?24:50),warm,4)+label(214,y+44,'H₂',sea)})+label(358,286,c('時間','Time'))
 }
+function plantJacket(c){
+ return path('M93 60v94 Q93 250 215 250 T337 154V60Z',navy,3,'style="fill:#cfe9f4"')+
+ path('M132 45v105 Q132 211 215 211 T298 150V45Z',navy,3,'style="fill:white"')+path('M135 89v61 Q135 208 215 208 T295 150V89Z','none',0,'style="fill:#ffe6c9"')+
+ arrow(17,82,122,82,navy)+label(58,48,c('蒸気','Steam'))+label(215,128,c('原料','Food'))+series(3,j=>arrow(107,113+22*j,156,113+22*j,warm))+
+ arrow(321,146,274,146,warm)+arrow(215,236,215,183,warm)+series(3,j=>dot(310,100+19*j,5,sea))+
+ arrow(241,230,385,230,sea)+label(353,264,c('凝縮水','Condensate'),sea)
+}
+function plantDrops(c){
+ return series(2,j=>{const y=50+127*j;return label(93,y-18,j?'x = 0.95':'x = 1.00')+series(20,k=>box(27+k%10*24,y+Math.floor(k/10)*26,20,22,j&&k===19?warm:navy,2))+
+ arrow(274,y+23,311,y+23)+label(366,y+30,j?'285 kW':'300 kW',sea,19)})
+}
+function plantRush(c){
+ return box(68,112,320,118,pale,0)+box(68,35,160,77,'#ffdfbd',0)+arrow(67,230,408,230)+arrow(67,230,67,17)+
+ path('M68 35H228V112H388',navy,3)+line(68,112,228,112,warm,2,guide)+label(30,41,'500')+label(30,118,'300')+label(31,19,'kW')+
+ label(148,80,'50 kWh',warm,20)+label(227,180,c('通常の需要','Normal demand'))+
+ series(3,j=>label(69+j*159,255,['8:00','8:15','8:30'][j]))
+}
+function plantPump(c){
+ return box(122,94,182,82,navy)+label(213,130,c('ヒートポンプ','Heat pump'),'white')+label(213,156,'COP 3.2','white')+
+ arrow(213,43,213,90,purple,4)+label(213,28,c('電力 100 kW','Electricity: 100 kW'),purple)+
+ arrow(16,133,115,133,sea,3.2)+label(64,82,c('温水','Water'),sea)+label(64,105,'65 °C',sea)+label(64,163,'220 kW',sea)+
+ arrow(310,133,410,133,warm,3.8)+label(367,82,c('蒸気','Steam'),warm)+label(367,105,'120 °C',warm)+label(367,163,'320 kW',warm)+
+ label(213,225,'220 kW + 100 kW = 320 kW')
+}
 const views={
+ plantJacket:[plantJacket,286],plantDrops:[plantDrops,245],plantRush:[plantRush,275],plantPump:[plantPump,250],
+
  lifeFoil:[lifeFoil,272],lifePair:[lifePair,249],lifeTail:[lifeTail,294],lifeCycle:[lifeCycle,300],
 
  metBottle:[metBottle,280],metClock:[metClock,235],metSpan:[metSpan,263],metBlind:[metBlind,282],

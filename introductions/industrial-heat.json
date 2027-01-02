@@ -1,0 +1,251 @@
+{
+  "summary": [
+    "朝の十五分間に蒸気は足りるか。工場の釜から熱の流れをたどり、常温核融合をめぐる最初の1 Wに戻る。",
+    "Can a new source supply enough steam at start-up? Follow the heat back from a factory kettle to the first unexplained watt."
+  ],
+  "ja": [
+    "## 午前八時に蒸気が要る",
+    "午前八時、食品工場で最初の加熱釜に原料を入れる。冷たい釜と原料を一緒に温める十五分間は、大量の蒸気が要る。いったん温まれば、あとは釜から逃げる熱と、原料から水分が蒸発するときに奪われる熱を補えばよい。昼過ぎに別の釜を使い始めれば、再び蒸気が必要になる。",
+    "新しい熱源をこの工場に持ち込んだとしよう。一日の終わりに、工場が必要とした量を上回る熱が出ていた。これで、いま使っているボイラを止められるだろうか。",
+    "朝の十五分に蒸気が足りなければ、必要な時刻までに釜は温まらない。夜中に熱が余っても、朝まで取っておく方法がなければ使えない。しかも、同じ量の熱でも、風呂にちょうどよい温度のお湯では、百数十度の蒸気の代わりにはならない。",
+    "この特集の出発点は、10 Wの電力を入れた装置から11 Wの熱が出たら、差の1 Wをどう調べるかという問いだった。最後は装置から少し離れて、釜の側から熱の流れをたどってみよう。金属の小片で見つかったという余分な熱が、どんな条件を満たせば工場の役に立つのかを考える。",
+    "## 工場で蒸気が使われる理由",
+    "加熱釜を二重の壁で囲み、壁の隙間に蒸気を送る。釜の中には原料が入っている。蒸気と原料を混ぜずに、間の金属の壁を通して熱だけを渡す仕組みだ。こうして釜を取り巻く蒸気の通り道をジャケットと呼ぶ。",
+    "水を沸騰させて蒸気にするには、沸点に達してからも熱を与え続けなければならない。水分子が互いに引き合う液体の状態から、離れて飛び回れる気体の状態に移るのに、エネルギーが必要だからだ。圧力を一定にして沸騰させている間、水の温度はほとんど変わらない。この間に出入りする熱が潜熱である。{table}",
+    "釜の壁では逆のことが起こる。蒸気が自分より冷たい壁に触れて水に戻ると、沸騰するときに受け取った潜熱を壁に渡す。圧力が決まれば、凝縮する温度も決まる。蒸気の便利なところは、温度をあまり下げずに、多くの熱を相手に渡せることだ。{table steam}",
+    "@plantJacket",
+    "例えば、蒸気の絶対圧力を0.60 MPaとする。真空をゼロとして測った圧力であり、大気圧をゼロとする工場の圧力計なら約0.50 MPaに当たる。水と蒸気が共存する温度は約159℃である。水蒸気表によると、この圧力の蒸気1 kgが同じ温度の液体に戻ると、約2086 kJを放出する。{table}",
+    "これに対して、高温の液体の水1 kgが、状態を変えずに10度冷えるときに渡せる熱は、およそ40 kJだ。蒸気から水へと状態が変わることで、同じ質量で運べる熱がいかに大きくなるかがわかる。凝縮してできた熱い水を回収すれば、その水を次の蒸気にするための熱も節約できる。{temp steam}",
+    "## 釜に届く300 kWをつくる",
+    "ここからは仮想の工場で計算しよう。通常の運転中は釜に300 kWの熱を渡したい。これは一秒に300 kJ、一時間に108万kJを渡すということだ。絶対圧力0.60 MPaの蒸気が水に戻るときの潜熱だけを利用し、配管からの熱損失はひとまず無視する。",
+    "一時間に必要な熱を、蒸気1 kgから受け取れる約2086 kJで割る。必要な蒸気は毎時約518 kgだ。ただし、これは釜に届くまでに蒸気が一滴も水に戻っていない場合である。蒸気の配管を伝ってきた水滴も流量計の示す質量に入っていたら、どうなるだろう。{table quality}",
+    "水滴と蒸気を合わせた質量のうち、気体が占める割合を乾き度という。例えば乾き度が0.95なら、1 kgのうち蒸気は0.95 kgで、残りの0.05 kgはすでに水に戻っている。水滴も熱いが、凝縮するときの潜熱はもう渡し終えている。{quality table}",
+    "@plantDrops",
+    "蒸気と水滴を合わせた質量流量を、文字mの上に点を付けて表す。乾き度をx、単位質量当たりの蒸発潜熱をLとする。液体の温度が下がる分を含めず、凝縮だけで釜に渡せる熱出力Pを求める式は次のようになる。質量流量をkg毎秒、潜熱をkJ毎kgで入れると、答えはkWになる。",
+    "=plantLatent",
+    "毎時518 kgという数字が同じでも、乾き度が0.95なら、釜で受け取れるのは約285 kWだ。300 kWを保つには、合計で毎時約545 kgが必要になる。ボイラから出た蒸気の量と圧力だけでなく、釜に届いたときにどれだけ水滴が混じっていたかが効いてくる。{quality}",
+    "反対に、蒸気をつくる側では、回収した水を再び沸点まで温める必要もある。給水温度を80℃とすると、水1 kgを約159℃の沸点まで温めるのに約335 kJが必要だ。その先の蒸発に約2086 kJ、合わせて約2421 kJになる。液体の水の圧力による小さな違いは無視した。{temp table}",
+    "水滴のない蒸気を毎時約518 kgつくるには、熱源から水に約348 kWを渡さなければならない。釜の300 kWとの差の約48 kWは、ボイラの性能が悪くて消えたわけではない。熱い水が釜を出る段階で、まだ持っているエネルギーに対応している。回収する水の温度を上げられれば、この差を小さくできる。{steam}",
+    "## 目標出力の熱源を何本並べるか",
+    "クリーンプラネットと三浦工業は、金属と水素を用いた発熱装置を熱源とする産業用ボイラの共同開発を進めている。開発計画にある発熱モジュールは一本当たり24 kWを目標とし、これを25本使う構想では合計600 kWになる。ここでは、仮にその出力がすべて水へ渡るとしたら、どのような運転ができるかを考える。{plan miura}",
+    "先ほどの釜に通常必要な熱源側の出力は約348 kWなので、一本ずつ運転できれば15本で足りる計算になる。朝の十五分間に限って、釜の側で500 kWが必要だとしよう。供給する蒸気の圧力と給水温度を変えなければ、水に渡す熱は約580 kW必要になる。{table temp}",
+    "@plantDuty",
+    "24本では576 kW。わずかに足りないため、朝は25本すべてが要る。合計600 kWと聞けば、釜の500 kWに対して100 kWの余裕があるように見える。だが、給水を温める分を含めると、余裕は約20 kWしか残らない。熱源から水へ渡る割合が95％なら、25本そろっても570 kWにとどまる。",
+    "三浦工業は、反応器と熱交換器を一体化したモジュールの試作にクリーンプラネットが取り組んでいると説明している。2026年12月には、クリーンプラネットが翌年春に開発拠点を新横浜に移し、量産に向けた試験ラインを立ち上げる計画を公表した。{miura move}",
+    "ここで計算に使った24 kWは設計上の目標である。試験ラインをつくる計画と、25本が同時に目標に達し、朝の十五分間に必要な蒸気を実際に供給したという運転記録とは違う。一本ごとの出力のばらつきがわかれば、全数運転したときの余裕をもう一段詳しく見積もれる。{plan move}",
+    "## 朝の十五分のために熱をためる",
+    "普段は15本で足りるのに、十五分間のためだけに残りの10本を用意するのは惜しい。そう感じたら、熱をつくる時刻と使う時刻をずらす方法がある。工場の稼働前に熱をためておき、蒸気がたくさん必要なときだけ取り出す方法だ。{iea}",
+    "釜で必要な熱出力が300 kWから500 kWに増えるとき、不足は200 kWである。十五分は一時間の四分の一だから、釜で使える形でためておきたい熱は50 kWhになる。ここで使ったキロワット時は電気だけの単位ではなく、熱の量にも使える。ジュールなら180 MJだ。",
+    "@plantRush",
+    "例えば、熱をためる装置に入れた熱のうち、九割を必要な条件で釜に渡せると仮定する。あらかじめためる量は、50 kWhを0.90で割った約56 kWhになる。稼働前の四時間を充てるなら、平均で約14 kWずつためればよい。",
+    "ここでもう一度、単位を見比べよう。熱をためるときは14 kWでよくても、出すときには200 kWが必要になる。タンクに十分な熱が残っていても、熱交換器が一秒に100 kJしか渡せないなら、不足の半分しか補えない。どれだけためられるかと、どれだけ速く取り出せるかは、別々に確かめる必要がある。",
+    "しかも、熱を取り出すにつれてタンクの温度は下がっていく。タンクの水がまだ100℃あっても、それだけで159℃の蒸気をつくることはできない。給水を温める用途なら使えるかもしれない。残っている熱のうちどれだけ役立つかは、次に渡す相手の温度で変わる。",
+    "## ヒートポンプと何を比べるか",
+    "新しい熱源を評価する相手は、燃料を燃やすボイラだけではない。工場から温かい排水が出ているなら、そこから熱をくみ上げ、温度を高めて別の工程に渡すヒートポンプも候補に入る。ここでも、最初に比べるべきものは供給できる温度だ。{heatpump iea}",
+    "神戸製鋼所と電力三社が2011年に発表した蒸気供給用ヒートポンプには、65℃の水を熱源として120℃の蒸気を供給するときに、成績係数が3.2という例がある。消費電力1に対して、供給する熱出力が3.2という意味だ。{heatpump}",
+    "@plantPump",
+    "仮に電力を100 kW使って320 kWの熱を渡すなら、損失を無視した収支では、残りの220 kWは熱源水から受け取っている。水はその分だけ冷えて工場へ戻る。供給した電力よりも大きな熱出力を得ることと、装置の中で新しいエネルギーが発生することは違う。",
+    "この120℃の蒸気をつくる条件で得た3.2という数字を、そのまま先ほどの釜に送る159℃の蒸気に使ってはいけない。くみ上げる側の水が何度か、どこまで高い温度にするかで、必要な仕事は変わる。工場内で120℃で間に合う工程と、さらに高い温度が必要な工程を分ければ、熱源の選び方も変わる。{heatpump}",
+    "経済性を比べるときも、装置から出た熱を全部足すだけでは足りない。設備の購入と据え付け、電力や燃料、材料交換、点検、停止時の代替運転にかかった費用を、同じ期間に工程が実際に受け取った熱量と対応させる。年間で何時間使えるかによって、設備費が熱一単位に占める割合は大きく変わる。{iea}",
+    "一日に八時間動くこの釜で、朝の十五分だけ出力を増やし、その後は通常運転に戻るとしよう。一日分は300 kWの八時間分に、朝に余分に使った50 kWhを足して2450 kWh。年間250日なら、年間の需要は約61万kWhだ。夜間も同じ出力で運転を続ければ、供給できる熱量は増える。しかし、使い道のない夜間の熱を、費用を割るときの分母に入れることはできない。",
+    "新しい熱源の実証試験では、既存のボイラを残し、不足したときにだけ蒸気を補う方法も考えられる。釜の温度を予定どおり保てた日にも、どちらの装置から何キログラムの蒸気を受け取ったのかを記録する。予備のボイラが補った量と時刻は、新しい熱源に足りないのが出力なのか、起動の速さなのかを教えてくれる。{iea}",
+    "## 最初の1 Wに戻る",
+    "常温核融合は起こるのか。この問いに、金属の中でも重水素の核融合は観測されている、とだけ答えると、大事な条件を一つ落としてしまう。2026年に報告された低エネルギーの実験では、金属の中に入る重水素の原子核を外から加速していた。加速を止めて電解だけを続けたときには、陽子も中性子も背景を超えて検出されなかった。{beam}",
+    "一方、電気分解や高圧ガスでパラジウムに重水素を入れたカリスト計画では、核反応による異常発熱を裏付ける結果は得られなかった。ニッケルと銅の多層膜から余分な熱を観測したとする研究でも、著者らは熱の測定だけでは核反応が起源かどうかを決められないとしている。{project spectrum}",
+    "室温付近の金属に水素を入れるだけで、外から原子核を加速することなく、核融合による熱を繰り返し取り出せる。そう結論するだけの証拠は、今回たどった研究からは得られていない。だからこそ、最初の1 Wが本当にあるかどうかを確かめる測定には意味がある。",
+    "入力が10 Wで出力が11 Wなら、装置のどこから何が入ったか。電源を切って冷えるまでを含めても、熱は余るか。同じ試料を別の研究室で測っても余るか。核反応で説明するなら、その熱に見合う数の生成物が残るか。一つの問いに答えるたびに、次に測るべき量が決まってくる。",
+    "そして、工場の人が朝に確かめるのは、金属の表面温度でも反応の名前でもない。午前八時、冷たい原料を入れた釜に、必要な圧力の蒸気が届くかどうかだ。原子核一個の変化から釜一杯の原料が温まるまで、熱がどこから来て、どこへ渡ったかをたどれるようになったとき、初めてその1 Wを新しい熱源として評価できる。"
+  ],
+  "en": [
+    "## Steam at eight in the morning",
+    "At eight in the morning a food factory loads its first kettle. Heating the cold vessel and its contents together takes a surge of steam for fifteen minutes. Once hot, the kettle mainly needs to replace losses to the room and evaporation. Another kettle starting after lunch could bring another surge.",
+    "Imagine installing a new heat source. At the end of the day it has produced more heat than the plant needed. Can the operator retire the existing boiler?",
+    "A steam shortage during those first fifteen minutes would delay production. Surplus heat at midnight is useless without a way to keep it until morning. And a bathful of warm water cannot replace steam well above a hundred degrees, even if it contains the same amount of energy.",
+    "This series started with a device that draws 10 W of electricity and releases 11 W of heat. How should we investigate the additional watt? For the final instalment, step back from the apparatus and follow heat from the kettle upstream. What would make an apparent surplus from a small metal sample useful to a factory?",
+    "## Why factories use steam",
+    "Build a kettle with a double wall and feed steam into the gap. Ingredients stay inside. Heat passes through metal without mixing steam and food. This passage surrounding the kettle is called a jacket.",
+    "Water needs a continuing heat supply to turn to steam even after reaching its boiling point. Energy is needed to move from a liquid held together by molecular attractions to a gas in which molecules move freely apart. At constant pressure the temperature barely changes during boiling. The energy transferred in the change of phase is latent heat.{table}",
+    "The reverse happens at the kettle wall. Steam condensing on a cooler surface releases the latent heat it absorbed during boiling. Pressure sets the condensation temperature. Steam can thus transfer considerable heat at a nearly constant temperature.{table steam}",
+    "@plantJacket",
+    "Take steam at an absolute pressure of 0.60 MPa. This is relative to vacuum, equivalent to about 0.50 MPa on a gauge referenced to atmospheric pressure. Water and steam coexist at about 159 °C. Steam tables give about 2,086 kJ released when a kilogram of this steam condenses at the same temperature.{table}",
+    "By comparison, cooling a kilogram of hot liquid water by ten degrees without changing phase gives roughly 40 kJ. Condensation greatly increases the heat transported per kilogram. Recovering the hot condensate also saves energy in making the next batch of steam.{temp steam}",
+    "## Delivering 300 kW to a kettle",
+    "Consider a hypothetical factory. The kettle requires 300 kW during normal operation: 300 kJ per second or 1.08 million kJ per hour. Use only the latent heat of steam at 0.60 MPa absolute and initially neglect pipe losses.",
+    "Divide the hourly demand by about 2,086 kJ per kilogram. We need approximately 518 kg of steam per hour, provided none has already condensed. What if the measured mass includes water droplets carried along the pipe?{table quality}",
+    "Dryness fraction is the fraction of total mass in the vapour phase. At a dryness fraction of 0.95 a kilogram contains 0.95 kg of steam and 0.05 kg of liquid. Those droplets are hot, but they have already given up their latent heat.{quality table}",
+    "@plantDrops",
+    "Let dotted m denote the total mass flow of steam and droplets, x the dryness fraction and L the latent heat per unit mass. The power P supplied by condensation alone excludes subsequent cooling of liquid. Inserting kilograms per second and kilojoules per kilogram gives kilowatts.",
+    "=plantLatent",
+    "The same 518 kg per hour at a dryness fraction of 0.95 delivers only about 285 kW. Maintaining 300 kW requires about 545 kg per hour. Besides boiler flow and pressure, the amount of liquid arriving at the kettle matters.{quality}",
+    "The boiler also has to bring return water back to boiling. Starting at 80 °C takes about 335 kJ per kilogram to reach 159 °C. Add about 2,086 kJ for evaporation to get about 2,421 kJ per kilogram. We neglect small pressure effects on liquid water enthalpy.{temp table}",
+    "Producing about 518 kg per hour of dry steam requires about 348 kW delivered to the water. The extra 48 kW above the kettle's 300 kW is not a boiler inefficiency. Hot condensate still carries that energy relative to the feedwater. Raising the return temperature narrows the gap.{steam}",
+    "## How many modules at their target output?",
+    "Clean Planet and Miura are working on an industrial boiler using a metal–hydrogen heat source. A proposed module targets 24 kW, giving 600 kW for a bank of 25. What could such a system do if all that power reached the water?{plan miura}",
+    "The normal requirement of about 348 kW could be met by fifteen individually controlled units. Suppose the kettle needs 500 kW for just fifteen minutes in the morning. At the same steam pressure and feedwater temperature the water would need about 580 kW.{table temp}",
+    "@plantDuty",
+    "Twenty-four modules give 576 kW. That falls just short, so all 25 are needed. A nominal 600 kW might appear to leave 100 kW to spare above the kettle's 500 kW. Including feedwater heating leaves only about 20 kW. At 95% heat transfer to water, even 25 modules would deliver just 570 kW.",
+    "Miura describes Clean Planet's work on a prototype integrating a reactor and heat exchanger. In December 2026 Clean Planet announced plans to move its development base to Shin-Yokohama the following spring and set up a pilot production line.{miura move}",
+    "The 24 kW figure here is a design target. Planning a pilot line is different from demonstrating that 25 units reach target together and supply the required steam during the morning peak. Unit-to-unit variation would permit a better estimate of actual headroom.{plan move}",
+    "## Storing heat for the morning peak",
+    "If fifteen units usually suffice, installing ten more for just fifteen minutes may seem wasteful. One option is to separate heat production from use. Store heat before opening and release it when demand rises.{iea}",
+    "Raising kettle demand from 300 to 500 kW creates a shortfall of 200 kW. Fifteen minutes is a quarter of an hour, so storage must deliver 50 kWh of useful heat at the kettle. Kilowatt-hours measure heat as well as electricity. This is 180 MJ.",
+    "@plantRush",
+    "Suppose ninety per cent of the heat put into storage reaches the kettle under the required conditions. Store 50 kWh divided by 0.90, or about 56 kWh. With four hours before opening, charging at an average of about 14 kW is sufficient.",
+    "Look again at the units. Charging needs only 14 kW, but discharge requires 200 kW. A full tank with a heat exchanger limited to 100 kJ per second could meet only half the shortfall. Capacity and release rate require separate tests.",
+    "Moreover, the tank cools as heat is withdrawn. Water still at 100 °C cannot on its own generate steam at 159 °C. It might preheat boiler feedwater. The useful fraction of the remaining heat depends on the temperature needed at its destination.",
+    "## Another device that delivers more heat than electricity",
+    "A fuel-fired boiler is not the only alternative. If the plant has warm wastewater, a heat pump can extract heat and raise its temperature for another process. Again the first comparison is the supply temperature.{heatpump iea}",
+    "In 2011 Kobe Steel and three electric utilities announced a steam heat pump with a coefficient of performance of 3.2 when supplying steam at 120 °C from source water at 65 °C. That is 3.2 units of heat output per unit of electrical input.{heatpump}",
+    "@plantPump",
+    "At 100 kW of electricity and 320 kW of heat output, a lossless balance assigns the remaining 220 kW to the source water. It returns cooler. Delivering more heat than the electrical input does not mean the device creates new energy.",
+    "The figure of 3.2 for steam at 120 °C cannot simply be applied to the 159 °C supply considered earlier. Required work depends on both source and delivery temperatures. Separating processes that can use 120 °C steam from those needing hotter steam changes the choice of heat sources.{heatpump}",
+    "A cost comparison also needs more than total heat leaving the apparatus. Relate purchase, installation, electricity, fuel, replacement materials, inspections and backup costs to heat actually delivered to the process over the same period. Annual operating hours strongly affect capital cost per unit of heat.{iea}",
+    "Suppose the kettle operates eight hours daily with just one fifteen-minute morning peak. Daily demand is eight hours at 300 kW plus 50 kWh, or 2,450 kWh. At 250 operating days a year this is about 610,000 kWh. Running overnight increases available heat but does not increase useful demand in the denominator.",
+    "A demonstration could retain the existing boiler to cover shortages. Even on days when the kettle follows its temperature schedule, log the kilograms of steam from each source. The timing and size of backup demand can distinguish insufficient power from slow start-up.{iea}",
+    "## Back to the first watt",
+    "Can cold fusion occur? Simply saying that deuterium fusion has been observed inside metals omits an essential condition. In the low-energy experiment reported in 2026 an external accelerator supplied the incoming nuclei. With the beam off and electrolysis continuing, neither protons nor neutrons rose above background.{beam}",
+    "Project Callisto found no evidence for anomalous nuclear heat in palladium loaded by electrolysis or high-pressure gas. Even the authors reporting excess heat from nickel–copper multilayers wrote that heat measurements alone could not establish a nuclear origin.{project spectrum}",
+    "The studies examined here do not establish that simply loading a metal with hydrogen near room temperature, without external nuclear acceleration, yields repeatable fusion heat. That is precisely why establishing whether the first extra watt is real matters.",
+    "If 10 W goes in and 11 W comes out, what crossed the apparatus boundary and where? Does a surplus remain after power is switched off and the device cools? Can another laboratory recover it from the same sample? If a nuclear reaction is proposed, are enough products found to account for the energy? Each answer identifies the next quantity to measure.",
+    "At eight in the morning the operator checks neither the metal surface temperature nor the name of the reaction. Does steam at the required pressure reach the kettle of cold ingredients? Only when we can trace where the heat came from and where it went, from a change in a nucleus to a hot kettleful of food, can we judge that first watt as a new heat source."
+  ],
+  "sources": {
+    "plan": [
+      "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2025/10/413cb8f715c49781e711d0084bafb67e-1.pdf#page=25",
+      "プラズマ・核融合学会誌 101（2025年9月）QHe IKAROS 24の開発計画、図1",
+      "Journal of Plasma and Fusion Research 101 (September 2025), QHe IKAROS 24 development targets, Fig. 1"
+    ],
+    "miura": [
+      "https://www.miuraz.co.jp/csr/environment/towards2050/06.html",
+      "三浦工業「量子水素エネルギー」共同開発の状況",
+      "Miura · Quantum Hydrogen Energy, status of joint development"
+    ],
+    "move": [
+      "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/12/20261216_Press-Release_Clean-Planet-expands-RD-lab-to-Shin-Yokohama_jp.pdf",
+      "クリーンプラネット「量子水素エネルギー（QHe）の開発拠点を新横浜に拡張移転」（2026年12月16日）",
+      "Clean Planet · Planned move to Shin-Yokohama and QHe pilot line, 16 December 2026"
+    ],
+    "table": [
+      "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab2.pdf#page=2",
+      "NISTIR 5078 · Saturation properties by pressure, Table 2, 0.60 MPa"
+    ],
+    "temp": [
+      "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf#page=2",
+      "NISTIR 5078 · Table 1, saturation properties by temperature, 20 and 80 °C"
+    ],
+    "steam": [
+      "https://www.energy.gov/cmei/femp/best-management-practice-8-steam-boiler-systems",
+      "US DOE · Best Management Practice #8: Steam Boiler Systems, condensate return and blowdown"
+    ],
+    "quality": [
+      "https://www.miuraz.co.jp/news/newsrelease/2016/806.php",
+      "三浦工業「SQ-3000B」蒸気圧力、負荷率と乾き度、注14（2016年）",
+      "Miura · SQ-3000B, steam pressure, load and dryness, note 14 (2016)"
+    ],
+    "heatpump": [
+      "https://www.kobelco.co.jp/releases/2011/1184033_14781.html",
+      "神戸製鋼所ほか「スチームグロウヒートポンプ」SGH120発表時の性能と温度条件、注1（2011年）",
+      "Kobe Steel et al. · SGH120 steam heat pump, rated conditions at launch, note 1 (2011)"
+    ],
+    "iea": [
+      "https://www.iea.org/commentaries/can-low-temperature-heat-in-factories-be-electrified-competitively",
+      "IEA · Can low-temperature heat in factories be electrified competitively? Lifetime heat costs and hybrid systems"
+    ],
+    "beam": [
+      "https://www.nature.com/articles/s41467-026-74421-1",
+      "M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Figs. 2–3"
+    ],
+    "project": [
+      "https://callisto.report/",
+      "Project Callisto · Findings, gas and electrochemical loading, experiments BE3141 and BE585, Electrochemistry Fig. 7.12. Technical reports released 8 September 2026"
+    ],
+    "spectrum": [
+      "https://jcmns.org/article/163335.pdf",
+      "J. Kasagi et al. · Measurement of Radiant Spectrum for Excess Heat Generation in NiCu and Ni Thin Film During Hydrogen Gas Desorption, JCMNS 41 (2026), §§2–4, Figs. 1–6 and Eqs. 1–4"
+    ]
+  },
+  "figures": {
+    "plantJacket": {
+      "kind": "diagram",
+      "title": [
+        "蒸気で釜を包み、凝縮水を戻す",
+        "Heating through a steam jacket"
+      ],
+      "caption": [
+        "壁の間で蒸気が水に戻る。橙は釜に渡る熱、青緑は凝縮水の流れ。",
+        "Steam condenses between the walls. Orange arrows indicate heat entering the kettle; teal shows the condensate outlet."
+      ],
+      "refs": "steam table"
+    },
+    "plantDrops": {
+      "kind": "diagram",
+      "title": [
+        "同じ質量を運んでも潜熱は異なる",
+        "The same mass can carry less latent heat"
+      ],
+      "caption": [
+        "一つの区画は全質量の5％。青は蒸気、橙は水滴。上下とも毎時約518 kgを送る例で、体積比ではない。",
+        "Each block is 5% of mass, not volume. Blue: vapour. Orange: droplets. Both flows are about 518 kg/h."
+      ],
+      "refs": "table quality"
+    },
+    "plantDuty": {
+      "kind": "table",
+      "args": [
+        [
+          "運転|Period",
+          "釜（kW）|Kettle (kW)",
+          "熱源（kW）|Source (kW)",
+          "本数|Units"
+        ],
+        [
+          [
+            "通常|Normal",
+            "300",
+            "348",
+            "15"
+          ],
+          [
+            "朝の立ち上げ|Start-up",
+            "500",
+            "580",
+            "25"
+          ]
+        ]
+      ],
+      "title": [
+        "釜と熱源で必要な出力の違い",
+        "Power needed at the kettle and at the source"
+      ],
+      "caption": [
+        "試算に用いた目標は一本24 kW。すべて水に伝わる場合の最小本数。",
+        "Hypothetical factory. Minimum units assuming lossless transfer to water and 24 kW per module."
+      ],
+      "refs": "plan table temp"
+    },
+    "plantRush": {
+      "kind": "diagram",
+      "title": [
+        "朝の十五分間に必要な蓄熱量",
+        "Stored heat for the first fifteen minutes"
+      ],
+      "caption": [
+        "通常の300 kWに上乗せする橙の部分は200 kWと15分の積。釜で50 kWhの熱を受け取る。",
+        "The orange area above the usual 300 kW is 200 kW for fifteen minutes, or 50 kWh at the kettle."
+      ],
+      "refs": "iea"
+    },
+    "plantPump": {
+      "kind": "diagram",
+      "title": [
+        "ヒートポンプが熱を運ぶ経路",
+        "Where the heat in a heat pump comes from"
+      ],
+      "caption": [
+        "65℃から120℃へ熱を運ぶときの成績係数3.2を使った収支例。電力100 kWは計算用の仮定。",
+        "COP 3.2 with 65 °C water and 120 °C steam. We assume 100 kW of electricity."
+      ],
+      "refs": "heatpump"
+    }
+  }
+}
