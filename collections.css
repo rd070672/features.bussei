@@ -393,7 +393,6 @@ a.open-series:is(:hover,:focus-visible){text-decoration:underline;text-underline
 .products .planned .chapter :is(h2,h3) a:is(:hover,:focus-visible){color:var(--title-hover);text-decoration:underline;text-underline-offset:4px}
 .products .planned .chapter :is(h2,h3) a span{color:var(--spot);white-space:nowrap}
 
-.story:has(.rail-heading#rail-resources) .feature-cover .copy .kicker span:lang(ja){word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
 
 
 .features .memory,.features.memory{--spot:var(--teal);--tint:var(--teal-light)}

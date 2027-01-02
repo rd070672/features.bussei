@@ -1,3 +1,4 @@
+import {coverCopy,sourceSection} from './article-parts.mjs'
 import {seriesRail} from './series-rail.mjs'
 import {readFileSync} from 'node:fs'
 import {future,futureChapters} from './future.mjs'
@@ -137,7 +138,6 @@ export function energyArticle({t,choose:L,href,shareOnX},index){
  const chapter=futureChapters[chapterIndex],body=chapters[chapterIndex]
  const number=String(index+1).padStart(2,'0')
  const series=t(future.title), title=t(item.title), description=t(item.focus)
- const headline=title.replace(/(全固体電池は、|強く|押さえなくても|天然ガスの配管で|超電導送電は、|冷却を含めても|チップに|水路を刻むと、|量子ビットの|情報は、|どこへ|光で|チップをつなぐと、|電力は|宇宙船の耐熱材は、|なぜ予想外に|月の砂は、|宇宙服を|どれだけ|金星の地表で、|電子回路は)/g,'$1<wbr>')
  const nav=seriesRail(future.id,item.article,t,L,href)
  const ref=keys=>keys.split(',').map(k=>{
    const [name,url]=sources[k]
@@ -171,7 +171,7 @@ export function energyArticle({t,choose:L,href,shareOnX},index){
    <div class="story-content">
     <!--article-path-->
     <article>
-     <div class="feature-cover"><div class="copy"><div class="kicker" data-number="${number}"><b>2026.12.31</b></div><h1>${headline}</h1><p>${description}</p></div>
+     <div class="feature-cover">${coverCopy({number,date:'2026-12-31',title,summary:description})}
       ${shareOnX(item.article,title)}
       ${energyArt(id)}</div>
      <div class="column intro" id="section-1"><h2>${t(sections[0].heading)}</h2>${rows(sections[0].rows)}</div>
@@ -179,10 +179,10 @@ export function energyArticle({t,choose:L,href,shareOnX},index){
       ${sections.slice(1).map(({heading,rows:data},i)=>`<section id="section-${i+2}"><h2>${t(heading)}</h2>${rows(data)}</section>`).join('')}
       <aside><h2 id="related">${related}</h2>
        <div class="related-links">${reading[id].map(([route,ja,en])=>`<a href="${route.startsWith('https:')?route:href(route)}">${L(ja,en)}</a>`).join('')}</div>
-       <h2 id="sources">${methods}</h2>
-       <!--bibliography-->
-       <p>${L('表紙の図は構造を説明する模式図です。','The opening illustration is schematic.')}</p>
-       <div class="refs">${L('資料確認日','Accessed')} 2026-12-31 · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${item.article}">${L('出典・利用条件・計算方法','Sources, terms and calculations (Japanese)')} ↗</a></div>
+       ${sourceSection(methods,{
+         notes:[L('表紙の図は構造を説明する模式図です。','The opening illustration is schematic.')],
+         details:[`${L('資料確認日','Accessed')} 2026-12-31 · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${item.article}">${L('出典・利用条件・計算方法','Sources, terms and calculations (Japanese)')} ↗</a>`]
+       })}
       </aside>
       <!--article-trail-->
      </div>

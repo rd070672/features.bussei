@@ -2,7 +2,6 @@
 .dark .future-reader{--blue:#85cff5;--copper:#ffb289}
 .future-reader .feature-cover{background:#0b1d36}
 .future-reader .feature-cover img{position:absolute;inset:0 0 0 auto;width:55%;height:100%;transform:none;z-index:-1;object-fit:cover;object-position:65% 50%;opacity:.7;filter:saturate(.55);mask-image:linear-gradient(90deg,transparent,#0002 30%,#000 68%)}
-.future-reader .feature-cover .copy h1:lang(ja){word-break:normal;text-wrap:balance}
 .probe-nav,.probe-atlas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:24px auto}
 .probe-nav a{display:block;background:var(--paper);padding:14px;font-size:14px;line-height:1.6}
 .probe-nav b{display:block;font-size:clamp(19px,3cqi,25px);font-variant-numeric:tabular-nums;color:var(--copper)}

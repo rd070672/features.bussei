@@ -930,9 +930,9 @@
     ["fig-mbPair","飛び出す角度から何が分かる？","What does the opening angle reveal?"]
   ],
   "cold-fusion/deuterium-permeation": [
-    ["fig-iwFork","試料はいつ分けるとよい？","At what stage should a sample be split?"],
-    ["fig-iwDepth","深さで信号はどれだけ変わる？","How does depth affect the signal?"],
-    ["fig-iwHeat","元素変換なら何ワットになる？","What power would transmutation imply?"]
+    ["fig-iwFork","元素の抽出前後で試料を分け、分析値に差が出た段階を調べる。","Splitting samples before and after extraction helps pinpoint when the results of elemental analyses diverge."],
+    ["fig-iwDepth","同じ数の原子でも、金属表面に近いほど光電子の信号は強くなる。","The same number of atoms gives a stronger photoelectron signal nearer the metal surface."],
+    ["fig-iwHeat","セシウムがプラセオジムに変わると仮定し、発熱量を見積もる。","We estimate how much heat would be released if cesium nuclei were converted into praseodymium nuclei."]
   ],
   "cold-fusion/nanocomposite-heat": [
     ["fig-koRange","何度で測った熱を比べる？","At which temperatures can the results be compared?"],

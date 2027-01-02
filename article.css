@@ -1,6 +1,6 @@
 .dark{--ink:#ffc375}
 :root:not(.dark){--ink:#a64c1c}
-.feature-cover h1{font-size:clamp(26px,2.9vw,42px);color:white;margin:14px 0;letter-spacing:.015em;line-height:1.35;text-wrap:balance}
+.feature-cover h1{font-size:clamp(26px,2.9vw,42px);color:white;margin:14px 0;letter-spacing:.015em;line-height:1.35}
 .feature-cover svg{position:absolute;width:38%;right:4%;top:50%;transform:translateY(-50%);z-index:-1;max-height:116%}
 .story a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.25em}
 .story{--line:var(--vp-c-divider);--sea:var(--vp-c-brand-1);--dim:var(--vp-c-text-2);--paper:var(--vp-c-bg);--paint:#238577;--pulse:#c76b2a}
@@ -30,6 +30,8 @@
 .story{--reading-width:740px}
 .story :is(.story-path,.feature-cover,.column){max-width:var(--reading-width);margin-inline:auto}
 .column{line-height:1.8;font-size:18px;overflow-wrap:anywhere}
+.story .column:lang(ja){line-height:1.86}
+@media(max-width:690px){.story .column:lang(ja){font-size:16.5px}}
 .story .article-share-x{
  position:absolute;top:16px;right:16px;display:inline-flex;align-items:center;gap:5px;
  min-height:32px;padding:0 12px;border:1px solid #555961;border-radius:22px;
@@ -41,8 +43,8 @@
 }
 .story .article-share-x:hover{background:#323437;text-decoration:none}
 .story .article-share-x:focus-visible{outline:2px solid #ffda86;outline-offset:3px}
-.story .feature-cover .copy .kicker span{white-space:normal;text-wrap:balance}
-.story .feature-cover .copy p:lang(ja){text-wrap:balance}
+.story .feature-cover .copy .kicker span{white-space:normal}
+.story .feature-cover :is(h1,.kicker span):lang(en){text-wrap:balance}
 @media(max-width:700px){
  .story .article-share-x{top:12px;right:12px;padding-inline:10px}
  .story .article-share-x::before{content:"";position:absolute;inset:-6px 0}
@@ -59,11 +61,12 @@
 }
 @media print{.story .article-share-x{display:none}}
 .column p{margin-top:.78em}
-.column h2,.story figure h2{font-size:clamp(21px,2vw,27px);line-height:1.5;letter-spacing:.01em;text-wrap:pretty}
+.column h2,.story figure h2{font-size:clamp(21px,2vw,27px);line-height:1.5;letter-spacing:.01em}
 .column section{margin:32px 0 0}
 .column section h2{border-top:1px solid var(--line);padding-top:20px}
 .column .trail{margin:34px 0 60px}
 .column aside{font-size:15px;line-height:1.8}
+.story .column aside{margin-top:38px}
 .column aside h2{font-size:17px}
 .column aside h2:not(:first-child){margin-top:18px}
 .intro{margin:32px auto}
@@ -72,8 +75,6 @@
 .source{display:block}
 .refs a,.source,.reading a{font-weight:500;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:.22em}
 .story figure{margin:0 auto;max-width:1080px;border-block:2px solid var(--sea);padding:26px 0 18px;font-variant-numeric:tabular-nums}
-.story figure h2{text-wrap:balance}
-:lang(ja):is(.story h1,.story figure h2){word-break:keep-all;overflow-wrap:anywhere}
 .story figure h2:before{content:"";display:inline-block;width:8px;height:.88em;margin-right:12px;background:var(--paint)}
 .guide{font-size:15px}
 figcaption{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
@@ -195,16 +196,18 @@ figcaption{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 }
 
 .more-arrow{white-space:nowrap;display:inline-block}
-.story :is(h2,h3,p):lang(ja){line-break:strict}
-.story .feature-cover p:lang(ja){word-break:normal;overflow-wrap:normal;text-wrap:balance}
+/* Japanese article copy flows to the available width, including figure titles. */
+.story article .feature-cover h1:lang(ja):has(wbr){word-break:keep-all}
+.story article :is(h1,h2,h3,p,.kicker span,.learn li):lang(ja){
+  word-break:normal;line-break:strict;overflow-wrap:anywhere;text-wrap:wrap
+}
 .announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .related-links{display:flex;flex-wrap:wrap;gap:7px 20px}
 .story .refs,.story .source{font-size:14px}
 .story p+ .refs{margin-top:5px}
-.story .column h2{line-height:1.55;text-wrap:balance}
+.story .column h2{line-height:1.55}
+.story article :is(.column h2,figure h2,figure h3):lang(en){text-wrap:balance}
 .story .feature-cover + .column > section:first-child > h2{border-top:none;padding-top:0}
-.story .intro > h2:lang(ja),
-.story .feature-cover + .column > section:first-child > h2:lang(ja){word-break:auto-phrase}
 .story .refs a,.story .source{text-decoration-color:var(--edge)}
 .story .refs a:hover,.story .source:hover{text-decoration-color:currentColor}
 .story figcaption .figure-sources{display:inline;margin:0;font:inherit}
@@ -214,10 +217,14 @@ figcaption{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 .story :is(.figure-sources,.data-cite) a{white-space:nowrap;font-weight:550;text-decoration:none}
 .story :is(.figure-sources,.data-cite) a:hover{text-decoration:underline}
 .story .source-list{padding:0;list-style:none}
-.story .source-list ~ p:lang(ja){text-wrap:wrap}
+.story .source-detail{overflow-wrap:anywhere}
 .story .source-list li{display:grid;grid-template-columns:2.3em minmax(0,1fr);align-items:baseline;gap:.55em;line-height:1.75;padding:6px 0;scroll-margin-top:100px}
 .story .source-number{font-variant-numeric:tabular-nums;font-weight:650;color:var(--ink);text-align:right;white-space:nowrap}
 .story .source-list li:target{background:color-mix(in srgb,var(--sea) 12%,transparent);outline:2px solid var(--sea);outline-offset:2px}
+@media(max-width:690px){
+ .story .column aside{padding:14px}
+ .story .source-list li{gap:5px}
+}
 .story .source-figures{display:inline-block;margin-inline-start:.6em;font-weight:550}
 .story :is(.intro,.column) sub{font-size:.75em;line-height:0}
 .place-picker{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;font-size:14px;font-weight:550;margin-top:12px}

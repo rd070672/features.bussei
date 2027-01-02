@@ -2,17 +2,14 @@
 .dark .issue-intro{--sea:var(--light);--link:var(--light);--amber:#ffb273}
 .issue-intro .feature-cover .copy{padding:0}
 .issue-intro .feature-cover .kicker{letter-spacing:.04em;color:var(--light);line-height:1.6}
-.issue-intro .feature-cover h1{font-size:clamp(24px,3.1vw,37px);text-wrap:balance;line-height:1.4}
-.issue-intro .column{font-size:18px;line-height:1.86}
+.issue-intro .feature-cover h1{font-size:clamp(24px,3.1vw,37px);line-height:1.4}
 .issue-intro .column:lang(en){line-height:1.72}
-.issue-intro .column .learn{background:var(--frost)}
 .issue-intro .column section h2{margin-bottom:14px}
-.issue-intro .column aside{margin-top:38px}
 .issue-intro .numbered-eq{min-height:52px;margin-block:18px;gap:5px}
 .issue-intro .numbered-eq math{font-size:1.19em;line-height:1.4;padding-block:6px}
 .issue-intro .numbered-eq small{margin-left:auto}
 .issue-intro article figure{margin-block:34px;padding:20px 0 16px;font-size:16px;line-height:1.5;border-top:2px solid var(--sea);border-bottom:1px solid var(--edge);font-variant-numeric:tabular-nums}
-.issue-intro figure h3{font-size:clamp(18px,2.5vw,23px);font-weight:650;line-height:1.45;text-wrap:balance;margin-bottom:12px}
+.issue-intro figure h3{font-size:clamp(18px,2.5vw,23px);font-weight:650;line-height:1.45;margin-bottom:12px}
 .issue-intro figcaption{margin:16px 0 0;font-size:14px;line-height:1.7;color:var(--dim)}
 .issue-intro figure .figure-sources{font:inherit}
 .issue-intro figure svg{display:block;width:min(100%,535px);margin:auto}
@@ -65,20 +62,17 @@
 .tracks>div:first-child em:after{border-radius:0}
 .tracks strong{text-align:right}
 .tracks .axis{display:flex;justify-content:space-between;margin-left:var(--label);margin-right:var(--value)}
-.issue-intro .source-detail{overflow-wrap:anywhere}
 @media(max-width:690px){
  .issue-intro .feature-cover .copy{width:100%;background:transparent}
  .issue-intro .feature-cover h1{font-size:25px}
  .issue-intro .feature-cover p{font-size:14px}
- .issue-intro .column{font-size:16.5px}
- .issue-intro .learn,.issue-intro .column aside{padding:14px}
+ .issue-intro .column:lang(en){font-size:16.5px}
  .issue-intro .numbered-eq math{font-size:1.10em}
  .issue-intro .lifetimes :is(th,td){font-size:13px;padding:10px 2px}
  .trial{padding:13px}
  .pairs>div{display:block}
  .tracks{--label:50px;--value:72px}
  .tracks>div:not(.axis){font-size:13.5px}
- .issue-intro .source-list li{gap:5px}
 }
 
 .issue-intro.ai-discovery{--hue:#6240a9;--light:#c7baff}
@@ -86,8 +80,6 @@
 .issue-intro .feature-cover{background:#112238;padding:30px 32px}
 .issue-intro .feature-cover img{position:absolute;height:100%;width:51%;max-height:none;right:0;top:0;transform:none;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#0009 45%,#000);z-index:-1}
 .issue-intro .feature-cover .copy{width:62%}
-.issue-intro .feature-cover h1:lang(ja){word-break:keep-all}
-.chapter-paper .feature-cover h1:lang(ja){overflow-wrap:anywhere;line-break:strict}
 .chapter-paper figure svg{border-radius:8px;max-width:510px}
 .chapter-paper .numbered-eq math{font-size:clamp(16px,3.55vw,21px)}
 .chapter-paper .column sub{font-size:.72em;line-height:0}
@@ -169,12 +161,9 @@
 .fusion-targets{border-collapse:collapse;width:100%;font-size:clamp(13px,2.5vw,16px)}
 .fusion-targets :is(th,td){border-bottom:1px solid var(--edge);padding:10px 2px;text-align:center}
 .fusion-targets thead{background:var(--frost)}
-.issue-intro.cold-fusion .feature-cover :is(h1,p):lang(ja){word-break:auto-phrase;line-break:strict;text-wrap:balance}
-.issue-intro.cold-fusion .column :is(h2,h3):lang(ja){word-break:normal;line-break:strict;text-wrap:wrap}
 .issue-intro.cold-fusion .feature-cover img{mask-image:linear-gradient(90deg,transparent,#0002 32%,#000b 77%,#000d)}
 @media(max-width:700px){
  .issue-intro.cold-fusion .feature-cover img{width:62%;opacity:.54;mask-image:linear-gradient(90deg,transparent,#0005 40%,#000a 82%,#000d)}
  .issue-intro.cold-fusion .feature-cover .copy{text-shadow:0 1px 4px #071e35}
 }
-.cold-fusion .column p:lang(ja){line-break:strict}
 .cold-fusion .fusion-targets td{white-space:nowrap}

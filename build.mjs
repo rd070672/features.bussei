@@ -1,3 +1,4 @@
+import {articleTitle,coverCopy,sourceSection} from './article-parts.mjs'
 import { createHash } from 'node:crypto'
 import {productArticle} from './products.mjs'
 import {introduction} from './introduction.mjs'
@@ -22,7 +23,7 @@ import {illustration} from './art.mjs'
 
 const read = file => readFileSync(new URL(file,import.meta.url),'utf8')
 // Version the theme and both logo references together, including cached favicons.
-const themeFiles = ['shared/brand.css','shared/bussei.svg','style.css','collections.css','article.css','atlas.css','future-intro.css','products.css','numbers.css','publication.css','site.js','numbers-models.mjs','introduction.css','introduction-ui.mjs','chapter-models.mjs']
+const themeFiles = ['shared/brand.css','shared/bussei.svg','style.css','collections.css','article.css','atlas.css','future-intro.css','future-energy.css','products.css','numbers.css','publication.css','site.js','numbers-models.mjs','introduction.css','introduction-ui.mjs','chapter-models.mjs']
 const themeVersion = createHash('sha256').update(themeFiles.map(read).join('\n')).digest('hex').slice(0,12)
 const dist = new URL('dist/',import.meta.url)
 const write = (file,html) => writeFileSync(new URL(file,dist),html)
@@ -108,14 +109,12 @@ for (const lang of ['ja','en']) {
     const icon='<span aria-hidden="true">X</span>'
     return `<a class="article-share-x" href="${escape(intent.href)}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${hint}">${en?'Share on '+icon:icon+'で共有'}</a>`
   }
-  const headline=text=>en?text:text.replace(/(結晶には必ず|繰り返しが|顕微鏡の|明るい点は|量子ドットは|なぜ粒径によって|色が変わるのか|フラーレンと|グラフェン、|同じ炭素で|高分子に|電流を流すには|金属有機構造体の|吸着性能を|半導体の接合から|銅酸化物の|超伝導を(?=どう)|なぜ青色LEDは|難しかったのか|リチウムイオン電池の|電圧を決めるのは|磁化の向きで|なぜ抵抗が|変わるのか|論文発表から|ノーベル賞までの|ボーイング787の|複合材は|機体の|モーターの|鉄損は|回転数だけで|石器から|半導体まで、|材料の歴史を|ハードディスクの|1ビットは|トランジスタは|微細化で|アルミ1 kgの|再生で|エネルギーは|水素で|鉄をつくると|CO₂は|水電解に|白金族は|鉄スクラップに|銅が混じると|物性物理の|論文は|グラフェンと|MXene、|合金の|「未探索」は|第一原理計算で|格子定数は|材料データベースの|平均は|日本の|金属資源の|融点が|約4,000℃なら|何度まで|電気自動車に|必要な鉱物は|AIデータ|センターで|なぜ|直流800 Vを|ネオジム磁石は|どう強く|資料の版を|年度別の|炭化物の|融点を|数える品目を|1台分の|同じ電力を|銅の母線で|減磁曲線に|長方形を|ダイヤモンドの|硬さは|炭素繊維の|強度と|弾性率は|元素の(?=発見年)|発見年は|半導体に|ハフニウムを|ペロブスカイト|太陽電池の|変換効率は|どこまで|圧痕の|対角線を|密度と|引張特性を|発見年を|トランジスタの|絶縁膜を|研究セルの|測定面積で|銅線と|アルミ線、|同じ抵抗なら|どちらが|銅の熱伝導率は|低温で|超伝導の|臨界温度、|常圧と高圧で|ノーベル|物理学賞で|たどる|量子トンネル|材料探索AIの|合成成功率は|抵抗・断面積・|質量の|温度を変えて|熱伝導率を|五つの報告を|温度と圧力で|受賞テーマを|三つの経路で|同じ36件を|元素資源の|都市鉱山を|重さと金額で|スマホの中で|元素は何を|白金族の価格は|ネオジム磁石の|粒界拡散処理の|前後で比べる|回収した金属の|白金族5金属の|レアメタルは|本当に|副産物として|元素は|あと何年|電池材料の|性能と|地殻存在度と|2025年の|副産物はどこから、|埋蔵量と|正極の組成から|元素別の|15元素と|希土類の)/g,'$1<wbr>').replaceAll('800 V','800&nbsp;V')
   // Keep short Japanese questions readable on the cover and on share cards.
-  const questionTitle=title=>en?title:title.replace(/(銅はなぜ|精鉱のまま|海を|光ファイバーの|中心を|なぜ|空洞に|価値は|重さで|42.6年分か？|等抵抗の|材料ほど|トランジスタに|鉄器時代の|長さと|発明の間隔は|面積が違う|太陽電池の|国別の|増え方は|件数と|合金の|データ53件で|組成は|いつ|白金族の|価格順位は|地殻に多い|金属ほど|都市鉱山の|主役は|鉄か、|輸入鉱石も|金属の|自給率に|銅の精製で|テルルは|銅の埋蔵量|「42.6年分」の|炭素繊維の|強度と|弾性率は|ダイヤモンドの|硬さは|荷重で|同じ抵抗で|銅線と|アルミ線は|どちらが|低温で|銅の熱伝導率は|保磁力が|増せば|磁石は|融点が|高ければ|超伝導の|臨界温度は|スマホの|画面にも|スズを|EVの|鉱物使用量は|本当に|半導体に|ハフニウムを|直流800 Vで|配線の|発熱は|ボーイング787の|複合材|モーターの|鉄損は|回転数だけで|ニホニウムの|発見は|材料の歴史は|どこで|ネオジム磁石は|どれだけ|ハードディスクの|1ビットは|微細化だけで|トランジスタは|量子トンネルで|何が|壁を|再生アルミの|省エネ率|水素製鉄の|CO₂排出量は|正極の|コバルトを|減らすと|太陽電池の|効率を|比べるときの|水電解に|白金族は|鉄スクラップの|銅を|国別の|論文数を|足すと|世界計を|論文数の|伸びは|倍率と|件数で|合金データが|53件でも|組成は|格子定数の|平均誤差が|ゼロなら|体積弾性率の|平均が|二つあるのは|材料合成の|成功率は|63％か)/g,'$1<wbr>').replace('800 V','800&nbsp;V')
   const home='/'+prefix
   const [first,second]=collections
   const prizeSeries=[introId,...chapters.flatMap(chapter=>chapter.topics.map(item=>item.article)).filter(Boolean)]
   const sharedTopics=new Set(prizeSeries)
-  const catalog=collectionPages({plan,minerals,chapters,live,href,home,t,choose,headline:questionTitle,number})
+  const catalog=collectionPages({plan,minerals,chapters,live,href,home,t,choose,headline:articleTitle,number})
   page('',choose('特集一覧 | Bussei Features','All features | Bussei Features'),t('物質と社会のつながりを、データと図解で読み解きます。'),catalog.hub)
   for(const section of directories){
     page(section.id,t(section.title)+' | Bussei Features',t(section.description),catalog[section.id])
@@ -130,7 +129,6 @@ for (const lang of ['ja','en']) {
     const parent=shared?second:inSeries?first:numbers
     const seriesTitle=t(parent.title)
     const contents=href(parent.id)
-    const storyTitle=feature&&!en?t(topic).replace(/(テルルだけを|銅鉱山の生産量|レアメタルは|金属資源は|あと何年|銅の生産コストと|市場価格は|排ガス浄化触媒に|日本は金属資源を|どこまで|銅をアルミニウムに|銅の生産で|CO₂は|どこから|都市鉱山は|天然鉱山より|鉄スクラップから|銅を取り除くのが|水素製鉄は|本当に|脱炭素化に|銅の電解採取に|必要な電力は|アルミニウムは|電気の缶詰」|電池材料の進化は|資源制約を|AIデータセンターは|大量の銅を)/g,'$1<wbr>'):parent===numbers?questionTitle(t(topic)):headline(t(topic))
     const tocTitle=choose('目次','On this page')
     const opening=openingHeading(id)
     const relatedHeading=choose('関連ページ','Related reading')
@@ -164,13 +162,13 @@ for (const lang of ['ja','en']) {
       <!--article-path-->
       <article>
         <div class="feature-cover">
-         <div class="copy"><div class="kicker" data-number="${number(inSeries?series.indexOf(id):shared?prizeSeries.indexOf(id):i)}"><b>${reviewed.replaceAll('-','.')}</b></div><h1>${storyTitle}</h1><p>${a.question}</p></div>
+         ${coverCopy({number:number(inSeries?series.indexOf(id):shared?prizeSeries.indexOf(id):i),date:reviewed,title:t(topic),summary:a.question})}
          ${shareOnX(id,t(topic))}
          ${illustration(id)}
         </div>
         <div class="column intro"><h2 id="opening">${opening}</h2><p>${a.lead}</p><div class="refs">${a.refs}</div></div>
         ${a.primary?a.primary:`<figure data-story="${id}" id="figure" aria-labelledby="chart-title">
-          <h2 id="chart-title">${prologue||shared?'<span class="fig-no">FIG. 01</span>':''}${headline(a.figure)}</h2><p class="guide">${a.guide}</p>
+          <h2 id="chart-title">${prologue||shared?'<span class="fig-no">FIG. 01</span>':''}${a.figure}</h2><p class="guide">${a.guide}</p>
           <div class="controls" hidden>${controls(id,defaults[id],en,data)}</div>
           <div class="announcement" role="status" aria-atomic="true"></div>
           <noscript>${choose('初期条件での図を表示しています。条件を変更するにはJavaScriptを有効にしてください。','The chart shows the default values. Enable JavaScript to change the settings.')}</noscript>
@@ -181,9 +179,7 @@ for (const lang of ['ja','en']) {
         <div class="column">
          ${a.sections.map(([title,p,c,q,d],j)=>`<section id="section-${j+1}"><h2>${part(j+1,"section-part")}${title}</h2><p>${p}</p>${c?'<div class="refs">'+c+'</div>':''}<p>${q}</p>${d?'<div class="refs">'+d+'</div>':''}${interpretation(id,j+1,choose)}${a.panels?.[j]||''}</section>`).join('')}
          <aside><h2 id="related">${relatedHeading}</h2><div class="related-links">${companion}${a.see.join('')}</div>
-         <h2 id="sources">${sourceHeading}</h2>
-         <!--bibliography-->
-         <div class="refs">${choose('資料確認日','Accessed')} ${reviewed} · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${id}">${choose('取得手順・利用条件・計算式','Methods and calculations (in Japanese)')} ↗</a></div></aside>
+         ${sourceSection(sourceHeading,{details:[`${choose('資料確認日','Accessed')} ${reviewed} · <a href="https://github.com/rd070672/features.bussei/blob/main/SOURCES.md#source-${id}">${choose('取得手順・利用条件・計算式','Methods and calculations (in Japanese)')} ↗</a>`]})}</aside>
          <!--article-trail-->
         </div>
       </article></div></main>`
@@ -307,7 +303,7 @@ followOldArticle()
 <link rel="stylesheet" href="/archive.css">
 <link rel="stylesheet" href="/collections.css?v=${themeVersion}">
 ${['',first.id,...series].includes(slug)||sharedTopics.has(slug)?`<link rel="stylesheet" href="/atlas.css?v=${themeVersion}">`:''}
-${energy?`<link rel="stylesheet" href="/atlas.css?v=${themeVersion}"><link rel="stylesheet" href="/future-intro.css?v=${themeVersion}"><link rel="stylesheet" href="/future-energy.css"><script type="module" src="/future-energy-ui.mjs"></script>`:''}
+${energy?`<link rel="stylesheet" href="/atlas.css?v=${themeVersion}"><link rel="stylesheet" href="/future-intro.css?v=${themeVersion}"><link rel="stylesheet" href="/future-energy.css?v=${themeVersion}"><script type="module" src="/future-energy-ui.mjs"></script>`:''}
 ${slug===futureIntro?`<link rel="stylesheet" href="/atlas.css?v=${themeVersion}"><link rel="stylesheet" href="/future-intro.css?v=${themeVersion}"><script type="module" src="/future-calc.mjs"></script>`:''}
 ${slug===introId?'<link rel="stylesheet" href="/nobel-intro.css">':''}
 ${product?`<link rel="stylesheet" href="/products.css?v=${themeVersion}"><script type="module" src="/products-ui.mjs"></script>`:''}

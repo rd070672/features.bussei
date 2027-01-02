@@ -29,10 +29,8 @@
 .prologue .feature-cover .kicker{letter-spacing:.02em}
 .prologue .feature-cover .kicker span{white-space:normal}
 .prologue .feature-cover .copy{width:60%}
-.prologue .feature-cover .copy p:lang(ja){text-wrap:pretty}
 .prologue .column section p:lang(ja){text-align:justify}
 .prologue .feature-cover img{width:41%;right:1%;top:50%;height:auto}
-.prologue .column p:lang(ja){line-break:strict}
 .prologue math{padding-block:14px;font-size:1.23em;color:var(--vp-c-text-1);background:var(--rail-bg);margin:19px 0 10px;line-height:normal;overflow-wrap:normal}
 .prologue math+math{margin-top:-10px;padding-top:2px}
 .prologue #chart-title:before{display:none}
@@ -45,7 +43,7 @@
 .map-pair{color:var(--vp-c-text-1);background:var(--soft);padding:0 12px 9px;font-size:14px;line-height:1.45;font-weight:550}
 .map-pair:empty{display:none}
 .prologue .atlas-plot{--labels:7.4em;--nums:6.8em;--space:12px;margin:26px 0 16px;border-top:2px solid var(--sea);border-bottom:1px solid var(--line);font-size:15px;line-height:1.55;padding:18px 0}
-.atlas-plot h3{font-size:18px;line-height:1.55;display:flex;align-items:baseline;gap:7px 14px;flex-wrap:wrap;margin:0 0 18px;text-wrap:balance}
+.atlas-plot h3{font-size:18px;line-height:1.55;display:flex;align-items:baseline;gap:7px 14px;flex-wrap:wrap;margin:0 0 18px}
 .atlas-plot figcaption{margin-top:14px;border-top:none;padding:0}
 .atlas-plot :is(.strip,.shift,.interval){display:grid;grid-template-columns:var(--labels) minmax(0,1fr) var(--nums);gap:var(--space);align-items:center;margin:9px 0}
 .atlas-plot .strip{grid-template-columns:4.4em minmax(0,1fr) 4.7em}
@@ -134,11 +132,9 @@
 }
 
 .metal-chapters li h3 a{font-weight:650}
-.chapter-story .feature-cover .copy h1{word-break:normal;text-wrap:balance}
-.chapter-story .feature-cover .copy h1:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
 .chapter-story .feature-cover svg{width:40%;right:1%}
 .prologue .ore-plot{max-width:720px;margin-inline:auto}
-.prologue .ore-plot h2{margin-bottom:14px;text-wrap:pretty;word-break:normal}
+.prologue .ore-plot h2{margin-bottom:14px}
 .prologue .ore-plot h2:before{display:none}
 .ore-modes{display:flex;flex-wrap:wrap;position:relative;gap:6px}
 .ore-modes input{position:absolute;opacity:0;width:1px;height:1px;inset:0}
@@ -165,7 +161,7 @@
 @container (max-width:610px){
  .chapter-story .feature-cover svg{width:58%;right:-19%;top:62%}
  .chapter-story .feature-cover svg:has(.full-diagram){width:38%;right:-2%}
- .chapter-story .feature-cover:has(.full-diagram) .copy :is(h1,p){width:65%;text-wrap:balance}
+ .chapter-story .feature-cover:has(.full-diagram) .copy :is(h1,p){width:65%}
  .chapter-story .feature-cover:has(.full-diagram) .copy h1:lang(ja){width:70%;font-size:clamp(16px,5.15cqi,25px)}
  .chapter-story .feature-cover .copy h1{width:72%;font-size:clamp(17px,5.6cqi,25px)}
  .ore-table :is(th,td){padding:8px 2px;font-size:12px}

@@ -36,11 +36,8 @@
 .energy-story .energy-bars>div>span{overflow-wrap:anywhere}
 .energy-calc input:focus-visible{outline-offset:1px}
 
-.energy-story:is([data-chapter="extremes"],[data-chapter="delivery"],[data-chapter="computing"]) .feature-cover .copy h1:lang(ja){word-break:keep-all;overflow-wrap:anywhere}
 .delivery-pairs strong:nth-child(2){color:var(--blue)}
 .delivery-pairs strong:last-child{color:var(--copper)}
-.energy-story[data-chapter="computing"] :is(h2,h3){text-wrap:balance}
-.energy-story[data-chapter="extremes"] :is(h2,h3){text-wrap:balance}
 .extreme-grid,.extreme-ranges{font-size:clamp(12px,2.3cqi,16px);font-variant-numeric:tabular-nums}
 .extreme-grid{display:grid;grid-template-columns:auto repeat(var(--steps),minmax(0,1fr));align-items:center;gap:5px;text-align:center}
 .extreme-grid strong{text-align:start}

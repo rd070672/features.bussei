@@ -35,7 +35,6 @@
 .cu-settle{position:relative;height:148px;background:linear-gradient(var(--vp-c-bg-soft),color-mix(in srgb,var(--m-water) 16%,transparent));margin:10px 0}
 .cu-settle:before{content:"";position:absolute;top:57.143%;left:0;width:100%;border-top:1px dashed var(--dim)}
 .cu-settle i{position:absolute;top:var(--depth);left:50%;width:var(--dia);height:var(--dia);border-radius:50%;transform:translate(-50%,-50%);background:var(--m-accent)}
-.story .source-list li{grid-template-columns:2.3em minmax(0,1fr) auto}
 .story :is(.figure-sources,.data-cite) a:target{outline:2px solid var(--m-accent);outline-offset:2px}
 @media(max-width:650px){
  .story .measure-fig{font-size:14px}
@@ -56,8 +55,7 @@
 .story .outline-part{margin:10px 0 2px}
 .story .outline-part~a{font-size:14px;line-height:1.5;padding-block:4px;text-wrap:balance}
 .story .numbered-eq small{white-space:nowrap;color:var(--dim);font-size:14px}
-.story .intro p{text-wrap:pretty}
-.story .measure-fig h3{text-wrap:balance}
+.story .intro p:lang(en){text-wrap:pretty}
 @media(max-width:660px){
  .story .feature-cover svg{width:38%;right:0;top:64%}
  .story .outline-part~a{padding-block:8px}

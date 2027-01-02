@@ -1,3 +1,4 @@
+import {coverCopy,sourceSection} from './article-parts.mjs'
 import plan from './preview-plan.json' with {type:'json'}
 import {productChapters} from './routes.mjs'
 import {seriesRail} from './series-rail.mjs'
@@ -33,13 +34,10 @@ export function productArticle({t,c,href,shareOnX},chapter){
  </div>
  <div class="story-content">
  <!--article-path-->
- <article><div class="feature-cover"><div class="copy"><div class="kicker" data-number="${index+1}"></div>
- <h1>${title.replace('たどる熱','たどる<wbr>熱').replace('消す。線','消す。<wbr>線')}</h1><p>${t(chapter.focus)}</p></div>${productArt(article)}${shareOnX(article,title)}</div>
+ <article><div class="feature-cover">${coverCopy({number:index+1,title,summary:t(chapter.focus)})}${productArt(article)}${shareOnX(article,title)}</div>
  <div class="column">
  ${render[id]({t,c,citations,chapter})}
- <aside><h2 id="sources">${c('出典','Sources')}</h2><!--bibliography-->
- <p>${c('資料確認　2026年12月31日。','Checked 31 December 2026. ')}${c('模式図とグラフは独自作成。','Original diagrams and charts.')}</p>
- <p>${c('関連記事','Related reading')}　<a href="${href(related[0])}">${related[1]} →</a></p></aside>
+ <aside>${sourceSection(c('出典','Sources'),{notes:[`${c('資料確認　2026年12月31日。','Checked 31 December 2026. ')}${c('模式図とグラフは独自作成。','Original diagrams and charts.')}`,`${c('関連記事','Related reading')}　<a href="${href(related[0])}">${related[1]} →</a>`]})}</aside>
  <!--article-trail-->
  </div></article></div></main>`
 }

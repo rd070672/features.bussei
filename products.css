@@ -3,8 +3,7 @@
  padding-bottom:20px;
  .feature-cover{padding:42px 30px 34px}
  .copy{width:59%}
- .feature-cover h1{word-break:normal;line-break:strict;text-wrap:balance;font-size:clamp(27px,3vw,38px)}
- .feature-cover h1:lang(ja){word-break:keep-all}
+ .feature-cover h1{font-size:clamp(27px,3vw,38px)}
  .copy p{font-size:15px;line-height:1.65;margin:0}
  .column section:first-of-type{margin-top:24px}
  .column section:first-of-type h2{margin-top:28px}
@@ -24,7 +23,6 @@
  .pair img{height:100%;object-fit:contain;background:white}
  input[type=range]{height:26px;cursor:pointer}
  #sbar,#gbar{background:var(--pulse)}
- .column aside{margin-top:34px;border-top:1px solid var(--line);padding-top:16px}
  .pair{display:grid;grid-template-columns:1.52fr 1fr;gap:14px;align-items:stretch}
 .pair img,.pair svg{width:100%;display:block}
 .pair svg{background:#102f47;height:100%}
@@ -68,9 +66,6 @@ tbody th{min-width:4.5em}
 
 .product-detail {
  --teal:#13796f;--green:#126757;--orange:#ae4e19;--edge:#c8dbdc;--pale:#eff7f6;--bg:var(--paper);
- .copy h1:lang(ja){word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
- .kicker span:lang(ja){word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
- .column h2:lang(ja),.column h3:lang(ja){text-wrap:balance}
  .column section{margin-top:2.6rem}
  .column figure{background:var(--pale);color:var(--vp-c-text-1)}
  .column figure svg{display:block;margin:auto;max-width:490px;width:100%;height:auto}
