@@ -1038,5 +1038,10 @@
     ["fig-chip-surface","ゲートの電圧を上げると、p型シリコンの表面に電子が集まる。","A positive gate bias attracts electrons to the surface of p-type silicon."],
     ["fig-chip-spec","しきい値電圧と、オン抵抗を測るときのゲート電圧は異なる。","Threshold and on-resistance are measured at different gate voltages."],
     ["fig-chip-cmos","二種類のトランジスタを組み合わせて、信号の高低を反転する。","Two complementary transistors turn a low input into a high output and vice versa."]
+  ],
+  "semiconductors/silicon-oxide": [
+    ["fig-chip-gap","300 Kでの真性キャリア密度は、GeがSiの約二千倍になる。","At room temperature, intrinsic germanium has about 2,000 times as many conduction electrons per unit volume as silicon."],
+    ["fig-chip-planar","シリコンの酸化膜は、不純物を入れる位置を決め、接合を保護する。","An oxide mask defines where dopants enter silicon and protects the junction."],
+    ["fig-chip-geo","酸化ゲルマニウムからの気体の放出は、下地を替えると変わる。","Changing the substrate alters the release of gas from germanium dioxide."]
   ]
 }

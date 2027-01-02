@@ -22,6 +22,10 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ chipSigma:i('σ')+eq+i('q')+br(i('n')+sub('μ','n')+plus+i('p')+sub('μ','p')),
+ chipIntrinsic:sub('n','i')+eq+sqrt(sub('N','c')+sub('N','v'))+exp(minus+frac(Eg,two+i('k')+T)),
+ chipMorin:i('n')+i('p')+eq+n('3.10')+o('×')+pow(n(10),n(32))+pow(T,n(3))+exp(minus+frac(n('0.785'),i('k')+T)),
+ chipGeO:'<mi mathvariant="normal">Ge</mi>'+plus+'<msub><mi mathvariant="normal">GeO</mi><mn>2</mn></msub>'+o('→')+two+'<mi mathvariant="normal">GeO</mi>'+br(i('g')),
  chipSheet:i('q')+i('n')+o('≈')+i('C')+br(i('V')+minus+sub('V','t')),
  chipCurrent:i('I')+o('≈')+i('μ')+i('C')+frac(i('W'),i('L'))+br(i('V')+minus+sub('V','t'))+i('U'),
  chipHeater:i('E')+eq+i('V')+i('I')+i('t'),

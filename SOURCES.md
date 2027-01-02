@@ -2828,3 +2828,22 @@ Kasagiらの式(4)を印刷値で計算。時間刻み0.01 hの中点則と指�
 - [MIT OpenCourseWare · 6.012, Spring 2009, Recitation 12, CMOS noise margin, Fig. 1 and transfer characteristic](https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-spring-2009/645f8389cfdb1018da932ff15110edd0_MIT6_012S09_rec12.pdf)
 - [L. Balogh · Fundamentals of MOSFET and IGBT gate driver circuits, Texas Instruments SLUA618A, Fig. 6 and Eq. 9](https://www.ti.com/lit/ml/slua618a/slua618a.pdf#page=12)
 - [imec · Advancing the CFET-based device roadmap, part 1, Figs. 5–6; H. Arimura et al., dipole-middle gate integration, VLSI 2026](https://www.imec-int.com/en/articles/advancing-cfet-based-device-roadmap-novel-integration-modules-and-standard-cell)
+
+### 第2章　ゲルマニウムに勝ったシリコンの強み
+
+2027年1月2日確認。300 KでIoffe表の有効状態密度・ギャップからSi 9.39×10⁹、Ge 1.98×10¹³ cm⁻³。MorinとMaitaの低温側の経験式からGe 2.33×10¹³、350 Kで2.57×10¹⁴ cm⁻³。独自図。脱離の対照は鳥海（2012）図1、再結合はTheeuwesら図1の温度系列に限る。
+
+- [Computer History Museum · Switching to Silicon, Gordon Teal’s demonstration](https://www.computerhistory.org/revolution/digital-logic/12/274)
+- [Computer History Museum · The Silicon Engine, 1954: Silicon transistors offer superior operating characteristics, Bell Labs and Texas Instruments](https://www.computerhistory.org/siliconengine/silicon-transistors-offer-superior-operating-characteristics/)
+- [Ioffe Institute · NSM Archive, Silicon: Electrical properties, electron mobility and doping dependence](https://www.ioffe.ru/SVA/NSM/Semicond/Si/electric.html)
+- [Ioffe Institute · NSM Archive, Germanium: Electrical properties, electron mobility and doping dependence](https://www.ioffe.ru/SVA/NSM/Semicond/Ge/electric.html)
+- [Ioffe Institute · NSM Archive, Silicon: Band structure and carrier concentration, 300 K and temperature dependence](https://www.ioffe.ru/SVA/NSM/Semicond/Si/bandstr.html)
+- [Ioffe Institute · NSM Archive, Germanium: Band structure and carrier concentration, 300 K and temperature dependence](https://www.ioffe.ru/SVA/NSM/Semicond/Ge/bandstr.html)
+- [F. J. Morin and J. P. Maita · Conductivity and Hall effect in the intrinsic range of germanium, Phys. Rev. 94, 1525 (1954), empirical relation below 500 K](https://doi.org/10.1103/PhysRev.94.1525)
+- [P. P. Altermatt et al. · Reassessment of the intrinsic carrier density in crystalline silicon in view of band-gap narrowing, J. Appl. Phys. 93, 1598 (2003), Figs. 1–2](https://iis-people.ee.ethz.ch/~schenk/nijap.pdf)
+- [J. A. Hoerni · Method of manufacturing semiconductor devices, US 3,025,589 A (filed 1959), oxide masking and junction protection](https://patents.google.com/patent/US3025589A/en)
+- [Computer History Museum · The Silicon Engine, 1959: Invention of the planar manufacturing process](https://www.computerhistory.org/siliconengine/invention-of-the-planar-manufacturing-process/)
+- [Computer History Museum · The Silicon Engine, 1959: Practical monolithic integrated circuit concept patented, oxide and aluminium interconnects](https://www.computerhistory.org/siliconengine/practical-monolithic-integrated-circuit-concept-patented/)
+- [鳥海 明「CMOSゲートスタック応用へ向けたGeO₂/Ge界面反応制御」表面科学 33, 622（2012）、図1と第3節](https://www.jstage.jst.go.jp/article/jsssj/33/11/33_622/_pdf)
+- [R. J. Theeuwes et al. · Excellent passivation of germanium surfaces by POₓ/Al₂O₃ stacks, Appl. Phys. Lett. 123, 091604 (2023), Fig. 1](https://pure.tue.nl/ws/portalfiles/portal/306643993/091604_1_5.0164028.pdf)
+- [K. Nozawa et al. · Hydrogen passivation effects on polycrystalline germanium thin films, NPG Asia Materials (2025), Fig. 2 and supplementary Fig. S2](https://www.nature.com/articles/s41427-025-00611-w)

@@ -88,7 +88,7 @@ function chart(id,c,refs){
 
 function introProse(text){
  return esc(text).replace(/([ny])([ₑ꜀])/gu,(_,x,y)=>x+'<sub>'+(y==='ₑ'?'e':'c')+'</sub>')
-   .replaceAll('Eɡ','E<sub>g</sub>').replaceAll('σw','σ<sub>w</sub>').replaceAll('Hᵥ','H<sub>V</sub>')
+   .replaceAll('N꜀','N<sub>c</sub>').replaceAll('Eɡ','E<sub>g</sub>').replaceAll('σw','σ<sub>w</sub>').replaceAll('Hᵥ','H<sub>V</sub>')
 }
 
 export function introduction(page,{t,c,en,href,shareOnX},entry){
@@ -110,7 +110,7 @@ export function introduction(page,{t,c,en,href,shareOnX},entry){
   return '<'+tag+' class="refs">'+anchors.join(' · ')+'</'+tag+'>'
  }
  // Keep quantities and units together on narrow columns.
- const units=text=>id==='semiconductors'?text.replace(/(\d) (nm|mm²|mm|m|℃|V|W|J|μm|µm|GHz|MHz|kHz|Hz|cm|mA|A|mW|Wh|dB|Ω|µA|nA|mV|µs|ns|nC|K)(?![a-zA-Z])/g,'$1\u00a0$2'):id==='cold-fusion'?text.replace(/(\d) (kJ|MJ|J|K|W|g|mol|kV|keV|MeV|℃|mA|A|V|cm|mm|mL)(?![a-zA-Z])/g,'$1\u00a0$2'):text
+ const units=text=>id==='semiconductors'?text.replace(/(\d) (nm|mm²|mm|m|℃|V|W|J|μm|µm|GHz|MHz|kHz|Hz|cm|mA|A|mW|Wh|dB|Ω|µA|nA|mV|µs|ns|nC|K|eV|cm⁻³|cm²|S)(?![a-zA-Z])/g,'$1\u00a0$2'):id==='cold-fusion'?text.replace(/(\d) (kJ|MJ|J|K|W|g|mol|kV|keV|MeV|℃|mA|A|V|cm|mm|mL)(?![a-zA-Z])/g,'$1\u00a0$2'):text
  const sections=data[lang].map(s=>{
    if(s.startsWith('## ')){
      const close=links.length?'</section>':''

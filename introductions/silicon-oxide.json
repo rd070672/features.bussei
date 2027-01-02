@@ -1,0 +1,174 @@
+{
+  "checked": "2027-01-02",
+  "summary": [
+    "電子が動きやすいゲルマニウムに、シリコンはどう対抗したのでしょうか。結晶内部と酸化膜の役割を比べます。",
+    "Electrons move faster in germanium. To understand why silicon prevailed, look inside the crystal and at the oxide on its surface."
+  ],
+  "sources": {
+    "demo": [
+      "https://www.computerhistory.org/revolution/digital-logic/12/274",
+      "Computer History Museum · Switching to Silicon, Gordon Teal’s demonstration"
+    ],
+    "history": [
+      "https://www.computerhistory.org/siliconengine/silicon-transistors-offer-superior-operating-characteristics/",
+      "Computer History Museum · The Silicon Engine, 1954: Silicon transistors offer superior operating characteristics, Bell Labs and Texas Instruments"
+    ],
+    "siv": [
+      "https://www.ioffe.ru/SVA/NSM/Semicond/Si/electric.html",
+      "Ioffe Institute · NSM Archive, Silicon: Electrical properties, electron mobility and doping dependence"
+    ],
+    "gev": [
+      "https://www.ioffe.ru/SVA/NSM/Semicond/Ge/electric.html",
+      "Ioffe Institute · NSM Archive, Germanium: Electrical properties, electron mobility and doping dependence"
+    ],
+    "si": [
+      "https://www.ioffe.ru/SVA/NSM/Semicond/Si/bandstr.html",
+      "Ioffe Institute · NSM Archive, Silicon: Band structure and carrier concentration, 300 K and temperature dependence"
+    ],
+    "ge": [
+      "https://www.ioffe.ru/SVA/NSM/Semicond/Ge/bandstr.html",
+      "Ioffe Institute · NSM Archive, Germanium: Band structure and carrier concentration, 300 K and temperature dependence"
+    ],
+    "morin": [
+      "https://doi.org/10.1103/PhysRev.94.1525",
+      "F. J. Morin and J. P. Maita · Conductivity and Hall effect in the intrinsic range of germanium, Phys. Rev. 94, 1525 (1954), empirical relation below 500 K"
+    ],
+    "alt": [
+      "https://iis-people.ee.ethz.ch/~schenk/nijap.pdf",
+      "P. P. Altermatt et al. · Reassessment of the intrinsic carrier density in crystalline silicon in view of band-gap narrowing, J. Appl. Phys. 93, 1598 (2003), Figs. 1–2"
+    ],
+    "hoerni": [
+      "https://patents.google.com/patent/US3025589A/en",
+      "J. A. Hoerni · Method of manufacturing semiconductor devices, US 3,025,589 A (filed 1959), oxide masking and junction protection"
+    ],
+    "method": [
+      "https://www.computerhistory.org/siliconengine/invention-of-the-planar-manufacturing-process/",
+      "Computer History Museum · The Silicon Engine, 1959: Invention of the planar manufacturing process"
+    ],
+    "noyce": [
+      "https://www.computerhistory.org/siliconengine/practical-monolithic-integrated-circuit-concept-patented/",
+      "Computer History Museum · The Silicon Engine, 1959: Practical monolithic integrated circuit concept patented, oxide and aluminium interconnects"
+    ],
+    "ox": [
+      "https://www.jstage.jst.go.jp/article/jsssj/33/11/33_622/_pdf",
+      "鳥海 明「CMOSゲートスタック応用へ向けたGeO₂/Ge界面反応制御」表面科学 33, 622（2012）、図1と第3節",
+      "A. Toriumi · Interface control of GeO₂/Ge for high-performance Ge CMOS, J. Surf. Sci. Soc. Jpn. 33, 622 (2012), Fig. 1 and section 3"
+    ],
+    "pass": [
+      "https://pure.tue.nl/ws/portalfiles/portal/306643993/091604_1_5.0164028.pdf",
+      "R. J. Theeuwes et al. · Excellent passivation of germanium surfaces by POₓ/Al₂O₃ stacks, Appl. Phys. Lett. 123, 091604 (2023), Fig. 1"
+    ],
+    "film": [
+      "https://www.nature.com/articles/s41427-025-00611-w",
+      "K. Nozawa et al. · Hydrogen passivation effects on polycrystalline germanium thin films, NPG Asia Materials (2025), Fig. 2 and supplementary Fig. S2"
+    ]
+  },
+  "ja": [
+    "## 温めると音が消えるレコードプレーヤー",
+    "1954年、米国テキサス・インスツルメンツのゴードン・ティールは、シリコンで作ったトランジスタを披露した。コンピュータ歴史博物館が伝える実演の主役はレコードプレーヤーだ。ゲルマニウムのトランジスタを熱すると演奏が聞こえなくなる。シリコンのトランジスタなら、熱しても音楽が流れ続けた。{demo history}",
+    "音が出なくなったからといって、ゲルマニウムに電流が流れなくなったとは限らない。むしろ、温めると、流したくないときにも電流が流れやすくなる。小さな信号を大きくするはずの回路で、なぜ電気を通しやすくなることが困るのだろう。",
+    "トランジスタの出発点はゲルマニウムだった。結晶の中を電子が移動しやすい点では、今でもシリコンを上回る。それでも、現在のロジック集積回路の土台に選ばれたのはシリコンだ。二つの材料の差は、結晶の内部でどれだけの電子が伝導に加わるかと、結晶の表面に何を残せるかに現れる。",
+    "## 動きやすい電子と、動ける電子の数",
+    "同じ長さの細い棒を二本用意し、一方をシリコン、もう一方をゲルマニウムで作る。両端に同じ小さな電圧をかけたとき、電子の流れに沿った平均の速さはどちらが大きいか。電場が弱ければ、この速さは電場の強さにほぼ比例し、比例係数を電子移動度という。",
+    "ロシアのヨッフェ研究所がまとめた半導体物性の資料では、室温付近の結晶中の電子移動度の上限の目安は、シリコンが1,400、ゲルマニウムが3,900である。単位はcm²/(V·s)である。例えば1 cm当たり1 Vの電場なら、後者の電子は平均で毎秒39 m進む計算になる。シリコンでは毎秒14 mだ。いずれも不純物が少ない結晶での目安で、実際のトランジスタの表面でこの速さが出るという保証はない。{siv gev}",
+    "ところが、棒の太さまでそろえても、電流の比が必ず3,900対1,400になるわけではない。単位体積の中に動ける電子が何個あるかが違うからだ。加えて、電子が抜けてできた空きも、正の電荷をもつ正孔として電流を運ぶ。",
+    "電子と正孔の数密度をそれぞれnとp、移動度をμₙとμₚ、電気素量をqとすると、弱い電場のもとで電気伝導率σは次のようになる。",
+    "=chipSigma",
+    "電場をかけると電子と正孔は逆向きに進む。電荷の符号も逆なので、電流への寄与は引き算ではなく足し算になる。数密度にcm⁻³、移動度に先ほどの単位を使い、qをクーロンで表せば、伝導率の単位はS/cmになる。回路を作るときには、移動度を大きくしたい場面と、動ける電子や正孔の数を小さくしたい場面の両方がある。",
+    "## 結晶を温めると、何が増えるのか",
+    "シリコンもゲルマニウムも、結晶の中では一個の原子が四個の隣の原子と結び付く。結合に関わる電子が入るエネルギーの範囲を価電子帯と呼ぶ。電子が結晶の中を動き回って電流を運べる、より高いエネルギーの範囲が伝導帯である。両者の間には、理想的な結晶で電子がとれる状態のない帯がある。そのエネルギー幅がバンドギャップだ。",
+    "@chip-gap",
+    "純粋な結晶を温めると、一部の電子が熱によって価電子帯から伝導帯へ移る。移った先には電子が一個、移る前の側には正孔が一個できる。逆に、伝導帯の電子が正孔を埋めて消えることもある。温度を一定に保ち、光も当てずに十分待てば、対が生まれる速さと消える速さがつり合う。",
+    "不純物や欠陥からの電荷を無視できれば、電子と正孔は同じ数だけ存在する。このときの電子の数密度を真性キャリア密度と呼び、nᵢと書く。電子と正孔を合わせた総数密度はその二倍である。室温付近の両材料で、伝導帯に入った電子も、価電子帯に残った正孔も、利用できる状態の数に比べて少ないとき、次の式が使える。{si ge}",
+    "=chipIntrinsic",
+    "Eɡがバンドギャップ、Tが絶対温度、kがボルツマン定数だ。N꜀とNᵥは、それぞれ伝導帯と価電子帯の端の近くで、熱による電子や正孔の分布に効く状態の数を単位体積当たりで表した量で、有効状態密度という。指数の分母に2が現れる理由は、電子と正孔の密度の積npが、ギャップを越えて一対を作る確率に対応するためだ。nとpが等しい場合には、積の平方根を取る。",
+    "300 Kでのバンドギャップはシリコンが約1.12 eV、ゲルマニウムが約0.661 eVで、差は0.459 eVになる。一方、熱エネルギーの尺度kTは約0.0259 eVしかない。もし有効状態密度が同じなら、指数関数の部分だけでゲルマニウムの電子密度はシリコンの約7,200倍になる。二つのギャップの比を取るのとは、まるで違う結果だ。{si ge}",
+    "## 二千倍という数字を検算する",
+    "実際にはシリコンとゲルマニウムでは有効状態密度が異なる。300 Kの物性表から、伝導帯側と価電子帯側の二つを掛けて平方根を取ると、シリコンで2.4×10¹⁹ cm⁻³、ゲルマニウムで約7.1×10¹⁸ cm⁻³となる。先ほどの約7,200倍に、この二つの値の比（ゲルマニウム側を分子とする）をかけると約2,100倍だ。物性表の真性キャリア密度は、それぞれ約1×10¹⁰ cm⁻³と約2×10¹³ cm⁻³で、比は約2,000になる。{si ge}",
+    "式に代入した値と表の値が近いことは、計算の確かめにはなる。ただし、同じ物性表から取った数同士では、独立した実験で確かめたことにはならない。そこで、そもそも結晶の中にいる電子の数をどうやって求めたのか、測定に戻ってみよう。",
+    "1954年、モリンとマイタは、ゲルマニウムの電気伝導率とホール効果を250 Kから1,000 Kまで測定した。電流に垂直な磁場をかけると、動いている電荷は横向きの力を受ける。試料の両側に生じる電圧が、電流の担い手を調べる手掛かりになる。電子と正孔が共存する場合には、両者の移動度が異なるので、ホール電圧だけから電子数を一意には決められない。{morin}",
+    "二人は、結晶格子の振動によって電子や正孔が散乱される効果を取り入れた移動度と伝導率から、500 Kより低い範囲で使える経験式を求めた。温度をK、エネルギーをeV、数密度をcm⁻³で表すとき、その式は次のようになる。{morin}",
+    "=chipMorin",
+    "指数にある0.785 eVは、300 Kのバンドギャップを測り直した値ではない。温度とともに変化するギャップなどの効果を含め、実験結果を温度の関数として表すための係数である。式の右辺は電子と正孔の密度の積だから、真性の場合は平方根を取る。300 Kで約2.3×10¹³ cm⁻³。先ほどの物性表と同じ桁になる。{morin ge}",
+    "@chip-heatge",
+    "同じ結晶を350 K、摂氏で約77 ℃まで温めると、約2.6×10¹⁴ cm⁻³に増える。温度が50 K上がっただけで、およそ11倍だ。仮に不純物が1 cm³当たり10¹⁴個の電子を供給するように調整した結晶なら、この温度では熱によって生じる電子と正孔をもはや無視できない。ただし、不純物の数と真性キャリア密度を足すだけでは、実際の電子密度にはならない。",
+    "電子を一個ずつ放出する不純物だけがあり、すべてが電離しているとする。正に帯電した不純物の数密度をNとすると、電荷のつり合いから、電子密度nは正孔密度pよりNだけ多い。一方、熱平衡で不純物が十分薄ければ、積npは同じ温度の真性キャリア密度の二乗に等しい。差と積を同時に満たすように、二つの密度が決まる。{si ge alt}",
+    "この例で二つの条件を解くと、300 Kでは電子が約1.05×10¹⁴ cm⁻³、正孔が約5.2×10¹² cm⁻³になる。350 Kでは電子が約3.1×10¹⁴ cm⁻³、正孔が約2.1×10¹⁴ cm⁻³となり、数の差は同じでも、比は約20対1から約1.5対1へと縮まる。電子が圧倒的に多いという前提で作った領域が、その特徴を失い始める。",
+    "シリコンの値にも測定上の工夫がある。2003年、アルターマットらは、シリコンに少量の不純物を加えた場合にもバンドギャップが狭くなる効果を取り入れ、既存の電流と電圧の測定結果を解析し直した。300 Kで得た値は9.65×10⁹ cm⁻³で、別のグループが静電容量を測って求めた9.7×10⁹ cm⁻³とよく一致した。表の丸い数字の背後には、こうして異なる測定方法の差を詰めた過程がある。{alt}",
+    "## 音が消えた原因は一つに決まるか",
+    "増幅器は、音を入れる前から、トランジスタに一定の電流を流して使うことがある。その電流を中心に、声や音楽に合わせて電流が増えたり減ったりする。ところが温度が上がり、入力を変えないのに流れる電流が増えると、出力をさらに増やせる余裕が小さくなる。波形の片側がつぶれれば音はひずむ。",
+    "ここでいう電流の増加率を、真性キャリア密度の比である二千倍と見積もるのは誤りだ。接合の中で電子と正孔が生まれる速さは結晶の欠陥にも左右される。接合の端が表面に出ていれば、表面に沿って電流が漏れる経路もある。さらに、増幅器が温度の変化を打ち消すように設計されているかどうかでも結果は違う。",
+    "仮に当時の実演を調べ直すなら、同じ音を入力し、温度を上げながら無信号時の電流と、出力波形の上下の振幅を別々に記録したい。電流のずれを外部から補正したときに音が戻るかも確かめる。音が止まったという記録だけから、結晶の内部と表面のどちらが原因だったかまでは分からない。",
+    "## 削り取るはずの膜を残す",
+    "シリコンの利点が明らかでも、高純度の結晶を育てられなければ素子は作れない。ベル研究所のモリス・タネンバウムがシリコンのトランジスタを作ったのは1954年1月で、テキサス・インスツルメンツのチームが試作に成功したのは4月だった。両社の研究を支えたのは、高純度のシリコンを供給できるようになったデュポンなどの材料技術だった。{history}",
+    "集積回路への道を開いたのは、シリコンを酸化してできる二酸化ケイ素の使い方だった。シリコンの表面を酸化膜で覆い、必要なところだけに窓を開ける。高温で不純物を拡散させると、膜を通りにくい種類の不純物なら、窓を開けたところから選択的に結晶に入る。酸化膜が平面上の位置を決め、拡散する温度と時間が深さを決める。{hoerni}",
+    "@chip-planar",
+    "不純物を入れ終えれば、マスクとしての役割は終わる。膜に汚れが残るのを嫌って、これを取り去れば、今度はp型とn型の境界が表面に顔を出す。結晶内部にきれいな接合を作っても、その端に汚れが付けば、時間の経過とともに電流が変化するおそれがあった。{method hoerni}",
+    "米国フェアチャイルドのジャン・ヘルニは、接合の端を覆う酸化膜を残した。電極を取り出す部分だけに穴を開ければよい。1959年に動作を実証したプレーナー法である。同社のロバート・ノイスは、さらにその絶縁膜の上に金属を走らせて、同じ結晶に作った複数の素子をつなぐ方法を考えた。加工のための膜が、接合の保護膜にも、配線を載せる絶縁膜にもなった。{method noyce}",
+    "## ゲルマニウムにも酸化膜はできる",
+    "ゲルマニウムも酸素と反応し、二酸化ゲルマニウムを作る。それなら同じ工程を移せばよさそうだ。違いを明快に示した実験がある。二酸化ゲルマニウムの膜を、ゲルマニウム結晶の上と、酸化したシリコンの上にそれぞれ用意する。表面に出ている物質はどちらも同じだ。{ox}",
+    "@chip-geo",
+    "温度を上げながら、膜から飛び出した気体の種類を調べる。鳥海明が紹介した昇温脱離測定では、800 ℃以下で一酸化ゲルマニウムの脱離が観測されたのは、下地がゲルマニウムの試料だけだった。膜の表面から二酸化物が単独で分解するだけなら、下地を替えた途端に信号が消える理由を説明しにくい。{ox}",
+    "下地のゲルマニウムと酸化膜が反応すれば、原子の数を次のように合わせることができる。右辺の一酸化ゲルマニウムは気体として外へ出ていく。",
+    "=chipGeO",
+    "酸化膜を作りながら、その下の界面では膜を失う反応も起こりうる。そこで酸素の圧力を高め、一酸化物が脱離しにくい条件で酸化すると、ゲート電圧を変えたときの静電容量の変化が、理想的なMOS構造の特性に近づいた。酸化膜ができるかどうかだけでなく、膜を作る途中の反応をどこまで制御できるかが問題だった。{ox}",
+    "## 電子を失う場所を探す",
+    "ゲルマニウムの表面を守る別の方法もある。オランダのアイントホーフェン工科大学の研究グループは、リン酸化物と酸化アルミニウムを積み重ね、光で作った電子と正孔がどれだけ長く残るかを調べた。表面で電子と正孔が失われる度合いを、実効表面再結合速度で表す。原論文の図1で熱処理温度を変えた結果を見ると、積層膜を250 ℃で熱処理した場合に毎秒9.5 cmまで下がった。これは、結晶内を電子が走る速さではない。{pass}",
+    "結晶の粒同士が接する粒界にも、電荷を捕らえる場所がある。2025年、筑波大学のK. Nozawaらは、多結晶ゲルマニウムの薄膜に水素プラズマを当て、処理の前後で結晶粒の大きさが変わらないことを確かめた。125 ℃で堆積した試料は、照射時間を延ばすと正孔密度が下がり、移動度は一度低下した後、上昇に転じた。結晶粒が大きくなったから移動しやすくなったという説明だけでは、この変化を説明できない。{film}",
+    "最初のレコードプレーヤーに戻ろう。熱によって余分な電子と正孔が生じにくいことは、増幅器にとってシリコンの強みだった。そこに、素子を作る場所を決め、接合を守り、配線まで支える酸化膜が加わった。一個のトランジスタを選ぶ理由と、何百万個も同じ基板に作る材料を選ぶ理由は、同じではない。"
+  ],
+  "en": [
+    "## A record player that fell silent when heated",
+    "In 1954, Gordon Teal of Texas Instruments showed what a silicon transistor could do. In the Computer History Museum’s account, the demonstration featured a record player. Heat the germanium transistors and the music stopped. With silicon transistors, the music kept playing.{demo history}",
+    "Silence need not mean that the germanium stopped conducting. Heating a semiconductor can make it easier for current to flow when it is unwanted. Why should extra conductivity be a problem in a circuit meant to amplify a weak signal?",
+    "The transistor started out in germanium. Even today, electrons can move more readily through a high-quality germanium crystal than through silicon. Yet silicon became the foundation of integrated circuits. Two differences matter here: how many carriers appear in the bulk, and what can be left on the surface.",
+    "## How readily electrons move and how many can move",
+    "Imagine two rods of the same length, one made of silicon and one of germanium. Apply the same small voltage across each. In which rod do electrons drift faster? In a weak electric field the drift speed is approximately proportional to field strength. The proportionality constant is the electron mobility.",
+    "The Ioffe Institute’s semiconductor archive gives approximate upper limits for bulk electron mobility near room temperature of 1,400 cm²/(V·s) in silicon and 3,900 cm²/(V·s) in germanium. At 1 V/cm, these correspond to drift speeds of 14 and 39 m/s respectively. They are guides to lightly doped crystals, not guarantees for a transistor surface.{siv gev}",
+    "Even if the cross sections match, the current ratio need not be 3,900 to 1,400. The rods may have very different numbers of mobile electrons per unit volume. Vacancies left behind by electrons also carry current as positively charged holes.",
+    "Let n and p be the number densities of electrons and holes, μₙ and μₚ their mobilities, and q the elementary charge. In a weak electric field, the conductivity σ is",
+    "=chipSigma",
+    "Electrons and holes drift in opposite directions, but their charges also have opposite signs, so their currents add. Using densities in cm⁻³, mobilities in cm²/(V·s) and charge in coulombs gives conductivity in S/cm. Some tasks call for high mobility; others call for very few mobile carriers.",
+    "## What does heat add to a crystal?",
+    "In both crystals, each atom bonds to four neighbours. The electrons involved in bonding occupy a range of energies called the valence band. Above it lies the conduction band, where electrons can carry current through the crystal. In an ideal crystal, a range of forbidden energies separates the two. Its width is the band gap.",
+    "@chip-gap",
+    "Thermal excitation can lift an electron from the valence band to the conduction band, leaving one mobile electron and one hole. The reverse also occurs when an electron recombines with a hole. At a fixed temperature in the dark, generation and recombination eventually balance.",
+    "With negligible charge from impurities and defects, the electron and hole populations are equal. The electron density is the intrinsic carrier concentration nᵢ. Counting electrons and holes together gives twice that value. Near room temperature, when each carrier population is small compared with the available states, both materials obey the approximation{si ge}",
+    "=chipIntrinsic",
+    "Eɡ is the band gap, T the absolute temperature and k the Boltzmann constant. N꜀ and Nᵥ are the effective densities of states near the conduction and valence band edges, weighted for the thermal distribution of carriers. Why the factor of two in the exponent? The product np carries the Boltzmann factor for exciting a pair across the gap. With n equal to p we take the square root.",
+    "At 300 K the gap is about 1.12 eV in silicon and 0.661 eV in germanium, a difference of 0.459 eV. The thermal energy scale kT is only about 0.0259 eV. If the densities of states were identical, the exponential alone would put about 7,200 times as many electrons in germanium as in silicon. Simply dividing one gap by the other would miss the effect entirely.{si ge}",
+    "## Checking a factor of two thousand",
+    "The effective densities of states do differ. At 300 K their geometric means are 2.4 × 10¹⁹ cm⁻³ for silicon and about 7.1 × 10¹⁸ cm⁻³ for germanium. Multiplying 7,200 by the ratio of those means gives about 2,100. The tabulated intrinsic concentrations are about 1 × 10¹⁰ and 2 × 10¹³ cm⁻³ respectively, a ratio of about 2,000.{si ge}",
+    "This agreement checks the arithmetic, but entries from the same compilation do not amount to independent experimental confirmation. How did researchers count carriers in the first place?",
+    "In 1954, Morin and Maita measured electrical conductivity and the Hall effect in germanium from 250 to 1,000 K. A magnetic field applied perpendicular to the current deflects moving charges. The resulting transverse voltage carries information about the carriers. With both electrons and holes present, their differing mobilities prevent a unique count from the Hall voltage alone.{morin}",
+    "Using conductivity and mobilities limited by lattice scattering, they obtained an empirical relation for temperatures below 500 K. With temperature in kelvin, energy in electronvolts and concentrations in cm⁻³, it reads{morin}",
+    "=chipMorin",
+    "The 0.785 eV in the exponent is not a new measurement of the gap at 300 K. It is a fit parameter in a temperature-dependent description that incorporates effects such as variation of the gap. Taking the square root of the product gives an intrinsic concentration of about 2.3 × 10¹³ cm⁻³ at 300 K, close to the tabulation.{morin ge}",
+    "@chip-heatge",
+    "Raise the temperature to 350 K, about 77 °C, and the intrinsic concentration rises to about 2.6 × 10¹⁴ cm⁻³. A 50 K increase has multiplied it by roughly eleven. In a crystal doped to supply 10¹⁴ electrons per cubic centimetre, thermally generated carriers would now be important. But adding the donor density to the intrinsic concentration would give the wrong answer.",
+    "Assume only donors are present and each has released one electron. Charge neutrality makes the electron density n exceed the hole density p by the density N of positive donor ions. In thermal equilibrium at low doping, np is the square of the intrinsic concentration at the same temperature. Both the difference and the product must be satisfied.{si ge alt}",
+    "Solving these conditions gives about 1.05 × 10¹⁴ electrons and 5.2 × 10¹² holes per cubic centimetre at 300 K. At 350 K the counts become about 3.1 × 10¹⁴ and 2.1 × 10¹⁴. The difference is unchanged, but the ratio falls from about 20:1 to 1.5:1. A region designed to be dominated by electrons is losing that distinction.",
+    "Silicon posed its own measurement problem. In 2003, Altermatt and colleagues reanalysed current–voltage measurements allowing for band-gap narrowing even in lightly doped samples. Their value of 9.65 × 10⁹ cm⁻³ at 300 K agreed with 9.7 × 10⁹ cm⁻³ from an independent capacitance experiment. Such comparisons underpin the rounded numbers in a handbook.{alt}",
+    "## Can we tell why the music stopped?",
+    "An amplifier may pass a steady current through a transistor before any music arrives. The signal then moves the current above and below this operating point. If heating raises the standing current at fixed input, the circuit may lose room for further increases. Clipping one side of the waveform distorts the sound.",
+    "It would be a mistake to multiply amplifier current by the intrinsic concentration ratio of two thousand. Defects influence the generation of electrons and holes in a junction. Where the junction reaches the surface, current may also leak along it. Circuit compensation for temperature matters as well.",
+    "To investigate that demonstration today, we could apply the same audio signal at several temperatures and separately record the no-signal current and the positive and negative output excursions. Would correcting the operating point externally restore the sound? A report of silence alone cannot distinguish bulk from surface failure.",
+    "## Leaving the mask in place",
+    "Thermal performance was little help without the means to grow high-purity crystals. Morris Tanenbaum at Bell Labs made a silicon transistor in January 1954. The Texas Instruments team succeeded in April. The availability of high-purity silicon from DuPont was an important part of this transition.{history}",
+    "A further change concerned the silicon dioxide formed by oxidising silicon. Grow an oxide layer and open windows in it. At high temperature a dopant that diffuses only slowly through the oxide can enter the crystal preferentially through those windows. The mask defines the lateral position, while diffusion time and temperature help set the depth.{hoerni}",
+    "@chip-planar",
+    "Once the dopant is in place the mask has done its job. Removing it to avoid contamination in the oxide exposes the edge of the p–n junction. A well-made junction in the bulk can still drift electrically if contaminants reach its edge.{method hoerni}",
+    "Jean Hoerni at Fairchild left oxide covering the junction edges, opening holes only where contacts were needed. He demonstrated a working planar transistor in 1959. His colleague Robert Noyce proposed running metal over the insulating film to connect devices in the same crystal. A processing mask could also protect junctions and support wiring.{method noyce}",
+    "## Germanium grows an oxide too",
+    "Germanium also reacts with oxygen to form a dioxide. Why not simply transfer the process? A revealing experiment compared germanium dioxide on two different substrates: germanium and oxidised silicon. Both samples presented the same material at the outer surface.{ox}",
+    "@chip-geo",
+    "Thermal desorption spectroscopy identifies the species released as each sample is heated. In measurements described by Akira Toriumi, only the sample on germanium released detectable germanium monoxide at or below 800 °C. Decomposition at the exposed oxide surface alone would have difficulty accounting for this substrate dependence.{ox}",
+    "A reaction involving both the substrate and the oxide gives the following atomic balance. The germanium monoxide on the right leaves as a gas.",
+    "=chipGeO",
+    "The oxide can grow while a competing reaction consumes it at the buried interface. Increasing oxygen pressure to suppress monoxide loss brought the measured capacitance–voltage response closer to that of an ideal MOS structure. The challenge was not simply whether an oxide would form, but which reactions could be controlled during growth.{ox}",
+    "## Finding where carriers are lost",
+    "Researchers at Eindhoven University of Technology tried protecting germanium with stacked phosphorus oxide and aluminium oxide films. They measured how long photogenerated carriers survived. After annealing the stack at 250 °C, the effective surface recombination velocity fell to 9.5 cm/s in their temperature series. This velocity describes carrier loss at a boundary, not how fast electrons travel through a crystal.{pass}",
+    "Grain boundaries can also trap charge. In 2025, Nozawa and colleagues at the University of Tsukuba exposed polycrystalline germanium films to hydrogen plasma and verified that the grain size did not change. In samples deposited at 125 °C, longer exposure reduced the hole density while mobility first fell and then rose. Grain growth alone cannot explain that combination.{film}",
+    "Return to the record player. Silicon’s reluctance to generate extra carriers on heating helped the amplifier. Its oxide then gave engineers a way to position devices, protect their junctions and carry wiring. Choosing a material for one transistor and choosing a process for millions on a wafer are different decisions."
+  ]
+}

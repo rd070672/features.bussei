@@ -180,5 +180,61 @@ export function chipFigure(id,c,fig){
       inv(3,false)+inv(175,true),
       c('CMOSインバーターのスイッチ模型。左から信号を入れ、右に出力する。青い縦線は導通、橙の斜線は遮断。切り替えの途中は省いた。','Switch model of a CMOS inverter. The input is on the left, the output on the right. A vertical blue contact conducts; a sloping orange contact is open. Transients are omitted.'),'cmos')
   }
+  if(id==='chip-gap'){
+    const band=(x,gap,name,val)=>{
+      const t=174-gap
+      return label(x+68,17,name,16)+box(x,t-31,136,31,'#75c5de')+
+        box(x,174,136,34,'#edbb77')+label(x+94,t-12,c('伝導帯','Conduction'),13,'#112d46')+
+        label(x+94,196,c('価電子帯','Valence'),13,'#112d46')+
+        line('M'+(x+28)+' 173V'+(t+3)+'m-5 7 5-7 5 7',sea,2.5)+
+        label(x+88,178-gap/2,val,14)+
+        '<circle cx="'+(x+28)+'" cy="'+(t-16)+'" r="10" fill="#112d46"/>'+
+        label(x+28,t-11,'−',15,'white')+
+        '<circle cx="'+(x+28)+'" cy="191" r="10" stroke="#112d46" fill="none"/>'+label(x+28,196,'+',15,'#112d46')
+    }
+    return diagram(c('伝導帯までのエネルギー差','The energy needed to reach the conduction band'),243,
+      band(26,112,'Si','1.12 eV')+band(194,66.1,'Ge','0.661 eV')+
+      line('M10 209V28m-5 7 5-7 5 7')+label(170,233,c('電子（−）と正孔（＋）　300 K','Electron (−) and hole (+) at 300 K')),
+      c('上ほど電子のエネルギーが高い。価電子帯の上端をそろえて禁制帯の幅だけを比較した。二つの材料を接合したときの準位配置ではない。','Electron energy rises upwards. Valence band tops are aligned solely to compare gaps, not to show a Si–Ge junction.'),'si ge')
+  }
+  if(id==='chip-heatge'){
+    const ni=t=>Math.sqrt(3.10e32*t**3*Math.exp(-.785/(8.617333262e-5*t)))
+    const x=t=>49+2.6*(t-300),y=t=>200-76*(Math.log10(ni(t))-13)
+    const curve=Array.from({length:101},(_,j)=>(j?'L':'M')+x(300+j)+' '+y(300+j)).join('')
+    return diagram(c('温度とゲルマニウムの真性キャリア密度','Intrinsic carrier concentration in germanium'),262,
+      label(50,18,c('電子密度（cm⁻³）','Electron density (cm⁻³)'),14,ink,'start')+
+      ['10¹³','10¹⁴','10¹⁵'].map((a,j)=>label(24,205-j*76,a,13)+line('M49 '+(200-j*76)+'H311',ink,.5)).join('')+
+      line('M49 30V200H311')+line(curve,sea,3)+
+      [300,350,400].map(t=>label(x(t),221,t)+'<circle cx="'+x(t)+'" cy="'+y(t)+'" r="4" fill="'+copper+'"/>').join('')+
+      label(111,183,'2.3 × 10¹³',13)+label(149,76,'2.6 × 10¹⁴',13)+label(180,250,c('絶対温度（K）','Temperature (K)')),
+      c('縦軸は対数目盛り。線と丸はモリンとマイタの経験式から計算した値で、丸は原論文の実測点ではない。','Logarithmic vertical scale. The curve and markers are calculated from the Morin–Maita fit. The markers are not experimental data.'),'morin')
+  }
+  if(id==='chip-planar'){
+    const pane=(y,title,keep)=>`<g transform="translate(0 ${y})">`+
+      label(170,15,title)+box(17,65,306,56,'#28526e')+
+      '<path d="M91 65v9q0 27 27 27h104q27 0 27-27v-9Z" fill="#81d4e5"/>'+
+      (keep?box(17,49,130,16,'#baa5d7')+box(193,49,130,16,'#baa5d7')+
+       box(147,35,46,30,'#d69a43')+label(170,47,c('金属','Metal'),12,'#112a40'):
+       [146,170,194].map(a=>line('M'+a+' 26v42m-5-7 5 7 5-7',copper,2)).join('')+
+       box(17,49,113,16,'#baa5d7')+box(210,49,113,16,'#baa5d7'))+
+      [91,249].map(x=>'<circle cx="'+x+'" cy="65" r="9" fill="none" stroke="#f5ca79" stroke-width="2.5"/>').join('')+
+      label(170,91,'p',15,'#122945')+label(48,99,'n',15,'white')+'</g>'
+    return diagram(c('接合の端を覆うプレーナー法','How the planar process protects junction edges'),271,
+      pane(2,c('窓を開けて不純物を拡散','Dopant enters through a window'),false)+
+      pane(139,c('酸化膜を残し、電極を付ける','Keep the oxide and add a contact'),true),
+      c('紫は酸化膜、丸は接合が表面に達する位置。拡散後に酸化膜を形成し直し、電極用の小さな窓を開ける工程を簡略化した。','Purple denotes oxide. Rings mark the junction edges. The drawing simplifies oxide regrowth and the reopening of a smaller contact window after diffusion.'),'hoerni method')
+  }
+  if(id==='chip-geo'){
+    const sample=(x,ge)=>label(x+74,20,ge?'GeO₂ / Ge':'GeO₂ / SiO₂ / Si')+
+      box(x,104,148,28,'#bba4d5')+label(x+74,124,'GeO₂',15,'#10233c')+
+      (ge?box(x,132,148,68,'#225975')+label(x+74,174,'Ge',16,'white')+
+        [33,108].map(a=>line('M'+(x+a)+' 136V60m-6 8 6-8 6 8',copper,2.4)+label(x+a,50,'GeO',14,copper)).join(''):
+        box(x,132,148,28,'#74c4da')+label(x+74,151,'SiO₂',15,'#10233c')+
+        box(x,160,148,40,'#41566c')+label(x+74,185,'Si',16,'white')+
+        label(x+74,70,c('検出されず','Not detected'),14))
+    return diagram(c('同じ酸化膜で下地だけを替える','Same oxide, different substrates'),236,
+      sample(12,true)+sample(180,false)+label(170,226,c('800 ℃以下の脱離信号を比較','Desorption at or below 800 °C')),
+      c('鳥海の図1に基づく対照。矢印はGeOの正味の放出で、膜中の移動経路を表さない。右の不検出は測定条件の範囲に限る。','Control experiment based on Toriumi, Fig. 1. Arrows indicate net GeO release, not its microscopic path. Non-detection applies only under the test conditions.'),'ox')
+  }
   throw Error('Unknown semiconductor figure: '+id)
 }
