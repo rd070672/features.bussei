@@ -2651,7 +2651,29 @@ function boSteam(c){
  label(x+54,177,[c('給水','Feed'),c('沸騰開始','Boiling starts'),c('乾き蒸気','Dry steam')][j])})+
  arrow(128,100,157,100,warm)+arrow(273,100,302,100,warm)+box(20,203,86,38,navy,0)+box(106,203,304,38,warm,0)+label(63,228,'586','white')+label(258,228,'2,086','white')+label(215,270,'586 + 2,086 = 2,672 kJ/kg')
 }
+function brBalance(c){
+ return series(2,j=>{const y=50+104*j;return label(215,y-19,j?c('刺激あり','Pulses on'):c('刺激なし','Pulses off'))+
+ box(15,y,j?340:400,43,navy,0)+label(180,y+28,j?'34 W':'40 W','white',19)+(j?box(355,y,50,43,sea,0)+label(380,y+28,'5 W','white')+box(405,y,10,43,warm,0)+arrow(367,228,409,201,warm)+label(338,237,'1 W',warm):'')})+
+ label(202,270,c('紺：ヒーター　緑：パルス','Navy: heater     Green: pulses'))
+}
+function brTube(c){
+ return box(10,12,410,245,pale)+label(215,40,c('水素ガス','Hydrogen'))+dot(145,149,97,warm)+dot(145,149,82,'white')+dot(145,149,68,warm)+dot(145,149,53,navy)+dot(145,149,27,pale)+
+ series(3,j=>{const x=[221,214,145][j],y=[92,121,149][j]
+ return line(x,y,273,78+63*j,sea,2)+dot(x,y,4,sea)+label(342,84+63*j,[c('金属','Metal'),c('絶縁膜','Insulator'),c('ヒーター','Heater')][j])})
+}
+function brCircuit(c){
+ return box(14,90,94,54,navy)+label(61,123,c('発生器','Generator'),'white')+line(108,117,326,117,navy,3)+box(171,96,76,42,warm)+label(209,123,c('管','Tube'),'white')+
+ series(2,j=>{const x=136+148*j;return dot(x,117,5,sea)+line(x,117,x,53,sea,2)+label(x,43,j?'V₂':'V₁',sea,21)})+
+ line(326,117,326,226,navy,3)+box(311,139,30,64,pale,0)+label(382,177,c('終端抵抗','Load'))+line(326,226,61,226,navy,3)+line(61,226,61,144,navy,3)+arrow(176,176,243,176,sea)+label(208,166,'I',sea,20)
+}
+function brTiming(c){
+ return series(2,j=>{const y=57+j*176
+ return label(215,y-29,j?c('電流の記録が10 ns遅れる','Current trace delayed by 10 ns'):c('同時に記録','Aligned traces'))+
+ box(83+j*27,y-12,270-j*27,91,pale,0)+label(26,y+9,'V')+label(26,y+61,'I',sea)+path('M44 '+(y+19)+'H83v-30h270v30H404',navy,3)+path('M44 '+(y+72)+'H'+(83+j*27)+'v-30h270v30H404',sea,3)+label(216,y+102,j?'90 ns  →  4.5 W':'100 ns  →  5 W')})
+}
 const views={
+ brBalance:[brBalance,285],brTube:[brTube,274],brCircuit:[brCircuit,250],brTiming:[brTiming,356],
+
  boBank:[boBank,270],boPaths:[boPaths,317],boCondense:[boCondense,245],boSteam:[boSteam,288],
 
  euEtch:[euEtch,284],euPits:[euPits,282],euJet:[euJet,263],euCell:[euCell,318],

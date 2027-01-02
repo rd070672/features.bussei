@@ -769,14 +769,16 @@
         "focus": "企業が掲げる目標、試作機の性能、第三者が確認した範囲を分けて読みます。",
         "topics": [
           "QHeの産業用ボイラ開発",
-          "米国Brillouin Energyの水素発熱装置",
+          "ブリルアン社の水素発熱管",
           "欧州のENG8とインドのHylenrが目指す熱源",
           "常温核融合の開発資金はどこから来るのか"
         ],
         "articles": [
-          "cold-fusion-industrial-boiler"
+          "cold-fusion-industrial-boiler",
+          "cold-fusion-brillouin-energy"
         ],
         "dates": [
+          "2027-01-02",
           "2027-01-02"
         ]
       },

@@ -1,0 +1,243 @@
+{
+  "summary": [
+    "ニッケルの管に短い電気信号を加えると、なぜヒーターの電力が下がるのか。",
+    "Brillouin Energy tested a nickel tube with brief electrical pulses. What does the drop in heater power measure?"
+  ],
+  "ja": [
+    "## 温度を変えずに発熱を探す",
+    "熱が出たかどうかを調べたいのに、温度計の針は動かない方がよい。米国のブリルアン・エナジーと研究機関SRIインターナショナルが、ニッケルを使った細い管の試験に採用したのは、そういう測定法だった。{paper sri}",
+    "管の内側にヒーターを入れ、温度が一定になるように電力を調節する。管の表面に短い電気信号を繰り返し加えると、温度を保つために必要なヒーターの電力が下がる。下がった分のすべてが、新しい熱源の働きというわけではない。電気信号そのものも管を温めるからだ。{paper}",
+    "たとえばヒーターの電力が40 Wから34 Wに下がり、信号が管に与えた電力は5 Wだったとしよう。差し引きで1 Wが残る。この1 Wをどう解釈するか。管を刺激する信号が一回わずか数十ナノ秒でも、その形を正確に知る必要が出てくる。",
+    "@brBalance",
+    "同社はこの管をハイドロジェン・ホット・チューブ、略してHHTと呼ぶ。装置の説明に出てくるもう一つの略称が、性能を表すCOPだ。2019年に発表された論文では、同じ管でこの値が250℃のときに1.27、400℃のときに1.00になった。どの電力とどの電力を比べた数字なのだろう。{tech paper}",
+    "## 水素に触れる金属と絶縁膜",
+    "フランシス・タンゼラらの論文に描かれた管は、一本のむき出しの金属線ではない。内側にヒーターと温度を測る熱電対があり、その外側には金属とセラミックスの層が重なる。電気を通しやすい金属同士の間に、通しにくい薄い層を挟んだ構造だ。{paper}",
+    "管を収めた容器には水素ガスを封入する。論文には、ヘリウムやアルゴンを使った試験も記されている。装置の外側にある金属の塊には、温度を一定に保った水を流して25℃に保つ。内側の管の温度を200〜600℃に設定できるのに対し、熱が逃げていく先の温度は変えないようにする。{paper}",
+    "@brTube",
+    "この状態で、金属の層の間に短い時間だけ電圧をかける。一回ずつ区切られた電気信号をパルスという。同社がQパルスと呼ぶ刺激には、数百ボルトの電圧を数十ナノ秒だけ加えるものがある。1ナノ秒は十億分の一秒だ。{tech paper}",
+    "直流で絶縁性が高い膜でも、電圧が急に変わると、膜を挟んで向かい合う金属の表面に電荷がたまる。コンデンサーと同じ働きだ。電圧を下げれば、たまっていた電荷の一部は配線を通じて戻る。このとき電流が流れたからといって、その間に電源から送り込まれたエネルギーのすべてが管の熱になったわけではない。",
+    "金属の中でも、非常に速く変化する電流は、一定の電流と同じようには流れない。電流の変化に伴う磁場の変化が、内部でその変化を妨げる向きの電場をつくる。表面に近いところに電流が偏る表皮効果だ。著者らは、パルスによってニッケルとセラミックスの境界付近に電流が集中すると考えた。{paper}",
+    "界面近くで電気抵抗による発熱が増えるだけでも、熱が出る場所は内側のヒーターと違ってくる。表面に生じた熱の一部は、内側の温度計に届く前に周囲の気体や支持部へ逃げる。冒頭の引き算を実験で成立させるには、まず二つの場所で発生した熱が温度計にどう伝わるかを調べなければならない。{paper sri}",
+    "## 低い電圧で基準をつくる",
+    "研究者らは、比較的低い電圧のパルスをたくさん加える場合と、高い電圧のパルスを間隔を空けて加える場合を比べた。一回ごとの強さが違っても、一秒間に管に与える電気エネルギーが同じになるよう、繰り返す回数などを調節する。{paper}",
+    "低い電圧の条件では、異常な発熱が無視できると仮定する。管に与える平均電力を少しずつ変え、そのたびにヒーターを何ワット弱めれば元の温度に戻るかを記録する。こうして、表面から電気で加えた熱が、内部のヒーターの何ワット分に相当するかを調べた。{paper}",
+    "例として、管に5 Wを加えてもヒーターが4 Wしか下がらなかったとする。差の1 Wはこの段階では謎の吸熱ではない。表面からの加熱が、中央の温度を保つのにどれだけ役立ったかを表す係数が、4を5で割った0.8だったと読める。",
+    "次に、電圧を高くしても管に与える電力は5 Wに保つ。刺激のない状態からヒーターの電力が5 W下がれば、今度の係数は1だ。高い電圧のときの係数を低い電圧のときの係数で割ると、1を0.8で割った1.25になる。これが論文の式3で使われた比較の仕方だ。ここで用いた電力は説明用の数字である。{paper}",
+    "=brRatio",
+    "式のHはヒーターの電力が減った量、Qはパルスから管に入った平均電力で、どちらも単位はワットだ。添字のHとLは、それぞれ高電圧と低電圧の条件を指す。左辺の比Rが1なら、管に同じ電力を入れたときに、ヒーターを弱められる量も同じという意味になる。{paper}",
+    "この比を測る利点は、表面で出た熱がヒーターの熱と同じように温度計に届かなくても、二つの条件で届く割合が変わらなければ、その影響を打ち消せることだ。たとえば、低電圧の基準を高電圧の試験の前と後の両方で測っておけば、実験中に管の表面が変わり、元に戻らなくなった場合に気づきやすい。ただし、電圧を変えると電流が集中する場所まで変わり、熱の届き方が変わるのであれば、比の変化は発熱量だけを表さなくなる。",
+    "## 250℃と400℃で変わったもの",
+    "論文の表1から、同じ六つの温度に測定値が載っている二本の管を選んだ。どちらも低い温度の方で比が1を超え、高い温度では1に近づくか、下回る。だが、同じ温度でも二本の結果はそろっていない。{paper}",
+    "@brRuns",
+    "一本目は275℃で1.40、二本目は同じ温度で1.15だった。400℃まで上げると、一本目は1.00、二本目は0.89になった。0.89という値は、高い電圧で刺激したときの方が、単位電力当たりにヒーターを弱められた量が少なかったことを示している。{paper}",
+    "仮に、ある温度を境に水素が金属の中から抜け、発熱に必要な状態が失われたと考えるなら、温度を下げて水素を入れ直したときに、元の値まで戻るかどうかが気になる。温度の低い方から順に並べた表だけからは、その変化が可逆かどうかまでは判断できない。",
+    "もう一つ見たいのは、同じ管を同じ温度に保ち、水素をほかの気体に替えたときの値だ。ここでも、気体の種類が変われば熱の伝わり方が変わる。気体を替えるたびに低い電圧で基準を取り直し、基準そのものがどれほど動いたかも示せば、水素の有無と熱の逃げやすさを分けて考えられる。{paper}",
+    "## 一回のパルスに何ジュール入ったか",
+    "ヒーターを何ワット弱めたかを正確に測っても、もう一方の電力が分からなければ比を計算できない。パルスを発生する回路の出力を読めば済みそうだが、発生器と管の間には配線や抵抗器がある。論文の回路では、電力の大部分は管の先につないだ終端抵抗で熱に変わる。{paper}",
+    "@brCircuit",
+    "終端抵抗には、高速の信号が配線の端ではね返ってくるのを抑える役目がある。また、その両端の電圧と抵抗値から、そこを流れる電流を見積もれる。研究者らは、管の入口と出口の電圧を高速のオシロスコープで記録し、二つの波形の時間のずれを小さくしてから、差を取って管にかかる電圧を求めた。{paper}",
+    "ある瞬間に管に入る電力は、その瞬間の管の両端の電圧と、管を流れる電流の積である。電圧をV、電流をI、時間をtとし、パルスの始まりから電気的な応答が収まる時刻Tまで積を足し合わせれば、一回で入った正味のエネルギーEが得られる。{scope}",
+    "=brEnergy",
+    "エネルギーが管から回路に戻る時間帯には積が負になり、その分は差し引かれる。次のパルスまでに応答が収まり、同じ波形が繰り返されるなら、得られたジュール数に一秒当たりの回数を掛ければ平均のワット数になる。{scope}",
+    "ここで一つ、時間の感覚をつかむ計算をしてみよう。100 Vの電圧と2 Aの電流が、100ナノ秒だけ同時に続く長方形の波形を仮定する。その間の電力は200 W、一回のエネルギーは20マイクロジュールだ。これを一秒に25万回繰り返すと、平均で5 Wになる。",
+    "@brTiming",
+    "もし測定器で電流の信号だけが10ナノ秒遅れて記録されると、二つの波形が重なる時間は90ナノ秒になる。積を取って得る平均電力は4.5 Wだ。実際の電気入力は変わっていないのに、記録のずれだけで0.5 W足りなく見えてしまう。これは仮想的な波形による例で、論文の装置でその遅れがあったという意味ではない。{scope}",
+    "著者らは、波形の各時刻で積を求める方法と、電圧と電流のそれぞれの実効値を掛ける方法を比べ、測定誤差の範囲で同じになったと記している。一般にこの二つが等しくなるとは限らない。先ほどの例では、一方の記録が遅れても、同じ周期全体で求めた各波形の実効値は変わらないからだ。{paper scope}",
+    "## SRIが試験した管と共同研究の範囲",
+    "SRIの最終報告書によれば、共同研究期間に両者が試験した管は合計56本で、このうち23本をSRIで、33本を企業側で調べた。二つの場所にそれぞれ二台の装置があった。企業の研究室で使った管を取り外してSRIに移し、別の装置に取り付けた試験も記録されている。{sri}",
+    "一度信号を出した管が、場所を移しても似た結果を示すなら、最初の研究室の特定の装置だけに原因を求める説明は難しくなる。一方、同じ管を持ち運ぶ試験では、ほかの研究者が材料の作製から始めて同じ状態をつくれるかは分からない。試料を移す試験と製法を移す試験では、再現できた内容が違う。",
+    "報告書の表には、300℃で3.62 W、340℃で2.71 Wなど、研究者らが反応によるものと見積もった出力が並ぶ。報告書は、数ワットの発熱を繰り返し観測したと結論した。ただし、この表は温度や刺激を変える試験に従来の解析を適用したもので、先ほどの定常状態の表と同じ測定値ではない。{sri paper}",
+    "時間とともに温度が変わると、管や周囲の金属が熱を蓄え、少し遅れて放出する。論文がこうした過程の解析に使ったモデルでは、温度差で決まる熱の流れと、各部分に蓄えられる熱を組み合わせ、最大15個のパラメーターを用いている。{paper}",
+    "モデルの精度を知るには、熱の伝わり方を決めるために使った測定とは別に、既知の電力を時間とともに変える試験を行うとよい。電力を上げた直後や切った直後にも、計算から元の入力を正しく復元できるか。定常状態のずれと、変化に追いつけないために生じるずれを見分けられる。",
+    "## どこまでを一台の装置と数えるか",
+    "SRIの報告書には、装置を熱源として読むときに欠かせない注意書きがある。温度を維持するためのヒーター電力のすべてや、パルス発生器での損失を、報告したCOPの計算に含めてはいないという説明だ。{sri}",
+    "冒頭の例で、ヒーターが34 W、管に入るパルスが5 Wなら、合わせて39 Wが管に入る。管から本当に40 Wの熱が出るとすれば、この範囲での出力と入力の比は約1.026だ。余分な1 Wだけをパルスの5 Wと比べたときの二割という数字とは、ずいぶん印象が違う。",
+    "さらに管に5 Wを届けるために発生器が電源から10 Wを取ると仮定すれば、電源側では合計44 Wになる。工場へ渡せるのが管の40 Wだけなら、その比は約0.91だ。発生器の損失を熱として回収する設計なら、そのうち何ワットが必要な温度で使えるかを測り直す必要がある。",
+    "同社は2026年5月、部材の製造、試験、高速のデータ収集を自社内で結び付けた開発体制に移ったと発表した。公表中の試験結果のページには、選び出した成績を掲載していること、より広い記録の閲覧には秘密保持契約が必要なことが記されている。2018年に終了したSRIとの契約期間の検証と、今の装置の成績は区別して読みたい。{update results tech}",
+    "温度計を動かさずに熱を探す方法は、小さな差を見つけるために考案された。その差が水素の関わる核反応に由来するかどうかを調べるには、同社が生成を想定するヘリウムなども熱と一緒に調べる必要がある。一方、熱源として工場に持ち込めるかを調べるなら、今度は管の外まで測る範囲を広げ、電源から取った電力と工場へ渡した熱を比べることになる。{model sri}"
+  ],
+  "en": [
+    "## Looking for heat at constant temperature",
+    "A thermometer that stays put can be just what you need to detect heat. Brillouin Energy in the United States and the research institute SRI International used this approach to test a narrow tube containing nickel.{paper sri}",
+    "An internal heater adjusts its power to keep the tube at a constant temperature. Brief electrical signals repeatedly applied to the surface reduce the heater power needed. Not all of that reduction represents a new heat source. The signals themselves heat the tube.{paper}",
+    "Imagine the heater dropping from 40 W to 34 W while the signals deliver 5 W to the tube. That leaves 1 W to explain. Interpreting it requires knowing the shape of signals that may last only tens of nanoseconds each.",
+    "@brBalance",
+    "The company calls the device a Hydrogen Hot Tube, or HHT. Another abbreviation in its accounts is COP, a measure of performance. A 2019 paper gives values for one tube of 1.27 at 250 °C and 1.00 at 400 °C. Which powers were being compared?{tech paper}",
+    "## Metal and insulation in contact with hydrogen",
+    "The tube depicted by Francis Tanzella and colleagues is more than a bare wire. Inside are a heater and a thermocouple. Layers of metal and ceramic surround them, with a thin poorly conducting layer between electrical conductors.{paper}",
+    "Hydrogen fills the enclosure around the tube. The paper mentions tests with helium or argon as well. Temperature-controlled water keeps an outer metal block at 25 °C. The tube can be set anywhere from 200 to 600 °C while the temperature of the heat sink is held steady.{paper}",
+    "@brTube",
+    "A voltage is applied briefly between metal layers. The individual bursts are called pulses. Some of the signals that the company calls Q pulses apply several hundred volts for tens of nanoseconds. A nanosecond is a billionth of a second.{tech paper}",
+    "Even a film that insulates well under direct current allows charge to accumulate on the facing metal surfaces as voltage changes rapidly. The structure acts as a capacitor. When voltage drops, some charge flows back through the wiring. Current flow alone does not mean all the energy supplied has turned into heat in the tube.",
+    "Rapidly changing current also takes a different path through metal than steady current. A changing magnetic field induces an electric field opposing the change in the interior. Current crowds towards the surface, the skin effect. The authors suggest that their pulses concentrate current near the nickel–ceramic interface.{paper}",
+    "Ordinary resistive heating near the interface would already put heat in a different place from the internal heater. Some surface heat escapes through gas or supports before reaching the inner sensor. The subtraction in our example requires knowing how heat from each location reaches the thermometer.{paper sri}",
+    "## Establishing a baseline at low voltage",
+    "The researchers compared frequent low-voltage pulses with less frequent high-voltage pulses. They adjusted repetition rate and other settings to give the tube the same electrical energy each second despite different energies per pulse.{paper}",
+    "They assumed anomalous heating was negligible at low voltage. They varied the mean power delivered to the tube, recording how far the heater could be turned down at each setting to restore the temperature. This calibrated electrical surface heating in terms of equivalent internal heater power.{paper}",
+    "Suppose that applying 5 W to the tube reduces heater demand by only 4 W. The remaining watt need not signal mysterious cooling. Surface heating substitutes for the central heater with a factor of four divided by five, or 0.8.",
+    "Now raise the voltage but keep the power reaching the tube at 5 W. If heater demand falls by 5 W, the new factor is one. Dividing the high-voltage factor by the low-voltage factor gives one divided by 0.8, or 1.25. This illustrates the comparison in equation 3 of the paper. These powers are hypothetical.{paper}",
+    "=brRatio",
+    "H is the decrease in heater power and Q the mean pulse power reaching the tube, both in watts. Subscripts H and L denote high and low voltage. A ratio R of one means that equal electrical power delivered to the tube displaces equal heater power in the two conditions.{paper}",
+    "The ratio can cancel a difference between surface and internal heating provided the fraction reaching the sensor stays the same in both conditions. Repeating the low-voltage calibration before and after high-voltage stimulation could reveal irreversible changes to the surface. But if voltage shifts the current distribution and changes the thermal response, the ratio no longer measures heat production alone.",
+    "## What changed between 250 and 400 °C?",
+    "We selected two tubes with entries at the same six temperatures in Table 1 of the paper. Both gave ratios above one at lower temperatures and near or below one at higher temperatures. The two tubes did not agree at each temperature.{paper}",
+    "@brRuns",
+    "At 275 °C the first tube gave 1.40 and the second 1.15. At 400 °C they gave 1.00 and 0.89. The latter value means high-voltage stimulation displaced less heater power per watt delivered than low-voltage stimulation.{paper}",
+    "Suppose hydrogen leaves the metal above a threshold temperature, removing a state required for heat production. Does the original value return when the tube cools and takes up hydrogen again? A table arranged in order of temperature cannot establish reversibility.",
+    "It would also help to change the gas while keeping the same tube at the same temperature. The gas itself affects heat transfer. Restoring the low-voltage calibration for each gas and reporting how much it shifts would help separate hydrogen-specific effects from changes in heat loss.{paper}",
+    "## How many joules reach the tube in one pulse?",
+    "Even a precise heater measurement leaves the other power in the ratio to be determined. Reading the generator output is not enough. Wiring and resistors intervene. In the reported circuit most pulse power heats a termination resistor at the far end of the tube.{paper}",
+    "@brCircuit",
+    "The resistor helps suppress reflections of fast signals from the end of the line. Its voltage and resistance also give an estimate of current. The team recorded voltages at both ends of the tube on a fast oscilloscope, minimised their relative timing offset and subtracted the traces to obtain the voltage across the tube.{paper}",
+    "Instantaneous power is the voltage across the tube multiplied by the current through it at that instant. Let voltage be V, current I and time t. Integrating their product from the start of a pulse until the electrical response has settled at time T gives the net energy E delivered in one pulse.{scope}",
+    "=brEnergy",
+    "When energy returns from the tube to the circuit, the product is negative and subtracts from the total. If each response ends before the next pulse and waveforms repeat, multiplying joules per pulse by pulses per second gives mean power in watts.{scope}",
+    "For a sense of the timing, imagine rectangular signals of 100 V and 2 A lasting 100 nanoseconds together. Power during that interval is 200 W, giving 20 microjoules per pulse. Repeated 250,000 times per second, these pulses deliver 5 W on average.",
+    "@brTiming",
+    "If just the recorded current lags by ten nanoseconds, the waveforms overlap for 90 nanoseconds. Their product now gives 4.5 W on average. A recording offset alone would make 0.5 W of unchanged electrical input appear to be missing. The example is hypothetical and does not establish a delay in the reported apparatus.{scope}",
+    "The authors report agreement within measurement error between point-by-point multiplication and multiplying the root-mean-square voltage and current. The two methods need not agree in general. In our example a delay leaves the individual root-mean-square values unchanged over a full period.{paper scope}",
+    "## What SRI tested",
+    "According to SRI’s final report, the partners tested 56 tubes during the agreement, 23 at SRI and 33 at Brillouin. Each site had two systems. The report describes a tube removed from service in the company laboratory and installed in another apparatus at SRI.{sri}",
+    "If a tube produces a similar signal after a move, an explanation specific to the first apparatus becomes less likely. Transferring the same tube cannot show whether another team can reproduce the material starting from scratch. Transferring a sample and transferring a fabrication process test different things.",
+    "The report lists estimates attributed to a reaction including 3.62 W at 300 °C and 2.71 W at 340 °C. SRI concluded that several watts of heat had appeared repeatedly. Its table applied an earlier analysis to tests with changing stimulation conditions. It is distinct from the steady-state table above.{sri paper}",
+    "As temperatures change, the tube and surrounding metal store heat and release it later. The paper’s model for these transients combines heat flows driven by temperature differences with energy storage in each component and uses up to 15 parameters.{paper}",
+    "One could test the model on a known power sequence separate from the data used to fit thermal behaviour. Can it recover the input immediately after a step up or a switch-off? That would distinguish a steady offset from errors in following a transient.",
+    "## Where does the device end?",
+    "A qualification in SRI’s report matters for anyone considering a heat source. Its COP calculation did not include all the heater power needed to maintain operating temperature or losses in the pulse generator.{sri}",
+    "Return to the opening example. A heater drawing 34 W and pulses delivering 5 W put 39 W into the tube. If the tube really delivers 40 W of heat, output divided by input at this boundary is about 1.026. That looks very different from comparing the extra watt with 5 W of pulses and getting 20%.",
+    "Suppose the generator draws 10 W to deliver 5 W. Total supply power is then 44 W. If only the 40 W from the tube reaches the factory, the ratio is about 0.91. A design that recovers generator losses would have to measure how much heat is available at a useful temperature.",
+    "In May 2026 the company described bringing manufacturing, testing and high-frequency data acquisition together in-house. Its results page presents selected highlights and says fuller records are available under a nondisclosure agreement. Verification during the SRI agreement, which ended in 2018, should be distinguished from current device performance.{update results tech}",
+    "Holding the thermometer steady helps uncover small differences. Testing the company’s proposed nuclear origin would require measurements such as helium production alongside the heat. Testing suitability for a factory calls for a wider boundary, comparing electrical power drawn from the supply with heat delivered to the user.{model sri}"
+  ],
+  "sources": {
+    "tech": [
+      "https://brillouinenergy.com/science-technology",
+      "Brillouin Energy · Science & Technology, Hydrogen Hot Tube and research agreement with SRI"
+    ],
+    "paper": [
+      "https://jcmns.org/article/72501-nanosecond-pulse-stimulation-in-the-ni-h2-system/attachment/150530.pdf",
+      "F. Tanzella, R. George and R. Godes · Nanosecond Pulse Stimulation in the Ni–H₂ System, J. Condensed Matter Nucl. Sci. 29 (2019), 202–210, Figs. 1–6, Eqs. 1–3 and Table 1"
+    ],
+    "sri": [
+      "https://www.brillouinenergy.com/wp-content/uploads/2019/04/Brillouin-SRI-Technical-Progress-Report-Final-Public-2018.pdf",
+      "SRI International · Final Progress Report, Project P21429 (2018), executive summary, Table E.1 and p. 5"
+    ],
+    "results": [
+      "https://brillouinenergy.com/test-results",
+      "Brillouin Energy · Test Results, highlights and definitions"
+    ],
+    "scope": [
+      "https://www.tek.com/en/documents/application-note/measuring-power-supply-switching-loss-oscilloscope",
+      "Tektronix · Measuring Power Supply Switching Loss with an Oscilloscope, timing errors and waveform multiplication"
+    ],
+    "model": [
+      "https://brillouinenergy.com/faq",
+      "Brillouin Energy · FAQ, proposed origin of heat"
+    ],
+    "update": [
+      "https://brillouinenergy.com/wp-content/uploads/2026/05/Brillouin-Press-Release-Greg-Knight-Exec-Chair-Final-5-6-26.pdf",
+      "Brillouin Energy · Greg Knight Joins Brillouin Energy as Executive Chairman, 6 May 2026, development platform"
+    ]
+  },
+  "figures": {
+    "brBalance": {
+      "kind": "diagram",
+      "title": [
+        "ヒーターを弱めた分を分ける",
+        "Accounting for the heater reduction"
+      ],
+      "caption": [
+        "仮想例。温度を保つのに不要になった6 Wのうち、5 Wはパルスの電力で説明できる。",
+        "In this example pulse power accounts for 5 W of the 6 W reduction."
+      ],
+      "refs": "paper"
+    },
+    "brTube": {
+      "kind": "diagram",
+      "title": [
+        "管の内部と表面を別々に温める",
+        "Two locations for heat input"
+      ],
+      "caption": [
+        "管の断面を単純化。中央はヒーター、橙は金属層、その間の白い輪は絶縁層。層の厚さは実寸比ではない。",
+        "Simplified cross section. A central heater sits inside metal layers in orange separated by insulation in white. Not to scale."
+      ],
+      "refs": "paper"
+    },
+    "brRuns": {
+      "kind": "table",
+      "args": [
+        [
+          "温度|Temp.",
+          "IPB2-33",
+          "IPB2-74"
+        ],
+        [
+          [
+            "250 °C",
+            "1.27",
+            "1.14"
+          ],
+          [
+            "275 °C",
+            "1.40",
+            "1.15"
+          ],
+          [
+            "300 °C",
+            "1.25",
+            "1.13"
+          ],
+          [
+            "325 °C",
+            "1.26",
+            "1.09"
+          ],
+          [
+            "350 °C",
+            "1.05",
+            "0.94"
+          ],
+          [
+            "400 °C",
+            "1.00",
+            "0.89"
+          ]
+        ]
+      ],
+      "title": [
+        "温度を変えたときの二本の管の応答",
+        "Two tubes at six temperatures"
+      ],
+      "caption": [
+        "論文の表1から抜粋。数値は式3の比で、電源から取った全電力に対する熱出力ではない。",
+        "Selected columns from Table 1. The ratio in equation 3 is not heat output divided by total supply power."
+      ],
+      "refs": "paper"
+    },
+    "brCircuit": {
+      "kind": "diagram",
+      "title": [
+        "管の両端で電圧を測る",
+        "Measuring both ends of the tube"
+      ],
+      "caption": [
+        "信号経路を簡略化した。終端抵抗にかかる電圧から電流を、二つの測定点の電位差から管の電圧を求める。",
+        "Simplified signal path. The termination voltage gives current; the difference between the two readings gives the tube voltage."
+      ],
+      "refs": "paper"
+    },
+    "brTiming": {
+      "kind": "diagram",
+      "title": [
+        "記録がずれると重なりが減る",
+        "A timing offset reduces overlap"
+      ],
+      "caption": [
+        "長方形のパルスによる計算例。薄い背景の幅は電圧と電流が同時にゼロでない時間を示す。",
+        "Illustrative rectangular pulses. Shading marks the interval when voltage and current are both nonzero."
+      ],
+      "refs": "scope"
+    }
+  }
+}

@@ -973,5 +973,10 @@
     ["fig-boPaths","水素を燃やすボイラと、金属に取り込む方式では熱源が異なる。","A hydrogen burner and a hydrogen-loaded metal use different heat sources."],
     ["fig-boScale","一本の目標出力を25倍すると、相当蒸発量は毎時約957 kgになる。","The combined target corresponds to about 957 kg/h of equivalent evaporation."],
     ["fig-boSteam","同じ熱出力でも、給水温度と蒸気の圧力で蒸発量が変わる。","Steam production depends on feed temperature and pressure at a given power."]
+  ],
+  "cold-fusion/brillouin-energy": [
+    ["fig-brBalance","管に加える電気信号自体も、温度を保つヒーターの負担を減らす。","Pulse heating itself reduces demand on the heater."],
+    ["fig-brRuns","同じ温度でも、二本の管でパルスを加えたときの応答は異なる。","Two tubes responded differently at the same temperature."],
+    ["fig-brTiming","電圧と電流を記録する時刻がずれると、電力の計算が狂う。","A timing offset can bias the measured power."]
   ]
 }

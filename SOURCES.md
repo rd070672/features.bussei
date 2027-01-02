@@ -2620,3 +2620,15 @@ EU掲載の自己報告を原著の図6・7と照合。穴は処理後の残存�
 - [NISTIR 5078 · Saturation properties by temperature, Table 1, 20 °C](<https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf#page=1>)
 
 モジュールの目標値と燃焼機の既存仕様を区別。相当蒸発量・乾き度・伝熱面積・高位換算は独自試算。
+
+## 第8回 第8章　ブリルアン社の水素発熱管（2027-01-02確認）
+
+- [Brillouin Energy · Science & Technology, Hydrogen Hot Tube and research agreement with SRI](<https://brillouinenergy.com/science-technology>)
+- [F. Tanzella, R. George and R. Godes · Nanosecond Pulse Stimulation in the Ni–H₂ System, J. Condensed Matter Nucl. Sci. 29 (2019), 202–210, Figs. 1–6, Eqs. 1–3 and Table 1](<https://jcmns.org/article/72501-nanosecond-pulse-stimulation-in-the-ni-h2-system/attachment/150530.pdf>)
+- [SRI International · Final Progress Report, Project P21429 (2018), executive summary, Table E.1 and p. 5](<https://www.brillouinenergy.com/wp-content/uploads/2019/04/Brillouin-SRI-Technical-Progress-Report-Final-Public-2018.pdf>)
+- [Brillouin Energy · Test Results, highlights and definitions](<https://brillouinenergy.com/test-results>)
+- [Tektronix · Measuring Power Supply Switching Loss with an Oscilloscope, timing errors and waveform multiplication](<https://www.tek.com/en/documents/application-note/measuring-power-supply-switching-loss-oscilloscope>)
+- [Brillouin Energy · FAQ, proposed origin of heat](<https://brillouinenergy.com/faq>)
+- [Brillouin Energy · Greg Knight Joins Brillouin Energy as Executive Chairman, 6 May 2026, development platform](<https://brillouinenergy.com/wp-content/uploads/2026/05/Brillouin-Press-Release-Greg-Knight-Exec-Chair-Final-5-6-26.pdf>)
+
+SRI最終報告の表E.1と2019年の定常測定の表1を区別。論文式3の比をRとした。時刻ずれと装置境界の数値は仮想例。

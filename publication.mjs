@@ -20,7 +20,7 @@ const resources=[
   ['ai-discovery/atomic-order','tools','/tools/mae','結晶磁気異方性の計算','Calculating Magnetocrystalline Anisotropy'],
   ['memory/spike-timing memory/feram memory/ferroelectric-hafnia memory/dram industry/dielectric-layers','tools','/tools/crystal','結晶構造Viewer','Crystal Structure Viewer'],
   ['cold-fusion/nanocomposite-heat cold-fusion/nano-interfaces cold-fusion/hydrogen-traps industry/cofiring','notes','/exp/tem','透過型電子顕微鏡（TEM）の基礎','Transmission Electron Microscopy'],
-  ['cold-fusion/industrial-boiler cold-fusion/quantum-hydrogen cold-fusion/multilayer-heat cold-fusion/phonon-coupling cold-fusion/quantum-diffusion industry/aluminium-nitride','notes','/calc/phonon','フォノン物性の基礎','Phonon Properties'],
+  ['cold-fusion/brillouin-energy cold-fusion/industrial-boiler cold-fusion/quantum-hydrogen cold-fusion/multilayer-heat cold-fusion/phonon-coupling cold-fusion/quantum-diffusion industry/aluminium-nitride','notes','/calc/phonon','フォノン物性の基礎','Phonon Properties'],
   ['ai-discovery/polymorphs','ai','/generation','結晶構造生成AIの比較','Crystal Generation Benchmarks'],
   ['ai-discovery/polymorphs ai-discovery/structure-match','notes','/data/crystal-screening','結晶構造生成AIの比較と材料候補の検証','Crystal Structure Generation and Validation'],
   ['ai-discovery/synthesizability','ai','/equilibrium','有限温度の相平衡','Finite-Temperature Phase Equilibria'],

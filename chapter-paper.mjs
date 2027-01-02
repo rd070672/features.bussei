@@ -22,6 +22,9 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ brRatio:i('R')+eq+frac(frac(sub('H','H'),sub('Q','H')),frac(sub('H','L'),sub('Q','L'))),
+ brEnergy:i('E')+eq+'<msubsup>'+o('∫')+n(0)+T+'</msubsup>'+i('V')+br(i('t'))+i('I')+br(i('t'))+i('d')+i('t'),
+
  boRate:i('G')+eq+frac(n(3600)+i('P'),n(2257)),
 
  euD:i('d')+eq+br(sub('V','t')+minus+sub('V','b'))+i('t'),
