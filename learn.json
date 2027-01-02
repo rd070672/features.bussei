@@ -978,5 +978,10 @@
     ["fig-brBalance","管に加える電気信号自体も、温度を保つヒーターの負担を減らす。","Pulse heating itself reduces demand on the heater."],
     ["fig-brRuns","同じ温度でも、二本の管でパルスを加えたときの応答は異なる。","Two tubes responded differently at the same temperature."],
     ["fig-brTiming","電圧と電流を記録する時刻がずれると、電力の計算が狂う。","A timing offset can bias the measured power."]
+  ],
+  "cold-fusion/eng8-hylenr": [
+    ["fig-ehDuct","熱風が運ぶ熱を知るには、温度と同じ場所で風速も測りたい。","Air speed and temperature should be measured together."],
+    ["fig-ehArea","空気を温めるのに必要な熱は、温度ごとの比熱を足して求める。","The area under the heat capacity curve gives the enthalpy change."],
+    ["fig-ehControl","触媒と封入ガスを同時に替えると、それぞれの効果を分けにくい。","Changing catalyst and gas together confounds their effects."]
   ]
 }

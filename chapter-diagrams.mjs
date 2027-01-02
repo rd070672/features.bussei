@@ -2671,7 +2671,24 @@ function brTiming(c){
  return label(215,y-29,j?c('電流の記録が10 ns遅れる','Current trace delayed by 10 ns'):c('同時に記録','Aligned traces'))+
  box(83+j*27,y-12,270-j*27,91,pale,0)+label(26,y+9,'V')+label(26,y+61,'I',sea)+path('M44 '+(y+19)+'H83v-30h270v30H404',navy,3)+path('M44 '+(y+72)+'H'+(83+j*27)+'v-30h270v30H404',sea,3)+label(216,y+102,j?'90 ns  →  4.5 W':'100 ns  →  5 W')})
 }
+function ehDuct(c){
+ return series(2,j=>{const y=43+j*148
+ return label(91,y-12,j?'3 : 1':'1 : 3')+box(14,y,220,40,pale,0)+box(14,y+41,220,40,pale,0)+
+ series(2,k=>label(61,y+25+k*41,k?'214.9 °C':'384.5 °C',k?sea:warm)+series(k===j?1:3,l=>{const h=y+41*k+(k===j?20:9+l*11);return arrow(114,h,227,h,k?sea:warm,2)}))+
+ path('M234 '+y+'l54 32h117m-171 49l54 -32h117',navy)+label(348,y+26,j?'342.1 °C':'257.3 °C',navy,20)+arrow(299,y+41,389,y+41,navy)})
+}
+function ehArea(c){
+ const cp=[1.01252,1.01411,1.01602,1.01829,1.02091,1.02391,1.02730,1.03109,1.03530,1.03957,1.04415,1.04906]
+ return label(214,25,'cₚ   [kJ/(kg·K)]')+series(12,j=>{const h=155*cp[j];return box(69+27*j,217-h,26,h,pale,0)+line(69+27*j,217-h,95+27*j,217-h,sea,3)})+
+ arrow(68,217,68,38)+arrow(68,217,414,217)+label(38,66,'1.0')+label(48,221,'0')+label(106,244,'307.15 K')+label(358,244,'572.85 K')+label(227,143,'Δh ≈ 273 kJ/kg',navy,21)+label(227,177,c('面積の合計','Total area'),sea)
+}
+function ehControl(c){
+ return label(144,28,c('触媒なし','No catalyst'))+label(320,28,c('触媒あり','With catalyst'))+series(4,j=>{const x=74+175*(j%2),y=50+124*Math.floor(j/2)
+ return (j%2?'':label(40,y+57,j?'H₂':'Ar',navy,20))+box(x,y,141,102,pale,15)+series(12,k=>{const X=x+18+34*(k%4),Y=y+16+22*Math.floor(k/4);return j<2?dot(X,Y,6,purple):dot(X-4,Y,5,sea)+dot(X+5,Y,5,sea)})+box(x+11,y+81,119,9,navy,0)+(j%2?series(10,k=>dot(x+17+12*k,y+77,5,warm)):'')})
+}
 const views={
+ ehDuct:[ehDuct,296],ehArea:[ehArea,265],ehControl:[ehControl,294],
+
  brBalance:[brBalance,285],brTube:[brTube,274],brCircuit:[brCircuit,250],brTiming:[brTiming,356],
 
  boBank:[boBank,270],boPaths:[boPaths,317],boCondense:[boCondense,245],boSteam:[boSteam,288],

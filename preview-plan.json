@@ -770,14 +770,16 @@
         "topics": [
           "QHeの産業用ボイラ開発",
           "ブリルアン社の水素発熱管",
-          "欧州のENG8とインドのHylenrが目指す熱源",
+          "ENG8とHylenrの熱源開発",
           "常温核融合の開発資金はどこから来るのか"
         ],
         "articles": [
           "cold-fusion-industrial-boiler",
-          "cold-fusion-brillouin-energy"
+          "cold-fusion-brillouin-energy",
+          "cold-fusion-eng8-hylenr"
         ],
         "dates": [
+          "2027-01-02",
           "2027-01-02",
           "2027-01-02"
         ]

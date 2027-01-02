@@ -1,0 +1,227 @@
+{
+  "summary": [
+    "ENG8の熱風試験とHylenrの反応器を例に、温度の記録から発熱量を求める条件を考える。",
+    "What can temperature readings tell us about heat output? A hot-air test at ENG8 and control experiments reported by Hylenr offer two examples."
+  ],
+  "ja": [
+    "## 出口の温度計が二つある",
+    "熱風を送り出す装置の出口に、温度計が二つある。一方の指示は384.5℃、もう一方は214.9℃。平均を取れば299.7℃だ。この装置は、300℃の熱風を送り出していると言ってよいだろうか。{iep}",
+    "これは架空の設問ではない。ポルトガルで開発が進むENG8の装置、エナジーセル（EnergiCell）について、同国の電気技術機関IEPがまとめた試験報告書の表に出てくる数値だ。入口の空気は34℃だった。空気がどれほど温まったかを知りたいとき、出口の二つの値をどう使えばよいのか。{iep test}",
+    "一方、インドのHylenrは、米国の大学で比較試験を行い、同じ電力を加えても自社の反応器は対照の装置より高温になったと報告している。こちらで比べたのは、二つの装置の温度である。{hy}",
+    "二社はともに、低エネルギー核反応を利用した熱源の開発を掲げている。公表資料には、電気で与えたエネルギーに対して何倍の熱が取り出せたかを表す数字も並ぶ。その数字を左右するのは、温度計そのものの精度だけではない。温度計のそばを何がどれだけ通り過ぎたかが大切になる。{hy test eng}",
+    "## 空気の流れる速さが違ったら",
+    "ダクトの断面を二つに分け、片側に熱い空気、反対側にそれほど熱くない空気が流れていると考えよう。毎秒通り過ぎる空気の質量が両側で同じで、空気1 kgの温度を1℃上げるのに必要な熱も等しければ、二つの温度の平均を使ってよい。",
+    "もし全体の四分の三の空気が低温側を流れ、残りの四分の一だけが高温側を流れていたらどうなるか。温度の低い方に三倍の重みをつけて計算すると、混ぜた後の温度は257.3℃になる。逆に、高温側を四分の三が通れば342.1℃になる。どちらも二つの温度計の読みは変わらない。{iep}",
+    "@ehDuct",
+    "入口の34℃から何度上がったかで比べると、単純平均では265.7℃、低温側の流量が大きい例では223.3℃だ。同じ量の空気が流れていても、熱の見積もりが単純平均の場合より約16％小さくなる。高温側の流量が大きい例では、反対に約16％大きくなる。{iep}",
+    "これは流量の偏りの影響を考えるための計算で、実際に四分の三がどちらかに偏っていたという測定結果ではない。報告書の二点の温度だけでは、どの程度の偏りがあったかを決められない。{iep}",
+    "空気の速さを測っても、まだひと手間ある。熱い空気は膨張するため、同じ体積に含まれる分子の数は少ない。圧力が同じで理想気体とみなせば、密度は絶対温度に反比例する。二点の温度を絶対温度に直すと約658 Kと488 Kで、高温側の密度は低温側の約74％になる。同じ面積を同じ速さで通っても、運ばれる空気の質量は等しくない。{iep}",
+    "このため、出口の断面を細かく分け、温度と風速を同じ場所で測って各部分の質量流量を求める方法が考えられる。別の方法は、よく混ざるだけの長さを持つ配管を設け、断面内で温度がそろったことを確かめることだ。配管を延ばすと今度は途中で逃げる熱も増えるから、外壁の断熱も必要になる。",
+    "## 比熱の取り違えで変わった発表値",
+    "エナジーセルには、気体の中で放電する方式や、水の中で放電する方式がある。強い電場の下で電子とイオンを含むプラズマをつくり、そこで核反応を促せるというのがENG8の説明だ。冒頭の試験で温度を測ったのは、装置を通る空気だった。{eng iep}",
+    "2023年8月の試験について同社は、翌月、熱出力と電気入力の比を6.4から2.4に下方修正したと発表した。理由として挙げたのは空気の熱容量の取り違えである。現在同社が掲載している試験の紹介と、後にまとめた検証の年表にも2.4とある。{rev test timeline}",
+    "比熱を変えるとなぜ大きな違いが生じるのかを、公開されている旧版の報告書の写しで検討してみよう。ここでは全試験の平均ではなく、計算例として載っている試験Aの四回目の測定だけを使う。実施者はエナジーネットIQで、報告書にはIEPが測定への立ち会いを委託されたとある。{iep}",
+    "@ehOld",
+    "入口の比熱には約1.03、出口には約1.92という値が使われた。単位は、kJ/(kg·K)で、空気1 kgの温度を1 K上げるのに必要な熱を表す。圧力を一定にして温める場合の値なので、定圧比熱という。温度とともに変わる量だが、300℃程度まで温めると二倍近くに増えるのだろうか。{iep}",
+    "ここでは空気を、分子の個数で窒素79％、酸素21％の混合気体とみなし、米国国立標準技術研究所が公開する気体の比熱の式を使ってみる。入口の307.15 Kでは約1.01、出口の平均温度572.85 Kでは約1.05になる。水蒸気やアルゴンを省いた近似値だが、旧版の出口の値とは大きく違う。{n o iep}",
+    "## 温度差を小さく刻んで熱を足す",
+    "もう一つ確かめたいのは、温度によって変わる比熱をどこで使うかだ。水や空気を温めるのに要る熱は、温度差が小さければ、比熱に温度差と質量を掛けて求められる。では、入口と出口で比熱が違うときにはどうするか。",
+    "温度を1 K上げるたびに、そのときの比熱で必要な熱を計算し、順に足せばよい。この刻みを限りなく細かくしたものが次の積分だ。圧力がほぼ一定で、途中で組成が変わらない気体を考える。入口と出口の絶対温度をそれぞれT₁とT₂、温度Tでの定圧比熱をcₚとする。左辺のΔhは気体1 kg当たりのエンタルピーの増加量である。{n o}",
+    "=ehInt",
+    "@ehArea",
+    "窒素と酸素の混合気体で、先ほどの二つの温度の間を積分すると、1 kg当たり約273 kJになる。窒素については、公開されている式の係数が500 Kを境に切り替わるので、そこで計算を分けた。区間全体の平均の比熱に直すと約1.028 kJ/kg/Kだ。{n o}",
+    "一方、旧版の式1に、表の入口と出口の比熱と絶対温度をそのまま代入してみる。出口で1.919048に572.85を掛け、入口で1.028953に307.15を掛けて、その差を取る。結果は約783 kJ/kgになる。{iep}",
+    "この式で各温度の比熱にそのまま温度を掛けても、一般にはそれまでに加えた熱の合計にはならない。その温度での比熱は、そこからさらに温度を上げるのに要る熱を表すからだ。グラフで言えば、ある点の高さと、そこまでの曲線の下の面積を区別する必要がある。{n o}",
+    "試算した273と旧版の783の比を、会社が発表した訂正前の値に掛けて、訂正後の成績を復元することはできない。選んだのは一回分の計算例で、出口の温度に単純平均を使い、水蒸気も含めなかった。ここで確かめられたのは、同じ温度の記録を使っても、物性値の選び方と扱い方で熱の見積もりが大きく変わることだ。{iep rev}",
+    "## 電源の手前と後ろでも比が変わる",
+    "旧版の同じ表には、交流側で0.760 kW、直流側で0.523 kWという二つの電力が載っている。装置を動かすために、電源が交流を直流に変換している。差の約0.24 kWは、電源を含めるかどうかで入力の集計が変わる分だ。{iep}",
+    "仮に装置から有用な熱を1 kW取り出したなら、直流側の電力で割ると約1.91、交流側で割ると約1.32になる。同じ熱を取り出しても、工場の受電側で考えるか、放電する部分だけで考えるかで違う。ここでの1 kWは説明のために置いた数字で、訂正後の出力ではない。",
+    "ENG8が2026年3月に示した開発計画では、熱や蒸気をつくる場合の比として7〜10という数字が登場する。8月には、ポルトガルのアベイロにある陶磁器工場での試験計画を発表した。既存のガスバーナが供給しているのは600〜1250℃の熱風だと説明している。{plan trial}",
+    "これは工場で置き換えたい熱源の温度であって、冒頭の試験で測った出口温度ではない。陶磁器の製造工程に必要なのは、決められた温度の空気を必要な量だけ送り続けることだ。工場の運転記録が公表されたときには、熱風の温度分布と流量、送風機や電源を含む電力量を、同じ時間にわたって比べたい。{trial}",
+    "## 金属の網を使ったインドの反応器",
+    "Hylenrの開発資料には、金属の網や発泡体、箔の表面にめっきを施し、試験の前後に電子顕微鏡で観察するとある。装置の中を流れる気体や液体を温め、空気、水、油などが運び出した熱から出力を求める。温度を測る場所が、反応器本体の場合と、熱を受け取る流体の場合とで違う点に注意したい。{hy}",
+    "同社が自社の研究室で得たとする最大の熱出力は電気入力の二倍である。一方、2025年8月にインドのボイラ会社で行った四回の比較試験については、同社の報告で約1.3倍とされている。最大値と別の場所での試験値を、同じ装置での平均とばらつきのように扱うことはできない。{hy}",
+    "2026年4月に米国のテキサスA&M大学で行ったという試験で、同社が紹介しているのは、同じ電力で反応器が対照より高温になったという結果だ。対照には触媒がなく、アルゴンが封入されていた。この比較では、触媒と封入ガスの二つが一緒に変わっている。{hy}",
+    "@ehControl",
+    "二つの違いを分けるには、たとえば同じアルゴンの中で触媒の有無だけを変えた組を用意する。次に、水素を入れた状態でも同じ比較をする。水素があるときだけ触媒による差が大きくなれば、水素と表面の組み合わせが効いている可能性が出てくる。図の四つの条件は、このために考えた比較案だ。",
+    "ただし、水素とアルゴンでは熱の伝わり方が違う。表面にめっきをすれば、赤外線として熱を放つ割合も変わりうる。反応器が高温になった原因が、熱の発生が増えたためなのか、それとも同じ熱が逃げにくくなったためなのかを、本体の温度だけで決めることはできない。",
+    "そこで、外側を流れる水の量と温度上昇を測る。仮に毎秒10 gの水を流し、入口に比べて出口が3℃高くなったとする。室温付近の水の比熱を約4.18 J/(g·K)とすると、水が運ぶ熱は毎秒約125 J、つまり125 Wだ。もし温度差に0.2℃のずれがあると、結果は約8 W動く。{water}",
+    "この規模の温度差を調べるなら、二本の温度計を同じ水に浸して読みの違いを記録しておく。さらに入口と出口で温度計を入れ替えて測ると、いつも同じ一本が高く出る場合に、誤差の向きが反転する。配管に沿って外から熱が入っている場合には、温度計を入れ替えてもその影響は消えない。反応器を既知の電力で温める電熱器に置き換えるのは、この二つを見分ける一つの方法になる。",
+    "## 五日間に約250カウントという記録",
+    "同社によると、テキサスでの試験では、約100 Wで運転する反応器の近くに放射線検出器も置いた。五日間に中性子検出器が記録した数は約250で、通常の背景と違いがなかったという。ここでいう250は、反応器から飛び出した中性子の数ではない。{hy}",
+    "背景の放射線も一個ずつ不規則にやって来る。仮に、独立に一定の頻度で粒子が到来するポアソン分布に従い、平均の計数が250なら、標準偏差はその平方根の約16個になる。試料を置いた五日間と、別に背景を測った五日間の平均がどちらも250なら、二つの差の標準偏差は500の平方根、約22個だ。{stats}",
+    "これは背景の測定時間も同じと仮定した例で、同社の測定の検出限界を計算したものではない。実際の背景を何時間測ったか、どのエネルギーの中性子にどれだけ感度があったかを知らなければ、反応器からの放出率に数値で上限を付けることはできない。{hy stats}",
+    "Hylenrは、2026年12月に暖房機タパスの初号機をインド陸軍に納入し、野外試験に入ったと説明している。同じサイトには、複数の反応器の熱量測定や、同社と関係のない研究室での追試が今後の課題として挙げられている。機器を試験先へ届けることと、発熱機構を明らかにすることは、別々に進んでいる。{hy}",
+    "陶磁器工場の熱風にも、寒冷地で使う暖房機にも、温度計の値だけでは見えない部分がある。どれだけの空気や水がその温度になったか。比較した装置では何が違っていたか。二社の発表を読み比べるときには、まず温度計の置かれた場所を図に描いてみると、性能を判断するためにもう一つ知りたい測定量が見えてくる。"
+  ],
+  "en": [
+    "## Two thermometers at one outlet",
+    "One thermometer at a hot-air outlet reads 384.5 °C and the other 214.9 °C. Their average is 299.7 °C. Is it fair to say the device delivers air at 300 °C?{iep}",
+    "The numbers are real. They appear in a test report by the Portuguese electrical institute IEP on the EnergiCell, a device being developed in Portugal by ENG8. Inlet air was at 34 °C. How should the two outlet readings be used to calculate the heat gained by the air?{iep test}",
+    "Meanwhile Hylenr of India describes a comparison at a US university. Its reactor ran hotter than a control at the same electrical input. This time it was the temperatures of two devices that were compared.{hy}",
+    "Both companies aim to develop heat sources based on low-energy nuclear reactions. They publish ratios of heat delivered to electrical energy supplied. Those ratios depend on more than thermometer accuracy. What passed the sensor, and how much of it, matters too.{hy test eng}",
+    "## What if air flows faster on one side?",
+    "Divide the duct into a hot side and a cooler side. The simple average works if equal masses of air pass each side per second and a kilogram of either stream requires the same amount of heat for a one-degree temperature rise.",
+    "What if three quarters of the mass travels on the cool side and only a quarter on the hot side? Giving the cooler temperature three times the weight yields a mixed temperature of 257.3 °C. Reverse the split and the result is 342.1 °C. Neither thermometer reading has changed.{iep}",
+    "@ehDuct",
+    "Relative to the 34 °C inlet, the simple mean gives a rise of 265.7 °C. The example with greater flow on the cooler side gives 223.3 °C. At the same total mass flow the estimated heat falls by about 16%. Greater flow on the hot side raises the estimate by about 16%.{iep}",
+    "These calculations illustrate sensitivity to flow distribution. They do not establish that three quarters of the air actually passed on either side. Two temperature readings cannot determine the split.{iep}",
+    "Even measuring velocity leaves another step. Hot air expands, so the same volume contains fewer molecules. At equal pressure, ideal gas density varies inversely with absolute temperature. At about 658 and 488 K, the hot side has about 74% of the density of the cooler side. Equal areas and speeds do not give equal mass flows.{iep}",
+    "One option is to divide the outlet into small regions and measure temperature and velocity together to calculate each mass flow. Another is to provide enough duct length for mixing and verify uniform temperature across the section. Extra duct length adds heat loss and makes insulation important.",
+    "## A heat capacity correction changes the announced result",
+    "ENG8 describes EnergiCells with discharges in gases or water. It proposes that plasma containing electrons and ions in a strong electric field promotes nuclear reactions. In the test above it was air flowing through the device that was measured.{eng iep}",
+    "The month after its August 2023 test, ENG8 announced a downward revision of the thermal output to electrical input ratio from 6.4 to 2.4. It attributed the change to an incorrect heat capacity for air. The company’s test summary and a later timeline both give 2.4.{rev test timeline}",
+    "To see why heat capacity matters so much, consider an archived copy of the earlier report. We use a single worked example, the fourth measurement of test A, not the mean of the whole campaign. The report describes IEP as contracted to witness measurements in tests carried out by EnergyNetIQ.{iep}",
+    "@ehOld",
+    "The example used about 1.03 at the inlet and 1.92 at the outlet. The units are kilojoules needed to heat one kilogram of air by one kelvin. The pressure is held constant, hence the term specific heat at constant pressure. The value varies with temperature, but does it nearly double by 300 °C?{iep}",
+    "Model air as 79% nitrogen and 21% oxygen by molecule count. Heat capacity equations published by the US National Institute of Standards and Technology give about 1.01 at the inlet temperature of 307.15 K and 1.05 at the mean outlet temperature of 572.85 K. The approximation omits water vapour and argon, but differs markedly from the earlier outlet value.{n o iep}",
+    "## Adding up heat over small temperature steps",
+    "Where should a changing heat capacity enter the calculation? Over a small temperature interval we can multiply specific heat by temperature rise and mass. What if the inlet and outlet values differ?",
+    "For each one-kelvin rise, calculate the required heat at that temperature and add the increments. In the limit of infinitely small steps this becomes an integral. Assume nearly constant pressure and unchanged composition. T₁ and T₂ denote absolute inlet and outlet temperatures and cₚ is the specific heat at temperature T. The change in enthalpy per kilogram is Δh.{n o}",
+    "=ehInt",
+    "@ehArea",
+    "Integrating between those temperatures gives about 273 kJ per kilogram for the nitrogen–oxygen mixture. We split the nitrogen calculation at 500 K, where the published coefficients change. The mean specific heat across the interval is about 1.028 kJ per kilogram per kelvin.{n o}",
+    "Now substitute the listed values into equation 1 of the earlier report. Multiply 1.919048 by 572.85 at the outlet and subtract 1.028953 times 307.15 at the inlet. The result is about 783 kJ/kg.{iep}",
+    "Multiplying the local specific heat by temperature does not generally give the total heat supplied to reach that point. The local value describes the next small temperature increment. On a graph, the height at one point is different from the area under the curve up to that point.{n o}",
+    "We cannot reconstruct the company’s revised result simply by multiplying the original ratio by 273 divided by 783. We chose one measurement, used an unweighted outlet mean and omitted water vapour. What we can establish is how strongly the choice and use of material properties affect a heat estimate for the very same temperature record.{iep rev}",
+    "## Measuring upstream and downstream of a power supply",
+    "The same table gives two powers: 0.760 kW on the AC side and 0.523 kW on the DC side. The supply converts AC to DC. Whether it is included in the accounting changes the input by about 0.24 kW.{iep}",
+    "For a hypothetical 1 kW of useful heat, the ratio would be about 1.91 relative to DC and 1.32 relative to AC. Heat is unchanged; the comparison moves from the discharge device to the factory supply. The illustrative kilowatt is not a corrected output measurement.",
+    "In March 2026 ENG8 described ratios of 7 to 10 for heat or steam in its development plans. In August it announced plans for a trial at a ceramics plant in Aveiro, Portugal. The company said the existing gas burners delivered air at 600 to 1,250 °C.{plan trial}",
+    "Those temperatures describe the source to be replaced, not the outlet in our opening example. Ceramics production needs a sustained flow at the specified temperature. A useful plant record would compare temperature profiles, mass flow and electricity consumption including blowers and power supplies over the same period.{trial}",
+    "## The Indian reactor and its metal mesh",
+    "Hylenr describes plating metal mesh, foam and foil and using electron microscopy before and after testing. It measures heat carried away by air, water or oil. The reactor body and the fluid receiving heat are different places to measure temperature.{hy}",
+    "The company reports a maximum of twice the electrical input as heat in its own laboratory. It reports about 1.3 in a series of four comparisons at an Indian boiler company in August 2025. A maximum and a result from another facility are not a mean and spread for one device.{hy}",
+    "For an April 2026 test at Texas A&M University the company describes a hotter reactor at the same electrical input. The control had no catalyst and was filled with argon. Two variables changed together: catalyst and gas.{hy}",
+    "@ehControl",
+    "One way to separate the two is to compare devices with and without catalyst in argon and repeat the pair in hydrogen. A larger catalyst effect only in hydrogen would point to an interaction between hydrogen and the surface. These four conditions are a proposed test.",
+    "But hydrogen and argon transfer heat differently. Plating may also change how efficiently a surface radiates infrared energy. Body temperature alone cannot tell us whether more heat was produced or the same heat escaped more slowly.",
+    "Consider measuring the mass flow and temperature rise of cooling water instead. Suppose 10 g per second passes through and warms by 3 °C. With a specific heat near room temperature of about 4.18 J per gram per kelvin, the water carries away about 125 J per second, or 125 W. An offset of 0.2 °C in the temperature difference shifts the result by about 8 W.{water}",
+    "At this scale it helps to put both sensors in the same water and record their difference. Swapping inlet and outlet sensors reverses the sign of a consistent offset in one instrument. It does not remove heat entering through pipes from outside. Replacing the reactor with an electric heater of known power can help distinguish these effects.",
+    "## About 250 counts in five days",
+    "Hylenr says radiation detectors were also placed near reactors running at about 100 W in Texas. The neutron detector registered about 250 counts in five days, reportedly indistinguishable from normal background. Those 250 counts are not the number of neutrons emitted by a reactor.{hy}",
+    "Background events also occur at irregular intervals. Under a Poisson model with independent arrivals at a constant rate, a mean of 250 gives a standard deviation of about 16, the square root of 250. For separate five-day sample and background runs each with mean 250, the difference has a standard deviation of about 22, the square root of 500.{stats}",
+    "This example assumes equal observation times. It is not a detection limit for the company’s test. A numerical upper bound on the emission rate would require the actual background exposure and neutron detection efficiency as a function of energy.{hy stats}",
+    "Hylenr says it delivered its first TAPAS heater to the Indian Army in December 2026 for field testing. On the same site the company identifies calorimetry on multiple reactors and replication by unaffiliated laboratories as work still needed. Delivering equipment for tests and identifying the source of heat proceed separately.{hy}",
+    "Neither a hot-air supply for ceramics nor a heater in a cold environment can be assessed from temperature alone. How much air or water reached that temperature? What differed between device and control? Drawing the thermometer locations in each company’s test often reveals the next quantity needed to judge performance."
+  ],
+  "sources": {
+    "test": [
+      "https://eng8.energy/independent-validation-of-energicell-by-iep-2/",
+      "ENG8 · Independent validation of EnergiCell by IEP, company summary of August 2023 tests"
+    ],
+    "hy": [
+      "https://hylenr.com/",
+      "Hylenr · Check us, evidence, controls, test chronology and TAPAS field testing"
+    ],
+    "eng": [
+      "https://eng8.energy/faq/",
+      "ENG8 · Frequently asked questions, Gas and Water EnergiCell"
+    ],
+    "iep": [
+      "https://www.lenr-forum.com/attachment/25799-iep-report-117-augst-2023-signed-pdf/",
+      "Instituto Electrotécnico Português · Relatório 117-2023, pp. 4–7, original version, archived copy"
+    ],
+    "rev": [
+      "https://www.lenr-forum.com/attachment/25800-eng8-energicell-q-value-revised-down-pdf/",
+      "A. Aftab · ENG8 EnergiCell Q Value Revised Down, 21 September 2023, archived company notice"
+    ],
+    "timeline": [
+      "https://eng8.energy/wp-content/uploads/2024/12/EnergiCell-Validations-Timeline2.pdf",
+      "ENG8 · Validation & Testing timeline, August 2023 entry"
+    ],
+    "n": [
+      "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Mask=1",
+      "NIST Chemistry WebBook · Nitrogen, Shomate coefficients at 100–500 and 500–2000 K"
+    ],
+    "o": [
+      "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1",
+      "NIST Chemistry WebBook · Oxygen, Shomate coefficients at 100–700 K"
+    ],
+    "stats": [
+      "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-statistics.pdf#page=31",
+      "Particle Data Group · Statistics (2025), Poisson confidence limits"
+    ],
+    "plan": [
+      "https://eng8.energy/eng8-advances-energicell-lenr-technology-from-lab-trl-4-industrial-prototyping-trl-7/",
+      "ENG8 · Industrial prototyping and energy targets, 21 March 2026"
+    ],
+    "trial": [
+      "https://eng8.energy/eng8-selected-for-tech-foundry-portugal-as-first-industrial-trial-begins/",
+      "ENG8 · Tech Foundry Portugal and proposed industrial trial, 27 August 2026"
+    ],
+    "water": [
+      "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf#page=1",
+      "NISTIR 5078 · Saturation properties by temperature, Table 1, 20 °C"
+    ]
+  },
+  "figures": {
+    "ehDuct": {
+      "kind": "diagram",
+      "title": [
+        "同じ温度、異なる流量",
+        "Same temperatures, different flows"
+      ],
+      "caption": [
+        "矢印一本が同じ質量流量を表す。二つの流れの比熱を等しいと仮定した混合温度で、実測値ではない。",
+        "Each arrow carries the same mass per second. Mixed temperatures assume equal specific heat and are not measured values."
+      ],
+      "refs": "iep"
+    },
+    "ehOld": {
+      "kind": "table",
+      "args": [
+        [
+          "場所|Location",
+          "温度|Temperature",
+          "比熱|Specific heat"
+        ],
+        [
+          [
+            "入口|Inlet",
+            "307.15 K",
+            "1.028953"
+          ],
+          [
+            "出口|Outlet",
+            "572.85 K",
+            "1.919048"
+          ]
+        ]
+      ],
+      "title": [
+        "訂正前の報告書にある計算例",
+        "One example before the correction"
+      ],
+      "caption": [
+        "試験Aの四回目。比熱の単位はkJ/(kg·K)。出口には二点の単純平均を使用。",
+        "Test A, measurement 4. Specific heat in kJ/(kg·K). Outlet temperature is a simple two-point mean."
+      ],
+      "refs": "iep rev"
+    },
+    "ehArea": {
+      "kind": "diagram",
+      "title": [
+        "比熱の曲線の下を足し合わせる",
+        "Adding the area under the curve"
+      ],
+      "caption": [
+        "窒素79％、酸素21％のモデル。棒は分割の考え方を示す。実際の試算は温度を0.01 Kずつ刻んだ。",
+        "Model with 79% nitrogen and 21% oxygen. Bars illustrate subdivisions; the numerical estimate used 0.01 K steps."
+      ],
+      "refs": "n o"
+    },
+    "ehControl": {
+      "kind": "diagram",
+      "title": [
+        "気体と触媒の効果を分ける四条件",
+        "Separating gas and catalyst effects"
+      ],
+      "caption": [
+        "橙は触媒。横に比べると触媒の有無、縦に比べると気体の種類だけが変わる。比較のための実験案。",
+        "Orange denotes catalyst. Only the catalyst changes across a row, only the gas down a column. A proposed comparison."
+      ],
+      "refs": "hy"
+    }
+  }
+}

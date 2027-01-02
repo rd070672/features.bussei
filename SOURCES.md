@@ -2632,3 +2632,20 @@ EU掲載の自己報告を原著の図6・7と照合。穴は処理後の残存�
 - [Brillouin Energy · Greg Knight Joins Brillouin Energy as Executive Chairman, 6 May 2026, development platform](<https://brillouinenergy.com/wp-content/uploads/2026/05/Brillouin-Press-Release-Greg-Knight-Exec-Chair-Final-5-6-26.pdf>)
 
 SRI最終報告の表E.1と2019年の定常測定の表1を区別。論文式3の比をRとした。時刻ずれと装置境界の数値は仮想例。
+
+## 第8回 第8章　ENG8とHylenrの熱源開発（2027-01-02確認）
+
+- [ENG8 · Independent validation of EnergiCell by IEP, company summary of August 2023 tests](<https://eng8.energy/independent-validation-of-energicell-by-iep-2/>)
+- [Hylenr · Check us, evidence, controls, test chronology and TAPAS field testing](<https://hylenr.com/>)
+- [ENG8 · Frequently asked questions, Gas and Water EnergiCell](<https://eng8.energy/faq/>)
+- [Instituto Electrotécnico Português · Relatório 117-2023, pp. 4–7, original version, archived copy](<https://www.lenr-forum.com/attachment/25799-iep-report-117-augst-2023-signed-pdf/>)
+- [A. Aftab · ENG8 EnergiCell Q Value Revised Down, 21 September 2023, archived company notice](<https://www.lenr-forum.com/attachment/25800-eng8-energicell-q-value-revised-down-pdf/>)
+- [ENG8 · Validation & Testing timeline, August 2023 entry](<https://eng8.energy/wp-content/uploads/2024/12/EnergiCell-Validations-Timeline2.pdf>)
+- [NIST Chemistry WebBook · Nitrogen, Shomate coefficients at 100–500 and 500–2000 K](<https://webbook.nist.gov/cgi/cbook.cgi?ID=C7727379&Mask=1>)
+- [NIST Chemistry WebBook · Oxygen, Shomate coefficients at 100–700 K](<https://webbook.nist.gov/cgi/cbook.cgi?ID=C7782447&Mask=1>)
+- [Particle Data Group · Statistics (2025), Poisson confidence limits](<https://pdg.lbl.gov/2025/reviews/rpp2025-rev-statistics.pdf#page=31>)
+- [ENG8 · Industrial prototyping and energy targets, 21 March 2026](<https://eng8.energy/eng8-advances-energicell-lenr-technology-from-lab-trl-4-industrial-prototyping-trl-7/>)
+- [ENG8 · Tech Foundry Portugal and proposed industrial trial, 27 August 2026](<https://eng8.energy/eng8-selected-for-tech-foundry-portugal-as-first-industrial-trial-begins/>)
+- [NISTIR 5078 · Saturation properties by temperature, Table 1, 20 °C](<https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf#page=1>)
+
+旧版報告書（保存コピー）の試験A・第4測定と訂正公表値を区別。NISTのShomate式で窒素・酸素の比熱を合成、0.01 K間隔の中点則。流量・対照・背景の数値例は独自検討。
