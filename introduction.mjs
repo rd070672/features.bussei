@@ -1,4 +1,5 @@
 import {coverCopy,sourceCheck,sourceSection} from './article-parts.mjs'
+import {chipFigure} from './semiconductor-figures.mjs'
 import {fusionFigure} from './cold-fusion-figures.mjs'
 import {memoryFigure} from './memory-figures.mjs'
 import {chapterMath,chapterChart} from './chapter-paper.mjs'
@@ -7,8 +8,11 @@ import {seriesRail} from './series-rail.mjs'
 
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function equation(id){
- const i=s=>`<mi>${s}</mi>`,num=n=>`<mn>${n}</mn>`,op=s=>`<mo>${s}</mo>`,row=s=>`<mrow>${s}</mrow>`,frac=(a,b)=>`<mfrac>${row(a)}${row(b)}</mfrac>`,sub=(a,b)=>`<msub>${i(a)}${b==='0'?num('0'):i(b)}</msub>`,bracket=s=>op('(')+s+op(')'),one=num('1'),x=i('x'),N=s=>sub('N',s)
+ const i=s=>`<mi>${s}</mi>`,num=n=>`<mn>${n}</mn>`,op=s=>`<mo>${s}</mo>`,row=s=>`<mrow>${s}</mrow>`,frac=(a,b)=>`<mfrac>${row(a)}${row(b)}</mfrac>`,sub=(a,b)=>`<msub>${i(a)}${!isNaN(b)?num(b):i(b)}</msub>`,bracket=s=>op('(')+s+op(')'),one=num('1'),x=i('x'),N=s=>sub('N',s)
  const expressions={
+  chipPitch:i('p')+op('=')+i('w')+op('+')+i('s'),
+  chipRatio:frac(sub('A','2'),sub('A','1'))+op('=')+frac(sub('D','1'),sub('D','2')),
+  chipEnergy:i('E')+op('=')+i('C')+'<msup><mi>V</mi><mn>2</mn></msup>',
   flowHeat:sub('P','w')+op('=')+'<mover accent="true"><mi>m</mi><mo>˙</mo></mover>'+i('c')+op('Δ')+i('T'),
   neutronRate:sub('R','n')+op('=')+i('b')+frac(i('P'),i('Q')),
   payload:i('D')+op('=')+frac(i('n')+i('N')+i('b'),num(8)),
@@ -34,6 +38,7 @@ function chart(id,c,refs){
  const slider=(name,lo,hi,step,val,label,labels,scales,guide)=>`<div class="trial"><label for="${name}">${label} <output for="${name}"></output></label><input type="range" id="${name}" min="${lo}" max="${hi}" step="${step}" value="${val}"><div class="tick"><span>${lo}</span><span>${hi}</span></div>
   <div class="result" aria-live="polite">${labels.map((t,i)=>`<div><span>${t}</span><output for="${name}"></output>${scales[i]?`<div class="stripbar" aria-hidden="true"><b data-track></b></div><div class="tick"><span>0</span><span>${scales[i]}</span></div>`:''}</div>`).join('')}</div><div class="guide">${guide}</div></div>`
  const bar=(label,end,n,full,cls='')=>`<div class="brow ${cls}"><div>${label}</div><strong>${end}</strong><div class="stripbar"><b style="width:${n*100/full}%"></b></div></div>`
+ if(id.startsWith('chip-'))return chipFigure(id,c,fig)
  if(['boundary','interstitial','waterflow','branches','targets'].includes(id))return fusionFigure(id,c,fig)
  if(id==='seats'){
    const line=arr=>`<div class="site">${arr.map(([a,b])=>`<div>${[a,b].map(v=>`<span class="${v||'both'}">${v||'⅓'}</span>`).join('')}</div>`).join('')}</div>`
@@ -90,9 +95,9 @@ export function introduction(page,{t,c,en,href,shareOnX},entry){
  const {id,photo}=page
  const article=entry?.article??page.introArticle
  const lang=en?'en':'ja'
- const checked=new Date((entry?.date??page.introDate)+'T00:00:00Z')
- const stamp=locale=>checked.toLocaleDateString(locale,{dateStyle:'long',timeZone:'UTC'})
  const data=JSON.parse(readFileSync(new URL('./introductions/'+(entry?.slug??id)+'.json',import.meta.url),'utf8'))
+ const checked=new Date((data.checked??entry?.date??page.introDate)+'T00:00:00Z')
+ const stamp=locale=>checked.toLocaleDateString(locale,{dateStyle:'long',timeZone:'UTC'})
  const title=t(entry?.title??page.intro), label=t(page.title), description=c(...(data.summary??page.introSummary))
  const toc=c('この記事の目次','In this article')
  const links=[]
@@ -105,11 +110,11 @@ export function introduction(page,{t,c,en,href,shareOnX},entry){
   return '<'+tag+' class="refs">'+anchors.join(' · ')+'</'+tag+'>'
  }
  // Keep quantities and units together on narrow columns.
- const units=text=>id==='cold-fusion'?text.replace(/(\d) (kJ|MJ|J|K|W|g|mol|kV|keV|MeV|℃|mA|A|V|cm|mm|mL)(?![a-zA-Z])/g,'$1\u00a0$2'):text
+ const units=text=>id==='semiconductors'?text.replace(/(\d) (nm|mm²|mm|m|℃|V|W|J|μm|GHz|MHz|kHz|Hz)(?![a-zA-Z])/g,'$1\u00a0$2'):id==='cold-fusion'?text.replace(/(\d) (kJ|MJ|J|K|W|g|mol|kV|keV|MeV|℃|mA|A|V|cm|mm|mL)(?![a-zA-Z])/g,'$1\u00a0$2'):text
  const sections=data[lang].map(s=>{
    if(s.startsWith('## ')){
      const close=links.length?'</section>':''
-     const section='section-'+(links.length+1),heading=esc(s.slice(3))
+     const section='section-'+(links.length+1),heading=esc(units(s.slice(3)))
      links.push('<a href="#'+section+'">'+heading+'</a>')
      return close+'<section id="'+section+'"><h2>'+heading+'</h2>'
    }
@@ -118,7 +123,7 @@ export function introduction(page,{t,c,en,href,shareOnX},entry){
    const [,prose,keys]=s.match(/^(.+?)(?:\{([\w ]+)\})?$/)
    return '<p>'+(entry?introProse(units(prose)):esc(units(prose)))+'</p>'+refs(keys)
  }).join('\n')+'</section>'
- const dated=id==='memory'||id==='cold-fusion'
+ const dated=!!data.checked||id==='memory'||id==='cold-fusion'
  const sourceNote=c(
    sourceCheck(dated?stamp('ja-JP'):'2026年12月31日'),
    dated?'Sources checked on '+stamp('en-GB')+'. The text and captions give the assumptions and calculations behind the original figures.'

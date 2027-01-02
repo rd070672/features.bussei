@@ -1,0 +1,186 @@
+{
+  "checked": "2027-01-02",
+  "sources": {
+    "ibm": [
+      "https://research.ibm.com/blog/2-nm-chip",
+      "IBM Research · Introducing the world’s first 2 nm node chip (6 May 2021), gate length, sheet width and node designation"
+    ],
+    "si": [
+      "https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf#page=50",
+      "P. J. Mohr et al. · CODATA recommended values of the fundamental physical constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), lattice parameter of Si at 22.5 °C"
+    ],
+    "amd": [
+      "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html",
+      "AMD · Ryzen 9 9950X specifications, CPU cores, I/O die and package die count"
+    ],
+    "planar": [
+      "https://www.computerhistory.org/siliconengine/practical-monolithic-integrated-circuit-concept-patented/",
+      "Computer History Museum · The Silicon Engine, 1959: Practical monolithic integrated circuit concept patented, oxide and aluminium interconnects"
+    ],
+    "dennard": [
+      "https://www.cs.sfu.ca/~ashriram/Courses/CS7ARCH/papers/dennard-1967.pdf",
+      "R. H. Dennard et al. · Design of ion-implanted MOSFET’s with very small physical dimensions, IEEE J. Solid-State Circuits 9, 256–268 (1974), Fig. 1 and Table I, DOI 10.1109/JSSC.1974.1050511"
+    ],
+    "patent": [
+      "https://patents.google.com/patent/US11195912B2/en",
+      "IBM · Inner spacer for nanosheet transistors, US 11,195,912 B2 (2021), Figs. 5–10"
+    ],
+    "asml": [
+      "https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5000",
+      "ASML · TWINSCAN EXE:5000, key features: numerical aperture and single-exposure resolution"
+    ],
+    "ru": [
+      "https://www.imec-int.com/en/press/samsung-imec-and-asml-demonstrate-high-na-euv-single-patterning-curvilinear-metal-layouts",
+      "Samsung, imec and ASML · High NA EUV single patterning of curvilinear metal layouts at 18 nm pitch (14 December 2026), Figs. 1–2; S. Dastidar et al., IEDM 2026, paper 21-1"
+    ],
+    "yeap": [
+      "https://doi.org/10.1109/IEDM50854.2024.10873475",
+      "G. Yeap et al. · 2nm platform technology featuring energy-efficient nanosheet transistors and interconnects co-optimized with 3DIC, IEDM 2024, paper 2-1, abstract"
+    ],
+    "ppa": [
+      "https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2025-07/1f4f86c935f1de837672a6973154e64b26bdae57/TSMC%202Q25%20Transcript.pdf#page=6",
+      "TSMC · Q2 2025 earnings call, 17 July 2025, p. 6, N2 versus N3E, corrected transcript"
+    ],
+    "tsmc": [
+      "https://investor.tsmc.com/sites/ir/shareholders-meeting/2026-06-04/2026AGM_Minutes_wmn_0.pdf#page=8",
+      "TSMC · 2026 annual shareholders’ meeting minutes, business report for 2025, N2 high-volume manufacturing"
+    ],
+    "rapid": [
+      "https://www.rapidus.inc/news_topics/news-info/20261203-2/",
+      "Rapidus「一部報道について」（2026年12月3日）、量産開始の目標",
+      "Rapidus · Statement on media coverage (3 December 2026), target for volume production"
+    ],
+    "core": [
+      "https://www.rapidus.inc/news_topics/news-info/20261208-1/",
+      "Rapidus「Rapidus COREを拡充」（2026年12月8日）、5分野と参画企業",
+      "Rapidus · Expansion of Rapidus CORE (8 December 2026), five categories of partners"
+    ],
+    "nedo": [
+      "https://www.rapidus.inc/news_topics/information/nedo-approves-rapidus-fy2026-plan-and-budget-for-2nm-semiconductor-projects/",
+      "Rapidus「NEDO、Rapidusの2026年度の計画・予算を承認」（2026年）、集積化技術とチップレットパッケージ",
+      "Rapidus · NEDO approval of FY2026 plans and budgets for 2 nm integration and chiplet packaging (2026)"
+    ],
+    "ayar": [
+      "https://ayarlabs.com/news/ayar-labs-unveils-worlds-first-ucie-optical-chiplet-for-ai-scale-up-architectures",
+      "Ayar Labs · UCIe optical chiplet for AI scale-up architectures (2025), TeraPHY and SuperNova"
+    ],
+    "tmd": [
+      "https://www.imec-int.com/en/press/asml-tsmc-and-imec-bring-industry-ready-2d-material-transistors-closer-breakthrough-300mm",
+      "ASML, TSMC and imec · 2D-material transistors on 300 mm wafers (15 June 2026), Fig. 2, MoS₂ and WSe₂ devices"
+    ],
+    "dibl": [
+      "https://hasler.ece.gatech.edu/Courses/ECE3400/Proj1/Paper_DIBL_detailed.pdf#page=2",
+      "T. A. Fjeldly and M. Shur · Threshold voltage modeling and the subthreshold regime of operation of short-channel MOSFET’s, IEEE Trans. Electron Devices 40 (1993), Fig. 1"
+    ]
+  },
+  "ja": [
+    "## 2 nmの発表資料にある12 nm",
+    "2021年5月、米国のIBMは「2 nm」と銘打った半導体の試作を発表した。研究チームが公開した資料を読み進めると、トランジスタの寸法を説明するところに別の数字が出てくる。ゲート長は12 nm。電流の通り道となる薄い板の幅は、狭いもので15 nm、広いものでは70 nmもある。では、どこに定規を当てると2 nmになるのだろうか。{ibm}",
+    "1 nmは1 mの十億分の一。紙に細い線を引き、その線の太さが仮に0.2 mmだったとすると、線幅を十万分の一に縮めてようやく2 nmになる。この長さに近い物差しがシリコンの結晶の中にある。",
+    "シリコンの結晶は、原子が一定の規則で並んだ立方体を、縦、横、高さの三方向に繰り返して表せる。この立方体を単位胞という。真空中、22.5 ℃で、天然の同位体組成をもつ理想的なシリコン結晶の単位胞の一辺は約0.5431 nm。2 nmはこの辺の長さの約3.7倍にすぎない。ただし、立方体の中にも原子がある。単位胞が四つ弱という話を、原子が四つ並ぶと読み替えることはできない。{si}",
+    "IBMの資料に戻ると、2 nmを測る場所は指定されていない。これは製造技術の世代を表す名前で、プロセスノードと呼ばれる。対して12 nmには、電流の流れる向きに沿って、ゲートの一端から他端までという測る場所がある。二つの数字は、最初から別の問いに答えていた。{ibm}",
+    "## パッケージのふたを外すと",
+    "それなら、パソコンの仕様表にある「何nm」という数字には、どれほどの意味があるのか。まず、ひとつの製品について、外から見える部品と、その中で実際に計算する部分を分けてみよう。",
+    "米国AMDのデスクトップ用プロセッサー、Ryzen 9 9950Xの仕様表には、製造技術を書く欄が二つある。演算を担うCPUコアが4 nm、外部との入出力を担う部分が6 nmで、いずれも台湾のTSMCが製造する。さらに、パッケージに収めたダイの数は三つと記されている。ダイとは、回路を作り込んだウエハーから切り出す一片のことだ。{amd}",
+    "@chip-stack",
+    "一つのCPUを買うことと、一枚のシリコンを買うことは、もはや同じではない。同じ演算回路を数多く並べる部分では、小さくした分だけ多くの回路を置ける。一方、外部と信号をやりとりするには、相手が受け取れる大きさの電圧を用意し、基板まで電流を流す接点も設ける。接点の寸法まで演算回路と同じ割合で縮められるとは限らない。",
+    "別々に作れば、それぞれに適した工程を選べる。代わりに、ダイの外へ信号を出し、隣のダイで受け取る回路が要る。製品の仕様表から確かめられるのは、異なる世代が同居していることまでだ。全面を4 nmで作った場合と比べていくら安くなったかは、面積、良品の割合、接続と検査の費用が分からなければ計算できない。",
+    "## 電流に沿って切るか、横切って切るか",
+    "ダイの表面から内部へ進むと、金属の配線が何層にも重なっている。その下に、電流を通したり止めたりするトランジスタがある。配線に隠れたこの小さなスイッチを調べるため、流れに沿って一つ、流れを横切ってもう一つ、二方向の断面を考える。",
+    "一つ目の断面では、電荷を送り込むソースと、受け取るドレインの間に、細い通路が延びている。これがチャネルである。途中にあるゲートは、薄い絶縁膜を隔ててチャネルに面している。ゲートとソースの間に電圧をかけると、絶縁膜越しの電場によって、電子がソースからチャネルへ入るときに越えるエネルギーの障壁が変わる。",
+    "電子が電流を担うトランジスタでは、ゲートをソースに対して正にしていくと、この障壁が低くなる。ドレインにも正の電圧をかけておけば、多くの電子が通り抜ける。逆に、ゲートの電圧を戻したときには電流を十分小さくしたい。スイッチの性能を左右するのは、開けたときに流せる電流と、閉じたときに残る電流の両方だ。",
+    "@chip-cuts",
+    "ゲートを短くすると、ドレインの電場がソース側の障壁にまで及ぶ。ゲートの電圧を変えていないのに、ドレインの電圧を上げただけで障壁が下がり、止めたい電流が増えてしまう。この影響を見分けるには、ドレイン電圧を二通りに変え、同じ微小電流が流れるゲート電圧がどれだけずれるかを測ればよい。{dibl}",
+    "ここで二つ目の断面を見る。シリコンの薄い板を一枚ずつ、絶縁膜とゲート電極が取り囲んでいる。板の側面だけでなく、上面と下面からも電場をかけられる。これがゲート・オール・アラウンド、略してGAAと呼ばれる構造だ。板の幅を広げれば電流の通る面を増やせる。板を薄くすれば、内部にもゲートの電場が届きやすい。幅と厚さには違った役割がある。{ibm}",
+    "薄い板の間に、どうやってゲートを入れるのか。出発点は、シリコンと、シリコンにゲルマニウムを加えた合金を交互に積んだ結晶である。両者の化学反応の速さの違いを利用し、合金の部分を選んで削る。板の端ではゲート電極とソースやドレインの間に絶縁物を残す必要もある。IBMの特許には、合金層の端を部分的に削り、薄い保護膜を使って削る範囲を制御する例が描かれている。特許が教えてくれるのは加工の工夫であって、特定の量産品の製造手順ではない。{patent}",
+    "## 解像度8 nmでどこまで描けるか",
+    "ゲートの長さが分かっても、隣のトランジスタまでの距離は決まらない。電流を取り出す電極や、電極同士を絶縁する領域にも場所が要るからだ。同じ構造を繰り返したとき、あるゲートの中心から隣のゲートの中心までの距離をピッチという。金属の配線にも、層ごとにピッチがある。",
+    "オランダのASMLが開発した露光装置EXE:5000は、光を取り込む範囲を表す開口数が0.55で、公称解像度は8 nmだ。ここでも、2 nmより大きな数字が出てくる。露光装置が受け取るのは、製造世代の名前ではなく、ある層に転写する回路の図柄である。{asml}",
+    "@chip-pitch",
+    "線幅をw、隣の線との隙間をsとすれば、等間隔に並ぶ直線のピッチpは次のようになる。三つとも同じ長さの単位で表す。",
+    "=chipPitch",
+    "ピッチが18 nmで線と隙間が同じ幅なら、線幅は9 nmになる。線幅を8 nm、隙間を10 nmに変えても、ピッチは18 nmのままだ。顕微鏡写真に「18 nmピッチ」とだけ書いてあっても、金属の断面積は決まらない。同じ厚さ、同じ抵抗率なら、幅を9 nmから8 nmに狭めた配線の抵抗は、長さをそろえると1.125倍になる。",
+    "2026年12月、Samsung、ベルギーの研究機関imec、ASMLは、開口数を高めた極端紫外線露光を使い、18 nmピッチの曲線を含む配線パターンを一回の露光で転写したと報告した。さらに、ルテニウムの配線を長く折り返した試験構造などで、断線や隣との短絡を電気的に調べた。上の線幅8 nmと9 nmは比較のための仮定で、この試験で測った線幅ではない。{ru}",
+    "きれいな線が写った場所から少し離れたところに、一か所でも切れ目があれば、長い配線の端から端へ電流は届かない。一方、隣の配線とつながる不良は、一本の導通だけを調べても見逃しうる。長い線に沿って流れるはずの電流と、隣へは流れないはずの電流を、別々に測る理由がここにある。",
+    "## 3から2に変わると面積はどうなるか",
+    "半導体を小さくすることに、なぜこれほどの労力をかけるのか。その原点は、一枚の結晶の上で素子をつなげるようになったことにある。1959年、米国フェアチャイルドのロバート・ノイスは、シリコン表面を保護する酸化膜の上にアルミニウムの配線を通し、下に作った素子同士を結ぶ構造を考案した。素子を一個ずつ取り付けて線をつなぐ代わりに、つなぎ方までまとめて作れるようになった。{planar}",
+    "同じ回路の縦と横をともに縮めれば、一枚のウエハーに取れる回路の数が増える。では、3 nm世代から2 nm世代になると、同じ面積に何倍の回路が入るだろう。すべての長さが3分の2になると仮定すれば、面積は9分の4だから、答えは2.25倍になる。",
+    "この予想を、TSMCのGeoffrey Yeapらが国際電子デバイス会議で発表した数字と突き合わせてみよう。2024年の講演要旨が示したN2のチップ密度は、従来比で1.15倍だった。翌年の同社の説明では、比較対象は3 nm世代のN3Eで、密度の向上は15％を超えるとしている。世代名の比から予想した2.25倍とは大きく違う。{yeap ppa}",
+    "@chip-density",
+    "同じ構成の回路をN個置くのに必要な面積をA、単位面積当たりの回路数をDとする。旧世代に添字1、新世代に添字2を付ける。DはNをAで割った値だから、Nを変えない場合の面積比は密度比の逆数になる。",
+    "=chipRatio",
+    "100 mm²を占めていた回路を、構成を変えずに1.15倍の密度で置ければ、必要な面積は約87 mm²になる。密度が15％高いことと、面積が15％減ることにも差がある。しかも、実際の製品には演算回路のほかに、データを一時的に置くメモリや外部との入出力回路がある。メーカーの評価用回路と各部分の面積比が違えば、製品の面積はこの試算からずれる。",
+    "## 速くなるのか、電力が減るのか",
+    "微細化には、面積の節約に加えてもう一つの魅力があった。1974年、IBMのロバート・デナードらは、素子の寸法と電圧を同じ比率で小さくし、不純物濃度も調節して内部の電場の強さを保つと、回路が速く動き、面積当たりの消費電力は変わらないという見通しを示した。電圧も下げるという条件が重要である。{dennard}",
+    "配線や次段のゲートは電荷を蓄える。電圧を低い状態から高い状態に切り替えるたびに、電源から電荷を補う必要がある。容量をC、電源電圧をVとし、0からVまで充電して0まで放電する一往復で、電源が供給するエネルギーをEとすると、通常の抵抗を介した充放電では次の式になる。",
+    "=chipEnergy",
+    "容量の単位はファラド、電圧はボルト、エネルギーはジュールである。電源が送り出す電荷はCVで、それに電源電圧をかける。充電の終わりに蓄えられるエネルギーはこの半分で、残りは充電の途中で熱になる。蓄えた分も放電時に熱となる。これは一往復の収支で、待機中に流れ続ける電流は含まない。",
+    "容量と切り替え回数が同じなら、電圧を1割下げるだけで、このエネルギーは0.9の二乗、つまり元の81％になる。ただし、電圧を下げると、オンのときに流せる電流も減りやすい。先ほどのゲートで障壁を十分に下げられなければ、次のゲートに必要な電荷を送り終えるまでに時間がかかる。",
+    "@chip-trade",
+    "TSMCがN3EからN2への移行について示したのは、同じ電力なら速度が10〜15％上がる、あるいは同じ速度なら電力が25〜30％減る、という二通りの比較だ。「あるいは」を「かつ」に変えると、同じ動作点で二つの利点を同時に得られるように読めてしまう。電圧だけを変えた先ほどの計算とも、比較の条件が異なる。{ppa}",
+    "## 一個の試作から、工場での量産へ",
+    "IBMの試作発表から四年余りたった2025年の第4四半期に、TSMCは2 nm世代の量産に入った。両社の発表は同じ世代名を使っているが、IBMの試作素子のゲート長を、TSMCの量産品の寸法として引用することはできない。開発した組織も、発表で確かめたことも違う。{ibm tsmc}",
+    "例えば一枚のウエハーで、中央に作った素子の電流が設計通りだったとしよう。外周で板の厚さが少しずつ変わり、スイッチを切ったときの電流が規格を外れれば、出荷できる数は減る。中央と外周の差が毎回同じなら、成膜時の温度やガスの流れを調べる手掛かりになる。場所が毎回変わるなら、異物が付いた位置との対応を調べたい。平均電流が同じでも、次に見直す工程は違ってくる。",
+    "工場を選ぶ設計者にとっては、製造前にこうしたばらつきをどこまで予想できるかも重要だ。回路の動作を計算するための素子モデルや、配線をどこまで近づけてよいかを定めた設計規則が必要になる。日本のRapidusが2026年12月に公表した協力企業37社の中には、設計の自動化を担う企業や、検証済みの回路を提供する企業が含まれる。この37社は製造を発注した顧客の数ではない。{core}",
+    "国の研究開発支援も、トランジスタを作る工程と、複数のダイをつなぐ技術の両方に及ぶ。新エネルギー・産業技術総合開発機構が承認したRapidusの2026年度の計画には、この二つが別の研究開発課題として並ぶ。同社が2026年12月3日に示した量産開始の目標は2027年度後半である。{nedo rapid}",
+    "## 次の物差しを選ぶ",
+    "さらに薄いチャネルを求めて、シリコンとは原子の結び付き方が異なる材料の研究も進む。2026年6月、imec、ASML、TSMCは、直径300 mmの同じウエハー上に、二硫化モリブデンを使う電子型と、二セレン化タングステンを使う正孔型の素子を作り、電流を測った。ここで報告された50 nmは、コンタクトを含むゲートの繰り返し間隔であり、材料の厚さではない。{tmd}",
+    "一方、演算する場所とデータを置く場所が離れれば、両者を結ぶ配線が長くなる。米国の新興企業Ayar Labsは、電気信号を光に変えてパッケージの外へ送り出す小さなチップを開発している。データを光で運ぶことと、掛け算そのものを光で行うことは別の技術だ。前者の利点を知るには、光源と送受信回路を含め、同じ距離を同じ量のデータが移動するのに必要な電力量を比べたい。{ayar}",
+    "顕微鏡写真に定規を当てても、世代名の2 nmは読めない。代わりに、ゲート長を知りたければゲートの両端を、配線の混み具合を知りたければ隣り合う線の中心を探せばよい。では、パソコンを買い替えたとき、自分の計算が速くなるかどうかはどうか。同じデータを同じ精度で処理し終えるまでの時間と、そこまでに使った電力量を測る。原子の並びからコンピューターの使い心地までを結ぶには、途中で何度も物差しを持ち替える必要がある。"
+  ],
+  "en": [
+    "## A 12 nm gate in a 2 nm announcement",
+    "In May 2021, IBM announced a prototype chip at what it called the 2 nm node. A little further down the announcement, the researchers gave some dimensions. The gate was 12 nm long. The thin sheets that carried the current ranged from 15 to 70 nm in width. Where, then, would you put a ruler to get a reading of 2 nm?{ibm}",
+    "A nanometre is a billionth of a metre. Draw a fine line on paper, say 0.2 mm wide. It would have to shrink by a factor of 100,000 to span just 2 nm. A useful ruler at that scale lies inside the silicon crystal itself.",
+    "One way to describe crystalline silicon is to repeat a cube containing a particular arrangement of atoms in three directions. The edge of this conventional unit cell measures about 0.5431 nm for an ideal crystal of natural silicon in vacuum at 22.5 °C. A distance of 2 nm is only 3.7 cell edges. There are atoms inside the cube as well as on its boundary, so counting unit cells is not the same as counting atoms.{si}",
+    "IBM gives no pair of endpoints for a 2 nm measurement. The number names a generation of manufacturing technology, known as a process node. The 12 nm figure does have endpoints: the two edges of the gate along the direction of current flow. The numbers answer different questions.{ibm}",
+    "## Under the lid",
+    "How much can you learn from the number of nanometres in a computer’s specifications? Start by separating the part you can pick up from the pieces of silicon inside it.",
+    "AMD lists two manufacturing technologies for its Ryzen 9 9950X desktop processor. TSMC makes the CPU cores on a 4 nm process and the input/output die on a 6 nm process. Another entry gives the number of dies in the package: three. A die is an individual piece cut from a wafer on which circuits have been fabricated.{amd}",
+    "@chip-stack",
+    "Buying one CPU no longer necessarily means buying one piece of silicon. Smaller arithmetic circuits can leave room for more copies of the same circuit. An interface must still deliver a voltage that a receiver can detect and provide contacts that carry current to the substrate. Those contacts need not shrink at the same rate as the arithmetic circuits.",
+    "Separate dies let designers choose a process for each function. The price is extra circuitry to drive signals off one die and receive them on another. The specification establishes that two nodes coexist. It cannot tell us how much the arrangement saved relative to an all-4 nm design without die areas, yields, assembly costs and test costs.",
+    "## Two cuts through a transistor",
+    "Beneath layers of metal wiring lie the transistors that switch current on and off. Imagine cutting through one of these switches twice, first along the current path and then across it.",
+    "The first cut reveals a channel between the source, which supplies charge carriers, and the drain, which collects them. Partway along the channel is a gate, separated from it by a thin insulator. A voltage between gate and source sets up an electric field across the insulator and changes the energy barrier that electrons encounter on entering the channel.",
+    "In an n-channel transistor, making the gate more positive relative to the source lowers the barrier. With a positive drain bias, many more electrons pass through. When the gate voltage returns to its low value, very little current should remain. A useful switch needs both a large on-current and a small off-current.",
+    "@chip-cuts",
+    "As the gate gets shorter, the drain field can reach the barrier near the source. Raising the drain voltage alone can lower that barrier and increase the off-current. One way to detect this effect is to measure the gate voltage needed to produce the same small current at two drain biases and compare the results.{dibl}",
+    "Now look at the second cut. An insulator and a gate electrode surround each thin silicon sheet, controlling the channel from above and below as well as from the sides. Hence the name gate-all-around, or GAA. A wider sheet offers more surface for conduction. A thinner sheet brings the gate’s influence closer to the centre. Width and thickness serve different purposes.{ibm}",
+    "How do the sheets end up suspended? One starts with alternating layers of silicon and silicon–germanium alloy. Differences in chemical reaction rates allow selective removal of the alloy. At the ends of the sheets, insulation must remain between the gate and the source and drain. An IBM patent illustrates how to recess the alloy and control further etching with a thin protective mask. The patent describes a fabrication option, not the production recipe for a particular chip.{patent}",
+    "## What can an 8 nm tool print?",
+    "Gate length alone tells us little about the distance to the next transistor. Contacts and the insulation between them also take up space. In a repeating pattern, the distance from the centre of one gate to the centre of the next is the gate pitch. Each wiring layer has its own pitches too.",
+    "ASML’s EXE:5000 lithography system has a numerical aperture of 0.55, a measure of the range of angles accepted by its optics, and a rated resolution of 8 nm. Again the figure exceeds 2 nm. What the scanner has to reproduce is a pattern on a particular layer, not the name of a process generation.{asml}",
+    "@chip-pitch",
+    "For parallel lines of uniform width w separated by a gap s, the pitch p is the sum of the two lengths, measured in the same units.",
+    "=chipPitch",
+    "At an 18 nm pitch, equal lines and gaps would each measure 9 nm. An 8 nm line and a 10 nm gap give exactly the same pitch. A micrograph labelled “18 nm pitch” therefore cannot establish the cross-sectional area of the metal. For fixed thickness, resistivity and length, narrowing a line from 9 to 8 nm would increase its resistance by a factor of 9/8, or 1.125.",
+    "In December 2026, Samsung, imec in Belgium and ASML reported printing curvilinear patterns at an 18 nm pitch in a single high-numerical-aperture extreme ultraviolet exposure. They also tested ruthenium structures, including long meandering wires, for opens and shorts. The 8 and 9 nm widths in our example are assumptions, not measurements from their experiment.{ru}",
+    "A single break outside the field of a pristine micrograph can interrupt the current along a long wire. Conversely, a continuity test on that wire alone may miss a bridge to its neighbour. Engineers measure both the current that should travel along a line and the current that should not flow between lines.",
+    "## From 3 to 2: how much area is saved?",
+    "Why invest so much effort in making features smaller? The reward became apparent once devices could be connected on a single crystal. In 1959, Robert Noyce at Fairchild proposed routing aluminium lines over a protective oxide on silicon to connect components underneath. Instead of mounting and wiring each component individually, manufacturers could fabricate the connections along with the devices.{planar}",
+    "Shrink the length and width of a circuit and more copies fit on a wafer. How many more circuits should fit in the same area in a move from 3 nm to 2 nm? If every length scaled by two thirds, the area would fall to four ninths and the density would rise by a factor of 2.25.",
+    "Compare that prediction with what Geoffrey Yeap and colleagues at TSMC reported at the International Electron Devices Meeting in 2024. Their abstract gave a chip density ratio of 1.15 for N2. The following year, TSMC identified its 3 nm process N3E as the baseline and described a density gain of more than 15%. The 2.25-fold prediction from the two node names is far off the mark.{yeap ppa}",
+    "@chip-density",
+    "Let A be the area occupied by N copies of the same circuit and D the number of copies per unit area. Use 1 for the older generation and 2 for the newer one. Since D equals N divided by A, the area ratio at fixed N is the reciprocal of the density ratio.",
+    "=chipRatio",
+    "A circuit occupying 100 mm² would take about 87 mm² at 1.15 times the density, assuming the same circuit mix. A 15% increase in density is not a 15% reduction in area. A product also contains local memory and interfaces. If their shares of the area differ from those in the manufacturer’s benchmark, the area saving will differ too.",
+    "## Faster or less power?",
+    "For many years, scaling offered a second attraction. In 1974, Robert Dennard and colleagues at IBM showed how circuits could switch faster while power per unit area stayed constant. Their prescription was to shrink dimensions and voltages in proportion and adjust the dopant concentration to maintain the electric field. Reducing the voltage was essential.{dennard}",
+    "A wire and the gates it drives store charge. Each low-to-high transition draws charge from the supply. Let C denote the load capacitance and V the supply voltage. For ordinary resistive charging from zero to V followed by discharge to zero, the energy E drawn from the supply is",
+    "=chipEnergy",
+    "The units are farads, volts and joules. The supply delivers charge CV at voltage V. Half of the energy is stored at the end of charging and the rest is dissipated as heat on the way up. The stored half becomes heat on discharge. This accounting excludes leakage while the circuit is idle.",
+    "At fixed capacitance and switching activity, cutting voltage by 10% reduces this energy to 0.9 squared, or 81% of its former value. But a lower voltage can also reduce the on-current. If the gate cannot lower the barrier enough, delivering charge to the next gate takes longer.",
+    "@chip-trade",
+    "TSMC described two comparisons for N2 relative to N3E: 10–15% more speed at the same power, or 25–30% less power at the same speed. Replacing “or” with “and” would put both gains at a single operating point for which neither comparison supplies evidence. Neither is the fixed-capacitance voltage experiment above.{ppa}",
+    "## From one prototype to a working fab",
+    "In the fourth quarter of 2025, more than four years after IBM’s announcement, TSMC entered volume production at the 2 nm node. Sharing a node name does not make IBM’s measured gate length a dimension of TSMC’s production device. The organisations and the milestones were different.{ibm tsmc}",
+    "Suppose devices near the centre of a wafer draw exactly the current the designer intended. If sheets near the edge vary in thickness and the off-current exceeds specification, fewer dies can ship. A repeatable radial trend would invite a check of deposition temperature or gas flow. Failures that move around from wafer to wafer would prompt a comparison with particle maps. The same mean current can lead to different investigations.",
+    "A designer choosing a fab needs to predict that variation before fabrication. Device models for simulation and design rules for minimum wire spacing are as important as the machines on the floor. The 37 partners announced by Japan’s Rapidus in December 2026 included suppliers of design automation tools and reusable circuit designs. The number does not count customers placing wafer orders.{core}",
+    "Japan’s public research support covers both fabrication and the connections between dies. The FY2026 plans approved by the New Energy and Industrial Technology Development Organization treat them as separate projects. In a statement on 3 December 2026, Rapidus put its target for the start of volume production in the second half of Japan’s fiscal 2027.{nedo rapid}",
+    "## Choosing the next ruler",
+    "For thinner channels, researchers are investigating materials with different atomic bonding from silicon. In June 2026, imec, ASML and TSMC reported current measurements on electron-conducting molybdenum disulfide devices and hole-conducting tungsten diselenide devices fabricated on the same 300 mm wafer. The 50 nm figure in that work refers to the contacted gate pitch, not the thickness of the material.{tmd}",
+    "As computation and storage move farther apart, the wires between them get longer. The US start-up Ayar Labs is developing chiplets that convert electrical signals to light for transmission out of a package. Sending data by light and multiplying numbers with light are separate tasks. To evaluate the first, count the energy used by the light source, transmitter and receiver in moving the same amount of data over the same distance.{ayar}",
+    "No ruler laid across a chip can read off the node name. To measure gate length, find the gate edges; to estimate how many wires fit, locate the centres of neighbouring lines. Will your own calculation run faster on a new computer? Time it on the same data at the same precision, and measure the energy used to finish it. Connecting the arrangement of atoms to the experience of using a computer takes more than one ruler."
+  ]
+}

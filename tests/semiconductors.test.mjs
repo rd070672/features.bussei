@@ -20,3 +20,20 @@ for(const lang of ['','en/'])test('Semiconductor contents, credits and publicati
     for(const article of ch.articles??[])assert.ok(section.includes('href="/'+lang+issue.id+'/'+article.slice(issue.id.length+1)+'/"'))
   }
 })
+
+for(const key of [issue.introArticle,...issue.chapters.flatMap(c=>c.articles??[])].filter(Boolean)){
+  const slug=key.slice(issue.id.length+1)
+  test('Bilingual text, figures, dates and sources: '+slug,()=>{
+    const data=JSON.parse(readFileSync('introductions/'+(slug==='introduction'?issue.id:slug)+'.json','utf8'))
+    const markers=rows=>rows.map(s=>s.match(/^[@=].*|\{[\w ]+\}$/)?.[0]??(s.startsWith('## ')?'##':''))
+    assert.deepEqual(markers(data.ja),markers(data.en))
+    for(const prefix of ['','en/']){
+      const html=readFileSync('dist/'+prefix+issue.id+'/'+slug+'/index.html','utf8')
+      const article=html.split('<article>')[1].split('</article>')[0]
+      assert.ok(article.includes('<b>2027.01.08</b>'))
+      assert.ok((article.match(/class="chip-diagram"/g)??[]).length>=2)
+      for(const [url] of Object.values(data.sources))assert.ok(article.includes('href="'+url+'"'),url)
+      assert.equal((article.match(/class="numbered-eq"/g)??[]).length,data.ja.filter(s=>s.startsWith('=')).length)
+    }
+  })
+}

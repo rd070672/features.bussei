@@ -2774,3 +2774,25 @@ Kasagiらの式(4)を印刷値で計算。時間刻み0.01 hの中点則と指�
 ## 第9回　半導体はどこまで進化するのか ― 2 nmの先へ
 
 表紙：[ウエハー上のMIPS R4000プロセッサー](https://commons.wikimedia.org/wiki/File:MIPS_R4000_die.JPG)、Pauli Rautakorpi、2013年、Wikimedia Commons、[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。2027年1月2日確認。配信版1280 × 979 pxを用い、表示時に一部を切り出して紺色を重ねる。2 nm製品の写真ではない。
+
+### 序章　半導体のどこが2 nmなのか
+
+2027年1月2日確認。図はすべて独自作図。IBM試作とTSMC量産、装置の公称解像度とRu試験配線のピッチを区別。2/0.543102 ≈ 3.68、9/8 = 1.125、100 × (2/3)² ≈ 44.4、100/1.15 ≈ 87.0、0.9² = 0.81。密度比からの面積換算は回路構成を固定した試算。図5は二つの異なる比較条件。
+
+- [IBM Research · Introducing the world’s first 2 nm node chip (6 May 2021), gate length, sheet width and node designation](https://research.ibm.com/blog/2-nm-chip)
+- [P. J. Mohr et al. · CODATA recommended values of the fundamental physical constants: 2022, Rev. Mod. Phys. 97, 025002 (2025), lattice parameter of Si at 22.5 °C](https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf#page=50)
+- [AMD · Ryzen 9 9950X specifications, CPU cores, I/O die and package die count](https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x.html)
+- [Computer History Museum · The Silicon Engine, 1959: Practical monolithic integrated circuit concept patented, oxide and aluminium interconnects](https://www.computerhistory.org/siliconengine/practical-monolithic-integrated-circuit-concept-patented/)
+- [R. H. Dennard et al. · Design of ion-implanted MOSFET’s with very small physical dimensions, IEEE J. Solid-State Circuits 9, 256–268 (1974), Fig. 1 and Table I, DOI 10.1109/JSSC.1974.1050511](https://www.cs.sfu.ca/~ashriram/Courses/CS7ARCH/papers/dennard-1967.pdf)
+- [IBM · Inner spacer for nanosheet transistors, US 11,195,912 B2 (2021), Figs. 5–10](https://patents.google.com/patent/US11195912B2/en)
+- [ASML · TWINSCAN EXE:5000, key features: numerical aperture and single-exposure resolution](https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5000)
+- [Samsung, imec and ASML · High NA EUV single patterning of curvilinear metal layouts at 18 nm pitch (14 December 2026), Figs. 1–2; S. Dastidar et al., IEDM 2026, paper 21-1](https://www.imec-int.com/en/press/samsung-imec-and-asml-demonstrate-high-na-euv-single-patterning-curvilinear-metal-layouts)
+- [G. Yeap et al. · 2nm platform technology featuring energy-efficient nanosheet transistors and interconnects co-optimized with 3DIC, IEDM 2024, paper 2-1, abstract](https://doi.org/10.1109/IEDM50854.2024.10873475)
+- [TSMC · Q2 2025 earnings call, 17 July 2025, p. 6, N2 versus N3E, corrected transcript](https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2025-07/1f4f86c935f1de837672a6973154e64b26bdae57/TSMC%202Q25%20Transcript.pdf#page=6)
+- [TSMC · 2026 annual shareholders’ meeting minutes, business report for 2025, N2 high-volume manufacturing](https://investor.tsmc.com/sites/ir/shareholders-meeting/2026-06-04/2026AGM_Minutes_wmn_0.pdf#page=8)
+- [Rapidus「一部報道について」（2026年12月3日）、量産開始の目標](https://www.rapidus.inc/news_topics/news-info/20261203-2/)
+- [Rapidus「Rapidus COREを拡充」（2026年12月8日）、5分野と参画企業](https://www.rapidus.inc/news_topics/news-info/20261208-1/)
+- [Rapidus「NEDO、Rapidusの2026年度の計画・予算を承認」（2026年）、集積化技術とチップレットパッケージ](https://www.rapidus.inc/news_topics/information/nedo-approves-rapidus-fy2026-plan-and-budget-for-2nm-semiconductor-projects/)
+- [Ayar Labs · UCIe optical chiplet for AI scale-up architectures (2025), TeraPHY and SuperNova](https://ayarlabs.com/news/ayar-labs-unveils-worlds-first-ucie-optical-chiplet-for-ai-scale-up-architectures)
+- [ASML, TSMC and imec · 2D-material transistors on 300 mm wafers (15 June 2026), Fig. 2, MoS₂ and WSe₂ devices](https://www.imec-int.com/en/press/asml-tsmc-and-imec-bring-industry-ready-2d-material-transistors-closer-breakthrough-300mm)
+- [T. A. Fjeldly and M. Shur · Threshold voltage modeling and the subthreshold regime of operation of short-channel MOSFET’s, IEEE Trans. Electron Devices 40 (1993), Fig. 1](https://hasler.ece.gatech.edu/Courses/ECE3400/Proj1/Paper_DIBL_detailed.pdf#page=2)

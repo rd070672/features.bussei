@@ -3,7 +3,7 @@ import titles from './title-breaks.json' with {type:'json'}
 // Match the complete title so a shared word never inserts breaks in another article.
 const breaks=new Map(titles.map(line=>[line.replaceAll('|',''),line.replaceAll('|','<wbr>')]))
 export function articleTitle(title){
-  return (breaks.get(title)??title).replace(/(\d) V\b/g,'$1&nbsp;V')
+  return (breaks.get(title)??title).replace(/(\d) (V|nm)\b/g,'$1&nbsp;$2')
 }
 
 // Templates supply localized inline HTML, including links and scientific notation.

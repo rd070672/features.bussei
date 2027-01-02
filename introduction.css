@@ -161,9 +161,14 @@
 .fusion-targets{border-collapse:collapse;width:100%;font-size:clamp(13px,2.5vw,16px)}
 .fusion-targets :is(th,td){border-bottom:1px solid var(--edge);padding:10px 2px;text-align:center}
 .fusion-targets thead{background:var(--frost)}
-.issue-intro.cold-fusion .feature-cover img{mask-image:linear-gradient(90deg,transparent,#0002 32%,#000b 77%,#000d)}
+.issue-intro:is(.cold-fusion,.semiconductors) .feature-cover img{mask-image:linear-gradient(90deg,transparent,#0002 32%,#000b 77%,#000d)}
 @media(max-width:700px){
- .issue-intro.cold-fusion .feature-cover img{width:62%;opacity:.54;mask-image:linear-gradient(90deg,transparent,#0005 40%,#000a 82%,#000d)}
- .issue-intro.cold-fusion .feature-cover .copy{text-shadow:0 1px 4px #071e35}
+ .issue-intro:is(.cold-fusion,.semiconductors) .feature-cover img{width:62%;opacity:.54;mask-image:linear-gradient(90deg,transparent,#0005 40%,#000a 82%,#000d)}
+ .issue-intro:is(.cold-fusion,.semiconductors) .feature-cover .copy{text-shadow:0 1px 4px #071e35}
 }
 .cold-fusion .fusion-targets td{white-space:nowrap}
+
+.issue-intro.semiconductors{--hue:#006481;--light:#8fe6ff}
+.semiconductors figure .chip-diagram{width:min(100%,460px)}
+.semiconductors .feature-cover img{object-position:62% 50%}
+.semiconductors .feature-cover :is(h1,p):lang(ja){word-break:auto-phrase;line-break:strict;text-wrap:balance}
