@@ -2686,7 +2686,22 @@ function ehControl(c){
  return label(144,28,c('触媒なし','No catalyst'))+label(320,28,c('触媒あり','With catalyst'))+series(4,j=>{const x=74+175*(j%2),y=50+124*Math.floor(j/2)
  return (j%2?'':label(40,y+57,j?'H₂':'Ar',navy,20))+box(x,y,141,102,pale,15)+series(12,k=>{const X=x+18+34*(k%4),Y=y+16+22*Math.floor(k/4);return j<2?dot(X,Y,6,purple):dot(X-4,Y,5,sea)+dot(X+5,Y,5,sea)})+box(x+11,y+81,119,9,navy,0)+(j%2?series(10,k=>dot(x+17+12*k,y+77,5,warm)):'')})
 }
+function fuRound(c){
+ return label(215,30,c('シリーズ累計　27億円','Series total: ¥2.7 billion'))+line(15,56,415,56,navy,2)+line(15,56,15,70,navy,2)+line(415,56,415,70,navy,2)+box(15,80,234,70,navy,0)+box(249,80,166,70,sea,0)+label(132,122,c('15.8億円','¥1.58 bn'),'white',20)+label(332,122,c('11.2億円','¥1.12 bn'),'white',20)+label(132,182,c('それまで','Earlier'))+label(332,182,c('今回','Latest'),sea)
+}
+function fuShares(c){
+ return series(2,j=>{const y=26+j*138;return box(9,y+21,102,71,pale)+box(316,y+21,105,71,pale)+label(60,y+63,c('買い手','Buyer'))+label(368,y+63,j?c('元の株主','Seller'):c('発行会社','Company'))+
+ arrow(117,y+34,309,y+34,sea)+label(212,y+22,c('代金','Payment'),sea)+arrow(309,y+79,117,y+79,warm)+label(212,y+105,j?c('既存の株式','Existing shares'):c('新しい株式','New shares'),warm)})
+}
+function fuFilm(c){
+ return series(2,j=>{const x=15+210*j
+ return label(x+95,28,j?c('一部に穴','With a gap'):c('連続膜','Continuous film'))+box(x,49,190,168,pale,0)+label(x+30,80,'Ni')+label(x+30,197,'Ni')+
+ (j?box(x,109,76,50,warm,0)+box(x+114,109,76,50,warm,0):box(x,114,190,40,warm,0))+label(x+32,140,'Cu','white')+
+ dot(x+95,191,9,sea)+arrow(x+95,178,x+95,68,sea,4)+label(x+95,246,j?'12.5 nm':'10 nm')})
+}
 const views={
+ fuRound:[fuRound,202],fuShares:[fuShares,288],fuFilm:[fuFilm,266],
+
  ehDuct:[ehDuct,296],ehArea:[ehArea,265],ehControl:[ehControl,294],
 
  brBalance:[brBalance,285],brTube:[brTube,274],brCircuit:[brCircuit,250],brTiming:[brTiming,356],

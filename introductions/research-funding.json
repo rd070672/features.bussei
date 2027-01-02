@@ -1,0 +1,286 @@
+{
+  "summary": [
+    "クリーンプラネットの資金調達と日米欧の研究助成。試作から量産へ、何を検証するのか。",
+    "Follow private investment and public research funding from the laboratory to pilot production. What would reproducible manufacturing look like?"
+  ],
+  "ja": [
+    "## 11億2000万円と27億円の関係",
+    "2026年12月11日、クリーンプラネットは、11億2000万円の資金を調達したと発表した。同じ発表の次の一文に、もう一つ、27億円という金額が出てくる。この二つを足して、38億2000万円の資金が集まったと読んではいけない。{round}",
+    "27億円は、今回の11億2000万円を含めた一連の資金調達の累計額である。したがって、発表に使われた単位で引き算すれば、それまでに調達したのが15億8000万円、最後の調達分が全体の約41％に当たる。同社が創業以来集めた金額の総計とも、この時点で手元に残っている資金とも違う。{round}",
+    "@fuRound",
+    "五日後、同社は、翌年春に研究開発拠点を新横浜に拡張移転する計画を明らかにした。新しい拠点の面積は従来の約3.3倍。そこに、発熱モジュールを試作しながら量産の方法を探るパイロットラインを設けるという。資金を集めた会社が次に確かめようとしているのは、同じ性能のものを繰り返しつくれるかどうかである。{move round}",
+    "常温核融合に関連する研究の資金は、大学の実験室に入るものから、工場で使う装置の試作に向かうものまで幅が広い。ある会社が増資に成功したとき、発熱の原因が核反応だと出資者が認めたことになるだろうか。資金を出す側が知りたいのは、必ずしも発熱の起源だけではない。{us tokyo sankei}",
+    "## 株式を引き受けたのは誰か",
+    "2026年1月、クリーンプラネットは、肥銀キャピタルが運営する肥銀ベンチャー3号ファンドを通じ、約5億円の出資を受けることで合意したと発表した。方法は第三者割当増資である。会社が新たに株式を発行し、特定の引受先がその対価を会社に払い込む。{higin}",
+    "すでに発行されている株式を、ある株主が別の人に売る場合と比べてみよう。後者でも株式の持ち主は変わるが、株式を買った人が代金を渡す相手は、もとの株主だ。会社が直接受け取って研究費や設備費に充てられるお金が、その売買によって増えるわけではない。",
+    "@fuShares",
+    "発表された約5億円から、ファンドが会社の何％を持つことになったかは分からない。その割合を知るには、いくらで何株を引き受けたか、増資後に株式が全部で何株あるか、といった情報が要る。会社の技術全体に5億円の値がついたという意味でもない。{higin}",
+    "一月の約5億円を、十二月に発表された27億円に上乗せしてよいかも、日付だけからは判断できない。十二月の発表には、累計額を引受先ごとに分けた明細がない。別の発表で見つけた金額を足すには、それぞれがどの資金調達に含まれるのかを先に確かめる必要がある。{higin round}",
+    "三月には、オフィスビルなどを手掛けるサンケイビルも、第三者割当増資で出資したと発表した。同社は、将来、自ら開発したり保有したりする建物や施設に技術を導入し、その場で生み出したエネルギーを利用する構想を示している。出資する側が、将来の利用者の立場でもある例だ。{sankei}",
+    "設備を建物の中に置くとすれば、床の面積や重さの制約がある。運転中にどこから熱を取り出すか、点検のためにどれだけ空間を空けるか、故障した一台をほかの機器を止めずに交換できるか。試作品を実際の建物に近い条件で調べる意味は、材料の発熱量だけを測っていたときには見えなかった条件が現れることにある。",
+    "## 出資と共同開発契約は同じではない",
+    "ボイラメーカーの三浦工業がクリーンプラネットに出資したのは2019年5月だった。両社が量子水素エネルギーを使う産業用ボイラの共同開発契約を発表したのは2021年である。出資の時期と、何を共同でつくるかを契約した時期には、二年以上の開きがある。{deal}",
+    "共同開発契約を結べば、開発に必要な仕事が始まるとしても、どちらからどちらへ、いつ、いくら支払うかは契約によって異なる。技術者が設計や試験に参加することも、試験用の設備を提供することもありうる。発表に金額がなければ、出資額と同じだけの現金がもう一度動いたと仮定する根拠はない。{deal}",
+    "製品の販売とも区別したい。開発中の装置を工場に置いて試験をする段階では、提供した側が試験費用を負担することも考えられる。熱を売った収入がどれだけあったかを知るには、顧客がどの条件の熱をどれだけ受け取り、何に対して料金を払ったかを確認しなければならない。",
+    "## 東京都の10億円には上限という意味がある",
+    "2025年4月、クリーンプラネットは東京都のゼロエミッション東京の実現等に向けたイノベーション促進事業に採択されたと発表した。同社の日本語資料は、採択された枠の補助限度額を10億円と記している。東京都の採択プロジェクトのページには、量子水素エネルギー発熱装置の試作機を開発し、製品化に取り組むという内容が載っている。{grant tokyo}",
+    "この事業の募集案内で、上限と一緒に読んでおきたいのが補助率だ。対象と認められた経費のうち、補助できるのは三分の二以内とされている。会社が使ったすべてのお金に三分の二を掛けるのではない。補助対象に当たる経費だけが計算のもとになる。{rule}",
+    "対象経費をC、そこから計算した補助額の上限をSとする。金額の単位を億円にそろえると、二つの制約を次の式で表せる。括弧内の二つの値のうち小さい方を取るのが、最小値を表す記号の意味だ。{rule grant}",
+    "=fuCap",
+    "@fuGrant",
+    "たとえば、対象経費が9億円なら、三分の二は6億円だ。この段階では10億円という上限に達しない。対象経費が15億円になると、初めて三分の二が10億円になる。対象経費をさらに増やして18億円にしても、今度は金額の上限が効くため、補助できる額は10億円までだ。{rule}",
+    "最後の例では、対象経費のうち少なくとも8億円は、この補助金以外で賄うことになる。事業の対象にならない費用があれば、その分も別に必要だ。民間から出資を受けることと、公的な補助事業に採択されることが、同じ開発の中で両立する理由が分かる。",
+    "三つの経費の額は制度の働きを見るために仮定した。会社が実際に対象経費をいくら計上し、そのうちどれだけ認められ、いついくら支払われたかを示したものではない。事業に採択されたことは都の資料で確かめられるが、それを根拠に10億円全額の入金日を決めることはできない。{tokyo grant}",
+    "## 海外では何に研究費がついたか",
+    "米国エネルギー省のARPA-Eが2023年に公表した八件の採択課題には、異なる研究室がつくった試料から放射線が出ているかを調べる研究がある。ミシガン大学の検出技術の計画に付いた額は90万2213ドルだ。発熱装置を販売して収入を得ることが、その課題の出来を測る物差しではない。{us}",
+    "たとえば、ある粒子が試料から毎秒一個出るという予想を検証したいとする。検出器を試料から遠ざけると、同じ面積の検出器に向かう粒子が減る。周囲の放射線を遮る材料を加えれば背景は減っても、調べたい粒子まで遮ることがある。どの配置なら予想した信号を見分けられるかを確かめるのも研究費の使い道になる。",
+    "同じ採択一覧に150万ドルと記されたローレンス・バークレー国立研究所の課題には、成果を追うもう一つの手掛かりがある。2026年7月に公表された低エネルギーの重水素核融合の論文に、ARPA-Eの助成番号が明記されている。論文を読むと、実際に測定したのが、重水素イオンを金属に当てた際に生じた陽子や中性子だと分かる。{us lab}",
+    "一つの論文に複数の資金源が載ることもある。この論文の謝辞には、ARPA-Eのほかに、国立研究所での仕事に関する米国エネルギー省の契約や、著者の一人が受けた大学院生向けの研究支援も明記されている。論文一本を仕上げるのに150万ドルかかったと読み替えられない理由の一つだ。{lab}",
+    "欧州連合のCleanHMEでは、研究情報サイトに二つの金額が並ぶ。総費用は約562万ユーロ、欧州連合の負担分は約551万ユーロだ。後者は前者の内訳であって、二つを足すわけではない。元の金額で差を求めると11万4275ユーロになる。{eu}",
+    "@fuMoney",
+    "このように資金の流れをたどると、通貨をそろえるよりも先に、合計する範囲をそろえる作業が必要だと分かる。一つの会社の増資、一件の研究課題の採択額、複数の国の研究機関が参加する計画全体の費用では、金額が指している対象が違う。",
+    "## 量産の前にそろえたい材料の性質",
+    "では、試作のための資金が入ると、どんな実験が新たにできるだろうか。東北大学とクリーンプラネットが凝縮系核反応に関する共同研究部門の設立を発表したのは2015年だった。大学の研究者らは、ニッケルと銅の薄い膜を重ねた試料から水素を放出させ、試料が出す光を波長ごとに測る研究などを発表してきた。{tohoku film}",
+    "薄膜では、同じ量の金属を使っても、その並べ方で水素が通る道が変わる。銅の薄い層が切れ目なく広がる試料と、ところどころに穴が開き、上下のニッケルがつながっている試料を比べてみよう。どちらも使った銅の量は同じにできるが、水素が銅の層を横切らずに表面へ向かえる経路の数が違う。",
+    "@fuFilm",
+    "銅の体積を成膜した面積で割った平均膜厚が10 nmの試料を考える。全面を均一に覆えば、どこで測っても10 nmだ。面積の五分の一に銅がなく、残りを一様に覆うなら、銅のある部分の厚さは12.5 nmになる。重さから平均の膜厚を調べる測定だけでは、この二つの試料は区別できない。",
+    "一枚だけ大きな発熱を示したときに、後からその断面を調べても、目についた穴が発熱の前からあったか、加熱を繰り返した結果できたかを判断するのは難しい。同じ工程でつくった試料を複数用意できれば、一部は加熱前の構造観察に回し、残りは熱測定に使える。",
+    "さらに、同じ日に同じ装置でつくった試料同士と、日を変えてつくった試料同士の両方を比べたい。同じ日の試料はよくそろうのに、日が変わると結果がまとまって動くなら、成膜を始める前の装置の状態や材料の保管条件を調べる手掛かりになる。",
+    "これは量産を想定した実験の一例であり、試作ラインでこの薄膜を使うと特定したわけではない。会社の発表で確かめられるのは、製造工程を標準化し、品質管理の方法を整え、同じものを安定して生産できるかを調べるという計画だ。{move round}",
+    "## 25本のうち一本でも規格を外れたら",
+    "クリーンプラネットが公表した構想には、一本の目標出力が24 kWの発熱モジュールを25本組み合わせる例がある。一本ずつの性能のばらつきは、25本をまとめて使うときにどれほど効くだろうか。{plan}",
+    "製造した一本が決められた試験を通る確率をpとする。一本ごとの合否が独立で、合格率が一定なら、検査前に無作為に集めた25本がすべて合格する確率は、pを25回掛けた値になる。一本の合格率が95％なら約28％、99％でも約78％だ。99.9％なら約98％まで上がる。",
+    "逆に、無作為に集めた25本がすべて合格する確率を95％にしたいとする。0.95の25乗根を取ると、一本当たりの合格率として必要なのは約99.8％になる。百本つくって百本とも合格しただけでは、ここまで高い合格率かどうかを確かめるのは難しい。実際の合格率が99％でも、百本続けて合格する確率は約37％あるからだ。",
+    "これは組み立てた装置の故障率ではない。検査を通ったものだけを選べばよいし、運転中に一本を止めても残りを使える設計もある。逆に同じ製造工程の不調が多くの製品に同時に及ぶなら、合否が独立だという前提から見直さなければならない。",
+    "同社が2026年12月に挙げた2030年という年は、商用化の目標だ。それまでに公表される資料で、調達額と一緒に知りたい数字がある。何本つくり、そのうち何本が、決められた出力を何時間保てたか。資金調達の発表からは分からなかった材料の再現性が、そこに初めて数字になって現れる。{round}"
+  ],
+  "en": [
+    "## How 1.12 billion yen relates to 2.7 billion",
+    "On 11 December 2026 Clean Planet announced that it had raised 1.12 billion yen. The next sentence gave another figure, 2.7 billion yen. Adding the two to report 3.82 billion yen raised would be a mistake.{round}",
+    "The 2.7 billion was the cumulative figure for a financing series including the latest 1.12 billion. Subtraction at the stated precision gives 1.58 billion yen raised earlier. The last instalment accounts for about 41% of the total. The series total is neither lifetime funding nor cash still on hand.{round}",
+    "@fuRound",
+    "Five days later the company announced plans to expand and move its development base to Shin-Yokohama the following spring. The new site would have about 3.3 times the previous floor area. A pilot line would build prototype heat modules to investigate production methods. One question for the newly financed company is whether it can make the same thing repeatedly.{move round}",
+    "Funding associated with cold fusion ranges from university experiments to prototype industrial equipment. Does buying shares mean the investor accepts a nuclear origin for the heat? But the source of the heat is not the only question funders ask.{us tokyo sankei}",
+    "## Who subscribed for shares?",
+    "In January 2026 Clean Planet announced an agreement for an investment of about 500 million yen through Higin Venture Fund III, managed by Higin Capital. The company would issue new shares to a designated investor who would pay the company for them.{higin}",
+    "Compare that with one shareholder selling existing shares to someone else. Ownership changes, but the buyer pays the previous shareholder. The sale does not itself bring the company new cash for experiments or equipment.",
+    "@fuShares",
+    "The announced 500 million yen does not tell us the fund’s percentage ownership. That would require details such as how many shares were bought at what price and how many shares were outstanding afterwards. Nor is it a valuation of the company’s technology as a whole.{higin}",
+    "Dates alone do not tell us whether the January amount can be added to the 2.7 billion reported in December. The December release gives no investor-by-investor breakdown. Before adding figures found in separate announcements we need to establish which transactions each covers.{higin round}",
+    "In March, property developer Sankei Building also announced an investment by private placement. It described the possibility of using energy generated on site in buildings and facilities it develops or owns. Here the investor is also a prospective user.{sankei}",
+    "Installing equipment in a building imposes constraints on floor area and weight. Where is heat drawn off? How much access is needed for maintenance? Can one faulty unit be replaced without stopping others? Testing under conditions close to those in a real building reveals requirements invisible in a measurement of heat from a material.",
+    "## Investment and a development contract are different events",
+    "Boiler manufacturer Miura invested in Clean Planet in May 2019. The companies announced their agreement to develop an industrial boiler using Quantum Hydrogen Energy in 2021. More than two years separated the investment and the contract specifying what to build together.{deal}",
+    "A development agreement may start work, but who pays whom, when and how much depends on the terms. Contributions could include engineers to design and test equipment or access to facilities. Without an amount in the announcement there is no basis for assuming another cash payment equal to the investment.{deal}",
+    "Product sales are different again. A supplier might pay for testing a prototype in a factory. To establish revenue from heat sales one would need to know how much heat the customer received, under what conditions and what the customer paid for.",
+    "## Tokyo’s billion yen is a ceiling",
+    "In April 2025 Clean Planet announced selection for a Tokyo Metropolitan Government innovation programme supporting Zero Emission Tokyo. Its Japanese release described one billion yen as the subsidy ceiling for the category. Tokyo’s project page describes developing a prototype Quantum Hydrogen Energy heater and working towards a product.{grant tokyo}",
+    "The call for proposals specifies another constraint alongside the ceiling. The programme can subsidise up to two thirds of eligible expenditure. The fraction does not apply to everything the company spends. Only costs recognised as eligible enter the calculation.{rule}",
+    "Let C represent eligible expenditure and S the maximum subsidy calculated from it. With both measured in units of 100 million yen the two constraints can be written as follows. The minimum function takes the smaller of the two values in parentheses.{rule grant}",
+    "=fuCap",
+    "@fuGrant",
+    "For example, two thirds of 900 million yen is 600 million, below the ceiling. Eligible costs must reach 1.5 billion before two thirds reaches one billion. Raising eligible spending to 1.8 billion would not lift the maximum subsidy above one billion.{rule}",
+    "In the last example at least 800 million yen in eligible costs must come from elsewhere. Ineligible costs need separate funding too. That helps explain why private investment and selection for a public subsidy can coexist within one development programme.",
+    "These are hypothetical amounts illustrating the rules. They do not tell us what the company claimed, what was accepted or when payments were made. The Tokyo record establishes selection but cannot establish a date on which the full billion was paid.{tokyo grant}",
+    "## What did overseas agencies fund?",
+    "One of eight projects announced by the US Department of Energy’s ARPA-E in 2023 involved detecting radiation in experiments at different laboratories. The University of Michigan detection project was allocated $902,213. Sales revenue from a heater would be the wrong way to judge it.{us}",
+    "Imagine testing a prediction that a sample emits one particle per second. Moving a detector farther away reduces the fraction heading towards its fixed area. Shielding may suppress background but also intercept particles of interest. Finding a geometry that can distinguish the predicted signal is itself a use of research funding.",
+    "The $1.5 million Lawrence Berkeley National Laboratory entry in the same list offers a way to follow the work. A July 2026 paper on low-energy deuterium fusion identifies its ARPA-E award. The measurements involved protons and neutrons produced when deuterium ions struck metals.{us lab}",
+    "A single paper can list multiple sources of support. The acknowledgements cite a Department of Energy contract covering work at the laboratory and a graduate fellowship for one author alongside ARPA-E. That is one reason not to interpret the award as the cost of producing one paper.{lab}",
+    "The EU record for CleanHME lists a total cost of about 5.62 million euros and an EU contribution of about 5.51 million. The second figure is part of the first. The difference using the unrounded amounts is 114,275 euros.{eu}",
+    "@fuMoney",
+    "Before converting currencies we need to establish what is being totalled. A company issuing shares, a single research award and a programme spanning institutions in several countries refer to different units of activity.",
+    "## Controlling materials before scaling production",
+    "What new experiments might prototype funding support? Tohoku University and Clean Planet announced a joint research division on condensed matter nuclear reactions in 2015. University researchers have since published work measuring radiation by wavelength as hydrogen leaves stacked nickel and copper films.{tohoku film}",
+    "Even with the same amount of metal, its arrangement changes the paths available to hydrogen. Compare a continuous copper layer with one containing gaps where the nickel above and below connects. The same copper inventory can leave different numbers of paths to the surface that avoid crossing copper.",
+    "@fuFilm",
+    "Suppose the volume of copper divided by the coated area gives a mean thickness of 10 nm. A uniform film would be 10 nm everywhere. If one fifth were bare and the rest evenly coated, the copper-covered regions would be 12.5 nm thick. A mean thickness inferred from mass alone would not distinguish the films.",
+    "Examining a cross section after one sample gives a large heat signal may not tell us whether conspicuous gaps were present initially or formed during repeated heating. Multiple samples from the same process would allow some to be sectioned before heating and others to undergo calorimetry.",
+    "Comparisons within one day on one machine and between different days are both informative. If samples made together agree but whole groups shift between days, the starting condition of the deposition equipment or storage of materials merits investigation.",
+    "This is an example of a production experiment, not a claim that the pilot line uses these films. The announced plan is to standardise manufacturing, establish quality control and test consistency of production.{move round}",
+    "## What if one of 25 units misses the specification?",
+    "Clean Planet has outlined a system combining 25 heat modules with a target of 24 kW each. How much does individual variation matter when 25 are used together?{plan}",
+    "Let p be the probability that a newly produced unit passes a specified test. With independent outcomes and constant yield, the probability that 25 units chosen at random before inspection all pass is p multiplied by itself 25 times. At 95% yield the result is about 28%. Even at 99% it is about 78%. At 99.9% it reaches about 98%.",
+    "Conversely, suppose we want a 95% chance that all 25 pass. Taking the 25th root of 0.95 gives a required individual yield of about 99.8%. A hundred passes in a hundred tests would not establish such a high yield. Even at a true yield of 99% there is about a 37% chance of a hundred consecutive passes.",
+    "This is not the failure rate of an assembled system. Manufacturers can select screened units and design for continued operation when one stops. Conversely, a common manufacturing fault affecting many units would invalidate the independence assumption.",
+    "The year 2030 in the company’s December 2026 announcement is a commercialisation target. Alongside future financing figures, three numbers would be particularly informative. How many modules were made, how many held a specified output, and for how long? Those results would quantify a degree of reproducibility that fundraising alone cannot reveal.{round}"
+  ],
+  "sources": {
+    "round": [
+      "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/12/20261211_Press-Release_Clean-Planet-raises-1.12-billion_jp.pdf",
+      "クリーンプラネット「総額11.2億円の資金調達」2026年12月11日、シリーズ累計と開発計画",
+      "Clean Planet · Funding announcement, 11 December 2026, round total and development plans"
+    ],
+    "move": [
+      "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/12/20261216_Press-Release_Clean-Planet-expands-RD-lab-to-Shin-Yokohama_jp.pdf",
+      "クリーンプラネット「量子水素エネルギー（QHe）の開発拠点を新横浜に拡張移転」（2026年12月16日）",
+      "Clean Planet · Planned move to Shin-Yokohama and QHe pilot line, 16 December 2026"
+    ],
+    "grant": [
+      "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2025/04/187c7a2c6e6eb64f51dda09c036aa699.pdf",
+      "クリーンプラネット「ゼロエミッション東京」採択発表（2025年4月10日）補助限度額",
+      "Clean Planet · Zero Emission Tokyo selection, 10 April 2025, grant ceiling"
+    ],
+    "tokyo": [
+      "https://www.zeroemiinnovation.metro.tokyo.lg.jp/projects/clean-planet.html",
+      "東京都「採択プロジェクト・株式会社クリーンプラネット」試作機の開発",
+      "Tokyo Metropolitan Government · Selected projects, Clean Planet prototype"
+    ],
+    "rule": [
+      "https://prtimes.jp/main/html/rd/p/000000002.000123757.html",
+      "東京都産業労働局補助事業事務局「令和6年度申請募集」ゼロエミッション枠、対象経費と補助率",
+      "Tokyo programme secretariat · FY2024 call, eligible costs and subsidy fraction"
+    ],
+    "higin": [
+      "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/01/Press-release_Clean-Planet_jp.pdf",
+      "クリーンプラネット「戦略的資本参画」2026年1月29日、肥銀ベンチャー3号ファンド",
+      "Clean Planet · Higin Venture Fund III announcement, 29 January 2026"
+    ],
+    "sankei": [
+      "https://www.sankeibldg.co.jp/news/files/fdf812b56f9bf9188480eb642cc08bb31ee00800.pdf",
+      "サンケイビル・クリーンプラネット「出資」2026年3月11日、第三者割当増資",
+      "Sankei Building and Clean Planet · Investment by private placement, 11 March 2026"
+    ],
+    "deal": [
+      "https://www.miuraz.co.jp/news/newsrelease/2021/1131.php",
+      "三浦工業・クリーンプラネット「量子水素エネルギーを利用した産業用ボイラの共同開発契約を締結」（2021年）",
+      "Miura and Clean Planet · Joint development agreement on industrial boilers (2021)"
+    ],
+    "tohoku": [
+      "https://www.tohoku.ac.jp/japanese/2015/03/press20150330-01.html",
+      "東北大学・クリーンプラネット「凝縮系核反応に関する共同研究部門設立」（2015年3月30日）",
+      "Tohoku University and Clean Planet · Establishment of a joint research division, 30 March 2015"
+    ],
+    "film": [
+      "https://jcmns.org/article/163335.pdf",
+      "J. Kasagi et al. · Measurement of Radiant Spectrum for Excess Heat Generation in NiCu and Ni Thin Film During Hydrogen Gas Desorption, JCMNS 41 (2026), §§2–4, Figs. 1–6 and Eqs. 1–4"
+    ],
+    "us": [
+      "https://arpa-e.energy.gov/sites/default/files/2025-01/Project%20Descriptions_LENR.pdf",
+      "ARPA-E · Low Energy Nuclear Reactions, Project Descriptions, pp. 1–2"
+    ],
+    "lab": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/",
+      "M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Fig. 1, Methods and Acknowledgements"
+    ],
+    "eu": [
+      "https://cordis.europa.eu/project/id/951974/reporting",
+      "CleanHME · Horizon 2020, grant 951974, periodic report 4, objectives and results"
+    ],
+    "plan": [
+      "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2025/10/413cb8f715c49781e711d0084bafb67e-1.pdf#page=25",
+      "プラズマ・核融合学会誌 101（2025年9月）QHe IKAROS 24の開発計画、図1",
+      "Journal of Plasma and Fusion Research 101 (September 2025), QHe IKAROS 24 development targets, Fig. 1"
+    ]
+  },
+  "figures": {
+    "fuRound": {
+      "kind": "diagram",
+      "title": [
+        "今回分は累計のどこに入るか",
+        "The latest funding within the series"
+      ],
+      "caption": [
+        "公表額から逆算した内訳。金額はそれぞれの時点の現金残高ではない。",
+        "Breakdown inferred from the announcement, not cash balances."
+      ],
+      "refs": "round"
+    },
+    "fuShares": {
+      "kind": "diagram",
+      "title": [
+        "株式と代金は逆向きに動く",
+        "Shares and payment move in opposite directions"
+      ],
+      "caption": [
+        "上は新株の発行、下は既存株の売買。買い手が同じでも代金を受け取る相手が違う。",
+        "New shares above and resale below. The same buyer would pay a different recipient."
+      ],
+      "refs": "higin"
+    },
+    "fuGrant": {
+      "kind": "table",
+      "args": [
+        [
+          "対象経費|Eligible",
+          "補助上限|Maximum",
+          "残り|Other"
+        ],
+        [
+          [
+            "9億円|¥900m",
+            "6億円|¥600m",
+            "3億円|¥300m"
+          ],
+          [
+            "15億円|¥1,500m",
+            "10億円|¥1,000m",
+            "5億円|¥500m"
+          ],
+          [
+            "18億円|¥1,800m",
+            "10億円|¥1,000m",
+            "8億円|¥800m"
+          ]
+        ]
+      ],
+      "title": [
+        "対象経費と補助額の上限",
+        "Eligible costs and maximum subsidy"
+      ],
+      "caption": [
+        "制度を説明する仮想例。右端はこの補助金以外で賄う最低額。",
+        "Illustrative figures. The last column is the minimum required from other sources."
+      ],
+      "refs": "rule grant"
+    },
+    "fuMoney": {
+      "kind": "table",
+      "args": [
+        [
+          "対象|Project",
+          "金額|Amount"
+        ],
+        [
+          [
+            "ミシガン大の放射線検出|Michigan detectors",
+            "$902,213"
+          ],
+          [
+            "バークレー研の金属試料|Berkeley metals",
+            "$1,500,000"
+          ],
+          [
+            "CleanHME 総費用|CleanHME total",
+            "€5,623,722.50"
+          ],
+          [
+            "うちEU負担分|EU contribution",
+            "€5,509,447.50"
+          ]
+        ]
+      ],
+      "title": [
+        "米国の一課題と欧州の計画全体",
+        "A US award and a European programme"
+      ],
+      "caption": [
+        "米国の二行は別々の課題。欧州の二行は同じ計画の総費用とその内訳。",
+        "The US rows are separate projects. The European rows show one total and a contribution within it."
+      ],
+      "refs": "us eu"
+    },
+    "fuFilm": {
+      "kind": "diagram",
+      "title": [
+        "銅の量を変えずに通り道を変える",
+        "Different paths at fixed copper volume"
+      ],
+      "caption": [
+        "橙の銅層が途切れると、上下のニッケルがつながる。矢印は考えられる水素の経路で、実際の拡散速度を表さない。",
+        "A gap in copper connects the nickel layers. Arrows show possible paths, not measured diffusion rates."
+      ],
+      "refs": "film"
+    }
+  }
+}

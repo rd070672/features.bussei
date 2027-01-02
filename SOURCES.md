@@ -2649,3 +2649,22 @@ SRI最終報告の表E.1と2019年の定常測定の表1を区別。論文式3�
 - [NISTIR 5078 · Saturation properties by temperature, Table 1, 20 °C](<https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf#page=1>)
 
 旧版報告書（保存コピー）の試験A・第4測定と訂正公表値を区別。NISTのShomate式で窒素・酸素の比熱を合成、0.01 K間隔の中点則。流量・対照・背景の数値例は独自検討。
+
+## 第8回 第8章　常温核融合の研究開発資金（2027-01-02確認）
+
+- [クリーンプラネット「総額11.2億円の資金調達」2026年12月11日、シリーズ累計と開発計画](<https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/12/20261211_Press-Release_Clean-Planet-raises-1.12-billion_jp.pdf>)
+- [クリーンプラネット「量子水素エネルギー（QHe）の開発拠点を新横浜に拡張移転」（2026年12月16日）](<https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/12/20261216_Press-Release_Clean-Planet-expands-RD-lab-to-Shin-Yokohama_jp.pdf>)
+- [クリーンプラネット「ゼロエミッション東京」採択発表（2025年4月10日）補助限度額](<https://www.cleanplanet.co.jp/cms/wp-content/uploads/2025/04/187c7a2c6e6eb64f51dda09c036aa699.pdf>)
+- [東京都「採択プロジェクト・株式会社クリーンプラネット」試作機の開発](<https://www.zeroemiinnovation.metro.tokyo.lg.jp/projects/clean-planet.html>)
+- [東京都産業労働局補助事業事務局「令和6年度申請募集」ゼロエミッション枠、対象経費と補助率](<https://prtimes.jp/main/html/rd/p/000000002.000123757.html>)
+- [クリーンプラネット「戦略的資本参画」2026年1月29日、肥銀ベンチャー3号ファンド](<https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/01/Press-release_Clean-Planet_jp.pdf>)
+- [サンケイビル・クリーンプラネット「出資」2026年3月11日、第三者割当増資](<https://www.sankeibldg.co.jp/news/files/fdf812b56f9bf9188480eb642cc08bb31ee00800.pdf>)
+- [三浦工業・クリーンプラネット「量子水素エネルギーを利用した産業用ボイラの共同開発契約を締結」（2021年）](<https://www.miuraz.co.jp/news/newsrelease/2021/1131.php>)
+- [東北大学・クリーンプラネット「凝縮系核反応に関する共同研究部門設立」（2015年3月30日）](<https://www.tohoku.ac.jp/japanese/2015/03/press20150330-01.html>)
+- [J. Kasagi et al. · Measurement of Radiant Spectrum for Excess Heat Generation in NiCu and Ni Thin Film During Hydrogen Gas Desorption, JCMNS 41 (2026), §§2–4, Figs. 1–6 and Eqs. 1–4](<https://jcmns.org/article/163335.pdf>)
+- [ARPA-E · Low Energy Nuclear Reactions, Project Descriptions, pp. 1–2](<https://arpa-e.energy.gov/sites/default/files/2025-01/Project%20Descriptions_LENR.pdf>)
+- [M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Fig. 1, Methods and Acknowledgements](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/>)
+- [CleanHME · Horizon 2020, grant 951974, periodic report 4, objectives and results](<https://cordis.europa.eu/project/id/951974/reporting>)
+- [プラズマ・核融合学会誌 101（2025年9月）QHe IKAROS 24の開発計画、図1](<https://www.cleanplanet.co.jp/cms/wp-content/uploads/2025/10/413cb8f715c49781e711d0084bafb67e-1.pdf#page=25>)
+
+累計と当回分、補助上限と入金、研究費と製造資金を区別。膜厚と25本の同時合格率は試算。
