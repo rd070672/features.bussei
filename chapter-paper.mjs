@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ koBalance:sub('n','H')+eq+two+br(sub('n','in')+minus+frac(p+i('V'),i('R')+T)),koHeat:sub('P','ex')+eq+frac(i('F')+i('ρ')+i('c')+br(sub('T','out')+minus+sub('T','in')),i('η'))+minus+sub('P','in'),
+
  iwBind:sub('E','B')+eq+i('h')+i('ν')+minus+sub('E','k')+minus+i('φ'),iwAtten:i('I')+br(z)+eq+sub('I',0)+exp(minus+frac(z,i('λ'))),iwQ:i('Q')+eq+br(sub('m','Cs')+plus+n(4)+sub('m','D')+minus+sub('m','Pr'))+sq(i('c')),
 
  mbGeo:sq(i('a'))+eq+two+sq(row(br(frac(i('a'),two))))+plus+sq(i('z')),mbRate:i('R')+eq+i('F')+i('Y'),mbChance:i('P')+eq+one+minus+exp(minus+i('λ')+i('τ')),mbQ:i('Q')+eq+br(n(4)+sub('m','d')+minus+two+sub('m','α'))+sq(i('c')),mbRel:sub('E','rel')+eq+frac(sub('E',1)+plus+sub('E',2),two)+minus+sqrt(sub('E',1)+sub('E',2))+i('cos')+i('θ'),

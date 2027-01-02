@@ -1,0 +1,199 @@
+{
+  "summary": [
+    "水素を吸う粉末で報告された数ワットの熱。大阪大学の二重構造の電極から、神戸と仙台で同じ粉を測った実験まで、結果を比べる。",
+    "What accounts for a few watts of unexplained heating? Follow the work from a hollow Osaka cathode to tests on portions of the same powder in Kobe and Sendai."
+  ],
+  "ja": [
+    "## 同じ粉を神戸と仙台に分けて送る",
+    "銅とニッケルを含む粉末を二つに分け、神戸大学と東北大学の装置で水素を吸わせる。外からヒーターで加熱すると、神戸では入力を上回る熱出力が2〜8 W、仙台では2〜5 Wと見積もられた。二つの範囲は重なる。では、同じ現象を二カ所で再現できたといってよいだろうか。{rep review}",
+    "論文の表を右端まで読むと、神戸の反応容器の温度は200〜350 ℃、仙台は150〜250 ℃だったことが分かる。二つの装置で温度範囲が重なるのは200〜250 ℃だ。出力の範囲も温度の範囲も一部が重なるが、たとえば両方とも220 ℃で同じ熱を出したかどうかは、この表からは分からない。{rep}",
+    "@koRange",
+    "同じ表には、数字が空いた欄もある。パラジウム（Pd）とニッケル（Ni）を含む試料では、室温で重水素を吸わせたときの放出エネルギーが、重水素原子一個当たり神戸で0.56 eV、仙台で0.57 eVと近い。一方、高温での神戸の出力は機器の不調で見積もれなかったと記されている。ここは出力ゼロではなく、同じ材料での比較ができない欄である。{rep}",
+    "二つの研究室で、どの量がどこまで一致したのか。これを調べるには、金属を粉にした理由と、粉を加熱した理由を分けてたどる必要がある。研究の初めに問題にされたのは、ガスを入れた直後の熱だった。やがて研究者たちは、圧力の変化が小さくなってからも熱が続くかを調べるようになった。{arata gas twin paper}",
+    "## 金属の容器の中に同じ金属の粉を詰める",
+    "1994年、大阪大学の荒田吉明と張月嫦が報告した電極は、金属の棒をそのまま電解液に浸す形ではなかった。Pdで瓶のような中空の陰極を作り、中にパラジウム黒と呼ばれる細かいPdの粉を詰めた。外側の金属と内側の粉で役割を分けた二重構造の陰極である。{arata}",
+    "電気分解で生じた重水素を、外側のPdの壁に取り込ませる。壁の中を通った重水素は内側へ移り、多くの表面を持つ粉と接する。粉を電解液に直接さらさずに重水素を供給できる反面、電解液に流した電気量から直ちに粉の吸蔵量が分かるわけではない。外へ気体になって逃げる分、壁に残る分、内側へ届く分を分けて考える必要がある。{arata}",
+    "@koRoute",
+    "荒田らが2008年に報告した別の装置では、ステンレス製の容器を真空に引いてから、外部のボンベから重水素を入れた。試料の一つは、ジルコニアと呼ばれる酸化ジルコニウムの中に細かなPdを分散させたものだ。温度計は、試料の内側と容器の外壁に置かれた。電気分解を介さず、どれだけのガスを入れたかと、容器の中の圧力がどう変わるかを追えるようになった。{gas}",
+    "この論文で著者らは、温度上昇に核融合が寄与したと解釈した。ただし、容器の内側と外側で温度が違うこと自体は、粉が水素を吸う際の反応熱でも起こる。温度の高低から発熱の場所を考えることはできても、エネルギーの出所を決めるには、吸蔵した量と外へ流れ出た熱量を比較しなければならない。{gas twin}",
+    "## ガスを送り込んでも圧力が上がらない時間",
+    "神戸大学の北村晃らは、重水素と軽水素を比べるため、二つの容器を並べた装置を作った。それぞれの反応容器の周りに銅管を巻いて水を流し、入口と出口の温度差から水が運び出す熱を求める。容器を囲む外側の空間を真空にして、気体を通じて熱が逃げるのを抑えた。{twin}",
+    "ガスを導入し始めたとき、容器の圧力はすぐには上がらない。送り込んだガスの大部分を粉が取り込むためだ。吸蔵が鈍ると、今度は容器に気体がたまり始め、圧力が上がる。同じペースでガスを入れ続けても、最初と後では、圧力計の読みが表すものが違ってくる。{twin}",
+    "@koPressure",
+    "=koBalance",
+    "左辺は、粉末に取り込まれた水素原子の物質量である。右辺では、供給した分子の物質量から気相に残った分を引き、原子の物質量に換算した。気体の物質量は圧力 p と自由体積 V の積を、気体定数 R と絶対温度 T の積で割った値である。初めに気体がなく、外へ流れ出る経路もなく、理想気体と見なせる場合の収支だ。二原子分子なので、分子のモル数から原子のモル数に直すときに二倍する。",
+    "例として、毎分1ミリモルの水素分子を送り、最初の30分は気相に残る量を無視できたとする。取り込まれた水素は原子で60ミリモルになる。この間に3 kJの熱が出たなら、原子一モル当たり50 kJ、原子一個当たり約0.52 eVになる。分子の数で割ると、同じ実験が二倍の値に見えてしまう。{constants}",
+    "北村らがPdとジルコニウムの混合酸化物を使って報告した初期の放出エネルギーは、重水素原子一個当たり2.4±0.2 eV、軽水素原子一個当たり1.8±0.4 eVだった。この段階では、金属への水素の吸蔵に加え、粉末に残っていた酸化物が還元されて水ができる反応も熱源の候補になる。最初の一回と、一度ガスを抜いてもう一度導入したときでは、残っている酸素の量が同じとは限らない。{twin}",
+    "温度が上がり切る時刻と、ガスの吸収が終わる時刻にも注意したい。この装置でヒーターの電力を急に変えると、水の温度差が応答する時定数は約5.2分だった。粉末で熱の発生が止まっても、温まった容器や銅管から水へ、しばらく熱が流れ続ける。圧力が上がり始めた瞬間に熱量の積算を打ち切れば、最初の期間に発生した熱の一部が次の期間に入る。{twin}",
+    "実際に北村らは、出力の分かっているヒーターで温めても、水で回収できるのは平均で63.1±5.8％と報告している。残りは別の経路を通る。この回収率と応答の遅れを別々に調べることが、粉が発した熱を水の測定から知るための準備になる。{twin}",
+    "## 目で見える粉の中にナノ粒子を作る",
+    "その後、神戸大学とテクノバ、大阪大学の高橋亮人らが扱った材料には、PdとNiを組み合わせたものと、銅（Cu）とNiを組み合わせたものがある。どちらもジルコニアに金属を分散させる。論文で前者をPNZ、後者をCNZと呼ぶのは、出発材料に使った三つの金属元素に由来する。{prep paper}",
+    "2020年の報告に沿って製法を追うと、まず溶かした合金を急冷し、厚さ約10 µmの非晶質の帯にする。約450 ℃で120〜180時間焼成し、すりつぶしておよそ0.1 mmの粉にする。0.1 mmをナノメートルに直せば10万 nmだ。これほど大きい粉を、なぜナノ複合金属と呼ぶのか。{prep}",
+    "@koFlake",
+    "小さいのは、粉の中に点々と分布する金属の領域である。高橋らが想定した構造は、ジルコニアの中に大きさ2〜10 nmの金属の島があり、Niの芯の外側をPdまたはCuが部分的に覆うというものだ。島の大きさが同じでも、覆われていないNiの面積と、異なる金属が接する境界の長さは、覆い方によって変わる。{prep}",
+    "著者らは、それ以前の試料では電子顕微鏡と元素分析で金属の島を確認した一方、この論文で繰り返し焼成した試料の使用後の分析は進行中と記している。発熱の大きかった試料にも、作製時に狙った形が実際に残っていたかどうか。模式図を、そのまま実験終了後の断面写真として読んではならない。{prep}",
+    "2018年に北村らがまとめた共同研究では、室温付近での吸蔵と発熱は化学過程で説明できる範囲とされた。関心を集めたのは、200〜300 ℃に上げたとき、二種類の金属を含む複合試料の多くで、入力を差し引いてなお3〜24 Wに相当する熱が長い場合には数週間にわたり報告されたことだ。重水素とPd・Niだけでなく、軽水素とCu・Niの組み合わせでも報告がある。{paper}",
+    "このため、重水素どうしの反応を仮定してすべての試料を説明するには、軽水素を使った実験で重水素がどこからどれだけ供給されたかという問題が残る。逆に、二種類の金属の境界が重要だと考えるなら、同じ組成で金属の島を粗大化させ、接触面積を減らした試料でどれだけ発熱が変わるかを比べられる。",
+    "## 数ワットの差を油の温度から求める",
+    "2015〜2017年のNEDOの事業では、同じ材料を分けて異なる研究機関で測る比較が行われた。冒頭の神戸と仙台の組み合わせである。高温の容器から熱を取り出すのに使われたのは、初期の装置の冷却水に代わって、熱を運ぶ油だった。{prep rep review}",
+    "@koOil",
+    "=koHeat",
+    "単位時間に流れる油の体積 F に、密度 ρ と比熱 c を掛け、さらに出口と入口の温度差を掛ける。これで油に移った熱の毎秒の量が分かる。容器から出た熱がすべて油に入るわけではない。全体のうち油で回収できる割合を η として割り戻し、ヒーターに入れた電力を引く。残ったのが、論文で過剰とされた熱出力である。温度が安定して容器に熱がたまり続けないことを前提にしている。{rep}",
+    "東北大学では、直径1 mmのジルコニアの粒を約1.3 kg入れ、既知の電力に対してどのくらい熱が戻るかを測った。油の流量、温度差、入力電力の変動から、入力80 Wに対する過剰熱出力の誤差を約±0.26 Wと見積もっている。CuとNiを含む試料で、80 Wを入れたときの報告値は約4〜5 Wだった。三つの読みのばらつきだけに比べれば大きい。{rep}",
+    "一方、回収率そのものが試料を替えたときに変わると、毎回同じ向きに差が出る。仮に本当の発熱がヒーターの80 Wだけで、校正時に75％だった回収率が、試料を入れたときに79％になったとする。油は63.2 Wを運ぶ。これを元の0.75で割り戻すと約84.3 W。差の4.3 Wは、余分な熱がなくても現れる。これは必要な校正精度を考えるための仮定で、実際に回収率が変わったという測定結果ではない。",
+    "回収率を確かめるには、粉末の中の複数の位置に既知の小さな発熱を加え、油の温度差にどれだけ現れるかを調べたい。容器の壁を加熱する場合と粉末の中心が温まる場合とでは、配管や支持台に逃げる熱の割合が違いうる。同じ装置で、測定を始める前と終えた後に、位置を変えた校正を行う意味がここにある。さらに、加えた電力を解析者には知らせずに測定し、その値をどれだけ正確に言い当てられるかを調べれば、装置全体として数ワットの差を見分ける能力を試せる。",
+    "## 一個当たりの発熱量の分母を確かめる",
+    "東北大学の論文で、CuとNiを含む試料について熱出力の差を時間に沿って足した値は1.86 MJだった。もう一つ、反応容器とガスの供給容器の圧力から、取り込まれた水素を原子で0.29 molと見積もった。この二つから、一個当たりのエネルギーを計算できる。{rep}",
+    "1.86 MJを0.29 molで割ると約6.4 MJ/molになる。原子一個当たりの1 eVが一モル当たり約96.49 kJに相当するので、表示された数値からは約66.5 eVとなる。論文には67.8 eVとある。表示桁の限られた吸蔵量で割った値には約2％の差があり、ここでは約70 eVという規模に注目する。{rep constants}",
+    "これは、水素原子一個が一回だけ反応し、そのたびに約70 eVを放出したという測定ではない。出入りが同時に続けば、圧力から求まる正味の吸蔵量は、表面を通った原子の延べ数より小さい。しかも、何度も出入りするだけで無限に熱が出るわけでもない。最初と最後で試料と気体を同じ状態に戻すなら、戻すために必要だった熱と仕事も数える必要がある。",
+    "2026年に公表された別の検証、プロジェクト・カリストでは、ナノ粒子を含むPd試料について、重水素と軽水素を入れた場合の熱を比較した。高圧ガスを用いた一連の熱量測定では、温度は−150〜200 ℃の範囲で、過剰熱を観測しなかったと報告している。これは、Pdを細かくし水素を多く入れれば必ず熱が続くという見方には不利な結果だが、CuとNiを含む粉末を300 ℃で測った追試ではない。{call}",
+    "冒頭の比較に戻ろう。神戸と仙台では、同じ系統の粉を使い、数ワットという規模の差が二つの装置で報告された。次に比べたいのは出力の最大値ではない。同じ温度、同じガス圧で、同じ粉をもう一度使ったとき、どの時刻に、どれだけの熱が残るかである。反応の前後で金属の島の大きさまで測っておけば、装置を替えても残る差と、試料の変化に伴って消える差を切り分けられる。"
+  ],
+  "en": [
+    "## Splitting a powder between Kobe and Sendai",
+    "A batch of powder containing copper and nickel was divided between Kobe University and Tohoku University. After hydrogen loading and external heating, the reported thermal power above input was 2–8 W in Kobe and 2–5 W in Sendai. The ranges overlap. Did both laboratories reproduce the same phenomenon?{rep review}",
+    "Read to the right edge of the table. The reaction chamber in Kobe was at 200–350 °C and the one in Sendai at 150–250 °C. The temperatures overlap only from 200 to 250 °C. Both the temperature and power ranges overlap, but the table does not say whether the two instruments gave the same result at, say, 220 °C.{rep}",
+    "@koRange",
+    "The same table contains a missing value. For samples containing palladium (Pd) and nickel (Ni), energy released during room-temperature uptake was similar: 0.56 eV per deuterium atom in Kobe and 0.57 eV in Sendai. At elevated temperature an equipment malfunction prevented a power estimate in Kobe. That entry means no comparison is available, not zero power.{rep}",
+    "Which quantities agreed, and how closely? The reasons for making a powder and for heating it tell different parts of the story. Early experiments focused on heat released just after gas admission. Later work asked whether heat persisted after pressure changes had subsided.{arata gas twin paper}",
+    "## Filling a metal container with powder of the same metal",
+    "In 1994 Yoshiaki Arata and Yue-Chang Zhang at Osaka University reported a cathode quite different from a solid rod immersed in electrolyte. They made a hollow, bottle-shaped Pd cathode filled with fine Pd powder known as palladium black. The outer metal and inner powder had separate roles in this double-structure cathode.{arata}",
+    "Deuterium from electrolysis entered the outer wall and traveled inward to the large surface area of the powder. The powder could receive deuterium without touching the electrolyte. But charge passed through the electrolyte did not directly give the powder inventory. Some deuterium escaped as gas, some stayed in the wall and some reached the interior.{arata}",
+    "@koRoute",
+    "In a different apparatus reported in 2008, Arata and colleagues evacuated a stainless-steel vessel and admitted deuterium from a cylinder. One sample contained fine Pd dispersed in zirconium dioxide, or zirconia. Sensors monitored the inside of the sample and the outer vessel wall. Without electrolysis, the team could follow gas admission and vessel pressure directly.{gas}",
+    "The authors attributed part of the temperature rise to fusion. But ordinary absorption heat can also produce a temperature difference between the sample and the wall. Temperature gradients help locate a heat source. Identifying its origin requires comparing the absorbed amount with the heat leaving the vessel.{gas twin}",
+    "## Gas enters but the pressure barely rises",
+    "At Kobe University, Akira Kitamura and colleagues built twin chambers to compare deuterium and ordinary hydrogen. Cooling water flowed through copper tubing wound around each reaction chamber. Inlet and outlet temperatures gave the heat carried away by water. Evacuating the surrounding space reduced losses through the gas outside the chamber.{twin}",
+    "Initially pressure barely rises because the powder takes up most of the incoming gas. As uptake slows, gas accumulates in the chamber and the pressure starts to rise. Even at a constant supply rate, the pressure reading reflects different processes in the two stages.{twin}",
+    "@koPressure",
+    "=koBalance",
+    "The left side counts moles of hydrogen atoms taken up by the powder. Subtract the amount of gas remaining from the total molecular supply, then convert to moles of hydrogen atoms. The gas inventory is pressure p times free volume V divided by the gas constant R and absolute temperature T. The balance assumes an initially evacuated vessel, no outflow and ideal gas behavior. The factor of two converts diatomic molecules to atoms.",
+    "For example, supply one millimole of hydrogen molecules per minute for thirty minutes with negligible gas remaining. The sample takes up 60 millimoles of atoms. If it releases 3 kJ during this interval, the result is 50 kJ per mole of atoms, or about 0.52 eV per atom. Dividing by the number of molecules would double the numerical value.{constants}",
+    "For a mixed oxide of Pd and zirconium, Kitamura and colleagues reported initial releases of 2.4 ± 0.2 eV per deuterium atom and 1.8 ± 0.4 eV per ordinary hydrogen atom. Besides absorption into metal, reduction of residual oxides to form water could contribute heat. The oxygen inventory on the first run need not match that after evacuation and reloading.{twin}",
+    "The time of maximum temperature need not coincide with the end of uptake. The water temperature difference responded to a heater power step with a time constant of about 5.2 minutes. The warm vessel and tubing continue to release heat after production in the powder stops. Cutting off the integral when pressure starts to rise assigns some early heat to the next period.{twin}",
+    "Even with a heater of known power, the water recovered an average of only 63.1 ± 5.8% of the input. The rest followed other routes. Both the recovered fraction and the delay have to be characterized to infer heat from the powder.{twin}",
+    "## Nanoparticles inside a visible grain",
+    "Subsequent work by Kobe University, Technova and Akito Takahashi of Osaka University included Pd–Ni and copper (Cu)–Ni combinations dispersed in zirconia. The abbreviations PNZ and CNZ refer to the three metallic elements in the respective starting materials.{prep paper}",
+    "In a 2020 report the team rapidly cooled a molten alloy to make amorphous ribbons roughly 10 µm thick. They calcined the material at about 450 °C for 120–180 hours and ground it into grains about 0.1 mm across. That is 100,000 nm. What makes such a coarse powder a nanocomposite?{prep}",
+    "@koFlake",
+    "The small objects are metallic regions within each grain. Takahashi and colleagues envisaged islands 2–10 nm across in zirconia, with Pd or Cu partially covering a Ni core. For the same island size, coverage affects both the exposed Ni area and the length of boundaries between the metals.{prep}",
+    "The authors reported electron microscopy and elemental evidence for islands in earlier samples, while post-run analysis of the repeatedly calcined samples in this study was still under way. Did the intended geometry survive in the specimens that released the most heat? A schematic of the target structure is not a micrograph taken after a run.{prep}",
+    "In a 2018 collaboration paper, Kitamura and colleagues judged room-temperature absorption and heat compatible with chemical processes. At 200–300 °C, however, most binary metal composites reportedly gave 3–24 W above input for periods of up to several weeks. The observations included ordinary hydrogen with Cu–Ni, as well as deuterium with Pd–Ni.{paper}",
+    "Explaining every sample by deuteron fusion would require an inventory and source of deuterium in the ordinary hydrogen experiments. An interface hypothesis suggests a different comparison: coarsen the metallic islands at fixed composition, reducing the contact area, and measure how the heat changes.",
+    "## Measuring a few watts with flowing oil",
+    "A NEDO project in 2015–2017 compared portions of the same materials across institutions. This is the Kobe–Sendai comparison that opened the article. To carry heat out of the hotter chamber, the researchers used oil instead of the water in the earlier apparatus.{prep rep review}",
+    "@koOil",
+    "=koHeat",
+    "Multiply the oil volume flow F by density ρ, specific heat c and the outlet minus inlet temperature. This gives the power carried by the oil. Divide by the recovered fraction η to account for heat taking other paths, then subtract electrical heater power. The remainder is the reported excess power. The calculation assumes steady temperatures without continuing heat accumulation in the vessel.{rep}",
+    "At Tohoku the researchers loaded about 1.3 kg of zirconia beads 1 mm in diameter and measured the recovery of known inputs. They estimated an error of about ±0.26 W at 80 W input from variations in oil flow, temperature difference and electrical input. The reported 4–5 W with the Cu–Ni sample at 80 W exceeds the fluctuations in those three readings.{rep}",
+    "But a change in recovery between calibration and measurement could bias every reading in the same direction. Suppose the heater alone supplies 80 W and the recovery changes from 75% during calibration to 79% with the sample. Oil carries 63.2 W. Dividing by the original 0.75 gives about 84.3 W, an apparent excess of 4.3 W without extra heat. These assumed fractions illustrate the calibration requirement, not an observed change.",
+    "To check recovery, add small known heat sources at several positions in the powder and measure the oil response. The fraction lost through supports or pipes could differ between heating the wall and heating the powder center. This is why calibration at several positions before and after a run would be informative. Keeping the added power hidden from analysts and asking them to estimate it would test whether the entire system can resolve a few watts.",
+    "## Checking the denominator in energy per atom",
+    "The Tohoku paper reports an integrated excess of 1.86 MJ for the Cu–Ni sample. From pressures in the reaction chamber and gas reservoir the researchers estimated uptake of 0.29 mol of hydrogen atoms. Together these quantities give an energy per atom.{rep}",
+    "Dividing 1.86 MJ by 0.29 mol gives about 6.4 MJ/mol. As 1 eV per atom corresponds to about 96.49 kJ/mol, the displayed values give approximately 66.5 eV. The paper reports 67.8 eV. The calculation using the rounded uptake differs by about 2%; the relevant scale here is about 70 eV.{rep constants}",
+    "This does not show that each hydrogen atom reacted just once and released 70 eV. With simultaneous uptake and release, net uptake inferred from pressure can be smaller than the total traffic across the surface. Nor can endless cycling alone produce unlimited heat. Restoring the gas and sample to their initial states requires counting the heat and work needed to do so.",
+    "In a separate investigation released in 2026, Project Callisto compared heating from deuterium and ordinary hydrogen in Pd samples including nanoparticles. The high-pressure gas calorimetry campaign covered −150 to 200 °C and reported no excess heat. This weighs against a claim that small Pd particles and high loading alone guarantee sustained heating. It did not replicate a Cu–Ni powder experiment at 300 °C.{call}",
+    "Kobe and Sendai reported differences of several watts in two instruments using related powders. The next useful comparison is not peak output. At matched temperature and pressure, how much heat remains and when does it appear on reusing the same powder? Measuring the islands before and after each run could distinguish a difference that survives a change of instrument from one that disappears as the material changes."
+  ],
+  "sources": {
+    "rep": [
+      "https://jcmns.org/article/72441-replication-experiments-at-tohoku-university-on-anomalous-heat-generation-using-nickel-based-binary-nanocomposites-and-hydrogen-isotope-gas.pdf",
+      "Y. Iwamura, T. Itoh & J. Kasagi · Replication Experiments at Tohoku University on Anomalous Heat Generation Using Nickel-based Binary Nanocomposites and Hydrogen Isotope Gas, JCMNS 24 (2017), Eqs. 1–2, Fig. 8 and Table 2"
+    ],
+    "review": [
+      "https://jcmns.org/article/163334.pdf",
+      "Y. Iwamura · Current Status of Research and Development of Condensed Matter Nuclear Science in Japan, JCMNS 41 (2026), NEDO collaboration and Figs. 10–11"
+    ],
+    "arata": [
+      "https://www.jstage.jst.go.jp/article/pjab1977/70/7/70_7_106/_pdf",
+      "Y. Arata & Y.-C. Zhang · A New Energy caused by “Spillover-Deuterium”, Proc. Japan Acad. B 70 (1994), p. 106, double structure"
+    ],
+    "gas": [
+      "https://doi.org/10.7791/jhts.34.85",
+      "荒田吉明・張月嫦「『固体核融合』実用炉の達成」高温学会誌34巻（2008年）、図1–2",
+      "Y. Arata & Y. Zhang · The Establishment of Solid Nuclear Fusion Reactor, J. High Temp. Soc. 34 (2008), Figs. 1–2"
+    ],
+    "twin": [
+      "https://lenr-canr.org/acrobat/KitamuraAanomalouse.pdf",
+      "A. Kitamura et al. · Anomalous Effects in Charging of Pd Powders with High Density Hydrogen Isotopes (2009), §§2–3, abstract and Fig. 1"
+    ],
+    "paper": [
+      "https://doi.org/10.1016/j.ijhydene.2018.06.187",
+      "A. Kitamura et al. · Excess heat evolution from nanocomposite samples under exposure to hydrogen isotope gases, International Journal of Hydrogen Energy 43 (2018), pp. 16187–16200, abstract and experiment"
+    ],
+    "constants": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, Avogadro constant, atomic mass constant energy equivalent and electron volt"
+    ],
+    "prep": [
+      "https://jcmns.org/article/72548.pdf",
+      "A. Takahashi et al. · Latest Progress in Research on AHE and Circumstantial Nuclear Evidence by Interaction of Nano-Metal and H(D)-Gas, JCMNS 33 (2020), pp. 14–32, sample preparation and Fig. 1"
+    ],
+    "call": [
+      "https://callisto.report/",
+      "Project Callisto · Gas-phase calorimetry, pressure and temperature ranges, 8 September 2026"
+    ]
+  },
+  "figures": {
+    "koRange": {
+      "kind": "diagram",
+      "title": [
+        "二つの装置で重なる範囲",
+        "Comparing reported ranges"
+      ],
+      "caption": [
+        "CNZ5とCNZ5sの温度と熱出力。両者の端点は対応しない。",
+        "Temperature and excess power ranges for CNZ5 and CNZ5s. Endpoints are not paired measurements."
+      ],
+      "refs": "rep"
+    },
+    "koRoute": {
+      "kind": "diagram",
+      "title": [
+        "電解液から供給するか、気体で入れるか",
+        "Electrolysis or direct gas loading"
+      ],
+      "caption": [
+        "左は中空のPd陰極、右は真空に引いてからガスを入れる容器。",
+        "A hollow Pd cathode and an evacuated vessel with a gas inlet."
+      ],
+      "refs": "arata gas"
+    },
+    "koPressure": {
+      "kind": "diagram",
+      "title": [
+        "水素がたまる場所の変化",
+        "Where does the gas accumulate?"
+      ],
+      "caption": [
+        "同じ流入量でも、吸蔵が鈍ると気相に残る分が増える。",
+        "At the same supply rate, more gas remains in the vessel as uptake slows."
+      ],
+      "refs": "twin"
+    },
+    "koFlake": {
+      "kind": "diagram",
+      "title": [
+        "粉の中に分散する金属の島",
+        "Metal islands within a grain"
+      ],
+      "caption": [
+        "Niの一部を別の金属が覆う想定図。実測の元素分布ではない。",
+        "Partial coverage of Ni in a proposed structure, not an elemental map."
+      ],
+      "refs": "prep"
+    },
+    "koOil": {
+      "kind": "diagram",
+      "title": [
+        "油の温度差と熱の逃げ道",
+        "Oil temperatures and heat loss"
+      ],
+      "caption": [
+        "油が運び出した熱の割合を回収率と呼ぶ。",
+        "Recovery is the fraction of total heat carried away by oil."
+      ],
+      "refs": "rep"
+    }
+  }
+}

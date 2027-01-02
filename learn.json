@@ -933,5 +933,10 @@
     ["fig-iwFork","試料はいつ分けるとよい？","At what stage should a sample be split?"],
     ["fig-iwDepth","深さで信号はどれだけ変わる？","How does depth affect the signal?"],
     ["fig-iwHeat","元素変換なら何ワットになる？","What power would transmutation imply?"]
+  ],
+  "cold-fusion/nanocomposite-heat": [
+    ["fig-koRange","何度で測った熱を比べる？","At which temperatures can the results be compared?"],
+    ["fig-koFlake","粉の中の何がナノサイズ？","What is nanoscale inside each grain?"],
+    ["section-5","回収率の違いが何ワットに？","How many watts can a recovery shift mimic?"]
   ]
 }

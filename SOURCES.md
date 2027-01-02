@@ -2500,3 +2500,17 @@ Uₑ=100 eVの例は障壁透過の指数因子のみ。P(E)=exp[−√(986/E)]�
 - [NIST · Atomic Weights and Isotopic Compositions for Hydrogen, ²H](<https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=H>)
 
 図は転載なし。原報のÅを0.1 nmに換算し層順を図示。減衰長2 nmは比較モデル。中性原子質量で(132.905451961+4×2.01410177812−140.9076576)×931.494 MeV、1 eV=1.602176634×10⁻¹⁹ J、120 hで割る。2013年最大値と2014年の対照を区別。2009年は会議発表と応答記録、2026年の総説は当事者評価。
+
+## 第8回 第6章　大阪大学と神戸大学のナノ複合金属研究（2027-01-02確認）
+
+- [Y. Iwamura, T. Itoh & J. Kasagi · Replication Experiments at Tohoku University on Anomalous Heat Generation Using Nickel-based Binary Nanocomposites and Hydrogen Isotope Gas, JCMNS 24 (2017), Eqs. 1–2, Fig. 8 and Table 2](<https://jcmns.org/article/72441-replication-experiments-at-tohoku-university-on-anomalous-heat-generation-using-nickel-based-binary-nanocomposites-and-hydrogen-isotope-gas.pdf>)
+- [Y. Iwamura · Current Status of Research and Development of Condensed Matter Nuclear Science in Japan, JCMNS 41 (2026), NEDO collaboration and Figs. 10–11](<https://jcmns.org/article/163334.pdf>)
+- [Y. Arata & Y.-C. Zhang · A New Energy caused by “Spillover-Deuterium”, Proc. Japan Acad. B 70 (1994), p. 106, double structure](<https://www.jstage.jst.go.jp/article/pjab1977/70/7/70_7_106/_pdf>)
+- [荒田吉明・張月嫦「『固体核融合』実用炉の達成」高温学会誌34巻（2008年）、図1–2](<https://doi.org/10.7791/jhts.34.85>)
+- [A. Kitamura et al. · Anomalous Effects in Charging of Pd Powders with High Density Hydrogen Isotopes (2009), §§2–3, abstract and Fig. 1](<https://lenr-canr.org/acrobat/KitamuraAanomalouse.pdf>)
+- [A. Kitamura et al. · Excess heat evolution from nanocomposite samples under exposure to hydrogen isotope gases, International Journal of Hydrogen Energy 43 (2018), pp. 16187–16200, abstract and experiment](<https://doi.org/10.1016/j.ijhydene.2018.06.187>)
+- [NIST · CODATA 2022, Avogadro constant, atomic mass constant energy equivalent and electron volt](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+- [A. Takahashi et al. · Latest Progress in Research on AHE and Circumstantial Nuclear Evidence by Interaction of Nano-Metal and H(D)-Gas, JCMNS 33 (2020), pp. 14–32, sample preparation and Fig. 1](<https://jcmns.org/article/72548.pdf>)
+- [Project Callisto · Gas-phase calorimetry, pressure and temperature ranges, 8 September 2026](<https://callisto.report/>)
+
+全図独自。2017年Table 2の範囲を別の軸で比較、PNZ室温値も同表に限定。2026年Fig.10の数値と混合しない。回収率0.75→0.79は仮定。1.86 MJ/(0.29 mol×96485 J/mol)=66.47 eV/H、原報67.8との差を明示。

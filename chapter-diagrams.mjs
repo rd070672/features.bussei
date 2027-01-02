@@ -2443,7 +2443,51 @@ function iwMeasure(c){
  label(354,141,c('プラズマ','Plasma'),warm)+arrow(338,89,395,89,sea)+label(375,71,'Pr⁺',sea,19)+
  label(104,252,c('金属の表面','Metal surface'))+label(318,252,c('試料溶液','Sample solution'))
 }
+function koRange(c){
+ const bar=(x,y,w,col)=>box(x,y-7,w,14,col,5)
+ return label(248,25,c('反応容器の温度（℃）','Chamber temperature (°C)'))+
+ box(182,44,69,73,'#cfede7',0)+bar(182,60,207,navy)+bar(113,100,138,sea)+
+ series(5,j=>label(113+j*69,138,150+50*j))+
+ label(248,179,c('過剰熱出力（W）','Excess power (W)'))+
+ box(182,197,103.5,74,'#cfede7',0)+bar(182,214,207,navy)+bar(182,254,103.5,sea)+series(5,j=>label(113+69*j,292,2*j))+
+ series(2,j=>label(52,66+j*154,c('神戸','Kobe'))+label(52,106+j*154,c('仙台','Sendai'),sea))
+}
+function koRoute(c){
+ const powder=(x,y)=>series(25,j=>dot(x+(j%5)*16,y+13*Math.floor(j/5),6,j%3?navy:sea))
+ return label(104,27,c('二重構造の陰極','Hollow cathode'))+label(321,27,c('ガス導入','Gas loading'))+
+ box(13,88,182,142,'#c4e6ef',2)+path('M13 56V230H195V56',navy,3)+box(49,52,110,156,navy,10)+box(62,65,84,129,'white')+
+ powder(72,127)+label(105,100,'Pd')+arrow(26,130,64,130,warm)+arrow(183,130,147,130,warm)+
+ box(244,65,155,165,pale,4)+path('M305 65H244V230H399V65H339',navy,3)+arrow(322,44,322,117,warm)+
+ label(354,98,'D₂',warm)+powder(289,145)+label(105,260,c('重水中','In heavy water'))+label(321,260,c('金属と酸化物','Metal and oxide'))
+}
+function koPressure(c){
+ return series(2,j=>{const x=12+212*j
+ return label(x+96,26,j?c('吸蔵が鈍る','Slower uptake'):c('吸蔵が速い','Rapid uptake'))+
+ box(x+8,72,177,146,pale,2)+arrow(x+93,44,x+93,95,sea)+
+ series(j?7:1,k=>dot(x+33+k%4*40,111+24*Math.floor(k/4),5,sea)+dot(x+43+k%4*40,111+24*Math.floor(k/4),5,sea))+
+ series(10,k=>dot(x+29+34*(k%5),163+34*Math.floor(k/5),16,navy)+series(j?4:1,t=>dot(x+23+34*(k%5)+12*(t%2),157+34*Math.floor(k/5)+12*Math.floor(t/2),3,'#7edad0')))+
+ label(x+96,249,j?c('圧力が上昇','Pressure rises'):c('低圧が続く','Pressure stays low'),sea)})
+}
+function koFlake(c){
+ return label(95,29,c('粉の一粒','One grain'))+label(313,29,c('金属の島','Metal island'))+
+ '<path d="M18 115L66 67L144 75L183 142L141 203L50 187Z" fill="#c5d5e2"/>'+
+ series(12,k=>dot(62+32*(k%3)+7*(k%2),97+22*Math.floor(k/3),6,navy))+
+ line(126,119,310,61,navy,1.5,guide)+line(126,119,310,209,navy,1.5,guide)+
+ dot(310,135,76,pale)+dot(310,135,53,navy)+label(310,141,'Ni','white',20)+
+ series(11,k=>dot(310+58*Math.cos(k*.33-2.8),135+58*Math.sin(k*.33-2.8),10,warm))+
+ label(315,54,c('Pd または Cu','Pd or Cu'),warm,15)+label(88,219,'ZrO₂',navy)+label(94,245,'0.1 mm')+label(313,245,'2–10 nm')
+}
+function koOil(c){
+ return box(106,67,216,159,pale,4)+box(149,90,129,113,navy,5)+
+ label(213,138,c('試料','Sample'),'white')+path('M162 170L176 152L190 170L204 152L218 170L232 152L246 170L260 152', '#ffd088',4)+
+ path('M20 206H127V79H300V206H403',sea,7)+arrow(40,206,85,206,navy,3)+arrow(351,206,405,206,navy,3)+
+ label(53,181,c('入口','Inlet'),sea)+label(53,238,'Tᵢₙ')+label(372,181,c('出口','Outlet'),sea)+label(372,238,'Tₒᵤₜ')+
+ arrow(213,90,213,43,warm,4)+label(213,28,c('油以外への放熱','Other heat losses'),warm)+
+ label(214,257,c('電気ヒーター','Electric heater'))+line(214,237,214,174,warm,2)
+}
 const views={
+ koRange:[koRange,308],koRoute:[koRoute,280],koPressure:[koPressure,266],koFlake:[koFlake,265],koOil:[koOil,278],
+
  iwFork:[iwFork,267],iwStack:[iwStack,299],iwDepth:[iwDepth,280],iwMeasure:[iwMeasure,273],
 
  mbPaths:[mbPaths,273],mbTetra:[mbTetra,282],mbArrival:[mbArrival,274],mbLevel:[mbLevel,299],mbPair:[mbPair,268],
