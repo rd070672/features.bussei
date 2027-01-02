@@ -903,5 +903,10 @@
     ["fig-qdProbe","水素の位置をどう測るのか。","How do experiments locate hydrogen?"],
     ["fig-qdRates","重水素の方が速いのはなぜか。","Why can deuterium diffuse faster?"],
     ["section-6","極低温で軽水素が動く理由。","Why can ordinary hydrogen move in the cold?"]
+  ],
+  "cold-fusion/hydrogen-traps": [
+    ["section-3","一つの空孔に水素は何個入るか。","How many hydrogen atoms can a vacancy trap?"],
+    ["fig-defLine","転位が速い通り道になる理由。","Why can a dislocation act as a fast pathway?"],
+    ["section-6","水素の偏りをどう確かめるか。","How can we test for hydrogen clustering?"]
   ]
 }

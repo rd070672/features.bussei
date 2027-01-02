@@ -2249,7 +2249,42 @@ function qdBend(c){
  strip(16,false)+strip(249,true)+arrow(190,127,235,127,sea)+
  arrow(360,211,360,167,sea)+label(329,52,c('引張','Tension'),sea)+label(278,201,c('圧縮','Compression'),navy)
 }
+function defVac(c){
+ const square=(x,missing)=>path('M'+x+' 52h137v137h-137Z',navy,1.5)+
+ series(4,j=>dot(x+j%2*137,52+Math.floor(j/2)*137,16,navy))+
+ (missing?'<circle cx="'+(x+68.5)+'" cy="120.5" r="16" fill="none" stroke="'+navy+'" stroke-width="2" stroke-dasharray="4 3"/>'+dot(x+122,120.5,9,warm)+arrow(x+87,120.5,x+110,120.5,warm):dot(x+68.5,120.5,16,navy)+dot(x+137,120.5,9,warm))
+ return label(105,22,c('正常な格子','Regular lattice'))+label(320,22,c('空孔の近く','Near a vacancy'))+square(35,false)+square(252,true)+label(104,237,c('辺の中点','Edge midpoint'),sea)+label(320,237,'1.56 Å',warm,18)
+}
+function defE(c){
+ const E=[23,24,16,16,19,18]
+ return label(39,22,'ΔE (eV)',navy,14)+series(3,k=>line(74,38+81*k,405,38+81*k,navy,1,guide)+label(37,44+81*k,k?'−0.'+k:'0'))+
+ series(6,j=>{let x=98+j*57,y=38+8.1*E[j];return line(x,38,x,y,sea,4)+dot(x,y,7,warm)+box(x-24,y+11,48,19,'#f5f9fc',0)+label(x,y+26,'−0.'+E[j],warm,15)+label(x,29,j+1)})+
+ label(226,290,c('加えた順番（1 → 6）','Order of addition (1 → 6)'))
+}
+function defLine(c){
+ const row=(n,y,x,w)=>series(n,j=>dot(x+w*j,y,8,navy))
+ return label(104,22,c('転位の断面','End view'))+label(322,22,c('転位に沿って','Side view'))+
+ box(86,35,34,87,'#fbe8d7')+series(3,k=>row(7,47+k*31,13,30))+series(3,k=>row(6,150+k*32,17,34))+
+ line(103,35,103,117,warm,2)+line(90,117,116,117,warm,3)+dot(103,141,7,warm)+
+ series(3,k=>row(6,47+k*31,238,33))+series(3,k=>row(6,162+k*30,238,33))+
+ line(226,124,415,124,warm,3)+dot(247,141,8,warm)+arrow(259,141,396,141,sea,3)+
+ label(103,254,c('引張側に水素','H on tensile side'),warm)+label(320,254,c('パイプ拡散','Pipe diffusion'),sea)
+}
+function defGrain(c){
+ const mesh=(x,r)=>{let s='',pts=''
+ for(let j=-1;j<6;j++)for(let k=-1;k<7;k++){
+ const X=x+r*1.5*j,Y=50+Math.sqrt(3)*r*(k+(j%2)*.5)
+ let a=[]
+ for(let t=0;t<6;t++){const u=X+r*Math.cos(t*Math.PI/3),v=Y+r*Math.sin(t*Math.PI/3);a.push(u+' '+v);pts+=dot(u,v,3.4,warm)}
+ s+=path('M'+a.join('L')+'Z',navy,1.6)}
+ return '<svg x="'+x+'" y="43" width="184" height="142" viewBox="'+x+' 43 184 142" overflow="hidden">'+box(x,43,184,142,pale,0)+s+pts+'</svg>'}
+ return label(106,24,'d')+label(322,24,'d / 2')+mesh(14,47)+mesh(231,23.5)+
+ label(157,217,c('粒界の総面積','Total boundary area'))+label(157,248,c('三重線の総延長','Total triple-line length'),warm)+
+ label(326,217,'× 2',navy,20)+label(326,248,'× 4',warm,20)
+}
 const views={
+ defVac:[defVac,257],defE:[defE,306],defLine:[defLine,273],defGrain:[defGrain,267],
+
  qdSite:[qdSite,249],qdProbe:[qdProbe,258],qdWalk:[qdWalk,202],qdBend:[qdBend,225],
 
  hydFit:[hydFit,275],hydPeak:[hydPeak,293],hydSplit:[hydSplit,222],hydFront:[hydFront,311],

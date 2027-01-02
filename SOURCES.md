@@ -2421,3 +2421,17 @@ Fingerらの表2を採用。図8説明の0.518と図9・表2の0.560の差は理
 - [H. Kimizuka et al. (2019) · Unraveling anomalous isotope effect on hydrogen diffusivities in fcc metals from first principles including nuclear quantum effects](<https://doi.org/10.1103/PhysRevB.100.024104>)
 
 Völklらの原式はcm²/sをm²/sに換算。300 Kの比は0.68 exp(0.020/kT)=1.474。H/Dの測定とH/Tの経路積分計算を区別。小澤らの単結晶による位置同定、多結晶膜での速度評価は別試料。T→Oの緩和を長距離拡散と同一視しない。独自作図。
+
+## 第8回 第4章　空孔・転位・粒界に集まる水素（2027-01-02確認）
+
+- [B. J. Heuser et al. (2014) · Direct Measurement of Hydrogen Dislocation Pipe Diffusion in Deformed Polycrystalline Pd Using Quasielastic Neutron Scattering, Phys. Rev. Lett. 113, 025504](<https://doi.org/10.1103/PhysRevLett.113.025504>)
+- [O. Yu. Vekilova et al. (2009) · First-principles study of vacancy-hydrogen interaction in Pd, Tables II–III](<https://doi.org/10.1103/PhysRevB.80.024101>)
+- [B.-L. Ma et al. (2020) · Effects of Monovacancy and Divacancies on Hydrogen Solubility, Trapping and Diffusion Behaviors in fcc-Pd by First Principles, §3.2, Figs. 2–3](<https://doi.org/10.3390/ma13214876>)
+- [D. R. Trinkle et al. (2011) · Nanoscale hydride formation at dislocations in palladium: Ab initio theory and inelastic neutron scattering measurements](<https://doi.org/10.1103/PhysRevB.83.174116>)
+- [X. Zhou et al. (2016) · Chemomechanical Origin of Hydrogen Trapping at Grain Boundaries in fcc Metals](<https://doi.org/10.1103/PhysRevLett.116.075502>)
+- [N. Tuchinda, M. Wagih & C. A. Schuh (2025) · Interstitial solute segregation at triple junctions, Phys. Rev. Materials 9, 056002](<https://doi.org/10.1103/PhysRevMaterials.9.056002>)
+- [H. Khanchandani et al. · Hydrogen and deuterium charging of lifted-out specimens for atom probe tomography, version 2](<https://doi.org/10.12688/openreseurope.14176.2>)
+- [C. Huang et al. (2026) · Towards observing interstitial hydrogen in solution in metal lattices, Nature 659, 357–364, Fig. 1](<https://doi.org/10.1038/s41586-026-11238-4>)
+- [Y.-S. Chen et al. (2020) · Observation of hydrogen trapping at dislocations, grain boundaries, and precipitates, Science 367, 171–175](<https://doi.org/10.1126/science.aaz0122>)
+
+Vekilovaらの表II・IIIは空孔の形成エネルギーと捕獲エネルギーを区別。−0.23、−0.24、−0.16、−0.16、−0.19、−0.18 eV。6個までの計算と別モデルでの8個を区別。Heuserらの通常D₀=0.005、転位のD₀≈10⁻⁵ cm²/sをSI換算、200、250 Kで比較。粒径依存は相似体、Huangらの近接距離は検出原子の統計であり核間距離の下限ではない。

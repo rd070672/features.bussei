@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ defRate:i("D")+eq+sub("D",0)+exp(minus+frac(i("Q"),i("k")+T)),
+
  qdMsd:o('⟨')+sq(i('r'))+o('⟩')+eq+n(6)+i('D')+i('t'),qdArr:i('D')+eq+sub('D',0)+exp(minus+frac(i('Q'),i('k')+T)),qdZero:sub('E',0)+eq+frac(i('ℏ'),two)+sqrt(frac(i('κ'),i('m'))),
 
  hydVol:frac(sub('V','β')+minus+sub('V','α'),sub('V','α'))+eq+pow(br(frac(sub('a','β'),sub('a','α'))),n(3))+minus+one,hydBragg:two+i('d')+i('sin')+i('θ')+eq+i('λ'),hydLever:'<mover><mi>x</mi><mo>¯</mo></mover>'+eq+br(one+minus+i('f'))+sub('x','α')+plus+i('f')+sub('x','β'),

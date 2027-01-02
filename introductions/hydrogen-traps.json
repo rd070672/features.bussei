@@ -1,0 +1,230 @@
+{
+  "summary": [
+    "水素を捕まえる結晶の欠陥が、速い通り道にもなる。パラジウムの中で水素が集まる場所と、そこから動ける方向を調べる。",
+    "A crystal defect that traps hydrogen can also be a fast route through palladium. Where does hydrogen collect, and which way can it move?"
+  ],
+  "ja": [
+    "## 捕まった水素が先に進む",
+    "金属の中を動く水素が、結晶の欠陥に捕まった。そこから抜け出しにくくなれば、水素の動きは遅くなるはずだ。ところが、パラジウムを変形させて欠陥を増やし、中性子を使って動きを追った実験では、捕まった水素の方が、欠陥の少ない結晶の中を動く水素よりも速く広がる場合があった。{pipe}",
+    "この一見矛盾する振る舞いは、欠陥が点ではなく、線の形をしていることと関係がある。水素が線から離れにくいことと、線に沿って移りやすいことは両立する。金属のどこに水素が集まるかを知るには、集まった量に加えて、その場所からどちらへ動けるかを調べる必要がある。",
+    "そもそも、整然と並んだ金属原子の列が、たった一か所で乱れると、なぜそこに水素が集まるのだろう。パラジウムの中で水素の居場所を一つずつ数えられる、最も小さな欠陥から考えてみよう。",
+    "## 金属原子が一つ抜けたあと",
+    "パラジウムの結晶では、金属原子が立方体の頂点と各面の中央に並ぶ。水素はふつう、そのすき間に入る。例えば立方体の中央には、上下、左右、前後の六つの金属原子に囲まれた八面体位置がある。ここに水素がいなくても、金属の結晶に欠陥があるとはいわない。",
+    "これに対して、本来はパラジウム原子がいる場所から、パラジウム原子が一つ抜けたらどうか。この欠陥を原子空孔、あるいは単に空孔と呼ぶ。大きな金属原子がいなくなったのだから、小さな水素原子がその真ん中にすっぽり収まると考えたくなる。実際に計算すると、答えは少し違う。{vac}",
+    "@defVac",
+    "2009年にベキロワらは、パラジウム原子を一つ取り除いた結晶の中で、水素原子の位置を変えながら、周囲の金属原子の位置も緩めて全体のエネルギーを計算した。水素が好んだのは、空孔の中心ではなく、そこから立方体の辺に沿った方向へ約1.56 Å離れた場所だった。1 Åは1 mの100億分の1だ。{vac}",
+    "空きが広いほどよいなら、水素は中央にいればよい。ところが、水素が入ると周囲の金属の電子と相互作用し、原子の並びも変わる。金属原子に近づきすぎると強い反発を受け、離れすぎると周囲と結合してエネルギーを下げる利点が小さくなる。空孔の縁には、こうした条件の折り合う場所がいくつもできる。{vac multi}",
+    "空孔に近い方がどれだけ有利かを表す量を、捕獲エネルギーという。比較の出発点では、空孔は既にできていて、水素はそこから十分に離れた普通の格子間位置にいる。終点では同じ水素が空孔の近くにいる。前後で金属原子の数も水素原子の数も変えず、終点のエネルギーから出発点のエネルギーを引く。{vac}",
+    "この符号の取り方なら、負の値ほど捕まりやすい。計算で得られた最初の水素の捕獲エネルギーは約−0.23 eVだった。これは水素を一つ移すときの値であり、パラジウム原子を結晶から取り除いて、空孔を新しくつくるためのエネルギーとは異なる。{vac}",
+    "## 一つの空孔に水素は幾つ入るか",
+    "立方体の辺に沿う方向は、正と負を区別して六つある。一つ目の水素が入ると、二つ目はその隣に来るのか、それとも反対側に回るのか。二つの水素が結び付いて、水素分子として空孔に収まる可能性も考えられる。",
+    "ベキロワらが比較した配置の中では、二つの水素原子が空孔を挟んで反対側にある方が、直角に隣り合う配置よりも0.044 eVだけ低かった。分子の形で一か所に置いた配置と比べると、反対側に分かれた配置が約1.05 eV低かった。同じ空孔に集まることは、二つの水素原子が互いに引き合って密着することを意味しない。{vac}",
+    "@defE",
+    "六つ目まで、追加するたびにエネルギーは下がった。六つ目の水素が入ったときの差は−0.18 eV、六つを順に入れたときの差の合計は−1.16 eVだ。一番初めの値を6倍した−1.38 eVにはならない。既にいる水素が周囲の原子配置を変えるので、あとから入る水素が見る環境は一つ目とは違う。{vac}",
+    "では、六つが定員だろうか。この計算で調べたのは六つまでだ。2020年にマーらが別の配置も含めて水素を一つずつ加えた計算では、空孔一つに対して8個まで、隣り合った二つの空孔には合計12個まで、水素を捕まえられると報告している。空孔が二つに増えても、受け入れられる水素の数が単純に2倍になるとは限らない。{multi}",
+    "いずれも、選んだ原子配置のエネルギーを比較した結果だ。室温で水素を供給したときに、どの空孔にも六つ、あるいは八つの水素が常に入っていると観察したわけではない。水素の供給量が限られていれば、空孔どうしが同じ水素を取り合うことになる。",
+    "ここで、局所的に水素が濃いことと、試料全体にたくさん入ることの違いを、数で確かめてみよう。仮に、金属の格子点100万個のうち100個が空孔で、それぞれに六つの水素が捕まっているとする。捕まった水素は600個。残るパラジウム原子の数で割れば、原子数比にして約0.0006だ。",
+    "仮に試料全体の水素とパラジウムの原子数比が0.6なら、空孔に捕まった分は水素全体の約0.1％にすぎない。局所的には一つの欠陥に六つも集まるのに、大半の水素はそこにはいない。空孔の近くが特別な反応の場だと考えるなら、空孔が幾つあるのかも測らなければ、試料全体でどれだけ反応できるのかは分からない。",
+    "## 横には逃げにくく、縦には進みやすい",
+    "次に、原子の並んだ面を一枚、結晶の途中まで余分に差し込んだ状況を考える。余分な面が終わるところでは、その上側で原子が押し合い、下側では引き離される。紙の上で断面を描けば、面の端は点に見える。実物では紙面の奥まで続く線である。この線状の欠陥を刃状転位という。",
+    "@defLine",
+    "結晶のすき間に入ると周りを押し広げる水素にとって、もとから引き伸ばされている領域は入りやすい。転位のすぐそばでは、原子の並び自体も、離れた場所とは違っている。パラジウムでは、転位の近くに水素が集まり、低温でごく小さな水素化物をつくるという計算結果が、中性子で測った水素の振動の変化を説明するために使われてきた。{core}",
+    "水素から見たエネルギーを地形の高さで表すと、転位に沿って長い谷ができている。谷から横に抜け出すには、高い斜面を上がらなくてはならない。それでも谷底に沿って進む道の起伏が小さければ、水素は谷の中を遠くまで移れる。線に沿ったこの移動をパイプ拡散と呼ぶ。金属の中に空洞の管ができるという意味ではない。{pipe}",
+    "2014年、ブレント・ホイザーらは、変形させた多結晶のパラジウムに水素を少量入れ、150〜400 Kの範囲で中性子を当てた。水素の動きに応じて、散乱された中性子のエネルギー分布にわずかな広がりが生じる。その幅から、転位に捕まった水素の拡散と、十分に焼きなました試料の中で起きる通常の拡散を比較した。{pipe}",
+    "拡散係数をD、絶対温度をT、ボルツマン定数をkとする。二つの経路の違いは、次のアレニウス式に現れる。活性化エネルギーをQ、指数関数の前に掛かる係数をD₀と書く。後者は移動の一歩の長さや、次の位置へ移ろうとする頻度を反映する。{pipe}",
+    "=defRate",
+    "研究者が報告した近似式では、通常の拡散の活性化エネルギーは0.23 eV。一方、転位に沿う拡散では、水素とパラジウムの原子数比が0.00052の試料で0.042 eV、0.00113の試料で0.083 eVだった。どちらも小さいが、前に掛かる係数も、通常の拡散に比べて約500分の1と小さい。{pipe}",
+    "@defRateTable",
+    "200 Kでは、水素が少ない試料の転位に沿った拡散係数は通常の約110倍、もう一つの試料では約10倍になる。250 Kまで温度を上げると、それぞれ約12倍と約1.8倍まで差が縮む。活性化エネルギーの差が同じでも、高温では熱運動によって普通の道も通りやすくなるためだ。{pipe}",
+    "この比較は、転位に沿って動く水素についてのものだ。試料の片面から反対側まで水素を送りたいときに、転位を増やせば必ず速くなるとは限らない。転位が表面に平行に走っていたら、水素は膜の厚さ方向には進まない。途中で線が折れ曲がったり、別の欠陥に突き当たったりすれば、そこで道を乗り換える時間も要る。",
+    "## 粒の境目は一様な面ではない",
+    "金属を顕微鏡で見ると、小さな結晶の粒が寄り集まっていることがある。原子の並ぶ向きが異なる二つの粒が接する面を、結晶粒界という。向きの異なる原子の列を突き合わせると、うまくかみ合う場所と、大きなすき間の残る場所が、同じ境界の中にできる。",
+    "2016年、周らはパラジウムやニッケルなどの金属について、粒界のすき間を、周囲の金属原子を頂点とする多面体に分けた。どのような形の場所に水素が入りやすいかを、電子の状態からエネルギーを求める第一原理計算で調べるためだ。水素と周囲の金属との結合と、原子の並びを押し広げる仕事の両方が、場所ごとの入りやすさを変える。{boundary}",
+    "さらに粒を細かくしていくと、二つの粒が接する面だけでなく、三つの粒界が交わる線も無視できなくなる。断面で見ると、粒の角が三つ集まる点だ。粒の大きさが半分になったとき、この線の全長と粒界の総面積は、同じ割合で増えるだろうか。",
+    "@defGrain",
+    "同じ形の粒で同じ体積を埋めるとしよう。粒の大きさを半分にすると、粒の数は8倍になる。粒一つの表面積は4分の1になるから、境界を二重に数えないようにしても、粒界の総面積はもとの2倍だ。一方、一つの粒が持つ辺の長さの合計は半分にしかならない。したがって、三つの粒が集まる線の総延長は4倍になる。",
+    "2025年にトゥチンダらは、パラジウムの多結晶モデルで、粒の内部、二つの粒の境目、三つの粒が集まるところを区別して、水素が入るときのエネルギーを調べた。水素が希薄な場合の計算例では、結晶粒をマイクロメートルの大きさからナノメートルの大きさにすると、水素の密度が3倍になりうると示した。{triple}",
+    "先ほどの2倍や4倍は形から決まるが、この3倍は形だけでは決まらない。粒が小さくなると格子のひずみも変わり、一つ一つの場所に水素が入るときのエネルギーの分布まで変わった。どの金属でも粒を細かくすれば、同じ割合で吸蔵量が増えるわけではない。{triple}",
+    "## 水素の集まりをどう見分けるか",
+    "本当に欠陥のところに水素が多いかを確かめるには、金属の組織と水素の分布を同じ場所で測りたい。アトムプローブ・トモグラフィーでは、試料を針のように尖らせ、強い電場をかけて先端の原子をイオンとして飛び出させる。検出器に届くまでの時間と、検出器のどこに届いたかを使い、元素の種類と元の位置を三次元に再構成する。{apt}",
+    "難しいのは、水素が測定までの間に動いてしまうことだ。さらに、真空装置の中に残っていた水素も試料の表面に吸い付く。そこで試料には重水素を入れ、低温のまま装置に運ぶ。軽水素の原子イオンと重水素の原子イオンは質量で区別できる。ただし、軽水素が二つ結び付いた分子イオンも、重水素原子一つのイオンとほぼ同じ質量になる。重水素を使うだけで、すべての曖昧さが消えるわけではない。{apt map}",
+    "2020年にチェンらは、低温で試料を移送するこの方法で鋼を調べ、炭素が多い転位や結晶粒界に水素が集まる様子を捉えた。一方、欠陥に集まらず、結晶のすき間にまばらに溶けている水素を確認するには、何が見えればよいのだろう。{steel}",
+    "2026年11月に発表された研究では、コバルト、クロム、ニッケル、鉄、マンガンを同じ原子数ずつ含む合金に重水素を入れ、電解液を除く約3秒の作業のあと、針状試料を液体窒素に浸した。測定で得た重水素の濃度は原子の数で約1.3％。研究者は、測定したものと同じ体積に、同じ数の重水素を無作為に置いた場合と比べた。{map}",
+    "重水素一つずつについて、最も近い別の重水素までの距離を調べる。集まりがあれば、無作為に置いた場合より短い距離の組が多くなるはずだ。実際には、距離の分布の山はどちらも約0.8 nmに現れた。近い方から5番目の相手まで調べても、約1.2 nmで両者はよく一致した。目で見てむらがないという印象を、二つの距離で確かめたわけだ。{map}",
+    "空孔の近くには、離れていた水素を引き寄せる場所がある。転位に沿えば、捕まったまま速く動くこともできる。では水素が集まった結果、原子核どうしはどこまで近づいたのか。そこを知るには、検出できた原子の分布と、原子の位置をどれだけ細かく決められるかを一緒に示さなければならない。欠陥に集まった水素の数だけから、原子核どうしの反発が弱まったとは結論できない。"
+  ],
+  "en": [
+    "## Trapped hydrogen can move faster",
+    "A hydrogen atom moving through a metal gets trapped at a crystal defect. If escape is difficult, we might expect slower motion. Yet in a neutron experiment on palladium deformed to introduce defects, trapped hydrogen could spread faster than hydrogen in a crystal with few defects.{pipe}",
+    "The apparent contradiction owes much to the shape of the trap. This defect is a line, not a point. An atom can find it difficult to leave the line yet easy to travel along it. Understanding where hydrogen accumulates means asking which way it can move as well as how much is present.",
+    "Why should a disruption at just one point in a regular array of atoms attract hydrogen? Start with a defect small enough for us to count the places available to hydrogen one by one.",
+    "## One metal atom missing",
+    "Palladium atoms occupy the corners and face centres of a cube. Hydrogen normally occupies interstices. At the cube centre, for instance, an octahedral site has six metal neighbours, above and below, left and right, front and back. Leaving that site empty is not a defect in the metal.",
+    "Now remove a palladium atom from its normal lattice site. The resulting defect is a vacancy. With a large metal atom gone, a small hydrogen atom might seem likely to settle right at the centre. Calculations tell a different story.{vac}",
+    "@defVac",
+    "In 2009 O. Yu. Vekilova and colleagues removed a palladium atom from a model crystal and calculated total energies for different hydrogen positions while allowing surrounding atoms to relax. Hydrogen preferred a site about 1.56 Å from the vacancy centre along a cube axis. An ångström is one ten-billionth of a metre.{vac}",
+    "If open space were all that mattered, the centre would do. But hydrogen interacts with the electrons of the surrounding metal and alters atomic positions. Get too close to metal atoms and repulsion grows strong. Move too far away and the energy gain from bonding diminishes. Several places near the edge of a vacancy can balance these effects.{vac multi}",
+    "The trapping energy measures the preference for the vacancy. In the initial state the vacancy already exists and hydrogen occupies an ordinary interstitial site far away. In the final state the same hydrogen is near the vacancy. Subtract the initial energy from the final one, keeping the numbers of metal and hydrogen atoms unchanged.{vac}",
+    "With this convention a more negative energy means stronger trapping. For the first hydrogen atom the calculated trapping energy was about −0.23 eV. This is the change on moving hydrogen, not the energy needed to remove a palladium atom and create a new vacancy.{vac}",
+    "## How many hydrogen atoms fit near one vacancy?",
+    "The cube axes offer six directions if we count both signs. Once hydrogen occupies one position, will a second atom sit beside it or on the opposite side? Could the pair form a molecule inside the vacancy?",
+    "Among the configurations tested by Vekilova and colleagues, atoms on opposite sides of the vacancy were 0.044 eV lower in energy than a pair at right angles. They were about 1.05 eV lower than the molecular configuration tested. Sharing a vacancy need not mean that two hydrogen atoms attract each other into close contact.{vac}",
+    "@defE",
+    "Each addition through the sixth lowered the energy. The sixth atom contributed −0.18 eV and the six together gave −1.16 eV, not the −1.38 eV obtained by multiplying the first value by six. Hydrogen already present alters the environment for the next atom.{vac}",
+    "Is six the capacity? That study stopped at six. In 2020 Bao-Long Ma and colleagues explored other configurations by adding atoms one at a time. They reported trapping up to eight hydrogen atoms at a single vacancy and twelve in total at two neighbouring vacancies. Doubling the number of vacancies need not double the capacity.{multi}",
+    "These are energy comparisons between selected configurations. Neither study observed every vacancy holding six or eight hydrogen atoms at room temperature. If hydrogen is scarce, vacancies compete for the same supply.",
+    "Consider the difference between high local density and large total uptake. Suppose that 100 out of a million metal sites are vacant and each vacancy traps six hydrogen atoms. That gives 600 trapped atoms. Dividing by the number of remaining palladium atoms gives an atomic ratio of about 0.0006.",
+    "If the overall hydrogen-to-palladium ratio were 0.6, only about 0.1% of the hydrogen would be trapped at vacancies. Six atoms per defect locally, yet nearly all the hydrogen elsewhere. To estimate how much reaction could occur at such sites across a sample, we also need the number of vacancies.",
+    "## Hard to leave, easy to follow",
+    "Imagine inserting an extra plane of atoms partway through a crystal. Where the plane terminates, atoms above crowd together while those below are pulled apart. In cross section the termination looks like a point. In the crystal it extends into the page as a line. This is an edge dislocation.",
+    "@defLine",
+    "Hydrogen tends to expand the surrounding lattice and favours regions already in tension. Right at a dislocation the atomic arrangement also differs from that far away. Calculations in which hydrogen gathers at dislocations in palladium and forms nanoscale hydrides at low temperature have helped explain changes in hydrogen vibrations measured with neutrons.{core}",
+    "If energy is height, a long valley runs along the dislocation. Leaving it sideways means climbing a steep slope. But if the floor is relatively smooth, hydrogen can travel far along it. This is called pipe diffusion. No hollow pipe need form in the metal.{pipe}",
+    "In 2014 Brent Heuser and colleagues introduced small amounts of hydrogen into deformed polycrystalline palladium and probed it with neutrons from 150 to 400 K. Hydrogen motion slightly broadens the energy distribution of scattered neutrons. From the widths they compared diffusion at dislocations with ordinary diffusion in well-annealed material.{pipe}",
+    "Let D be diffusivity, T absolute temperature and k the Boltzmann constant. The two paths differ in the parameters of the Arrhenius equation below. Q denotes activation energy and D₀ the prefactor. The latter reflects quantities including the step length and the frequency of attempted jumps.{pipe}",
+    "=defRate",
+    "The published fits give 0.23 eV for ordinary diffusion. Along dislocations, the activation energies were 0.042 and 0.083 eV at hydrogen-to-palladium ratios of 0.00052 and 0.00113, respectively. Both barriers are lower, but the prefactor is also smaller, about one five-hundredth of the ordinary value.{pipe}",
+    "@defRateTable",
+    "At 200 K, diffusion along dislocations is about 110 times as fast as ordinary diffusion in the lower-loading case and about ten times as fast in the other. At 250 K the factors shrink to about 12 and 1.8. Even at a fixed difference in activation energy, thermal motion makes the ordinary path more accessible at higher temperature.{pipe}",
+    "These comparisons concern hydrogen moving along dislocations. Adding dislocations need not accelerate transport from one face of a membrane to the other. A line running parallel to the surface does not carry hydrogen across the thickness. Bends and encounters with other defects can also cost time as atoms switch paths.",
+    "## Not all parts of a grain boundary are alike",
+    "Under a microscope a metal may look like a collection of small crystals. The interface where two grains of differing orientation meet is a grain boundary. Along a single boundary the two arrays of atoms may fit neatly in places and leave large gaps elsewhere.",
+    "In 2016 Xiao Zhou and colleagues divided the voids at grain boundaries in palladium, nickel and other metals into polyhedra whose vertices were surrounding metal atoms. First-principles calculations let them compare the energies of hydrogen in sites of different shapes. Both chemical bonding and the work of pushing the lattice apart affect site preference.{boundary}",
+    "As grains get smaller, we must also consider the lines where three grain boundaries meet. In cross section such a line appears as a point where three grains meet. If grain size halves, do total line length and total boundary area increase at the same rate?",
+    "@defGrain",
+    "Fill a fixed volume with grains of similar shape. Halving their linear dimensions takes eight times as many grains. Each grain has a quarter of the surface area, giving twice the total boundary area after allowing for shared boundaries. The combined edge length per grain only halves. The total length of triple junctions therefore quadruples.",
+    "In 2025 Nutth Tuchinda and colleagues modelled polycrystalline palladium, distinguishing sites inside grains, at boundaries and at triple junctions. In a dilute-limit example, they found that hydrogen density could triple on going from micrometre to nanometre grains.{triple}",
+    "The factors of two and four come from geometry. The factor of three does not. Smaller grains also altered lattice strains and the distribution of energies for adding hydrogen to individual sites. Refining the grains of another metal need not give the same gain in uptake.{triple}",
+    "## How to tell whether hydrogen clusters",
+    "To test whether defects really contain more hydrogen, we need to map the metal structure and hydrogen in the same region. In atom probe tomography a strong electric field removes atoms as ions from a sharp needle. Arrival times and impact positions on a detector are used to identify species and reconstruct their original positions in three dimensions.{apt}",
+    "Hydrogen can move before analysis. Residual hydrogen in the vacuum system also adsorbs on the specimen. One approach is to load it with deuterium and transfer it cold. Atomic hydrogen and deuterium ions differ in mass, but a molecular ion of two ordinary hydrogen atoms has nearly the same mass as an atomic deuterium ion. Isotope labelling alone does not resolve every ambiguity.{apt map}",
+    "In 2020 Yi-Sheng Chen and colleagues used cryogenic transfer to study steels and observed hydrogen at carbon-rich dislocations and grain boundaries. What would count as evidence for hydrogen dispersed in interstitial sites rather than clustered at defects?{steel}",
+    "In a study published in November 2026, researchers charged an equiatomic alloy of cobalt, chromium, nickel, iron and manganese with deuterium. After about three seconds to remove the electrolyte, they quenched the needle in liquid nitrogen. Deuterium accounted for about 1.3% of the atoms measured. The team compared the data with the same number of deuterium atoms placed at random in the same volume.{map}",
+    "For each deuterium atom, find its nearest deuterium neighbour. Clusters should produce more short distances than a random distribution. Instead, both distributions peaked near 0.8 nm. Distances to the fifth nearest neighbour also agreed well, peaking near 1.2 nm. Two distance measures tested the impression of uniformity.{map}",
+    "Vacancies offer favourable sites for hydrogen. At a dislocation hydrogen can travel fast without escaping. But how close have the nuclei come? Answering that requires both the distribution of detected atoms and the precision with which they can be located. A count of atoms at a defect cannot establish that repulsion between nuclei has weakened."
+  ],
+  "sources": {
+    "pipe": [
+      "https://doi.org/10.1103/PhysRevLett.113.025504",
+      "B. J. Heuser et al. (2014) · Direct Measurement of Hydrogen Dislocation Pipe Diffusion in Deformed Polycrystalline Pd Using Quasielastic Neutron Scattering, Phys. Rev. Lett. 113, 025504"
+    ],
+    "vac": [
+      "https://doi.org/10.1103/PhysRevB.80.024101",
+      "O. Yu. Vekilova et al. (2009) · First-principles study of vacancy-hydrogen interaction in Pd, Tables II–III"
+    ],
+    "multi": [
+      "https://doi.org/10.3390/ma13214876",
+      "B.-L. Ma et al. (2020) · Effects of Monovacancy and Divacancies on Hydrogen Solubility, Trapping and Diffusion Behaviors in fcc-Pd by First Principles, §3.2, Figs. 2–3"
+    ],
+    "core": [
+      "https://doi.org/10.1103/PhysRevB.83.174116",
+      "D. R. Trinkle et al. (2011) · Nanoscale hydride formation at dislocations in palladium: Ab initio theory and inelastic neutron scattering measurements"
+    ],
+    "boundary": [
+      "https://doi.org/10.1103/PhysRevLett.116.075502",
+      "X. Zhou et al. (2016) · Chemomechanical Origin of Hydrogen Trapping at Grain Boundaries in fcc Metals"
+    ],
+    "triple": [
+      "https://doi.org/10.1103/PhysRevMaterials.9.056002",
+      "N. Tuchinda, M. Wagih & C. A. Schuh (2025) · Interstitial solute segregation at triple junctions, Phys. Rev. Materials 9, 056002"
+    ],
+    "apt": [
+      "https://doi.org/10.12688/openreseurope.14176.2",
+      "H. Khanchandani et al. · Hydrogen and deuterium charging of lifted-out specimens for atom probe tomography, version 2"
+    ],
+    "map": [
+      "https://doi.org/10.1038/s41586-026-11238-4",
+      "C. Huang et al. (2026) · Towards observing interstitial hydrogen in solution in metal lattices, Nature 659, 357–364, Fig. 1"
+    ],
+    "steel": [
+      "https://doi.org/10.1126/science.aaz0122",
+      "Y.-S. Chen et al. (2020) · Observation of hydrogen trapping at dislocations, grain boundaries, and precipitates, Science 367, 171–175"
+    ]
+  },
+  "figures": {
+    "defVac": {
+      "kind": "diagram",
+      "title": [
+        "格子のすき間と原子空孔",
+        "An interstice and a vacancy"
+      ],
+      "caption": [
+        "橙は水素。右は面の中央から金属原子が抜けた状態。破線は空孔を示す。",
+        "Left: an ordinary interstitial site. Right: the dashed circle marks a missing metal atom. Orange marks hydrogen. View of one cube face."
+      ],
+      "refs": "vac"
+    },
+    "defE": {
+      "kind": "diagram",
+      "title": [
+        "一つの空孔に水素を順に加える",
+        "Filling one vacancy atom by atom"
+      ],
+      "caption": [
+        "一つ加えるごとの捕獲エネルギー。原著表IIIの計算値。",
+        "Each point is the incremental trapping energy, not the cumulative total. First-principles values from Table III."
+      ],
+      "refs": "vac"
+    },
+    "defLine": {
+      "kind": "diagram",
+      "title": [
+        "転位を横切る方向と、沿う方向",
+        "Across and along a dislocation"
+      ],
+      "caption": [
+        "余分な原子面の端を断面と側面から見た模式図。橙は水素。矢印は可能な移動方向を示す。",
+        "End and side views of a terminating half-plane. Orange marks hydrogen. The arrows show possible directions of travel."
+      ],
+      "refs": "core pipe"
+    },
+    "defRateTable": {
+      "kind": "table",
+      "args": [
+        [
+          "経路|Path",
+          "200 K",
+          "250 K"
+        ],
+        [
+          [
+            "通常|Bulk",
+            "0.80",
+            "11.5"
+          ],
+          [
+            "転位 A|Line A",
+            "87",
+            "142"
+          ],
+          [
+            "転位 B|Line B",
+            "8.1",
+            "21"
+          ]
+        ]
+      ],
+      "title": [
+        "経路による拡散係数の違い",
+        "Diffusivity by pathway"
+      ],
+      "caption": [
+        "単位は10⁻¹² m²/s。原著の近似式で計算。AとBのH/Pdはそれぞれ0.00052、0.00113。",
+        "In 10⁻¹² m²/s, calculated from the published fits. A and B have H/Pd ratios of 0.00052 and 0.00113."
+      ],
+      "refs": "pipe"
+    },
+    "defGrain": {
+      "kind": "diagram",
+      "title": [
+        "粒と粒が接する面と線",
+        "Where grains meet along faces and lines"
+      ],
+      "caption": [
+        "橙の点は三つの粒界が交わる線の断面。倍率は同じ体積で粒径を半分にしたときの値。",
+        "Orange points mark triple junctions in section. Factors describe halving grain size in a fixed volume."
+      ],
+      "refs": "triple"
+    }
+  }
+}
