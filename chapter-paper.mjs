@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ muRadius:i('a')+eq+sub('a',0)+frac(sub('m','e'),sub('m','r')),muLine:sub('E','X')+o('≈')+i('R')+frac(sub('m','r'),sub('m','e'))+br(one+minus+frac(one,n(4))),
+
  prQ:i('Q')+eq+br(sub('M',1)+minus+sub('M',2))+sq(i('c')),prK:i('K')+eq+frac(sq(i('p')),two+i('m')),
 
  tuDecay:i('κ')+eq+frac(sqrt(two+i('m')+br(i('V')+minus+i('E'))),i('ℏ')),tuTransmit:T+o('∝')+exp(minus+two+i('κ')+i('L')),tuGamow:i('G')+br(i('E'))+eq+exp(minus+sqrt(frac(sub('E','G'),i('E')))),tuSigma:sigma+br(i('E'))+eq+frac(i('S')+br(i('E')),i('E'))+i('G')+br(i('E')),

@@ -2368,3 +2368,18 @@ ICCF27の第2セッションと各会議の名簿に基づく独自図表。参�
 - [US DOE, Energy Research Advisory Board (1989) · Cold Fusion, §B.1, The D + D Branching Ratios](<https://www.osti.gov/servlets/purl/5144772#page=29>)
 
 転載なし。核質量からQp=4.032664、Qn=3.268857 MeV。低速での二体分配は相手の質量に比例、図の数値はIAEA表示。Leonard表IIIの21.07/(21.07+19.77)。2026年原著の検出器と較正を整理、3.02−0.224−0.030 MeV、4時間の背景期待値を計算。
+
+## 第8回 第3章　ミューオンはなぜ核融合を促すのか（2027-01-02確認）
+
+- [Y. Toyama et al. (2026) · Direct observation of muonic molecules in resonance states critical to muon catalyzed fusion, Science Advances 12, ead3321, Figs. 1–4 and Discussion](<https://doi.org/10.1126/sciadv.aed3321>)
+- [NIST · CODATA 2022, muon–electron and deuteron–electron mass ratios, Bohr radius, Rydberg energy](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+- [S. E. Jones et al. (1986) · Observation of unexpected density effects in muon-catalyzed d-t fusion, Phys. Rev. Lett. 56, 588, abstract and conclusion](<https://physics.byu.edu/docs/publication/1970>)
+- [理化学研究所ほか（2026年4月16日）ミュオン触媒核融合を駆動するミュオン分子の直接観測](<https://www.riken.jp/press/2026/20260416_3/index.html>)
+- [B. Zwiebach, MIT 8.06 · Semiclassical approximation, §3.5, tunnelling](<https://www.ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/bf207c35150e1f5d93ef05d4664f406d_MIT8_06S18ch3.pdf>)
+- [MIT 3.024 · Lecture 9, hydrogen, reduced mass, energy levels and Bohr radius](<https://ocw.mit.edu/courses/3-024-electronic-optical-and-magnetic-properties-of-materials-spring-2013/5c2116c92a8c7204af60846da432d6b5_MIT3_024S13_2012lec9.pdf>)
+- [IAEA · Fusion Physics, Table 1.1, D–T reaction products and energies](<https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1562_web.pdf#page=45>)
+- [C. Petitjean · Review of Muon-Catalyzed Deuterium-Tritium Experiments, effective sticking](<https://theor.jinr.ru/~mcf07/abstracts/Petitjean.pdf>)
+- [S. E. Jones et al. (1989) · Observation of cold nuclear fusion in condensed matter, Nature 338, 737–740](<https://doi.org/10.1038/338737a0>)
+- [NIST · Microcalorimeter Detector, transition-edge sensor principle](<https://www.nist.gov/laboratories/tools-instruments/microcalorimeter-detector>)
+
+図解は全て独自。原子半径はa₀mₑ/mᵣ、mᵣ/mₑ=195.742、270.34 fm、遷移エネルギーの非相対論的概算1.9974 keV。Jonesらの150回とToyamaらのX線強度比0.64は異なる標的。損失例0.995の100乗と200乗、崩壊を除いた計算。

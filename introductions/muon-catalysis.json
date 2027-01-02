@@ -1,0 +1,195 @@
+{
+  "summary": [
+    "電子の約207倍も重い粒子が、極低温で核融合を助ける。重水素の分子が壊れるときのX線から、触媒の働きを探る。",
+    "A particle 207 times as heavy as an electron helps nuclei fuse in the cold. X-rays from molecules breaking apart reveal what the catalyst does."
+  ],
+  "ja": [
+    "## 核融合しなかった分子の光",
+    "茨城県東海村の大強度陽子加速器施設J-PARCで、銀の箔が3 Kまで冷やされた。そこに重水素ガスを吹き付けると、気体は箔に触れて固まり、直径およそ5 cm、厚さおよそ1 mmの円盤になった。研究者がこの固体の重水素に送り込んだのは、電子と同じ負の電荷を持ちながら、電子の約207倍も重い粒子だった。{toyama mass}",
+    "この粒子をミューオンという。ミュオンとも書く。負のミューオンが二つの水素の原子核を引き寄せると、物質全体を高温にしなくても、原子核どうしが融合することがある。ミューオン触媒核融合と呼ばれる、実際に観測されてきた現象だ。{jones toyama}",
+    "ところが、中部大学の外山裕一らのグループが2026年に発表した実験で、特に知りたかったのは、核融合した瞬間のことではなかった。二つの原子核がミューオンを介していったん分子をつくり、核融合せずにまた離れていく。その途中で放たれたX線を探していた。{riken toyama}",
+    "核融合の研究で、なぜ核融合しなかった分子に注目するのか。鍵になるのは、一個のミューオンが使える時間の短さだ。次の核融合が起こるまでの間に、ミューオンはどこで何をしているのだろう。",
+    "## 重い粒子を入れたのに、なぜ融合しやすくなるのか",
+    "トンネル効果では、障壁の高さと幅が同じなら、重い粒子ほど通り抜けにくい。それなら、電子の代わりに重いミューオンを使うのは逆効果ではないか。そう考えたくなる。この疑問を解くには、何が障壁を通り抜け、何がその手前で二つの原子核をつなぎ留めるのかを分けて考えるとよい。{quantum toyama}",
+    "まず、重水素の原子核一個に、電子一個が結び付いた普通の重水素原子を考える。電子は正の電荷に引かれるのだから、原子核のすぐそばにいるほど電気的な位置エネルギーは低くなる。それなのに、なぜ電子は原子核の中心にまで落ち込んでしまわないのだろう。",
+    "電子を狭い場所に閉じ込めるには、波長の短い波まで混ぜ合わせて、限られた範囲に波を集めなければならない。波長が短いほど運動量は大きく、運動エネルギーの負担が増す。電子を原子核に近づけたときに得をする位置エネルギーと、狭く閉じ込めたときに損をする運動エネルギーとの兼ね合いで、原子の大きさが決まる。{atom}",
+    "@muAtom",
+    "同じ運動量を持つなら、重い粒子の運動エネルギーは小さい。負のミューオンは電荷が電子と同じなので、同じ距離で受ける電気の引力は変わらない。一方、狭いところに収まるために必要な運動エネルギーは、電子のときより少なくて済む。だから、エネルギーの最も低い状態で、原子核のずっと近くにいられる。{atom mass}",
+    "この縮み方を計算してみよう。水素のように、一つの正電荷と一つの負電荷からなる原子では、基底状態の大きさの目安となる長さaは、二粒子の換算質量に反比例する。電子の質量をmₑ、原子核と負の粒子の換算質量をmᵣとすると、次の関係になる。{atom}",
+    "=muRadius",
+    "ここでa₀はボーア半径で、約5万2900 fmである。原子核を動かないものとみなせば、電子をミューオンに取り替えたときの長さは単純に約207分の一になる。けれども、ミューオンは重いので、引っ張られる側の重水素の原子核の動きも無視しにくくなる。{mass atom}",
+    "換算質量は、二つの質量の積を和で割ったものだ。電子の質量を一としたとき、重水素の原子核は約3670、ミューオンは約206.8。両者から求めた換算質量は約195.7になる。ボーア半径をこの数で割ると約270 fm。これは原子核とミューオンの距離の目安で、まだ原子核二個の間隔を計算したわけではない。{mass atom}",
+    "## 二つの核が狭い場所にとどまる",
+    "電子の代わりにミューオンを伴った重水素原子のそばに、もう一つの重水素の原子核がやってくる。負電荷の分布が二つの正電荷にまたがって広がり、三者がまとまって動けるようになれば、ミューオン分子ができる。重水素の原子核を小文字のdで、ミューオンをμで表すと、この分子はddμと書ける。{toyama}",
+    "普通の水素分子に比べて、ミューオン分子の核間距離はおよそ200分の一になる。先ほどの原子の計算とよく似た縮み方だが、一個の原子で計算した270 fmをそのまま分子の結合の長さに使えるのではない。二つの核の反発も含めた、三つの粒子の運動を解く必要がある。{toyama atom}",
+    "原子核の正電荷どうしが反発することに変わりはない。それでも、最初から二つの核が近くにとどまる分子の中では、核力が働く短い距離にまで核が近づく確率が大きくなる。反発の障壁を通り抜けるのは、依然として原子核の方だ。重いミューオンが担うのは、障壁の外で二つの原子核を近くに保つ役割なのである。{toyama quantum}",
+    "ここは、金属の格子間に重水素をたくさん入れる場合との違いでもある。パラジウム中の重水素の周りにいるのは、ふつうの電子だ。水素を濃くしただけで電子の質量が約200倍になり、同じ大きさの分子ができるわけではない。ミューオンを使って低温で核融合が起きた事実だけから、金属に重水素を入れれば同じことが起こるとはいえない。",
+    "## 一個で何回働けるか",
+    "核融合を繰り返す様子がよく調べられてきたのは、重水素に三重水素を混ぜた系だ。三重水素の原子核をtと書く。負のミューオンが三重水素とつくった原子が重水素分子と衝突すると、dとtを一つずつ含むミューオン分子dtμができることがある。{toyama}",
+    "@muCycle",
+    "融合に適した状態の分子ができると、その中での核融合の速さは毎秒一兆回の桁に達する。これは、一個の分子が一秒間に一兆回も核融合を繰り返すという意味ではない。分子ができてから一回の核融合が起こるまでの待ち時間が、平均しておよそ一兆分の一秒という意味だ。{toyama}",
+    "反応でヘリウム4の原子核と中性子が生まれ、ミューオンが自由になると、次の分子づくりに参加できる。反応を助けた粒子が次の反応にも使える。この点を化学反応になぞらえて、触媒と呼んでいる。{iaea toyama}",
+    "しかし、分子の中の核融合が速くても、その分子を用意する時間が長ければ、反応の回数は増えない。外山らが比較のために挙げた、液体水素の密度での典型的なdtμの形成率は毎秒一億の桁だ。待ち時間にすれば約10ナノ秒。分子ができてから融合するまでの時間より四桁も長い。{toyama}",
+    "しかもミューオンの平均寿命は約2.2マイクロ秒しかない。これをナノ秒に直すと約2200ナノ秒。仮に一周に10ナノ秒かかり、途中でミューオンを失う理由が自然に崩壊することだけなら、平均寿命の間に約220周できる勘定だ。実際には、核融合で生まれたヘリウムの原子核に捕まったまま、次の仕事に戻れなくなることもある。{toyama jones}",
+    "一回ごとの小さな損失も、何度も使うと効いてくる。例えば、一周を終えるたびに0.5％の確率でミューオンが戻らないと仮定する。崩壊をいったん別にしても、百周した後にまだ使える割合は0.995を百回掛けた約61％になる。二百周後には約37％だ。これは一定の確率を仮定した計算で、個々の標的の測定値ではない。{review}",
+    "1986年、スティーブン・ジョーンズらは、液体の重水素と三重水素の混合物で、ミューオン一個当たり平均150回の核融合を観測したと報告した。統計的な不確かさが4回、系統的な不確かさが20回である。これは1989年に同じジョーンズらが金属を使って中性子を探した実験とは違い、ミューオンを外から供給した実験だ。{jones metal}",
+    "一回の反応で放出される約17.6 MeVを150回分足すと、約2.64 GeVになる。ところが、ミューオンを作り、運び、目的の物質で止めるまでにもエネルギーがかかる。外山らは、投入と放出が釣り合う一つの目安として約300回を挙げている。これは発電設備を含めた採算の境界でも、自然法則で決まる回数でもない。{iaea toyama}",
+    "## 分子が壊れる道を探す",
+    "一周を短くしたいなら、原子から分子へ移る間に時間を使う場所を突き止めたい。ここで、冒頭の固体の重水素に戻ろう。外山らが使ったのは重水素だけの標的で、先ほどの150回という数字を得た重水素と三重水素の混合物ではない。実験の狙いは、分子ができるまでに見落としていた経路を、より単純な組み合わせで確かめることにあった。{toyama}",
+    "原子核に捕まったばかりのミューオンは、初めから最もエネルギーの低い状態にいるわけではない。高い準位から低い準位へと移る途中で、準位の差に相当するエネルギーをX線として放つことがある。重水素のミューオン原子で、2pと呼ばれる状態から1sと呼ばれる基底状態へ移るときに、どのくらいのエネルギーになるかを見積もってみよう。{atom toyama}",
+    "水素型の原子では、準位の間隔は換算質量に比例する。動かない原子核と電子を考えたときの基準のエネルギーは約13.6 eVだ。基底状態から電子を遠くへ引き離すのに必要なこのエネルギーを、ここではRと書く。主量子数をnとすると、引き離すためのエネルギーはnの二乗に反比例する。1sではnが一、2pでは二になる。これに先ほどの換算質量の比を掛け、二番目の準位と一番下の準位の差を取る。{atom mass}",
+    "=muLine",
+    "一から四分の一を引いた四分の三に、13.6 eVと195.7を掛ければ、約2000 eV、すなわち2.00 keVだ。相対論や原子核の有限の大きさなどの補正を省いたこの計算だけでも、実験で目立つ鋭いピークの位置がほぼ分かる。{toyama mass}",
+    "@muPaths",
+    "ところが、原子がこのX線を出す前に、別の重水素の原子核と出会って一時的な分子をつくる道もある。結び付きが長続きせず、やがてばらばらになるこの状態を共鳴状態といい、ddμに星印を付けて表す。分子が分かれるときにもX線が出ることがあるが、今度は、離れていく粒子が運動エネルギーを持ち去る。{toyama}",
+    "原子の二つの決まった準位の間を移る場合と違って、飛び去る粒子の取り分は一通りに決まらない。そのため、X線のエネルギーにも幅ができる。強い2.00 keVの線のすぐ下に、分子がどのように振動していたかを反映する構造が隠れている。{toyama}",
+    "## X線一個で温度計を温める",
+    "この弱い構造を見分けるのに、研究者が用いたのは超伝導の性質だった。超伝導から電気抵抗のある状態に移る境目に薄い膜の温度を保っておく。そこでは温度が少し変わるだけで、抵抗が急激に変化する。X線一個を吸収して生じるわずかな温度上昇を電気信号に変えられる。これが超伝導転移端センサー、略してTESを使った熱量計だ。{nist toyama}",
+    "@muThermal",
+    "実験中の分解能を示す値は、2 keVのピークを高さの半分のところで測った幅で8.3±0.1 eVだった。2.00 keVと1.96 keVの差は40 eVなので、この幅のほぼ五倍ある。ただし、弱い山が幅広く、隣の強い山の裾に重なっていれば、幅の比較だけで二つを見分けられるとはいえない。研究者らは原子の線に加え、その低い側の1.96 keV付近の山や、1.8 keV付近の幅広い構造を調べた。分子がいくつかの異なる振動状態から分かれると考えた計算で、観測された形をよく説明できた。ただし、原子の線と重なって分離できなかった成分もある。{toyama}",
+    "分子が分かれるときのX線の強度を、原子の2pから1sへのX線の強度で割った値は0.64だった。統計的な不確かさは0.03、系統的な不確かさは0.05だ。この数字は、ミューオンの64％が分子をつくったという意味ではない。分母は送り込んだミューオンの総数ではなく、特定の原子の遷移から出たX線の強度だからだ。{toyama}",
+    "さらに、X線を出さずに分子が分かれる場合もある。著者らはその寄与まで含む解析から、触媒の循環に関わるミューオンの半数近くが、この共鳴状態を経由すると結論した。X線の強度比は測定から得た数であり、半数近くという割合は、観測されない経路の寄与も考慮した推定である。{toyama}",
+    "次に知りたいのは、三重水素を混ぜた場合に、一時的な分子が壊れる代わりに、融合しやすい分子へ直接移る道がどの程度あるかだ。もしその道を通れば、原子に戻ってから分子を作り直す時間を省ける。固体の重水素から出た光は、この近道が実際にどれだけ使われるかを示したのではない。短い寿命のうちに何が起きるかを、核融合の回数だけに頼らずに調べる手段を与えたのである。{toyama}"
+  ],
+  "en": [
+    "## Light from a molecule that broke apart",
+    "At the J-PARC accelerator complex in Tokai, Japan, a silver foil was cooled to 3 K. Deuterium gas deposited on the foil froze into a disc about 5 cm across and 1 mm thick. Into this solid deuterium researchers sent particles with the negative charge of an electron but about 207 times its mass.{toyama mass}",
+    "These particles were negative muons. When one draws two hydrogen nuclei together, the nuclei can fuse without the bulk material having to reach a high temperature. This is an experimentally established phenomenon called muon-catalysed fusion.{jones toyama}",
+    "Yet fusion itself was not the moment of greatest interest in an experiment reported in 2026 by Y. Toyama of Chubu University and colleagues. They were looking for X-rays emitted when two nuclei briefly formed a molecule with a muon and then separated without fusing.{riken toyama}",
+    "Why would a fusion experiment focus on molecules that did not fuse? The key is how little time a muon has. Where does it spend the interval before the next fusion event?",
+    "## Why would a heavier particle help?",
+    "For a barrier of fixed height and width, a heavier particle finds it harder to tunnel. Would replacing an electron with a heavy muon not be counterproductive? The distinction to make is between the particles that tunnel and the particle that holds two nuclei near each other outside the barrier.{quantum toyama}",
+    "Start with an ordinary deuterium atom, one electron bound to a deuteron. Attraction to positive charge lowers the electron’s electrical potential energy as it approaches the nucleus. Why, then, does the electron not collapse into the centre of the nucleus?",
+    "Confining an electron to a small region requires combining waves that include short wavelengths. Shorter wavelengths mean larger momenta and a higher kinetic energy cost. The balance between lowering the potential energy by approaching the nucleus and increasing the kinetic energy by confinement sets the size of the atom.{atom}",
+    "@muAtom",
+    "For a given momentum a heavier particle has less kinetic energy. A negative muon has the same charge as an electron, so it feels the same electrical attraction at a given distance. But confining it to a small region costs less kinetic energy. Its lowest-energy state can therefore lie much closer to the nucleus.{atom mass}",
+    "How much closer? In a hydrogen-like atom with one positive and one negative charge, the characteristic ground-state length a is inversely proportional to the reduced mass. Let mₑ denote the electron mass and mᵣ the reduced mass of the nucleus and its negative companion. Then{atom}",
+    "=muRadius",
+    "The Bohr radius a₀ is about 52,900 fm. If the nucleus could not move, replacing the electron with a muon would simply reduce the length by a factor of about 207. But the muon is heavy enough that the motion of the deuteron in response to the attraction matters.{mass atom}",
+    "The reduced mass is the product of the masses divided by their sum. In electron mass units the deuteron is about 3,670 and the muon about 206.8. Together these give a reduced mass of about 195.7. Dividing the Bohr radius by this number gives about 270 fm. This is a length scale for one nucleus and a muon. We have not yet calculated the spacing of two nuclei.{mass atom}",
+    "## Holding two nuclei close together",
+    "Bring a second deuteron close to the muonic deuterium atom. If the negative charge distribution extends across both positive charges and the three particles move as a unit, they form a muonic molecule. Using d for a deuteron and μ for the muon, we write this molecule as ddμ.{toyama}",
+    "The internuclear separation in a muonic molecule is roughly one two-hundredth of that in an ordinary hydrogen molecule. The shrinkage resembles the atomic result above, but 270 fm is not a prediction of the bond length. We have to solve for three moving particles, including the repulsion between the nuclei.{toyama atom}",
+    "The positive charges still repel. But holding the nuclei close together from the outset increases the probability of reaching the short distances at which the nuclear force acts. It is still the nuclei that tunnel through the repulsive barrier. The heavy muon keeps the nuclei near each other outside it.{toyama quantum}",
+    "This is different from packing deuterium into interstitial sites in a metal. Ordinary electrons surround deuterium in palladium. Increasing the hydrogen content does not multiply the electron mass by 200 and produce molecules this small. Low-temperature fusion with muons is not evidence that loading a metal with deuterium alone will do the same.",
+    "## How many times can one muon work?",
+    "Repeated fusion has been studied extensively in mixtures of deuterium and tritium. Let t denote a triton. When a muonic tritium atom collides with a deuterium molecule, it can form a muonic molecule dtμ containing one d and one t.{toyama}",
+    "@muCycle",
+    "Once a molecule forms in a state favourable for fusion, the intramolecular fusion rate is of order a trillion per second. One molecule does not fuse a trillion times in a second. The rate means a mean wait of about a trillionth of a second for a single fusion event after formation.{toyama}",
+    "The reaction produces a helium-4 nucleus and a neutron. If the muon is released it can help form another molecule. The same particle can assist successive reactions, which is why the term catalyst is borrowed from chemistry.{iaea toyama}",
+    "Fast fusion inside a molecule helps little if preparing that molecule takes too long. For comparison, Toyama and colleagues cite a typical dtμ formation rate of order a hundred million per second at liquid hydrogen density. The corresponding wait of about ten nanoseconds is four orders of magnitude longer than the wait for fusion inside the molecule.{toyama}",
+    "A muon has a mean lifetime of only about 2.2 microseconds, or 2,200 nanoseconds. At ten nanoseconds per cycle and with decay as the only loss, that would allow about 220 cycles in a mean lifetime. But a muon can also remain bound to the helium nucleus produced in fusion and never return for another cycle.{toyama jones}",
+    "Even small losses add up. Suppose there is a 0.5% chance at the end of each cycle that the muon fails to return. Even ignoring decay, the fraction still available after a hundred cycles is 0.995 multiplied by itself a hundred times, about 61%. After two hundred cycles it is about 37%. These are calculations for a constant probability, not measurements on a particular target.{review}",
+    "In 1986 Steven Jones and colleagues reported an average of 150 fusions per muon in a liquid mixture of deuterium and tritium, with statistical and systematic uncertainties of 4 and 20, respectively. Unlike the 1989 experiment in which Jones and colleagues looked for neutrons from metals, this experiment supplied muons from an external source.{jones metal}",
+    "At about 17.6 MeV per fusion, 150 events release about 2.64 GeV. Producing muons, transporting them and stopping them in the intended material also takes energy. Toyama and colleagues cite about 300 fusions per muon as an estimate for scientific breakeven. This is neither an economic threshold for a power plant nor a number fixed by a law of nature.{iaea toyama}",
+    "## Looking for a path that ends in breakup",
+    "To shorten the cycle, we need to find out what happens between atom and molecule. Return to the solid deuterium at J-PARC. Toyama’s team used pure deuterium, not the deuterium–tritium mixture behind the figure of 150. The aim was to test a neglected molecular pathway in a simpler system.{toyama}",
+    "A newly captured muon need not start in its lowest energy state. As it drops from a higher to a lower atomic level, it can emit an X-ray carrying the energy difference. What energy should we expect for the transition from the 2p state to the 1s ground state of muonic deuterium?{atom toyama}",
+    "Level spacings in hydrogen-like atoms are proportional to reduced mass. The reference energy for an electron and a fixed nucleus is about 13.6 eV. Call this ground-state ionisation energy R. The energy required to remove the particle varies inversely with the square of the principal quantum number n. For 1s, n is one; for 2p it is two. Multiply by the reduced mass ratio and take the difference between these levels.{atom mass}",
+    "=muLine",
+    "Multiplying 13.6 eV by 195.7 and by one minus a quarter gives about 2,000 eV, or 2.00 keV. Even this simple calculation, neglecting corrections such as relativity and the finite nuclear size, locates the prominent sharp peak in the experiment.{toyama mass}",
+    "@muPaths",
+    "Before the atom emits that X-ray it may encounter another deuteron and form a temporary molecule. This short-lived configuration that ultimately breaks apart is a resonance, written ddμ with an asterisk. Dissociation can also emit an X-ray, but now the separating particles carry away kinetic energy.{toyama}",
+    "Unlike the energy gap between two discrete atomic levels, the share taken by the departing particles is not unique. The X-ray energies therefore span a range. Just below the intense 2.00 keV line lies structure that reflects how the molecule was vibrating.{toyama}",
+    "## A thermometer warmed by one X-ray",
+    "To resolve this weak structure the team used superconductivity. Hold a thin film on the edge of the transition from the superconducting state to one with electrical resistance. A tiny temperature change produces a sharp change in resistance. The slight warming from absorbing one X-ray can then generate an electrical signal. This is the principle of a transition-edge sensor, or TES, microcalorimeter.{nist toyama}",
+    "@muThermal",
+    "The width of the 2 keV peak at half its maximum height was 8.3 ± 0.1 eV during the experiment. The gap between 2.00 and 1.96 keV is 40 eV, nearly five such widths. That comparison alone does not guarantee separation when a broad, weak feature lies on the wing of a strong line. The team examined a peak near 1.96 keV and a broad structure around 1.8 keV below the atomic line. Calculations of dissociation from several vibrational states reproduced the shape well. Some components remained unresolved beneath the atomic line.{toyama}",
+    "The intensity of X-rays from molecular breakup divided by that of the atomic 2p to 1s line was 0.64, with a statistical uncertainty of 0.03 and a systematic uncertainty of 0.05. This does not mean that 64% of the muons formed molecules. The denominator was the intensity of a particular atomic transition, not the total number of incident muons.{toyama}",
+    "Molecules can also break up without emitting X-rays. Accounting for this contribution, the authors concluded that nearly half the muons in the catalytic cycle pass through this resonance. The X-ray intensity ratio comes from measurement. The fraction close to one half is an inference that also accounts for unobserved pathways.{toyama}",
+    "The next question is how often, in a mixture containing tritium, a temporary molecule might pass directly into a state favourable for fusion instead of breaking up. Such a route could save the time spent returning to an atom and forming another molecule. The light from solid deuterium did not establish a practical shortcut. It provided a way of studying what happens during a short lifetime without relying on fusion counts alone.{toyama}"
+  ],
+  "sources": {
+    "toyama": [
+      "https://doi.org/10.1126/sciadv.aed3321",
+      "Y. Toyama et al. (2026) · Direct observation of muonic molecules in resonance states critical to muon catalyzed fusion, Science Advances 12, ead3321, Figs. 1–4 and Discussion"
+    ],
+    "mass": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, muon–electron and deuteron–electron mass ratios, Bohr radius, Rydberg energy"
+    ],
+    "jones": [
+      "https://physics.byu.edu/docs/publication/1970",
+      "S. E. Jones et al. (1986) · Observation of unexpected density effects in muon-catalyzed d-t fusion, Phys. Rev. Lett. 56, 588, abstract and conclusion"
+    ],
+    "riken": [
+      "https://www.riken.jp/press/2026/20260416_3/index.html",
+      "理化学研究所ほか（2026年4月16日）ミュオン触媒核融合を駆動するミュオン分子の直接観測",
+      "RIKEN et al. (16 April 2026) · Observation of muonic molecules in muon-catalysed fusion"
+    ],
+    "quantum": [
+      "https://www.ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/bf207c35150e1f5d93ef05d4664f406d_MIT8_06S18ch3.pdf",
+      "B. Zwiebach, MIT 8.06 · Semiclassical approximation, §3.5, tunnelling"
+    ],
+    "atom": [
+      "https://ocw.mit.edu/courses/3-024-electronic-optical-and-magnetic-properties-of-materials-spring-2013/5c2116c92a8c7204af60846da432d6b5_MIT3_024S13_2012lec9.pdf",
+      "MIT 3.024 · Lecture 9, hydrogen, reduced mass, energy levels and Bohr radius"
+    ],
+    "iaea": [
+      "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1562_web.pdf#page=45",
+      "IAEA · Fusion Physics, Table 1.1, D–T reaction products and energies"
+    ],
+    "review": [
+      "https://theor.jinr.ru/~mcf07/abstracts/Petitjean.pdf",
+      "C. Petitjean · Review of Muon-Catalyzed Deuterium-Tritium Experiments, effective sticking"
+    ],
+    "metal": [
+      "https://doi.org/10.1038/338737a0",
+      "S. E. Jones et al. (1989) · Observation of cold nuclear fusion in condensed matter, Nature 338, 737–740"
+    ],
+    "nist": [
+      "https://www.nist.gov/laboratories/tools-instruments/microcalorimeter-detector",
+      "NIST · Microcalorimeter Detector, transition-edge sensor principle"
+    ]
+  },
+  "figures": {
+    "muAtom": {
+      "kind": "diagram",
+      "title": [
+        "電子とミューオンの広がり",
+        "Electron and muon length scales"
+      ],
+      "caption": [
+        "左は重水素原子、右は中心部を拡大したミューオン原子。円は基底状態の長さの目安で、粒子が回る軌道ではない。",
+        "Deuterium at left and a magnified view of muonic deuterium at right. Circles mark characteristic ground-state lengths, not orbits."
+      ],
+      "refs": "mass atom"
+    },
+    "muCycle": {
+      "kind": "diagram",
+      "title": [
+        "次の核融合へ戻る道と戻れない道",
+        "When the muon returns and when it sticks"
+      ],
+      "caption": [
+        "重水素と三重水素の例。αはヘリウム4の原子核。緑は再利用できるミューオン、紫はヘリウムに残る場合。途中の崩壊は省いた。",
+        "Deuterium and tritium. Here α is a helium-4 nucleus. Green shows reuse and purple shows sticking to helium. Muon decay is omitted."
+      ],
+      "refs": "toyama jones review"
+    },
+    "muPaths": {
+      "kind": "diagram",
+      "title": [
+        "原子の遷移と分子の解離",
+        "Atomic transition or molecular breakup"
+      ],
+      "caption": [
+        "上は原子からの鋭い線、下は共鳴状態を経て解離する際のX線。星印は共鳴状態。X線を出さない経路もある。",
+        "Top: the sharp atomic line. Bottom: X-rays from breakup of a molecular resonance, marked by an asterisk. Some molecules dissociate without X-rays."
+      ],
+      "refs": "toyama riken"
+    },
+    "muThermal": {
+      "kind": "diagram",
+      "title": [
+        "超伝導の境目を温度計にする",
+        "Measuring one X-ray as heat"
+      ],
+      "caption": [
+        "左は吸収体と温度計の断面。右は超伝導転移の概念図で、測定データではない。温度の小さな差が抵抗の大きな差になる。",
+        "Left: absorber and thermometer. Right: a schematic transition, not data. A small temperature change produces a large resistance change."
+      ],
+      "refs": "nist toyama"
+    }
+  }
+}

@@ -883,5 +883,10 @@
     ["fig-prSplit","陽子と中性子は同時に出るのか。","Do a neutron and a proton emerge together?"],
     ["fig-prKick","軽い粒子がエネルギーを多く受け取る理由。","Why does the lighter particle get more energy?"],
     ["fig-prSignal","中性子の検出器で陽子が動く仕組み。","Why does a proton move in the neutron detector?"]
+  ],
+  "cold-fusion/muon-catalysis": [
+    ["fig-muAtom","重いミューオンが原子を小さくする理由。","Why does a muon shrink the atom?"],
+    ["fig-muCycle","触媒として働く回数を何が制限するか。","What limits the number of fusion cycles?"],
+    ["fig-muPaths","分子が壊れたことをX線から見分ける方法。","How do X-rays reveal molecular breakup?"]
   ]
 }

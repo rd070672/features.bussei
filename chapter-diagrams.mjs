@@ -2112,7 +2112,49 @@ function fusionSignals(c){
  series(8,j=>{const t=j*Math.PI/4;return line(339+13*Math.cos(t),267+13*Math.sin(t),339+30*Math.cos(t),267+30*Math.sin(t),'#c07715',3)})+dot(339,267,9,'#f1aa25')+
  label(33,340,c('標的','Target'))+label(215,340,c('液体','Liquid'),sea)+label(342,340,c('光','Light'),warm)
 }
+function muonAtom(c){
+ const atom=(x,col,s)=>dot(x,123,85,pale)+dot(x,123,66,col)+dot(x,123,63,'#f5f9fc')+
+ dot(x,123,11,navy)+label(x,128,'d','white')+arrow(x+14,123,x+64,123,col)+label(x-20,100,s,col,18)
+ return atom(100,sea,'e⁻')+atom(326,purple,'μ⁻')+label(100,25,c('電子','Electron'),sea)+label(326,25,c('負のミューオン','Negative muon'),purple)+
+ label(100,234,'52,930 fm',sea,19)+label(326,234,'270 fm',purple,19)+
+ path('M113 137L265 200M113 108L265 46',navy,1.3,guide)+box(173,101,82,43,'#fff1dd')+label(214,129,'×196',warm,20)
+}
+function muonLoop(c){
+ const nucleus=(x,y,s,col)=>dot(x,y,18,col)+label(x,y+6,s,'white',18)
+ return label(90,25,c('原子','Atom'))+label(294,25,c('分子','Molecule'))+
+ dot(89,75,39,pale)+nucleus(75,74,'t',navy)+nucleus(107,75,'μ⁻',sea)+arrow(139,76,227,76)+label(180,59,'+ D₂')+
+ box(238,39,116,76,pale,36)+nucleus(268,79,'d',warm)+nucleus(326,79,'t',navy)+nucleus(297,60,'μ⁻',sea)+
+ arrow(295,121,295,171,warm)+label(340,149,c('融合','Fusion'),warm)+
+ nucleus(265,201,'α',purple)+label(295,207,'+')+nucleus(324,201,'n',navy)+
+ arrow(239,201,151,201,sea)+nucleus(124,201,'μ⁻',sea)+path('M101 201H40V75',sea,3)+arrow(40,75,54,75,sea)+
+ label(123,244,c('次の原子へ','Reused'),sea,17)+arrow(265,224,265,259,purple)+
+ box(189,268,233,45,'#ede8f9')+label(305,297,c('α に残る  αμ⁺','Stays on α:  αμ⁺'),purple,17)
+}
+function muonDissociation(c){
+ const d=(x,y)=>dot(x,y,17,navy)+label(x,y+6,'d','white',17)
+ const mu=(x,y)=>dot(x,y,13,sea)+label(x,y+5,'μ⁻','white',13)
+ const photon=(x,y)=>path('M'+x+' '+y+'q6 -17 12 0t12 0t12 0t12 0t12 0t12 0',warm,2.5)+arrow(x+72,y,x+90,y,warm,2)
+ return label(211,25,c('原子の中で準位が下がる','Atomic de-excitation'))+
+ dot(57,81,41,pale)+d(51,89)+mu(79,62)+arrow(110,81,174,81)+dot(218,81,32,pale)+d(210,85)+mu(229,72)+photon(273,81)+label(321,116,'2.00 keV',warm)+
+ label(57,146,'dμ (2p)')+label(218,146,'dμ (1s)')+line(14,164,416,164,navy,1,guide)+
+ label(213,191,c('分子をつくってから分かれる','Formation and breakup'))+
+ box(11,213,111,67,pale,33)+d(42,252)+d(96,252)+mu(69,230)+arrow(131,245,168,245)+
+ d(208,259)+mu(229,249)+d(261,224)+arrow(224,217,242,220)+photon(288,244)+
+ label(67,308,'ddμ*')+label(221,308,'dμ + d')+label(336,286,c('幅をもつX線','Energy spread'),warm)
+}
+function muonSensor(c){
+ return label(100,26,c('光から熱へ','Light to heat'))+label(313,26,c('温度から抵抗へ','Heat to resistance'))+
+ path('M100 40q-20 7 0 14t0 14t0 14t0 14',warm,3)+arrow(100,96,100,115,warm)+
+ box(15,119,172,42,'#ffe5c9')+label(101,146,c('吸収体','Absorber'),warm)+box(40,162,122,29,sea,2)+label(101,182,'TES','white')+
+ box(93,191,14,42,navy,0)+box(16,233,170,31,pale)+label(101,255,c('冷却部','Cold bath'))+
+ arrow(234,231,413,231)+arrow(234,231,234,46)+label(218,59,'R')+label(406,254,'T')+
+ path('M236 217H276C325 217 290 66 342 66H401',purple,4)+line(302,187,302,232,sea,2,guide)+
+ line(315,96,315,232,warm,2,guide)+line(234,187,302,187,sea,2,guide)+line(234,96,315,96,warm,2,guide)+
+ dot(302,187,5,sea)+dot(315,96,5,warm)+arrow(354,187,354,96,warm)+label(380,148,'ΔR',warm)+label(308,255,'ΔT',sea)
+}
 const views={
+ muAtom:[muonAtom,254],muCycle:[muonLoop,329],muPaths:[muonDissociation,327],muThermal:[muonSensor,285],
+
  prSplit:[fusionPartitions,300],prKick:[fusionRecoil,278],prSignal:[fusionSignals,361],
 
  tuFilm:[tunnelFilm,254],tuWave:[tunnelWave,302],tuBarrier:[tunnelCoulomb,338],tuFactor:[tunnelExponent,312],
