@@ -1,0 +1,230 @@
+{
+  "summary": [
+    "「冷たい」のは金属か、原子核か。ニホニウムの合成を手掛かりに、三つの呼び名を読み解きます。",
+    "What is cold, the metal or the nucleus? The synthesis of nihonium offers a clue to three names for research on metals and hydrogen."
+  ],
+  "ja": [
+    "## ニホニウムも「冷たい核融合」か",
+    "英語で常温核融合の論文を探すつもりで、検索欄にcold fusionと入れる。すると、理化学研究所が113番元素ニホニウムを合成した話が出てくる。理研の研究者が書いた報告にも、確かにcold fusionという言葉がある。ところが、実験に使ったのは重水の入った電解槽ではなく、大型の加速器だった。{nh riken}",
+    "冷たいのは何か。ニホニウムの合成で問われるのは、二つの原子核が一つになった直後に、その内部にどれだけのエネルギーが残るかだ。一方、1989年に話題になった常温核融合で人々を驚かせたのは、金属を電解液に浸し、途方もない高温にしなくても原子核が融合するという主張だった。{cap fp}",
+    "さらに、金属と水素の研究を続けた人たちは、低エネルギー核反応を意味するLENRや、凝縮系核科学を意味するCMNSという言葉も使ってきた。呼び名が三つなら、別の現象が三つあるのだろうか。手始めに、名前は同じなのに実験が違うニホニウムの例で、温度とエネルギーの区別を確かめよう。{jcf meeting society}",
+    "## 融合した直後の原子核に残るエネルギー",
+    "理研の実験では、亜鉛70の原子核を加速し、ビスマス209の標的に当てた。亜鉛の原子核には陽子が30個、ビスマスには83個ある。二つの原子核が一つにまとまれば陽子は合計113個。陽子と中性子を合わせた数を表す質量数は、70と209を足して279になる。ところが、理研が合成したと報告した原子核の質量数は278だった。{nh riken}",
+    "@termNucleus",
+    "差の一個は、合体した直後の原子核から飛び出した中性子である。中性子が一個減っても陽子の数は変わらないから、元素は同じで質量数だけが一つ小さくなる。こうしてできた原子核が、どんなエネルギーのアルファ粒子をどの順番で出すかを追い、性質の分かっている原子核にたどり着くことで、元の元素を確かめた。{nh riken}",
+    "原子核は同じ数の陽子と中性子でできていても、内部の状態によってエネルギーが異なる。最も低い状態を基底状態と呼び、そこからどれだけ高いところにいるかを励起エネルギーと呼ぶ。融合したばかりの原子核は、余分なエネルギーを中性子などに持たせて外へ出すこともあれば、大きく変形し、二つの核に分裂してしまうこともある。{cap}",
+    "超重元素のつくり方を比べた研究で、冷たい核融合と呼ぶ反応では、合体直後の原子核の励起エネルギーは典型的に10〜20 MeVだ。これに対し、熱い核融合と呼ぶ別の組み合わせでは30〜40 MeVほどで、中性子を三個か四個放出する経路が主に使われる。分類の目安は、標的の温度計の読みでも、加速器の消費電力でもない。{cap}",
+    "ここでいう10〜20 MeVは、冷たいと呼ばれる反応群の目安で、ニホニウムの実験で温度計を使って測った値ではない。英語の論文で、鉛やビスマスの標的と、中性子が一個出ることを表す1nという記号が並んでいたら、この意味でのcold fusionを考える手掛かりになる。{cap nh}",
+    "## 常温の金属を速い粒子が走る",
+    "では、電解槽に入れた金属が室温だとすると、そこにある原子はどのくらいのエネルギーで動いているのか。温度からエネルギーの大きさをつかむときには、絶対温度Tにボルツマン定数を掛けた量を使う。{nist}",
+    "=termThermal",
+    "温度をケルビン、エネルギーを電子ボルトで表すと、ボルツマン定数は約8.62×10⁻⁵ eV/Kである。室温に近い300 Kなら、積は約0.026 eVだ。300 Kから600 Kまで温めても、約0.052 eVに増えるだけである。これは熱運動のエネルギーの目安で、すべての原子が同じ運動エネルギーをもつという意味ではない。結晶の中で原子は隣の原子と結びついて振動し、水素のような軽い原子には量子力学的な運動もある。{nist}",
+    "ここで、金属の外から重水素のイオンを一個、加速して入れてみる。金属の温度は先ほどと同じとしよう。一個の粒子にどれだけの運動エネルギーを与えたかは、試料に貼った温度計ではなく、イオンが通ってきた電位差から見積もれる。{beam}",
+    "@termBeam",
+    "電荷の大きさをq、イオンが加速される向きの電位差の大きさをVとする。途中でほかの粒子と衝突せず、電場から受け取ったエネルギーが運動エネルギーになるなら、その増加分は次の積で表せる。{nist}",
+    "=termVoltage",
+    "電荷をクーロン、電位差をボルトで入れると答えはジュールになる。電子一個分の大きさの電荷をもつ粒子が、1 Vの電位差を通って得るエネルギーが1 eVだ。したがって一価の重水素イオンに1000 Vの電位差を通過させれば、得るのは1000 eV、つまり1 keVである。室温の目安だった0.026 eVの約4万倍にあたる。{nist}",
+    "試料全体を4万倍の温度にしたわけではない。外から飛び込んだイオンは、金属の中を進むうちに電子や原子核にエネルギーを渡して遅くなる。その途中で出会う重水素と、すでに金属に取り込まれた重水素同士とでは、衝突の条件が違う。常温の金属で起きた反応と、常温の熱運動だけで起きた反応は、この点で区別しなければならない。{beam low}",
+    "## LENRの「低い」は何に比べて低いのか",
+    "LENRはLow Energy Nuclear Reactionsの頭文字で、低エネルギー核反応と訳される。核融合は二つの原子核が一つにまとまる反応だが、核反応という言葉なら、原子核が粒子を取り込んで別の核に変わる過程なども扱える。名称から核融合の二文字を外せば、熱の原因を特定の反応に決めずに、核の変化があったかを問える。{review arpa}",
+    "それでも、低いという形容詞だけでは範囲が決まらない。米国エネルギー省が2004年の再評価で専門家に示した設問には、凝縮した物質中で数電子ボルトを下回るエネルギーの核反応について、証拠を評価するように書かれていた。先ほどの1 keVのイオンは、金属に入る直前にはこの範囲を大きく上回る。{review}",
+    "対照的に、2026年に発表された重水素のビーム実験では、論文の表題にサブkeVという言葉がある。1 keVを下回る領域に踏み込んだという意味だ。著者らは、入射エネルギーを下げても、2 keVより低い領域で反応の収率が下げ止まる傾向を報告した。金属の中の低エネルギー核反応という言い方を、こちらの論文も使っている。{low}",
+    "では、低い方へ延びるグラフをそのまま室温まで延長できるのか。例えば100 eVでも、300 Kの熱運動の目安の約3900倍だ。しかもビーム実験では、入射した粒子の数を数え、そのうちどれだけが反応したかを調べられる。ビームを止めると、それ以降は分母に使う入射粒子を一個も数えられなくなる。{low nist}",
+    "ビームを止めた状態で調べるべき量は、もはや入射粒子一個当たりの収率ではない。ある量の試料から一秒間に粒子がいくつ出たかを、試料のないときや重水素を含まないときと比べることになる。エネルギーを下げる実験と、外から粒子を入れずに待つ実験との間では、グラフの横軸だけでなく、縦軸に何を取るかまで変わる。{low review}",
+    "仮に一億個のイオンを入れて、背景や検出効率を補正した後に十回の反応があったとしよう。入射粒子一個当たりの収率は一千万分の一だ。照射を止めた後、同じ長さの時間に信号が一つ残っても、収率が十分の一に下がったとは言えない。周囲から来た放射線や検出器の雑音でも、そうした信号がどれほどの頻度で現れるかを、照射とは独立に調べる必要がある。",
+    "## 日本の研究会がCFという二文字に込めたもの",
+    "名前を広げる工夫は、日本の研究者が残した文書にも見える。1999年4月1日付のCF研究会の設立趣意書を開くと、CFをCold Fusionの略だとだけ読むわけにはいかない。固体中の核融合を指す言い方のほかに、多くの粒子などが足並みをそろえることで誘起される核融合という意味も挙げている。日本語で掲げた対象は「固体内核反応」である。{jcf}",
+    "この三通りの読み方には、実験の舞台と、提案された仕組みと、歴史的な呼び名が同居している。固体の中に重水素を入れたかどうかは試料を調べれば分かる。ところが、集団で足並みをそろえた運動が核融合を引き起こしたかを確かめるには、その運動の有無を区別できる測定がさらに要る。設立趣意書は、研究者が何を解明しようとしていたかを知る資料である。{jcf}",
+    "2005年に横浜で開かれた第12回国際会議の議事録には、別の工夫がある。序文は、それまでの会議で常温核融合という名前が誤解を招くと考える研究者が多かったと記し、Condensed Matter Nuclear Scienceという名称を掲げた。これがCMNS、ここでいう凝縮系核科学である。{meeting}",
+    "@termNames",
+    "凝縮系とは、多数の原子や分子が集まり、互いの作用によって物質の性質が決まる系を指す。この分野でよく登場するのは、水素を抱えた金属や、金属と電解液が接する界面だ。会議の序文は、固体の内部だけでなく表面での核現象も対象に含め、核物理、物性物理、表面科学、化学、電気化学を並べている。{meeting}",
+    "名称の使い分けは、学会自身でも一通りではない。国際学会の名称にはCMNSが入る一方、その設立目的の説明では、支援する研究をLENRと呼んでいる。二つの言葉が一つの組織の中で使われている以上、名前だけで論文を二つの別々の分野に分けて件数を足すと、同じ研究を二度数えかねない。{society}",
+    "## 格子に閉じ込めたのは何か",
+    "似た言葉をもう一つ見てみよう。米国航空宇宙局（NASA）は、金属の結晶格子の中に重水素を保持して行う実験を、格子閉じ込め核融合と呼んでいる。英語の略称はLCF。ここで閉じ込めたものを確かめるには、実験が始まる前と、外から放射線を当てた後に分けて見るとよい。{nasa report}",
+    "@termLight",
+    "実験前には、エルビウムやチタンの原子の間に重水素が入っている。2020年の報告では、外から2.5〜2.9 MeVの光子を当てると、重水素の原子核の一部は陽子と中性子に分かれる。飛び出した中性子が別の重水素の原子核と衝突すると、今度はそちらが速く動き始める。この速い原子核が次の重水素と反応するというのが、研究者の示した経路だ。{report}",
+    "中性子はこの説明に二度、別々の役割で登場する。最初は重水素を分解して得た、ほかの原子核を加速する中性子。もう一つは、重水素同士が融合したときに出る中性子である。実験報告は前者のエネルギーを400 keV未満とし、後者と整合する信号を2.45 MeV付近に見いだしている。中性子の総数だけでなく、エネルギーごとに分けて数える意味がここにある。{report}",
+    "格子が保持しているのは、反応する前の燃料である。速い粒子をつくるためのエネルギーまで、室温の格子が用意したわけではない。金属の温度を記すだけで照射の条件を落としてしまえば、原子核を動かしたものが、あたかも金属の熱運動であるかのように読めてしまう。{nasa report}",
+    "## 論文の表題を実験の言葉に戻す",
+    "米国のエネルギー高等研究計画局が公表したLENRの採択課題には、金属水素化物にレーザーを当て、中性子や通常とは異なる同位体比を探すマサチューセッツ工科大学の計画がある。課題名に中性子放出とあるのは、これから調べる対象だからだ。採択課題の一覧を、すでに中性子を観測した実験の一覧として扱うわけにはいかない。{arpa}",
+    "一方で、加速した重水素を金属に当てた論文なら、何を入れて何を数えたかを実験結果から読み取れる。2026年の実験で調べたのは、重水素を取り込ませたパラジウムやチタンにイオンを当て、出てきた陽子を数えたときの収率だ。ここから、電解だけで使える熱がどれだけ得られるかを知るには、入力と出力を測る別の実験が要る。{low}",
+    "最初の検索結果に戻ろう。ニホニウムなら、亜鉛をビスマスに当て、できた核の崩壊を追った。金属中の重水素なら、電流を流したのか、光を当てたのか、イオンを打ち込んだのか。そのとき変わったのは温度か、粒子の数か、原子核の種類か。論文の題名から略語を一度外し、何に何をして何が変わったかを一文にすると、同じ名前で呼ばれる研究の違いが見えてくる。{riken fp report low}"
+  ],
+  "en": [
+    "## Cold fusion and the birth of nihonium",
+    "Search for papers on cold fusion and you may come across the synthesis of element 113, nihonium, at RIKEN. A report by RIKEN researchers does indeed use the term “cold fusion”. Yet the apparatus was a large accelerator, not an electrolytic cell filled with heavy water.{nh riken}",
+    "What was cold? In the synthesis of nihonium, the quantity of interest is the energy left inside a nucleus just after two nuclei merge. What surprised people in 1989, by contrast, was the claim that nuclei could fuse in metal immersed in an electrolyte without heating the material to enormous temperatures.{cap fp}",
+    "Researchers working on metals and hydrogen have also used the terms low-energy nuclear reactions (LENR) and condensed matter nuclear science (CMNS). Do three names imply three distinct phenomena? Nihonium offers a starting point for separating temperature from energy in very different experiments that share a name.{jcf meeting society}",
+    "## The energy left inside a newly formed nucleus",
+    "At RIKEN, an accelerator sent zinc-70 nuclei into a bismuth-209 target. Zinc has 30 protons and bismuth 83. Together they give 113 protons. Adding the mass numbers, which count protons and neutrons together, gives 279. Yet RIKEN reported a nucleus with a mass number of 278.{nh riken}",
+    "@termNucleus",
+    "The missing unit was a neutron emitted by the newly formed nucleus. Losing a neutron leaves the proton count unchanged, so the element stays the same while the mass number falls by one. The team followed the sequence and energies of alpha particles emitted as the product decayed. Connecting the chain to nuclei with known properties identified the original element.{nh riken}",
+    "Nuclei with the same proton and neutron counts can have different internal energies. The lowest state is the ground state. The energy above it is the excitation energy. A new compound nucleus can shed energy by emitting neutrons or other particles. It can also deform and split into two nuclei.{cap}",
+    "In a comparison of routes to superheavy elements, reactions classified as cold fusion typically left 10–20 MeV of excitation in the compound nucleus. Other combinations, classified as hot fusion, typically left 30–40 MeV, with emission of three or four neutrons predominating. Neither a thermometer on the target nor the accelerator's electricity consumption determines this classification.{cap}",
+    "The 10–20 MeV range describes a class of reactions, not a temperature reading from the nihonium experiment. Lead or bismuth targets and the notation 1n, indicating the emission of one neutron, are clues to this meaning of cold fusion.{cap nh}",
+    "## Fast particles in a room-temperature metal",
+    "How much energy is associated with atomic motion in a metal electrode at room temperature? A useful thermal energy scale is the product of the absolute temperature T and the Boltzmann constant.{nist}",
+    "=termThermal",
+    "With temperature in kelvin and energy in electronvolts, the Boltzmann constant is about 8.62 × 10⁻⁵ eV/K. At 300 K the product is about 0.026 eV. Even heating to 600 K raises it to only about 0.052 eV. This is a scale, not a claim that every atom has the same kinetic energy. Atoms in a crystal vibrate in concert with their neighbours, and quantum motion matters for light atoms such as hydrogen.{nist}",
+    "Now accelerate a deuterium ion into the metal from outside, keeping the metal at the same temperature. The potential difference traversed by the ion, not a thermometer attached to the target, provides an estimate of the kinetic energy it gains.{beam}",
+    "@termBeam",
+    "Let q be the magnitude of the charge and V the magnitude of the accelerating potential difference. If no collisions intervene and the work done by the electric field goes into kinetic energy, the gain is the following product.{nist}",
+    "=termVoltage",
+    "Charge in coulombs times voltage in volts gives joules. A particle carrying one elementary charge gains one electronvolt across one volt. A singly charged deuterium ion crossing 1,000 V therefore gains 1,000 eV, or 1 keV. That is about 40,000 times the room-temperature scale of 0.026 eV.{nist}",
+    "The sample is not 40,000 times hotter. An incoming ion slows as it transfers energy to electrons and nuclei in the metal. Its encounters with deuterium along the way differ from encounters between two nuclei already in the metal. A reaction in a room-temperature metal need not be driven by room-temperature thermal motion alone.{beam low}",
+    "## Low energy compared with what?",
+    "LENR stands for low-energy nuclear reactions. Fusion brings two nuclei together. Nuclear reactions also include processes in which a nucleus captures a particle and changes into another nucleus. The broader name lets researchers ask whether a nuclear change occurred without committing to a particular fusion mechanism for the heat.{review arpa}",
+    "The adjective “low” does not set a range on its own. In 2004 the US Department of Energy asked reviewers to assess evidence for reactions in condensed matter at energies below a few electronvolts. Our 1 keV ion would be well above that range just before entering the metal.{review}",
+    "By contrast, a 2026 paper on deuterium beams uses “sub-keV” in its title: the measurements extended below 1 keV. The authors reported that the reaction yield tended to level off as the incident energy fell below 2 keV. They too describe their subject as low-energy nuclear reactions in solids.{low}",
+    "Can we simply extend the graph down to room temperature? Even 100 eV is about 3,900 times the thermal scale at 300 K. A beam experiment also lets us count the incident particles and ask what fraction react. Switch the beam off and the incident count in the denominator becomes zero.{low nist}",
+    "With the beam off, the quantity of interest is no longer yield per incident particle. We might count particles emitted per second by a given amount of material and compare that rate with an empty apparatus or a sample without deuterium. Moving from a lower beam energy to no beam at all changes what belongs on the vertical axis as well as the horizontal one.{low review}",
+    "As a hypothetical example, suppose a hundred million incident ions give ten reactions after corrections for background and detection efficiency. The yield is one in ten million. One signal in an equal time with the beam off would not imply a tenfold drop in yield. We need an independent estimate of how often ambient radiation or detector noise would produce such a signal.",
+    "## What two letters meant to a Japanese research society",
+    "The founding statement of the Japan CF-research Society, dated April 1, 1999, gives CF several readings. Besides Cold Fusion, it lists fusion in condensed matter and fusion induced by coherent motion. Its Japanese description covers nuclear reactions in solids.{jcf}",
+    "The initials accommodate an experimental setting, a proposed mechanism and a historical name. Analysis of a sample can establish whether a solid contains deuterium. To establish that collective motion induced fusion, one would also need a measurement capable of distinguishing the presence of that motion from its absence. The statement tells us what the founders hoped to investigate.{jcf}",
+    "The proceedings of the twelfth international conference, held in Yokohama in 2005, take a different approach. The preface says that many researchers at earlier meetings found the name cold fusion misleading. It proposes Condensed Matter Nuclear Science, or CMNS.{meeting}",
+    "@termNames",
+    "In condensed matter, the interactions among many atoms or molecules shape the properties of a material. Hydrogen-bearing metals and the interfaces where electrodes meet electrolytes are recurring examples here. The preface explicitly includes phenomena at surfaces as well as inside materials and lists nuclear physics, condensed matter physics, surface science, chemistry and electrochemistry.{meeting}",
+    "Even a single society uses more than one term. The international society has CMNS in its name but describes its founding purpose as support for LENR. Sorting papers into two fields by name and adding the totals could count the same study twice.{society}",
+    "## What does the lattice confine?",
+    "NASA uses the term lattice confinement fusion, or LCF, for experiments in which a metal lattice holds deuterium. To identify what is confined, distinguish the state before irradiation from what happens after radiation arrives.{nasa report}",
+    "@termLight",
+    "Initially, deuterium sits among erbium or titanium atoms. In a 2020 report, photons with energies of 2.5–2.9 MeV split some deuterium nuclei into protons and neutrons. A neutron can strike another deuterium nucleus and set it moving rapidly. The researchers proposed that this fast nucleus then reacts with a neighbouring deuterium nucleus.{report}",
+    "Neutrons play two different roles in this account. The first neutron, released when a deuterium nucleus breaks up, accelerates another nucleus. A different neutron emerges from a possible fusion reaction. The report places the first population below 400 keV and identifies a signal near 2.45 MeV consistent with the second. That is why it matters to sort neutrons by energy rather than simply count them.{report}",
+    "The lattice confines the fuel before the reaction. The room-temperature lattice does not supply the energy to create the fast particles. Omitting the irradiation conditions while reporting the metal temperature could leave the impression that thermal motion set the nuclei moving.{nasa report}",
+    "## Translating a title back into an experiment",
+    "The LENR portfolio of the US Advanced Research Projects Agency–Energy includes a Massachusetts Institute of Technology proposal to use laser stimulation of metal hydrides and look for neutrons or unusual isotope ratios. Neutron emission appears in the title because it is a target of the investigation. A list of selected projects is not a list of experiments that have detected neutrons.{arpa}",
+    "For a paper on accelerated deuterium striking a metal, we can identify the input and the counted output in the results. In the 2026 study, ions struck deuterium-loaded palladium or titanium and the researchers measured proton yields. Determining how much useful heat electrolysis alone could deliver would require a different experiment measuring energy input and output.{low}",
+    "Return to the search results. For nihonium, researchers sent zinc into bismuth and tracked the decay of the product. For deuterium in a metal, did they pass current, shine radiation on the sample or send in ions? What changed: temperature, particle counts or nuclear identity? Set the acronym aside and describe in one sentence what researchers did to which material and what changed. The differences between studies sharing a name become much clearer.{riken fp report low}"
+  ],
+  "sources": {
+    "nh": [
+      "https://www.nishina.riken.jp/researcher/APR/APR058/pdf/252.pdf",
+      "RIKEN Accelerator Progress Report 58 (2025), p. 252, ²⁰⁹Bi(⁷⁰Zn,n)²⁷⁸113 and the 20th anniversary of the first observation"
+    ],
+    "riken": [
+      "https://www.nishina.riken.jp/113/approach.html",
+      "理化学研究所 仁科加速器研究センター · 113番元素はどのようにして発見されたのか？　合成と崩壊系列",
+      "RIKEN Nishina Center · Discovery of element 113, synthesis and decay chains"
+    ],
+    "cap": [
+      "https://doi.org/10.1140/epja/s10050-022-00891-8",
+      "T. Cap, M. Kowal & K. Siwek-Wilczyńska · The Fusion-by-Diffusion model as a tool to calculate cross sections for the production of superheavy nuclei, EPJ A (2022), introduction, cold and hot fusion"
+    ],
+    "fp": [
+      "https://doi.org/10.1016/0022-0728(89)80006-3",
+      "Fleischmann & Pons · Electrochemically induced nuclear fusion of deuterium (1989), calorimetry"
+    ],
+    "jcf": [
+      "https://jcfrs.org/reasons-for-establishing-jcf/",
+      "CF研究会 · CF（固体内核反応）研究会設立趣意書（1999年4月1日）、第1段落",
+      "Japan CF-research Society · Founding statement (1 April 1999), first paragraph"
+    ],
+    "meeting": [
+      "https://newenergytimes.com/v2/conferences/2005/ICCF12/ICCF12-Front-Matter-TOC.pdf#page=2",
+      "ICCF-12, Yokohama (2005) · Condensed Matter Nuclear Science, preface and conference details"
+    ],
+    "society": [
+      "https://iscmns.org/about-the-society/",
+      "International Society for Condensed Matter Nuclear Science · About the Society, founding purpose and publications"
+    ],
+    "nist": [
+      "https://physics.nist.gov/cuu/pdf/all.pdf",
+      "NIST · 2022 CODATA adjustment, Boltzmann constant in eV/K, electron volt and elementary charge"
+    ],
+    "beam": [
+      "https://doi.org/10.1038/s41586-025-09042-7",
+      "Electrochemical loading enhances deuterium fusion rates in a metal target · Nature (2025), Fig. 3"
+    ],
+    "low": [
+      "https://doi.org/10.1038/s41467-026-74421-1",
+      "Enhanced nuclear fusion in the sub-keV energy regime · Nature Communications (2026), abstract, proton spectra and Fig. 3"
+    ],
+    "review": [
+      "https://www.newenergytimes.com/v2/government/DOE2004/DOE-CF-Final-120104.pdf",
+      "US DOE, Office of Science · Report of the Review of Low Energy Nuclear Reactions (1 December 2004), pp. 1–5, Review and Process, Charge Elements 1–3. Archived copy, New Energy Times"
+    ],
+    "arpa": [
+      "https://arpa-e.energy.gov/sites/default/files/2025-01/Project%20Descriptions_LENR.pdf",
+      "ARPA-E · LENR project descriptions, Massachusetts Institute of Technology, Neutron Emission from Laser-Stimulated Metal Hydrides"
+    ],
+    "nasa": [
+      "https://www.nasa.gov/glenn/glenn-expertise-space-exploration/lattice-confinement-fusion/",
+      "NASA Glenn · Lattice Confinement Fusion, description of the fuel and neutron source"
+    ],
+    "report": [
+      "https://ntrs.nasa.gov/api/citations/20205001616/downloads/TP-20205001616.pdf#page=7",
+      "B. M. Steinetz et al. · Novel Nuclear Reactions Observed in Bremsstrahlung-Irradiated Deuterated Metals, NASA/TP-20205001616 (2020), abstract and conclusions"
+    ]
+  },
+  "figures": {
+    "termNucleus": {
+      "kind": "diagram",
+      "title": [
+        "質量数279から278へ",
+        "From mass number 279 to 278"
+      ],
+      "caption": [
+        "星印は励起した核、nは中性子。円の大きさは模式的で、配置は反応の順を示す。",
+        "The star marks an excited nucleus and n a neutron. Circles show the sequence, not nuclear sizes."
+      ],
+      "refs": "nh cap"
+    },
+    "termBeam": {
+      "kind": "diagram",
+      "title": [
+        "同じ格子に速いイオンが加わる",
+        "A fast ion enters the same lattice"
+      ],
+      "caption": [
+        "青灰色は金属原子、緑は重水素。左は熱運動、右は入射イオンの減速。矢印は運動の模式図で、長さは速さに比例しない。",
+        "Blue-grey denotes the metal, green deuterium. Thermal motion on the left; a slowing incident ion on the right. Arrow lengths are schematic, not proportional to speed."
+      ],
+      "refs": "nist beam low"
+    },
+    "termNames": {
+      "kind": "table",
+      "title": [
+        "呼び名から何が読み取れるか",
+        "What each name puts first"
+      ],
+      "args": [
+        [
+          "呼び名|Term",
+          "着目する点|Emphasis"
+        ],
+        [
+          [
+            "常温核融合|Cold fusion",
+            "高温にせず融合するという主張|Proposed fusion without bulk heating to high temperatures"
+          ],
+          [
+            "LENR",
+            "核反応のエネルギー条件|Energy conditions for nuclear reactions"
+          ],
+          [
+            "CMNS",
+            "物質の内部や表面での核現象|Nuclear phenomena in materials and at surfaces"
+          ]
+        ]
+      ],
+      "caption": [
+        "金属と水素の研究での使い方。重なりがあり、排他的な分類でも実証の段階でもない。",
+        "Usage in metal–hydrogen research. Terms overlap; they are not mutually exclusive categories or levels of evidence."
+      ],
+      "refs": "jcf review meeting society"
+    },
+    "termLight": {
+      "kind": "diagram",
+      "title": [
+        "中性子が果たす二つの役割",
+        "Two roles for neutrons"
+      ],
+      "caption": [
+        "Dは重水素の原子核。紫は分解で生じた中性子、橙は融合で生じ得る別の中性子。報告された経路の一つを模式化した。",
+        "D denotes a deuteron. Purple marks a breakup neutron and orange a possible fusion neutron. One proposed sequence is shown."
+      ],
+      "refs": "report"
+    }
+  }
+}

@@ -1950,7 +1950,39 @@ function reflectedLight(c){
  label(x+83,251,bright?c('ジルコニア','Zirconia'):c('金属を含む粉末','Metal composite'))
  return sample(22,true)+sample(241,false)+label(58,31,c('入射光','Incident'),purple)+label(157,31,c('反射光','Reflected'),sea)+label(318,31,'793 nm',purple)+label(345,283,c('吸収','Absorbed'),warm)
 }
+function nihoniumFormation(c){
+ const nuclide=(x,y,r,t,color=navy)=>dot(x,y,r,color)+label(x,y+5,t,'white',16)
+ return nuclide(59,64,28,'⁷⁰Zn',sea)+nuclide(212,64,43,'²⁰⁹Bi')+arrow(94,64,161,64,sea)+
+ label(58,119,'Z = 30')+label(213,132,'Z = 83')+arrow(264,63,303,63)+nuclide(359,64,48,'²⁷⁹Nh*',warm)+
+ label(360,137,c('励起状態','Excited'),warm)+path('M358 150v54H206',warm,3)+arrow(260,204,207,204,warm)+
+ nuclide(151,204,47,'²⁷⁸Nh',sea)+arrow(300,203,253,257,purple)+nuclide(239,273,15,'n',purple)+
+ label(110,285,'Z = 113',sea)+label(325,280,c('中性子','Neutron'),purple)
+}
+function thermalAndBeam(c){
+ const lattice=x=>box(x,119,173,115,'#e8f0f6')+series(3,j=>series(5,k=>dot(x+18+34*k,140+36*j,14,'#a3bdd1')))+
+ series(3,j=>dot(x+35+34*j,158+j%2*36,5,sea))
+ return lattice(20)+lattice(237)+line(215,18,215,273,navy,1,guide)+label(107,28,c('熱運動','Thermal motion'))+
+ label(322,28,c('イオンを入射','Incident ion'))+label(106,78,'300 K',sea,19)+
+ series(3,j=>path('M'+(47+j*34)+' '+(163+j%2*36)+'q8 -14 16 -10',sea,2))+
+ dot(258,60,8,warm)+label(282,65,'D⁺',warm)+arrow(263,69,302,122,warm,4)+arrow(304,131,321,158,warm,3)+arrow(326,166,337,177,warm,2)+
+ label(105,263,c('金属','Metal'))+label(322,263,c('同じ温度の金属','Same temperature'))
+}
+function neutronStages(c){
+ const particle=(x,y,t,col)=>dot(x,y,16,col)+label(x,y+5,t,'white',15)
+ const split=(y,t)=>line(16,y,414,y,navy,1,guide)+label(215,y+26,t)
+ return label(215,26,c('光による分解','Breakup by a photon'))+
+ path('M23 70q6 -18 12 0t12 0t12 0t12 0t12 0t12 0',warm,3)+arrow(97,70,121,70,warm)+particle(142,70,'D',sea)+
+ arrow(166,70,217,53)+particle(236,53,'p',navy)+arrow(166,72,217,91,purple)+particle(236,91,'n',purple)+label(329,97,'&lt; 400 keV',purple)+
+ split(121,c('中性子との衝突','Collision with a neutron'))+
+ particle(53,191,'n',purple)+arrow(79,191,153,191,purple)+particle(175,191,'D',sea)+
+ arrow(194,183,248,176,purple)+particle(268,175,'n',purple)+arrow(195,196,289,215,sea,4)+particle(311,216,'D',sea)+label(374,222,c('高速','Fast'),sea)+
+ split(247,c('重水素同士の融合','Deuterium fusion'))+
+ particle(53,325,'D',sea)+arrow(79,325,153,325,sea,4)+particle(175,325,'D',sea)+arrow(195,319,245,311)+
+ dot(269,311,20,navy)+label(269,316,'³He','white')+arrow(195,332,248,358,warm)+particle(269,359,'n',warm)+label(355,357,'2.45 MeV',warm)
+}
 const views={
+ termNucleus:[nihoniumFormation,303],termBeam:[thermalAndBeam,280],termLight:[neutronStages,384],
+
  niFeed:[hydrogenFeed,272],niSites:[nickelLocations,273],niShell:[nickelWall,276],niLight:[reflectedLight,295],
 
  nhBoundary:[nheBoundary,277],nhGrains:[nheGrains,250],nhTest:[nheHeater,306],nhPaths:[nhePaths,253],

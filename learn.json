@@ -858,5 +858,10 @@
     ["fig-niFeed","比較用の水素で何が起こったか。","What happened in the hydrogen control?"],
     ["section-4","重水素の数から発熱量の上限を考える。","How much energy could the available deuterium supply?"],
     ["fig-niReadings","棒が温まれば外壁も温まるのか。","Does a hotter rod imply a warmer wall?"]
+  ],
+  "cold-fusion/fusion-terms": [
+    ["fig-termNucleus","ニホニウムの合成で何が「冷たい」のか。","What was cold in the synthesis of nihonium?"],
+    ["fig-termBeam","室温の金属に速い粒子がいる理由。","How can a room-temperature metal contain fast ions?"],
+    ["fig-termNames","三つの呼び名が重なり合う理由。","Why do the three terms overlap?"]
   ]
 }

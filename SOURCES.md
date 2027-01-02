@@ -2299,3 +2299,22 @@ ICCF-6印刷頁47–50の式1・表2・図5、54–58の2.4節・図3〜6を原�
 - [T. Kawarada et al. · Heat Measurement in Hydrogen Absorption into Metal Composite Powder and Thin Films, J. Condensed Matter Nucl. Sci. 41 (2026), Figs. 10–13 and conclusions](<https://jcmns.org/article/163336.pdf>)
 
 1994年と1998年の装置の違い、CERNの比較実験を区別。44×24×86400＝91,238,400 J。CERN §1の仮定による一回の充填量からの概算は約1 MJ。セルBは室温との差、61.8×8.5/22.9＝22.94 W（比例近似）。2026年の照射比較は測温点別の推定変化で、合算しない。独自図。
+
+## 第8回 第2章　常温核融合、LENR、凝縮系核科学の違い（2027-01-02確認）
+
+- [RIKEN Accelerator Progress Report 58 (2025), p. 252, ²⁰⁹Bi(⁷⁰Zn,n)²⁷⁸113 and the 20th anniversary of the first observation](<https://www.nishina.riken.jp/researcher/APR/APR058/pdf/252.pdf>)
+- [理化学研究所 仁科加速器研究センター · 113番元素はどのようにして発見されたのか？　合成と崩壊系列](<https://www.nishina.riken.jp/113/approach.html>)
+- [T. Cap, M. Kowal & K. Siwek-Wilczyńska · The Fusion-by-Diffusion model as a tool to calculate cross sections for the production of superheavy nuclei, EPJ A (2022), introduction, cold and hot fusion](<https://doi.org/10.1140/epja/s10050-022-00891-8>)
+- [Fleischmann & Pons · Electrochemically induced nuclear fusion of deuterium (1989), calorimetry](<https://doi.org/10.1016/0022-0728(89)80006-3>)
+- [CF研究会 · CF（固体内核反応）研究会設立趣意書（1999年4月1日）、第1段落](<https://jcfrs.org/reasons-for-establishing-jcf/>)
+- [ICCF-12, Yokohama (2005) · Condensed Matter Nuclear Science, preface and conference details](<https://newenergytimes.com/v2/conferences/2005/ICCF12/ICCF12-Front-Matter-TOC.pdf#page=2>)
+- [International Society for Condensed Matter Nuclear Science · About the Society, founding purpose and publications](<https://iscmns.org/about-the-society/>)
+- [NIST · 2022 CODATA adjustment, Boltzmann constant in eV/K, electron volt and elementary charge](<https://physics.nist.gov/cuu/pdf/all.pdf>)
+- [Electrochemical loading enhances deuterium fusion rates in a metal target · Nature (2025), Fig. 3](<https://doi.org/10.1038/s41586-025-09042-7>)
+- [Enhanced nuclear fusion in the sub-keV energy regime · Nature Communications (2026), abstract, proton spectra and Fig. 3](<https://doi.org/10.1038/s41467-026-74421-1>)
+- [US DOE, Office of Science · Report of the Review of Low Energy Nuclear Reactions (1 December 2004), pp. 1–5, Review and Process, Charge Elements 1–3. Archived copy, New Energy Times](<https://www.newenergytimes.com/v2/government/DOE2004/DOE-CF-Final-120104.pdf>)
+- [ARPA-E · LENR project descriptions, Massachusetts Institute of Technology, Neutron Emission from Laser-Stimulated Metal Hydrides](<https://arpa-e.energy.gov/sites/default/files/2025-01/Project%20Descriptions_LENR.pdf>)
+- [NASA Glenn · Lattice Confinement Fusion, description of the fuel and neutron source](<https://www.nasa.gov/glenn/glenn-expertise-space-exploration/lattice-confinement-fusion/>)
+- [B. M. Steinetz et al. · Novel Nuclear Reactions Observed in Bremsstrahlung-Irradiated Deuterated Metals, NASA/TP-20205001616 (2020), abstract and conclusions](<https://ntrs.nasa.gov/api/citations/20205001616/downloads/TP-20205001616.pdf#page=7>)
+
+名称は当事者の資料から採り、機構の証拠と区別。ICCF-12序文の呼称とJCFの設立趣意書を照合。30＋83＝113、70＋209−1＝278。300 K×8.617333262×10⁻⁵ eV/K＝0.025852 eV。1 keVはこの約3.87万倍。2020年NASA報告の経路は仮説を含む模式図で、分解と融合の中性子を区別。既存図の転載なし。

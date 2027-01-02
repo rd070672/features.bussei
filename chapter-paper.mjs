@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ termThermal:sub('E','th')+eq+sub('k','B')+T,termVoltage:i('Δ')+sub('E','k')+eq+q+i('V'),
+
  niEnergy:i('E')+eq+i('P')+i('t'),niResistance:sub('T','rod')+minus+sub('T','wall')+eq+i('P')+i('R'),
 
  nhLoading:i('x')+eq+frac(two+br(sub('n',0)+minus+sub('n',1)),sub('n','Pd')),nhFlow:sub('P','ex')+eq+frac('<mover><mi>m</mi><mo>˙</mo></mover>'+i('c')+i('Δ')+T,i('η'))+minus+sub('P','in'),
