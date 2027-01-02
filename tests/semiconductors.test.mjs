@@ -32,6 +32,8 @@ for(const key of [issue.introArticle,...issue.chapters.flatMap(c=>c.articles??[]
       const article=html.split('<article>')[1].split('</article>')[0]
       assert.ok(article.includes('<b>2027.01.08</b>'))
       const related=article.split('<div class="related-links">')[1].split('</div>')[0]
+      const paths=[...related.matchAll(/href="([^"]+)"/g)].map(m=>new URL(m[1],'https://features.bussei.jp').href)
+      assert.equal(new Set(paths).size,paths.length,'Duplicate related article: '+slug)
       for(const [,path] of related.matchAll(/href="(?:https:\/\/features\.bussei\.jp)?(\/[^"]+)"/g)){
         assert.equal(path.startsWith('/en/'),!!prefix,path)
         assert.ok(readFileSync('dist'+path+'index.html','utf8').includes('<article>'),path)

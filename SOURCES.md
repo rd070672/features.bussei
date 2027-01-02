@@ -2847,3 +2847,17 @@ Kasagiらの式(4)を印刷値で計算。時間刻み0.01 hの中点則と指�
 - [鳥海 明「CMOSゲートスタック応用へ向けたGeO₂/Ge界面反応制御」表面科学 33, 622（2012）、図1と第3節](https://www.jstage.jst.go.jp/article/jsssj/33/11/33_622/_pdf)
 - [R. J. Theeuwes et al. · Excellent passivation of germanium surfaces by POₓ/Al₂O₃ stacks, Appl. Phys. Lett. 123, 091604 (2023), Fig. 1](https://pure.tue.nl/ws/portalfiles/portal/306643993/091604_1_5.0164028.pdf)
 - [K. Nozawa et al. · Hydrogen passivation effects on polycrystalline germanium thin films, NPG Asia Materials (2025), Fig. 2 and supplementary Fig. S2](https://www.nature.com/articles/s41427-025-00611-w)
+
+### 第3章　ムーアの法則はなぜ続いたのか
+
+2027年1月2日確認。1965年の費用最小点と1975年の掲載例は別の系列。独自模型c=F/N+b exp(λN)をF=100で1〜200個の整数について比較。b=1, λ=0.01とb=0.5, λ=0.005の最小点は70個と141個。歴史上の費用ではない。2^4.2 ≈ 18.38、20×32×100 ≈ 64,000。Blackwellの公表総数をダイ枚数で割った値は算術平均。
+
+- [G. E. Moore · Cramming more components onto integrated circuits, Electronics 38(8), 19 April 1965, cost curves and projection](https://web.stanford.edu/class/cs114/readings/moore.pdf)
+- [D. Laws · Madeleine Moment Connects Moore’s Law Artifacts, Computer History Museum (18 January 2019), Figs. 4–5](https://computerhistory.org/blog/madeleine-moment-connects-moore-s-law-artifacts/)
+- [R. D. Lohman · Cost factors in integrated circuits, RCA Engineer 10(3), October–November 1964, fabrication cost and yield](https://electronicsandbooks.com/edt/manual/Magazine/R/RCA%20Engineer%20NL/1964-10-11%20%5B84%5D.pdf#page=4)
+- [G. E. Moore · Progress in digital integrated electronics, IEDM 1975, pp. 11–13, Figs. 1–5](https://www.lithoguru.com/scientist/CHE323/Moore1975.pdf)
+- [R. N. Noyce · Semiconductor device-and-lead structure, US 2,981,877 A (1961), oxide insulation and deposited metal strips](https://patents.google.com/patent/US2981877A/en)
+- [Computer History Museum · The Silicon Engine, 1959: Invention of the planar manufacturing process](https://www.computerhistory.org/siliconengine/invention-of-the-planar-manufacturing-process/)
+- [imec · Advancing the CFET-based device roadmap, part 2, Figs. 2–3, layout efficiency and standard cells, VLSI 2026](https://www.imec-int.com/en/articles/advancing-cfet-based-device-roadmap-novel-integration-modules-and-standard-cell-2)
+- [NVIDIA · Blackwell platform announcement (18 March 2024), two-die GPU and transistor count](https://investor.nvidia.com/news/press-release-details/2024/NVIDIA-Blackwell-Platform-Arrives-to-Power-a-New-Era-of-Computing/)
+- [TSMC · A13 technology at the 2026 North America Technology Symposium, area relative to A14 and production schedule](https://pr.tsmc.com/english/news/3302)

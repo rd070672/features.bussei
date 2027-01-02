@@ -1,0 +1,151 @@
+{
+  "checked": "2027-01-02",
+  "summary": [
+    "ムーアが最初に数えたのはトランジスタだけではありません。当時の写真とメモから、倍増の意味をたどります。",
+    "Moore counted more than transistors. A photograph and a handwritten note help reconstruct the dots on his graph."
+  ],
+  "sources": {
+    "moore": [
+      "https://web.stanford.edu/class/cs114/readings/moore.pdf",
+      "G. E. Moore · Cramming more components onto integrated circuits, Electronics 38(8), 19 April 1965, cost curves and projection"
+    ],
+    "laws": [
+      "https://computerhistory.org/blog/madeleine-moment-connects-moore-s-law-artifacts/",
+      "D. Laws · Madeleine Moment Connects Moore’s Law Artifacts, Computer History Museum (18 January 2019), Figs. 4–5"
+    ],
+    "cost": [
+      "https://electronicsandbooks.com/edt/manual/Magazine/R/RCA%20Engineer%20NL/1964-10-11%20%5B84%5D.pdf#page=4",
+      "R. D. Lohman · Cost factors in integrated circuits, RCA Engineer 10(3), October–November 1964, fabrication cost and yield"
+    ],
+    "later": [
+      "https://www.lithoguru.com/scientist/CHE323/Moore1975.pdf",
+      "G. E. Moore · Progress in digital integrated electronics, IEDM 1975, pp. 11–13, Figs. 1–5"
+    ],
+    "pat": [
+      "https://patents.google.com/patent/US2981877A/en",
+      "R. N. Noyce · Semiconductor device-and-lead structure, US 2,981,877 A (1961), oxide insulation and deposited metal strips"
+    ],
+    "planar": [
+      "https://www.computerhistory.org/siliconengine/invention-of-the-planar-manufacturing-process/",
+      "Computer History Museum · The Silicon Engine, 1959: Invention of the planar manufacturing process"
+    ],
+    "imec": [
+      "https://www.imec-int.com/en/articles/advancing-cfet-based-device-roadmap-novel-integration-modules-and-standard-cell-2",
+      "imec · Advancing the CFET-based device roadmap, part 2, Figs. 2–3, layout efficiency and standard cells, VLSI 2026"
+    ],
+    "nvidia": [
+      "https://investor.nvidia.com/news/press-release-details/2024/NVIDIA-Blackwell-Platform-Arrives-to-Power-a-New-Era-of-Computing/",
+      "NVIDIA · Blackwell platform announcement (18 March 2024), two-die GPU and transistor count"
+    ],
+    "a13": [
+      "https://pr.tsmc.com/english/news/3302",
+      "TSMC · A13 technology at the 2026 North America Technology Symposium, area relative to A14 and production schedule"
+    ]
+  },
+  "ja": [
+    "## 1963年の点は、18個か33個か",
+    "1965年、半導体メーカーの研究所長だったゴードン・ムーアは、集積回路の中の部品が年々どれほど増えてきたかを一枚のグラフに描いた。半世紀余りが過ぎてから、米国のコンピュータ歴史博物館で、このグラフの点に対応するのはどの製品だったかを調べ直した人がいる。すると、1963年の点が一つ、どうも合わなかった。{moore laws}",
+    "手掛かりになったのは、ムーアと同じフェアチャイルドで働いたハリー・セロが残した写真と、回路の型を記したメモだった。博物館のデビッド・ローズらは、古い仕様書の回路図などを使って、写真に並んだ七種類の回路の部品を数えた。1963年に対応するタイプRには33個ある。ところが、ムーアのグラフから読み取れる数は約18個だ。{laws}",
+    "縦軸は、目盛りが一つ進むごとに数が二倍になるように取ってある。2を何乗したら部品数になるかを示す目盛りで、4なら16個、5なら32個だ。問題の点は4.2付近にあり、2の4.2乗は約18.4になる。数え間違いにしては大きな差である。",
+    "ローズが別の候補に挙げたのは、同じ時期のタイプSだ。こちらはトランジスタ10個と抵抗8個で、合計18個になる。写真には別の回路を代わりに入れたのかもしれない。元の点がタイプSだったと確定したわけではないが、一つだけはっきりする。ここで数えていたのはトランジスタだけではない。{laws}",
+    "## ムーアが探したのは曲線の底だった",
+    "ムーアの法則は「半導体のトランジスタ数がおよそ二年で二倍になる」と紹介されることが多い。ところが、1965年4月19日付の雑誌エレクトロニクスに載ったムーアの記事を開くと、倍増のグラフより先に、底が丸く曲がった何本かの線が出てくる。横軸は一つの集積回路に入れる部品の数、縦軸は部品一個当たりの相対的な製造費である。{moore}",
+    "トランジスタを一個だけ作って、外部につなぐ端子を取り付け、容器に収めて出荷する。これを十回繰り返す代わりに、初めから十個を一枚の結晶の上に作り、相互の配線も一緒に作れば、容器は一つで済む。外に出す端子の数も、内部でつないだ分だけ少なくできる。容器一個の値段が同じなら、部品一個に割り当てる容器代は十分の一になる。",
+    "では、千個でも一万個でも一緒に入れればよいだろうか。部品を増やすためにシリコンの面積を広げると、どこかに不良が含まれる可能性も増える。一個の不良で回路全体が使えなくなるとすれば、良品一個を得るために作らなければならない回路は増える。これが曲線の右側を押し上げる。{moore cost}",
+    "ムーアが当時の費用の底として挙げたのは約50個だった。さらに、まとまった数量の需要があるという条件で、五年後には約千個のところまで底が動くと見込んだ。実験室で作れた最大の回路ではなく、同じ働きを実現するのに、どこまでまとめて作ると安く済むかを考えていたのである。{moore}",
+    "## 面積が半分になると、安く作れる個数はどう動くか",
+    "費用の底が動く理由を、簡単な工場の例で確かめよう。シリコンを加工した後、検査で良品と分かったものだけを容器に収める。容器と組み立てにかかる費用を一個当たりF、部品一個分の面積を加工する費用をbとする。N個の部品を集積するなら、検査前の一枚のチップにかかった加工費はbNになる。ここでは費用をすべて同じ任意の単位で数える。",
+    "検査に合格する割合、すなわち歩留まりをYとする。十枚作って五枚しか合格しなければ、良品一枚で二枚分の加工費を負担しなければならない。一方、容器に入れるのは合格した五枚だけだ。良品に含まれる部品一個当たりの費用cは、次のようになる。{cost}",
+    "=chipCost",
+    "部品一個分の面積に、回路を使えなくする欠陥が平均でλ個あるとする。欠陥が互いに独立で、どの場所にも同じ確率で現れるとすれば、チップ一枚に含まれる欠陥の数は、平均λNのポアソン分布に従う。欠陥が一個もない確率を歩留まりとするモデルでは、次の式が使える。",
+    "=chipYield",
+    "まず、容器と組み立てに100、部品一個分の加工に1かかり、λは0.01と仮定する。部品を十個入れたとき、容器代だけで一個当たり10かかる。ところが百個にすれば容器代は1に下がる。このとき、チップ一枚に含まれる欠陥は平均一個だが、すべてのチップに一個ずつ付くのではない。欠陥のないものが約37％残る。",
+    "@chip-bottom",
+    "百個をまとめた場合の加工費は、部品一個当たり約2.72で、容器代を足せば約3.72になる。二百個に増やすと、容器代は0.5に下がっても、歩留まりが約14％に落ちる。合計は約7.89に上がる。この条件で個数を一個刻みに変えると、最も安いのは70個付近になる。",
+    "ここで部品一個が占める面積を半分にしてみよう。単位面積当たりの加工費と欠陥の数は変えない。するとbもλも半分になる。以前の二倍の部品を載せてもチップの面積は変わらず、歩留まりも変わらない。良品一枚を得るための合計費用が同じで、中の部品は二倍になるので、一個当たりの費用はちょうど半分になる。",
+    "この計算で費用が最小になるのは141個だ。集積する部品の数が二倍になったのに、同じ大きさのチップで済む。これが、細かい回路を作るために新しい製造装置を開発する強い動機になる。装置を入れても加工費が変わらないという、いささか都合のよい仮定を置いた点には注意したい。",
+    "実際の工場では、新しい装置の費用をまかなうだけの注文が必要になる。工程を追加すれば、装置を通す時間も、異物が付く機会も増えうる。設計をやり直すための費用もある。この例は、ムーアが見た製造原価を復元したものではない。二つの費用が逆向きに変化すれば、まとめて作るのに有利な個数が生まれることを示す計算である。",
+    "## 一年で二倍を十年続けると",
+    "1965年の記事で、ムーアは、部品一個当たりの費用が最も低くなる個数が、それまでおよそ一年に二倍の勢いで増えてきたと述べた。これがあと十年続くとしたら、どこまで行くのか。はじめの個数をN₀、二倍になるまでの時間をτ、経過した時間をtとすれば、次のように書ける。時間の単位は年でそろえる。{moore}",
+    "=chipDouble",
+    "一年で二倍なら、十年後は2の10乗で1,024倍になる。ここで先ほどの50個をそのまま掛けてみると、51,200個だ。ところが、ムーアが1975年の予測として本文に書いた数字は65,000個である。二つは一致しない。{moore}",
+    "グラフの上で一年に一目盛りずつ増える直線を考え、1975年に縦軸の16に達するとしよう。これは65,536個に当たる。そこから十目盛り戻った1965年の値は6、すなわち64個だ。50個は当時の費用の底の概算で、64個は直線を一年一目盛りとして逆算した値である。予測の線が、各年の一つ一つの製品の点を正確に通る必要はない。",
+    "これを二年に一度の倍増と読み替えると、十年間の倍増は五回で32倍にしかならない。十年先の予測が一桁以上変わる。では、よく知られる二年という数字は、いつ、どんな理由から出てきたのだろうか。",
+    "## 六万五千倍を三つに分けたムーア",
+    "1975年、すでにインテルに移っていたムーアは、国際電子デバイス会議で予測を見直した。このときの図の説明には、複雑な集積回路が登場した年と、おおよその部品数とある。1965年に費用の底を論じたときと違って、各年の製造費を調べて最小点を求め直した図ではない。{later}",
+    "ムーアがチップ面積を比較したときの出発点は1959年のプレーナー型トランジスタ一個で、終点は1975年の16,384ビットの電荷結合素子（CCD）を使ったメモリである。期間は十年ではなく十六年だ。一年に二倍の線に沿えば、増加は約65,000倍になる。ビット数は記憶できる情報の量であり、部品数ではない。その区別をしたうえで、ムーアは、この伸びのうちどれだけを加工技術の進歩で説明できるかを調べた。{later}",
+    "一つ目は、使えるチップ面積の拡大だ。ムーアによれば、両端の例を比べて約20倍になった。面積を広げても十分な数の良品を確保するには、単位面積当たりの有害な欠陥を減らさなければならない。大きな回路を作れること自体が、製造技術の成果だった。{later}",
+    "二つ目が微細化だった。線と線の隙間が広いままなら、線だけを細くしても並べられる本数はあまり増えない。そこでムーアは、線幅と間隔の両方に着目し、代表的な寸法の二乗に反比例して密度が増えるとして、過去の傾向を近似した。そこから得た寄与は約32倍。面積の分と掛け合わせても640倍である。{later}",
+    "@chip-factors",
+    "約65,000を640で割ると、なお約100倍が残る。この残りをムーアは、素子や回路の設計の工夫に帰した。三つのうち、かけ算の倍率が最も大きいのはこの項である。ただし、この100倍は、同じ回路を古い設計と新しい設計で作って測った比ではない。全体の伸びから、ほかの二つで説明できる分を除いた残りだ。{later}",
+    "## 配線と接点に使う場所を減らす",
+    "回路を顕微鏡で上から見ると、電流を制御する場所のほかに、素子同士を電気的に分けておく場所、外から配線を引き込む場所、配線と素子をつなぐ場所がある。電流を制御する部分が小さくても、その両側に大きな接続用の電極を一つずつ付ければ、回路全体の面積はあまり減らない。",
+    "集積回路の初期に、フェアチャイルドのロバート・ノイスが出願した特許には、シリコンを覆う絶縁膜の上に金属の帯を通す構造が描かれている。接続したい場所だけで金属を下の半導体に触れさせ、ほかの場所では絶縁膜の上を通す。配線が接合の端を横切っても、両側を短絡させずに済む。結晶の表面と、その上の空間を別の用途に使えるようになった。{pat planar}",
+    "@chip-route",
+    "1975年のムーアが例に挙げた電荷結合素子では、半導体の表面近くに電荷をためる場所を並べる。その上の電極にかける電圧を順に変えて、電荷を隣へ送る。個々の記憶場所から一つずつ金属線を引いて読み出す必要がないため、同じ形の電極を狭い間隔で繰り返せる。{later}",
+    "その代わり、途中の電荷を読みたければ、読み出し口まで順に送る必要がある。好きな番地を選んで直接読みたいメモリとは、使い方が違う。接点を省けるかどうかは、材料や加工精度に加えて、情報をどう取り出したいかで決まる。",
+    "すでに接点を省き、電極をほとんど隙間なく並べた領域から、同じ方法でさらに100倍の場所をひねり出すことは難しい。ムーアは設計の工夫による増加が鈍ると考え、1970年代末には、毎年ではなく二年で二倍ほどの傾きになるかもしれないと述べた。二年という数字は、過去の線をただ延ばして得たのではなく、何が伸びにくくなるかを考えた結果だった。{later}",
+    "## いまのチップを一個と数えてよいか",
+    "2024年に米国のNVIDIAが発表したブラックウェル世代のGPUは、トランジスタを2,080億個搭載すると紹介された。同じ発表をもう少し読むと、二枚のダイを毎秒10 TBの接続で結び、ひとまとまりのGPUとして動かす構成だと分かる。ダイはウエハーから切り出した一片、GPUは利用者が計算を実行する単位で、ここでは両者が一致しない。{nvidia}",
+    "@chip-pair",
+    "2,080億を二で割ると、一枚当たり平均1,040億個になる。一枚の結晶にどれだけ積めたかを問うのであれば、製品全体の数字をそのまま過去の一枚のダイと比べることはできない。逆に、利用者が一度にどれだけ大きな計算を任せられるかという問いに対して、接続されたもう一枚を無視するのもおかしい。",
+    "一枚のダイの中でも、設計上の工夫は続いている。2026年、ベルギーの研究機関imecは、二種類のトランジスタを上下に重ねる構造について、論理回路の基本部品を並べるときの面積効率を比較した。同じ入力で上下を一緒に制御できる回路もあれば、別々の信号を上と下へ配る必要がある回路もある。重ねて空いた場所が、電極を引き出すために再び必要になる。{imec}",
+    "台湾のTSMCが2026年に発表した次世代の製造技術A13では、一世代前のA14に対して面積を6％削減するという。仮に同じ回路が従来の94％の面積に収まれば、同じ面積に入る回路数は約1.064倍になる。これは2029年の生産開始を予定する技術の発表値からの換算で、出荷された製品を数えた結果ではない。{a13}",
+    "## 次の倍増を確かめるには",
+    "ムーアの法則が続いているかを確かめるには、まずグラフの縦軸を決める必要がある。一枚のダイのトランジスタ数なら、ダイの枚数を確かめる。同じ回路をどこまで小さくできたかなら、演算回路とメモリの構成を固定して面積を測る。ムーアの最初の問いに戻るなら、さらに、検査で落ちたチップの費用まで含めて、同じ機能をいくらで製造できたかを調べなければならない。",
+    "1963年の点が18個か33個かという小さな謎は、いまも形を変えて残っている。数える対象を変えたところに、技術の工夫が隠れているからだ。抵抗を省き、接点を減らし、ときには結晶の境界を越えて一つの計算機を作る。そうやって増やしたトランジスタを全部、以前の二倍の速さで動かせるかどうかは、また別の問いである。"
+  ],
+  "en": [
+    "## Did the 1963 device have 18 components or 33?",
+    "In 1965, semiconductor research director Gordon Moore plotted the growth in the number of components in integrated circuits. More than half a century later, a curator at the Computer History Museum tried to identify the devices behind the dots. One point, for 1963, did not quite fit.{moore laws}",
+    "The clues were a photograph kept by Moore’s Fairchild colleague Harry Sello and a note identifying circuit types. David Laws and colleagues used old circuit diagrams and other evidence to count components in seven devices in the photograph. Type R, associated with 1963, had 33. Moore’s graph indicated about 18.{laws}",
+    "Each step up the vertical axis represents a doubling. The scale gives the power to which two must be raised to obtain the count: four means 16 components and five means 32. The point near 4.2 corresponds to about 18.4. The discrepancy seems large for a simple counting mistake.",
+    "Laws suggested another candidate from the period: Type S. It contained ten transistors and eight resistors, making 18 components. Another circuit might have been substituted for the photograph. The identification remains tentative, but the reconstruction establishes one important point: the count included more than transistors.{laws}",
+    "## The minimum that Moore was looking for",
+    "Moore’s law is often presented as a doubling of transistor count roughly every two years. Open Moore’s article in the 19 April 1965 issue of Electronics, however, and before the doubling plot you find a family of U-shaped curves. The horizontal axis is the number of components in an integrated circuit. The vertical axis is relative manufacturing cost per component.{moore}",
+    "Imagine making one transistor, attaching leads and sealing it in a package, then repeating the operation ten times. Put all ten on the same piece of silicon and make the interconnections there, and one package may suffice. Internal connections can also reduce the number of external leads. At a fixed price per package, the packaging cost per component falls tenfold.",
+    "Why not combine a thousand or ten thousand components? Enlarging the silicon area increases the chance that it contains a fault. If one fault disables the entire circuit, the manufacturer must process more circuits to obtain one working product. That pushes up the right-hand side of the curve.{moore cost}",
+    "Moore put the minimum at about 50 components at the time. Provided suitable circuits could be made in sufficient volume, he expected it to move to around a thousand within five years. His question was economic: how much of a function was it worth integrating, rather than how large a circuit could be demonstrated in a laboratory?{moore}",
+    "## What happens when each component takes half the area?",
+    "Consider a factory that tests the processed silicon and packages only good dies. Let F be the cost of packaging and assembly per good die, and b the processing cost of the area occupied by one component. Integrating N components costs bN per die before testing. We use the same arbitrary cost unit throughout.",
+    "Call the fraction passing the test the yield Y. If only five out of ten dies pass, each good die must cover the processing cost of two. Only the five good ones require packages. The cost c per working component is then{cost}",
+    "=chipCost",
+    "Suppose the area of one component contains an average of λ fatal defects. Assume a uniform Poisson process, so the number of defects on a die has mean λN. If the die works only when it contains no such defects, its yield is",
+    "=chipYield",
+    "Start with a package and assembly cost of 100, processing cost of 1 per component and λ of 0.01. A ten-component die allocates 10 per component to packaging alone. With a hundred components the allocation falls to 1. The die now has one defect on average, but not every die has exactly one. About 37% remain defect-free.",
+    "@chip-bottom",
+    "With a hundred components, processing costs about 2.72 per working component and the total is about 3.72. With two hundred, packaging falls to 0.5 but yield falls to about 14%. Total cost rises to about 7.89. Testing successive integer counts puts the minimum near 70 components.",
+    "Now halve the area per component, leaving processing cost and defect density per unit area unchanged. Both b and λ halve. Twice as many components occupy the old die area at exactly the old yield. It costs the same to produce a good die, but the die contains twice as many components. The cost per component halves.",
+    "The new minimum is at 141 components. The economically attractive count has doubled without the factory handling a larger die. That potential payoff gives manufacturers a strong reason to develop tools for finer patterns. The calculation does rely on the favourable assumption that new equipment leaves processing cost per unit area unchanged.",
+    "A real factory needs enough orders to cover new equipment. Adding process steps may extend production time and introduce opportunities for contamination. Redesign also costs money. The example does not reconstruct Moore’s production costs. It shows how two opposing cost trends can produce a preferred level of integration.",
+    "## Ten years of annual doubling",
+    "In 1965, Moore wrote that the component count at minimum cost had grown by roughly a factor of two each year. Where would another ten years of that growth lead? Let N₀ be the starting count, τ the doubling time and t the elapsed time, both in years.{moore}",
+    "=chipDouble",
+    "With τ equal to one year, the ten-year multiplier is two to the tenth power, or 1,024. Multiply the earlier estimate of 50 by that factor and the result is 51,200. Yet Moore’s published projection for 1975 was 65,000. The figures are not identical.{moore}",
+    "Consider a straight line rising one division each year and reaching 16 on the vertical scale in 1975. That is 65,536 components. Ten divisions back gives six in 1965, or 64 components. Fifty was an approximate contemporary cost minimum; 64 is the value inferred from an idealised trend line. The projection need not run exactly through each product observation.",
+    "At one doubling every two years, the same decade contains only five doublings, a factor of 32. The projected counts differ by more than an order of magnitude. When did the two-year figure enter the story, and why?",
+    "## Moore breaks a factor of 65,000 into three parts",
+    "By 1975 Moore was at Intel. He revisited his projection at the International Electron Devices Meeting. His figure plotted approximate component counts for complex integrated circuits against year of introduction. It did not reconstruct the minimum of a manufacturing cost curve for every year.{later}",
+    "Moore compared the area of a single planar transistor in 1959 with that of a 16,384-bit charge-coupled device memory in 1975. The interval was now sixteen years, not ten. Annual doubling would give roughly a 65,000-fold increase. Bits measure information capacity, not components. Moore asked how much of the growth in complexity could be explained by manufacturing improvements.{later}",
+    "First came an increase in usable die area. Moore put it at about twentyfold between those endpoints. To enlarge the die and still obtain enough working parts, manufacturers had to reduce the density of harmful defects. The ability to fabricate larger circuits was itself a manufacturing achievement.{later}",
+    "Second came finer patterns. Narrowing the lines does little for their number if the spaces between them remain wide. Moore considered both line width and spacing, approximating density as inversely proportional to the square of a characteristic dimension. His fitted trend gave a factor of about 32. Combined with the increase in area, that makes only 640.{later}",
+    "@chip-factors",
+    "Dividing roughly 65,000 by 640 leaves a factor of about 100. Moore attributed this residual to ingenuity in device and circuit design. It is the largest of the three multipliers. But it was not measured by comparing old and new layouts of the same circuit. It is what remains after accounting for the other two factors.{later}",
+    "## Making room by changing the connections",
+    "Look down on a circuit through a microscope. Alongside the regions controlling current are areas that isolate devices, route wires and connect the wires to devices. Even a tiny active region may save little space if it needs a broad contact on each side.",
+    "An early patent filed by Robert Noyce at Fairchild describes metal strips running over an insulating film on silicon. Metal touches the semiconductor only at selected openings. Elsewhere a strip can cross a junction edge without shorting the two sides. The surface and the space above it can serve different purposes.{pat planar}",
+    "@chip-route",
+    "The charge-coupled device Moore discussed in 1975 stores packets of charge near a semiconductor surface. A sequence of voltages on the overlying electrodes transfers the packets to neighbouring sites. Individual sites need no separate metal contact for readout, so the electrodes can repeat at a tight pitch.{later}",
+    "The price is that a packet partway along the chain must be shifted to the output. This is not equivalent to selecting an arbitrary address for immediate access. Whether a contact can be eliminated depends as much on the intended access pattern as on materials and fabrication tolerances.",
+    "Once individual contacts were gone and the electrodes packed tightly, the same trick could hardly deliver another factor of a hundred. Moore expected the design contribution to slow. By the end of the 1970s, he suggested, the slope might approach a doubling every two years rather than every year. The new interval came from asking which source of improvement was running out of room.{later}",
+    "## What counts as one chip today?",
+    "NVIDIA announced a Blackwell GPU with 208 billion transistors in 2024. The same release describes two dies joined by a 10 TB/s link to operate as one GPU. A die is a piece cut from a wafer. The GPU is the unit on which a user runs a calculation. Here they are not the same thing.{nvidia}",
+    "@chip-pair",
+    "Dividing by two gives an average of 104 billion transistors per die. A comparison of what fits on one piece of silicon cannot put the product total beside an older single die without qualification. Conversely, a user interested in the size of the computation the GPU can handle should not ignore the other die.",
+    "Design choices still matter within a die. In 2026, the Belgian research centre imec compared how efficiently libraries of logic cells could use vertically stacked complementary transistors. Some circuits can drive both gates with one signal. Others need independent connections to the upper and lower devices. Routing those connections can consume the area saved by stacking.{imec}",
+    "In 2026, TSMC announced a 6% area saving for its A13 process relative to A14. If an unchanged circuit fits into 94% of its former area, the same area could accommodate about 1.064 times as many copies. This is an inference from an announcement for a process scheduled for production in 2029, not a count of devices in shipping products.{a13}",
+    "## Testing the next doubling",
+    "To test whether Moore’s law still holds, first choose a vertical axis. For transistors per die, check the die count. To measure shrinkage, hold the mix of logic and memory constant and measure area. To recover Moore’s original question, include the cost of rejected dies and ask what it costs to manufacture the same function.",
+    "The puzzle of 18 versus 33 survives in a new form. A change in what we count can reveal an engineering advance: a resistor eliminated, a contact removed, a processor assembled across a die boundary. Whether all those extra transistors can run at twice the clock rate is another question."
+  ]
+}

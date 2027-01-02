@@ -9,6 +9,7 @@ const text=s=>clean(s).replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll
 // Selected bilingual reading and calculators from the portal catalogue.
 const resources=[
   ['semiconductors/mosfet','features','/memory/fefet/','FeFETのしきい値が動いたら、分極も変わったのか','Does a shift in a FeFET’s threshold mean its polarization changed?'],
+  ['semiconductors/moore','features','/industry/introduction/','試作で得た性能を、量産でどうそろえるのか','How can a factory match a prototype across a production run?'],
   ['semiconductors/silicon-oxide','features','/industry/crystal-pulling/','シリコン単結晶の引き上げ速度で何が変わるか','What changes with the pulling speed of a silicon crystal?'],
   ['semiconductors/introduction','features','/industry/photoresist/','フォトレジストの線幅はなぜばらつくのか','Why does line width vary in a photoresist?'],
   ['industry/tungsten-carbide','notes','/calc/elastic-constant','電子論に基づく弾性定数の導出','Elastic Constants from Electronic Structure'],

@@ -1043,5 +1043,10 @@
     ["fig-chip-gap","300 Kでの真性キャリア密度は、GeがSiの約二千倍になる。","At room temperature, intrinsic germanium has about 2,000 times as many conduction electrons per unit volume as silicon."],
     ["fig-chip-planar","シリコンの酸化膜は、不純物を入れる位置を決め、接合を保護する。","An oxide mask defines where dopants enter silicon and protects the junction."],
     ["fig-chip-geo","酸化ゲルマニウムからの気体の放出は、下地を替えると変わる。","Changing the substrate alters the release of gas from germanium dioxide."]
+  ],
+  "semiconductors/moore": [
+    ["fig-chip-bottom","ムーアは、部品一個当たりの費用が最も低くなる集積度に注目した。","Moore tracked the component count that minimised cost per component."],
+    ["fig-chip-route","寸法が変わらなくても、接続に使う面積を減らせば部品を増やせる。","Reducing the area needed for connections can increase the count without shrinking devices."],
+    ["fig-chip-pair","一つの製品に複数のダイを使うと、製品とダイで数え方が変わる。","A transistor count per product need not be a count per die."]
   ]
 }

@@ -236,5 +236,62 @@ export function chipFigure(id,c,fig){
       sample(12,true)+sample(180,false)+label(170,226,c('800 ℃以下の脱離信号を比較','Desorption at or below 800 °C')),
       c('鳥海の図1に基づく対照。矢印はGeOの正味の放出で、膜中の移動経路を表さない。右の不検出は測定条件の範囲に限る。','Control experiment based on Toriumi, Fig. 1. Arrows indicate net GeO release, not its microscopic path. Non-detection applies only under the test conditions.'),'ox')
   }
+  if(id==='chip-bottom'){
+    const x=n=>42+1.36*n,y=v=>223-15*v
+    const cost=(n,b)=>100/n+b*Math.exp(.01*b*n)
+    const curve=b=>Array.from({length:191},(_,i)=>[x(i+10),y(cost(i+10,b))].join(' ')).join('L')
+    const point=(n,b,col)=>'<circle cx="'+x(n)+'" cy="'+y(cost(n,b))+'" r="5" fill="'+col+'"/>'
+    return diagram(c('部品一個当たりの費用に底ができる','Why cost per component has a minimum'),273,
+      label(42,16,c('相対費用','Relative cost'),14,ink,'start')+
+      [0,4,8,12].map(a=>line('M42 '+y(a)+'H314',ink,.6)+label(25,y(a)+5,a,13)).join('')+
+      [0,50,100,150,200].map(n=>label(x(n),241,n,13)).join('')+
+      line('M42 42V223H314')+line('M'+curve(1),sea,2.8)+
+      '<path d="M'+curve(.5)+'" fill="none" stroke="'+copper+'" stroke-width="2.7" stroke-dasharray="6 3"/>'+
+      point(70,1,sea)+point(141,.5,copper)+
+      label(136,157,'70',14,sea)+label(232,183,'141',14,copper)+
+      line('M116 60h27',sea,3)+label(151,65,c('元の面積','Original area'),13,ink,'start')+
+      line('M116 82h11m5 0h11',copper,3)+label(151,87,c('面積を半分に','Half the area'),13,ink,'start')+
+      label(178,265,c('一枚に入れる部品の数','Components per die')),
+      c('面積当たりの欠陥密度と加工費を固定し、部品の面積だけを変えた試算。点は整数での最小値。実際の製造原価ではない。','Model with fixed cost and defect density per unit area. Only the area per component changes. Dots mark integer minima, not historical costs.'),'moore cost')
+  }
+  if(id==='chip-factors'){
+    const factors=[[20,sea,c('面積','Area')],[32,copper,c('寸法','Geometry')],[100,'#9984c2',c('設計など','Design etc.')]]
+    const x=v=>14+19.5*Math.log2(v)
+    let prod=1
+    const bars=factors.map(([k,color,t])=>{
+      const left=x(prod),right=x(prod*=k),mid=(left+right)/2
+      return box(left,60,right-left-1,28,color)+label(mid,49,t,13)+label(mid,110,'× '+k,15)
+    }).join('')
+    return diagram(c('集積度の伸びを倍増の回数に直す','Contributions measured in doublings'),196,
+      label(170,17,'1959 → 1975')+bars+line('M14 133H326')+
+      [0,4,8,12,16].map(i=>line('M'+x(2**i)+' 129v9')+label(x(2**i),155,i,13)).join('')+
+      label(170,183,c('倍増した回数','Number of doublings')),
+      c('長さは倍率の底2の対数。ムーアの1975年の分解を概数で再計算した。設計などの寄与は残差で、三つの独立した測定ではない。','Lengths are base-two logarithms of Moore’s rounded factors. The design term is a residual, not a third independent measurement.'),'later')
+  }
+  if(id==='chip-route'){
+    const track=(y,common)=>`<g transform="translate(0 ${y})">`+
+      label(170,16,common?c('電極で隣の場所へ送る','Transfer between neighbouring sites'):c('個別の接点を設ける','Separate contacts'))+
+      box(13,68,314,47,'#24516a')+box(13,57,314,11,'#b4a6d8')+
+      Array.from({length:common?6:4},(_,i)=>{
+        const left=common?18+51*i:27+78*i
+        return box(left,74,42,28,'#6ad1e4')+
+          (common?box(left,39,42,18,'#d8994b'):line('M'+(left+21)+' 87V41h-32','#d8994b',10))
+      }).join('')+
+      (common?line('M40 88H286m-9-5 9 5-9 5','#0e2c42',2.4):'')+'</g>'
+    return diagram(c('読み出し方で接点の数が変わる','Readout changes the need for contacts'),254,
+      track(0,false)+track(133,true),
+      c('上は各領域に接点を置く例。下は電極の電圧を順に変え、電荷を送る考え方。青い領域の数は説明用で、実製品の密度比を示さない。','Separate contacts above; sequential transfer by gate voltages below. Site counts illustrate the principle, not measured densities.'),'pat later')
+  }
+  if(id==='chip-pair'){
+    const tile=x=>box(x,67,114,98,'#21516c',sea,3)+
+      [0,1,2,3].map(j=>[0,1,2].map(i=>box(x+9+25*j,77+26*i,20,21,'#74c7d8')).join('')).join('')
+    return diagram(c('一つのGPUを二枚のダイで作る','Two dies, one GPU'),220,
+      label(170,17,c('製品全体　2,080億個','Whole GPU: 208 billion'))+
+      box(5,32,330,148,'var(--frost)',ink,6)+
+      tile(17)+tile(209)+label(74,56,c('ダイ A','Die A'))+label(266,56,c('ダイ B','Die B'))+
+      [97,106,115,124].map(y=>line('M131 '+y+'H209',copper,3)).join('')+
+      label(170,146,'10 TB/s',13)+label(170,208,c('一枚当たり平均　1,040億個','Average per die: 104 billion')),
+      c('NVIDIAの2024年発表値。二つのダイと接続の模式図で、回路の配置や各ダイの実数を示したものではない。','Based on NVIDIA’s 2024 announcement. The diagram shows the link, not the floorplan or the actual transistor count on either die.'),'nvidia')
+  }
   throw Error('Unknown semiconductor figure: '+id)
 }
