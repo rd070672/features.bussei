@@ -1,0 +1,220 @@
+{
+  "summary": [
+    "音波で鉄の原子核の吸収線が増える。線の間隔と強さを計算し、結晶の振動が核融合を促すという仮説には、さらに何の測定が必要かを考える。",
+    "Sound produces new nuclear absorption lines in iron. Their spacing and strength suggest how to put proposals for vibration-assisted fusion to the test."
+  ],
+  "ja": [
+    "## 鉄の薄膜を揺らすと吸収線が増えた",
+    "鉄の薄膜にガンマ線を当て、エネルギーを少しずつ変えながら、膜を通り抜けた本数を数える。あるエネルギーで、通り抜ける本数が減る。鉄の原子核がガンマ線を吸収するためだ。ここで薄膜の表面に音波を走らせると、それまでガンマ線が素通りしていた場所にも、吸収を示す新しい谷が現れた。{saw}",
+    "2026年にNazeeriらが報告したこの実験では、鉄の同位体の一つ、鉄57を濃縮した膜に毎秒9790万回の振動を与えた。音波を強くすると、初めに見えた谷からさらに遠くにも谷が生じた。原子核がどんなエネルギーの光を吸うかを、固体の表面を伝わる波で変えられる。{saw}",
+    "@phChip",
+    "では、固体を揺らすことで、二つの重水素の原子核を一つにする反応も起こせるだろうか。両者を分ける最初の手掛かりは、吸収線が増えたときに、すべての線の面積を足すとどうなったかにある。鉄の実験では、もともとあった線から新しい線へ、吸収の強さが分け直されていた。線が増えた分だけ原子核が余計にエネルギーを吸い取ったわけではない。{saw}",
+    "## 鉄の原子核が光を吸う条件",
+    "原子核には、電子と同じように、とびとびのエネルギーを持つ状態がある。鉄57の場合、最も低い状態から一つ上の状態に移るのに必要なエネルギーは約14.4 keVである。光子がこの差に合ったエネルギーを持っていると、核に吸収されやすい。これを共鳴吸収と呼ぶ。{saw sci}",
+    "ここで、光子を吸う鉄原子が一個だけ宙に浮いているとしよう。光子はエネルギーと運動量の両方を持ってくる。吸収後の原子は、光が進んできた方向に動き出す。その運動にもエネルギーが要るので、核の二つの状態の差にぴったり合う光子では、わずかに不足する。{sci}",
+    "=phRecoil",
+    "光子のエネルギーを E、光速を c とすると、光子の運動量は E を c で割った値になる。その運動量を質量 M の原子が受け取るとき、運動エネルギーは運動量の二乗を質量の二倍で割ったものだ。原子の速さが光速より十分に遅い場合の近似で、鉄57なら反跳に約1.96 meVが要る。{sci}",
+    "光子のエネルギーの一千万分の一ほどにすぎない。それでも核の吸収線の自然幅は約4.66 neVだから、反跳のエネルギーは線幅の約42万倍もある。共鳴を論じるときに比べるべき相手は、光子の全エネルギーよりも、どれだけずれても吸収できるかを表す線幅である。{sci}",
+    "@phRecoilView",
+    "ところが結晶の中では、結晶全体が運動量を受け取り、内部の振動状態を変えずに吸収が起こる場合がある。同じ運動量でも、それを受け取る質量が大きければ反跳のエネルギーは小さい。これがメスバウアー効果であり、核のごく狭い共鳴を使って、固体の中の原子がどのような環境にあるかを調べられる理由である。{saw sci}",
+    "鉄の薄膜では、原子核の位置に磁場がある。この磁場で下の準位は二つに、上の準位は四つに分裂する。どの組み合わせでも光を吸えるわけではない。光が運べる角運動量に制約があり、磁場方向の角運動量を表す量子数の変化がゼロか、正負の一となる組が選ばれる。音波を入れる前から吸収線が六本あるのはこのためだ。{saw}",
+    "## 新しい線の間隔と強さを決めるもの",
+    "Nazeeriらは水晶の表面に櫛の歯のような電極を作り、交流電圧をかけた。水晶は電場をかけると変形する。電極の周期を32 µmにすると、周波数97.9 MHzの波を効率よく起こせた。波長と周波数の積は秒速約3130 m。波の山が鉄の膜の下を通るたびに、膜の位置が上下する。{saw}",
+    "膜が光源に向かって動くと、膜から見た光の振動数は高くなり、遠ざかると低くなる。これを一方向に動かすだけなら、ドップラー効果で吸収線の位置がずれる。周期的な運動では、光の波の山が核に届く時刻が規則的に進んだり遅れたりする。その波を振動数の異なる成分に分けると、元の振動数から、膜の振動数の整数倍ずれた成分が並ぶ。{saw}",
+    "=phBand",
+    "一本の線の中心を E₀、音波の周波数を f、プランク定数を h とした。整数 n がゼロなら元の線、正負の一ならその両側に現れる最初の線である。この付け加わった線を側帯と呼ぶ。隣の側帯までのエネルギー差は、音波の振幅を知らなくても計算できる。{saw const}",
+    "97.9 MHzにプランク定数を掛けると約405 neVになる。この差を実験では、ガンマ線源を動かす速さで読み取った。光速に比べて十分遅いなら、光子のエネルギーが変わる割合は、線源の速さを光速で割った値に等しい。14.4 keVに対して405 neVの差は、秒速約8.4 mmの差に対応する。線源の速度を−19 mm/sから＋19 mm/sまで変えて調べた範囲に、両側の側帯が入る。{saw const}",
+    "@phComb",
+    "振幅を変えると何が変わるか。ガンマ線の波長を λ、光の進行方向に測った変位の振幅を A とし、波長に対する振幅の割合に一周分の角度を掛ける。この量が、光の位相がどれだけ揺れるかを表す変調指数 β である。{saw}",
+    "=phMod",
+    "膜のどこでも同じ振幅で正弦波状に動くと仮定すると、各線が受け持つ面積の割合 wₙ は、ベッセル関数と呼ばれる関数の二乗になる。ベッセル関数はここでは、周期的に位相の揺れる光を、異なる振動数の波に分けたときの各成分の振幅を与える。振幅を二乗するのは、波の強さを求めるためだ。{saw}",
+    "=phWeight",
+    "たとえば β が1なら、中心の線には約59％が残る。左右一対の最初の側帯にそれぞれ約19％、次の一対にそれぞれ約1.3％が移る。さらに遠い側帯も含めると合計は100％になる。β が1.5になると、左右の最初の側帯は一本当たり約31％になり、約26％に減った中心の線より強くなる。一本だけを追いかければ、吸収が増えたとも減ったとも見える。{saw}",
+    "実験の膜には、端の電極から反射して戻る波も伝わる。行きと帰りの波が強め合う所と弱め合う所があり、振幅は一様ではない。著者らはその分布を考慮して、複数の側帯の強度が電力とともに変化する様子を解析した。反射波の振幅は入射波の0.36±0.02倍と見積もられた。線の位置に加えて複数の線の面積まで測ったことで、電極から戻る波の情報も得られた。{saw}",
+    "## 結晶の振動がエネルギーを受け取る場合",
+    "鉄の実験では外から決まった周波数の波を送り込んだ。外部から音を入れなくても、結晶中の原子は静止していない。隣り合う原子が互いに力を及ぼすため、一つの原子の変位は周囲の原子の運動と結び付く。原子を元に戻す力が変位に比例する範囲では、こうした集団運動を決まった振動数で揺れる独立な振動に分けられる。その振動のエネルギーの最小の増減分を担う量子がフォノンである。{sci pd}",
+    "原子核が光を吸うときにフォノンが一個生まれる場合を考える。振動数を ν とすれば、フォノン一個分のエネルギーは hν である。光子は原子核の励起に必要な分に加え、振動一個分のエネルギーを渡す。逆に、すでにあるフォノンが一個なくなれば、その分だけ光子のエネルギーが少なくても核を励起できる。光子のエネルギーを変えながら吸収を測ると、核の共鳴を目印に、どんな振動が結晶中にあるかが分かる。{sci}",
+    "@phSteps",
+    "二つの場合は、試料を冷やすと区別しやすい。高い振動数のフォノンは低温ではほとんど存在しない。先にあったフォノンを使う側の吸収は弱まるが、新たに作る側の吸収は残る。熱平衡では両側の強度比から試料の温度を推定できる。これは、外から決まった強さで膜を揺らし続けたときの左右対称な側帯とは異なる現象である。{sci saw}",
+    "重水素を含むパラジウムでは、どれほどのエネルギーの振動があるか。アントノフらは、重水素の一部を軽水素で置き換えた三つの粉末を5 Kまで冷やし、中性子を当てた。散乱の前後で中性子のエネルギーがどれだけ変わったかを調べ、軽水素の割合を変えた結果を使って、母体の重水素化パラジウムに由来する成分を取り出した。{pd}",
+    "その光学振動のスペクトルには37 meV付近に強いピークがあった。ここでいう光学振動は、結晶内の異なる種類の原子が互いに逆向きに動くような振動を指す。測定に光を使ったという意味ではない。軽水素を置き換えて入れたことによる振動には、68 meV付近を中心とする幅の広いピークが見つかった。どちらも、原子核そのものの内部を励起するエネルギーではない。{pd}",
+    "## 約六億個という割り算で分かること",
+    "重水素の原子核二個から一個のヘリウム4の原子核ができるとき、質量の差に相当するエネルギーは約23.85 MeVである。これがすべて、先ほどの37 meVの振動になったと仮定しよう。大文字のMは百万倍、小文字のmは千分の一を意味する。単位をそろえて割ると、一反応につき約6億4500万個分になる。{const pd}",
+    "@phUnits",
+    "一方で、この比は反応の起こりやすさを全く教えてくれない。核の状態から振動へエネルギーが移る速さを求めるには、二つの状態を結ぶ力の大きさや、エネルギーを受け取れる状態の数を知る必要がある。反応一回の前後でエネルギーの合計が等しいことは、その計算を始める条件である。{exchange model}",
+    "この個数だけで、核反応から熱が出ることを否定はできない。高速の荷電粒子が物質の中を進み、電子に何度もエネルギーを渡し、最後に結晶の振動として広がれば、一つの大きなエネルギーが多数の小さなエネルギーに分かれる。難しいのは、初めに高速の粒子やガンマ線をほとんど出さずに、何が核反応のエネルギーを受け取るのかという問題だ。{model exchange}",
+    "ハーゲルスタインらが提案した模型では、重水素の核の組をエネルギーの送り手、パラジウムの核を受け手とし、両者の間を結晶の振動が仲立ちする。送り手のエネルギーの減少と受け手の励起に要るエネルギーが近いところで、共鳴を通じて移りやすくなると考える。フォノンを六億個一度に放出するという提案とは違う。{model}",
+    "受け手を置けば、別の問いが生じる。どの同位体のどの状態が受け取るのか。二つのエネルギーがどれだけずれても移るのか。その状態からどんな粒子が出るのか。著者らは、振動が仲立ちして核融合と核分裂が結び付く場合を論じ、反応率が基準から四十桁以上増す可能性を示した。これは共鳴条件や、波の位相の関係が保たれる時間に依存する理論上の倍率であり、熱量計で測った増加率ではない。{model}",
+    "仮に一組当たりの反応率を毎秒10⁻⁶⁰回とし、それを四十桁大きくしても、毎秒10⁻²⁰回である。試料中にそうした組が百億組あれば、試料全体で毎秒10⁻¹⁰回、平均しておよそ三百年に一回となる。これは倍率の読み方を示すために置いた架空の値だ。実験と突き合わせるには、元の率と、共鳴条件を満たす組の数の両方が必要になる。",
+    "## 音の効果を温度の効果から分ける",
+    "振動の効果を調べる実験には、鉄の薄膜から借りられる工夫がある。発振器に入れた電力で振動の強さを代表させず、反応を期待する位置で実際にどれだけ原子が動いたかを測ることだ。反射によって振幅が変わるうえ、電力の一部は電極などを温める。2017年にメッツラーらが報告した金属板の実験でも、振動による変位の測定と放射線の検出が別々の課題になっていた。{plate saw}",
+    "たとえば共鳴を予測する周波数と、その両側の周波数で測定する。周波数を変える順序は無作為に決め、局所の振幅を測る。別のヒーターで温度の履歴だけを再現した場合も測る。振動を強めると水素の出入りまで変わるなら、気体の収支も記録しなければならない。これは、音波そのものが必要なのかを試すための対照実験である。",
+    "さらに、受け手に特定のパラジウム同位体を想定するなら、その割合を変えた試料でどの生成物がどれだけ変化するかを先に予告できる。同位体を替えると結晶の振動数もずれるので、振動スペクトルを測り直して比べる。温度のピークだけでなく、生成物の量と周波数への依存性まで予告に合えば、熱だけを測るよりも仮説を厳しく試せる。",
+    "鉄の薄膜で新しい吸収線を音波の効果だと判断できたのは、線が増えたからだけではない。間隔は周波数で、強度の配分は振幅で決まり、両方を別々に確かめられたからだ。格子振動が核融合を促すという仮説にも、熱が出たという一つの結果からは決められない、二つ目の予測が必要になる。"
+  ],
+  "en": [
+    "## Vibrate an iron film and new absorption lines appear",
+    "Send gamma rays through an iron film and count those that make it through as you vary their energy. The count dips at certain energies because iron nuclei absorb the photons. Launch a sound wave along the surface and new dips appear where the film previously transmitted the radiation.{saw}",
+    "In 2026, Nazeeri and colleagues drove a film enriched in iron-57 at 97.9 million cycles a second. A stronger wave produced dips farther from the original lines. A wave traveling across a solid could change which photon energies the nuclei absorbed.{saw}",
+    "@phChip",
+    "Could vibrating a solid also induce two deuterium nuclei to fuse? A first clue comes from adding the areas of all the absorption lines. In the iron experiment, absorption strength shifted from the original lines to the new ones. More lines did not mean that the nuclei took up proportionally more energy.{saw}",
+    "## When does an iron nucleus absorb a photon?",
+    "Like electrons, nuclei have discrete energy levels. In iron-57 the first excited state lies about 14.4 keV above the ground state. Photons whose energy matches the gap are particularly likely to be absorbed. This is resonant absorption.{saw sci}",
+    "Imagine a single iron atom floating in space. The photon brings momentum as well as energy. After absorption the atom moves in the direction the light was traveling. This takes energy, so a photon matching the nuclear level spacing falls slightly short.{sci}",
+    "=phRecoil",
+    "A photon of energy E has momentum E divided by the speed of light c. When an atom of mass M takes that momentum, its kinetic energy is the momentum squared divided by twice the mass. This approximation holds at speeds far below that of light. For iron-57 the recoil costs about 1.96 meV.{sci}",
+    "That is only about one part in ten million of the photon energy. Yet the natural linewidth is about 4.66 neV, making the recoil energy roughly 420,000 times the linewidth. To judge whether a mismatch matters, compare it with the range over which absorption occurs, not just with the total photon energy.{sci}",
+    "@phRecoilView",
+    "In a crystal the entire solid can take up the momentum without changing its internal vibrational state. The greater the mass taking a given momentum, the lower the recoil energy. This is the Mössbauer effect. It allows extremely narrow nuclear resonances to probe local environments in solids.{saw sci}",
+    "In the iron film a magnetic field at the nucleus splits the lower level into two and the upper into four. Not every pair can absorb light. Angular momentum restricts changes in the magnetic quantum number to zero or plus or minus one for the transitions considered here. Six absorption lines are present even without sound.{saw}",
+    "## What sets the spacing and strength of the new lines?",
+    "Nazeeri and colleagues patterned interlocking combs of electrodes on quartz and applied an alternating voltage. Quartz deforms in an electric field. An electrode period of 32 µm efficiently excited a wave at 97.9 MHz. Multiplying wavelength by frequency gives about 3,130 m/s. As each crest passes beneath the iron film, the film moves up and down.{saw}",
+    "As the film approaches the source, the light appears higher in frequency; as it recedes, lower. Steady motion gives a Doppler shift. Periodic motion alternately advances and delays the arrival of wave crests at the nucleus. Resolving this wave into frequency components reveals a series offset from the original by integer multiples of the mechanical frequency.{saw}",
+    "=phBand",
+    "Here E₀ is the center of one original line, f the sound frequency and h the Planck constant. The integer n is zero for the original line and ±1 for the first pair of new lines, called sidebands. We can predict their spacing without knowing the amplitude of the sound wave.{saw const}",
+    "Multiplying 97.9 MHz by the Planck constant gives about 405 neV. The team read this difference from the velocity of the gamma-ray source. At low velocities the fractional shift in photon energy equals the source speed divided by the speed of light in magnitude. A shift of 405 neV at 14.4 keV corresponds to about 8.4 mm/s. Both first-order sidebands fit within the scan from −19 to +19 mm/s about the center of the spectrum.{saw const}",
+    "@phComb",
+    "What does amplitude change? Let λ denote the gamma-ray wavelength and A the displacement amplitude along the beam. Their ratio A/λ times the angle of a full turn gives the modulation index β, the amplitude of the optical phase variation.{saw}",
+    "=phMod",
+    "For uniform sinusoidal motion, the fraction wₙ of the integrated area carried by each line is the square of a Bessel function. Here these functions give the amplitudes of the frequency components of a wave whose phase varies periodically. Squaring an amplitude gives the corresponding intensity.{saw}",
+    "=phWeight",
+    "At β = 1, about 59% remains in the central line. Each member of the first pair carries about 19% and each of the next pair about 1.3%. Including more distant sidebands brings the sum to 100%. At β = 1.5 each first-order sideband carries about 31%, exceeding the central line at about 26%. Watching a single line could suggest either a gain or a loss in absorption.{saw}",
+    "A wave reflected from the electrode at the far end also crossed the film. Incident and returning waves reinforced each other in some places and canceled in others. The team accounted for this distribution when fitting several sideband intensities against drive power. The reflected amplitude was estimated at 0.36 ± 0.02 times the incident amplitude. The areas of several lines, in addition to their positions, revealed the returning wave.{saw}",
+    "## When the crystal takes up energy",
+    "The iron experiment used an externally driven wave at a chosen frequency. Even without an acoustic drive, atoms in a crystal are not stationary. Forces between neighbors couple their movements. We can decompose the collective motion into independent modes of definite frequency in the harmonic approximation. A phonon is one quantum of energy in such a mode.{sci pd}",
+    "A phonon of frequency ν carries energy hν. If absorbing a photon creates a phonon, the photon supplies the nuclear excitation energy plus one vibrational quantum. If an existing phonon disappears instead, a photon with less energy can excite the nucleus. Scanning the photon energy around a nuclear resonance thus reveals which vibrations the crystal supports.{sci}",
+    "@phSteps",
+    "Cooling helps distinguish the two processes. High-frequency phonons are scarce at low temperature. The signal that consumes an existing phonon weakens, while the signal that creates one remains. At equilibrium the intensity ratio can yield the sample temperature. This differs from the symmetric sidebands of a film driven at a fixed amplitude.{sci saw}",
+    "How energetic are vibrations in palladium containing deuterium? Antonov and colleagues cooled three powders with different fractions of deuterium replaced by ordinary hydrogen to 5 K. They measured neutron energy changes on scattering and used the variation with isotope content to extract the contribution of the palladium deuteride host.{pd}",
+    "Its optical spectrum had a strong peak near 37 meV. Optical modes here involve relative motion of different atoms in the crystal, often in opposite directions. The name does not mean that light was used to measure them. The substitutional hydrogen contribution included a broad peak near 68 meV. Neither energy is an internal nuclear excitation.{pd}",
+    "## What a count of six hundred million tells us",
+    "If two deuterons form one helium-4 nucleus, the mass difference corresponds to about 23.85 MeV. Imagine converting all of it to quanta of the 37 meV mode. Uppercase M means a million and lowercase m a thousandth. Converting to common units gives about 645 million quanta per reaction.{const pd}",
+    "@phUnits",
+    "This ratio says nothing about the probability of the reaction. The rate of energy transfer depends on how strongly the states couple and how many receiving states are available. Equal total energy before and after is a starting condition for that calculation.{exchange model}",
+    "Nor does this number rule out nuclear heating. A fast charged particle can transfer energy repeatedly to electrons in matter, eventually populating many low-energy lattice vibrations. The hard question is what takes the energy first if almost no fast particles or gamma rays emerge.{model exchange}",
+    "In a model proposed by Hagelstein and colleagues, a deuteron pair acts as an energy donor and palladium nuclei as receivers. Lattice vibrations mediate transfer. Resonance could facilitate the process when the energy released by the donor nearly matches an excitation of the receiver. This is not a proposal to emit six hundred million phonons simultaneously.{model}",
+    "A receiver raises new questions. Which state of which isotope takes up the energy? How far off resonance can the pair be? Which particles emerge as the state decays? The authors discuss vibrationally mediated coupling between fusion and fission and suggest possible rate enhancements exceeding forty orders of magnitude. This theoretical factor depends on resonance conditions and the lifetime of phase coherence. It is not an increase measured by calorimetry.{model}",
+    "For illustration, multiplying a rate of 10⁻⁶⁰ per pair per second by forty orders of magnitude gives 10⁻²⁰ per pair per second. Ten billion such pairs would yield 10⁻¹⁰ events per second, or about one every three hundred years. These are hypothetical numbers. Comparing an enhancement with experiment requires both the original rate and the number of pairs that satisfy the resonance conditions.",
+    "## Separating vibration from heating",
+    "One lesson from the iron film is to measure displacement where the reaction is expected rather than use electrical input power as a proxy. Reflections alter the amplitude and the electrodes dissipate some of the power as heat. In a 2017 experiment with vibrating metal plates, Metzler and colleagues likewise treated displacement measurements and radiation detection as separate challenges.{plate saw}",
+    "Consider testing the predicted resonance frequency and frequencies on either side in random order, measuring local amplitude each time. A separate heater could reproduce the same temperature history without sound. If vibration also changes hydrogen uptake or release, record the gas balance. These proposed controls ask whether the wave itself is necessary.",
+    "If a particular palladium isotope acts as the receiver, predict which product yields should change, and by how much, when its abundance changes. Isotopic substitution can shift the vibrations too, so remeasure the vibrational spectrum. A successful prediction of both product yields and frequency dependence would test the hypothesis more sharply than a temperature peak alone.",
+    "The iron experiment connected the new lines to sound through more than their appearance. Frequency set their spacing, amplitude set the distribution of intensity, and the two predictions could be checked separately. A hypothesis that lattice vibrations enhance fusion likewise needs a second prediction that a measurement of heat alone cannot determine."
+  ],
+  "sources": {
+    "saw": [
+      "https://doi.org/10.1103/tc97-98f7",
+      "A. Nazeeri et al. · Coupling of a Nuclear Transition to a Surface Acoustic Wave, Physical Review Letters 136, 183801 (2026), Figs. 1–3 and Eq. 1"
+    ],
+    "sci": [
+      "https://journals.iucr.org/s/issues/2018/05/00/fv5085/index.html",
+      "N. Dauphas et al. · SciPhon: a data analysis software for nuclear resonant inelastic X-ray scattering, J. Synchrotron Rad. 25 (2018), §§2.8–2.9, detailed balance and recoil energy"
+    ],
+    "const": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, Planck constant in eV/Hz, speed of light, deuteron and alpha particle mass energy equivalents"
+    ],
+    "pd": [
+      "https://doi.org/10.1103/PhysRevB.80.134302",
+      "V. E. Antonov et al. · Neutron spectroscopy of H impurities in PdD: Covibrations of the H and D atoms, Physical Review B 80, 134302 (2009), abstract, optical spectra at 5 K"
+    ],
+    "model": [
+      "https://arxiv.org/abs/2501.08338",
+      "P. L. Hagelstein et al. · Models for nuclear fusion in the solid state, arXiv:2501.08338 (2025), preprint, abstract: generalized nuclear Dicke model"
+    ],
+    "exchange": [
+      "https://arxiv.org/abs/cond-mat/0606585",
+      "I. Chaudhary & P. Hagelstein · Inclusion of phonon exchange in a nuclear matrix element, cond-mat/0606585 (2006), introduction and matrix elements"
+    ],
+    "plate": [
+      "https://jcmns.org/article/72439-developing-phonon-nuclear-coupling-experiments-with-vibrating-plates-and-radiation-detectors.pdf",
+      "F. Metzler, P. L. Hagelstein & S. Lu · Developing Phonon–Nuclear Coupling Experiments with Vibrating Plates and Radiation Detectors, JCMNS 24 (2017), pp. 98–113, abstract and vibration measurements"
+    ]
+  },
+  "figures": {
+    "phChip": {
+      "kind": "diagram",
+      "title": [
+        "水晶を伝わる波と鉄の薄膜",
+        "A wave on quartz drives the iron film"
+      ],
+      "caption": [
+        "上下動を拡大した断面図。膜を通った光子を数える。",
+        "Cross section with exaggerated motion. The detector counts transmitted photons."
+      ],
+      "refs": "saw"
+    },
+    "phRecoilView": {
+      "kind": "diagram",
+      "title": [
+        "反動を受けるのはどこか",
+        "Where does the momentum go?"
+      ],
+      "caption": [
+        "運動量を原子一個で受ける場合と結晶全体で受ける場合。",
+        "A free atom recoils alone. In a recoilless event the whole crystal takes up the momentum."
+      ],
+      "refs": "sci saw"
+    },
+    "phComb": {
+      "kind": "diagram",
+      "title": [
+        "一本の吸収線から分かれる側帯",
+        "Sidebands of one absorption line"
+      ],
+      "caption": [
+        "各線の面積の割合。振幅が一様な場合の計算例で、実測値ではない。",
+        "Calculated area fractions for uniform motion, not measured spectra."
+      ],
+      "refs": "saw const"
+    },
+    "phSteps": {
+      "kind": "diagram",
+      "title": [
+        "光子と振動が分担するエネルギー",
+        "Sharing energy between light and vibrations"
+      ],
+      "caption": [
+        "核の励起に要るエネルギーは左右で同じ。矢印の長さは模式的。",
+        "The nuclear excitation energy is the same in both cases. Arrows are not to scale."
+      ],
+      "refs": "sci"
+    },
+    "phUnits": {
+      "kind": "table",
+      "args": [
+        [
+          "エネルギーの由来|Origin",
+          "eVに換算|Energy in eV"
+        ],
+        [
+          [
+            "側帯の間隔|Sideband spacing",
+            "4.05 × 10⁻⁷"
+          ],
+          [
+            "PdDの振動のピーク|PdD vibrational peak",
+            "3.7 × 10⁻²"
+          ],
+          [
+            "鉄57の核励起|Iron-57 excitation",
+            "1.44 × 10⁴"
+          ],
+          [
+            "重水素二核とヘリウム4の質量差|Mass defect, 2d → ⁴He",
+            "2.385 × 10⁷"
+          ]
+        ]
+      ],
+      "title": [
+        "同じ単位で比べた四つの量",
+        "Four energies on a common scale"
+      ],
+      "caption": [
+        "最下段は核の質量差から計算した値。",
+        "The last entry is calculated from nuclear masses."
+      ],
+      "refs": "saw const pd"
+    }
+  }
+}

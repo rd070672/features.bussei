@@ -2460,3 +2460,15 @@ Uₑ=100 eVの例は障壁透過の指数因子のみ。P(E)=exp[−√(986/E)]�
 - [R. Gao et al. · Interfacial stress decoupling enables stable palladium-based hydrogen sensing, Nature Communications (2026), Figs. 1 and 4d–e](<https://doi.org/10.1038/s41467-026-69499-6>)
 
 図は転載せず構造・測定原理を独自に模式化。球の面積πD²、内側の体積率(1−2t/D)³。t=0.25 nmは説明用。Pd比は金属の原子分率、担持量は質量分率。MatteらFig.5dとMethodsのガス条件を区別。100 g中1 gの純Pdを仮定し1.008/106.42 gと比較、局所への帰属はしない。
+
+## 第8回 第5章　格子振動と核反応を結ぶ仮説（2027-01-02確認）
+
+- [A. Nazeeri et al. · Coupling of a Nuclear Transition to a Surface Acoustic Wave, Physical Review Letters 136, 183801 (2026), Figs. 1–3 and Eq. 1](<https://doi.org/10.1103/tc97-98f7>)
+- [N. Dauphas et al. · SciPhon: a data analysis software for nuclear resonant inelastic X-ray scattering, J. Synchrotron Rad. 25 (2018), §§2.8–2.9, detailed balance and recoil energy](<https://journals.iucr.org/s/issues/2018/05/00/fv5085/index.html>)
+- [NIST · CODATA 2022, Planck constant in eV/Hz, speed of light, deuteron and alpha particle mass energy equivalents](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+- [V. E. Antonov et al. · Neutron spectroscopy of H impurities in PdD: Covibrations of the H and D atoms, Physical Review B 80, 134302 (2009), abstract, optical spectra at 5 K](<https://doi.org/10.1103/PhysRevB.80.134302>)
+- [P. L. Hagelstein et al. · Models for nuclear fusion in the solid state, arXiv:2501.08338 (2025), preprint, abstract: generalized nuclear Dicke model](<https://arxiv.org/abs/2501.08338>)
+- [I. Chaudhary & P. Hagelstein · Inclusion of phonon exchange in a nuclear matrix element, cond-mat/0606585 (2006), introduction and matrix elements](<https://arxiv.org/abs/cond-mat/0606585>)
+- [F. Metzler, P. L. Hagelstein & S. Lu · Developing Phonon–Nuclear Coupling Experiments with Vibrating Plates and Radiation Detectors, JCMNS 24 (2017), pp. 98–113, abstract and vibration measurements](<https://jcmns.org/article/72439-developing-phonon-nuclear-coupling-experiments-with-vibrating-plates-and-radiation-detectors.pdf>)
+
+論文の図は転載せず模式図を作成。h×97.9 MHz = 404.88 neV、ドップラー速度8.43 mm/s。Fig. 3は一様な変位でJₙ(β)²、n=0,±1,±2を百分率小数一位に丸めた。反応エネルギーは2×1875.612945−3727.3794118 MeV、37 meVで割る。増強率の適用例は説明用の仮定。

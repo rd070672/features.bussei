@@ -706,9 +706,11 @@
         ],
         "articles": [
           "cold-fusion-electron-screening",
-          "cold-fusion-nano-interfaces"
+          "cold-fusion-nano-interfaces",
+          "cold-fusion-phonon-coupling"
         ],
         "dates": [
+          "2027-01-02",
           "2027-01-02",
           "2027-01-02"
         ]

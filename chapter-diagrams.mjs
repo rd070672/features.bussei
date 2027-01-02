@@ -2337,7 +2337,43 @@ function niPockets(c){
  '<circle cx="324" cy="140" r="85" stroke="'+sea+'" stroke-width="2" fill="none" '+guide+'/>'+
  line(66,252,109,252,sea,2,guide)+label(251,258,c('水素導入前の外形','Outline before exposure'),sea)
 }
+function phChip(c){
+ const ripple=(y,col,w)=>path('M'+series(155,j=>(j?'L':'')+(61+2*j)+' '+(y-10*Math.cos(j*Math.PI/22))),col,w)
+ return box(30,149,370,82,'#c4dfeb')+ripple(150,sea,4)+series(4,j=>box(45+13*j,124,7,26,warm,1)+box(339+13*j,124,7,26,warm,1))+
+ path('M'+series(89,j=>(j?'L':'')+(129+2*j)+' '+(150-10*Math.cos((j+34)*Math.PI/22))),navy,8)+
+ label(66,103,c('電極','Drive'),warm)+label(352,102,c('電極','Pickup'),warm)+label(155,108,'⁵⁷Fe',navy,20)+label(213,24,'γ  14.4 keV')+
+ arrow(215,35,215,129,purple,3)+arrow(215,165,215,245,purple,3)+box(158,251,114,31,navy)+label(215,272,c('検出器','Detector'),'white')+
+ arrow(273,113,273,78,sea)+arrow(273,113,273,140,sea)+label(102,207,c('水晶','Quartz'))+
+ arrow(251,209,377,209,sea)+label(311,196,'97.9 MHz',sea)
+}
+function phRecoilView(c){
+ const atom=(x,y)=>dot(x,y,14,sea)+dot(x-3,y-3,5,'#b6e3df')
+ return label(110,26,c('自由な原子','Free atom'))+label(322,26,c('結晶','Crystal'))+
+ series(2,j=>label(29+j*188,121,'γ',purple,19)+arrow(40+j*188,115,82+j*174,115,purple))+
+ atom(100,115)+arrow(119,115,186,115,warm,4)+
+ series(9,j=>atom(275+36*(j%3),79+36*Math.floor(j/3)))+
+ path('M260 56H365V174H260',navy,2,guide)+arrow(366,115,397,115,warm,4)+
+ label(109,215,'1.96 meV',warm,19)+label(321,215,'≈ 0 meV',warm,19)+label(214,251,c('反跳エネルギー','Recoil energy'))
+}
+function phComb(c){
+ const comb=(y,values,beta)=>line(80,y,400,y,navy,1.5)+label(39,y-30,'β = '+beta,navy,15)+series(5,j=>{
+ const x=97+j*71,v=values[Math.abs(j-2)],col=j===2?navy:sea
+ return box(x-9,y-v*1.58,18,v*1.58,col,1)+label(x,y-v*1.58-8,v+'%',col,15)})
+ return comb(129,[58.6,19.4,1.3],'1')+comb(231,[26.2,31.1,5.4],'1.5')+
+ series(5,j=>label(97+j*71,255,['−810','−405','0','405','810'][j]))+label(235,285,c('中心からの差（neV）','Offset (neV)'))
+}
+function phSteps(c){
+ const levels=x=>line(x,67,x+148,67,navy,3)+line(x,208,x+148,208,navy,3)
+ return label(108,21,c('振動を作る','Create a phonon'))+label(321,21,c('振動を使う','Consume a phonon'))+
+ levels(35)+levels(247)+arrow(81,206,81,38,purple,4)+arrow(132,38,132,66,warm,4)+line(81,38,132,38,navy,1,guide)+
+ arrow(294,206,294,96,purple,4)+line(294,96,345,96,navy,1,guide)+arrow(345,96,345,68,warm,4)+
+ label(53,143,'γ',purple,24)+label(266,151,'γ',purple,24)+
+ label(160,55,'hν',warm,17)+label(374,94,'hν',warm,17)+
+ label(109,246,'Eγ = E₀ + hν',purple,18)+label(321,246,'Eγ = E₀ − hν',purple,18)
+}
 const views={
+ phChip:[phChip,299],phRecoilView:[phRecoilView,268],phComb:[phComb,302],phSteps:[phSteps,265],
+
  niScale:[niScale,263],niSplit:[niSplit,270],niMix:[niMix,249],niPockets:[niPockets,277],
 
  scCloud:[scCloud,233],scTurn:[scTurn,289],scDepth:[scDepth,296],scResult:[scResult,263],

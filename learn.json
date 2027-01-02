@@ -918,5 +918,10 @@
     ["fig-niSplit","粒を小さくすると何が増す？","What grows as particles get smaller?"],
     ["fig-niMix","水素で金属の境目が消える。","Hydrogen cycling can erase a metal interface."],
     ["section-5","吸蔵量は何の重さで割る？","Which mass belongs in the denominator?"]
+  ],
+  "cold-fusion/phonon-coupling": [
+    ["fig-phRecoilView","結晶は反動をどう受ける？","How does a crystal absorb momentum?"],
+    ["fig-phComb","吸収線が増えても総量は同じ。","New lines share the original absorption strength."],
+    ["section-5","振動は何を仲立ちするのか？","What transfer could vibrations mediate?"]
   ]
 }
