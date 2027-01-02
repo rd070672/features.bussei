@@ -1003,5 +1003,10 @@
     ["fig-calFoam","泡が覆うと熱の逃げ方も変わる。","Foam can change heat loss."],
     ["fig-calLag","電力を下げた直後は、装置にたまった熱が外へ流れ続ける。","Stored heat keeps flowing after the input drops."],
     ["fig-calPeak","同じ抵抗値でも重水素の濃度は二通りあり、測定の履歴が要る。","One resistance reading can correspond to two different loadings."]
+  ],
+  "cold-fusion/heat-and-helium": [
+    ["fig-heDay","1 Wを一日出すのに必要なヘリウムは、大気圧で約0.9 µLだ。","A watt for a day would imply about 0.9 µL of helium at ambient pressure."],
+    ["fig-heDilute","電解電流で気体の量が変わる。","Current changes the carrier gas volume."],
+    ["fig-heLedger","採取や補充のたびに、出入りしたヘリウムの原子数を数える。","Track the helium in every withdrawal and refill."]
   ]
 }

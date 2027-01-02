@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ heCount:i('N')+eq+frac(i('P')+i('t'),i('Q')),
+
  heatRatio:i('R')+eq+frac(sub('P','out'),sub('P','in')),
 
  relativeBeam:i('R')+br(i('E'))+eq+frac(i('Y')+br(i('E')),i('Y')+br(n('6.5')+'<mtext> keV</mtext>')),

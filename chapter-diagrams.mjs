@@ -2756,7 +2756,26 @@ function calPeak(c){
  path('M47 192 Q198 39 297 39 Q352 39 391 170',sea,4)+line(44,96,397,96,navy,1.6,guide)+
  series(2,j=>{const x=j?363:156;return line(x,96,x,215,warm,1.7,guide)+dot(x,96,6,warm)})+line(297,40,297,215,purple,1.7,guide)+label(294,239,'≈ 0.75',purple)+label(219,266,c('重水素と金属の原子数比','Atomic ratio D/Pd'))
 }
+function heRecoil(c){
+ return series(2,j=>{const y=83+j*135;return box(10,y-67,410,124,j?'#fff1da':pale)+label(213,y-40,j?c('熱になるという仮説','Proposed heat channel'):c('既知の反応','Known reaction'))+
+ label(63,y+7,'D + D')+arrow(104,y,157,y)+dot(204,y,23,navy)+label(204,y+5,'⁴He','white')+
+ (j?label(258,y+7,'?',warm,24)+series(6,k=>dot(305+34*(k%3),y-16+32*(k>2),10,sea))+label(339,y+45,c('金属','Metal')):arrow(181,y+31,140,y+31,sea)+path('M236 83q10 -25 20 0t20 0t20 0t20 0t20 0t20 0',warm,3)+arrow(356,y,382,y,warm)+label(310,y+35,'γ',warm,22))})
+}
+function heDilute(c){
+ return series(2,j=>{const y=86+j*125;return label(37,y+5,(j+1)+' A')+box(76,y-39,(1+j)*157,78,pale)+series(3*(j+1),k=>{const x=96+45*k+17*Math.floor(k/3);const col=k%3===2?warm:navy;return dot(x,y-7,9,col)+dot(x+14,y-7,9,col)})+dot(124,y+19,6,purple)+label(154+78*j,y+63,j?'28 ppb':'56 ppb',purple)})+label(215,24,c('過剰出力はともに1 W','Excess power fixed at 1 W'))
+}
+function heMass(c){
+ return box(10,15,195,195,pale)+box(224,15,195,195,'#dcf4f1')+label(108,47,'⁴He')+label(320,47,'D₂')+
+ series(2,j=>{const x=94+27*j,a=270+76*j;return dot(x,98,14,j?navy:warm)+dot(x,125,14,j?warm:navy)+dot(a,98,14,navy)+dot(a,125,14,warm)})+
+ line(287,111,329,111,sea,3,guide)+label(108,182,'4.00260 u')+label(315,182,'4.02820 u')+dot(63,242,9,warm)+label(123,247,c('陽子','Proton'))+dot(250,242,9,navy)+label(318,247,c('中性子','Neutron'))
+}
+function heLedger(c){
+ return box(131,70,168,153,pale)+box(145,164,140,49,navy)+label(215,194,c('金属','Metal'),'white')+label(215,108,c('容器内の気体','Cell gas'))+
+ arrow(215,158,215,121,purple)+arrow(25,110,124,110,sea)+label(70,89,c('補充','Refill'),sea)+arrow(304,110,400,110,warm)+label(360,90,c('採取','Sample'),warm)+arrow(304,185,400,185,warm)+label(360,163,c('排気','Purge'),warm)+label(213,23,c('外気の混入？','Air ingress?'))+arrow(215,32,215,66)
+}
 const views={
+ heRecoil:[heRecoil,287],heDilute:[heDilute,293],heMass:[heMass,270],heLedger:[heLedger,245],
+
  calFoam:[calFoam,263],calBar:[calBar,295],calLag:[calLag,260],calPeak:[calPeak,279],
 
  yieldFrame:[yieldFrame,260],yieldBranch:[yieldBranch,272],yieldFloor:[yieldFloor,295],

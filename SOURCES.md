@@ -2710,3 +2710,18 @@ SRI最終報告の表E.1と2019年の定常測定の表1を区別。論文式3�
 - [M. E. Karahadian et al. · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845 (2026), Figs. 2–3](<https://www.nature.com/articles/s41467-026-74421-1>)
 
 計画公式の測定例と電気化学要約、原著、外部の論評を分けた。温度差と出力の段差は説明用の仮定であり実測の転載ではない。最高圧と熱量測定圧を区別した。
+
+## 第8回 第9章　1 Wの熱とヘリウムの量（2027-01-02確認）
+
+- [M. H. Miles & P. Hagelstein · Consistency of helium production with the excess power in the palladium-D₂O electrochemical system, J. Electroanal. Chem. (2025), 118786, abstract and highlights](<https://doi.org/10.1016/j.jelechem.2024.118786>)
+- [TUNL · Energy Levels of Light Nuclei, A = 4 (1992TI02), reactions 1, 3 and 4](<https://nucldata.tunl.duke.edu/nucldata/HTML/A=4/04He_1992.shtml>)
+- [IAEA · Fusion Physics, Table 1.1, D–D reaction energies and approximate branching fractions](<https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1562_web.pdf#page=45>)
+- [NIST · CODATA 2022, electron volt, elementary charge, Avogadro constant and molar gas constant](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+- [NIST · Atomic Weights and Isotopic Compositions for Hydrogen, deuterium](<https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=H>)
+- [NIST · Atomic Weights and Isotopic Compositions for Helium, helium-4](<https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=He>)
+- [Vacuum · Separation of helium and deuterium signals using different ionization energies, EAST measurements](<https://www.sciencedirect.com/science/article/abs/pii/S0042207X19307584>)
+- [P. L. Hagelstein et al. · New Physical Effects in Metal Deuterides, submission to DOE (2004), §3.1, pp. 7–10, cell M4 and Fig. 7](<https://newenergytimes.com/v2/library/2004/2004Hagelstein-NewPhysicalEffects.pdf#page=7>)
+- [US DOE · Report of the Review of Low Energy Nuclear Reactions (2004), charge elements 1 and 2, archived copy](<https://newenergytimes.com/v2/government/DOE2004/DOE-CF-Final-120104.pdf>)
+- [US DOE, Energy Research Advisory Board (1989) · Cold Fusion, §B.1, The D + D Branching Ratios](<https://www.osti.gov/servlets/purl/5144772#page=29>)
+
+23.847 MeVの放射捕獲と全量熱化の仮説を区別。1 W一日、気体流量と希釈、質量差、混合の計算は独自。M4の収支は提案側の報告値。

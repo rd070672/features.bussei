@@ -794,14 +794,16 @@
           "2025年の実験で15％増えたのは何か",
           "低エネルギー核融合の収率",
           "カリスト計画の熱量測定",
-          "過剰熱と核反応生成物の量はつり合うか"
+          "1 Wの熱とヘリウムの量"
         ],
         "articles": [
           "cold-fusion-electrochemical-loading",
           "cold-fusion-sub-kev-yield",
-          "cold-fusion-project-callisto"
+          "cold-fusion-project-callisto",
+          "cold-fusion-heat-and-helium"
         ],
         "dates": [
+          "2027-01-02",
           "2027-01-02",
           "2027-01-02",
           "2027-01-02"

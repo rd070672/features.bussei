@@ -1,0 +1,234 @@
+{
+  "summary": [
+    "1 Wの熱を一日出し続けたら、ヘリウムはどれだけ残るのか。反応一回のエネルギーから、電解槽の気体に含まれる原子の数を求める。",
+    "How much helium should a watt of heat leave in a day? Count the atoms expected in the gas above an electrolytic cell."
+  ],
+  "ja": [
+    "## 気体の中に残る発熱の記録",
+    "机の上の小さな容器から、電力を差し引いてもなお1 Wの熱が出ている。金属の中で重水素の原子核が二つずつ結びついてヘリウムになり、そのときに放出されたエネルギーで温まったのだとしよう。丸一日たったとき、どれほどのヘリウムができているはずだろうか。",
+    "答えを先に言えば、室温、大気圧で約0.9 µL。水滴一つの体積にも満たない。ところが原子の数にすると、約2.3×10¹⁶個になる。これだけの原子の行き先がわかれば、温度計とは別の方法で、金属から出た熱の由来を検証できる。{tunl constants}",
+    "実際に電解槽から気体を採取し、余分な熱が多く出たときほど、ヘリウムも多く含まれていたとする報告がある。2025年にはメルビン・マイルズとピーター・ハーゲルスタインが、過去の測定値を、電解電流と発熱量から予想されるヘリウム濃度と比較した。{miles m4}",
+    "この比較を追っていくと、電流を増やせばヘリウムの濃度が下がるという、一見逆の関係が出てくる。熱を測った人と気体を分析した人が、何を記録しておけば同じ反応を見ていると判断できるのか。まず原子核一個の質量から考えよう。",
+    "## 反応一回で放出できるエネルギー",
+    "重水素の原子核は陽子一個と中性子一個からなる。二組を合わせると、陽子二個と中性子二個。これはヘリウム4の原子核をつくるのにちょうどよい数だ。ヘリウムの後ろの4は、陽子と中性子を合わせた個数を表す。原子核だけの話をするとき、この核をアルファ粒子とも呼ぶ。{tunl}",
+    "数が合うからといって、二つの重水素核が出会えばそのまま一つのヘリウム核になるわけではない。よく知られた重水素同士の核融合では、陽子と三重水素核に分かれるか、中性子とヘリウム3の原子核に分かれることが圧倒的に多い。ここで数えたいヘリウム4は、ヘリウム3とは違う。{iaea doe}",
+    "二つの核が互いに同じ速さで近づき、合計の運動量がゼロになる場合を考える。仮に反応後にヘリウム核一個しか残らないなら、その核も静止していなければならない。勢いよく飛び出せば、反対向きの運動量を受け取る相手がいない。では、反応で余ったエネルギーは何が運ぶのだろうか。",
+    "@heRecoil",
+    "実際に知られているまれな反応では、ヘリウム4ができると同時にガンマ線が出る。光にも運動量があり、ガンマ線が飛んだ向きとは反対にヘリウム核が反跳する。軽い原子核が一つできて、エネルギーの大部分が光として出ていく。ガンマ線が容器を通り抜けてしまえば、その分は容器の熱にならない。{tunl doe}",
+    "一方、過剰熱をヘリウム4の生成で説明する仮説では、ほぼすべてのエネルギーが熱として測られると考える。周囲の金属がどのようにエネルギーと運動量を引き受けるのか、通常の二つの反応経路よりなぜこちらが優先するのかを、新たに説明する必要がある。これから求めるのは、その仮説が正しければ満たすべき数の関係だ。{m4 review}",
+    "中性の重水素原子二個の質量を足すと、原子質量単位で約4.02820になる。ヘリウム4の原子一個は約4.00260。どちらも電子が合計二個なので、電子の結合エネルギーによる小さな違いを無視すれば、原子の質量表から核反応のエネルギーを計算できる。{h he}",
+    "質量の差は約0.02560原子質量単位。これに光速の二乗を掛けてエネルギーに直すと約23.85 MeVとなる。前後の粒子の質量から決まるこの値は、金属がパラジウムかチタンかを指定しなくても求まる。ただし、ある時間に何回反応するかは、質量表からはわからない。{tunl constants}",
+    "## 一日分の熱を原子の数に換える",
+    "一回当たりのエネルギーをジュールに直すと3.82 pJだ。ピコジュールのピコは一兆分の一を意味する。出力が1 Wなら、一秒間に1 Jの熱を出す。したがって、一秒間に必要な反応は約二千六百億回になる。反応一回でヘリウムが一個できるので、同じ数が毎秒増えていく計算だ。{constants tunl}",
+    "一定の過剰出力をP、継続時間をt、一回の反応で測定範囲に残る熱をQとする。求めるヘリウム原子の個数Nは、積算した熱量を一回分の熱で割ればよい。Pにワット、tに秒、Qにジュールを使う。",
+    "=heCount",
+    "出力が変動する場合には、短い時間ごとに出力と時間を掛けて足し合わせる。最高で1 Wに達したとしても、それが一分間だけなら、一日中1 Wが続いたときの千四百四十分の一しか残らない。採取した気体に対応させるのは、温度が最も高かった瞬間ではなく、気体がたまった期間全体の熱量である。",
+    "@heDay",
+    "一日の場合、原子の数をアボガドロ定数で割ると約38ナノモルになる。これを理想気体とみなし、25℃、一気圧に換算したのが冒頭の約0.9 µLだ。これはヘリウムだけを集めたとしたら占める体積で、実際の容器の中にこの大きさの気泡が一つできるわけではない。{constants}",
+    "気体にしたときの体積を知ると、分析の難しさも見えてくる。仮に一日分のヘリウムが全部、同じ温度と圧力で1 Lに相当する気体に混じったとする。体積の割合は百万分の一より少し小さい約0.92 ppm。気体が10 Lあれば約0.092 ppmだ。できた原子の数が同じでも、分析計の示す濃度は十倍違う。",
+    "## 電流を倍にすると薄くなる理由",
+    "電気分解で生じた気体を容器の外に取り出す方式では、ヘリウムを運ぶ気体そのものが、実験の間に次々につくられる。重水を電気分解すると、重水素の分子二個に対し、酸素の分子一個が生じる。この一組をつくる間に、外部の導線を通る電子は四個だ。",
+    "@heDilute",
+    "電流が1 Aなら、導線の断面を毎秒通過する電子は電気素量を使って約6.24×10¹⁸個と求められる。その四分の三に当たる約4.68×10¹⁸個が、毎秒生じる気体分子の合計になる。電流がすべて重水の分解に使われ、発生した気体が再び水に戻ることなく外へ出る場合の値だ。{constants miles}",
+    "これに対し、過剰出力1 Wに対応するヘリウムは毎秒約2.62×10¹¹個だった。気体分子の数で割ると、十億個当たり約56個となる。この十億分の一を表す単位がppbだ。電流を2 Aに増やして過剰出力だけは同じ1 Wに保てば、ヘリウムを運ぶ気体の量が二倍になり、濃度は約28 ppbに下がる。{miles constants}",
+    "マイルズらが示した関係は、過剰出力のワット数を電流のアンペア数で割り、55.91を掛ければ、ヘリウムの濃度がppbで得られるというものだ。著者らは特に精度が高いとした一例で予想と一致し、ほかの二例でも近い値になったと報告した。式に入れた23.85 MeVは、測定から新しく見つけた値ではなく、出発点の仮定である。{miles}",
+    "この式を密閉型の電解槽にそのまま使うことはできない。容器の中で重水素と酸素を反応させて水に戻すと、気体の量は通過した電気量に比例して増え続けないからだ。開放型でも、重水素だけを集めた場合と、酸素も一緒に集めた場合では、分母に入れる分子数が変わる。",
+    "もう一つ、出力も電流も時間とともに変わる場合に注意したい。最初の一時間は1 A、次の一時間は2 Aで電解し、過剰出力はずっと1 Wだったとする。気体を別々の袋に集めれば、予想される濃度はそれぞれ約56 ppb、約28 ppbだ。これを一つの袋にまとめたときの濃度は、単純平均の42 ppbにはならない。",
+    "後半の袋には前半の二倍の気体がある。したがって、混合後の濃度は56に28の二倍を足して三で割った約37 ppbになる。採取した二時間の総熱量を、同じ二時間に流れた総電気量で割って求めてもよい。どちらも、発熱と気体の採取に同じ時間の区切りを使っている。",
+    "## 質量が四の信号は何を数えたのか",
+    "微量のヘリウムを測るには、気体の粒子から電子を取り去ってイオンにし、質量と電荷の比によって分ける質量分析計が使える。ところが試料には、ヘリウム4とほとんど同じ質量を持つ分子が大量にある。電気分解で生じた重水素分子だ。{h he spec}",
+    "重水素原子二個が電子を介して結びついた分子と、陽子二個と中性子二個が一つの原子核にまとまったヘリウム。どちらからも電子を一個ずつ取り去り、質量を整数に丸めたら、いずれも四の位置に信号が出る。原子核の結合の違いが、先ほど計算した約0.0256という小さな質量差になっている。{h he}",
+    "@heMass",
+    "二つの信号の間隔に対して質量が何倍あるかを計算すると約156倍になる。これが二つの質量を見分けるための分解能の目安だが、分解能がこの数値を超えれば微量分析ができるという保証にはならない。重水素分子が圧倒的に多いと、大きなピークの裾に小さなピークが埋もれてしまうことがある。{spec}",
+    "そこで、ヘリウムを既知の量だけ混ぜた重水素と、混ぜない重水素を用意する。分析計に直接入れるだけでなく、電解槽から採取用の容器へ移し、保管し、測定するまでの経路を通す。加えた分を回収できるかと、何も加えないときにどれだけ信号が残るかを別々に測れば、分析のどこで違いが生じるかを絞り込める。",
+    "さらに厄介なのは、本物のヘリウムが外から入る場合だ。周囲の空気にはヘリウムが約5.2 ppm含まれる。試料の気体のうち体積で1％が空気に置き換われば、それだけで約52 ppbのヘリウムが加わる。先ほどの1 W、1 Aの予想に近い。これは混入の大きさを知る計算であり、実際にそれだけ空気が入ったという証拠ではない。{m4}",
+    "## 採取した分も補充した分も数える",
+    "米国の研究機関SRIが行った実験の一つに、M4と呼ばれる電解槽の記録がある。2004年に米国エネルギー省へ提出された資料には、発熱の記録と、気体を四回採取して得たヘリウム濃度の推移が示されている。ここで使った重水素のボンベには、初めから0.34 ppmのヘリウムが含まれていた。{m4}",
+    "二度目の発熱のあとに採った最初の試料からは約1.56 ppmが検出された。気体を採れば、容器の中からはヘリウムも出ていく。圧力を保つために元のボンベから気体を足せば、ヘリウムは薄まるはずだ。ところが約六日後の試料では、濃度はむしろ上がっていたという。{m4}",
+    "著者らは、パラジウムに残っていたヘリウムが時間をかけて出てくる可能性を考えた。そこで電極の電位を変えて重水素を出し入れし、内部に残った気体を追い出そうとした。操作後に採取した試料の濃度は約2.08 ppmで、この電解槽で測ったうち最も高かった。{m4}",
+    "@heLedger",
+    "最終的な容器内の個数に、分析のために取り出した分と気体の入れ替えで失った分を足す。そこから初めにあった分と補充した気体が運び込んだ分を引く。外気からの出入りがなければ、これで実験中に気体側に加わったヘリウムの個数を見積もれる。濃度だけでなく、それぞれの時点の気体の量が必要になる。",
+    "著者らによれば、こうして求めた個数は、発熱量から予想した値に対して104±10％だった。一方、採取した試料が少なく、最も高い濃度でも大気中の半分に届かないことを、提出資料自体が弱点に挙げている。104％という値は、二つの濃度を比べるだけでは求められない。{m4 review}",
+    "例えば、一定の体積の容器から気体を半分抜き、ヘリウムを含まない気体で元の圧力に戻すと、温度が同じなら濃度は半分になる。取り出した試料の方には、初めにあった個数の半分が移っている。容器だけを見れば減少だが、採取容器まで含めれば総数は変わらない。試料を採る操作自体が、次の測定の初期条件を変えるのである。",
+    "最後に、熱とヘリウムの量がつり合わない場合を考えよう。計算の半分しかヘリウムが出なかったとき、半分は金属に残ったのか、発熱量を二倍に見積もったのか。この二つは、比を一つ求めただけでは区別できない。分析とは別に金属に残った量を測り、熱量計の校正も独立に確かめたい。",
+    "発熱の大きさや継続時間の違う実験を重ねると、さらに厳しい検証ができる。積算した熱量を横軸に、回収した原子の個数を縦軸にとる。熱がゼロの対照でどれだけ残り、熱が倍になると個数も倍になるか。原子一個当たりのエネルギーは、その直線の傾きの逆数として、仮定した値と比べられる測定量になる。"
+  ],
+  "en": [
+    "## A record of heat in a gas sample",
+    "A small vessel on a bench releases 1 W of heat beyond the electrical input. Suppose deuterium nuclei in a metal are joining in pairs to make helium, warming the vessel with the energy released. How much helium should there be after a day?",
+    "At room temperature and atmospheric pressure, about 0.9 µL, less than a drop of water. Yet that represents roughly 23 quadrillion atoms. Tracking those atoms would give us a way to test the origin of the heat independently of a thermometer.{tunl constants}",
+    "Some researchers have reported finding more helium in gas from electrolytic cells during periods of higher excess power. In 2025 Melvin Miles and Peter Hagelstein compared earlier measurements with helium concentrations predicted from electrolysis current and heat output.{miles m4}",
+    "The comparison leads to a surprising result: increasing the current can lower the concentration. What must the calorimetrist and gas analyst record to determine whether they are observing the same reaction? Start with the mass of a single nucleus.",
+    "## Energy available per reaction",
+    "A deuterium nucleus contains one proton and one neutron. Two together supply two protons and two neutrons, exactly the constituents of helium-4. The four counts protons and neutrons together. The nucleus alone is also called an alpha particle.{tunl}",
+    "Matching the numbers does not mean that two deuterons simply merge into helium-4. Familiar deuterium fusion overwhelmingly yields either a proton and a triton or a neutron and a helium-3 nucleus. Helium-3 is not the helium-4 we want to count here.{iaea doe}",
+    "Imagine two nuclei approaching at equal speeds with zero total momentum. If the only final particle were a helium nucleus it would have to remain stationary. If it shot away, nothing could carry the opposite momentum. What then would carry the energy released?",
+    "@heRecoil",
+    "In a known rare reaction a gamma ray accompanies helium-4. Light carries momentum, so the nucleus recoils in the opposite direction. The photon carries most of the energy. If it escapes the vessel that portion does not warm the vessel.{tunl doe}",
+    "The helium-4 hypothesis for excess heat instead assumes that nearly all the energy is measured as heat. How the metal accepts momentum and energy, and why this path would dominate the two familiar branches, still require explanation. We will derive a quantitative condition the hypothesis must meet.{m4 review}",
+    "Two neutral deuterium atoms together weigh about 4.02820 atomic mass units. A helium-4 atom weighs about 4.00260. Each side has two electrons, so apart from small electronic binding differences we can use atomic masses for the nuclear energy balance.{h he}",
+    "The difference is about 0.02560 atomic mass units. Multiplying by the speed of light squared gives about 23.85 MeV. This follows from masses without specifying palladium or titanium. Mass tables do not tell us how often the reaction occurs.{tunl constants}",
+    "## From a day of heat to an atom count",
+    "Each reaction releases about 3.82 trillionths of a joule, or 3.82 pJ. One watt means one joule every second. That requires about 262 billion reactions per second. With one helium atom per reaction the inventory must grow at the same rate.{constants tunl}",
+    "Let P be constant excess power, t the duration and Q the heat retained within the measurement boundary per reaction. Divide the accumulated heat by the heat per reaction to get the number N of helium atoms. Use watts, seconds and joules.",
+    "=heCount",
+    "For changing power, add the products of power and duration over short intervals. A single minute at 1 W supplies only one part in 1,440 of a day at 1 W. A gas sample corresponds to the integral over its entire collection period, not the instant of peak temperature.",
+    "@heDay",
+    "Dividing the day's atom count by the Avogadro constant gives about 38 nanomoles. As an ideal gas at 25 °C and one atmosphere this occupies about 0.9 µL. That is the volume of helium collected on its own, not a bubble we expect to see in the cell.{constants}",
+    "Now mix that helium into the equivalent of one litre of gas at the same temperature and pressure. Its volume fraction is about 0.92 parts per million, or ppm. In ten litres it would be about 0.092 ppm. The instrument reads a tenfold difference for the same atom count.",
+    "## Why doubling the current dilutes helium",
+    "In an open cell electrolysis continuously creates the carrier gas. Decomposing heavy water produces two deuterium molecules for each oxygen molecule. Four electrons pass through the external circuit for every such group of three molecules.",
+    "@heDilute",
+    "At 1 A the elementary charge gives about 6.24 × 10¹⁸ electrons per second. Three quarters of that, about 4.68 × 10¹⁸, is the number of gas molecules produced per second if all the current splits heavy water and there is no recombination before collection.{constants miles}",
+    "At 1 W we expected about 2.62 × 10¹¹ helium atoms per second. Dividing by the gas molecule rate gives about 56 parts per billion, or ppb. Raise the current to 2 A while holding excess power at 1 W and twice as much carrier gas halves the concentration to about 28 ppb.{miles constants}",
+    "Miles and Hagelstein give a concentration in ppb equal to 55.91 times excess watts divided by amperes. They report agreement in one measurement they considered particularly accurate and near agreement in two others. The 23.85 MeV in the calculation was an assumption, not a new measurement.{miles}",
+    "This equation cannot be transferred unchanged to a closed cell. If deuterium and oxygen recombine to form water, the gas inventory no longer grows in proportion to charge passed. Even in an open cell the denominator depends on whether oxygen accompanies the deuterium collected.",
+    "Consider variable operating conditions. Run at 1 A for an hour and then 2 A for another hour at a constant excess power of 1 W. Separate gas bags should contain about 56 and 28 ppb. Mixing them does not give the arithmetic mean of 42 ppb.",
+    "The second bag contains twice as much gas. Add 56 to twice 28 and divide by three to get about 37 ppb. Equivalently, use total heat and total charge over the same two hours. Both approaches match the heat integration period to gas collection.",
+    "## What does a signal at mass four count?",
+    "A mass spectrometer ionizes gas particles and separates them by mass-to-charge ratio. Unfortunately the sample is rich in a molecule with almost the same mass as helium-4: molecular deuterium from electrolysis.{h he spec}",
+    "Compare two deuterium atoms bound by electrons with a helium atom whose two protons and two neutrons share one nucleus. Remove one electron from each species and round the masses to integers. Both signals appear at four. The difference in nuclear binding gives the small mass gap of about 0.0256 calculated earlier.{h he}",
+    "@heMass",
+    "The mass divided by the separation is about 156. This indicates the resolving power needed to distinguish the masses. Exceeding that figure does not guarantee trace analysis. A large deuterium peak can hide a much smaller signal in its tail.{spec}",
+    "Prepare deuterium with and without a known helium addition. Test the analyser directly, then put samples through the full route from cell to sampling vessel, storage and measurement. Measuring recovery of the addition separately from the signal with no addition helps locate discrepancies.",
+    "Real helium entering from outside presents a harder problem. Ambient air contains about 5.2 ppm helium. Replacing one per cent of the sample volume with air would contribute about 52 ppb, close to our 1 W, 1 A prediction. This illustrates sensitivity to contamination, not evidence that this much air entered.{m4}",
+    "## Counting withdrawals and replacements",
+    "One experiment at SRI in the United States used a cell called M4. A document submitted to the US Department of Energy in 2004 shows heat records and four gas samples. Deuterium from the supply cylinder already contained 0.34 ppm helium.{m4}",
+    "The first sample after the second heat burst contained about 1.56 ppm. Sampling removed helium. Replacing the gas from the cylinder to maintain pressure should dilute what remained. Yet the authors reported a higher concentration about six days later.{m4}",
+    "They proposed that helium retained in the palladium emerged slowly. They varied electrode potential to cycle deuterium in and out and try to release trapped gas. The ensuing sample contained about 2.08 ppm, the highest concentration measured in this cell.{m4}",
+    "@heLedger",
+    "Start with the final inventory and add the atoms removed by sampling and purging. Subtract the initial inventory and the atoms supplied in replacement gas. With no atmospheric exchange this estimates the helium added to the gas phase during the run. We need gas quantities as well as concentrations at each stage.",
+    "The authors obtained 104 ± 10% of the amount predicted from the heat. Their submission also acknowledged the small sample count and a maximum concentration below half the atmospheric value. Dividing one concentration by another cannot yield that 104%.{m4 review}",
+    "For example, remove half the gas from a rigid vessel and restore its pressure with helium-free gas at the same temperature. The concentration halves. The sampling vessel now contains the other half of the original helium. The cell alone shows a decline, yet the combined count is unchanged. Sampling changes the initial conditions for the next measurement.",
+    "Now suppose the heat and helium do not balance. If we recover only half the predicted helium, did half remain in the metal or did we overestimate heat twofold? One ratio cannot distinguish these cases. Measure retained helium separately and check the calorimeter independently.",
+    "Runs of different power and duration offer a stronger test. Plot recovered atoms against integrated heat. What remains in zero-heat controls? Does doubling the heat double the count? The reciprocal slope gives an experimental energy per atom to compare with the assumed value."
+  ],
+  "sources": {
+    "miles": [
+      "https://doi.org/10.1016/j.jelechem.2024.118786",
+      "M. H. Miles & P. Hagelstein · Consistency of helium production with the excess power in the palladium-D₂O electrochemical system, J. Electroanal. Chem. (2025), 118786, abstract and highlights"
+    ],
+    "tunl": [
+      "https://nucldata.tunl.duke.edu/nucldata/HTML/A=4/04He_1992.shtml",
+      "TUNL · Energy Levels of Light Nuclei, A = 4 (1992TI02), reactions 1, 3 and 4"
+    ],
+    "iaea": [
+      "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1562_web.pdf#page=45",
+      "IAEA · Fusion Physics, Table 1.1, D–D reaction energies and approximate branching fractions"
+    ],
+    "constants": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, electron volt, elementary charge, Avogadro constant and molar gas constant"
+    ],
+    "h": [
+      "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=H",
+      "NIST · Atomic Weights and Isotopic Compositions for Hydrogen, deuterium"
+    ],
+    "he": [
+      "https://physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=He",
+      "NIST · Atomic Weights and Isotopic Compositions for Helium, helium-4"
+    ],
+    "spec": [
+      "https://www.sciencedirect.com/science/article/abs/pii/S0042207X19307584",
+      "Vacuum · Separation of helium and deuterium signals using different ionization energies, EAST measurements"
+    ],
+    "m4": [
+      "https://newenergytimes.com/v2/library/2004/2004Hagelstein-NewPhysicalEffects.pdf#page=7",
+      "P. L. Hagelstein et al. · New Physical Effects in Metal Deuterides, submission to DOE (2004), §3.1, pp. 7–10, cell M4 and Fig. 7"
+    ],
+    "review": [
+      "https://newenergytimes.com/v2/government/DOE2004/DOE-CF-Final-120104.pdf",
+      "US DOE · Report of the Review of Low Energy Nuclear Reactions (2004), charge elements 1 and 2, archived copy"
+    ],
+    "doe": [
+      "https://www.osti.gov/servlets/purl/5144772#page=29",
+      "US DOE, Energy Research Advisory Board (1989) · Cold Fusion, §B.1, The D + D Branching Ratios"
+    ]
+  },
+  "figures": {
+    "heRecoil": {
+      "kind": "diagram",
+      "title": [
+        "ガンマ線の放出と金属への熱移動",
+        "Radiation and the heat hypothesis"
+      ],
+      "caption": [
+        "上は既知のまれな反応。下の疑問符は、金属にエネルギーが渡る具体的な仕組みが未確定であることを示す。",
+        "Above: a known rare reaction. Below: how the metal could take up the energy remains unresolved."
+      ],
+      "refs": "tunl m4"
+    },
+    "heDay": {
+      "kind": "table",
+      "args": [
+        [
+          "時間|Duration",
+          "熱量（J）|Heat (J)",
+          "原子数|Atoms"
+        ],
+        [
+          [
+            "1 s",
+            "1",
+            "2.62 × 10¹¹"
+          ],
+          [
+            "1 h",
+            "3,600",
+            "9.42 × 10¹⁴"
+          ],
+          [
+            "24 h",
+            "86,400",
+            "2.26 × 10¹⁶"
+          ]
+        ]
+      ],
+      "title": [
+        "1 Wが続いた場合の必要な原子数",
+        "Helium required at a constant watt"
+      ],
+      "caption": [
+        "一回の反応で23.85 MeVの全量が熱になると仮定した計算。実測値ではない。",
+        "Calculated, not measured. Each reaction is assumed to deposit all 23.85 MeV as heat."
+      ],
+      "refs": "tunl constants"
+    },
+    "heDilute": {
+      "kind": "diagram",
+      "title": [
+        "電流と一緒に増える気体の量",
+        "More current means more carrier gas"
+      ],
+      "caption": [
+        "青は重水素、橙は酸素、紫はヘリウム。紫の一点は両方で同じ微量のヘリウムを表す。",
+        "Blue: deuterium. Orange: oxygen. Purple: trace helium, greatly exaggerated for visibility."
+      ],
+      "refs": "miles"
+    },
+    "heMass": {
+      "kind": "diagram",
+      "title": [
+        "質量の近い原子と分子",
+        "Similar masses, different bonds"
+      ],
+      "caption": [
+        "左は一つの原子核、右は二つの核を持つ分子。数値は中性粒子の概算質量。電子は省いた。",
+        "One nucleus on the left and two in a molecule on the right. Approximate neutral masses; electrons omitted."
+      ],
+      "refs": "h he"
+    },
+    "heLedger": {
+      "kind": "diagram",
+      "title": [
+        "採取のたびに動くヘリウム",
+        "Following helium through sampling"
+      ],
+      "caption": [
+        "容器を出入りする量に加え、金属に残る量と外から混入する量が収支に影響する。",
+        "Accounting must cover transfers, retention in the metal and contamination from outside."
+      ],
+      "refs": "m4"
+    }
+  }
+}
