@@ -968,5 +968,10 @@
     ["fig-euEtch","薬液で樹脂を削ると、傷の周囲の表面も少しずつ後退する。","The undamaged surface also recedes during etching."],
     ["fig-euPits","電極近くの穴は、比較に使ったアルファ粒子の跡より浅い。","Pits near the electrode were shallower than the reference alpha tracks."],
     ["section-7","粉末中の銅の起源を探るため、二種類の同位体の比を調べた。","Two copper isotopes helped trace the origin of the metal."]
+  ],
+  "cold-fusion/industrial-boiler": [
+    ["fig-boPaths","水素を燃やすボイラと、金属に取り込む方式では熱源が異なる。","A hydrogen burner and a hydrogen-loaded metal use different heat sources."],
+    ["fig-boScale","一本の目標出力を25倍すると、相当蒸発量は毎時約957 kgになる。","The combined target corresponds to about 957 kg/h of equivalent evaporation."],
+    ["fig-boSteam","同じ熱出力でも、給水温度と蒸気の圧力で蒸発量が変わる。","Steam production depends on feed temperature and pressure at a given power."]
   ]
 }

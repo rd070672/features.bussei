@@ -1,0 +1,261 @@
+{
+  "summary": [
+    "クリーンプラネットと三浦工業が目指す1トン級ボイラ。25本の発熱モジュールでどれだけの蒸気をつくれるか。",
+    "Clean Planet and Miura are developing an industrial boiler. How does a target of 24 kW per module translate into tonnes of steam?"
+  ],
+  "ja": [
+    "## 直径10センチの筒を25本並べる",
+    "直径10 cm、高さ120 cm。細長い金属の筒を25本集めれば、工場で使う1トン級のボイラの熱源になるという。一本の目標出力は24 kWだ。ところで、ボイラの大きさを表すこの1トンは、何の重さだろうか。{plan}",
+    "筒は、クリーンプラネットが開発する発熱モジュール「QHe IKAROS 24」である。2025年にプラズマ・核融合学会誌に掲載された開発計画の図には、重さが一本12 kgとある。25本でも300 kgだ。水を入れるタンクの容量が1トンという意味でもない。{plan}",
+    "ボイラの能力を比べるときに使うのは、一定の条件で水を一時間にどれだけ蒸気にできるかという量だ。熱源の側で示されたキロワットを、水を使う工場の側から見た毎時の蒸発量に換算してみると、二つの会社が開発する装置の規模と、まだ公表値からは分からない性能とが見えてくる。{guide miura}",
+    "@boBank",
+    "## 水素を燃やす機種と、金属に取り込む計画",
+    "三浦工業の資料には、水素を使うボイラが二通り登場する。一方は、バーナで水素を燃やし、水の流れる管を加熱するものだ。もう一方が、クリーンプラネットと共同で開発している量子水素エネルギー、略称QHeを利用する装置である。{product deal}",
+    "両者を見分けるには、水素の行き先を追うとよい。バーナに入った水素は、空気に含まれる酸素と反応して水蒸気になる。その際に出る熱で、管の中を流れる水を沸かす。燃焼でできた水蒸気と、工場で使うためにつくった水蒸気は、管の壁を隔てて別々の場所を流れる。{product}",
+    "@boPaths",
+    "クリーンプラネットが熱源として提案するのは、ニッケルや銅を使った材料に水素を取り込ませ、加熱して水素が移動する際に生じるとされる発熱だ。同社は、加熱に使った電力や通常の化学反応で見込む量を超える熱を取り出せると説明している。水素の燃焼熱を基準に設計するバーナとは、発熱の説明から異なる。{tech plan}",
+    "三浦工業は2019年5月にクリーンプラネットに出資し、2021年に両社は産業用ボイラの共同開発契約を結んだ。三浦工業の開発紹介には、反応器と熱交換器を一体化したモジュールをクリーンプラネットが試作し、それを組み込むボイラの開発を両社が続けるとある。{deal miura}",
+    "この仕事の分け方には、熱源の性能を評価するときにも意味がある。反応器の温度を何度まで上げられたか。熱交換器を通して水に毎秒どれだけの熱を渡せたか。ボイラ全体で、所定の圧力の蒸気を一日に何トン供給できたか。順にたどると、測る場所も量も変わっていく。",
+    "## 効率105％という数字の出所",
+    "三浦工業が2023年10月に発表した小型貫流蒸気ボイラの仕様には、効率105％という数字が載っている。100％を超えているのだから、これが新しい熱源の成績ではないかと思うかもしれない。ところが、型式がAN-2000BSのこの製品は、水素を燃やす方のボイラだ。{product}",
+    "その理由は、効率の横に添えられた三文字、LHVにある。日本語では低位発熱量という。水素を燃やしたときにできる水を、蒸気のまま外に出すと考えて燃料の発熱量を決める。水蒸気が液体に戻るときに放出する熱を含めない数値だ。液体の水になるまでの熱を含めた値を、高位発熱量という。{product water liquid}",
+    "標準状態で水素1モルを燃やし、生成物を25℃の水蒸気としたときの反応熱の大きさは約241.8 kJである。同じ温度の液体の水をつくると約285.8 kJになる。その差の約44 kJが、水蒸気を液体に戻す際に取り出せる熱に当たる。{water liquid}",
+    "@boCondense",
+    "この製品は、排ガスの熱を給水に移す熱交換器を備えている。冷たい給水で排ガスを冷やし、水蒸気の一部を凝縮させれば、低位発熱量に含めなかった熱まで利用できる。低位発熱量の105％は水素1モル当たり約254 kJだ。高位発熱量で割り直すと約88.8％になる。{product water liquid}",
+    "同じ装置でも、給水が温かいと排ガスを十分に冷やせず、回収できる熱は減りうる。三浦工業の仕様表の注には、燃焼負荷率100％、圧力0.49 MPa、給水温度15℃、給気温度35℃という条件が記されている。どの温度の水を入れても同じ効率になるわけではない。{product}",
+    "燃やす水素の量から計算した熱を分母にするこの効率は、金属に水素を出し入れするモジュールにはそのまま持ち込めない。投入した電気エネルギーに対してどれだけ熱が取り出せたかを問うなら、何に使った電気をどこまで含めたかを示す必要がある。",
+    "## 600キロワットを毎時の蒸発量に直す",
+    "冒頭の25本に戻ろう。一本が目標どおり熱を出せば、合計は24 kWの25倍で600 kWになる。これは一秒に600 kJ、一時間に216万kJの熱を出し続ける計算だ。ここではまず、すべての熱が水に渡ると仮定しておく。{plan}",
+    "大気圧で100℃に達した水を、同じ温度の蒸気に変えるには、1 kg当たり約2257 kJが必要になる。温度は上がらない。液体の中で近くに集まっていた分子を引き離し、気体として大きな体積を占められるようにするためにエネルギーが要る。これが蒸発潜熱だ。{guide}",
+    "この条件で一時間に蒸発させられる水の質量を相当蒸発量と呼ぶ。熱出力をP、相当蒸発量をGとすると、小型貫流ボイラー性能表示ガイドラインの換算式は次のように書き直せる。Pはキロワット、Gは毎時のキログラムで表す。3600は一時間の秒数だ。{guide}",
+    "=boRate",
+    "600 kWを代入した答えは、毎時約957 kg。1トン級という開発計画の表現と、ほぼつり合う。ちょうど毎時1000 kgにするには約627 kWを水に渡す必要があり、24 kWずつなら26本でわずかに足りず、27本目が要る。どちらも熱損失を見込む前の計算である。{plan guide}",
+    "@boScale",
+    "水素を燃やす先ほどの製品の相当蒸発量は毎時2000 kgで、同じ換算をすると約1254 kWだ。二つの数字を並べると、共同開発で狙うのがどのくらいの大きさの熱源かが分かる。ただし、一方は製品の仕様、他方は一本の開発目標を25倍した値である。{product plan guide}",
+    "## 工場の給水は沸騰寸前とは限らない",
+    "冬の工場で20℃の水をくみ上げているとしよう。これを蒸気にするなら、まず沸点まで温めなければならない。しかも、圧力を高くして蒸気を送る配管では、100℃に達しても水は沸騰しない。",
+    "例として、蒸気の圧力を真空を基準にした絶対圧で0.60 MPaとする。大気圧をゼロとして読む圧力計なら、およそ0.50 MPaを指す条件だ。米国国立標準技術研究所がまとめた蒸気表を開くと、この圧力で水が沸騰する温度は約158.8℃と分かる。{table}",
+    "水や蒸気の流れが運ぶエネルギーを計算するときには、比エンタルピーという量が便利だ。流体が内部に持つエネルギーに、圧力に逆らって流体を押し出す仕事に相当する分を加え、質量で割った量である。入口と出口の差を取れば、流れてきた水1 kgにどれだけ熱を渡したかを求められる。",
+    "ここでは、ボイラの中に水や熱がたまり続けず、入口と出口で流速や高さの差も無視できるとする。給水ポンプの後から蒸気の出口までを考え、その間に軸を回すような仕事の出入りはないとした。すると、出口の比エンタルピーから入口の値を引いた分だけ、熱が必要になる。",
+    "@boSteam",
+    "給水に使う20℃の水の比エンタルピーを、圧力による小さな違いを無視して約84 kJ/kgとする。0.60 MPaでちょうど沸騰し始める水は約670 kJ/kg、ちょうど全部が蒸気になったところでは約2756 kJ/kgだ。沸点までに約586 kJ/kg、その先の蒸発に約2086 kJ/kgを使う。{temp table}",
+    "合計は約2672 kJ/kgになる。先ほどの一時間当たり216万kJをこの量で割ると、つくれる蒸気は毎時約808 kgだ。相当蒸発量の957 kgより約150 kg少ない。この差は熱源の損失ではない。給水温度と蒸気の圧力を変えたことで、水1 kgに必要な熱が変わったのだ。{temp table guide}",
+    "工場で使った蒸気が冷えて水に戻ったとき、まだ熱いうちにボイラへ戻す理由もここにある。入口の水がすでに温かければ、沸点までの加熱に必要な熱が減り、同じ出力でつくれる蒸気の量が増える。",
+    "## 乾いた蒸気と水滴を含む蒸気",
+    "出口で圧力と温度を測っただけでは、渡した熱を決められない場合がある。沸騰しているやかんの中で液体と蒸気がほぼ同じ温度にあるように、配管の中でも液体の水と蒸気は同じ圧力、同じ温度で共存できる。{table}",
+    "全体の質量のうち、蒸気になっている部分の割合を乾き度という。乾き度が95％なら、出口を通る1 kgのうち50 gはまだ水滴だ。0.60 MPaでは、これをすべて蒸気にするために、さらに約104 kJの熱が要る。{table}",
+    "毎時800 kgの流れをすべて乾いた蒸気だと考えて計算すると、乾き度が実は95％だった場合、熱出力を約23 kWも多く見積もる。モジュール一本の目標出力とほぼ同じだ。これは誤差の大きさを考えるための仮定で、試作機で水滴が見つかったという話ではない。{plan table}",
+    "三浦工業の水素燃焼機の仕様には、乾き度99.5％以上とある。工場の側から見れば、水滴がどれだけ交じるかは、同じ質量の蒸気を受け取ったつもりでも、製品の加熱や乾燥に使える熱が変わるという問題になる。新しい熱源を使うボイラでも比べたい項目だ。{product}",
+    "## 一本の試作から25本の運転へ",
+    "クリーンプラネットは2026年12月16日、翌年春に開発拠点を新横浜に拡張移転し、発熱モジュールの量産に向けたパイロットラインを立ち上げる計画を発表した。ここで試作を繰り返し、安定した品質で継続して製造するための工程や管理方法を確立するという。{move}",
+    "同じ寸法の筒を25本つくることと、そのすべてが同じ熱出力を保つことは別の課題になる。たとえば水の通り道を並列に分けると、流れやすい枝に水が偏る。水が少ない枝では同じ量の熱を出しても壁の温度が上がりやすく、金属の中を水素が移動する速さまで変わるかもしれない。",
+    "このとき各部の温度だけを見ると、最も熱い筒を最もよく発熱する一本と取り違えかねない。それぞれの流路にどれだけ水が入り、どんな状態で出てきたかを測り、合流した後の蒸気が運ぶ熱と照らし合わせれば、熱源のばらつきと流量の偏りを切り分けやすくなる。",
+    "熱交換器で取り出せる割合も知りたい。仮に600 kWが反応器で出た熱で、その九割が水に移るなら、給水20℃、絶対圧0.60 MPaでつくれる乾いた蒸気は毎時約730 kgになる。逆に、24 kWという目標がすでに水に渡った後の熱を指すなら、同じ損失をもう一度差し引いてはいけない。{plan table temp}",
+    "一本当たりの熱の流れを面積で見ても、設計の難しさが分かる。直径10 cm、高さ120 cmの円筒の側面積は約0.38平方メートルだ。仮にその面だけを通して24 kWを外へ渡すなら、面積当たりの熱流は平均で約64 kW/m²になる。実際の伝熱面積は、内部にどんな形の流路や伝熱板を設けるかで変わる。これは外形寸法だけから得た目安だ。{plan}",
+    "入口と出口が同じでも、筒の一部に熱の流れが集中していれば、そこでだけ壁が高温になりやすい。流れに沿って何か所かで壁温を測ることは、モジュール全体の熱出力を知るためというより、運転を続けられる条件を探るために役に立つ。",
+    "一本を止めたときに残る24本でどれだけ供給を続けられるか。止めた一本を元の出力に戻すまでに、外からどれだけの電力量を供給するか。こうした運転記録があれば、反応器の温度が高かった時間と、工場が必要な蒸気を受け取れた時間を別々に数えられる。",
+    "25本で1トン級という数字には、熱源の設計目標をボイラの言葉に置き換えた意味がある。一方、共同開発契約や製造ラインの計画だけから、毎時1トンの蒸気を得たとは言えない。開発の進み具合を知るうえで決め手になるのは、給水と蒸気の条件を添えて、一時間ごとの供給量と、その間に外部から供給したエネルギーを並べた記録である。{miura move plan}"
+  ],
+  "en": [
+    "## Twenty-five cylinders, each ten centimetres across",
+    "Put together 25 metal cylinders, each 10 cm in diameter and 120 cm tall, and the proposed heat source could serve an industrial boiler in the one-tonne class. The target for each cylinder is 24 kW. But what weighs a tonne?{plan}",
+    "The cylinder is Clean Planet’s QHe IKAROS 24 heat module. A diagram published in the Journal of Plasma and Fusion Research in 2025 gives a mass of 12 kg per unit. Even 25 would weigh just 300 kg. Nor does the tonne refer to the capacity of a water tank.{plan}",
+    "A comparison of boilers asks how much water could be turned into steam in one hour under specified conditions. Converting kilowatts at the source into hourly evaporation at the factory reveals both the scale of the joint project and the performance figures still missing from the public record.{guide miura}",
+    "@boBank",
+    "## Burning hydrogen or loading it into metal",
+    "Miura describes two ways to use hydrogen in a boiler. One burns it in a burner to heat tubes carrying water. The other uses what the company calls Quantum Hydrogen Energy, or QHe, in a project with Clean Planet.{product deal}",
+    "Follow the hydrogen to tell them apart. Hydrogen entering the burner reacts with oxygen in air to form water vapour. The heat boils water in the tubes. Vapour produced by combustion and steam made for the factory travel on opposite sides of a tube wall.{product}",
+    "@boPaths",
+    "Clean Planet proposes loading materials containing nickel and copper with hydrogen and heating them. The company attributes heat generation to hydrogen moving through the material. It reports heat in excess of the electrical heating and what conventional chemistry could supply. That is a different claim from the heat of combustion on which a burner is designed.{tech plan}",
+    "Miura invested in Clean Planet in May 2019. In 2021 the companies signed an agreement to develop an industrial boiler. Miura describes Clean Planet prototyping a module that integrates a reactor and a heat exchanger, with joint development continuing on a boiler incorporating the module.{deal miura}",
+    "That division of work matters for performance testing. How hot did the reactor become? How much heat per second reached the water through the exchanger? How many tonnes of steam at the specified pressure did the whole boiler supply in a day? Each question needs a different measurement at a different place.",
+    "## Where the 105% efficiency comes from",
+    "A small once-through steam boiler announced by Miura in October 2023 lists an efficiency of 105%. Could a value above 100% be the result of the new heat source? In fact the model in question, AN-2000BS, burns hydrogen.{product}",
+    "The explanation lies in three letters beside the rating: LHV, or lower heating value. This convention assumes that water formed during combustion leaves as vapour. It excludes heat released when that vapour condenses. The higher heating value includes the heat recovered on forming liquid water.{product water liquid}",
+    "Under standard conditions, burning one mole of hydrogen to produce water vapour at 25 °C releases about 241.8 kJ. Forming liquid water at the same temperature releases about 285.8 kJ. The difference of about 44 kJ represents the heat available from condensing the vapour.{water liquid}",
+    "@boCondense",
+    "The boiler includes a heat exchanger that transfers heat from the exhaust to the incoming feedwater. Cold feedwater can cool the exhaust enough to condense some water vapour, recovering energy excluded from the lower heating value. At 105% of the lower value the useful heat is about 254 kJ per mole of hydrogen. Dividing by the higher value gives about 88.8%.{product water liquid}",
+    "Warmer feedwater may cool the exhaust less and reduce heat recovery. A footnote to Miura’s specification lists 100% firing load, 0.49 MPa pressure, 15 °C feedwater and 35 °C intake air. The efficiency need not hold at every inlet temperature.{product}",
+    "An efficiency defined against the heat of burning fuel cannot be transferred directly to a module that loads and releases hydrogen in metal. A comparison with electrical energy requires an account of which electrical loads were included.",
+    "## From 600 kilowatts to hourly evaporation",
+    "Return to the 25 cylinders. If each meets its target, their combined output is 25 times 24 kW, or 600 kW. That means 600 kJ every second, or 2.16 million kJ in an hour. First assume all of it reaches the water.{plan}",
+    "Turning a kilogram of water already at 100 °C into steam at the same temperature under atmospheric pressure takes about 2,257 kJ. The temperature does not rise. Energy goes into separating molecules close together in liquid water and allowing the gas to occupy a much larger volume. This is the latent heat of vaporisation.{guide}",
+    "The mass of water that could evaporate in an hour under these conditions is called equivalent evaporation. Rearranging the Japanese performance guideline for small once-through boilers gives the following expression, with heat output P in kilowatts and equivalent evaporation G in kilograms per hour. There are 3,600 seconds in an hour.{guide}",
+    "=boRate",
+    "At 600 kW the result is about 957 kg per hour, close to the proposed one-tonne class. Exactly 1,000 kg per hour would require about 627 kW delivered to the water. At 24 kW each, 26 modules fall just short and a 27th is needed. Neither calculation allows for heat losses.{plan guide}",
+    "@boScale",
+    "The hydrogen-fired product is rated at 2,000 kg per hour of equivalent evaporation, about 1,254 kW on the same basis. This gives a sense of the scale of the project. One figure is a product specification; the other multiplies a development target for a single unit by 25.{product plan guide}",
+    "## Feedwater may be far below boiling",
+    "Suppose a factory draws water at 20 °C in winter. It must first heat the water to its boiling point. And in pressurised steam lines, water does not necessarily boil at 100 °C.",
+    "Take a steam pressure of 0.60 MPa absolute, measured from vacuum. A gauge reading zero at atmospheric pressure would indicate about 0.50 MPa. Steam tables from the US National Institute of Standards and Technology give a boiling point of about 158.8 °C at this absolute pressure.{table}",
+    "Specific enthalpy is convenient for tracking energy carried by flowing water and steam. It adds to the internal energy of a fluid the work associated with pushing it along against pressure, then divides by mass. The change across a boiler can tell us the heat delivered per kilogram.",
+    "Assume there is no continuing accumulation of water or energy in the boiler and that changes in speed and elevation are negligible. Consider the section from just after the feed pump to the steam outlet, with no shaft work crossing that boundary. The required heat per kilogram is then the outlet specific enthalpy minus the inlet value.",
+    "@boSteam",
+    "Neglecting a small pressure correction, water at 20 °C has a specific enthalpy of about 84 kJ/kg. At 0.60 MPa the liquid at its boiling point has about 670 kJ/kg and the dry saturated vapour about 2,756 kJ/kg. Heating to boiling takes about 586 kJ/kg and evaporation another 2,086 kJ/kg.{temp table}",
+    "The total is about 2,672 kJ/kg. Dividing 2.16 million kJ per hour by this value gives about 808 kg of steam per hour, roughly 150 kg less than the equivalent evaporation of 957 kg. This difference is not a heat loss. The feed temperature and steam pressure have changed the energy required per kilogram.{temp table guide}",
+    "That is one reason to return condensate while it is still hot. Warmer incoming water needs less heat to reach boiling, so the same source can supply more steam.",
+    "## Dry steam or steam carrying droplets?",
+    "Outlet pressure and temperature do not always determine the heat delivered. Just as boiling water and the vapour above it in a kettle can have nearly the same temperature, liquid and vapour can coexist in a pipe at the same temperature and pressure.{table}",
+    "The fraction of the mass in the vapour phase is called steam quality or dryness fraction. At 95% quality, 50 g of every kilogram leaving the boiler is still liquid. At 0.60 MPa it takes another 104 kJ or so to evaporate it.{table}",
+    "If a flow of 800 kg per hour were treated as entirely dry when the actual quality was 95%, the inferred output would be too high by about 23 kW. That is almost the target for one module. This example illustrates sensitivity to moisture; it is not a report of droplets in the prototype.{plan table}",
+    "Miura specifies at least 99.5% quality for its hydrogen-fired model. For a factory the droplet fraction changes the heat available for processing or drying even at the same mass flow. It is a useful specification for a boiler using a new source too.{product}",
+    "## From one prototype to a bank of 25",
+    "On 16 December 2026 Clean Planet announced plans to move its development base to Shin-Yokohama the following spring and establish a pilot production line for heat modules. Repeated prototype builds would help establish manufacturing and quality control procedures for consistent production.{move}",
+    "Making 25 cylinders to the same dimensions is different from maintaining the same output in each. In parallel water circuits more flow goes to branches with less resistance. A branch receiving less water may run hotter at the wall for the same power, potentially changing the rate of hydrogen motion through the metal.",
+    "Looking only at temperatures could make the hottest cylinder seem the most productive. Measuring water flow and outlet conditions on each branch and comparing the sum with heat carried by the combined steam would help separate unequal flows from variations among heat sources.",
+    "Heat recovery matters too. Suppose 600 kW is released in the reactors and 90% reaches the water. At 20 °C feed temperature and 0.60 MPa absolute pressure this gives about 730 kg of dry steam per hour. If the 24 kW target already refers to heat delivered to water, deducting the same loss again would be wrong.{plan table temp}",
+    "Heat flow per unit area gives another perspective. A cylinder 10 cm across and 120 cm tall has a lateral area of about 0.38 square metres. Transferring 24 kW through that surface alone implies an average flux of about 64 kW/m². The real transfer area depends on internal passages and plates. This estimate uses only the outside dimensions.{plan}",
+    "Even with identical inlet and outlet conditions a concentration of heat flow in one region could produce a hot spot. Wall temperatures at several points along the flow help establish sustainable operating conditions rather than measure total module power.",
+    "How much steam can the other 24 units supply when one stops? How much external energy does it take to restore that unit to service? Operating records could distinguish hours at high reactor temperature from hours when the factory received the steam it required.",
+    "The one-tonne class is a useful translation of a target for 25 modules into boiler terminology. Neither a development agreement nor a pilot-line plan establishes delivery of a tonne of steam per hour. The most informative record would pair hourly steam delivery and feedwater and steam conditions with the external energy consumed over the same hours.{miura move plan}"
+  ],
+  "sources": {
+    "plan": [
+      "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2025/10/413cb8f715c49781e711d0084bafb67e-1.pdf#page=25",
+      "プラズマ・核融合学会誌 101（2025年9月）QHe IKAROS 24の開発計画、図1",
+      "Journal of Plasma and Fusion Research 101 (September 2025), QHe IKAROS 24 development targets, Fig. 1"
+    ],
+    "miura": [
+      "https://www.miuraz.co.jp/csr/environment/towards2050/06.html",
+      "三浦工業「量子水素エネルギー」共同開発の状況",
+      "Miura · Quantum Hydrogen Energy, status of joint development"
+    ],
+    "deal": [
+      "https://www.miuraz.co.jp/news/newsrelease/2021/1131.php",
+      "三浦工業・クリーンプラネット「量子水素エネルギーを利用した産業用ボイラの共同開発契約を締結」（2021年）",
+      "Miura and Clean Planet · Joint development agreement on industrial boilers (2021)"
+    ],
+    "tech": [
+      "https://www.cleanplanet.co.jp/technology/",
+      "クリーンプラネット「QHeの発熱現象とは？」エネルギー密度と長期発熱実験例",
+      "Clean Planet · QHe technology, specific energy and long-duration test"
+    ],
+    "move": [
+      "https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/12/20261216_Press-Release_Clean-Planet-expands-RD-lab-to-Shin-Yokohama_jp.pdf",
+      "クリーンプラネット「量子水素エネルギー（QHe）の開発拠点を新横浜に拡張移転」（2026年12月16日）",
+      "Clean Planet · Planned move to Shin-Yokohama and QHe pilot line, 16 December 2026"
+    ],
+    "product": [
+      "https://www.miuraz.co.jp/news/newsrelease/2023/1474.php",
+      "三浦工業「水素専焼小型貫流蒸気ボイラ AN-2000BS」（2023年10月25日）製品仕様、注2・6",
+      "Miura · AN-2000BS hydrogen-fired boiler, specifications and notes 2 and 6, 25 October 2023"
+    ],
+    "guide": [
+      "https://www.kanryu-boiler.jp/seinoguidelines2.pdf",
+      "小型貫流ボイラー性能表示ガイドライン（2017年）熱出力と相当蒸発量、式1",
+      "Japanese performance guidelines for small once-through boilers (2017), equation 1"
+    ],
+    "water": [
+      "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=1",
+      "NIST Chemistry WebBook · Water, gas-phase thermochemistry, CODATA review value"
+    ],
+    "liquid": [
+      "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2",
+      "NIST Chemistry WebBook · Water, condensed phase thermochemistry, CODATA review value"
+    ],
+    "table": [
+      "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab2.pdf#page=2",
+      "NISTIR 5078 · Saturation properties by pressure, Table 2, 0.60 MPa"
+    ],
+    "temp": [
+      "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf#page=1",
+      "NISTIR 5078 · Saturation properties by temperature, Table 1, 20 °C"
+    ]
+  },
+  "figures": {
+    "boBank": {
+      "kind": "diagram",
+      "title": [
+        "一本の目標と25本の合計",
+        "From one target to 25 modules"
+      ],
+      "caption": [
+        "右は円筒を上から見た配置例。25本すべてが目標どおりなら合計600 kWになる。",
+        "Illustrative top view. The sum reaches 600 kW only if all 25 meet the target."
+      ],
+      "refs": "plan"
+    },
+    "boPaths": {
+      "kind": "diagram",
+      "title": [
+        "水素と給水はどこへ行くか",
+        "Following hydrogen and water"
+      ],
+      "caption": [
+        "上は水素燃焼機、下は開発中の構想。橙は熱の移動、青緑は給水から蒸気への流れ。",
+        "Hydrogen combustion above and the proposed module below. Orange shows heat transfer and teal shows water flow."
+      ],
+      "refs": "product miura tech"
+    },
+    "boCondense": {
+      "kind": "diagram",
+      "title": [
+        "排ガスの水蒸気を給水で冷やす",
+        "Recovering heat from exhaust"
+      ],
+      "caption": [
+        "燃焼で生じた水蒸気が冷たい管の外で凝縮し、管の中の水が温まる。",
+        "Vapour from combustion condenses outside the cold tube and warms the water inside."
+      ],
+      "refs": "product liquid water"
+    },
+    "boScale": {
+      "kind": "table",
+      "args": [
+        [
+          "熱源|Source",
+          "kW",
+          "kg/h"
+        ],
+        [
+          [
+            "1本分|1 unit",
+            "24",
+            "38.3"
+          ],
+          [
+            "25本分|25 units",
+            "600",
+            "957"
+          ],
+          [
+            "26本分|26 units",
+            "624",
+            "995"
+          ],
+          [
+            "27本分|27 units",
+            "648",
+            "1,034"
+          ],
+          [
+            "AN-2000BS",
+            "1,254",
+            "2,000"
+          ]
+        ]
+      ],
+      "title": [
+        "熱出力を相当蒸発量に換算する",
+        "Converting power to equivalent evaporation"
+      ],
+      "caption": [
+        "熱はすべて水に渡ると仮定。最終行だけは燃焼機の仕様値から熱出力を逆算した。",
+        "All heat reaches water by assumption. Only the last row starts from the combustion boiler rating."
+      ],
+      "refs": "guide product plan"
+    },
+    "boSteam": {
+      "kind": "diagram",
+      "title": [
+        "沸騰までの加熱と、蒸発に使う熱",
+        "Heating to boiling and vaporising"
+      ],
+      "caption": [
+        "絶対圧0.60 MPaでの計算例。棒の長さは水1 kgが受け取る熱に比例する。",
+        "Example at 0.60 MPa absolute. Bar lengths scale with heat received per kilogram."
+      ],
+      "refs": "temp table"
+    }
+  }
+}

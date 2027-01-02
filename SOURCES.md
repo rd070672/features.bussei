@@ -2604,3 +2604,19 @@ Uₑ=100 eVの例は障壁透過の指数因子のみ。P(E)=exp[−√(986/E)]�
 - [C. P. Berlinguette et al. · Revisiting the cold case of cold fusion, Nature 570 (2019), pp. 45–51, Figs. 2–5](<https://www.nature.com/articles/s41586-019-1256-6>)
 
 EU掲載の自己報告を原著の図6・7と照合。穴は処理後の残存深さ、銅は元素比と同位体比を区別。溶解速度は説明用の仮定、同位体分率は再計算。
+
+## 第8回 第8章　QHeの産業用ボイラ開発（2027-01-02確認）
+
+- [プラズマ・核融合学会誌 101（2025年9月）QHe IKAROS 24の開発計画、図1](<https://www.cleanplanet.co.jp/cms/wp-content/uploads/2025/10/413cb8f715c49781e711d0084bafb67e-1.pdf#page=25>)
+- [三浦工業「量子水素エネルギー」共同開発の状況](<https://www.miuraz.co.jp/csr/environment/towards2050/06.html>)
+- [三浦工業・クリーンプラネット「量子水素エネルギーを利用した産業用ボイラの共同開発契約を締結」（2021年）](<https://www.miuraz.co.jp/news/newsrelease/2021/1131.php>)
+- [クリーンプラネット「QHeの発熱現象とは？」エネルギー密度と長期発熱実験例](<https://www.cleanplanet.co.jp/technology/>)
+- [クリーンプラネット「量子水素エネルギー（QHe）の開発拠点を新横浜に拡張移転」（2026年12月16日）](<https://www.cleanplanet.co.jp/cms/wp-content/uploads/2026/12/20261216_Press-Release_Clean-Planet-expands-RD-lab-to-Shin-Yokohama_jp.pdf>)
+- [三浦工業「水素専焼小型貫流蒸気ボイラ AN-2000BS」（2023年10月25日）製品仕様、注2・6](<https://www.miuraz.co.jp/news/newsrelease/2023/1474.php>)
+- [小型貫流ボイラー性能表示ガイドライン（2017年）熱出力と相当蒸発量、式1](<https://www.kanryu-boiler.jp/seinoguidelines2.pdf>)
+- [NIST Chemistry WebBook · Water, gas-phase thermochemistry, CODATA review value](<https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=1>)
+- [NIST Chemistry WebBook · Water, condensed phase thermochemistry, CODATA review value](<https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2>)
+- [NISTIR 5078 · Saturation properties by pressure, Table 2, 0.60 MPa](<https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab2.pdf#page=2>)
+- [NISTIR 5078 · Saturation properties by temperature, Table 1, 20 °C](<https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf#page=1>)
+
+モジュールの目標値と燃焼機の既存仕様を区別。相当蒸発量・乾き度・伝熱面積・高位換算は独自試算。

@@ -2627,7 +2627,33 @@ function euCell(c){
  return arrow(215+(j?48:-48),164,215+(j?150:-150),164,sea)+dot(x-18,135,6,sea)+dot(x+18,135,6,sea)+line(x-18,135,x+18,135,sea,2)+label(x,120,'ΔT',sea)})+
  label(215,257,c('断熱材','Insulation'))+label(215,299,c('外側は恒温水槽','Constant-temperature bath'),sea)
 }
+function boBank(c){
+ return label(91,30,c('目標出力','Target'))+box(72,55,38,167,navy,10)+box(80,61,5,148,sea)+line(60,57,60,221,navy,1)+label(32,144,'1.2 m',navy,14)+label(91,249,'24 kW',warm,19)+arrow(131,133,191,133,sea)+label(159,115,'× 25')+
+ label(307,30,c('25本の配置例','Possible layout'))+series(25,j=>{const x=237+j%5*35,y=67+35*Math.floor(j/5);return dot(x,y,15,navy)+dot(x,y,9,warm)+dot(x,y,5,'white')})+label(307,249,'600 kW',warm,19)
+}
+function boPaths(c){
+ return series(2,j=>{const y=61+155*j
+ return label(215,y-34,j?c('発熱モジュール','Heat module'):c('水素バーナ','Hydrogen burner'))+
+ label(52,y+5,j?'H₂':'H₂ + O₂')+arrow(97,y,133,y,navy)+box(139,y-19,152,38,pale)+label(215,y+6,j?'Ni / Cu':c('燃焼','Flame'),warm)+
+ (j?'':arrow(295,y,339,y)+label(376,y+6,'H₂O'))+
+ series(3,k=>arrow(177+k*38,y+21,177+k*38,y+54,warm))+
+ label(65,y+77,c('給水','Water'),sea)+box(133,y+55,162,30,sea)+arrow(101,y+70,131,y+70,sea)+arrow(297,y+70,336,y+70,sea)+label(374,y+76,c('蒸気','Steam'),sea)+label(215,y+76,c('熱交換','Heat transfer'),'white')})
+}
+function boCondense(c){
+ return label(215,27,c('水蒸気を含む排ガス','Moist exhaust'))+arrow(378,54,55,54,navy)+
+ series(7,j=>dot(99+j*39,84+(j%2)*9,6,sea))+box(49,136,332,60,navy,0)+box(49,145,332,42,pale,0)+arrow(21,166,408,166,sea,4)+
+ series(4,j=>dot(111+j*61,129,8,sea)+arrow(131+j*61,104,131+j*61,158,warm))+
+ label(84,221,c('冷たい給水','Cold water'),sea)+label(332,221,c('予熱された水','Warm water'),warm)
+}
+function boSteam(c){
+ return label(69,27,'20 °C')+label(215,27,'158.8 °C')+label(359,27,'158.8 °C')+
+ series(3,j=>{const x=16+145*j;return box(x,50,108,100,pale)+box(x,150-[91,72,0][j],108,[91,72,0][j],sea,0)+(j===1?series(6,k=>dot(x+19+35*(k%3),94+28*Math.floor(k/3),6,'white')):'')+(j===2?series(10,k=>dot(x+13+k%4*26,64+Math.floor(k/4)*32,5,sea)):'')+
+ label(x+54,177,[c('給水','Feed'),c('沸騰開始','Boiling starts'),c('乾き蒸気','Dry steam')][j])})+
+ arrow(128,100,157,100,warm)+arrow(273,100,302,100,warm)+box(20,203,86,38,navy,0)+box(106,203,304,38,warm,0)+label(63,228,'586','white')+label(258,228,'2,086','white')+label(215,270,'586 + 2,086 = 2,672 kJ/kg')
+}
 const views={
+ boBank:[boBank,270],boPaths:[boPaths,317],boCondense:[boCondense,245],boSteam:[boSteam,288],
+
  euEtch:[euEtch,284],euPits:[euPits,282],euJet:[euJet,263],euCell:[euCell,318],
 
  aeTwin:[aeTwin,260],aeCycle:[aeCycle,298],aeNear:[aeNear,306],
