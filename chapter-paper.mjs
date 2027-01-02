@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ metPower:i('P')+eq+i('H')+plus+frac(i('d')+i('U'),i('d')+i('t')),metUnc:sq(i('u')+br(i('D')))+eq+sq(sub('u','in'))+plus+sq(sub('u','out')),
+
  heCount:i('N')+eq+frac(i('P')+i('t'),i('Q')),
 
  heatRatio:i('R')+eq+frac(sub('P','out'),sub('P','in')),

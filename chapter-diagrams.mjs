@@ -2773,7 +2773,30 @@ function heLedger(c){
  return box(131,70,168,153,pale)+box(145,164,140,49,navy)+label(215,194,c('金属','Metal'),'white')+label(215,108,c('容器内の気体','Cell gas'))+
  arrow(215,158,215,121,purple)+arrow(25,110,124,110,sea)+label(70,89,c('補充','Refill'),sea)+arrow(304,110,400,110,warm)+label(360,90,c('採取','Sample'),warm)+arrow(304,185,400,185,warm)+label(360,163,c('排気','Purge'),warm)+label(213,23,c('外気の混入？','Air ingress?'))+arrow(215,32,215,66)
 }
+function metBottle(c){
+ return box(18,15,394,250,navy)+box(32,29,366,222,pale)+box(60,63,169,166,'white')+box(60,142,169,87,'#b3e8e8',0)+box(60,49,169,18,sea)+
+ box(102,196,84,17,warm)+label(145,188,'10 Ω')+arrow(87,161,87,84,warm)+arrow(204,84,204,161,sea)+label(146,114,c('水蒸気','Vapour'))+
+ label(302,70,c('空気','Air'))+arrow(233,164,390,164,warm)+label(311,144,c('熱の流れ','Heat flow'),warm)+label(311,213,c('センサー','Sensor'))+arrow(354,207,398,207)
+}
+function metClock(c){
+ return box(15,72,15,54,warm,0)+box(30,72,185,54,navy,0)+box(215,72,200,54,sea,0)+label(120,105,c('校正','Calibration'),'white')+label(315,105,c('検証','Validation'),'white')+
+ label(95,29,c('安定を待つ','Settling'))+arrow(66,37,23,67,warm)+label(31,151,'3 h')+label(215,151,'40 h')+label(396,151,'80 h')+
+ arrow(125,161,125,192)+arrow(125,192,308,192)+label(217,179,c('係数を固定','Fixed model'))+label(309,216,c('入力を推定','Infer input'))
+}
+function metSpan(c){
+ const x=v=>181+v*113
+ return line(x(0),18,x(0),223,navy,1.8,guide)+series(3,j=>{const y=46+j*65,m=[1,.1,.9][j],d=j===2?1.02:.72,col=j===2?purple:sea
+ return label(55,y+6,[c('初日','Day 1'),c('二日目','Day 2'),c('日ごとの差','Difference')][j])+line(x(m-d),y,x(m+d),y,col,3)+dot(x(m),y,7,col)+series(2,k=>line(x(m+(2*k-1)*d),y-8,x(m+(2*k-1)*d),y+8,col,2))})+
+ line(94,221,414,221)+series(3,k=>label(x(k),246,k+' W'))
+}
+function metBlind(c){
+ return box(108,76,214,129,pale)+box(127,101,176,44,navy)+label(215,130,c('試料','Sample'),'white')+box(141,151,148,24,warm)+
+ label(77,32,c('第三者','Third party'),warm)+line(70,43,70,163,warm,3)+arrow(70,163,140,163,warm)+label(347,32,c('測定者','Analyst'))+
+ dot(283,88,6,sea)+line(283,88,361,88,sea,3)+arrow(361,88,361,44,sea)+arrow(215,244,215,180)+label(215,266,c('通常の加熱','Main heater'))+label(69,190,c('追加電力','Extra power'),warm)
+}
 const views={
+ metBottle:[metBottle,280],metClock:[metClock,235],metSpan:[metSpan,263],metBlind:[metBlind,282],
+
  heRecoil:[heRecoil,287],heDilute:[heDilute,293],heMass:[heMass,270],heLedger:[heLedger,245],
 
  calFoam:[calFoam,263],calBar:[calBar,295],calLag:[calLag,260],calPeak:[calPeak,279],

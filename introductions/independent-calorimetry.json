@@ -1,0 +1,234 @@
+{
+  "summary": [
+    "金属から出た1 Wの熱を、別の研究室でも見つけられるか。発熱の時刻と大きさを伏せて、測定の精度を試す。",
+    "Could another laboratory find a watt of heat? A hidden heater tests the ability to recover a signal of known size and duration."
+  ],
+  "ja": [
+    "## 先に答えのある試験をする",
+    "二つの研究室に、同じ金属片を調べてもらう。一方は、電気ヒーターに10 Wを供給すると、容器から11 Wの熱が出ると言う。もう一方は、入力と出力が測定の不確かさの範囲で一致したと言う。差し引き1 Wの熱を、二つ目の研究室は見落としたのだろうか。",
+    "最初に両方の研究室に渡したいのは、もう一枚の金属片ではない。外から電力を加えて、好きなときに正確に1 Wだけ発熱させられる小さなヒーターである。ヒーターをいつ動かしたかは、測定を担当する人には知らせない。知らされなくても、熱が何時にどれだけ出たかを当てられるだろうか。",
+    "これなら、常温核融合が起こるかどうかについて二つの研究室の見解が違っても、答え合わせができる。両方がヒーターの発熱を見つけられたのに金属片の結果が分かれたとすれば、今度は金属片を取り付けてからの違いを調べればよい。",
+    "この例でいう1 Wには、もう一つ条件を付けておこう。発熱は一時間続くものとする。一時間にわたる1 Wと、十秒間だけの360 Wは、どちらも合計で3600 Jの熱になる。しかし、ゆっくり応答する熱量計で、後者の十秒間を正確に特定するのは難しい。検出したい熱の大きさだけでなく、何分続く熱を見つけたいのかを決めて初めて、試験の合否を判断できる。",
+    "この試験を組み立てるための手掛かりが、水を少し入れたプラスチックの瓶を八十時間温めた実験にある。目的は核反応を探すことではない。出入りする熱があらかじめわかっている系で、温度の測定から元の発熱をどれだけ正確に復元できるかを確かめた研究である。{experiment paper}",
+    "## 水と空気は同時には温まらない",
+    "ブリティッシュコロンビア大学などの研究者らが使った瓶には、約50 mLの脱イオン水と、電気抵抗が10 Ωのヒーターが入っていた。白金の抵抗が温度で変わる性質を利用した温度計を、水中と水面の上の空間に一本ずつ取り付け、ふたを閉じる。瓶の外側には、空気を循環させるファンがある。{experiment}",
+    "ヒーターの電力を上げる。初めに熱を受け取るのは水である。水から瓶の壁に熱が伝わるほかに、水面から蒸発した水がふたの裏や壁で液体に戻るときにも熱が移動する。さらに瓶の外の空気を経由して、温度を一定に保った熱量計の壁へ熱が流れる。{experiment}",
+    "@metBottle",
+    "ヒーターの電力を上げた瞬間、壁を通り抜ける熱が同じだけ増えるわけではない。水の温度が上がっている間は、水にエネルギーがたまっている。50 gの水を1度温めるには約210 Jが必要だ。仮に1 Wの熱がすべて水に残れば、1度温まるまでに三分半かかる。{water}",
+    "反対に、電源を切った直後も、瓶は周りより温かい。水が冷えている間も壁には熱が届く。壁を通る熱だけからヒーターの電力を当てようとすると、電源を入れた直後には小さすぎ、切った直後には大きすぎる答えを出してしまう。電力を変える回数が増えるほど、このずれが繰り返し現れる。",
+    "そこで研究者らは、水、水面上の気体、瓶の周囲の空気を、別々に熱をためる場所として扱った。それぞれが何度温まり、その間にどれほど熱を受け渡したかを計算する。瓶を囲むセンサーは、壁の内外に温度差があると電圧を生じる。ゼーベック効果と呼ばれるこの性質を使えば、壁を通る熱の流れも調べられる。{experiment}",
+    "装置全体が受け取った電力をP、壁から逃げる熱を単位時間当たりH、内部にたまったエネルギーをUとする。外との物質の出入りや機械的な仕事がなければ、電力は次のように復元できる。最後の項は、エネルギーが時間とともに増える速さである。",
+    "=metPower",
+    "水が冷えると最後の項は負になる。壁から熱が出ていても、内部のエネルギーがちょうど同じ速さで減っていれば、式の右辺はゼロになる。ほかに熱源がなければ、電源を切ったことが熱の流れからもわかる。実際の装置では、測りたいヒーターのほか、ファンにも運転中ずっと約0.16 Wの電力が供給されていた。この分を別に測っておく必要がある。{experiment}",
+    "## 八十時間のうち、後半を残す",
+    "水温が何度変われば、瓶とその周囲を含めてどれだけの熱がたまったことになるのか。温度計をどこに置いたかで、同じ水でも応答は少しずつ違う。そこで、既知の電力をいろいろな長さの時間だけ与え、記録された温度や電圧の変化をよく再現するように、計算に必要な係数を決める。{paper experiment}",
+    "この方法には落とし穴がある。係数を調節するのに使った記録についてだけ、温度から元の電力に戻せたとしても、まだ一度も見ていない発熱を測れるとは限らない。校正に使う記録と、測定の成否を判定する記録を分ける必要がある。",
+    "@metClock",
+    "研究者らは最初の三時間を装置が落ち着くまでの時間とし、そこから四十時間目までを校正に使った。最後の四十時間の記録は検証用に残した。校正では最大5 Wまで電力を変え、検証はそれより狭い範囲で行った。初めから、装置を使いたい範囲を0〜4 Wに決めていたからである。{experiment}",
+    "この順番にも意味がある。例えば、1 Wと2 Wで校正した装置を、いきなり10 Wで使ったとする。液温が上がると蒸発する水の量が増え、水蒸気が運ぶ熱の割合も変わる。低い温度でうまくいった計算が、高い温度でも同じ精度を保つという保証はない。{experiment}",
+    "後半の四十時間に与えた電気エネルギーは、実測で229.543 kJだった。研究者らは、同じ温度と電圧の記録を三種類の計算法で読み解いた。瞬間ごとの電力をどれほど当てられたかと、四十時間分のエネルギーがどこまで合ったかを並べてみよう。{experiment}",
+    "@metRms",
+    "最初の計算では、二つの場所の温度差が二倍になれば、移動する熱も二倍になるとした。次の計算では、水の蒸発と凝縮による熱の移り方が温度によって変わることを取り入れた。三つ目ではさらに、瓶の周囲の一点で測った空気の温度の代わりに、壁に並べたセンサーの電圧を使った。{experiment}",
+    "表の電力の列は、各時刻で推定が外れた分を二乗して平均し、平方根をとったものだ。正負のずれが打ち消し合わないようにして、ずれの大きさを表す。最初の方法では約0.25 Wだった値が、最後の方法では約0.16 Wになった。熱の通り道をどう表すかで、推定の精度が変わった。{experiment}",
+    "一方、最後の方法で積算したエネルギーは229.586 kJで、実測との差は約0.02％にすぎない。短い時間に大きく外れても、温まるときと冷えるときに逆向きに外れれば、長時間の合計はよく合う。四十時間の積算が0.02％の差だったからといって、一秒間の発熱も0.02％まで区別できるわけではない。{experiment}",
+    "## 差し引いた1 Wの不確かさ",
+    "最初の金属片に戻ろう。入力10 Wに対して出力11 W。この二つの数値に、どれくらいの幅があるかを考える。ここからは瓶の実験の成績ではなく、追試を設計するための仮想例である。",
+    "入力を測る電力計について、校正や繰り返し測定から見積もった標準不確かさを0.20 W、熱出力については0.30 Wとする。標準不確かさとは、測定結果につきまとう不確かさを標準偏差に相当する大きさで表したものだ。最大でもこの値しかずれないという意味ではない。{combine}",
+    "二つの測定のずれに相関がないとき、差の標準不確かさは、二つをそれぞれ二乗して足し、その平方根をとって求める。電力の差をDとし、入力と出力の標準不確かさを添字inとoutで区別しよう。{combine}",
+    "=metUnc",
+    "計算すると約0.36 Wになる。正規分布で近似でき、標準不確かさを十分よく見積もれているなら、二倍の約0.72 Wを使うと、およそ95％に相当する範囲を示せる。今回の差は1 Wなので、下端は約0.28 W、上端は約1.72 Wになる。{coverage}",
+    "@metSpan",
+    "では、同じ装置で別の日に発熱が見えなかったらどうするか。二日目の結果が0.10 Wで標準不確かさが0.36 Wだったとする。二倍の幅をとった範囲に、今度はゼロが入る。しかし、片方がゼロを含み、片方が含まなかったというだけでは、二日間の結果が互いに矛盾しているとは言えない。",
+    "比べたいのは二日間の差、すなわち0.90 Wだ。仮に日ごとの結果が独立なら、この差の標準不確かさは0.36 Wの約1.41倍、すなわち約0.51 Wになる。二倍の幅をとると約1.02 Wだ。日ごとの差をこの幅で表すとゼロを含む。別々にゼロと比べるのと、両者を直接比べるのとでは、答えが違う。{combine coverage}",
+    "しかも、同じ電力計を使い続けていれば、校正値のずれは翌日にも引き継がれる。例えば、二日間とも出力を一律に0.2 W大きく読むなら、二日間の差をとるとその分は消えるが、各日の発熱量には残る。何を共通に使ったかによって、差の不確かさの計算には相関を表す項が必要になる。{combine}",
+    "## 一時間の記録は何回分の測定か",
+    "一秒ごとに温度を記録すれば、一時間で三千六百点が得られる。これを三千六百回の独立な実験とみなすと、平均の不確かさは一回分の六十分の一に減る計算になる。だが、瓶の実験で温度が大きく変わるのにかかる時間の目安は約三時間だった。一秒前に温かかった水は、次の一秒にも温かい。{experiment days}",
+    "同じ日に同じ取り付けのまま読みを繰り返せば、電気的な雑音の大きさは調べられる。いったん試料を外し、翌日に取り付け直せば、接触の違いや周囲の温度の影響も入る。さらに、別の日に作った金属片に替えれば、試料の製造による違いも入ってくる。これらは一秒ごとの記録をどれだけ増やしてもわからない。{days defs}",
+    "試料に水素を入れたり出したりする場合は、もう一つ時間の問題がある。水素を吸収して熱を出したところまでで測定を終えれば、元の状態に戻すための熱は記録に入らない。加熱前後で同じ温度になったからといって、金属の中の水素まで元の量に戻ったとは限らない。{run}",
+    "最初の追試では、試料の取り付けから、ガスの導入、加熱、排気、冷却までを一回の単位にしたい。途中で電源が切れた場合に記録をどこまで使うかも先に決める。一回の中でいちばん都合のよい一時間を探してから、そこだけを別の研究室の一時間と比べるのは避けたい。",
+    "## 答えを伏せたまま研究室をまたぐ",
+    "冒頭のヒーターを使った試験なら、試料と同じ場所に電気抵抗を埋め込み、電力を供給する配線も毎回同じように取り付ける。電流を流さない回にも線を残すのは、金属の線そのものが熱を運ぶからだ。ヒーターを動かした回だけ熱の逃げ方まで変わってしまっては困る。",
+    "@metBlind",
+    "例えば、第三者が追加の発熱をゼロ、0.5 W、1 Wの三通りから選び、順番を無作為に決める。ヒーターに供給した実際の電力は、別の電力計で記録する。解析する人に渡すのは、通常の加熱電力と温度や熱流の記録だけだ。追加電力の配線が熱量計の外で消費した分は、答えに含めない。",
+    "測定側は、いつからいつまでに何ジュールの熱が加わったか、不確かさとともに提出する。結果を固定してから割り当てを明かす。1 Wを見つけられた回数と同時に、ゼロの回に誤って発熱があったと答えた回数も調べる。実際より毎回0.3 W大きく答える装置なら、ゼロの回にもその癖が出る。",
+    "次に、同じ製造ロットから切り出した金属片を両方の研究室に配る。片方の研究室から装置ごと借りて同じ手順を繰り返す段階と、もう片方が自作した異なる原理の熱量計で確かめる段階を分ける。前者は操作の違いを、後者は装置に共通する見落としを探すのに向いている。{defs cal}",
+    "最後には、金属片を作るところから別の研究室で行う。ここで差が消えたら、表面処理や水素の取り込み量の違いを測る理由ができる。最初から装置も試料も解析方法も変えてしまうと、結果が食い違ったときに何を調べ直せばよいかがわからない。",
+    "ヒーターの試験に合格しても、金属が核反応で熱を出した証明にはならない。確かめたのは、ある場所である時間だけ出た既知の熱を見つけられることだ。金属からも同じ熱が繰り返し得られたら、その起源を示す生成物の測定と、同じ金属でいつまで熱を取り出せるかという、二つの問いが残る。"
+  ],
+  "en": [
+    "## A test with a known answer",
+    "Two laboratories examine the same metal sample. One reports that supplying 10 W to an electric heater produces 11 W of heat leaving the vessel. The other finds agreement between input and output within uncertainty. Did the second laboratory miss a watt?",
+    "The first item I would send both laboratories is not another metal sample. It is a small auxiliary heater capable of releasing an accurately measured watt on demand. Without knowing when it was switched on, could the analysts determine when and how much heat appeared?",
+    "The laboratories can agree on the answer even if they disagree about cold fusion. If both recover the heater signal but disagree on the metal, we can investigate differences introduced when installing and operating the sample.",
+    "Specify one more condition: the watt lasts an hour. One watt for an hour and 360 W for ten seconds both deliver 3,600 J. A slow calorimeter might struggle to identify those ten seconds. A pass criterion needs the duration of the signal as well as its size.",
+    "An experiment heating a plastic bottle partially filled with water for eighty hours offers a starting point. It was not a search for nuclear reactions. It tested how accurately temperature measurements could reconstruct heat generation in a system with known inputs.{experiment paper}",
+    "## Water and air warm at different rates",
+    "Researchers from the University of British Columbia and collaborators used about 50 mL of deionized water and a 10 Ω heater. Platinum resistance thermometers monitored the water and the headspace in the sealed bottle. A fan circulated air outside.{experiment}",
+    "Turn up the heater. Water receives heat first. Besides conduction to the bottle wall, evaporation from the surface and condensation on the lid and walls transport heat. Heat then passes through the surrounding air to the temperature-controlled calorimeter walls.{experiment}",
+    "@metBottle",
+    "Heat flow through the walls does not increase instantly with heater power. The warming water stores energy. Raising 50 g of water by one degree requires about 210 J. If a watt stayed entirely in the water it would take three and a half minutes to warm by one degree.{water}",
+    "Conversely the bottle is still warm just after switch-off. Heat continues to reach the wall as the water cools. Using wall heat flow alone would underestimate heater power just after switch-on and overestimate it after switch-off. Each power change repeats the error.",
+    "The researchers modelled the water, headspace gas and surrounding air as separate thermal stores. How much did each warm, and what heat did they exchange? Sensors enclosing the bottle developed a voltage across a temperature difference. This Seebeck effect also allowed them to monitor heat flow through the wall.{experiment}",
+    "Let P be the power supplied to the apparatus, H the rate of heat loss through the wall and U the stored energy. With no material exchange or external mechanical work we can reconstruct power as follows. The final term is the rate of increase of stored energy.",
+    "=metPower",
+    "As the water cools the last term is negative. If stored energy falls as fast as heat escapes, the sum correctly gives zero external power. In the actual instrument the fan also consumed about 0.16 W throughout the run. It needed its own measurement.{experiment}",
+    "## Saving half the record for a test",
+    "How much energy does a change in water temperature represent for the entire apparatus? Even the response in water depends on sensor position. The researchers applied known powers for different durations and fitted coefficients to the resulting temperatures and voltages.{paper experiment}",
+    "There is a catch. Reconstructing power from the very records used to tune the coefficients does not establish performance on an unfamiliar heat source. Calibration and evaluation need separate records.",
+    "@metClock",
+    "The first three hours allowed settling. Calibration ran from hour three to hour forty. The final forty hours were reserved for validation. Calibration pulses reached 5 W, covering a wider range than the intended measurement range of 0 to 4 W.{experiment}",
+    "The order matters. Imagine calibrating at 1 and 2 W and then measuring at 10 W. As water warms, increased evaporation changes the fraction of heat carried by vapour. A calculation that works at low temperature need not remain as accurate at higher temperatures.{experiment}",
+    "Measured electrical input over the final forty hours was 229.543 kJ. The team interpreted the same temperature and voltage records in three ways. Compare reconstruction of instantaneous power with agreement in integrated energy.{experiment}",
+    "@metRms",
+    "The first model doubled heat flow whenever a temperature difference doubled. The second allowed for the temperature dependence of evaporation and condensation. The third also replaced a local air temperature reading with voltage from an array of sensors around the walls.{experiment}",
+    "The power column gives the square root of the mean squared discrepancy at individual times. This avoids cancellation between positive and negative errors. The value fell from about 0.25 W to about 0.16 W. How the model represents heat transfer makes a measurable difference.{experiment}",
+    "Yet the last method inferred 229.586 kJ in total, only about 0.02% from the measurement. Large short-term discrepancies can cancel between warming and cooling. Agreement to 0.02% over forty hours does not establish that resolution for one second.{experiment}",
+    "## The uncertainty of a one-watt difference",
+    "Return to the metal sample: 10 W in, 11 W out. How uncertain are those numbers? The following is a hypothetical replication design, not the performance of the bottle experiment.",
+    "Suppose calibration and repeated measurements give standard uncertainties of 0.20 W for electrical input and 0.30 W for thermal output. Standard uncertainty expresses uncertainty on the scale of a standard deviation. It is not a maximum possible error.{combine}",
+    "For uncorrelated estimates the standard uncertainty of the difference is the square root of the sum of their squared standard uncertainties. Denote the difference by D and distinguish input and output by subscripts in and out.{combine}",
+    "=metUnc",
+    "This gives about 0.36 W. For an approximately normal distribution and a reliable standard uncertainty, doubling that to about 0.72 W gives roughly 95% coverage. Around our difference of one watt this extends from about 0.28 to 1.72 W.{coverage}",
+    "@metSpan",
+    "Now suppose the same apparatus gives 0.10 W with a standard uncertainty of 0.36 W on another day. This interval includes zero. One interval including zero and one excluding it do not by themselves establish a disagreement between days.",
+    "Compare the days directly. Their difference is 0.90 W. If the two estimates are independent its standard uncertainty is about 1.41 times 0.36 W, or 0.51 W. Doubling gives about 1.02 W. This interval for the difference includes zero. Two separate comparisons with zero answer a different question.{combine coverage}",
+    "A shared power meter can carry the same calibration offset into the next day. If both output readings are 0.2 W too high, the offset cancels between days but remains in each day's result. Shared components can require covariance terms in the calculation.{combine}",
+    "## How many measurements are in an hour?",
+    "Sampling once a second gives 3,600 readings in an hour. Treating these as independent trials would reduce uncertainty in the mean by a factor of sixty. But the bottle apparatus had a thermal time constant of about three hours. Water that was warm a second ago is still warm now.{experiment days}",
+    "Repeated readings without remounting on a single day reveal electrical noise. Remounting the next day adds contact and environmental differences. Substituting metal manufactured on another day probes fabrication variability. More readings per second cannot reveal these effects.{days defs}",
+    "Hydrogen cycling introduces a further timing problem. Stopping after heat is released on absorption misses energy required for restoration. A return to the original temperature does not imply a return to the original hydrogen content.{run}",
+    "For an initial replication I would count mounting, gas admission, heating, evacuation and cooling together as one trial. Decide beforehand how to handle power failures. Avoid selecting the most favourable hour after looking at one record and comparing it with an hour elsewhere.",
+    "## Keeping the answer hidden across laboratories",
+    "Embed the auxiliary resistor where the sample would release heat. Install identical wiring even in runs with no extra power. Metal wires conduct heat. Switching the heater must not also change the escape paths.",
+    "@metBlind",
+    "A third party could randomly assign zero, 0.5 W or 1 W of auxiliary heat and record the actual power independently. Analysts receive only the normal heating power and temperature or heat-flow records. Dissipation in auxiliary leads outside the calorimeter does not count towards the answer.",
+    "Analysts report the timing and energy of each addition with uncertainties. Reveal assignments only after locking the results. Count false positives on zero runs as well as successes at 1 W. An instrument reading 0.3 W too high every time will show the bias even on blanks.",
+    "Next distribute pieces from the same manufacturing lot. Distinguish repeating the procedure with a borrowed instrument from testing it with an independently built calorimeter based on a different principle. The first comparison explores operator effects; the second can expose blind spots shared by identical instruments.{defs cal}",
+    "Finally have another laboratory make its own metal samples. If the difference vanishes, surface treatment and hydrogen uptake become priorities for comparison. Changing instrument, sample and analysis all at once would obscure where to look when results diverge.",
+    "Passing the heater test does not establish nuclear heating. It demonstrates recovery of known heat at a particular location over a specified time. If the metal reproducibly yields the same heat, two questions remain: what products identify its origin, and for how long can the same material keep supplying it?"
+  ],
+  "sources": {
+    "experiment": [
+      "https://arxiv.org/pdf/1808.04518",
+      "B. P. MacLeod et al. · System identification calorimetry, Figs. 3–5, 9–10 and Table 3, arXiv:1808.04518"
+    ],
+    "paper": [
+      "https://research.google/pubs/calorimetry-under-non-ideal-conditions-using-system-identification/",
+      "B. P. MacLeod et al. · Calorimetry under non-ideal conditions using system identification, model calibration and validation"
+    ],
+    "cal": [
+      "https://research.google/pubs/high-temperature-high-pressure-calorimeter-for-studying-gram-scale-heterogeneous-chemical-reactions/",
+      "B. P. MacLeod et al. · High-temperature high-pressure calorimeter for studying gram-scale heterogeneous chemical reactions, Rev. Sci. Instrum. 88 (2017), 084101, calibration pulses"
+    ],
+    "combine": [
+      "https://physics.nist.gov/cuu/Uncertainty/combination.html",
+      "NIST · Combining uncertainty components, propagation of uncertainty and uncorrelated inputs"
+    ],
+    "coverage": [
+      "https://physics.nist.gov/cuu/Uncertainty/coverage.html",
+      "NIST · Expanded uncertainty and coverage factors"
+    ],
+    "days": [
+      "https://itl.nist.gov/div898/handbook/mpc/section5/mpc5311.htm",
+      "NIST/SEMATECH e-Handbook · Type A evaluations of time-dependent effects, §2.5.3.1.1"
+    ],
+    "defs": [
+      "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology",
+      "NIST Technical Note 1297 · Appendix D.1, repeatability and reproducibility"
+    ],
+    "run": [
+      "https://callisto.report/",
+      "Project Callisto · Findings, gas and electrochemical loading, experiments BE3141 and BE585, Electrochemistry Fig. 7.12. Technical reports released 8 September 2026"
+    ],
+    "water": [
+      "https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf#page=1",
+      "NISTIR 5078 · Saturation properties by temperature, Table 1, 20 °C"
+    ]
+  },
+  "figures": {
+    "metBottle": {
+      "kind": "diagram",
+      "title": [
+        "瓶の中と外にたまる熱",
+        "Heat storage inside and outside the bottle"
+      ],
+      "caption": [
+        "水面の上下と瓶の外では温度が異なる。上向きと下向きの矢印は蒸発と凝縮後の水の移動。",
+        "Water, headspace and surrounding air have different temperatures. Arrows inside show evaporation and return of condensate."
+      ],
+      "refs": "experiment"
+    },
+    "metClock": {
+      "kind": "diagram",
+      "title": [
+        "係数を決める時間と試す時間",
+        "Time for fitting and time for testing"
+      ],
+      "caption": [
+        "八十時間を三つに分け、後半の入力を復元する。帯の長さは時間に比例する。",
+        "The team reconstructed input in the second half of an 80-hour record. Bar lengths are proportional to time."
+      ],
+      "refs": "experiment"
+    },
+    "metRms": {
+      "kind": "table",
+      "args": [
+        [
+          "計算|Model",
+          "電力（W）|Power (W)",
+          "積算値（kJ）|Energy (kJ)"
+        ],
+        [
+          [
+            "線形|Linear",
+            "0.253",
+            "230.480"
+          ],
+          [
+            "非線形|Nonlinear",
+            "0.162",
+            "230.458"
+          ],
+          [
+            "併用|Hybrid",
+            "0.159",
+            "229.586"
+          ]
+        ]
+      ],
+      "title": [
+        "同じ四十時間を三つの方法で読む",
+        "Three readings of the same forty hours"
+      ],
+      "caption": [
+        "電力は入力の推定誤差の二乗平均平方根、エネルギーは積算入力の推定値。実測の積算は229.543 kJ。",
+        "Power is the RMS error in inferred input. Energy is the inferred integral, compared with a measured 229.543 kJ."
+      ],
+      "refs": "experiment"
+    },
+    "metSpan": {
+      "kind": "diagram",
+      "title": [
+        "ゼロと比べるか、二日間を比べるか",
+        "Each day versus zero, or one day versus another?"
+      ],
+      "caption": [
+        "点は推定値、横線は標準不確かさの二倍を両側にとった範囲。二日間は独立とした仮想例。",
+        "Dots are estimates and bars extend two standard uncertainties either way. Hypothetical independent days."
+      ],
+      "refs": "combine coverage"
+    },
+    "metBlind": {
+      "kind": "diagram",
+      "title": [
+        "隠したヒーターの電力を当てる試験",
+        "Blind recovery of auxiliary heat"
+      ],
+      "caption": [
+        "橙の配線の電力は第三者が記録し、測定側が結果を提出した後で照合する。本稿の提案。",
+        "Proposed protocol. A third party records power on the orange circuit and reveals it after analysts report."
+      ],
+      "refs": "defs"
+    }
+  }
+}

@@ -1008,5 +1008,10 @@
     ["fig-heDay","1 Wを一日出すのに必要なヘリウムは、大気圧で約0.9 µLだ。","A watt for a day would imply about 0.9 µL of helium at ambient pressure."],
     ["fig-heDilute","電解電流で気体の量が変わる。","Current changes the carrier gas volume."],
     ["fig-heLedger","採取や補充のたびに、出入りしたヘリウムの原子数を数える。","Track the helium in every withdrawal and refill."]
+  ],
+  "cold-fusion/independent-calorimetry": [
+    ["fig-metClock","校正と検証に別の記録を使う。","Keep validation data separate from calibration."],
+    ["fig-metSpan","二日間の結果が違うかを知るには、差そのものの不確かさを調べる。","Estimate uncertainty in the difference between days."],
+    ["fig-metBlind","発熱させない回も混ぜて試す。","Include trials with no additional heat."]
   ]
 }

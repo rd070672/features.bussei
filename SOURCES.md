@@ -2725,3 +2725,17 @@ SRI最終報告の表E.1と2019年の定常測定の表1を区別。論文式3�
 - [US DOE, Energy Research Advisory Board (1989) · Cold Fusion, §B.1, The D + D Branching Ratios](<https://www.osti.gov/servlets/purl/5144772#page=29>)
 
 23.847 MeVの放射捕獲と全量熱化の仮説を区別。1 W一日、気体流量と希釈、質量差、混合の計算は独自。M4の収支は提案側の報告値。
+
+## 第8回 第10章　熱量測定と独立した追試（2027-01-02確認）
+
+- [B. P. MacLeod et al. · System identification calorimetry, Figs. 3–5, 9–10 and Table 3, arXiv:1808.04518](<https://arxiv.org/pdf/1808.04518>)
+- [B. P. MacLeod et al. · Calorimetry under non-ideal conditions using system identification, model calibration and validation](<https://research.google/pubs/calorimetry-under-non-ideal-conditions-using-system-identification/>)
+- [B. P. MacLeod et al. · High-temperature high-pressure calorimeter for studying gram-scale heterogeneous chemical reactions, Rev. Sci. Instrum. 88 (2017), 084101, calibration pulses](<https://research.google/pubs/high-temperature-high-pressure-calorimeter-for-studying-gram-scale-heterogeneous-chemical-reactions/>)
+- [NIST · Combining uncertainty components, propagation of uncertainty and uncorrelated inputs](<https://physics.nist.gov/cuu/Uncertainty/combination.html>)
+- [NIST · Expanded uncertainty and coverage factors](<https://physics.nist.gov/cuu/Uncertainty/coverage.html>)
+- [NIST/SEMATECH e-Handbook · Type A evaluations of time-dependent effects, §2.5.3.1.1](<https://itl.nist.gov/div898/handbook/mpc/section5/mpc5311.htm>)
+- [NIST Technical Note 1297 · Appendix D.1, repeatability and reproducibility](<https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-d1-terminology>)
+- [Project Callisto · Findings, gas and electrochemical loading, experiments BE3141 and BE585, Electrochemistry Fig. 7.12. Technical reports released 8 September 2026](<https://callisto.report/>)
+- [NISTIR 5078 · Saturation properties by temperature, Table 1, 20 °C](<https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf#page=1>)
+
+MacLeodらの表3から入力電力のRMSと積算の推定値を採用。NISTの不確かさの合成と包含係数を適用。研究室間の試験は提案で、実施済みの実験ではない。
