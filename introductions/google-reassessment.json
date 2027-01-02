@@ -1,0 +1,240 @@
+{
+  "summary": [
+    "粉末420試料の熱測定、パラジウムへの水素の吸蔵、放電での中性子検出。Googleが支援した三つの実験をたどる。",
+    "Why did Google-backed researchers detect fusion neutrons yet find no excess heat in 420 samples? The answer lies in three different experiments."
+  ],
+  "ja": [
+    "## 420試料で見つからなかったもの",
+    "Googleが支援した研究チームは、420の試料を調べても過剰な発熱の証拠は得られなかったと報告した。一方、同じ論文には、重水素の核融合で生じた中性子を検出したとも書かれている。余分な熱は見つからなかったのに核融合は起きたのか。この二つの結果は、どちらも2019年の『ネイチャー』に載った一つの報告から読み取れる。{perspective google}",
+    "実は、熱を測ったのは水素を含む粉末を加熱した装置、中性子を数えたのは放電で重水素イオンを加速した装置だった。さらに別の研究室では、パラジウムにどれだけの水素を詰め込めるかを調べていた。420という数字は、この三つの研究を合わせた実験回数ではない。1989年の重水電解を420回繰り返したという意味でもない。{perspective fork}",
+    "@ggThree",
+    "なぜ同じ現象を追うのに装置を三種類も使ったのか。報告の中心にあるのは、常温核融合という名前で語られてきた主張の中から、実験で一つずつ確かめられる部分をどう切り出すかという問題だ。三つの実験で何を変え、何を測り、どこまでの変化なら見つけられたかを順にたどろう。{perspective}",
+    "## 研究者同士が追試できる実験を探す",
+    "計画が動き始めたのは2015年だった。カナダのブリティッシュコロンビア大学、米国のマサチューセッツ工科大学、メリーランド大学、ローレンス・バークレー国立研究所、それにGoogleが加わった。大学院生や博士研究員、研究スタッフら約30人が、電気化学、材料科学、熱測定、核物理の技術を持ち寄った。{ubc perspective}",
+    "参加した研究者は、互いの装置やデータを見られるようにし、グループ内で結果を厳しく吟味する方針を立てた。異常を示す有力な証拠が見つかれば、別の研究者が装置を調べ、同じ測定を繰り返せるようにする。そのための基準となる実験をつくることが目標だった。{perspective}",
+    "たとえば、ある電極に大電流を流したときだけ熱が出たとする。別の研究室に同じ形の電極を送り、同じ電流を流してもらえば条件はそろうだろうか。電流のうち、どれだけが水素を電極内部へ送り込むために使われ、どれだけが表面で水素ガスを発生させたかは、電流計からは分からない。{benck}",
+    "先行研究には、水素と金属の原子数の比がある値を超えなければ異常発熱は起きない、という主張があった。そうであれば、同じ電流を流したことより、同じ量の水素を金属の中に保てたことのほうが重要になる。電流を流しながら、電極の中を調べる手段が必要だった。{perspective benck}",
+    "## パラジウムの中に水素をどこまで詰められるか",
+    "パラジウムに水素が入ると、金属原子の間隔が広がる。結晶に一定の波長のX線を当てると、並んだ原子面から散乱された波が特定の角度で強め合う。原子面の間隔が広くなるにつれて、同じ組の面からの回折ピークは低い角度へ動く。このピークを電流を流したまま追いかけるのが、運転中のX線回折測定である。{benck}",
+    "@ggXrd",
+    "回折の角度を水素の量に直すには、格子の広がりと水素濃度の対応を知る必要がある。ジェシー・ベンクらは、この対応を改めて調べ、金属に入った水素原子の数をパラジウム原子の数で割った比を求めた。この比をxと書く。xが0.80なら、平均してパラジウム原子100個に水素原子80個が入っている。{benck}",
+    "ここでいう平均には意味がある。金属表面のごく一部が水素で満たされていても、奥のほうが空いていれば、全体の平均は低くなる。逆に大きな平均値が得られても、個々の結晶粒や界面で水素がどんな並び方をしているかまでは決まらない。X線がどの深さまで届くかも、厚い箔と薄い膜では問題の重みが違う。{benck}",
+    "水溶液中で測ったパラジウム箔の厚さは25 µm、薄膜は50 nmだった。面積をそろえると厚さの比は500対1だ。単位面積、単位時間当たりに同じ数の水素が金属に入るとすれば、パラジウム原子一個当たりに供給される水素の数は、薄膜のほうが500倍も多くなる。水素濃度の上がり方を比べるには、厚さを知る必要がある。{benck}",
+    "@ggLoad",
+    "水溶液中の箔が達した最大値は0.83、薄膜の一つは0.96に達した。いずれも報告された不確かさは0.02である。一方、固体電解質を使う装置では0.81程度を繰り返し維持できた。最高記録を尋ねるのと、別の日にも安定に用意できる試料を尋ねるのとでは、答えが変わる。{benck perspective}",
+    "研究チームが特に調べたかったのは、xが0.875を超える領域だった。これは、水素がパラジウム原子八個につき七個より多く入っている状態だ。この境を越えた途端に核反応が始まるという物理法則があるわけではない。高濃度の水素が必要だという仮説を試すために注目した、実験例の少ない領域だった。{perspective}",
+    "電極を薄くすれば問題がすべて解けるわけでもない。水素を吸った膜は膨張するが、膜を支える基板は同じ割合では膨らまない。面内の伸びを抑えられた膜には応力が生じ、割れたり、基板から浮き上がったりする。すると電解液に触れる面積も変わる。実験を始めたときと終わったときで、電極が同じ形を保っているとは限らない。{benck}",
+    "この測定が明らかにしたのは、高い濃度を一度はつくれても、それを保ちながら別の量を測るのは難しいということだ。しかもここで示した値は軽水素を使って得た。重水素でも同じ電圧で同じ濃度になると仮定して、重水を使った発熱実験の成否まで判定することはできない。{benck perspective}",
+    "## 粉末を加熱して一割の余分な熱を探す",
+    "もう一つのグループが手掛かりにしたのは、ニッケルを含む粉末を水素とともに加熱すると、ヒーターの電力から予想する以上の熱が出るという報告だった。こちらの問いは、決められた時間に熱量計を出ていったエネルギーが、入ってきたエネルギーより一割ほど多ければ検出できるか、である。{perspective fork}",
+    "高温の粉末の中で起こることを外から知るために、研究者らはまず、発熱量が正確に分かっている熱源を試料の位置に置いた。B・P・マクラウドらが報告した熱量計の試験では、校正用のヒーターが出す熱を1 W、合計900 Jとした。1 Wは毎秒1 Jだから、加熱時間は900秒、ちょうど15分になる。{cal}",
+    "@ggLag",
+    "この15分間、装置を取り囲む温度計はヒーターの電源と一緒に瞬時に立ち上がり、電源を切った瞬間に元へ戻るわけではない。熱が試料容器や周囲の部品を温めてから外へ流れるためだ。ヒーターを止めた後の測定だけを切り取れば、電力を入れていないのに熱が出ている時間が必ず見つかる。{cal model}",
+    "図の曲線を計算するため、装置を温度が一様な一つの塊とみなし、周囲への放熱は周囲との温度差に比例すると仮定した。電源を切った瞬間の放熱を基準にすると、その後の熱出力は次のように減る。{model}",
+    "=ggAfter",
+    "電源を切ってからの時間をt、熱の逃げやすさと装置の熱容量から決まる時定数をτとした。時間の単位を分でそろえ、図のように時定数を5分とすれば、5分後の放熱は切った瞬間の約37％、15分後でも約5％残る。実際の熱量計では、熱を蓄える部品ごとに異なる時定数が効いてくる。{model}",
+    "入ってくる電力を一定時間だけ変え、いくつかの場所で温度がどれだけ遅れて変わるかを見ると、装置のどこに熱が蓄えられやすいか、どこから熱が抜けやすいかが分かる。そこで既知の電力を使って熱の流れを表す式の係数を決めておき、未知の試料を入れたときには温度の記録から、逆に内部で発生した熱を推定する。{model}",
+    "校正試験では、80秒にわたって移動平均を取ると50 mWのパワーを見分けられた。一方、150〜1100 ℃で900 Jのパルスを測ったとき、積算エネルギーの平均的な誤差は6.35％以内と報告された。いかに小さな変化を見分けられるかと、既知の量をどれほど正しく復元できるかは、それぞれ別に試されている。{cal}",
+    "本番の評価に研究チームが使ったのは、熱量計から出るエネルギーと入るエネルギーの比である。論文では成績係数の英語名を略してCOPと表している。{perspective}",
+    "=ggCop",
+    "分子は出ていったエネルギー、分母は同じ期間に入ったエネルギーで、単位をそろえて割ると比には単位が残らない。初めと終わりで装置に蓄えられた熱が等しく、ほかにエネルギーの出入りがなければ、比は1になる。たとえば1000 Jを入れて1100 Jが出たなら1.10だ。{perspective model}",
+    "ここで試料自身に蓄えられていた化学エネルギーには注意が要る。試料が初めと終わりで別の化合物になっていれば、装置が同じ温度まで戻っても、試料が同じ状態に戻ったことにはならない。比が1を超えたときには、反応後の粉末やガスを回収して、既知の化学反応で説明できる熱も見積もる必要がある。{perspective}",
+    "## 一割の発熱を見逃す確率",
+    "計画では、真の成績係数が1.09を超える場合に、狙った効果を98％の確率で見つけられることを目指した。この確率を統計学では検出力という。装置ごとのばらつきを考慮し、同じ設計の熱量計を四台使って実験を繰り返す必要があると見積もった。{perspective}",
+    "この98％を、過剰熱がなかったという結論が正しい確率と読んではいけない。検出力は測定方法の性能を表す。仮定した大きさの効果が毎回同じように現れ、測定のばらつきも想定どおりだったとする。そうした試験を百回繰り返せば、平均しておよそ二回は見逃すという設計の意味である。{perspective}",
+    "実験は16カ月に及んだ。ニッケル粉末や水素化アルミニウムリチウムを使い、温度や圧力のほか、粉の組成、粒径、表面処理などを変えた。試料の測定の前と後には対照実験を行い、長い試験の間に装置の応答が変化していないかを調べた。{perspective fork}",
+    "420試料の結果をまとめた論文の記述は、成績係数が1で、標準偏差の三倍に相当する幅が上下に0.0825というものだ。1から両側へこの幅を取ると0.9175から1.0825になる。これは論文が示したばらつきの尺度で、420個のうちの最小値と最大値を表しているのではない。{perspective}",
+    "一割を超えるような発熱を繰り返し得られるという主張にとって、これは厳しい結果だ。一方、百回に一回だけ短時間現れる変化や、入力の千分の一ほどの一定の熱を探すとすれば、試験の組み方は変わる。420という数が大きくても、温度や組成を変えていれば、ある一条件を420回試したことにはならない。{perspective fork}",
+    "## 中性子を数えた放電実験",
+    "三つ目の実験では、熱量計の代わりに粒子を数える検出器を使った。きっかけは、重水素ガスの中で放電を繰り返し、パラジウムの電極に重水素を打ち込むと、三重水素が異常に多くできるという先行報告だった。三重水素は、二つの重水素の原子核が反応して陽子を一個放出するときに残る原子核である。{perspective plasma}",
+    "@ggPulse",
+    "パラジウム線を陰極とし、周囲をステンレス鋼の網で囲う。重水素ガスを入れた容器の中で、毎秒50回、一回につき20マイクロ秒だけ電圧をかけた。放電中に生じる正のイオンは負の電極へ引き寄せられ、金属に達するときには、室温で熱運動している粒子とは桁違いのエネルギーを持つ。{perspective}",
+    "実験では、衝突する二粒子の重心から見たエネルギーが1.2 keVに相当する放電条件でも、核融合に由来する中性子を検出した。一方、長時間照射したパラジウム線を取り出して調べても、三重水素が異常に増えた証拠は得られなかった。二種類の生成物を違う方法で測り、違う問いに答えている。{perspective plasma}",
+    "後にトーマス・シェンケルらは、重心系で2 keVを下回る領域で、周囲に電子がない原子核を仮定した予測よりも、中性子の収率が百倍以上高くなる場合を報告した。比較の相手は、放電を止めた室温の金属ではない。同じようにイオンを加速し、原子核の周囲の電子の働きを無視した計算だ。{plasma}",
+    "## 次の実験に引き継がれたもの",
+    "2019年の報告から六年後、ブリティッシュコロンビア大学を中心とする研究者は、パラジウム箔の片面から電気化学的に重水素を送り込み、反対側から重水素イオンを当てた。電極の中に水素を入れる技術と、放電を使って核融合の生成物を数える技術が、同じ一枚の箔の上で出会った。{next}",
+    "その実験では、電気化学的に重水素を補うと核融合の反応率が約15％上がった。装置に入れた電力よりも15％多くの熱が出たのではない。粉末の熱量計が探した一割と、新しい実験が見つけた15％は、分子も分母も違う数字だった。{next perspective}",
+    "2026年には、別の研究計画であるプロジェクト・カリストも、重水電解や高圧ガスを使った試験の記録を公開した。こちらで大きな課題になったのは、電極に取り込んだ重水素の量と、熱量計の外へ出ていくエネルギーを、同じ試料でどう確かめるかだった。何を同時に測れば、異なる研究室が同じ現象を検証したと言えるのか。Googleの計画で別々に調べた三つの量は、その問いを考える手掛かりになる。{call}"
+  ],
+  "en": [
+    "## What was missing in 420 samples?",
+    "A Google-backed team found no evidence of excess heat in 420 samples. Yet in the same 2019 Nature paper the researchers reported neutrons from deuterium fusion. Did they see fusion without heat?{perspective google}",
+    "The heat measurements involved heated powders containing hydrogen. The neutron measurements used a discharge to accelerate deuterium ions. Another laboratory asked how much hydrogen would fit into palladium. The number 420 neither covers all three studies nor counts attempts to repeat the 1989 heavy-water electrolysis experiment.{perspective fork}",
+    "@ggThree",
+    "Why build three kinds of apparatus to study a single phenomenon? The central problem was to separate the claims grouped under cold fusion into parts that could be tested individually. For each experiment we can ask what changed, what the team measured and how large an effect it could detect.{perspective}",
+    "## Looking for a reference experiment",
+    "The collaboration came together in 2015. The University of British Columbia in Canada joined the Massachusetts Institute of Technology, the University of Maryland, Lawrence Berkeley National Laboratory and Google in the United States. About thirty graduate students, postdoctoral researchers and staff scientists brought expertise in electrochemistry, materials science, calorimetry and nuclear physics.{ubc perspective}",
+    "The researchers agreed to share access to equipment and data and to scrutinise one another’s results. If they found credible evidence of an anomaly, they wanted a reference experiment that other groups could inspect and repeat.{perspective}",
+    "Suppose heat appears only when a large current passes through an electrode. Would sending another laboratory an electrode of the same shape and specifying the same current match the conditions? An ammeter cannot tell how much current drives hydrogen into the electrode and how much produces gas at its surface.{benck}",
+    "One prior claim was that anomalous heating required a minimum ratio of hydrogen atoms to metal atoms. If so, maintaining the same amount of hydrogen inside the metal would matter more than matching current. The team needed to look inside a working electrode.{perspective benck}",
+    "## How much hydrogen fits in palladium?",
+    "As hydrogen enters palladium, the metal atoms move apart. X-rays of a fixed wavelength scattered by successive crystal planes reinforce one another at particular angles. As the spacing increases, the diffraction peak from a given set of planes moves to lower angles. Tracking the peak while current flows is an example of operando X-ray diffraction.{benck}",
+    "@ggXrd",
+    "Converting a diffraction angle into hydrogen content requires a calibration of lattice expansion against composition. Jesse Benck and colleagues revisited that calibration and measured x, the number of hydrogen atoms per palladium atom. An x of 0.80 means an average of eighty hydrogen atoms per hundred palladium atoms.{benck}",
+    "The word average matters. A small surface region could be saturated while the interior remains depleted. Conversely, a large average does not specify the distribution among grains and interfaces. The depth probed by X-rays matters differently in a thick foil and a thin film.{benck}",
+    "The foil in the aqueous electrolyte was 25 µm thick and the film just 50 nm, a thickness ratio of 500 to one. At equal rates of hydrogen entry per unit area, the film receives 500 times as many hydrogen atoms per palladium atom per second. Thickness matters when comparing how fast concentrations rise.{benck}",
+    "@ggLoad",
+    "In solution the foil reached a maximum of 0.83 and one thin film reached 0.96, each with a reported uncertainty of 0.02. A solid-electrolyte device could repeatedly sustain about 0.81. Asking for a record and asking what another laboratory could prepare reliably on a different day give different answers.{benck perspective}",
+    "The team particularly wanted to explore x above 0.875, more than seven hydrogen atoms for every eight palladium atoms. No law says that a nuclear reaction begins at that value. It marked a little-explored regime of interest for testing the high-loading hypothesis.{perspective}",
+    "Thin electrodes bring their own problems. A film swells as it absorbs hydrogen, but its substrate does not expand to match. Restraining the film in its plane creates stress. Cracking or lifting can alter the area exposed to the electrolyte. The electrode may not keep its original shape through a run.{benck}",
+    "Even when high concentrations were attainable, sustaining them while measuring something else was difficult. Moreover, the values here were obtained with ordinary hydrogen. Assuming the same voltage gives the same loading with deuterium would be a poor basis for judging heat experiments in heavy water.{benck perspective}",
+    "## Looking for ten per cent more heat",
+    "Another group investigated reports that powders containing nickel gave off more heat than expected from heater power when heated with hydrogen. Could they detect a difference of roughly ten per cent between energy leaving and entering a calorimeter over a given interval?{perspective fork}",
+    "To find out what was happening inside hot powder, the team first put a known heat source at the sample position. In tests reported by B. P. MacLeod and colleagues the calibration heater delivered 1 W for a total of 900 J. At one joule per second, the pulse lasted 900 seconds, exactly fifteen minutes.{cal}",
+    "@ggLag",
+    "Temperature sensors around the apparatus do not respond instantly when the heater switches on or return to baseline the instant it switches off. Heat first warms the vessel and nearby components. Look only at the period after switch-off and you will find heat flowing out without electrical input.{cal model}",
+    "For the plotted example, treat the apparatus as a single body at a uniform temperature. Assume that heat loss is proportional to the temperature difference from the surroundings. After switch-off its thermal output decays as follows.{model}",
+    "=ggAfter",
+    "Here t is time since switch-off and τ is a time constant set by the heat capacity and the ease of heat transfer. For a five-minute time constant, output falls to about 37% of its initial value after five minutes and about 5% after fifteen. Different components of a real calorimeter contribute different time constants.{model}",
+    "Changing the input for a known interval and measuring temperature delays in several places reveals where heat accumulates and where it escapes. The researchers used known power to fit parameters of a heat-flow model. With an unknown sample they could then work backwards from the temperature records to infer internal heat production.{model}",
+    "Using an 80-second moving average, the calibration study resolved power changes of 50 mW. The reported average error in recovering the energy of a 900 J pulse was at most 6.35% between 150 and 1,100 °C. Resolving a small change and recovering a known quantity accurately were separate tests.{cal}",
+    "For the powder investigation the team used the ratio of outgoing to incoming energy. They called it the coefficient of performance, or COP.{perspective}",
+    "=ggCop",
+    "The numerator is energy leaving the calorimeter and the denominator is energy entering over the same period. With matching units the ratio is dimensionless. If stored heat is the same at both ends and no other energy enters or leaves, the ratio is one. An input of 1,000 J and an output of 1,100 J would give 1.10.{perspective model}",
+    "Chemical energy stored in the sample complicates that argument. If the powder changes composition, returning the apparatus to its initial temperature does not restore the initial state. A ratio above one would call for recovering powder and gas to estimate the heat available from known chemical reactions.{perspective}",
+    "## How likely was the experiment to miss a ten per cent effect?",
+    "The design targeted a 98% probability of detecting the specified effect for a true COP above 1.09. This probability is statistical power. Accounting for variability between instruments led the team to plan for replication in four calorimeters of identical design.{perspective}",
+    "A power of 98% is not a 98% probability that the conclusion of no excess heat is correct. It describes the test. Suppose the effect occurs consistently at the assumed magnitude and the scatter matches expectations. Over a hundred repetitions of that test, about two would miss the effect on average.{perspective}",
+    "Over sixteen months, the team varied temperature, pressure, composition, particle size and surface treatment in tests involving nickel powder and lithium aluminium hydride. Controls before and after sample runs checked whether the instruments had drifted.{perspective fork}",
+    "The paper summarises the results for 420 samples as a COP of unity with a spread of ±0.0825 at three standard deviations. That interval extends from 0.9175 to 1.0825. It describes the reported scatter, not the minimum and maximum among 420 observations.{perspective}",
+    "The finding weighs against a repeatable surplus of more than ten per cent under the tested conditions. A brief event once in a hundred runs or a steady signal of one part in a thousand would need a different design. Varying temperature and composition also means that no single setting necessarily received 420 trials.{perspective fork}",
+    "## Neutrons in a pulsed discharge",
+    "The third experiment used particle detectors instead of a calorimeter. Earlier reports suggested anomalously high tritium production when repeated discharges in deuterium gas drove deuterons into palladium. Tritium is the nucleus left when two deuterons fuse and emit a proton.{perspective plasma}",
+    "@ggPulse",
+    "A stainless steel cage surrounded a palladium wire cathode. In deuterium gas, voltage pulses lasted twenty microseconds and recurred fifty times per second. Positive ions accelerated towards the negative wire, arriving with energies far above those of thermal motion at room temperature.{perspective}",
+    "The team detected fusion neutrons even at discharge settings corresponding to 1.2 keV in the centre-of-mass frame. Yet assays of the palladium wires after prolonged irradiation showed no evidence of enhanced tritium production. Different measurements of two products addressed different questions.{perspective plasma}",
+    "Thomas Schenkel and colleagues reported neutron yields more than a hundred times the bare-nucleus prediction under some conditions below 2 keV in the centre-of-mass frame. The comparison was not with room-temperature metal after switching off the discharge. It was with a calculation for accelerated ions that neglected the effects of surrounding electrons.{plasma}",
+    "## What the next experiment inherited",
+    "Six years after the 2019 report, a team led by the University of British Columbia supplied deuterium electrochemically through one face of a palladium foil while directing deuterium ions at the other. Loading an electrode and counting fusion products from a discharge came together on opposite sides of one foil.{next}",
+    "Electrochemical loading raised the fusion rate by about 15%. The apparatus did not deliver 15% more heat than its electrical input. The ten per cent sought with powder calorimetry and the 15% observed in this experiment had different numerators and denominators.{next perspective}",
+    "In 2026 a separate effort, Project Callisto, released records of heavy-water electrolysis and high-pressure gas experiments. A central challenge was to establish the deuterium inventory of an electrode and the energy leaving the calorimeter for the same sample. What must two laboratories measure together to establish that they tested the same phenomenon? The three quantities the Google collaboration measured separately offer a starting point.{call}"
+  ],
+  "sources": {
+    "perspective": [
+      "https://www.nature.com/articles/s41586-019-1256-6",
+      "C. P. Berlinguette et al. · Revisiting the cold case of cold fusion, Nature 570 (2019), pp. 45–51, Figs. 2–5"
+    ],
+    "google": [
+      "https://research.google/pubs/revisiting-the-cold-case-of-cold-fusion/",
+      "Google Research · Revisiting the cold case of cold fusion (2019), abstract"
+    ],
+    "fork": [
+      "https://arpa-e.energy.gov/sites/default/files/migrated/2021LENR_workshop_Fork.pdf",
+      "D. K. Fork · Calorimeter Design and Validation, ARPA-E workshop (2021), high-pressure metal hydride example"
+    ],
+    "ubc": [
+      "https://news.ubc.ca/2019/05/scientists-revisit-the-cold-case-of-cold-fusion/",
+      "University of British Columbia · Scientists revisit the cold case of cold fusion (2019), participating laboratories"
+    ],
+    "benck": [
+      "https://arxiv.org/pdf/1808.01555",
+      "J. D. Benck et al. · Producing High Concentrations of Hydrogen in Palladium via Electrochemical Insertion from Aqueous and Solid Electrolytes, arXiv:1808.01555, Figs. 4–8"
+    ],
+    "cal": [
+      "https://research.google/pubs/high-temperature-high-pressure-calorimeter-for-studying-gram-scale-heterogeneous-chemical-reactions/",
+      "B. P. MacLeod et al. · High-temperature high-pressure calorimeter for studying gram-scale heterogeneous chemical reactions, Rev. Sci. Instrum. 88 (2017), 084101, calibration pulses"
+    ],
+    "model": [
+      "https://research.google/pubs/calorimetry-under-non-ideal-conditions-using-system-identification/",
+      "B. P. MacLeod et al. · Calorimetry under non-ideal conditions using system identification, model calibration and validation"
+    ],
+    "plasma": [
+      "https://arxiv.org/abs/1905.03400",
+      "T. Schenkel et al. · Investigation of light ion fusion reactions with plasma discharges, J. Appl. Phys. 126 (2019), 203302, abstract"
+    ],
+    "next": [
+      "https://groups.chem.ubc.ca/cberling/thunderbird-reactor/",
+      "Berlinguette Research Group, UBC · Thunderbird Reactor, 20 August 2025, prior programme and rate measurement"
+    ],
+    "call": [
+      "https://callisto.report/",
+      "Project Callisto · Experimental programme and reports released on 8 September 2026"
+    ]
+  },
+  "figures": {
+    "ggThree": {
+      "kind": "diagram",
+      "title": [
+        "三つの装置と測定量",
+        "Three instruments, three observables"
+      ],
+      "caption": [
+        "左から結晶中の水素の量、粉末の熱収支、放電に伴う核反応生成物。420試料は中央の測定に限る。",
+        "From left: hydrogen content, heat balance and nuclear products. Only the middle experiment involved 420 samples."
+      ],
+      "refs": "perspective fork"
+    },
+    "ggXrd": {
+      "kind": "diagram",
+      "title": [
+        "格子が広がると回折の角度が小さくなる",
+        "Wider spacing lowers the diffraction angle"
+      ],
+      "caption": [
+        "同じ波長、同じ回折次数での模式図。破線は原子面を延長した線で、角度の変化を誇張した。",
+        "Same wavelength and diffraction order. Dashes extend the plane. The angle change is exaggerated."
+      ],
+      "refs": "benck"
+    },
+    "ggLoad": {
+      "kind": "table",
+      "args": [
+        [
+          "電解質|Electrolyte",
+          "電極|Electrode",
+          "H/Pd"
+        ],
+        [
+          [
+            "水溶液|Aqueous",
+            "箔|Foil",
+            "0.83"
+          ],
+          [
+            "水溶液|Aqueous",
+            "薄膜|Film",
+            "0.96"
+          ],
+          [
+            "固体|Solid",
+            "薄膜|Film",
+            "0.81"
+          ]
+        ]
+      ],
+      "title": [
+        "電解質と形状で変わる水素濃度",
+        "Loading by electrolyte and geometry"
+      ],
+      "caption": [
+        "軽水素での到達値。水溶液の0.96は一試料の最高値で、全試料の平均ではない。",
+        "Values for ordinary hydrogen. The 0.96 in solution is a single maximum, not a sample mean."
+      ],
+      "refs": "benck perspective"
+    },
+    "ggLag": {
+      "kind": "diagram",
+      "title": [
+        "加熱を止めた後の熱の流れ",
+        "Heat flow after switch-off"
+      ],
+      "caption": [
+        "1 Wを15分間加えた計算例。周囲への放熱が温度差に比例し、時定数が5分と仮定。実測波形ではない。",
+        "Illustrative 1 W pulse for 15 minutes with linear losses and a five-minute time constant. Not measured data."
+      ],
+      "refs": "cal model"
+    },
+    "ggPulse": {
+      "kind": "diagram",
+      "title": [
+        "電圧をかけた線に重水素が向かう",
+        "Deuterons accelerate towards a wire"
+      ],
+      "caption": [
+        "正イオンは中央の陰極に向かう。中性子は容器の外で測り、照射後に取り出した電極は別に分析した。",
+        "Positive ions travel to the cathode. Neutrons were detected outside; the wire was assayed separately afterwards."
+      ],
+      "refs": "perspective plasma"
+    }
+  }
+}

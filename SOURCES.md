@@ -2545,3 +2545,18 @@ Uₑ=100 eVの例は障壁透過の指数因子のみ。P(E)=exp[−√(986/E)]�
 - [三浦工業「量子水素エネルギー」共同開発の状況](<https://www.miuraz.co.jp/csr/environment/towards2050/06.html>)
 
 公開特許の記載をもとに独自作図。企業図の数値は試算の出発点であり第三者実証ではない。水蒸気の生成熱と水素の分子量を用い原子当たりと30日平均へ独自に換算。図版転載なし。
+
+## 第8回 第7章　Googleが支援した常温核融合の再検証（2027-01-02確認）
+
+- [C. P. Berlinguette et al. · Revisiting the cold case of cold fusion, Nature 570 (2019), pp. 45–51, Figs. 2–5](<https://www.nature.com/articles/s41586-019-1256-6>)
+- [Google Research · Revisiting the cold case of cold fusion (2019), abstract](<https://research.google/pubs/revisiting-the-cold-case-of-cold-fusion/>)
+- [D. K. Fork · Calorimeter Design and Validation, ARPA-E workshop (2021), high-pressure metal hydride example](<https://arpa-e.energy.gov/sites/default/files/migrated/2021LENR_workshop_Fork.pdf>)
+- [University of British Columbia · Scientists revisit the cold case of cold fusion (2019), participating laboratories](<https://news.ubc.ca/2019/05/scientists-revisit-the-cold-case-of-cold-fusion/>)
+- [J. D. Benck et al. · Producing High Concentrations of Hydrogen in Palladium via Electrochemical Insertion from Aqueous and Solid Electrolytes, arXiv:1808.01555, Figs. 4–8](<https://arxiv.org/pdf/1808.01555>)
+- [B. P. MacLeod et al. · High-temperature high-pressure calorimeter for studying gram-scale heterogeneous chemical reactions, Rev. Sci. Instrum. 88 (2017), 084101, calibration pulses](<https://research.google/pubs/high-temperature-high-pressure-calorimeter-for-studying-gram-scale-heterogeneous-chemical-reactions/>)
+- [B. P. MacLeod et al. · Calorimetry under non-ideal conditions using system identification, model calibration and validation](<https://research.google/pubs/calorimetry-under-non-ideal-conditions-using-system-identification/>)
+- [T. Schenkel et al. · Investigation of light ion fusion reactions with plasma discharges, J. Appl. Phys. 126 (2019), 203302, abstract](<https://arxiv.org/abs/1905.03400>)
+- [Berlinguette Research Group, UBC · Thunderbird Reactor, 20 August 2025, prior programme and rate measurement](<https://groups.chem.ubc.ca/cberling/thunderbird-reactor/>)
+- [Project Callisto · Experimental programme and reports released on 8 September 2026](<https://callisto.report/>)
+
+2019年の共同報告にある三実験を区別。薄膜と箔の厚さ比、電力パルスの積算、COPの幅を再計算。放熱曲線は単一時定数5分を仮定し独自計算。原図転載なし。

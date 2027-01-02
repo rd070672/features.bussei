@@ -948,5 +948,10 @@
     ["fig-qhPath","金属の中を水素はどう動くか。","How does hydrogen travel through the metal?"],
     ["fig-qhScale","水素一原子で何電子ボルトか。","How much energy does each hydrogen atom represent?"],
     ["section-5","589日間に何を測ったか。","What was measured in the 589-day test?"]
+  ],
+  "cold-fusion/google-reassessment": [
+    ["fig-ggLoad","パラジウム薄膜の水素濃度は、最高値と維持できた値で異なる。","Peak loading in palladium differed from what could be sustained."],
+    ["section-5","粉末420試料から過剰な発熱の証拠は得られなかった。","None of the 420 powder samples provided evidence of excess heat."],
+    ["fig-ggPulse","放電で重水素イオンを加速すると、核融合の中性子を検出できた。","Fusion neutrons were detected when a discharge accelerated deuterium ions."]
   ]
 }

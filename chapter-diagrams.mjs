@@ -2537,7 +2537,34 @@ function qhLinkage(c){
  return label(66,26,c('高温側','Hot side'),warm)+label(353,26,c('低温側','Cold side'),sea)+label(211,26,'ΔT = 20 K')+
  series(2,j=>{const y=95+119*j;return box(22,y-41,79,82,warm,5)+box(324,y-41,79,82,sea,5)+box(101,y-(j?25:2.5),223,j?50:5,pale,0)+arrow(116,y,309,y,navy,j?5:2.5)+label(213,y-33,j?'0.5 W/K':'0.05 W/K')+label(212,y+46,j?'10 W':'1 W',warm,18)})
 }
+function ggThree(c){
+ return series(3,j=>box(9+141*j,46,130,146,pale))+series(12,k=>dot(29+k%4*30,79+38*Math.floor(k/4),10,navy)+dot(42+k%4*30,95+38*Math.floor(k/4),4,sea))+
+ box(181,70,66,98,navy,7)+series(12,k=>dot(192+15*(k%4),119+15*Math.floor(k/4),6,'#efb47e'))+arrow(215,70,215,39,warm)+arrow(215,192,215,169,sea)+
+ box(349,63,12,110,navy,4)+series(3,k=>arrow(302,90+31*k,346,90+31*k,sea))+arrow(361,120,412,80,warm)+label(405,66,'n',warm)+
+ series(3,j=>label(74+141*j,25,[c('電極','Electrode'),c('熱量計','Calorimeter'),c('放電','Discharge')][j])+label(74+141*j,222,['H/Pd',c('熱量','Energy'),c('粒子数','Counts')][j]))
+}
+function ggXrd(c){
+ return series(2,j=>{const x=110+j*209,y=j?43:83
+ return label(x,25,j?c('吸蔵後','Loaded'):c('吸蔵前','Before'))+line(x-96,139,x+96,139,navy,1.5,guide)+arrow(x-89,139-y,x,139,sea)+arrow(x,139,x+89,139-y,sea)+
+ series(10,k=>dot(x-80+k%5*40,145+Math.floor(k/5)*(j?67:43),9,navy))+(j?series(4,k=>dot(x-60+40*k,178,5,warm)):'')+
+ label(x,252,j?c('広い面間隔','Wider spacing'):c('狭い面間隔','Closer spacing'))})
+}
+function ggLag(c){
+ const p=t=>t<15?1-Math.exp(-t/5):(1-Math.exp(-3))*Math.exp((15-t)/5)
+ return path('M47 39V206H407',navy)+path('M47 58H224V206H401',sea,3,guide)+
+ path(series(151,k=>(k?'L':'M')+(47+2.36*k)+' '+(206-148*p(k/5))),warm,3)+
+ series(3,j=>label(25,211-74*j,j/2))+series(4,j=>label(47+118*j,232,10*j))+
+ label(43,26,'W')+label(225,265,c('時間（分）','Time (min)'))+label(143,38,c('電力','Input'),sea)+label(303,105,c('外への放熱','Heat loss'),warm)+line(294,114,270,143,warm,1.8)
+}
+function ggPulse(c){
+ return box(18,42,260,159,pale)+path('M18 42H278V201H18Z',navy)+box(134,63,16,119,navy,2)+label(142,26,c('陰極の金属線','Wire cathode'),navy)+
+ series(3,j=>arrow(45,76+45*j,127,76+45*j,sea))+label(79,108,'D⁺',sea)+
+ arrow(151,115,344,73,warm)+label(251,79,'n',warm,19)+box(348,43,52,65,sea)+label(351,137,c('検出器','Detector'))+
+ arrow(142,181,142,228,navy)+box(134,232,16,42,navy,2)+label(281,257,c('照射後に分析','Assay after exposure'))
+}
 const views={
+ ggThree:[ggThree,246],ggXrd:[ggXrd,272],ggLag:[ggLag,285],ggPulse:[ggPulse,290],
+
  qhPath:[qhPath,260],qhMix:[qhMix,320],qhWell:[qhWell,298],qhLinkage:[qhLinkage,282],
 
  mlFoil:[mlFoil,255],mlLight:[mlLight,290],mlPeak:[mlPeak,284],mlFrame:[mlFrame,280],
