@@ -1,0 +1,214 @@
+{
+  "summary": [
+    "中性子を数える検出器の中で、なぜ陽子が飛び出すのか。反応で生まれる粒子と、電気信号をつくる粒子の足跡を追う。",
+    "Why does a proton recoil inside a neutron detector? Follow the particles born in fusion and the ones that produce the signal."
+  ],
+  "ja": [
+    "## 二つの検出器に同時に合図は来るか",
+    "重水素を含む薄い金属板を真空容器に入れる。板の近くには陽子を数える検出器、少し離れたところには中性子を数える検出器を置く。板に向けて重水素の原子核を飛ばしたところ、二つの検出器に信号が現れた。これが本当に核融合なら、片方が鳴るたび、もう片方もほぼ同時に鳴るはずだろうか。",
+    "一回の反応から陽子と中性子が一個ずつ飛び出すのなら、両方を拾ったときの時刻を突き合わせるのはよい考えだ。ところが、低いエネルギーで起こる重水素どうしの核融合で、最もよく見られる二つの反応のどちらも、そんな組み合わせの粒子は出さない。陽子と中性子は、それぞれ別の反応の印なのだ。{iaea tunl}",
+    "さらにややこしいことに、中性子を数えるために置いた検出器の中でも、陽子が勢いよく飛び出していることがある。その陽子はどこから来たのか。金属の中で生まれた粒子が離れた場所で電気信号になるまでを、順に追ってみよう。{light beam}",
+    "## 四個の粒子をどう分けるか",
+    "重水素の原子核には陽子と中性子が一個ずつ入っている。重水素を表すDを二つ並べれば、反応に参加するのは陽子が二個、中性子が二個だ。どちらも原子核の構成員という意味で核子と呼ぶ。この四個が、反応の後にはどんな組み合わせで出てくるだろう。{tunl}",
+    "@prSplit",
+    "まず陽子が一個、単独で飛び出す場合を考える。残るのは陽子一個と中性子二個だ。陽子の数が一個だから元素は水素、核子の数が三個だから質量数は三になる。この三個がひとまとまりになった原子核が、三重水素の原子核である。トリチウムの頭文字を取ってTと書く。陽子が出たとき、相方はこのTだ。{iaea}",
+    "単独で出るのが中性子なら、残るのは陽子二個と中性子一個である。今度は陽子の数が二個なのでヘリウムになる。風船に入れるヘリウムの大部分は質量数が四だが、ここでできるのは核子が一個少ないヘリウム3だ。陽子を出す反応と中性子を出す反応は、電荷の配分が違うだけで、どちらも一個と三個に分かれる。{iaea tunl}",
+    "このように、同じ組み合わせで出会った原子核が異なる終わり方をすることを、反応が分岐すると表現する。陽子と中性子の同時検出を条件に記録を残したら、探している二つの分岐をどちらも選び損ねてしまう。",
+    "では、同時に探すなら陽子と三重水素がよいのか。二つの粒子を外に取り出せるほど薄い標的を用意し、反対向きに出た粒子を両側で捉えることができれば、どちらか一方を数えるよりも多くの情報が得られる。どの方向に、どれほどのエネルギーを持って飛び出すかにも、二つの粒子を結ぶ関係があるからだ。",
+    "## 数が同じでも質量は同じではない",
+    "核子の数を合わせただけでは、飛び出す速さは分からない。次に質量を量ってみよう。核子が結び付いて原子核になると、その質量は、ばらばらの核子の質量を足したものより小さくなる。引き離すには、その差に相当するエネルギーを外から与えなければならない。これが結合エネルギーだ。{mass tunl}",
+    "二つの重水素の原子核も、すでに陽子と中性子が結び付いている。だから核融合で取り出せるのは、反応後に核子を結び付けているエネルギーの全てではない。もともとの結び付きに比べて、どれだけ強く結び付いたか、その差だけである。",
+    "反応前と反応後の粒子の静止質量の合計をそれぞれM₁とM₂と書き、光速をcとすると、反応によって放出されるエネルギーQは次の式で求められる。原子の周りの電子を数に入れず、ここでは原子核と自由な核子の質量で統一する。{mass}",
+    "=prQ",
+    "@prMass",
+    "まず、重水素の行の値を二倍すると、反応前は3751.22589 MeVになる。陽子と三重水素の行を足すと、反応後は約3747.19323 MeV。差は約4.033 MeVだ。中性子とヘリウム3なら、足して約3747.95703 MeVだから、差は約3.269 MeVになる。核子の数はどちらも同じなのに、放出するエネルギーには約0.764 MeVの違いがある。{mass tunl}",
+    "反応前後で陽子も中性子も総数は変わらない。ばらばらの核子の質量を引き算で消せば、約0.764 MeVはそのまま、三個の核子の結合エネルギーの違いになる。ヘリウム3の中には陽子が二個あるため、陽子間の電気的な反発が働く。三重水素にはこの陽子の対がない。こうした核内の相互作用の違いが、質量の差を通して放出エネルギーに表れる。{mass}",
+    "## 軽い方が多く持ち去る理由",
+    "陽子が出る反応で4.033 MeV放出されるのなら、検出器には4.033 MeVの陽子が来るだろうか。実際に陽子の目印として使われているエネルギーは、およそ3.02 MeVだ。残りの約1 MeVは測定の途中で失われたのではない。飛び出した時点ですでに相方の取り分になっている。{iaea beam}",
+    "二つの重水素の重心とともに動く立場で見ると、反応前の運動量の合計はゼロだ。反応後に二つの粒子しか出ないなら、一方が右に持ち出すのと同じ大きさの運動量を、もう一方が左に持ち出さなければならない。質量の大きな粒子は、ゆっくり動くだけで同じ運動量を持てる。",
+    "@prKick",
+    "速さが光速より十分小さいとき、運動量の大きさをp、質量をmとすると、運動エネルギーKは次のように書ける。",
+    "=prK",
+    "分子が同じなら、質量が小さいほどエネルギーは大きい。三重水素の原子核の質量は陽子のほぼ三倍なので、陽子が持ち去るエネルギーは相方のほぼ三倍になる。全部を四等分して、陽子に三つ、三重水素に一つを渡すと考えればよい。4.033 MeVの四分の三が約3.02 MeVになる理由だ。{mass iaea}",
+    "中性子が出る方も同じ考えで、3.269 MeVの四分の三が約2.45 MeV、残りがヘリウム3の約0.82 MeVになる。中性子が電荷を持たないから多めに受け取るわけではない。相方に比べて軽いからだ。{iaea}",
+    "この配分では、出会う前の二つの核の運動エネルギーを無視した。実際に加速器で測るときは、重心系での入射エネルギーも放出エネルギーに加えてから分ける。実験室から見れば、重心そのものがビームの向きに動いているので、前に飛ぶ粒子と後ろに飛ぶ粒子でも速さが違う。検出器を置く向きが大切になる。{leonard}",
+    "実際に、重水素を含む薄膜に480 keVの重水素のビームを当てた実験のスペクトルを見てみよう。ビームの前方から35度の方向で、陽子の山は3.02 MeVよりずっと高いエネルギーに現れた。同じ図にはヘリウム3と三重水素の山も別々に見えている。教科書にある値だけを頼りに、どの角度でも3.02 MeVの付近だけを探していたら、この陽子を取り逃がしてしまう。{leonard}",
+    "## 半々というのはどこまで正しいか",
+    "国際原子力機関の教科書では、陽子と中性子の二つの分岐にそれぞれ50％と添えてある。これは一回の反応で陽子と中性子が半個ずつ出るという話ではない。多数の反応を観察したとき、どちらに進む回数もおおむね同じ、という意味だ。では、何回測っても比はぴったり一対一になるのだろうか。{iaea}",
+    "レナードらは、同じ標的で、陽子とヘリウム3の原子核を測った。ヘリウム3は、中性子と対になって出る粒子だ。中性子そのものを測らなくても、ヘリウム3を捉えれば、どちらの反応が起きたか分かる。この点が、相方を知っておく利点の一つだ。{leonard}",
+    "重水素が標的の層の中央で112.2 keVのエネルギーを持っていたとき、反応の起こりやすさを表す断面積は、陽子が出る方で19.77ミリバーン、中性子が出る方で21.07ミリバーンだった。二つだけを分母にして中性子側の割合を求めると、21.07を両方の和の40.84で割って約51.6％となる。{leonard}",
+    "ただし、二つの断面積にはそれぞれ0.85ミリバーンと0.92ミリバーンの不確かさがある。同じ標的や強度の校正を使っているので、二つの誤差の一部は連動する。比が50％から有意にずれているかを論じるなら、論文の誤差の相関まで使って調べなければならない。ここで求めたのは、半々という目安が測定の中心値にどれほど近いかだ。{leonard}",
+    "分かれ方が二つしかないわけでもない。四個の核子が一つのヘリウム4に収まり、ガンマ線が出る経路も知られている。この場合のQは約23.85 MeVと大きいが、通常の低エネルギーの重水素反応では、二つの主要な経路に比べてはるかにまれだ。大きなエネルギーが出せる反応が、最もよく起こる反応とは限らない。{tunl doe}",
+    "## 検出器の中でもう一個の陽子が動く",
+    "冒頭の二つの検出器を使い分けた実例が、2026年に発表された。カリフォルニア大学デービス校とローレンス・バークレー国立研究所の研究者らは、陽子をシリコンの半導体で、中性子を光の出る液体で検出した。二つの信号が電気回路に届くまでの道筋を比べてみよう。{beam}",
+    "@prSignal",
+    "陽子は正の電荷を持つ。シリコンの中を通ると、周囲の電子にエネルギーを与え、動ける電子と、電子が抜けてできた正孔をつくる。電場で両者を別々の向きに集めると、陽子がそこで失ったエネルギーに応じた大きさの電気信号を読み取れる。",
+    "ただし、入り口には厚さ約10 µmのアルミニウム箔が置かれていた。入射ビームが金属板に当たると、表面から電子が飛び出す。その電子まで検出器に入れば、陽子の信号を探しにくい。研究者は、低いエネルギーの電子を止め、反応で生まれた陽子を通す厚さを選んだ。この条件では、三重水素やヘリウム3の原子核も検出器の有効な部分まで届かない。{beam}",
+    "通り抜けた陽子にも代償がある。研究者らの見積もりでは、アルミニウム箔で約224 keV、シリコンの表面にある信号を集められない層でさらに約30 keVを失う。初めに3.02 MeVあったとしても、二つの損失だけで残りは約2.77 MeVだ。論文の図では、このほぼ一定の損失を補正して陽子のエネルギーを表示している。{beam}",
+    "中性子は電荷を持たないので、同じように電子を次々と動かして軌跡を残すことはない。実験に使われた液体シンチレーターには、水素を含む分子がある。中性子が水素の原子核に衝突すると、陽子がはじき出される。勢いを得た陽子が液体の分子を励起し、分子が元に戻るときに光を放つ。これを電気信号に変える。{light beam}",
+    "これが冒頭のもう一個の陽子だ。金属板で重水素どうしが融合して生まれた陽子ではない。初めから検出器の液体にいた陽子である。中性子がかすめるように当たったときと正面から当たったときでは、渡すエネルギーも違う。同じ2.45 MeVの中性子が何個も来ても、毎回同じ明るさの光になるとは限らない。{light}",
+    "## 静かな方の検出器を選ぶ",
+    "液体はガンマ線が入ってきたときにも光る。このとき主に動くのは電子である。電子と陽子では、通り道に沿ってどれほど密にエネルギーを渡すかが違い、光が弱まっていく時間の経過にも違いが出る。そこで、光り始めの部分と後まで残る部分を比べ、中性子らしい信号を選び出す。{light beam}",
+    "それでも、実験室に外から入ってくる中性子まで区別できるわけではない。研究者らがビームを止め、電気化学的な重水素の補給も止めて測った背景は、中性子側で毎時約110件だった。陽子側で2.7〜3.3 MeVに入る背景は毎時約0.007件。測っている粒子も受け入れる範囲も違うので、この比がそのまま検出性能の比になるわけではない。{beam}",
+    "四時間待つと、背景だけでも中性子側では平均約440件、陽子側では約0.028件を見込むことになる。信号の少ないところで、どちらを使えば反応に気付きやすいか。研究者らは、重心系のエネルギーが4.5〜7 keVの範囲では中性子を、4.5 keVから0.25 keVまで下げる測定では陽子を記録した。{beam}",
+    "この実験での二つの検出器の役目は、同じ瞬間に鳴って互いの正しさを保証することではなかった。一方の反応を見分けにくい条件でも、別の反応の印を追えることに意味がある。どの粒子が何と一緒に生まれ、何にぶつかり、最後に何を光らせたのか。そこまでたどって初めて、一つの信号から核融合について何が分かるかを判断できる。"
+  ],
+  "en": [
+    "## Should both detectors fire at once?",
+    "Put a thin metal foil containing deuterium in a vacuum chamber. Set a proton detector close to the foil and a neutron detector a little further away. Direct a beam of deuterons at the foil. Signals appear on both channels. If they really come from fusion, should a pulse on one channel be accompanied almost immediately by a pulse on the other?",
+    "If a single reaction emitted one proton and one neutron, comparing their arrival times when both were detected would make sense. But neither of the two most common reactions between deuterons at low energies produces that pair. A proton and a neutron mark different reactions.{iaea tunl}",
+    "To complicate matters, fast protons can also appear inside the neutron detector. Where do those protons come from? Let us follow the particles produced in the metal until a signal appears in a circuit some distance away.{light beam}",
+    "## How to divide four particles",
+    "A deuteron contains one proton and one neutron. Put two deuterons, denoted by D, together and we have two protons and two neutrons. The collective name for these constituents of nuclei is nucleons. How might the four be grouped after the reaction?{tunl}",
+    "@prSplit",
+    "First let one proton fly out on its own. One proton and two neutrons remain. One proton makes the element hydrogen, and three nucleons give it mass number three. Bound together, the three form the nucleus of tritium, denoted by T. A triton is the partner to look for when a proton emerges.{iaea}",
+    "If a neutron leaves alone, two protons and one neutron remain. Two protons make helium. Most of the helium in a balloon has mass number four, but this reaction produces helium-3, with one fewer nucleon. Both reactions divide the nucleons into one and three, with different distributions of electric charge.{iaea tunl}",
+    "When the same incoming nuclei can end up in different combinations, we call the alternatives reaction branches. Requiring a coincidence between a proton and a neutron before recording an event would miss both of the branches we are looking for.",
+    "Would a proton and a triton be a better pair to detect together? If the target is thin enough for both particles to escape and detectors on opposite sides can catch them, the pair tells us more than either particle on its own. Their directions and energies are linked.",
+    "## The numbers match but the masses differ",
+    "Counting nucleons cannot tell us how fast the particles emerge. We need to weigh them. A bound nucleus has less mass than the sum of its separate nucleons. Pulling them apart requires an input of energy corresponding to the difference. This is the binding energy.{mass tunl}",
+    "In each initial deuteron a proton and neutron are already bound. Fusion therefore releases only the increase in binding energy relative to the two initial deuterons, not the entire binding energy of the final nuclei.",
+    "Let M₁ and M₂ be the sums of the rest masses before and after the reaction, respectively, and c the speed of light. The energy released, Q, is given below. We use nuclear and free nucleon masses throughout, excluding atomic electrons.{mass}",
+    "=prQ",
+    "@prMass",
+    "Doubling the deuteron entry gives an initial rest energy of 3,751.22589 MeV. The proton and triton entries add up to about 3,747.19323 MeV, leaving a difference of about 4.033 MeV. For the neutron and helium-3 nucleus the sum is about 3,747.95703 MeV and the difference about 3.269 MeV. The same number of nucleons gives two energy releases about 0.764 MeV apart.{mass tunl}",
+    "The total numbers of protons and neutrons are unchanged. Cancel their individual rest masses in the subtraction and the 0.764 MeV is just the difference in binding energies of the two three-nucleon systems. The two protons inside helium-3 repel each other electrically. Tritium contains no such pair. Differences in internal interactions are reflected in measured masses and hence in the energies released.{mass}",
+    "## Why the lighter particle takes more",
+    "If the proton branch releases 4.033 MeV, will the detector receive a 4.033 MeV proton? The characteristic proton energy is about 3.02 MeV. The remaining 1 MeV or so did not go missing in the apparatus. The partner had already taken its share when the particles emerged.{iaea beam}",
+    "In the frame moving with the centre of mass of the two deuterons, the total initial momentum is zero. If only two particles emerge, the momentum carried to the right by one must balance an equal momentum to the left carried by the other. The heavier particle can carry the same momentum at a lower speed.",
+    "@prKick",
+    "At speeds well below the speed of light the kinetic energy K of a particle of mass m and momentum magnitude p is",
+    "=prK",
+    "With the same numerator, the lighter particle gets more energy. A triton has nearly three times the mass of a proton, so the proton takes almost three times as much energy. Divide the total into four shares and give three to the proton and one to the triton. Three quarters of 4.033 MeV explains the familiar value of about 3.02 MeV.{mass iaea}",
+    "For the neutron branch, three quarters of 3.269 MeV gives about 2.45 MeV. The helium-3 nucleus takes the remaining 0.82 MeV. The neutron takes more because it is lighter than its partner, not because it has no charge.{iaea}",
+    "We have neglected the initial kinetic energy of the nuclei. In an accelerator experiment we must add their initial centre-of-mass energy to Q before sharing it out. The centre of mass itself also moves along the beam in the laboratory. Particles emerging forwards and backwards therefore have different speeds. Detector angle matters.{leonard}",
+    "Consider a spectrum measured with a 480 keV deuteron beam on a thin film containing deuterium. At 35 degrees from the forward beam direction, the proton peak appeared well above 3.02 MeV. The same plot resolves separate helium-3 and triton peaks. Looking only near the textbook value of 3.02 MeV at every angle would have missed these protons.{leonard}",
+    "## How close is the split to half and half?",
+    "An International Atomic Energy Agency textbook lists 50% beside each main branch. A single reaction does not emit half a proton and half a neutron. The percentages mean that in a large sample the two outcomes occur about equally often. Is the ratio always exactly one to one?{iaea}",
+    "Leonard and colleagues measured protons from a deuterium target and the helium-3 nuclei emitted with neutrons in the other branch. Identifying helium-3 tells us which reaction occurred without having to detect the neutron itself. This is one advantage of knowing the partner.{leonard}",
+    "At a deuteron energy of 112.2 keV at the middle of the target layer, the measured cross sections were 19.77 millibarns for the proton branch and 21.07 millibarns for the neutron branch. Considering just these two branches, the neutron fraction is 21.07 divided by the sum, 40.84, or about 51.6%.{leonard}",
+    "The two cross sections have uncertainties of 0.85 and 0.92 millibarns, respectively. Sharing a target and normalisation means that some errors are correlated. Testing whether the fraction differs significantly from 50% requires the error correlations given in the paper. We have only checked how close the central values are to the half-and-half rule of thumb.{leonard}",
+    "There are more than two possible outcomes. All four nucleons can end up in a helium-4 nucleus with the emission of a gamma ray. The Q value is large, about 23.85 MeV, but this branch is much rarer than either main branch in ordinary low-energy deuterium fusion. The reaction releasing the most energy need not be the most frequent.{tunl doe}",
+    "## Another proton starts moving inside the detector",
+    "An experiment reported in 2026 used the two types of detector in our opening example. Researchers at the University of California, Davis, and Lawrence Berkeley National Laboratory detected protons with a silicon semiconductor and neutrons with a liquid that emits light. How did each signal reach the electronics?{beam}",
+    "@prSignal",
+    "A proton carries positive charge. Passing through silicon, it transfers energy to electrons, creating mobile electrons and the holes left behind. An electric field collects the two types of charge in opposite directions, producing a signal whose size reflects the energy deposited by the proton.",
+    "At the entrance was an aluminium foil about 10 µm thick. The incident beam knocks electrons out of the metal target. Letting them into the detector would obscure the proton signal. The team chose a foil thick enough to stop low-energy electrons but thin enough to pass fusion protons. Under these conditions tritons and helium-3 nuclei also fail to reach the active part of the detector.{beam}",
+    "Even the transmitted protons pay a price. The team estimated a loss of about 224 keV in the foil and a further 30 keV in an inactive silicon surface layer. Subtracting just these losses from 3.02 MeV leaves about 2.77 MeV. The published proton energy scale is calibrated to account for these nearly constant losses.{beam}",
+    "A neutron has no electric charge and does not leave a trail of ionisation in the same way. The liquid scintillator in the experiment contains molecules with hydrogen atoms. When a neutron hits a hydrogen nucleus, it can knock that nucleus, a proton, into motion. The recoiling proton excites molecules in the liquid. They emit light as they relax, and that light is converted into an electrical signal.{light beam}",
+    "This is the other proton from the opening puzzle. It was not born in a fusion reaction in the metal. It was in the liquid all along. A glancing blow and a head-on collision transfer different amounts of energy. Even a series of identical 2.45 MeV neutrons need not give flashes of equal brightness.{light}",
+    "## Choosing the quieter channel",
+    "Gamma rays can also make the liquid glow. In this case the main particles set in motion are electrons. Electrons and protons deposit energy at different densities along their tracks, changing how the light fades. Comparing the early part of the flash with the light that persists helps select pulses more likely to come from neutrons.{light beam}",
+    "That cannot distinguish neutrons entering the laboratory from outside. With both the beam and electrochemical loading off, the team measured about 110 background counts per hour on the neutron channel. On the proton channel the background between 2.7 and 3.3 MeV was about 0.007 counts per hour. The particles and acceptance windows differ, so this ratio is not a ratio of detector performance.{beam}",
+    "In four hours background alone would contribute an average of about 440 counts on the neutron channel and 0.028 on the proton channel. Which would make a weak signal easier to spot? The team recorded neutrons at centre-of-mass energies of 4.5–7 keV and protons as they lowered the energy from 4.5 to 0.25 keV.{beam}",
+    "The detectors in this experiment were not intended to vouch for each other by firing together. When one branch became hard to distinguish, the other offered a way to keep looking. Only by following each particle from its birth alongside a partner to its collisions and the light they produce can we tell what a pulse says about fusion."
+  ],
+  "sources": {
+    "iaea": [
+      "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1562_web.pdf#page=45",
+      "IAEA · Fusion Physics, Table 1.1, D–D reaction energies and approximate branching fractions"
+    ],
+    "tunl": [
+      "https://nucldata.tunl.duke.edu/nucldata/HTML/A=4/04He_1992.shtml",
+      "TUNL · Energy Levels of Light Nuclei, A = 4 (1992TI02), reactions 1, 3 and 4"
+    ],
+    "light": [
+      "https://www.osti.gov/servlets/purl/1120212",
+      "J. Fein, E. Brubaker & P. Marleau · Light Output for EJ309 Liquid Scintillator, Fig. 3 and pulse-shape discrimination"
+    ],
+    "beam": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/",
+      "M. E. Karahadian et al. (2026) · Nature Communications 17, 8845, Fig. 1 and Methods: particle detection, background and calibration"
+    ],
+    "mass": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, deuteron, proton, triton, neutron, helion and alpha particle mass energy equivalents"
+    ],
+    "leonard": [
+      "https://arxiv.org/pdf/nucl-ex/0601035",
+      "D. S. Leonard et al. · Precision measurements of D–D cross sections, Fig. 4, Tables I, III and V"
+    ],
+    "doe": [
+      "https://www.osti.gov/servlets/purl/5144772#page=29",
+      "US DOE, Energy Research Advisory Board (1989) · Cold Fusion, §B.1, The D + D Branching Ratios"
+    ]
+  },
+  "figures": {
+    "prSplit": {
+      "kind": "diagram",
+      "title": [
+        "二通りに分かれる四個の核子",
+        "Two ways to divide four nucleons"
+      ],
+      "caption": [
+        "橙は陽子、青は中性子。上と下は異なる反応で、同じ一回の反応から四種類が出るわけではない。",
+        "Orange denotes protons, blue neutrons. The two rows are alternative outcomes, not four products of one event."
+      ],
+      "refs": "iaea tunl"
+    },
+    "prMass": {
+      "kind": "table",
+      "title": [
+        "質量をエネルギーで表す",
+        "Rest energies of the particles"
+      ],
+      "args": [
+        [
+          "粒子|Particle",
+          "mc² (MeV)"
+        ],
+        [
+          [
+            "重水素の原子核 D|Deuteron D",
+            "1875.612945"
+          ],
+          [
+            "陽子 p|Proton p",
+            "938.272089"
+          ],
+          [
+            "三重水素の原子核 T|Triton T",
+            "2808.921137"
+          ],
+          [
+            "中性子 n|Neutron n",
+            "939.565422"
+          ],
+          [
+            "ヘリウム3の原子核|Helium-3 nucleus",
+            "2808.391611"
+          ]
+        ]
+      ],
+      "caption": [
+        "CODATA 2022の値を小数第6位に丸めた。原子の質量ではない。",
+        "CODATA 2022, rounded to six decimal places. The entries exclude atomic electrons."
+      ],
+      "refs": "mass"
+    },
+    "prKick": {
+      "kind": "diagram",
+      "title": [
+        "等しい運動量、異なるエネルギー",
+        "Equal momenta, unequal energies"
+      ],
+      "caption": [
+        "上は重心系での運動量の向きと大きさ。下は入射エネルギーを無視したときの取り分。棒の長さは運動エネルギーに比例する。",
+        "Arrows show momenta in the centre-of-mass frame. Bar lengths show kinetic energies for negligible incident energy."
+      ],
+      "refs": "iaea mass"
+    },
+    "prSignal": {
+      "kind": "diagram",
+      "title": [
+        "陽子が生まれる場所を見分ける",
+        "Where did the proton come from?"
+      ],
+      "caption": [
+        "上は金属板から届いた陽子がつくる電荷。下は中性子が液体中の陽子をはじき、その陽子が起こす発光。二つは別の反応。",
+        "Above: charge produced by an incoming fusion proton. Below: a neutron knocks a proton loose in the liquid, leading to a flash. The events are distinct."
+      ],
+      "refs": "beam light"
+    }
+  }
+}

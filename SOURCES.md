@@ -2356,3 +2356,15 @@ ICCF27の第2セッションと各会議の名簿に基づく独自図表。参�
 - [D. S. Leonard et al. · Precision measurements of D–D cross sections at Big-Bang nucleosynthesis energies, §§II–III, Tables I and III](<https://arxiv.org/pdf/nucl-ex/0601035>)
 
 すべて独自図。電子の障壁と波は模式図。裸のD-DにEG=1875612.945×(π/137.035999177)² keV、転回点は1440/E fm（EはkeV）。Leonardらの表III下3行でEd/2をEに採り、陽子分岐のみσE/Gを再計算。断面積の1σのみを同じ倍率で換算、エネルギー誤差や点間の共分散は含めず。
+
+## 第8回 第3章　重水素の核融合で何が飛び出すのか（2027-01-02確認）
+
+- [IAEA · Fusion Physics, Table 1.1, D–D reaction energies and approximate branching fractions](<https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1562_web.pdf#page=45>)
+- [TUNL · Energy Levels of Light Nuclei, A = 4 (1992TI02), reactions 1, 3 and 4](<https://nucldata.tunl.duke.edu/nucldata/HTML/A=4/04He_1992.shtml>)
+- [J. Fein, E. Brubaker & P. Marleau · Light Output for EJ309 Liquid Scintillator, Fig. 3 and pulse-shape discrimination](<https://www.osti.gov/servlets/purl/1120212>)
+- [M. E. Karahadian et al. (2026) · Nature Communications 17, 8845, Fig. 1 and Methods: particle detection, background and calibration](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/>)
+- [NIST · CODATA 2022, deuteron, proton, triton, neutron, helion and alpha particle mass energy equivalents](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+- [D. S. Leonard et al. · Precision measurements of D–D cross sections, Fig. 4, Tables I, III and V](<https://arxiv.org/pdf/nucl-ex/0601035>)
+- [US DOE, Energy Research Advisory Board (1989) · Cold Fusion, §B.1, The D + D Branching Ratios](<https://www.osti.gov/servlets/purl/5144772#page=29>)
+
+転載なし。核質量からQp=4.032664、Qn=3.268857 MeV。低速での二体分配は相手の質量に比例、図の数値はIAEA表示。Leonard表IIIの21.07/(21.07+19.77)。2026年原著の検出器と較正を整理、3.02−0.224−0.030 MeV、4時間の背景期待値を計算。

@@ -2080,7 +2080,41 @@ function tunnelExponent(c){
  [1,4].map(e=>dot(X(e),Y(G(e)),5,warm)+line(X(e),Y(G(e))+7,X(e),241,warm,1.8,guide)).join('')+
  label(203,207,'2.3 × 10⁻¹⁴',warm)+label(292,91,'1.5 × 10⁻⁷',warm)+label(209,292,c('重心系のエネルギー (keV)','Centre-of-mass energy (keV)'))
 }
+function fusionPartitions(c){
+ const ball=(x,y,p)=>dot(x,y,14,p?warm:navy)+label(x,y+5,p?'p':'n','white',16)
+ const pair=(x,y)=>ball(x-14,y,true)+ball(x+14,y,false)
+ const three=(x,y,t)=>ball(x,y-15,t)+pair(x,y+10)
+ return pair(61,102)+pair(61,198)+label(61,75,'D')+label(61,236,'D')+
+ arrow(65,125,97,150)+arrow(65,176,97,151)+path('M100 150H135V72H185M135 150V228H185',navy,3)+
+ arrow(155,72,190,72)+arrow(155,228,190,228)+label(169,155,c('または','or'),purple,16)+
+ box(197,14,219,116,'#fae9db')+box(197,170,219,116,pale)+
+ ball(239,61,true)+three(355,61,false)+label(239,113,c('陽子','Proton'),warm)+label(355,113,c('三重水素','Tritium'))+
+ ball(239,217,false)+three(355,217,true)+label(239,269,c('中性子','Neutron'))+label(355,269,c('ヘリウム3','Helium-3'))
+}
+function fusionRecoil(c){
+ const band=(y,light,heavy,u,v,col)=>box(18,y,394,47,'#dce6ef')+box(18,y,u*94,47,col,4)+box(18+u*94,y,v*94,47,purple,4)+
+ label(18+u*47,y+29,light+'  '+u,'white',17)+label(18+u*94+v*47,y+29,heavy+'  '+v,'white',16)
+ return label(215,25,c('運動量','Momentum'))+dot(195,78,12,warm)+dot(244,78,23,purple)+
+ arrow(177,78,40,78,warm,4)+arrow(273,78,410,78,purple,4)+label(104,62,'−p',warm,19)+label(342,62,'+p',purple,19)+
+ label(216,133,c('運動エネルギー (MeV)','Kinetic energy (MeV)'))+
+ band(152,'p','T',3.02,1.01,warm)+band(210,'n','³He',2.45,.82,navy)
+}
+function fusionSignals(c){
+ const film=y=>box(23,y,18,71,'#9daec0',2)
+ const proton=(x,y)=>dot(x,y,13,warm)+label(x,y+5,'p','white')
+ return label(215,25,c('陽子を測る','Proton channel'))+film(52)+proton(79,88)+arrow(97,88,155,88,warm)+
+ box(167,48,12,80,'#a9b6c6',1)+label(174,151,'Al')+box(214,46,185,84,'#e4eef6')+
+ arrow(184,88,257,88,warm)+series(3,j=>dot(274+44*j,67,11,sea)+label(274+44*j,72,'−','white')+dot(274+44*j,109,11,purple)+label(274+44*j,114,'+','white'))+
+ label(308,151,c('シリコン','Silicon'))+line(14,171,414,171,navy,1,guide)+
+ label(215,198,c('中性子を測る','Neutron channel'))+film(226)+dot(79,262,13,navy)+label(79,267,'n','white')+
+ box(155,215,240,96,'#e0f2f2')+arrow(98,262,205,262)+arrow(209,262,249,225)+
+ dot(209,262,6,navy)+arrow(216,266,254,281,warm)+proton(273,287)+
+ series(8,j=>{const t=j*Math.PI/4;return line(339+13*Math.cos(t),267+13*Math.sin(t),339+30*Math.cos(t),267+30*Math.sin(t),'#c07715',3)})+dot(339,267,9,'#f1aa25')+
+ label(33,340,c('標的','Target'))+label(215,340,c('液体','Liquid'),sea)+label(342,340,c('光','Light'),warm)
+}
 const views={
+ prSplit:[fusionPartitions,300],prKick:[fusionRecoil,278],prSignal:[fusionSignals,361],
+
  tuFilm:[tunnelFilm,254],tuWave:[tunnelWave,302],tuBarrier:[tunnelCoulomb,338],tuFactor:[tunnelExponent,312],
 
  cbSites:[coulombSites,272],cbScale:[coulombScale,218],cbTurn:[coulombTurn,265],cbFrames:[coulombFrames,320],
