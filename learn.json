@@ -825,77 +825,77 @@
     ["fig-rltrial","学習に使わない区間で、重みの制限と予測誤差の関係を調べます。","Compare prediction errors on data held out of training."]
   ],
   "cold-fusion/introduction": [
-    ["fig-boundary","気体が水に戻る場所で測れる熱が変わる。","Where the gases recombine changes the heat recovered."],
-    ["fig-waterflow","水の流量を変えて温度計のずれを見分ける。","Varying the flow helps distinguish a sensor offset from heat."],
-    ["fig-targets","中性子が15％増えると熱はどれだけ増えるか。","How much power does a 15% rise in neutron production represent?"]
+    ["fig-boundary","気体が水に戻る場所が電解槽の内か外かで、測れる熱量が変わる。","Where the gases recombine changes the heat recovered."],
+    ["fig-waterflow","流量を変えて、温度計の読みのずれと実際の発熱を見分ける。","Varying the flow helps distinguish a sensor offset from heat."],
+    ["fig-targets","中性子の発生率が15％増えると、出力は何ワット増えるか。","How much power does a 15% rise in neutron production represent?"]
   ],
   "cold-fusion/fleischmann-pons": [
     ["fig-fpLength","26.8 Wを実際の棒の長さに戻す。","The reported 26.8 W scales back to a much shorter rod."],
-    ["section-3","気体が槽内で重水に戻ると発熱はどう変わるか。","How much heat can recombination explain?"],
-    ["fig-fpRods","棒の太さを変えて熱源の位置を探る。","Rod diameter offers a clue to where the heat originates."]
+    ["section-3","槽内で気体が重水に戻ると、どれだけの熱が発生するか。","How much heat can recombination explain?"],
+    ["fig-fpRods","棒の太さから熱源を探る。","Rod diameter offers a clue to where the heat originates."]
   ],
   "cold-fusion/jones-neutrons": [
-    ["fig-jonesTime","液体とガラスはなぜ順に光るのか。","Why does the liquid flash before the glass?"],
-    ["fig-jonesScale","背景の合わせ方で山の高さが変わる。","The height of a peak depends on how the background is scaled."],
-    ["fig-jonesRate","約4分に1個の差から発生率を見積もる。","How does one extra count in four minutes translate into an emission rate?"]
+    ["fig-jonesTime","液体とガラスが順に光る理由。","Why does the liquid flash before the glass?"],
+    ["fig-jonesScale","背景の補正で山の高さが変わる。","The height of a peak depends on how the background is scaled."],
+    ["fig-jonesRate","約4分に1個の差から、中性子の発生率をどう見積もるか。","How does one extra count in four minutes translate into an emission rate?"]
   ],
   "cold-fusion/fusion-replication": [
-    ["fig-repGeometry","表面積をそろえても金属の量は変わる。","Equal surface areas need not mean equal volumes."],
-    ["section-4","重水素を多く含むだけで発熱するのか。","Does high deuterium loading guarantee excess heat?"],
-    ["fig-repControl","入力を下げると一時的に出力が上回る理由。","Why can output briefly exceed input after a power reduction?"]
+    ["fig-repGeometry","側面積が等しくても、金属の棒の体積が異なるのはなぜか。","Equal surface areas need not mean equal volumes."],
+    ["section-4","重水素を多く含む金属なら、必ず余分な熱が発生するのか。","Does high deuterium loading guarantee excess heat?"],
+    ["fig-repControl","入力を下げると、なぜ出力が一時的に入力を上回るのか。","Why can output briefly exceed input after a power reduction?"]
   ],
   "cold-fusion/doe-reviews": [
     ["fig-doeCell","同じ槽で熱と粒子を測る理由。","Why measure particles and heat in the same cell?"],
-    ["fig-doeVotes","専門家の意見を二分したのは何か。","Which question split the reviewers?"],
-    ["fig-doeGas","採取した気体からヘリウムの総量を追う。","How do gas samples constrain the helium balance?"]
+    ["fig-doeVotes","何が専門家の意見を分けたか。","Which question split the reviewers?"],
+    ["fig-doeGas","採取した気体から、ヘリウムの総量をどう見積もるのか。","How do gas samples constrain the helium balance?"]
   ],
   "cold-fusion/nhe-project": [
-    ["fig-nhBoundary","電極の温度と取り出せる熱はどう違うか。","How does electrode temperature differ from usable heat?"],
-    ["fig-nhRods","熱を報告した四本の棒に共通する処理。","What treatment did the four rods have in common?"],
-    ["fig-nhTest","既知の熱を加え、装置の感度を調べる。","How a known heat pulse tests sensitivity."]
+    ["fig-nhBoundary","電極の温度が高ければ、取り出せる熱量も必ず増えるのか。","How does electrode temperature differ from usable heat?"],
+    ["fig-nhRods","過剰熱が報告された四本の棒に共通する処理は何だったか。","What treatment did the four rods have in common?"],
+    ["fig-nhTest","既知の熱量で感度を確かめる。","How a known heat pulse tests sensitivity."]
   ],
   "cold-fusion/nickel-hydrogen": [
     ["fig-niFeed","比較用の水素で何が起こったか。","What happened in the hydrogen control?"],
-    ["section-4","重水素の数から発熱量の上限を考える。","How much energy could the available deuterium supply?"],
+    ["section-4","重水素の数から、核融合で発生しうる熱量の上限を求める。","How much energy could the available deuterium supply?"],
     ["fig-niReadings","棒が温まれば外壁も温まるのか。","Does a hotter rod imply a warmer wall?"]
   ],
   "cold-fusion/fusion-terms": [
-    ["fig-termNucleus","ニホニウムの合成で何が「冷たい」のか。","What was cold in the synthesis of nihonium?"],
-    ["fig-termBeam","室温の金属に速い粒子がいる理由。","How can a room-temperature metal contain fast ions?"],
+    ["fig-termNucleus","ニホニウムを合成した核融合では、何が「冷たい」のか。","What was cold in the synthesis of nihonium?"],
+    ["fig-termBeam","室温に保った金属の中に、なぜ高速で動く粒子があるのか。","How can a room-temperature metal contain fast ions?"],
     ["fig-termNames","三つの呼び名が重なり合う理由。","Why do the three terms overlap?"]
   ],
   "cold-fusion/iccf": [
-    ["fig-icNames","四つの講演で著者はどう重なるか。","Which of the four talks shared authors?"],
-    ["fig-icOptics","赤外線で変わった発熱量の見積もり。","How did infrared measurements change the estimate?"],
-    ["fig-icFlow","支持具からの放射を検算する方法。","How can we check the holder’s contribution?"]
+    ["fig-icNames","講演の著者はどう重なるか。","Which of the four talks shared authors?"],
+    ["fig-icOptics","赤外線の測定で、発熱量の見積もりはどのように変わったか。","How did infrared measurements change the estimate?"],
+    ["fig-icFlow","支持具からの放射を検算する。","How can we check the holder’s contribution?"]
   ],
   "cold-fusion/coulomb-barrier": [
-    ["fig-cbSites","金属中で重水素の席はどれほど離れているか。","How far apart are sites for deuterium in a metal?"],
-    ["fig-cbTurn","正電荷の反発で原子核が引き返す理由。","Why do two approaching nuclei turn back?"],
-    ["fig-cbFrames","入射エネルギーの半分が残るのはなぜか。","Why is only half the beam energy available for a head-on collision?"]
+    ["fig-cbSites","金属の結晶中で、重水素が入る場所はどれほど離れているか。","How far apart are sites for deuterium in a metal?"],
+    ["fig-cbTurn","原子核はなぜ反発して戻るのか。","Why do two approaching nuclei turn back?"],
+    ["fig-cbFrames","重水素核の衝突で使えるのは、なぜ入射エネルギーの半分か。","Why is only half the beam energy available for a head-on collision?"]
   ],
   "cold-fusion/tunnelling": [
-    ["fig-tuFilm","絶縁膜の厚さを変えずに電子を通す方法。","How can a film pass electrons without getting thinner?"],
-    ["fig-tuFactor","核の速度で変わるガモフ因子とは。","How does speed affect the Gamow factor?"],
-    ["fig-tuData","陽子の測定からS因子を求めるには。","How do proton counts lead to an S factor?"]
+    ["fig-tuFilm","絶縁膜の厚さを変えずに、どうすれば電子を通せるのか。","How can a film pass electrons without getting thinner?"],
+    ["fig-tuFactor","核の速度が変わると、ガモフ因子はどのように変わるか。","How does speed affect the Gamow factor?"],
+    ["fig-tuData","陽子の数からS因子を求める。","How do proton counts lead to an S factor?"]
   ],
   "cold-fusion/fusion-products": [
     ["fig-prSplit","陽子と中性子は同時に出るのか。","Do a neutron and a proton emerge together?"],
-    ["fig-prKick","軽い粒子がエネルギーを多く受け取る理由。","Why does the lighter particle get more energy?"],
-    ["fig-prSignal","中性子の検出器で陽子が動く仕組み。","Why does a proton move in the neutron detector?"]
+    ["fig-prKick","核融合で生じた軽い粒子の方が多くのエネルギーを得る理由。","Why does the lighter particle get more energy?"],
+    ["fig-prSignal","中性子が陽子を動かす仕組み。","Why does a proton move in the neutron detector?"]
   ],
   "cold-fusion/muon-catalysis": [
-    ["fig-muAtom","重いミューオンが原子を小さくする理由。","Why does a muon shrink the atom?"],
-    ["fig-muCycle","触媒として働く回数を何が制限するか。","What limits the number of fusion cycles?"],
-    ["fig-muPaths","分子が壊れたことをX線から見分ける方法。","How do X-rays reveal molecular breakup?"]
+    ["fig-muAtom","ミューオンが電子に代わると、原子はなぜ小さくなるか。","Why does a muon shrink the atom?"],
+    ["fig-muCycle","核融合の回数を何が制限するか。","What limits the number of fusion cycles?"],
+    ["fig-muPaths","X線で分子の解離を見分ける。","How do X-rays reveal molecular breakup?"]
   ],
   "cold-fusion/palladium-hydrogen": [
     ["section-2","水素の質量は全体の何％か。","What fraction of the wire’s mass was hydrogen?"],
-    ["fig-pdCage","結晶に水素の居場所は幾つあるか。","How many sites does the crystal offer?"],
+    ["fig-pdCage","水素は結晶の何か所に入れるか。","How many sites does the crystal offer?"],
     ["fig-pdFilm","冷やすと吸蔵量はどう変わるか。","How does cooling affect uptake?"]
   ],
   "cold-fusion/hydride-transition": [
-    ["fig-hydFit","格子が膨らむと境目はどうなるか。","How do the lattices meet as one expands?"],
+    ["fig-hydFit","格子の膨張で境目はどう変わる？","How do the lattices meet as one expands?"],
     ["section-3","回折の山から二相を見分ける。","How can two phases be identified by diffraction?"],
     ["fig-hydFront","粒のどこから水素化が進むのか。","Where does the hydride first appear?"]
   ],

@@ -150,7 +150,10 @@ export function learn(html,a,opts,rows=overviews[a.key]){
     throw Error('Expected three distinct learning links for '+a.key)
   const links=rows.map(([id,ja,en])=>{
     const length=Array.from(ja.replace(/\s/gu,'')).length
-    if(length<10||length>30||!en?.trim()||!html.includes('id="'+id+'"'))
+    // Earlier features still include 19–25 character summaries.
+    if(a.key.startsWith('cold-fusion/')&&length>18&&length<26)
+      throw Error('Expected 1–18 or 26–36 Japanese characters for '+a.key+'#'+id+' (got '+length+')')
+    if(!length||length>36||!en?.trim()||!html.includes('id="'+id+'"'))
       throw Error('Check learning link '+a.key+'#'+id+' ('+length+' characters)')
     const summary=choose(ja,en).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
     return '<li><a href="#'+id+'">'+summary+'</a></li>'

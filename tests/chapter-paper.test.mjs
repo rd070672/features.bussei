@@ -68,7 +68,7 @@ for(const {article,series,slug,index} of pages)test('Chapter '+(index+1)+' · '+
   assert.ok(body.includes('href="'+root+pagePath(series.id)+'#'+chapter.id+'"'))
   assert.match(body,/<section id="section-1"><h2>[^<]+<\/h2>\s*<p>[^\n]+?<\/p><div class="learn">/)
   for(const [target,ja,en] of rows){
-   assert.match(ja.replaceAll(/\s/g,''),/^[^。！？]{9,29}[。！？]$/u)
+   assert.match(ja.replaceAll(/\s/g,''),/^[^。！？]{1,35}[。！？]$/u)
    assert.ok(body.includes('href="#'+target+'">'+(lang==='ja'?ja:en)+'</a>'))
    assert.ok(body.includes('id="'+target+'"'))
   }

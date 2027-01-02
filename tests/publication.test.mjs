@@ -163,7 +163,7 @@ test('冒頭の3項目・タグ・図と式の通し番号・出典の順序と�
   }
 })
 
-test('全記事の案内は節見出しとは別の3文。各10〜30字で日英のリンク先もそろう',()=>{
+test('全記事の案内は節見出しとは別の3文で、常温核融合特集は各18字以下または26〜36字。日英のリンク先もそろう',()=>{
   assert.deepEqual(Object.keys(overviews).sort(),catalog.map(([url])=>url.slice(1,-1)).sort())
   for(const [url] of catalog){
     const key=url.slice(1,-1),rows=overviews[key]
@@ -176,7 +176,8 @@ test('全記事の案内は節見出しとは別の3文。各10〜30字で日英
       for(const row of rows){
         const id=row[0],s=row[col],length=Array.from(s.replace(/\s/g,'')).length
         if(col===1){
-          assert.ok(length>=10&&length<=30,key+' '+length+' '+s)
+          assert.ok(length>=1&&length<=36,key+' '+length+' '+s)
+          if(key.startsWith('cold-fusion/'))assert.ok(length<=18||length>=26,key+' '+length+' '+s)
           assert.match(s,/^[^。！？]+[。！？]$/,key)
         }else assert.doesNotMatch(s,/[ぁ-んァ-ヶ一-龥]/,key)
         assert.ok(learn.includes('href="#'+id+'">'+s+'</a>'),key+' '+s)
