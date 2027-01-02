@@ -2813,3 +2813,18 @@ Kasagiらの式(4)を印刷値で計算。時間刻み0.01 hの中点則と指�
 - [Computer History Museum · The Silicon Engine, 1951: First grown-junction transistors fabricated, melt doping and base formation](https://www.computerhistory.org/siliconengine/first-grown-junction-transistors-fabricated/)
 - [Computer History Museum · The Silicon Engine, 1952: Transistorized consumer products appear, Sonotone and Maico](https://www.computerhistory.org/siliconengine/transistorized-consumer-products-appear/)
 - [C. H. Yoon et al. · Field emission control via work function modulation in semimetallic graphene edge cathodes, Small 22, e11742 (2026), abstract, DOI 10.1002/smll.202511742](https://pubmed.ncbi.nlm.nih.gov/41470018/)
+
+### 第1章　MOSFETは電圧でどう電流を制御するのか
+
+2027年1月2日確認。独自図と仕様比較。2N7002BK表7の温度・パルス条件で50 mA × 1.3 Ω = 65 mV。電荷0.5 nCを50 nsで送る平均は10 mA。長チャネル仮定の16 µAは市販素子を予測した値ではない。imecの上段nFETのしきい値変化を仮に60 mV/decの平行移動とすれば10^(30/60) ≈ 3.16。
+
+- [Nexperia · 2N7002BK, 60 V, 350 mA N-channel Trench MOSFET, 17 October 2024, Table 7 and Figs. 7, 12, 14–15](https://assets.nexperia.com/documents/data-sheet/2N7002BK.pdf)
+- [Computer History Museum · The Silicon Engine, 1960: Metal oxide semiconductor (MOS) transistor demonstrated, fabrication and demonstration dates](https://www.computerhistory.org/siliconengine/metal-oxide-semiconductor-mos-transistor-demonstrated/)
+- [D. Kahng · Electric field controlled semiconductor device, US 3,102,230 A, filed 31 May 1960, description and Fig. 1](https://patents.google.com/patent/US3102230A/en)
+- [MIT · 6.012, Spring 1998, Lecture 7, The MOS capacitor in inversion, sections I and F](https://web.mit.edu/course/6/6.012/SPR98/www/lectures/S98_Lecture7.pdf)
+- [MIT OpenCourseWare · 6.012, Spring 2009, Recitation 8, MOS electrostatics under bias](https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-spring-2009/cfc348b1eb02bfb01df533be730e0cb2_MIT6_012S09_rec08.pdf)
+- [MIT OpenCourseWare · 6.012, Fall 2009, The gradual channel approximation for the MOSFET, pp. 1–5](https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/eeb94eab00ebb62a3fde0eec1484bc08_MIT6_012F09_lec11_gradual.pdf)
+- [Long Channel MOSFET, EE 531, University of Washington course materials, subthreshold currents and inverse subthreshold slope](https://dunham.ece.uw.edu/ee531/Long_Channel_MOSFET.pdf#page=21)
+- [MIT OpenCourseWare · 6.012, Spring 2009, Recitation 12, CMOS noise margin, Fig. 1 and transfer characteristic](https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-spring-2009/645f8389cfdb1018da932ff15110edd0_MIT6_012S09_rec12.pdf)
+- [L. Balogh · Fundamentals of MOSFET and IGBT gate driver circuits, Texas Instruments SLUA618A, Fig. 6 and Eq. 9](https://www.ti.com/lit/ml/slua618a/slua618a.pdf#page=12)
+- [imec · Advancing the CFET-based device roadmap, part 1, Figs. 5–6; H. Arimura et al., dipole-middle gate integration, VLSI 2026](https://www.imec-int.com/en/articles/advancing-cfet-based-device-roadmap-novel-integration-modules-and-standard-cell)

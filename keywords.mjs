@@ -159,6 +159,7 @@ memory/nonlinear-response chips data imaging semiconductors
 memory/magnetic-patterns chips interfaces data magnets
 memory/readout-learning chips magnets data interfaces
 semiconductors/tubes history semiconductors transport power
+semiconductors/mosfet semiconductors chips interfaces transport
 semiconductors/introduction chips semiconductors interfaces transport
 cold-fusion/introduction hydrogen heat history data
 cold-fusion/fleischmann-pons hydrogen heat history data

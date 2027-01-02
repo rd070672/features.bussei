@@ -8,6 +8,7 @@ const clean=s=>s.replace(/<wbr>|<\/?s(?:ub|up)>/g,'').replace(/<[^>]+>/g,' ').re
 const text=s=>clean(s).replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"')
 // Selected bilingual reading and calculators from the portal catalogue.
 const resources=[
+  ['semiconductors/mosfet','features','/memory/fefet/','FeFETのしきい値が動いたら、分極も変わったのか','Does a shift in a FeFET’s threshold mean its polarization changed?'],
   ['semiconductors/introduction','notes','/exp/photo-lithography','フォトリソグラフィの化学と周辺技術','The Chemistry of Photolithography'],
   ['industry/tungsten-carbide','notes','/calc/elastic-constant','電子論に基づく弾性定数の導出','Elastic Constants from Electronic Structure'],
   ['industry/tool-coatings','tools','/tools/feff','XAFSシミュレーション（FEFF10）','XAFS Simulation with FEFF10'],

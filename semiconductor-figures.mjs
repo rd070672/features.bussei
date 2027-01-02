@@ -127,5 +127,58 @@ export function chipFigure(id,c,fig){
       label(170,211,c('中央の層が薄いほど移動距離が短い','A thinner base shortens the path'),13),
       c('n-p-n接合型の断面。矢印は電子の移動。上はコレクターまで届く例、下は途中で正孔と再結合する例。ベースの厚さは誇張した。','An n-p-n device with an enlarged base. The upper arrow shows electrons reaching the collector; the lower one ends at a recombination event.'),'growth lecture')
   }
+  if(id==='chip-surface'){
+    const carrier=(x,y,s,ion=false)=> (ion?box(x-6,y-6,12,12,'none','#c9dfef'):'<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+(s==='+'?'#ffce83':'#81e7fa')+'"/>')+label(x,y+4,s,13,ion?'#d9f1fa':'#13334c')
+    const panel=(x,k,title)=>`<g transform="translate(${x} 0)">`+label(53,16,title,13)+
+      box(2,29,102,23,'#95a9b9')+box(2,52,102,13,'#baa6d1')+box(2,65,102,91,'#204b66')+
+      label(53,46,k===0?'− − −':k===1?'+ + +':'+ + + + + +',14,'#0b2841')+
+      [15,45,75].map(a=>carrier(a,104,'−',true)+carrier(a,140,'−',true)+carrier(a+8,123,'+')+
+        (k===1?'':carrier(a,77,k===0?'+':'−'))+(k===0?carrier(a+15,88,'+'):'')).join('')+'</g>'
+    return diagram(c('表面で動ける電荷が入れ替わる','Which charges can move at the surface?'),239,
+      panel(2,0,c('蓄積','Accumulation'))+panel(117,1,c('空乏','Depletion'))+panel(232,2,c('反転','Inversion'))+
+      line('M14 171H324m-7-5 7 5-7 5')+label(170,191,c('ゲート電圧を上げる','Increasing gate voltage'))+
+      box(4,202,332,33,'#204b66','none',5)+carrier(20,218,'+')+label(33,223,c('正孔','Hole'),13,'white','start')+
+      carrier(110,218,'−')+label(123,223,c('電子','Electron'),13,'white','start')+
+      carrier(216,218,'−',true)+label(230,223,c('固定イオン','Fixed ion'),13,'white','start'),
+      c('灰色のゲートと紫の酸化膜の下がp型シリコン。丸は動ける電荷、四角は動けない負のイオン。表面付近だけを模式的に示し、記号の数は密度を表さない。','The p-type silicon lies below the grey gate and purple oxide. Circles denote mobile carriers and squares fixed ions. Symbols indicate the type of charge, not its density.'),'bias cap')
+  }
+  if(id==='chip-bridge'){
+    const section=(y,on)=>`<g transform="translate(0 ${y})">`+
+      box(12,48,316,80,'#264764')+box(12,48,78,49,'#81cee4')+box(250,48,78,49,'#81cee4')+
+      box(90,36,160,12,'#baabda')+box(90,13,160,23,'#abbcc8')+
+      label(170,29,on?c('ゲート　＋＋＋','Gate  + + +'):c('ゲート　0 V','Gate  0 V'),14,'#122a43')+
+      label(51,32,c('ソース','Source'))+label(289,32,c('ドレイン','Drain'))+
+      label(51,82,'n⁺',14,'#0f3245')+label(289,82,'n⁺',14,'#0f3245')+label(170,119,c('p型シリコン','p-type silicon'),14,'white')+
+      (on?box(90,48,160,17,'#81cee4')+line('M47 56H291m-9-5 9 5-9 5','#0e3449',2.4)+
+        label(170,88,c('電子の移動 →','Electron flow →'),14,'#b4ebff'):
+        label(170,78,c('反転層なし','No inversion layer'),14,'white'))+'</g>'
+    return diagram(c('電子はソースから供給される','The source supplies electrons'),274,section(0,false)+section(142,true),
+      c('正の小さなドレイン電圧を固定し、ゲート電圧を上げた平面型の例。下段の水色の反転層がソースとドレインをつなぐ。電流の向きは矢印と逆。','A planar device at a small positive drain bias. Raising the gate voltage forms the blue layer between the contacts. Conventional current runs opposite to the arrow.'),'channel')
+  }
+  if(id==='chip-spec'){
+    const row=(y,k,s,t)=>label(8,y,k,13,ink,'start')+label(183,y,s,14)+label(284,y,t,14)+line('M6 '+(y+12)+'H334',sea,.7)
+    return diagram(c('同じ製品を二つの条件で測る','Two tests on the same device type'),199,
+      row(24,'2N7002BK',c('しきい値','Threshold'),c('オン抵抗','On-resistance'))+
+      row(61,c('設定電流','Drain current'),'250 µA','50 mA')+
+      row(98,c('ゲート電圧','Gate bias'),c('測定する','Measured'),c('5 Vに固定','Fixed at 5 V'))+
+      row(135,c('代表値','Typical'),'1.6 V','1.3 Ω')+
+      row(172,c('最大値','Maximum'),'2.1 V','2.0 Ω'),
+      c('接合温度25 ℃。左の試験ではゲートとドレインを同電位にし、右は300 µs以下、デューティ比1％以下のパルスを使う。Nexperiaの表7から抜粋し再構成。','Junction at 25 °C. The threshold test ties gate to drain. The resistance test uses pulses up to 300 µs at a duty factor up to 1%. Selected values from Nexperia Table 7.'),'spec')
+  }
+  if(id==='chip-cmos'){
+    const inv=(x,high)=>`<g transform="translate(${x} 0)">`+
+      label(79,16,high?c('入力が高い','High input'):c('入力が低い','Low input'))+
+      label(79,47,c('電源','Supply'))+line('M59 55H99M79 55V79M79 109V159M79 189V217M58 217H100M65 223H93M72 229H86')+
+      line('M10 134H34V94H53M34 134V174H53M79 134H151')+
+      [false,true].map((n,k)=>{
+        const y=79+80*k,closed=n===high
+        return line('M53 '+(y+6)+'v18',ink,2)+line('M79 '+y+'l'+(closed?'0 30':'19 23'),closed?sea:copper,4)+
+          label(113,y+21,n?'n':'p',16)+[y,y+30].map(t=>'<circle cx="79" cy="'+t+'" r="3" fill="currentColor"/>').join('')
+      }).join('')+
+      label(126,126,high?c('低','Low'):c('高','High'),13,sea)+label(79,251,c('接地','Ground'))+'</g>'
+    return diagram(c('上か下の一方がつながる','One path closes as the other opens'),263,
+      inv(3,false)+inv(175,true),
+      c('CMOSインバーターのスイッチ模型。左から信号を入れ、右に出力する。青い縦線は導通、橙の斜線は遮断。切り替えの途中は省いた。','Switch model of a CMOS inverter. The input is on the left, the output on the right. A vertical blue contact conducts; a sloping orange contact is open. Transients are omitted.'),'cmos')
+  }
   throw Error('Unknown semiconductor figure: '+id)
 }

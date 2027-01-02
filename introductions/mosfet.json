@@ -1,0 +1,159 @@
+{
+  "checked": "2027-01-02",
+  "summary": [
+    "ゲートに電圧をかけると、電子はどこから来るのでしょうか。",
+    "Where do the electrons beneath an insulated gate come from?"
+  ],
+  "sources": {
+    "spec": [
+      "https://assets.nexperia.com/documents/data-sheet/2N7002BK.pdf",
+      "Nexperia · 2N7002BK, 60 V, 350 mA N-channel Trench MOSFET, 17 October 2024, Table 7 and Figs. 7, 12, 14–15"
+    ],
+    "hist": [
+      "https://www.computerhistory.org/siliconengine/metal-oxide-semiconductor-mos-transistor-demonstrated/",
+      "Computer History Museum · The Silicon Engine, 1960: Metal oxide semiconductor (MOS) transistor demonstrated, fabrication and demonstration dates"
+    ],
+    "pat": [
+      "https://patents.google.com/patent/US3102230A/en",
+      "D. Kahng · Electric field controlled semiconductor device, US 3,102,230 A, filed 31 May 1960, description and Fig. 1"
+    ],
+    "cap": [
+      "https://web.mit.edu/course/6/6.012/SPR98/www/lectures/S98_Lecture7.pdf",
+      "MIT · 6.012, Spring 1998, Lecture 7, The MOS capacitor in inversion, sections I and F"
+    ],
+    "bias": [
+      "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-spring-2009/cfc348b1eb02bfb01df533be730e0cb2_MIT6_012S09_rec08.pdf",
+      "MIT OpenCourseWare · 6.012, Spring 2009, Recitation 8, MOS electrostatics under bias"
+    ],
+    "channel": [
+      "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/eeb94eab00ebb62a3fde0eec1484bc08_MIT6_012F09_lec11_gradual.pdf",
+      "MIT OpenCourseWare · 6.012, Fall 2009, The gradual channel approximation for the MOSFET, pp. 1–5"
+    ],
+    "swing": [
+      "https://dunham.ece.uw.edu/ee531/Long_Channel_MOSFET.pdf#page=21",
+      "Long Channel MOSFET, EE 531, University of Washington course materials, subthreshold currents and inverse subthreshold slope"
+    ],
+    "cmos": [
+      "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-spring-2009/645f8389cfdb1018da932ff15110edd0_MIT6_012S09_rec12.pdf",
+      "MIT OpenCourseWare · 6.012, Spring 2009, Recitation 12, CMOS noise margin, Fig. 1 and transfer characteristic"
+    ],
+    "drive": [
+      "https://www.ti.com/lit/ml/slua618a/slua618a.pdf#page=12",
+      "L. Balogh · Fundamentals of MOSFET and IGBT gate driver circuits, Texas Instruments SLUA618A, Fig. 6 and Eq. 9"
+    ],
+    "vt": [
+      "https://www.imec-int.com/en/articles/advancing-cfet-based-device-roadmap-novel-integration-modules-and-standard-cell",
+      "imec · Advancing the CFET-based device roadmap, part 1, Figs. 5–6; H. Arimura et al., dipole-middle gate integration, VLSI 2026"
+    ]
+  },
+  "ja": [
+    "## 1.6 Vかければ、スイッチは入るか",
+    "三本の端子が出た小さな黒い部品、2N7002BK。電子回路で電流を制御するトランジスタだ。製造元のネクスペリアが公開している仕様書で、スイッチが入る目安になりそうな「しきい値電圧」を探すと、代表値は1.6 Vと書いてある。では、1.6 Vをかけて、50 mAの電流を流せるだろうか。{spec}",
+    "同じ表を数行下に進むと、50 mAを流したときの抵抗が載っている。ところが、ここではスイッチを操作するゲートという端子に、ソースという端子を基準にして5 Vをかけている。1.6 Vと5 Vの間で、半導体の中では何が起きているのか。{spec}",
+    "この部品は、ゲートの電圧が作る電場によって電流を制御する電界効果トランジスタの一種で、MOSFETと呼ばれる。驚くのは、ゲートと、電流を流したい半導体との間に、わざわざ電気を通しにくい膜が挟んであることだ。制御する側とされる側を絶縁しておいて、どうやって電流を変えるのだろう。",
+    "## 電流を通さずに電荷を動かす",
+    "二枚の金属板の間に絶縁体を挟む。二枚を電池の両端につなぐと、片側の板からは電子が引き抜かれ、もう一方には電子が送り込まれる。絶縁体の中を電子が横切らなくても、外の配線を通って二枚の板の電荷は変わる。これがコンデンサーの充電である。",
+    "下側の金属板をシリコンに置き換え、絶縁体には二酸化ケイ素を使う。上から順に金属、酸化物、半導体。英語の頭文字を並べるとMOSになる。下の板が金属のときと違うのは、シリコンでは、動ける電荷の密度が表面の近くで何桁も変わりうることだ。{bias cap}",
+    "ここでは、シリコンにホウ素を少量加えたp型の結晶を考える。ホウ素は、隣のシリコン原子と結合を作るのに使える電子がシリコンより一個少ない。周囲から電子を受け取ると、結合に使われていた電子の集団に空きができる。この空きが正の電荷をもつ粒子のように動く。これを正孔という。電子を受け取ったホウ素の側には、負の電荷が残る。",
+    "正孔は移動できるが、ホウ素のイオンは結晶の格子の位置にとどまる。内部では正と負の電荷がほぼつり合っている。ところが、表面から正孔だけを遠ざけると、そこには動けない負の電荷が取り残される。負のイオンと電子は、動けるかどうかが違う。",
+    "@chip-surface",
+    "シリコンの表面と内部で電子のエネルギー帯が同じ高さにある状態を、フラットバンドと呼ぶ。ここからゲート電圧を負の側に変えると、正孔が表面に引き寄せられる。これを蓄積という。反対に、ゲートを正の側に変えていくと、正孔が表面から遠ざかる。動ける電荷の少なくなった領域を空乏層という。空乏層は電荷が空になった場所ではない。先ほどのホウ素イオンの負電荷がある。{bias}",
+    "ゲートの電位をさらに上げると、もともとp型の結晶では少数派だった電子が、表面のごく薄い領域では正孔より多くなる。多数派が入れ替わるので、反転と呼ぶ。結晶の内部までn型に作り替えたわけではない。ゲートの電圧を元に戻せば、電子の集まった層は消える。{cap}",
+    "## 電子はどこから来るのか",
+    "ソースもドレインもないMOSコンデンサーでは、熱によって電子と正孔の対が生じたり、近くから電子が拡散してきたりするのを待つことになる。電圧を急に変えると、電子の供給が間に合わず、空乏層だけが一時的に深くなることもある。実際のトランジスタには、電子をすぐ近くから供給する仕組みがある。{cap}",
+    "@chip-bridge",
+    "ゲートの両脇に、電子を多くもつn型の領域を二つ作る。これがソースとドレインである。ゲートの下に十分な電子が集まると、両者をつなぐチャネルができる。ソースとドレインを同じ電位に保てば、電子の正味の流れはない。",
+    "ソースを基準にしてドレインを少し正にすると、電子はソースからドレインへ向かう。正電荷が進む方向を電流の向きとする約束では、電流はドレインからソースへ流れる。電子を表面に集める電場はおおむね縦向きで、集まった電子を運ぶ電場は横向きだ。電流を調節する電極と、電流を受け渡す電極を別にできる理由は、この二方向の電場にある。{channel}",
+    "米国ベル電話研究所のアタラとカーンは、1959年に絶縁ゲートをもつ素子を作り、翌年に成果を発表した。カーンが1960年5月に出願した特許には、シリコンの表面を熱酸化して作る絶縁膜と、その上に設ける電極が描かれている。それ以前に電場をかける試みを妨げていたのは、結晶表面で電荷を捕らえる電子状態だった。酸化膜は単に電流を遮ればよいのではなく、シリコンとの境界に余計な電荷をためにくいことも必要だった。{hist pat}",
+    "## ゲート電圧を電子の数に換算する",
+    "ここからは、電圧を上げたときにどれだけ電子が増えるかを見積もろう。基板とソースを同じ電位につなぎ、ドレイン電圧はごく小さく保つ。ゲートとソースの電位差をV、強い反転が始まる目安の電圧をVₜとする。十分に反転した後は、ゲート電圧をさらに上げても、空乏層の厚さはあまり増えない。増えたゲートの正電荷の大部分を、反転層の電子が引き受ける。{cap channel}",
+    "酸化膜の単位面積当たりの静電容量をC、電子一個の電荷の大きさをq、反転層の単位面積当たりの電子数をnとする。電圧がしきい値をどれだけ超えたかに注目すると、次の近似が得られる。",
+    "=chipSheet",
+    "例えば、Cを0.01 F/m²、しきい値を超えた分を0.40 Vと仮定する。電荷の大きさは1 m²当たり0.004 C。電子一個分の約1.60×10⁻¹⁹ Cで割れば、1 m²当たり約2.5×10¹⁶個、1 µm四方なら約2万5千個になる。ここで数えているのはゲートの下を一秒間に通過する電子ではなく、その瞬間にそこにいる電子だ。",
+    "## 一秒間に通る電荷を求める",
+    "では、いま数えた電子が、毎秒どれだけの電荷を運べるのか。幅Wのチャネルを上から見て、途中に流れを横切る線を一本引こう。平均速度vで時間tだけ進むと、幅W、長さvtの長方形にいた分の電子が線を通過する。",
+    "単位面積当たりの電荷の大きさqnに、幅Wと速度vをかければ、電流の大きさが求まる。電子は熱運動であらゆる向きに動いているが、ここで必要なのは、その速さの平均ではない。左右の動きが打ち消し合った後に残る、流れの向きの速度成分の平均である。",
+    "電場が弱いとき、この速度は電場の強さにほぼ比例する。比例係数を移動度μと呼ぶ。長さLのチャネルに、ドレインとソースの電位差Uがほぼ一様にかかるなら、電場の大きさはUをLで割った値だ。先ほどの式と組み合わせると、ドレイン電流Iは次のようになる。{channel}",
+    "=chipCurrent",
+    "移動度を0.04 m²/(V·s)、幅を10 µm、長さを1 µmと仮定する。先ほどと同じ容量と反転層の電子数で、ドレインに0.010 Vをかけると、電場は1 m当たり10,000 V、移動速度は毎秒400 mとなる。電流は16 µAだ。幅を半分にすれば、通過できる電子数が半分になるので8 µAになる。{channel}",
+    "この計算を、ドレイン電圧を100倍にした場合にそのまま延長してはいけない。ドレイン側に近づくほどチャネルの電位が高くなり、その場所から見たゲートとの電位差は小さくなる。水平方向に流れを作るためにかけた電圧が、今度は、電子を集める縦方向の電場を弱めてしまう。",
+    "ドレイン端で反転層の電荷がごく少なくなっても、電流は急に止まらない。ソースからやってきた電子は、反転層の先にできる強い電場の領域を通ってドレインに回収される。長いチャネルでは、ドレイン電圧をさらに上げても電流があまり増えない飽和領域が現れる。一定の抵抗として使えるのは、主としてドレイン電圧が十分小さい範囲だ。{channel}",
+    "ここでは平面型の長い素子を仮定した。冒頭の部品ではゲートを溝の中に形成しており、電流の経路は平面型と異なる。さらに、最先端の短いトランジスタでは、電子が結晶の中で何度も散乱することを前提とした移動度の扱い自体を見直す必要がある。{spec channel}",
+    "## しきい値は電流の境目ではない",
+    "電流が小さいときの様子を調べるには、ドレイン電圧を固定し、ゲート電圧を少しずつ上げながら電流を測る。縦軸の等間隔の目盛りに、1 nA、10 nA、100 nAと、十倍ずつ増える値を振ってみる。電流を普通の目盛りで描いたときには、ほとんどゼロに重なっていた部分に、右上がりの直線に近い領域が現れる。{spec swing}",
+    "ソースの電子は、すべてが同じエネルギーをもつわけではない。ゲートが作る障壁がまだ高くても、熱運動によってそれを越えられる電子が少数いる。障壁が少し下がるだけで、越えられる電子の割合は指数関数的に増える。電流を十倍にするのに必要なゲート電圧の変化を、サブスレッショルドスイングという。",
+    "通常の熱励起で障壁を越えるMOSFETでは、ゲート電圧の変化が理想的に障壁の変化に反映されても、絶対温度300 Kで電流を一桁変えるには約60 mVを要する。電流を四桁変えるには、同じ傾きが続くとして少なくとも約0.24 Vが要る。電源電圧を好きなだけ下げられない理由の一つが、ここにある。{swing}",
+    "@chip-spec",
+    "冒頭の仕様書には、しきい値の測り方も書かれている。接合温度を25 ℃に保ち、ドレインとゲートを同じ電位にして、ドレイン電流が250 µAになったときのゲート・ソース間電圧を読む。代表値が1.6 Vで、最小値は1.1 V、最大値は2.1 Vだ。これらは製品規格の値で、同じ素子を何度も測ったときの誤差ではない。{spec}",
+    "目的の50 mAは、しきい値を決めた電流の200倍もある。しかも、スイッチを入れた後は、ドレインとソースの間の電圧降下を小さくしたい。しきい値の試験のように、ドレインにゲートと同じ電圧がかかっていてよいわけではない。電流の大きさも、測定回路も違う。",
+    "ゲートに5 Vをかけたときのオン抵抗は、50 mAで代表値1.3 Ω、最大値2 Ωである。従って、電圧降下の目安は65 mVで、規格上の最大値から計算すれば100 mVになる。接合温度は25 ℃、パルス幅は300 µs以下、通電時間の割合は1％以下という条件が付く。連続して流して素子の温度が上がったときの保証値ではない。{spec}",
+    "## 絶縁してあっても切り替えには電流が要る",
+    "ゲートを一定の電圧に保つとき、良好な絶縁膜を通って流れる電流は小さい。だが、スイッチを入れる瞬間には、ゲートの電荷を変える。電流計をゲートにつないで時間を追うと、電圧を上げるときと下げるときに、逆向きの電流が観測される。平均を取る時間の選び方によっては、小さな値しか見えない。",
+    "同じ部品の仕様書には、ドレイン・ソース間電圧30 V、ドレイン電流300 mAの試験で、ゲート電圧を4.5 Vまで上げるのに必要な全ゲート電荷の代表値が0.5 nCとある。これを仮に50 nsで供給するには、充電中の平均で10 mAが要る。一秒に十万回、毎回同じ電荷を電源から取り出すとすれば、充電分だけを一秒で平均した電流は50 µAである。二つの電流は200倍も違う。{spec drive}",
+    "## 電圧の高低を反転させる二つのスイッチ",
+    "コンピューターの中で、次のゲートにこの電荷を出し入れするのは、手前のトランジスタである。電子が通るnチャネル型と、正孔が通るpチャネル型を組み合わせると、入力の電圧に応じて、出力を電源側に引き上げるか、接地側に引き下げるかを選べる。この相補的な組み合わせをCMOSという。{cmos}",
+    "@chip-cmos",
+    "入力が低ければ上側のpチャネル型が導通し、下側のnチャネル型はほぼ電流を通さない。出力は高くなる。入力を高くすると、今度は下側が導通し、次段のゲートに蓄えた電荷が抜けて出力が低くなる。電圧の高低を0と1に対応させると、これだけで0と1を入れ替える論理回路ができる。",
+    "入力が中間の電圧を通るときは、二つが同時に電流を通す時間がある。ここでは入力の小さな変化で出力が大きく動く。一方、入力が十分低いところと十分高いところでは、多少の雑音が加わっても出力はほとんど変わらない。前の段から来た信号の乱れを次の段で小さくできることが、こうした回路を長くつないで計算するための条件になる。{cmos}",
+    "## 30 mVの差を材料で作る",
+    "しきい値が低ければ、同じゲート電圧で多くの電子を集めやすい。半面、ゲート電圧をゼロに戻しても、障壁を越える電子が増えやすい。計算の速さを左右する経路と、出番を待つ時間の長い回路とで、設計者が選びたいしきい値は違う。",
+    "2026年の国際会議で、ベルギーの研究機関imecのH. Arimuraらは、ゲートの絶縁膜を作る途中に酸化ランタンを使い、界面に電気双極子を形成する工程を報告した。薄い酸化ハフニウムを堆積した段階で処理する。上下にトランジスタを重ねる試験構造で、処理前に酸化ランタンを取り除いた対照と比べ、上側のn型素子のしきい値が約30 mV下がった。電気的に測定できるようにしたのは上側だけで、上下の回路全体が速くなったという結果ではない。{vt}",
+    "電流が一桁変わるのに60 mVを要する領域で、曲線が形を変えずに30 mVだけ低電圧側へ移れば、同じゲート電圧での電流は十の平方根、約3.2倍になる。これは傾きを仮定した試算だ。確かめるには二つの試料の温度とドレイン電圧をそろえ、電流を対数目盛りで重ねて、傾きまで同じかを見る必要がある。",
+    "冒頭の1.6 Vは、50 mAを通せると約束する電圧ではなかった。ゲートが決めるのは、電子が通れる層をどれだけ作るかだ。スイッチとして使えるかを知るには、流したい電流と許せる電圧降下を先に決め、その条件での抵抗を調べる。小さな部品の仕様書でも、最先端の論文でも、しきい値のそばには必ず、何を測ってその値を決めたのかという問いが残る。"
+  ],
+  "en": [
+    "## Will 1.6 V turn the switch on?",
+    "Take a small black component with three leads, marked 2N7002BK. It is a transistor used to switch current in electronic circuits. The manufacturer, Nexperia, lists a typical threshold voltage of 1.6 V. Does that mean that applying 1.6 V will let the switch carry 50 mA?{spec}",
+    "A few rows farther down, the table gives a resistance at 50 mA. But for this measurement, the control terminal, the gate, is held at 5 V relative to another terminal, the source. What happens inside the semiconductor between 1.6 and 5 V?{spec}",
+    "The device is a metal–oxide–semiconductor field-effect transistor, or MOSFET. The voltage on the gate establishes an electric field that controls the current. Curiously, an insulating film deliberately separates the gate from the semiconductor that carries the current. How can the two sides interact if a current cannot readily cross the film?",
+    "## Moving charge through an electric field",
+    "Face two metal plates towards each other with an insulator in between. Connect the plates to opposite terminals of a battery. Electrons leave one plate and enter the other. The charge on each plate changes via the external wires without electrons having to cross the insulator. This is how a capacitor charges.",
+    "Replace the lower plate with silicon and choose silicon dioxide as the insulator. From top to bottom the layers are metal, oxide and semiconductor, hence MOS. Unlike the metal plate, the silicon can undergo a change of many orders of magnitude in the density of mobile charge carriers near its surface.{bias cap}",
+    "Consider p-type silicon doped with a little boron. Boron has one fewer electron available for bonding than silicon. When it accepts an electron from the surrounding crystal, the missing electron in the valence band leaves a mobile vacancy called a hole. The hole behaves like a positive charge. The boron atom that accepted the electron becomes a negatively charged ion.",
+    "Holes move while the boron ions stay on lattice sites. Their charges nearly balance in the bulk. Drive the holes away from the surface, however, and a layer of fixed negative charge remains. It is important to distinguish this charge from another negative charge that will soon appear: mobile electrons.",
+    "@chip-surface",
+    "At flat band the electronic bands are level from the bulk to the surface. A negative gate bias relative to this condition attracts holes to the surface, a condition called accumulation. Moving the bias in the positive direction repels holes, leaving a depletion region. It is depleted of mobile carriers, not of all charge: the boron ions are still there.{bias}",
+    "Raise the potential farther and electrons, the minority carriers in the p-type bulk, begin to outnumber holes in a very thin layer at the surface. This reversal is called inversion. No one has changed the doping of the crystal. Return the gate to its initial bias and the electron layer disappears.{cap}",
+    "## Where do the electrons come from?",
+    "In an isolated MOS capacitor, electrons may have to arrive by diffusion or by thermal generation of electron–hole pairs. If the voltage changes too quickly, depletion can extend temporarily deeper into the crystal before enough electrons arrive. A transistor has nearby reservoirs that can supply electrons.{cap}",
+    "@chip-bridge",
+    "On either side of the gate are two heavily doped n-type regions, the source and drain. When enough electrons gather beneath the gate, they form a conducting channel linking the two. Hold the source and drain at the same potential and there is no net flow in either direction, however many electrons populate the channel.",
+    "Make the drain slightly positive relative to the source and electrons move from source to drain. Conventional current points the other way. The field that brings electrons to the surface is mainly vertical. The field that carries them along the channel is lateral. These two directions allow one electrode to control a current exchanged by two others.{channel}",
+    "At Bell Telephone Laboratories, Mohamed Atalla and Dawon Kahng fabricated an insulated-gate device in 1959 and reported their results the next year. Kahng’s patent application of May 1960 describes a thermally grown oxide on silicon and an electrode above it. Electronic states that trapped charge at the surface had frustrated earlier attempts to control a semiconductor with a field. An oxide needed not only to block current but also to leave an interface with few charge traps.{hist pat}",
+    "## Counting electrons with a voltage",
+    "To estimate how many electrons a voltage can attract, tie the body to the source and keep the drain bias very small. Let V be the gate-to-source voltage and Vₜ a threshold marking the onset of strong inversion. Well into inversion, the depletion width changes relatively little. Additional electrons in the inversion layer then balance most of the extra positive gate charge.{cap channel}",
+    "Let C denote the oxide capacitance per unit area, q the magnitude of the electron charge and n the electron count per unit area in the inversion layer. The relevant voltage is the excess above threshold.",
+    "=chipSheet",
+    "For example, take C to be 0.01 F/m² and the excess voltage to be 0.40 V. That gives 0.004 coulombs per square metre. Divide by about 1.60 × 10⁻¹⁹ coulombs per electron to obtain 2.5 × 10¹⁶ electrons per square metre, or about 25,000 in a square micrometre. This is a population at an instant, not the number of electrons that pass through in a second.",
+    "## From a population to a current",
+    "How much charge can those electrons carry in a second? Look down on a channel of width W and draw a line across it. At a mean drift speed v, the net number crossing the line in a short interval corresponds to the population in a strip as wide as the channel and as long as the drift distance in that interval.",
+    "The magnitude of the current is the sheet charge qn times W times v. Electrons move in all directions because of thermal motion. The velocity needed here is not the average of their individual speeds. It is the mean component along the channel after opposing motions cancel.",
+    "In a weak field the drift speed is nearly proportional to the field strength, with mobility μ as the proportionality constant. A drain-to-source voltage U falling uniformly along a channel of length L gives a field of magnitude U divided by L. Combining these results gives the drain current I.{channel}",
+    "=chipCurrent",
+    "Assume a mobility of 0.04 m²/(V·s), a width of 10 µm and a length of 1 µm. Keep the capacitance and sheet density from the previous example. A drain bias of 0.010 V gives a field of 10,000 V/m and a drift speed of 400 m/s. The resulting current is 16 µA. Halving the width halves the number of electrons crossing the line and gives 8 µA.{channel}",
+    "It would be wrong to extrapolate to a hundred times the drain voltage. Channel potential rises towards the drain, reducing the local voltage difference between gate and channel. The voltage that drives carriers sideways now weakens the vertical field that attracts them.",
+    "Even when very little inversion charge remains at the drain end, current does not abruptly cease. Electrons arriving from the source traverse a high-field region and are swept into the drain. A long-channel device enters saturation, where additional drain voltage produces relatively little additional current. The constant-resistance approximation mainly applies at small drain bias.{channel}",
+    "This calculation describes a long planar device conducting along its surface. The discrete part that opened this article has a gate in a trench and a different current path. In very short logic transistors, even the use of a local mobility based on repeated scattering requires scrutiny.{spec channel}",
+    "## A threshold is not a sharp boundary",
+    "To examine small currents, fix the drain bias and increase the gate voltage in steps. Mark equal intervals on the vertical axis at 1 nA, 10 nA and 100 nA. A region that hugged zero on a linear plot now looks nearly straight and slopes upwards.{spec swing}",
+    "Electrons in the source do not all have the same energy. Even when the barrier is high, a small fraction have enough thermal energy to cross it. A modest reduction in the barrier increases that fraction exponentially. The change in gate voltage required for a tenfold increase in current is the subthreshold swing.",
+    "For a conventional thermionic MOSFET at 300 K, even ideal electrostatic coupling requires about 60 mV per decade of current. Four decades take at least about 0.24 V if the same slope persists. This is one reason the supply voltage cannot be reduced at will.{swing}",
+    "@chip-spec",
+    "The data sheet specifies its own threshold test. At a junction temperature of 25 °C, tie drain and gate together and read the gate-to-source voltage at a drain current of 250 µA. The typical value is 1.6 V, with limits of 1.1 and 2.1 V. Those limits are product specifications, not repeatability errors on one specimen.{spec}",
+    "The desired 50 mA is 200 times the threshold test current. A useful closed switch should also drop very little voltage between drain and source. We do not want the drain held at the gate voltage as it was in the threshold test. Both the current and the circuit have changed.",
+    "At a gate bias of 5 V and a current of 50 mA the typical on-resistance is 1.3 Ω and the maximum is 2 Ω. The corresponding drops are 65 mV and 100 mV. These numbers apply at a junction temperature of 25 °C, pulse widths up to 300 µs and a duty factor no greater than 1%. They do not guarantee the same drop during continuous operation as the device heats up.{spec}",
+    "## An insulated gate still needs charging",
+    "At fixed gate voltage the leakage through a good insulator is small. But each transition changes the charge on the gate. A current probe in the gate lead records opposite current pulses on rising and falling transitions. Averaging over the wrong interval can make a substantial transient look insignificant.",
+    "In a test at 30 V drain-to-source and 300 mA drain current, the same data sheet gives a typical total gate charge of 0.5 nC to reach 4.5 V. Supplying this in an assumed 50 ns takes an average of 10 mA during charging. Draw the same charge from the supply 100,000 times per second and the average charging current over a second is 50 µA. The two averages differ by a factor of 200.{spec drive}",
+    "## Two switches that invert a voltage",
+    "Inside a processor, transistors in the preceding stage supply and remove this charge. Pair an n-channel device carrying electrons with a p-channel device carrying holes. The input voltage then selects whether the output is pulled up to the supply or down to ground. This complementary arrangement is called CMOS.{cmos}",
+    "@chip-cmos",
+    "A low input turns on the upper p-channel device and leaves the lower n-channel device nearly off. The output rises. A high input turns on the lower device, discharging the next gate and pulling the output low. Assign 0 and 1 to the two voltage levels and the circuit performs logical inversion.",
+    "As the input crosses the middle of its range, both devices may conduct briefly. Here a small input change can produce a large output change. Near either end of the range, noise on the input has little effect on the output. This ability to restore imperfect logic levels is what lets designers connect many stages in succession.{cmos}",
+    "## Tuning a threshold by 30 mV",
+    "A lower threshold makes it easier to attract electrons at the same gate bias. It can also let more electrons cross the barrier when the gate returns to zero. The best threshold for a speed-critical path may not suit circuitry that spends much of its time waiting.",
+    "At the 2026 VLSI Symposium, Arimura and colleagues at imec in Belgium reported using lanthanum oxide to introduce an interfacial electric dipole partway through gate-stack fabrication, after depositing a thin hafnium oxide layer. On a stacked-transistor test structure, the upper nFET threshold fell by about 30 mV relative to a control with the lanthanum oxide removed before the lock-in step. Only the upper devices were electrically accessible. The experiment did not establish a speed gain for a complete stacked circuit.{vt}",
+    "Suppose a curve with a swing of 60 mV per decade shifted rigidly by 30 mV towards lower voltage. Current at a fixed gate bias would rise by the square root of ten, about 3.2. This is a conditional estimate. Test it by plotting both currents on a logarithmic scale at matched temperature and drain bias and checking that the slopes agree.",
+    "The initial 1.6 V was never a promise that the switch could carry 50 mA. The gate controls the population of a conducting layer. To select a switch, first decide the required current and the allowable voltage drop, then check the resistance under those conditions. Whether reading a data sheet or a new device paper, a threshold value calls for a second question: what was measured to define it?"
+  ]
+}

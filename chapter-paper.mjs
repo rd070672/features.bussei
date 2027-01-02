@@ -22,6 +22,8 @@ const cube=v=>pow(v,n(3)),dg=i('Δ')+i('G')
 const mass=k=>['S','Z','M','V'].map(t=>sub(t,k)).join('')
 const stressWeight=sub('M','i')+sub('h','i')
 const formulas={
+ chipSheet:i('q')+i('n')+o('≈')+i('C')+br(i('V')+minus+sub('V','t')),
+ chipCurrent:i('I')+o('≈')+i('μ')+i('C')+frac(i('W'),i('L'))+br(i('V')+minus+sub('V','t'))+i('U'),
  chipHeater:i('E')+eq+i('V')+i('I')+i('t'),
  chipSpread:i('R')+eq+frac(i('ρ'),two+i('d')),
  chipProbe:frac(two+i('π')+i('r')+i('V'),i('I'))+eq+i('ρ'),

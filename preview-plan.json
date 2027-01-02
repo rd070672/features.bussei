@@ -886,9 +886,11 @@
           "MOSFETは電圧でどう電流を制御するのか"
         ],
         "articles": [
-          "semiconductors-tubes"
+          "semiconductors-tubes",
+          "semiconductors-mosfet"
         ],
         "dates": [
+          "2027-01-08",
           "2027-01-08"
         ]
       },
