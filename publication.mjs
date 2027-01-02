@@ -15,6 +15,7 @@ const resources=[
   ['ai-discovery/replication industry/calendering','review','/topic/2605/2026-05_EIS-RL-AutoREC','強化学習が解く電気化学インピーダンス分光の逆問題','Reinforcement Learning for Electrochemical Impedance Spectroscopy'],
   ['industry/carbonisation industry/electrode-drying','notes','/exp/xps','X線光電子分光法（XPS）の基礎','X-ray Photoelectron Spectroscopy'],
   ['industry/fibre-interface industry/delamination industry/cobalt-binder','notes','/data/fracture-mechanics','破壊力学　亀裂の力学から構造健全性評価まで','Fracture Mechanics and Structural Integrity'],
+  ['cold-fusion/tunnelling','features','/memory/3d-nand/','積み重ねたNANDの深い穴に、どう電子を蓄えるのか',"How do the deep holes in 3D NAND hold electrons?"],
   ['cold-fusion/coulomb-barrier ai-discovery/phase-mixtures','notes','/exp/xrd-rietveld','粉末回折データのリートベルト解析','Rietveld Refinement of Powder Diffraction Data'],
   ['ai-discovery/atomic-order','tools','/tools/mae','結晶磁気異方性の計算','Calculating Magnetocrystalline Anisotropy'],
   ['memory/spike-timing memory/feram memory/ferroelectric-hafnia memory/dram industry/dielectric-layers','tools','/tools/crystal','結晶構造Viewer','Crystal Structure Viewer'],
@@ -176,7 +177,7 @@ function article(a,list,opts){
   if(outside){
     const [,host,path,ja,english]=outside
     const url='https://'+host+'.bussei.jp'+(en?'/en':'')+path
-    const name={ai:'Data &amp; AI',tools:'Tools',notes:'Notes',review:'Review'}[host]
+    const name={features:'Features',ai:'Data &amp; AI',tools:'Tools',notes:'Notes',review:'Review'}[host]
     if(!html.includes(url))more='<a href="'+url+'">'+name+' · '+choose(ja,english)+'</a>'
   }
   const related=matches.slice(0,a.group===4?2:1).map(b=>`<a href="${b.url}">${b.title}</a>`).join('')

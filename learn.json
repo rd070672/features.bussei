@@ -873,5 +873,10 @@
     ["fig-cbSites","金属中で重水素の席はどれほど離れているか。","How far apart are sites for deuterium in a metal?"],
     ["fig-cbTurn","正電荷の反発で原子核が引き返す理由。","Why do two approaching nuclei turn back?"],
     ["fig-cbFrames","入射エネルギーの半分が残るのはなぜか。","Why is only half the beam energy available for a head-on collision?"]
+  ],
+  "cold-fusion/tunnelling": [
+    ["fig-tuFilm","絶縁膜の厚さを変えずに電子を通す方法。","How can a film pass electrons without getting thinner?"],
+    ["fig-tuFactor","核の速度で変わるガモフ因子とは。","How does speed affect the Gamow factor?"],
+    ["fig-tuData","陽子の測定からS因子を求めるには。","How do proton counts lead to an S factor?"]
   ]
 }

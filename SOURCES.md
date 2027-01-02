@@ -2345,3 +2345,14 @@ ICCF27の第2セッションと各会議の名簿に基づく独自図表。参�
 - [M. E. Karahadian et al. (2026) · Enhanced nuclear fusion in the sub-keV energy regime, Nature Communications 17, 8845, Fig. 2 and Methods: Beam-only runs](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/>)
 
 図は独自作成。Fingerらの表2の360 K、β相、格子定数4.03749 Åと4.04788 Å、重水素組成0.560と0.626を比較。格子間隔はa/√2。2022 CODATAのαℏc=1.43996455 MeV fm、kT=0.0310224 eV。古典的な正面衝突、遮蔽なし、250、1000、6500 eVでの距離を計算。5 fmは比較用、実測の閾値ではない。
+
+## 第8回 第3章　トンネル効果は核融合の確率をどう変えるか（2027-01-02確認）
+
+- [C. Wilhelmer et al. (2026) · Electron trapping in silicon nitride, Fig. 1(a), doi:10.1088/1361-648X/ae8b4d](<https://ir.arcnl.nl/pub/596/00432publishedVersion.pdf#page=2>)
+- [B. Zwiebach, MIT 8.06 (2018) · Semiclassical approximation, §§3.2–3.5: matching and tunnelling](<https://www.ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/bf207c35150e1f5d93ef05d4664f406d_MIT8_06S18ch3.pdf>)
+- [D. Boal, Simon Fraser University · PHYS 390, Lecture 18, pp. 1–2: Coulomb repulsion and turning points](<https://www.sfu.ca/~boal/390lecs/390lec18.pdf>)
+- [NIST · CODATA 2022, deuteron–electron mass ratio, deuteron mass energy equivalent and fine-structure constant](<https://physics.nist.gov/cuu/Constants/Table/allascii.txt>)
+- [M. E. Karahadian et al. (2026) · Nature Communications 17, 8845, Methods, Eqs. (7)–(8) and thick-target yields](<https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/>)
+- [D. S. Leonard et al. · Precision measurements of D–D cross sections at Big-Bang nucleosynthesis energies, §§II–III, Tables I and III](<https://arxiv.org/pdf/nucl-ex/0601035>)
+
+すべて独自図。電子の障壁と波は模式図。裸のD-DにEG=1875612.945×(π/137.035999177)² keV、転回点は1440/E fm（EはkeV）。Leonardらの表III下3行でEd/2をEに採り、陽子分岐のみσE/Gを再計算。断面積の1σのみを同じ倍率で換算、エネルギー誤差や点間の共分散は含めず。

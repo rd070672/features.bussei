@@ -1,0 +1,222 @@
+{
+  "summary": [
+    "電子は絶縁膜を抜け、原子核は電気の反発をすり抜ける。障壁を通る難しさを、重水素の核融合で生まれた陽子の数から読み解く。",
+    "Electrons cross an insulating film and nuclei penetrate an electric barrier. What can protons from deuterium fusion tell us about tunnelling?"
+  ],
+  "ja": [
+    "## 絶縁膜を通る電子",
+    "スマートフォンで写真を撮って保存する。画像のデータを書き込むとき、フラッシュメモリの中で、電子が薄い絶縁膜を通り抜ける。電気を通しにくいはずの膜を、どうしてわざわざ通り道に選ぶのだろう。",
+    "電荷を窒化シリコンの膜に蓄える方式のメモリを考えよう。写真を長く残すには、電源を切った後も電子が簡単には逃げ出さない方がよい。一方、書き込みの間だけは、電子を短時間で送り込みたい。この二つの要求を満たすために、膜の両側にかける電圧を変える。{flash}",
+    "強い電場をかけると、電子にとっての位置エネルギーが膜の中で急な斜面を描く。絶縁膜の厚さそのものは変わらなくても、電子の持つエネルギーより位置エネルギーの高い区間は短くなる。すると電子が反対側へ抜ける確率が急に大きくなる。この仕組みを利用すれば、膜に穴を開けずに電子を通すことができる。{flash}",
+    "@tuFilm",
+    "二つの重水素の原子核が近づくときにも、手持ちの運動エネルギーでは進めない区間がある。電気の反発がつくるクーロン障壁だ。電子が絶縁膜を通り抜けるのと同じように、原子核もこの障壁を通り抜けることがある。どちらも量子力学のトンネル効果である。では、メモリに書き込みができるのと同じくらい容易に、核融合も起こせるのだろうか。{wkb nuclear}",
+    "## 波は境目で途切れない",
+    "初めに、長方形の障壁を考える。位置エネルギーは障壁の手前と向こう側で同じ値をとり、その間だけ一定の高さに盛り上がっている。左から飛んできた粒子の運動エネルギーが障壁の高さに届かなければ、古典力学では粒子はすべて左に戻る。右に検出器を置いて待っても何も来ない。",
+    "量子力学では、左からやってくる粒子の状態を波動関数で表す。水面の高さを表す波とは違い、波動関数の絶対値を二乗すると、その場所の近くで粒子を見いだす確率の密度になる。粒子を一個ずつ同じ条件で送り、右側に抜けた個数を送り込んだ個数で割れば、繰り返すうちに透過確率を見積もれる。{wkb}",
+    "有限の高さの障壁に出会っても、波動関数は境目で突然ゼロにはならない。粒子の質量がどこでも同じ単純な模型では、境目で波動関数の値だけでなく傾きもつながる。障壁の中でどんな波が許されるかは、粒子のエネルギーと障壁の高さの大小関係で変わる。{wkb}",
+    "@tuWave",
+    "外では波の山と谷が繰り返す。中では、同じように進んでいく波の代わりに、距離とともに指数関数的に減る成分と、逆に増える成分が現れる。有限の幅の障壁では、右の境目で外の波につなぐため、一般には両方の成分が必要だ。十分に厚い障壁に入ってすぐのところでは、主に減っていく成分を見ればよい。{wkb}",
+    "ここで、粒子が一時的に足りないエネルギーを借りて、坂の上を走り抜けたと考える必要はない。障壁が時間とともに変わらず、途中で周囲とエネルギーをやり取りしなければ、抜けてきた粒子の全エネルギーは入る前と同じだ。変わるのは、右側にたどり着く粒子の割合である。{wkb}",
+    "## 幅を二倍にすると何が変わるか",
+    "障壁の高さをV、粒子のエネルギーをEとし、手前の位置エネルギーをゼロにとる。Vの方がEより大きいとき、障壁の中で波の振幅が減っていく速さを、長さの逆数の単位をもつκで表せる。mは粒子の質量、ℏはプランク定数を円周率の二倍で割った量だ。{wkb}",
+    "=tuDecay",
+    "このκに障壁の幅を掛けると、振幅がどれほど小さくなるかが分かる。幅をLと書こう。障壁が十分に厚く、透過確率が小さい場合、透過確率Tの大きさを左右する主な因子は次のようになる。両側の境目で波をつなぐときに決まる係数は省いている。{wkb}",
+    "=tuTransmit",
+    "指数に二が付くのは、振幅の大きさを二乗して確率を考えるためだ。例えばκとLの積が三なら、この因子は約0.0025。膜の幅だけを二倍にすると、約0.0000061になる。幅が二倍なら通る割合が半分、という変わり方ではない。もとの値をさらに約400で割るほどの差がつく。",
+    "質量にも注目したい。重水素の原子核一個の質量は、自由な電子の約3670倍ある。同じ幅で、障壁を越えるのに足りないエネルギーも同じとすれば、式の平方根のためにκは約61倍になる。この約61倍という数は透過確率に掛かるのではなく、指数の中に入る。{mass}",
+    "もちろん、原子核がメモリの絶縁膜を通ると想定した比較は、現実の核融合の計算ではない。重水素どうしが近づくときには両方が動く。しかも、反発のエネルギーは長方形のように平らではなく、距離が縮まるほど高くなる。次はこの二点を取り入れよう。",
+    "## 原子核が遅いほど障壁は厚くなる",
+    "重水素の原子核が二つ、遠くから正面衝突する場合を考える。二つの位置を別々に追う代わりに、重心の位置と、二つを結ぶ線の長さに分ける。重心を動かす運動は、核の間隔を縮める仕事には使えない。間隔が変わる運動だけを取り出すと、一個の粒子が坂を上る問題として扱える。{nuclear beam}",
+    "このときに使う質量を換算質量という。二つの核が同じ質量なら、一個の質量の半分になる。例えば、重心から見て左右の核が毎秒1 mずつ近づけば、間隔は毎秒2 m縮む。相対速度は各粒子の速さの二倍だから、二乗すると四倍になる。元の粒子二個分の運動エネルギーに合わせるには、質量を半分にすればよい。",
+    "@tuBarrier",
+    "外側から近づいた核が古典力学で折り返す場所は、電気の位置エネルギーと重心系の運動エネルギーが等しくなるところだ。電子のない重水素どうしなら、重心系のエネルギーが4 keVのときに約360 fm、1 keVに下がると約1440 fmになる。原子核に近い側のわずかな領域に届くために、低速の核ほど長い区間をすり抜けなければならない。{nuclear mass}",
+    "この斜面を細い短冊に分けてみる。小さな幅の中では高さがほぼ一定とみなせるので、それぞれの短冊で波がどのくらい減衰するかを見積もれる。隣の短冊では、また別の高さで計算する。各区間の減衰の割合を掛け合わせることは、指数の中の数を足し合わせることに相当する。これが半古典近似の考え方だ。{wkb}",
+    "折り返し点のごく近くでは、短冊の中で波の性質がほとんど変わらないという仮定が破れる。そこでは振動する解と減衰する解をつなぐ工夫が要る。したがって、短冊一枚ずつの両端に新しい壁を立て、独立した長方形の障壁の透過確率を次々に掛けてよいわけではない。{wkb}",
+    "## 1キロ電子ボルトと4キロ電子ボルトの差",
+    "電気の反発だけを考え、核どうしが反応する範囲が外側の折り返し点に比べて十分に小さいとき、斜面全体を通る難しさのうち、エネルギーに強く依存する部分を次のように書ける。これをガモフ因子Gと呼ぶ。ここからのEは、二つの核が遠くにあるときの重心系の運動エネルギーである。{nuclear beam}",
+    "=tuGamow",
+    "基準になるエネルギーをガモフエネルギーという。二つの原子核の電荷と換算質量で決まり、重水素どうしでは約986 keVだ。平方根の中はエネルギーの比なので、両方を同じ単位にそろえる。Eが1 keVのとき、平方根の値は約31.4。4 keVではその半分の約15.7になる。{mass beam}",
+    "ガモフエネルギーが約986 keVだからといって、986 keVまで加速すれば、その瞬間から反応が始まるわけではない。これは反応に必要な最低エネルギーではなく、入射エネルギーの違いに対して指数がどれほど変化するかを決める定数である。電子を取り去った二つの原子核についての値なので、ここにはパラジウムの種類も形も登場しない。{beam}",
+    "@tuFactor",
+    "平方根の値が半分になった結果、ガモフ因子は約2.3×10⁻¹⁴から約1.5×10⁻⁷へ、およそ660万倍に増える。グラフで縦軸を対数にしているのは、普通の目盛りでは低いエネルギーの側が横軸に張り付いて見えるためだ。{mass beam}",
+    "ここで、重心系で1 keVになるように粒子を一兆個入れたら何個が核融合するか、とすぐに掛け算をしたくなる。しかしガモフ因子は、入射粒子一個当たりの核融合の確率そのものではない。核どうしが近づいた後に、反応がどれだけ起こりやすいかという情報がまだ入っていない。そもそも入射した核のすぐ近くに相手がいるとも限らない。",
+    "## 実験で数えるのは透過した波ではない",
+    "実験で原子核のすぐ内側に検出器を置くわけにはいかない。代わりに、核反応で外へ飛び出す粒子を数える。重水素どうしの反応なら、陽子と三重水素が生まれる経路がある。飛んできた陽子をいろいろな角度で捉え、見ていない方向の分も含めて、反応の起こりやすさを求める。{leonard}",
+    "この起こりやすさは、断面積という面積の単位をもつ量で表す。薄い標的に入射した粒子が反応する確率は、進路に垂直な単位面積当たりの標的核の個数に、この面積を掛けたものに近い。これは反応する割合が小さく、通過する間のエネルギーの変化も小さい場合の話だ。{leonard beam}",
+    "断面積σから、電気の反発による急激な変化と、運動に伴うエネルギー依存性の一部を取り除いた量を、天体核物理学ではS因子と呼ぶ。電子による反発の弱まりを入れないとき、三つの量は次の関係にある。{beam}",
+    "=tuSigma",
+    "実際の測定値をS因子に直すと何が見えるだろう。例に選んだのは、米国のノースカロライナ大学チャペルヒル校などの研究者が、初期宇宙で軽い元素ができる経路を調べるために行った実験だ。レナードらは、重水素を含む薄膜に重水素のビームを当てた。低いエネルギーでの測定では、同じ標的に異なるエネルギーのビームを当て、金の層で散乱された粒子の数も使って強度の違いを補正した。{leonard}",
+    "ここで、実験装置の設定値をそのまま式に入れると間違える。例えば公称120 keVの測定で、実際に標的に入った重水素は116.8 keVだった。手前の金の層を通り抜ける間に0.4 keV失い、その先の重水素を含む層を通り抜ける間にさらに8.5 keV失う。反応する深さが分からないので、研究者は重水素を含む層の中央でのエネルギーを代表値にした。{leonard}",
+    "金の層の損失は全て引き、重水素を含む層の損失は半分だけ引く。丸めた数値を使うと約112.2 keVだ。さらに、止まっている重水素と衝突するので、重心系で使えるのはその半分の56.1 keVになる。公称値からの最初の補正は装置や標的の事情、最後の二分の一は二体の運動の事情である。{leonard}",
+    "@tuData",
+    "表の最初の二行を比べると、陽子が出る反応の断面積は約1.5倍になっている。ところが、ガモフ因子を除き、重心系のエネルギーを掛けてS因子に直すと、約73から約75へとわずかに変わるだけだ。単位はエネルギーに面積を掛けたkeV bで、1 bは10⁻²⁸平方メートルに当たる。{leonard mass}",
+    "一行目の計算を追ってみよう。19.77ミリバーンは0.01977 bである。これに56.1 keVを掛け、このエネルギーでのガモフ因子約0.0151で割ると、約73 keV bになる。断面積に付いた不確かさだけを同じ倍率で換算すれば、約3 keV bだ。したがって、最初の二点のわずかな差だけから、増える傾向を断定することはできない。{leonard mass}",
+    "三行目では約80まで増える。ガモフ因子を取り去れば必ず一定の数が残るという法則はない。核に近い領域での反応の性質もエネルギーとともに変わる。断面積からよく分かっている急な変化を取り除くと、そうした緩やかな変化を調べやすくなるのだ。{leonard}",
+    "一方、金属の中で入射粒子が止まるほど標的が厚ければ、話は変わる。粒子は途中で減速し、表面付近と奥では反応の起こりやすさが違う。重水素が深さによって偏っていれば、出会う相手の数も変わる。2026年に報告されたパラジウムやチタンの実験では、深さとともに変わる粒子のエネルギーを考慮して収率を計算し、観測と比べている。{beam}",
+    "電子のトンネル効果を利用したメモリでは、電圧をかけて障壁の形を変えるのが書き込みの鍵だった。金属中の重水素でも、周囲の電子が電気の反発を弱めれば、反応の確率は変わり得る。どれほど変わったかを確かめるには、まず反応が起きた印を数えなければならない。陽子を数えるのと、中性子を数えるのとでは、同じ核融合の何を見ているのだろう。{flash beam leonard}"
+  ],
+  "en": [
+    "## Electrons crossing an insulator",
+    "Take a photo on a phone and save it. As the image data are written to flash memory, electrons pass through a thin insulating film. Why deliberately send them through a material chosen for its resistance to current?",
+    "Consider a memory cell that stores charge in a silicon nitride film. To preserve the photo, electrons must not escape easily after the power is switched off. Yet during writing, they must enter quickly. The cell meets these two requirements by changing the voltage across the insulating film.{flash}",
+    "A strong electric field makes the potential energy of an electron slope steeply across the film. The film itself is no thinner, but the region where the potential energy exceeds the electron’s energy becomes narrower. The probability of crossing rises sharply. Electrons can get through without anyone making a hole in the film.{flash}",
+    "@tuFilm",
+    "Two approaching deuterons also face a region they lack the kinetic energy to enter. Electrical repulsion creates a Coulomb barrier. Just as electrons can cross an insulating film, nuclei can sometimes penetrate this barrier. Both processes involve quantum tunnelling. Does that make fusion as easy to achieve as writing to a memory cell?{wkb nuclear}",
+    "## A wave does not end at the boundary",
+    "Start with a rectangular barrier. The potential energy has the same value on both sides and a higher, constant value in between. In classical mechanics, if the kinetic energy of particles arriving from the left falls short of the barrier height, all of them return to the left. A detector on the right will wait in vain.",
+    "Quantum mechanics describes the state of the incoming particle by a wavefunction. Unlike a water wave, it does not measure the height of a surface. Its squared magnitude gives the probability density for finding the particle near a given position. Send particles one by one under identical conditions and divide the number emerging on the right by the number sent in. Repeated trials give an estimate of the transmission probability.{wkb}",
+    "The wavefunction does not abruptly drop to zero on meeting a finite barrier. In a simple model where the particle mass is the same everywhere, both the value and the slope match across a boundary. What kind of wave is possible inside depends on whether the particle energy exceeds the barrier height.{wkb}",
+    "@tuWave",
+    "Outside, crests and troughs repeat. Inside a barrier above the particle energy, the travelling waves give way to a component that decays exponentially with distance and another that grows. For a finite barrier both are generally needed to match the outgoing wave at the far boundary. Just inside a sufficiently thick barrier, the decaying component dominates.{wkb}",
+    "There is no need to imagine a particle borrowing energy to run over the top. If the barrier is static and the particle gives no energy to other particles or its surroundings, it emerges with the same total energy it had on entry. What changes is the fraction of particles reaching the right.{wkb}",
+    "## What happens when the width doubles?",
+    "Write V for the barrier height and E for the particle energy, taking the potential on the incident side to be zero. For V greater than E the decay of the amplitude is governed by an inverse length κ. Here m is the particle mass and ℏ is Planck’s constant divided by twice pi.{wkb}",
+    "=tuDecay",
+    "Multiply κ by the width L to find how much the amplitude falls. For a sufficiently thick barrier with low transmission, the main dependence of the transmission probability T is as follows. We omit a prefactor determined by matching waves at both boundaries.{wkb}",
+    "=tuTransmit",
+    "The two in the exponent comes from squaring the amplitude to obtain a probability. If the product of κ and L is three, this factor is about 0.0025. Doubling only the width reduces it to about 0.0000061. Twice the width does not mean half the transmission. The factor falls by roughly 400.",
+    "Mass matters too. A deuteron has about 3,670 times the mass of a free electron. For the same width and the same energy shortfall, the square root in the formula makes κ about 61 times larger. That factor of 61 goes into the exponent rather than multiplying the transmission probability.{mass}",
+    "Sending a nucleus through a memory insulator is of course a thought experiment, not a calculation of fusion. In an encounter between deuterons both move. And the energy of repulsion rises as they get closer rather than staying flat like a rectangular barrier. We need to account for both differences.",
+    "## Slower nuclei face a wider barrier",
+    "Consider two deuterons approaching head-on from far apart. Instead of tracking their positions separately, follow the centre of mass and the distance between them. Motion of the centre of mass cannot do work to reduce their separation. The change in separation alone can be described as the motion of one particle up a slope.{nuclear beam}",
+    "The mass to use is called the reduced mass. For equal nuclei it is half the mass of either one. Suppose each nucleus moves towards the centre of mass at one metre per second. The separation shrinks by two metres per second. Squaring this doubled speed gives a factor of four. Halving the mass then gives the correct kinetic energy for the two particles together.",
+    "@tuBarrier",
+    "The classical turning point occurs where the electric potential energy equals the initial kinetic energy in the centre-of-mass frame. For bare deuterons this is about 360 fm at 4 keV, moving out to about 1,440 fm at 1 keV. The slower the nuclei, the further they have to tunnel to reach the small region where they can react.{nuclear mass}",
+    "Divide the slope into narrow strips. Within each strip the height is almost constant, so we can estimate how much the wave decays across it. In the next strip we do the same at a different height. Multiplying the attenuation factors amounts to adding the terms in the exponent. This is the idea behind the semiclassical approximation.{wkb}",
+    "Very close to a turning point the assumption that the local wave properties change slowly breaks down. Connecting oscillating and decaying solutions there takes special care. We cannot put new walls at the edges of every strip and multiply the transmission probabilities of independent rectangular barriers.{wkb}",
+    "## The difference between one and four kiloelectronvolts",
+    "Consider electrical repulsion alone and a nuclear reaction region small compared with the outer turning distance. The strongly energy-dependent part of the suppression across the slope can be written as follows. It is called the Gamow factor G. From here on, E denotes the initial kinetic energy in the centre-of-mass frame at large separation.{nuclear beam}",
+    "=tuGamow",
+    "The reference energy is the Gamow energy. It depends on the nuclear charges and reduced mass and is about 986 keV for two deuterons. The square root contains an energy ratio, so use the same units for both energies. At 1 keV the square root is about 31.4. At 4 keV it is half that, about 15.7.{mass beam}",
+    "A Gamow energy of 986 keV does not mean that reactions begin as soon as the particles reach that energy. It sets the energy dependence of the exponent rather than a threshold for fusion. This value is for two bare nuclei. Neither the grade nor the shape of a palladium sample enters the calculation.{beam}",
+    "@tuFactor",
+    "Halving the square root raises the Gamow factor from about 2.3 × 10⁻¹⁴ to about 1.5 × 10⁻⁷, a factor of roughly 6.6 million. The vertical scale is logarithmic because on a linear scale the lower-energy part of the curve would appear to lie on the horizontal axis.{mass beam}",
+    "It is tempting to multiply by a trillion and ask how many fusion events to expect from a trillion particles at a centre-of-mass energy of 1 keV. But the Gamow factor is not the probability of fusion per incident particle. It leaves out how readily the nuclei react once they are close. There may not even be a target nucleus near a given projectile’s path.",
+    "## The experiment counts particles, not transmitted waves",
+    "We cannot put a detector just inside a nucleus. Instead, we count particles emerging from nuclear reactions. One branch of deuterium fusion produces a proton and a triton. Detecting protons at several angles allows an estimate of the total reaction probability, including directions the detectors miss.{leonard}",
+    "We express this propensity to react as an area called a cross section. In a thin target the reaction probability per projectile is approximately this area times the number of target nuclei per unit area perpendicular to the beam. This works when only a small fraction react and the energy changes little during transit.{leonard beam}",
+    "Nuclear astrophysicists remove the steep variation due to electrical repulsion and part of the kinematic energy dependence from the cross section σ. The quantity left is called the astrophysical S factor. Without electron screening, the relation is{beam}",
+    "=tuSigma",
+    "An experiment by researchers at the University of North Carolina at Chapel Hill and the Triangle Universities Nuclear Laboratory illustrates what the S factor reveals. To study the production of light elements in the early Universe, Leonard and colleagues directed deuterons at thin films containing deuterium. At lower energies they used the same target at different beam settings and normalised yields using particles scattered by a gold layer.{leonard}",
+    "Using the nominal accelerator setting in the formula would give the wrong answer. In the nominal 120 keV run, the deuterons reached the target with 116.8 keV. They lost 0.4 keV crossing the gold layer and another 8.5 keV across the deuterated layer. Since the precise reaction depth was unknown, the researchers used the energy at the middle of the deuterated layer as a representative value.{leonard}",
+    "Subtract the whole loss in gold but only half the loss in the deuterated layer. With the rounded numbers this gives about 112.2 keV. For a stationary deuteron target the available energy in the centre-of-mass frame is half of that, 56.1 keV. The first corrections reflect the apparatus and target; the final factor of one half comes from two-body kinematics.{leonard}",
+    "@tuData",
+    "From the first row to the second the cross section for the proton branch rises by a factor of about 1.5. Yet dividing out the Gamow factor and multiplying by the centre-of-mass energy changes the S factor only from about 73 to 75. Its unit, keV b, is energy times area. One barn is 10⁻²⁸ square metres.{leonard mass}",
+    "Take the first row. A cross section of 19.77 millibarns is 0.01977 b. Multiply by 56.1 keV and divide by the Gamow factor of about 0.0151 to get about 73 keV b. Scaling only the quoted cross-section uncertainty the same way gives about 3 keV b. The small difference between the first two points alone is not enough to establish an increasing trend.{leonard mass}",
+    "The third row reaches about 80. No law says that removing the Gamow factor must leave a constant. The reaction at short range can also depend on energy. Factoring out a well-understood steep variation makes the more gradual changes easier to study.{leonard}",
+    "A metal target thick enough to stop the incident particles is a different problem. They slow down, so the cross section near the surface differs from that deeper inside. If the deuterium concentration varies with depth, the number of potential partners varies as well. A 2026 study of palladium and titanium compared measured yields with calculations accounting for the changing projectile energy along the path.{beam}",
+    "In a flash memory, writing relies on reshaping a barrier with a voltage. In a metal, electrons that weaken the repulsion between deuterons could also alter reaction probabilities. To find out by how much, we need something to count. What do protons and neutrons each tell us about the fusion of the same two nuclei?{flash beam leonard}"
+  ],
+  "sources": {
+    "flash": [
+      "https://ir.arcnl.nl/pub/596/00432publishedVersion.pdf#page=2",
+      "C. Wilhelmer et al. (2026) · Electron trapping in silicon nitride, Fig. 1(a), doi:10.1088/1361-648X/ae8b4d"
+    ],
+    "wkb": [
+      "https://www.ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/bf207c35150e1f5d93ef05d4664f406d_MIT8_06S18ch3.pdf",
+      "B. Zwiebach, MIT 8.06 (2018) · Semiclassical approximation, §§3.2–3.5: matching and tunnelling"
+    ],
+    "nuclear": [
+      "https://www.sfu.ca/~boal/390lecs/390lec18.pdf",
+      "D. Boal, Simon Fraser University · PHYS 390, Lecture 18, pp. 1–2: Coulomb repulsion and turning points"
+    ],
+    "mass": [
+      "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "NIST · CODATA 2022, deuteron–electron mass ratio, deuteron mass energy equivalent and fine-structure constant"
+    ],
+    "beam": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13500673/",
+      "M. E. Karahadian et al. (2026) · Nature Communications 17, 8845, Methods, Eqs. (7)–(8) and thick-target yields"
+    ],
+    "leonard": [
+      "https://arxiv.org/pdf/nucl-ex/0601035",
+      "D. S. Leonard et al. · Precision measurements of D–D cross sections at Big-Bang nucleosynthesis energies, §§II–III, Tables I and III"
+    ]
+  },
+  "figures": {
+    "tuFilm": {
+      "kind": "diagram",
+      "title": [
+        "電圧で変わる障壁の幅",
+        "Voltage changes the barrier width"
+      ],
+      "caption": [
+        "縦は電子の位置エネルギー。破線は電子のエネルギー、橙はそれより高い領域。灰色の絶縁膜の厚さは左右で同じ。",
+        "Potential energy against position. Orange marks the region above the electron energy (dashed). Both grey films have the same thickness."
+      ],
+      "refs": "flash"
+    },
+    "tuWave": {
+      "kind": "diagram",
+      "title": [
+        "壁の中で小さくなる波",
+        "Attenuation inside a barrier"
+      ],
+      "caption": [
+        "上は長方形の障壁。下は同じ位置で比べた波動関数の実部の模式図。波の高さは確率そのものではない。",
+        "Rectangular potential above, schematic real part of the wavefunction below. Wave height is not a probability."
+      ],
+      "refs": "wkb"
+    },
+    "tuBarrier": {
+      "kind": "diagram",
+      "title": [
+        "速度によって変わる折り返し点",
+        "Turning points move with speed"
+      ],
+      "caption": [
+        "裸の重水素の原子核二つ。右から接近すると、運動エネルギーが小さいほど遠くで折り返す。縦線は斜面を分割する例。",
+        "Two bare deuterons approach from the right. At lower energy they turn further apart. Vertical lines illustrate how the slope can be divided."
+      ],
+      "refs": "nuclear mass"
+    },
+    "tuFactor": {
+      "kind": "diagram",
+      "title": [
+        "重水素どうしのガモフ因子",
+        "Gamow factor for two deuterons"
+      ],
+      "caption": [
+        "電子の影響を入れない計算。横軸は重心系のエネルギー、縦軸は無次元の因子。縦の目盛り一つで1万倍変わる。",
+        "Calculation without screening. Centre-of-mass energy on the horizontal axis; the dimensionless factor changes by four decades per vertical interval."
+      ],
+      "refs": "mass beam"
+    },
+    "tuData": {
+      "kind": "table",
+      "title": [
+        "陽子が出る反応の断面積とS因子",
+        "Proton-branch cross section and S factor"
+      ],
+      "args": [
+        [
+          "重心系|CM (keV)",
+          "断面積|σ (mb)",
+          "S (keV b)"
+        ],
+        [
+          [
+            "56.1 keV|56.1",
+            "19.77 ± 0.85 mb|19.77 ± 0.85",
+            "73.4 ± 3.2"
+          ],
+          [
+            "86.4 keV|86.4",
+            "29.55 ± 0.88 mb|29.55 ± 0.88",
+            "74.8 ± 2.2"
+          ],
+          [
+            "116.4 keV|116.4",
+            "37.65 ± 0.82 mb|37.65 ± 0.82",
+            "80.5 ± 1.8"
+          ]
+        ]
+      ],
+      "caption": [
+        "原論文表IIIの低い側の三点。断面積は測定から求めた値。S因子は本文の式による再計算で、誤差は断面積の1標準偏差のみを換算。",
+        "Three lowest energies in Table III. S factors are recalculated from the measured cross sections, propagating only their one-standard-deviation uncertainties."
+      ],
+      "refs": "leonard beam mass"
+    }
+  }
+}

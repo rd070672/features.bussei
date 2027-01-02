@@ -2044,7 +2044,45 @@ function coulombFrames(c){
  nucleus(40,262,navy)+nucleus(158,262,sea)+speed(40,262,1,navy)+speed(158,262,-1,sea)+nucleus(299,262,navy)+nucleus(357,262,sea)+label(328,228,'v₁ = v₂ = 0',purple)+
  label(103,302,'E = K/2')+label(326,302,'V = K/2',warm)
 }
+function tunnelFilm(c){
+ return [0,1].map(k=>{
+  const x=22+k*211,y=k?185:64,b=x+(k?24+120*41/121:144)
+  return label(x+87,25,k?c('強い電場','Strong field'):c('電場なし','No field'))+box(x+24,43,120,163,pale,0)+
+  '<path fill="#f9cc92" d="M'+(x+24)+' 64L'+b+' '+(k?105:64)+'V105H'+(x+24)+'Z"/>'+
+  path('M'+x+' 155h24V64L'+(x+144)+' '+y+'V'+(k?211:155)+'h29',navy,3)+line(x,105,x+177,105,sea,2,guide)+
+  dot(x+11,105,10,sea)+label(x+11,110,'−','white')+line(x+24,50,b,50,warm,3)+line(x+24,43,x+24,57,warm)+line(b,43,b,57,warm)+
+  label(x+82,236,c('絶縁膜','Insulator'))
+ }).join('')
+}
+function tunnelWave(c){
+ const wave=(a,b,n,fn)=>path(series(n+1,j=>{const x=a+(b-a)*j/n;return(j?'L':'M')+x.toFixed(2)+' '+fn(x).toFixed(2)}),sea,3)
+ const k=.05,q=.025,theta=Math.atan(q/k),A=46,B=A*Math.cos(theta)
+ return box(162,15,113,240,'#fae6ca',0)+path('M15 97H162V37H275V97H415',navy,3)+line(15,49,415,49,warm,2,guide)+
+ label(40,41,'E',warm)+label(218,30,'V')+line(162,116,275,116,navy,2)+label(218,137,'L')+
+ line(16,204,415,204,navy,1,guide)+wave(15,162,128,x=>204-A*Math.cos(k*(x-162)+theta))+
+ wave(162,275,90,x=>204-B*Math.exp(-q*(x-162)))+wave(275,416,110,x=>204-A*Math.exp(-q*113)*Math.cos(k*(x-275)+theta))+
+ label(80,282,c('入射・反射','Incident + reflected'),navy,15)+label(219,282,c('減衰','Decay'),warm)+label(351,282,c('透過','Transmitted'),sea)
+}
+function tunnelCoulomb(c){
+ const X=r=>48+r*.21,Y=v=>265-v*26
+ return series(13,j=>{const r=160+100*j;return line(X(r),Y(1440/r),X(r),Y(1),'#c2d4e4',1.6)})+
+ arrow(48,265,411,265)+arrow(48,265,48,16)+label(21,20,'keV')+label(389,296,'fm')+
+ path(series(157,j=>{const r=160+j*10;return(j?'L':'M')+X(r)+' '+Y(1440/r)}),navy,3.5)+
+ [1,4].map((v,j)=>{const r=1440/v,y=Y(v),x=X(r),col=j?warm:sea;return label(25,y+6,v,col,18)+
+ line(48,y,x,y,col,2,guide)+line(x,y,x,265,col,2,guide)+arrow(408,y,x+5,y,col)+dot(x,y,5,col)+label(x,287,r,col)}).join('')+
+ label(164,50,c('反発のエネルギー','Repulsive potential'),navy,16,'start')+label(216,318,c('原子核の中心間距離','Separation of nuclei'))
+}
+function tunnelExponent(c){
+ const X=e=>59+e*64,Y=l=>17-14*l,G=e=>-Math.sqrt(985.7655245/e)/Math.LN10
+ return series(5,j=>line(59,Y(-4*j),388,Y(-4*j),'#b0c2d0',1.4)+label(30,Y(-4*j)+6,['1','10⁻⁴','10⁻⁸','10⁻¹²','10⁻¹⁶'][j]))+
+ line(59,17,59,241)+line(59,241,389,241)+series(6,j=>label(X(j),264,j))+
+ path(series(215,j=>{const e=.74+j*.02;return(j?'L':'M')+X(e)+' '+Y(G(e))}),sea,3)+
+ [1,4].map(e=>dot(X(e),Y(G(e)),5,warm)+line(X(e),Y(G(e))+7,X(e),241,warm,1.8,guide)).join('')+
+ label(203,207,'2.3 × 10⁻¹⁴',warm)+label(292,91,'1.5 × 10⁻⁷',warm)+label(209,292,c('重心系のエネルギー (keV)','Centre-of-mass energy (keV)'))
+}
 const views={
+ tuFilm:[tunnelFilm,254],tuWave:[tunnelWave,302],tuBarrier:[tunnelCoulomb,338],tuFactor:[tunnelExponent,312],
+
  cbSites:[coulombSites,272],cbScale:[coulombScale,218],cbTurn:[coulombTurn,265],cbFrames:[coulombFrames,320],
 
  icNames:[iccfBylines,303],icOptics:[iccfSpectrometer,287],icFlow:[iccfHeatPaths,303],
