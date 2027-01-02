@@ -2318,3 +2318,20 @@ ICCF-6印刷頁47–50の式1・表2・図5、54–58の2.4節・図3〜6を原�
 - [B. M. Steinetz et al. · Novel Nuclear Reactions Observed in Bremsstrahlung-Irradiated Deuterated Metals, NASA/TP-20205001616 (2020), abstract and conclusions](<https://ntrs.nasa.gov/api/citations/20205001616/downloads/TP-20205001616.pdf#page=7>)
 
 名称は当事者の資料から採り、機構の証拠と区別。ICCF-12序文の呼称とJCFの設立趣意書を照合。30＋83＝113、70＋209−1＝278。300 K×8.617333262×10⁻⁵ eV/K＝0.025852 eV。1 keVはこの約3.87万倍。2020年NASA報告の経路は仮説を含む模式図で、分解と融合の中性子を区別。既存図の転載なし。
+
+## 第8回 第2章　国際会議ICCFがつないだ研究者たち（2027-01-02確認）
+
+- [ICCF-27, Niagara Falls (2026) · Programme, Aug 31 session 2, panel and presentations by Takahashi and Celani](<https://www.iccf-27.org/program/>)
+- [J. Kasagi et al. (2025) · Photon radiation calorimetry, JCMNS 39, 210–219, abstract and Fig. 1](<https://jcmns.org/article/134004.pdf>)
+- [J. Kasagi et al. (2026) · Radiant spectra of NiCu and Ni, JCMNS 41, 62–72, §§4.2–4.3, Eqs. (1)–(3) and Figs. 3–5](<https://jcmns.org/article/163335.pdf>)
+- [M. McKubre (2015) · A Brief History and Introduction to the International Conference Series, table and ICCF-1](<https://www.lenr-canr.org/acrobat/McKubreMCHabriefhist.pdf>)
+- [ICCF-27 · Welcome from the chair, origins and venue](<https://www.iccf-27.org/welcome/>)
+- [J. Kasagi & Y. Iwamura (ICCF-14) · Country History of Japanese Work on Cold Fusion, ICCF3 and Table 1](<https://www.lenr-canr.org/acrobat/KasagiJcountryhis.pdf>)
+- [CF研究会（1999年4月1日）設立趣意書](<https://jcfrs.org/reasons-for-establishing-jcf/>)
+- [ICCF-12 (2005) · Yokohama proceedings, organising and international advisory committees](<https://newenergytimes.com/v2/conferences/2005/ICCF12/ICCF12-Front-Matter-TOC.pdf#page=3>)
+- [S. Narita (2026) · Preface, ICCF26 proceedings, JCMNS 41](<https://jcmns.org/article/162972-preface/attachment/347950.pdf>)
+- [東北大学電子光理学研究センター・クリーンプラネット（2015年3月30日）共同研究部門設立](<https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv-press20150330_01web.pdf>)
+- [北村晃・高橋亮人（2015年）ICCF19報告、研究体制・組織の改編](<https://jcfrs.org/file/iccf19-report.pdf#page=3>)
+- [T. Itoh et al. (2022) · Optical observation of spontaneous heat bursts, JCMNS 36, 274–284, abstract and Fig. 3](<https://jcmns.org/article/72601.pdf>)
+
+ICCF27の第2セッションと各会議の名簿に基づく独自図表。参加人数132+37=169、発表44+35=79。2026年論文pp.68–69の式(2)と図5(a)を直接照合。10 Wは検算点で、合計22.914 W、支持具12.914 W。直前の係数を記載順で使うと36.773 W。原データの再解析ではない。資料の転載なし。

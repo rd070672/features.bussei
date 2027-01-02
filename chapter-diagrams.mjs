@@ -1980,7 +1980,34 @@ function neutronStages(c){
  particle(53,325,'D',sea)+arrow(79,325,153,325,sea,4)+particle(175,325,'D',sea)+arrow(195,319,245,311)+
  dot(269,311,20,navy)+label(269,316,'³He','white')+arrow(195,332,248,358,warm)+particle(269,359,'n',warm)+label(355,357,'2.45 MeV',warm)
 }
+function iccfBylines(c){
+ const links=[[0,0],[1,1],[1,2],[1,3],[2,1],[2,4],[3,1],[3,2],[3,3]]
+ return links.map(([j,k])=>line(137,42+j*70,276,30+k*59,[navy,sea,purple,warm][j],3)).join('')+
+ [c('多層膜','Multilayers'),c('発熱の瞬間','Heat bursts'),c('局所発熱','Hot spots'),c('放射測定','Radiometry')].map((t,j)=>box(6,21+j*70,132,42,[navy,sea,purple,warm][j])+label(72,48+j*70,(j+1)+'  '+t,'white',16)).join('')+
+ ['Sasaki','Itoh','Kasagi','Shibasaki','Iwamura'].map((t,k)=>box(276,10+59*k,142,40)+dot(277,30+k*59,5,navy)+label(347,36+59*k,t,navy,18)).join('')
+}
+function iccfSpectrometer(c){
+ const wave=(y,n,col)=>series(n,j=>path('M'+(155+j*130/n)+' '+y+'q'+32.5/n+' -20 '+65/n+' 0t'+65/n+' 0',col,2.7))+arrow(285,y,304,y,col)
+ return label(64,32,c('真空容器','Vacuum'))+box(8,47,121,194,pale,12)+box(25,70,38,148,warm)+
+ series(6,j=>box(68+7*j,74,7,140,j%2?navy:'#d78952',0))+label(64,268,c('加熱した膜','Hot film'))+
+ series(3,j=>box(119,54+70*j,14,41,'#a4cfde',2)+arrow(108,144,151,74+70*j,[sea,purple,warm][j],2))+
+ wave(74,7,sea)+wave(144,4,purple)+wave(214,2,warm)+
+ [c('可視光','Visible'),c('近赤外','Near IR'),c('中赤外','Mid IR')].map((t,j)=>box(309,52+j*70,113,44,[sea,purple,warm][j])+label(365,80+j*70,t,'white',18)).join('')+
+ label(267,268,c('長波長側の例：0.2 eV','Longer waves: 0.2 eV'),warm,17)
+}
+function iccfHeatPaths(c){
+ const rays=(x,y,col)=>series(3,j=>arrow(x+j*25,y,x+25*(j-1)+j*25,y-54,col))
+ return box(44,173,328,37,navy)+label(208,197,c('ヒーター','Heater'),'white',18)+
+ box(45,124,180,24,'#d88247',3)+series(3,j=>box(45,124+8*j,180,4,sea,0))+
+ box(265,113,107,60,purple,4)+label(318,149,c('支持具','Holder'),'white',18)+
+ label(129,109,c('試料','Sample'),sea,18)+rays(102,91,sea)+rays(292,92,purple)+
+ label(123,23,'Qₛ',sea,21)+label(315,24,'Qₕ',purple,21)+arrow(128,173,128,149,warm)+arrow(228,136,261,136,warm)+
+ arrow(203,262,203,214)+label(203,285,c('電力 P','Input P'),navy,18)+
+ path('M24 231V136H42',warm,3,guide)+arrow(31,136,43,136,warm)+label(64,255,'ΔP ?',warm,19)
+}
 const views={
+ icNames:[iccfBylines,303],icOptics:[iccfSpectrometer,287],icFlow:[iccfHeatPaths,303],
+
  termNucleus:[nihoniumFormation,303],termBeam:[thermalAndBeam,280],termLight:[neutronStages,384],
 
  niFeed:[hydrogenFeed,272],niSites:[nickelLocations,273],niShell:[nickelWall,276],niLight:[reflectedLight,295],

@@ -1,0 +1,229 @@
+{
+  "summary": [
+    "国際会議の演題に同じ名前が並ぶ。金属の光を追った研究者たちは、なぜ発熱の推定値を見直したのか。",
+    "Following recurring names in conference programmes reveals how a wider view of infrared light changed estimates of excess heat."
+  ],
+  "ja": [
+    "## 100分に並んだ四つの発表",
+    "カナダのナイアガラフォールズで開かれた国際会議のプログラムを見てみよう。2026年8月31日、昼休みが終わると、午後1時半から3時10分まで、25分ずつ四つの講演が並ぶ。どの題にも熱という言葉が入っている。四つの研究室がそれぞれ、水素を含む金属から余分な熱が出ることを確かめたのだろうか。{program}",
+    "一番手の佐々木沙彩らが扱うのは、パラジウムとニッケルを重ねた膜から水素が抜けるときの発熱だ。二番手の伊藤岳彦らは、温度が急に上がるときに試料から出る光を波長に分けて調べる。三番手の岩村康弘らは、ニッケルと銅を使った材料の局所的に熱い部分に注目する。最後に笠木治郎太らが、薄い金属膜から出る光で発熱量をどう測るかを論じる。{program}",
+    "金属の組み合わせは二通りある。熱い場所を探す実験もあれば、試料全体から出るエネルギーを見積もる実験もある。さらに、二番目と四番目の講演の著者欄を見比べると、筆頭の名前こそ違うが、四番目の三人がそろって二番目にも登場する。演題の数を数えただけでは、同じ現象を別々に確かめた機会が何度あったのかは分からない。{program}",
+    "@icNames",
+    "凝縮系核科学の国際会議となった今も、常温核融合国際会議の英語名に由来するICCFという略称が残る。第27回のプログラムを出発点に、名前の重なる人たちが以前にどんな仕事をしていたかをたどると、過剰熱の報告を読み直す手掛かりが得られる。かつて数ワットの熱が出たと書いた研究者が、光の測り方を変え、同じ種類の材料でずっと小さな値を報告している。何が見えるようになったのだろう。{history program first now}",
+    "## 電気化学者が会議を開いた頃",
+    "常温核融合の発表から一年後の1990年3月、米国ユタ州のソルトレークシティーに研究者が集まった。後に第1回と数えられる会議を率いたフリッツ・ウィルは、ゼネラル・エレクトリックで長く働いた電気化学者だった。参加した米国の研究機関SRIのマイケル・マックーブルは、電気化学の仲間が当初から一様に冷淡だったわけではない、と回想している。{history welcome}",
+    "電気化学者には、まず自分の手で確かめられる問題があった。同じ組成の重水の電解液を用意し、同じ面積のパラジウムに同じ電流を流しても、電極の中に同じ量の重水素が入るとは限らない。表面で二つの重水素原子が出会い、分子になって泡として離れれば、その分は金属の中に残らない。電流計は、内部に入った分と気泡になった分を分けてはくれない。",
+    "電極に重水素が多く入ったときだけ熱が出るという仮説なら、電流の記録だけで追試の成否を論じるのは難しい。金属の内部を調べる人がいる。熱の出入りを測る人もいる。核融合を疑うなら、熱の出た時刻に中性子などが飛んだかを調べる人も要る。一つの電極を巡って、専門の違う人たちが必要になった。",
+    "@icDates",
+    "1991年にはイタリアのコモ湖畔へ、翌年には名古屋へと会場が移った。名古屋の第3回で日本から出た招待講演を、笠木と岩村が後に整理している。過剰熱を扱うグループには大阪大学の高橋亮人、核反応生成物を扱うグループには笠木、材料中の水素を扱うグループには深井有らがいた。高橋が電流の強弱を切り替えた電解法には、再現性を議論する専用の討論の場まで設けられた。{japan history}",
+    "電流を弱くしていた時間も、次の強い電流に対する試料の応答を左右する。弱い電流の間に、表面近くに偏っていた重水素が内部へ拡散するかもしれないし、逆に表面から抜けてしまうかもしれない。隣の研究室に伝えるべきものは、電源の最大電流だけでなく、いつからいつまで、どの電流を流したかという手順だった。{japan}",
+    "## 横浜の名簿に残ったつながり",
+    "国の新水素エネルギー計画が終了した後、国内で顔を合わせる機会をつくろうと動いた一人が高橋だった。1999年3月、大阪大学で第1回のCF研究会が開かれた。設立趣意書には、この分野が既存の学界で認められにくかったことが記してある。年に一度、予備的な結果も含めて議論できる場を、自分たちで用意しようとしたのである。{japan jcf}",
+    "その人脈がよく見えるのが、2005年に横浜で開かれた第12回の論文集の冒頭だ。実行委員長は高橋、副委員長は横浜国立大学の太田健一郎と、当時三菱重工業に所属した岩村。幹事の一人に岩手大学の成田晋也がいる。国際諮問委員には東北大学の笠木のほか、イタリアの国立核物理学研究所のフランチェスコ・チェラーニ、米国のマックーブルらの名がある。{yokohama}",
+    "二十年後、盛岡で開かれた第26回の地元実行委員長を務めたのは成田だった。翌年のカナダのプログラムには、成田もチェラーニも討論の顔ぶれに入っている。その一方で、二人が著者として名を連ねる講演の材料はずいぶん違う。成田らは冒頭のパラジウムとニッケルの多層膜、チェラーニらは銅とニッケルを主成分とするコンスタンタン系の細線である。{morioka program}",
+    "膜なら、異なる金属を重ねる回数を増やせば、外から見える面積を変えずに内部の界面を増やせる。細線なら、同じ体積の金属でも細く長く引き伸ばすほど、気体に触れる表面積が大きくなる。どちらも金属と水素を使うとはいえ、反応の起こる場所として表面を考えるか、内部の界面を考えるかで、比較のためにそろえる面積が違う。",
+    "同じ会議で話す仲間が、時には同じ研究室で働くようにもなる。2015年春、東北大学電子光理学研究センターとクリーンプラネットは、凝縮系核反応を研究する共同研究部門の設立を発表した。大学の発表資料には笠木の名があり、イタリアのパドバで開かれた第19回に参加した北村晃と高橋の報告によれば、三菱重工業から移った岩村が会場でその趣旨を説明した。{tohoku padua}",
+    "## 温度計の届かない場所を光で探る",
+    "笠木と岩村がともに著者に名を連ねた論文の一つに、伊藤らが2022年に発表した実験がある。ニッケルと銅を重ねた試料をヒーターで熱し、水素が抜けていく間に、ヒーターの温度が不意に跳ね上がる。五日間の連続測定で大きな変化が十回ほどあった。その瞬間、試料の表面から出る光も強くなったという。{burst}",
+    "ヒーターに取り付けた温度計だけでは、金属膜のどこが先に熱くなったかは分からない。表面から出る光なら、試料に触れず、窓の外で捉えられる。ただし、視野の中の光をまとめて一つの検出器に集めると、表面全体が少し温まった場合と、小さな領域だけが熱くなった場合を区別しにくい。そこで役立つのが光の色だ。",
+    "@icOptics",
+    "ストーブの金属が熱くなると、暗い赤から明るい橙色へと変わっていく。温度が上がるにつれて、波長の短い光の割合が大きくなるからだ。目に見えない赤外線まで含めると、赤く見え始める前から金属は盛んに光を出している。可視光ばかりを見ていると、熱として逃げるエネルギーの大半を見落とすことがある。",
+    "さらに、同じ温度でも、磨いた金属と表面が酸化した金属は違う明るさに見える。ある波長で、同じ温度の理想的な黒体に比べてどれだけの光を放つか。その比が放射率である。放射率が波長によらず一定だとみなせる物体を灰色体と呼ぶ。この近似が使えれば、限られた色の光から、測れなかった波長の光も含めて全体の放射を推定できる。{burst first}",
+    "伊藤らは、急に温度が上がったときも普段も、観測した範囲で光の強さが波長とともに変わる様子を、ほぼ灰色体として説明できたと報告した。ところが、測定する波長域を赤外線のさらに長い波長まで広げたところ、この近似をそのまま使えない部分が現れた。{burst now}",
+    "## 4〜6ワットが約1ワットになった理由",
+    "2025年の論文で笠木らは、ニッケルと銅を重ねた試料の過剰な発熱を4〜6 Wと見積もった。翌年、盛岡の会議の論文集に掲載された報告では、同種の試料でヒーターへの入力が21 Wを超える領域の推定値は約1.1 Wだった。二つの実験の差を調べるには、一個の光子が運ぶエネルギーを目盛りにするとよい。長い波長ほど、光子一個のエネルギーは小さい。{first now}",
+    "以前の測定では、光子のエネルギーでおよそ0.22 eVが下限だった。新しい測定では、フーリエ変換赤外分光計を加え、放射の強さを0.05 eVから0.85 eVまで積算した。新たに詳しく見えるようになった0.2 eV付近に、単純な灰色体の予想と違う山があった。見えていなかった部分には、かなりのエネルギーが含まれていたのである。{first now}",
+    "肝心なのは、水素があるときとないときの差だ。ニッケルと銅を重ねた試料では、0.4 eVより高い側で光が強くなっても、0.2 eVより低い側では強度の比がほぼ一のままだった。明るくなった側から温度の上昇を読み取って、低い側も同じ温度の灰色体のように明るくなったとみなすと、増加分を大きく見積もってしまう。{now}",
+    "著者らは試料ごとのばらつきも排除していない。以前の試料をそのまま置いて、分光計だけを取り替えた比較ではないからだ。しかも今回、銅を重ねていない純ニッケルでも、入力が23 Wを超えると1 W弱の過剰な発熱を報告した。光の測り方を変えると、発熱量だけでなく、二種の金属を重ねることがどれほど重要かという問いの答えまで変わり得る。{now}",
+    "## 隣の研究室で同じ計算ができるか",
+    "この約1.1 Wは、光検出器の表示そのものではない。試料を支える部品も熱くなり、光を放っている。装置に熱がたまらない定常状態で、支持棒を伝わる熱などを無視できるとき、試料と支持具から出る放射の合計から電気入力を差し引いた残りが、説明が必要な出力になる。{now}",
+    "@icFlow",
+    "=icBalance",
+    "どの量も単位はワットだ。試料の放射出力をQₛ、支持具の放射出力をQₕ、ヒーターへの電気入力をPと書いた。差し引いた結果が余分な出力と推定される量ΔPである。笠木らはまず水素を入れず、余分な発熱がないと仮定してPからQₛを引き、支持具の分を求めた。次に、試料の放射が強くなるにつれて支持具の放射がどれだけ増すかを直線で近似した。{now}",
+    "この直線を論文の図と照合してみよう。水素を入れずに求めた直線は、測定した範囲で使うためのものだ。光が全く出ない極限まで延ばして、試料が冷えても支持具だけが光り続けると考えてはいけない。ニッケルと銅の試料から10 Wの光が出ているとき、原論文の図5の左側では、支持具の分は約13 Wと読める。試料と支持具の合計を求める式にある係数を使うと、3.584 Wに10 Wの1.933倍を足して22.914 W。試料の10 Wを引くと12.914 Wで、図とよく合う。{now}",
+    "ところが、直前の本文にある支持具の式に、記載された順に傾きと切片を入れると、10 Wの3.584倍に0.933 Wを足すことになり、約37 Wになる。傾きと切片を入れ替えれば先ほどの約13 Wに戻る。図と合うのはどちらかは判断できるが、著者が実際に使った解析手順まで図から確かめられるわけではない。約1.1 Wはあくまで著者らの報告値である。著者らが示した典型的な不確かさは標準偏差で約0.08 Wだが、これは読み手が式を取り違えたときのずれを含むものではない。{now}",
+    "さらに、水素を入れたときにも同じ直線が使えるかが問題になる。著者らは支持具の材料が水素を吸わず、その放射スペクトルの差が0.2％未満だったと報告している。次に別の研究室で試すなら、支持具から出る光を試料とは別の方向から同時に測りたい。試料の放射が同じ10 Wのとき、支持具の分が本当に約13 Wのままかを、水素の有無で比べられる。{now}",
+    "盛岡の会議には会場に132人、遠隔で37人が参加し、口頭44件、ポスター35件の発表があった。成田が論文集の序文に記したこの数字は、人が集まり、測定の工夫を持ち寄った規模を教えてくれる。一方、四つの講演のうちどれが独立した追試かを知るには、名簿の先にある試料の履歴、検出器の波長域、一本の校正直線までたどる必要がある。{morioka program}",
+    "同じ人たちが測り直したことで、見落としていた赤外線の影響が分かった。別の人たちが測る意義は、そのグループが頼りにしてきた仮定を使わずに、同じ差が残るかを試せるところにある。仮に差が残ったとして、次に問うべきなのは、金属の中で正の電荷をもつ二つの原子核が、互いの反発に逆らってどこまで近づけるかだ。"
+  ],
+  "en": [
+    "## Four talks in a hundred minutes",
+    "Open the programme for an international conference in Niagara Falls, Canada, and turn to the afternoon of 31 August 2026. Between 1:30 and 3:10 there are four talks of 25 minutes each. All four titles mention heat. Had four laboratories independently confirmed that metals containing hydrogen produced extra heat?{program}",
+    "Saaya Sasaki and colleagues were to discuss heat released as hydrogen leaves alternating layers of palladium and nickel. Takehiko Itoh and colleagues looked at the spectrum of light emitted during sudden temperature rises. Yasuhiro Iwamura’s team focused on hot spots in a material made with nickel and copper. The final talk, by Jirohta Kasagi and colleagues, concerned how to measure heat production from the light emitted by thin metal films.{program}",
+    "There are two different metal combinations here. Locating hot spots is also a different task from estimating the energy leaving a whole sample. Now compare the bylines of the second and fourth talks. The lead authors differ, but all three authors of the fourth talk also appear on the second. A count of talks tells us little about how often the same effect has been independently confirmed.{program}",
+    "@icNames",
+    "The International Conference on Condensed Matter Nuclear Science retains the initials ICCF from its earlier name, the International Conference on Cold Fusion. This was its 27th meeting. Following the people on those two bylines back through their earlier work reveals something important about the reports of excess heat. Researchers who once reported several watts later changed the way they measured light and reported a much smaller value for the same type of material. What could they now see?{history program first now}",
+    "## When an electrochemist convened the meeting",
+    "In March 1990, a year after the cold fusion announcement, researchers gathered in Salt Lake City, Utah. Fritz Will, who chaired what came to be counted as the first meeting, had spent much of his career as an electrochemist at General Electric. Michael McKubre of SRI in California, who attended the meeting, recalls that his fellow electrochemists were by no means uniformly hostile at the outset.{history welcome}",
+    "Electrochemists had a problem they could tackle at the bench. Even with identical heavy-water electrolytes, the same electrode area and the same current, two pieces of palladium need not take up the same amount of deuterium. Two deuterium atoms that combine at the surface and escape in a bubble are lost to the metal. The ammeter cannot distinguish the fraction that enters the metal from the fraction that escapes.",
+    "Suppose heat appears only when a large amount of deuterium has entered the electrode. Current records alone would be a poor basis for deciding whether a replication had worked. Someone has to look inside the metal, someone has to measure heat flow, and if fusion is suspected, someone has to look for neutrons or other products at the time of the heat release. One electrode raises questions for several disciplines.",
+    "@icDates",
+    "The meeting moved to Lake Como in Italy in 1991 and to Nagoya the following year. Kasagi and Iwamura later listed the Japanese contributions invited to the third meeting. Akito Takahashi of Osaka University spoke on excess heat, Kasagi on nuclear products and Yuh Fukai on hydrogen in materials. A panel was devoted to the reproducibility of Takahashi’s electrolysis protocol, which alternated between low and high currents.{japan history}",
+    "Time spent at low current can affect how the sample responds to the next high-current interval. Deuterium concentrated near the surface might diffuse deeper into the metal or escape through the surface. A laboratory down the hall needs more than the maximum current setting. It needs a record of how long each current was applied and in what order.{japan}",
+    "## Names in the Yokohama proceedings",
+    "After Japan’s New Hydrogen Energy project ended, Takahashi helped create a forum where researchers in Japan could keep meeting. The Japan CF-research Society held its first meeting at Osaka University in March 1999. Its founding statement describes how hard it had been to gain recognition in established academic circles. The society would provide an annual opportunity to discuss work still in progress.{japan jcf}",
+    "The opening pages of the proceedings of the 12th meeting, held in Yokohama in 2005, give a picture of this community. Takahashi chaired the organising committee. His co-chairs were Ken-ichiro Ota of Yokohama National University and Iwamura, then at Mitsubishi Heavy Industries. Shinya Narita of Iwate University served as a secretary. The international advisory committee included Kasagi of Tohoku University, Francesco Celani of Italy’s National Institute for Nuclear Physics and McKubre in the US.{yokohama}",
+    "Twenty years later, Narita chaired the local organising committee for the 26th meeting in Morioka. Both Narita and Celani appear on a panel in the programme for Canada the following year. Yet their experimental materials were quite different. Narita co-authored the opening talk on palladium–nickel multilayers. Celani’s group worked with modified constantan wires, based on an alloy of copper and nickel.{morioka program}",
+    "A film can accommodate more internal interfaces without any change in exposed area simply by adding more layers. Draw a fixed volume of metal into a longer, thinner wire and more of its surface is exposed to gas. Both experiments involve hydrogen and metals. Which area to match in a comparison depends on whether the proposed site of the reaction is an exposed surface or a buried interface.",
+    "Colleagues who met at conferences sometimes went on to work in the same laboratory. In spring 2015, Tohoku University’s Research Center for Electron Photon Science and Clean Planet announced a joint research division on nuclear reactions in condensed matter. The university announcement names Kasagi. According to Akira Kitamura and Takahashi, who attended the 19th meeting in Padua, Italy, Iwamura explained the initiative there after moving from Mitsubishi Heavy Industries.{tohoku padua}",
+    "## What light reveals beyond the reach of a thermometer",
+    "Kasagi and Iwamura both appear on a paper published by Itoh and colleagues in 2022. As hydrogen left a heated nickel–copper multilayer, the heater temperature occasionally jumped. Over five days of continuous observation the team recorded about ten large bursts. They reported that light from the surface of the sample intensified at the same time.{burst}",
+    "A thermometer on the heater cannot tell us which part of the film heated up first. Light can be collected outside a window without touching the sample. But combining the light from the whole field of view on one detector makes it hard to distinguish a slight rise in temperature across the surface from intense heating in a small patch. The colour of the light can help.",
+    "@icOptics",
+    "As the metal in a stove heats up, its glow changes from dull red to bright orange. The fraction of light at shorter wavelengths increases with temperature. In the infrared, invisible to the eye, the metal is already radiating strongly before it starts to glow red. Watching visible light alone can mean missing most of the energy leaving as thermal radiation.",
+    "Even at the same temperature, polished and oxidised metal can differ in brightness. Emissivity at a given wavelength is the ratio of the radiation emitted to that of an ideal blackbody at the same temperature. An object whose emissivity can be treated as independent of wavelength is called a grey body. When this approximation works, measurements in a limited band can be used to estimate the total emission, including wavelengths the instrument misses.{burst first}",
+    "Itoh and colleagues reported that a grey body described the observed spectral shape fairly well during both bursts and quiet periods. Later measurements reaching further into the infrared revealed a region where this approximation broke down.{burst now}",
+    "## Why 4–6 watts became about one",
+    "In 2025 Kasagi and colleagues estimated excess power of 4–6 W from nickel–copper multilayers. In the Morioka proceedings published the following year, they reported about 1.1 W for similar samples at heater inputs above 21 W. To see what changed, it helps to use the energy of a single photon as a scale. Longer wavelengths correspond to lower photon energies.{first now}",
+    "The earlier measurements reached down to about 0.22 eV. With the addition of a Fourier-transform infrared spectrometer the team integrated the radiation from 0.05 to 0.85 eV. Near 0.2 eV the newly resolved spectrum showed a peak that departed from the simple grey-body prediction. A substantial part of the energy lay in a region they had not been able to examine in detail.{first now}",
+    "What matters is the difference between measurements with and without hydrogen. For nickel–copper films, emission increased above 0.4 eV, yet the ratio of intensities stayed close to one below 0.2 eV. Inferring a temperature rise from the brightening at higher energies and applying it to a grey body across the lower energies would overestimate the increase.{now}",
+    "The authors could not rule out sample variation. They had not simply swapped spectrometers with the original sample still in place. They also reported just under 1 W of excess power in pure nickel without copper layers at inputs above 23 W. Changing how light is measured can change both the estimated power and the apparent importance of layering two metals.{now}",
+    "## Can another laboratory repeat the calculation?",
+    "The 1.1 W estimate is not a reading on a light detector. The sample holder also heats up and radiates. In steady state there is no net accumulation of heat. If conduction through the support and other minor losses can be neglected, the combined radiation from sample and holder minus the electrical input gives the power left to explain.{now}",
+    "@icFlow",
+    "=icBalance",
+    "All terms are in watts. Qₛ is the radiant power of the sample, Qₕ that of the holder and P the electrical input to the heater. The difference ΔP is the estimated excess power. Kasagi and colleagues first assumed zero excess power without hydrogen and subtracted Qₛ from P to obtain the holder contribution. They then fitted a straight line to describe how the holder’s output rose with that of the sample.{now}",
+    "We can check the line against the published graph. The fit applies over the measured range without hydrogen. Extrapolating it to zero would be no basis for claiming that the holder still radiates when the sample goes cold. At 10 W from the nickel–copper sample, the left panel of the original Figure 5 shows about 13 W from the holder. The equation for the combined output gives 3.584 W plus 1.933 times 10 W, or 22.914 W. Subtracting the sample’s 10 W leaves 12.914 W, in good agreement with the graph.{now}",
+    "In the preceding paragraph, however, inserting the slope and intercept in the order given for the holder yields 3.584 times 10 W plus 0.933 W, or about 37 W. Interchanging them restores the result of about 13 W. We can tell which reading matches the graph, but the graph cannot establish which steps the authors actually used in their analysis. The 1.1 W remains their reported estimate. The typical uncertainty they quote, about 0.08 W at one standard deviation, does not cover discrepancies arising from different readings of the equations.{now}",
+    "Would the same calibration line still apply with hydrogen present? The authors report that the holder material did not take up hydrogen and that its radiation spectra differed by less than 0.2%. Another laboratory could measure light from the holder separately, looking from a different direction while monitoring the sample. Whenever the sample emits 10 W, does the holder still emit about 13 W, with or without hydrogen?{now}",
+    "Morioka drew 132 participants in person and 37 online, with 44 oral presentations and 35 posters. Narita’s figures in the preface tell us how many people gathered to exchange ideas about measurement. To learn which of four talks represents an independent replication, we have to look beyond the names to sample histories, detector bandwidths and even a single calibration line.{morioka program}",
+    "By measuring again, the same team uncovered the importance of infrared radiation it had missed. A different team can test whether the discrepancy survives without relying on the original group’s assumptions. Even if it does, a further question awaits: how close can two positively charged nuclei in a metal get in spite of their mutual repulsion?"
+  ],
+  "sources": {
+    "program": [
+      "https://www.iccf-27.org/program/",
+      "ICCF-27, Niagara Falls (2026) · Programme, Aug 31 session 2, panel and presentations by Takahashi and Celani"
+    ],
+    "first": [
+      "https://jcmns.org/article/134004.pdf",
+      "J. Kasagi et al. (2025) · Photon radiation calorimetry, JCMNS 39, 210–219, abstract and Fig. 1"
+    ],
+    "now": [
+      "https://jcmns.org/article/163335.pdf",
+      "J. Kasagi et al. (2026) · Radiant spectra of NiCu and Ni, JCMNS 41, 62–72, §§4.2–4.3, Eqs. (1)–(3) and Figs. 3–5"
+    ],
+    "history": [
+      "https://www.lenr-canr.org/acrobat/McKubreMCHabriefhist.pdf",
+      "M. McKubre (2015) · A Brief History and Introduction to the International Conference Series, table and ICCF-1"
+    ],
+    "welcome": [
+      "https://www.iccf-27.org/welcome/",
+      "ICCF-27 · Welcome from the chair, origins and venue"
+    ],
+    "japan": [
+      "https://www.lenr-canr.org/acrobat/KasagiJcountryhis.pdf",
+      "J. Kasagi & Y. Iwamura (ICCF-14) · Country History of Japanese Work on Cold Fusion, ICCF3 and Table 1"
+    ],
+    "jcf": [
+      "https://jcfrs.org/reasons-for-establishing-jcf/",
+      "CF研究会（1999年4月1日）設立趣意書",
+      "Japan CF-research Society (1 April 1999) · Founding statement"
+    ],
+    "yokohama": [
+      "https://newenergytimes.com/v2/conferences/2005/ICCF12/ICCF12-Front-Matter-TOC.pdf#page=3",
+      "ICCF-12 (2005) · Yokohama proceedings, organising and international advisory committees"
+    ],
+    "morioka": [
+      "https://jcmns.org/article/162972-preface/attachment/347950.pdf",
+      "S. Narita (2026) · Preface, ICCF26 proceedings, JCMNS 41"
+    ],
+    "tohoku": [
+      "https://www.tohoku.ac.jp/japanese/newimg/pressimg/tohokuuniv-press20150330_01web.pdf",
+      "東北大学電子光理学研究センター・クリーンプラネット（2015年3月30日）共同研究部門設立",
+      "Tohoku University & Clean Planet (30 March 2015) · Joint research division"
+    ],
+    "padua": [
+      "https://jcfrs.org/file/iccf19-report.pdf#page=3",
+      "北村晃・高橋亮人（2015年）ICCF19報告、研究体制・組織の改編",
+      "A. Kitamura & A. Takahashi (2015) · ICCF19 report, p. 3"
+    ],
+    "burst": [
+      "https://jcmns.org/article/72601.pdf",
+      "T. Itoh et al. (2022) · Optical observation of spontaneous heat bursts, JCMNS 36, 274–284, abstract and Fig. 3"
+    ]
+  },
+  "figures": {
+    "icNames": {
+      "kind": "diagram",
+      "title": [
+        "四つの演題と重なる著者",
+        "Where the bylines overlap"
+      ],
+      "caption": [
+        "左は講演の順。線は右の著者がその演題に参加していることを示す。原綴りで一部の著者を示した。",
+        "Talks in programme order. Lines connect selected authors to their talks."
+      ],
+      "refs": "program"
+    },
+    "icDates": {
+      "kind": "table",
+      "title": [
+        "ICCFの開催地と研究者",
+        "People and places at ICCF"
+      ],
+      "args": [
+        [
+          "回|No.",
+          "年・開催地|Year and venue",
+          "会議での役割|Role"
+        ],
+        [
+          [
+            "1",
+            "1990 ソルトレークシティー|1990 Salt Lake City",
+            "ウィルが議長|Will chaired"
+          ],
+          [
+            "3",
+            "1992 名古屋|1992 Nagoya",
+            "高橋の電解法を討論|Panel on Takahashi’s method"
+          ],
+          [
+            "12",
+            "2005 横浜|2005 Yokohama",
+            "岩村らが副委員長|Iwamura co-chaired"
+          ],
+          [
+            "19",
+            "2015 パドバ|2015 Padua",
+            "岩村が共同研究を紹介|Iwamura presented the collaboration"
+          ],
+          [
+            "26",
+            "2025 盛岡|2025 Morioka",
+            "成田が地元実行委員長|Narita headed local organising team"
+          ]
+        ]
+      ],
+      "caption": [
+        "各会議から一例ずつ。年は論文集の発行年ではなく開催年。",
+        "Selected examples by meeting year, not publication year."
+      ],
+      "refs": "history japan yokohama padua morioka"
+    },
+    "icOptics": {
+      "kind": "diagram",
+      "title": [
+        "薄膜から出る光を波長で分ける",
+        "Separating light from the film"
+      ],
+      "caption": [
+        "同じ試料を異なる波長域で観測する。波の間隔は模式的。下は赤外域を広げた測定で初めて詳しく見えた領域。",
+        "Different bands of the same emission. Wave spacing is schematic. The lower path highlights a region resolved with the extended infrared coverage."
+      ],
+      "refs": "burst first now"
+    },
+    "icFlow": {
+      "kind": "diagram",
+      "title": [
+        "試料を支える部品も光を出す",
+        "The holder radiates too"
+      ],
+      "caption": [
+        "定常状態での熱の流れ。試料と支持具からの放射を別々に示す。破線は有無を調べたい熱源。",
+        "Steady-state heat flow separates radiation from sample and holder. The dashed arrow marks a hypothetical heat source."
+      ],
+      "refs": "now"
+    }
+  }
+}

@@ -863,5 +863,10 @@
     ["fig-termNucleus","ニホニウムの合成で何が「冷たい」のか。","What was cold in the synthesis of nihonium?"],
     ["fig-termBeam","室温の金属に速い粒子がいる理由。","How can a room-temperature metal contain fast ions?"],
     ["fig-termNames","三つの呼び名が重なり合う理由。","Why do the three terms overlap?"]
+  ],
+  "cold-fusion/iccf": [
+    ["fig-icNames","四つの講演で著者はどう重なるか。","Which of the four talks shared authors?"],
+    ["fig-icOptics","赤外線で変わった発熱量の見積もり。","How did infrared measurements change the estimate?"],
+    ["fig-icFlow","支持具からの放射を検算する方法。","How can we check the holder’s contribution?"]
   ]
 }
