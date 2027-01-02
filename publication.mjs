@@ -9,7 +9,7 @@ const text=s=>clean(s).replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll
 // Selected bilingual reading and calculators from the portal catalogue.
 const resources=[
   ['semiconductors/mosfet','features','/memory/fefet/','FeFETのしきい値が動いたら、分極も変わったのか','Does a shift in a FeFET’s threshold mean its polarization changed?'],
-  ['semiconductors/introduction','notes','/exp/photo-lithography','フォトリソグラフィの化学と周辺技術','The Chemistry of Photolithography'],
+  ['semiconductors/introduction','features','/industry/photoresist/','フォトレジストの線幅はなぜばらつくのか','Why does line width vary in a photoresist?'],
   ['industry/tungsten-carbide','notes','/calc/elastic-constant','電子論に基づく弾性定数の導出','Elastic Constants from Electronic Structure'],
   ['industry/tool-coatings','tools','/tools/feff','XAFSシミュレーション（FEFF10）','XAFS Simulation with FEFF10'],
   ['industry/cell-formation','review','/topic/2605/2026-05-09_battery-formation-bayesian','多目的ベイズ最適化による電池フォーメーション設計','Designing Battery Formation with Multi-Objective Bayesian Optimization'],

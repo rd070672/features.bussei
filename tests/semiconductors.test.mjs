@@ -31,6 +31,12 @@ for(const key of [issue.introArticle,...issue.chapters.flatMap(c=>c.articles??[]
       const html=readFileSync('dist/'+prefix+issue.id+'/'+slug+'/index.html','utf8')
       const article=html.split('<article>')[1].split('</article>')[0]
       assert.ok(article.includes('<b>2027.01.08</b>'))
+      const related=article.split('<div class="related-links">')[1].split('</div>')[0]
+      for(const [,path] of related.matchAll(/href="(?:https:\/\/features\.bussei\.jp)?(\/[^"]+)"/g)){
+        assert.equal(path.startsWith('/en/'),!!prefix,path)
+        assert.ok(readFileSync('dist'+path+'index.html','utf8').includes('<article>'),path)
+      }
+      if(slug==='introduction')assert.ok(related.includes('/'+prefix+'industry/photoresist/'))
       assert.ok((article.match(/class="chip-diagram"/g)??[]).length>=2)
       for(const [url] of Object.values(data.sources))assert.ok(article.includes('href="'+url+'"'),url)
       assert.equal((article.match(/class="numbered-eq"/g)??[]).length,data.ja.filter(s=>s.startsWith('=')).length)
